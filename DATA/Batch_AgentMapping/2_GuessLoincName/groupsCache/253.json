@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 10909,
+      "loinc_name_guess": "Gas panel - Arterial"
+    },
+    {
+      "row_id": 10910,
+      "loinc_name_guess": "Gas and electrolytes panel - Arterial"
+    },
+    {
+      "row_id": 10911,
+      "loinc_name_guess": "Gas and electrolytes panel - Arterial"
+    },
+    {
+      "row_id": 10912,
+      "loinc_name_guess": "Gas panel - Arterial"
+    },
+    {
+      "row_id": 10913,
+      "loinc_name_guess": "Gas, electrolytes and metabolites panel - Arterial"
+    },
+    {
+      "row_id": 10914,
+      "loinc_name_guess": "Gas panel - Arterial"
+    },
+    {
+      "row_id": 10915,
+      "loinc_name_guess": "Gas, electrolytes, glucose and lactate panel - Arterial"
+    },
+    {
+      "row_id": 10916,
+      "loinc_name_guess": "Gas panel - Capillary"
+    },
+    {
+      "row_id": 10917,
+      "loinc_name_guess": "Gas panel - Capillary"
+    },
+    {
+      "row_id": 10918,
+      "loinc_name_guess": "Gas panel - Capillary"
+    },
+    {
+      "row_id": 10919,
+      "loinc_name_guess": "Gas and electrolytes panel - Capillary"
+    },
+    {
+      "row_id": 10920,
+      "loinc_name_guess": "Gas panel - Capillary"
+    },
+    {
+      "row_id": 10921,
+      "loinc_name_guess": "Gas panel - Arterial cord"
+    },
+    {
+      "row_id": 10922,
+      "loinc_name_guess": "Gas panel - Venous"
+    },
+    {
+      "row_id": 10923,
+      "loinc_name_guess": "Gas panel - Venous"
+    },
+    {
+      "row_id": 10924,
+      "loinc_name_guess": "Gas and electrolytes panel - Venous"
+    },
+    {
+      "row_id": 10925,
+      "loinc_name_guess": "Gas panel - Venous"
+    },
+    {
+      "row_id": 10926,
+      "loinc_name_guess": "Gas panel - Venous"
+    },
+    {
+      "row_id": 10927,
+      "loinc_name_guess": "Gas, electrolytes, glucose and lactate panel - Venous"
+    },
+    {
+      "row_id": 10928,
+      "loinc_name_guess": "Gas panel - Capillary"
+    },
+    {
+      "row_id": 10929,
+      "loinc_name_guess": "Gas and electrolytes panel - Venous"
+    },
+    {
+      "row_id": 10930,
+      "loinc_name_guess": "Gas panel - Venous"
+    },
+    {
+      "row_id": 10931,
+      "loinc_name_guess": "Gas panel - Arterial"
+    },
+    {
+      "row_id": 10932,
+      "loinc_name_guess": "Gas and electrolytes panel - Venous"
+    },
+    {
+      "row_id": 10933,
+      "loinc_name_guess": "Gas and electrolytes panel - Venous"
+    },
+    {
+      "row_id": 10934,
+      "loinc_name_guess": "Gas and electrolytes panel - Blood"
+    },
+    {
+      "row_id": 10935,
+      "loinc_name_guess": "Gas and electrolytes panel - Blood"
+    },
+    {
+      "row_id": 10936,
+      "loinc_name_guess": "Gas and electrolytes panel - Venous"
+    },
+    {
+      "row_id": 10937,
+      "loinc_name_guess": "Gas and electrolytes panel - Arterial"
+    },
+    {
+      "row_id": 10938,
+      "loinc_name_guess": "Gas and metabolites panel - Capillary"
+    },
+    {
+      "row_id": 10939,
+      "loinc_name_guess": "Gas and metabolites panel - Blood"
+    },
+    {
+      "row_id": 10940,
+      "loinc_name_guess": "Gas and metabolites panel - Capillary"
+    },
+    {
+      "row_id": 10941,
+      "loinc_name_guess": "Gas and electrolytes panel - Central venous"
+    },
+    {
+      "row_id": 10942,
+      "loinc_name_guess": "Gas panel - Central venous"
+    }
+  ],
+  "reflection": "All 34 rows in group 253 are blood gas order/panel codes with `value_missing_p = 100` and no units. Main ambiguities: (1) local panel scope labels such as `laaja` (extended), `teho` (ICU), `elektrolyytit ym.` (electrolytes etc.), and `metaboliitit ym.` (metabolites etc.) vary across Finnish laboratories in whether they include electrolytes, glucose, lactate, or co-oximetry, whereas LOINC has fewer granular blood gas panel combinations; (2) `zB` (`prefix_meaning` = Central blood) corresponds to central venous blood (`keskuslaskimoveri`) rather than generic venous or mixed venous, and `verikaasut,elektrolyytitym.,dialyysi,koneveri` refers to blood sampled from a dialysis circuit, which lacks a dedicated standard blood gas panel system in LOINC and falls back to `Blood`; (3) rows like `verikaasut,elektrolyytitym.,` and `verikaasut,metaboliititym.,` omit the specimen entirely (no prefix and no Finnish specimen word), forcing fallback to `Blood`. Having the list of child component test codes ordered under each local panel code would resolve the exact scope of `laaja`, `teho`, and `metaboliititym.`."
+}

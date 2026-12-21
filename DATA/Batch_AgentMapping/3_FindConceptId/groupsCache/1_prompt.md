@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,195 +142,72 @@ Here is group 1.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 98,080 |
-| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
-| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 14,910 |
-| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
-| 3020044 | Glucose [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | mmol/L | 1.000 | 7,120 |
-| 3036257 | Glucose [Moles/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3023044 | Glucose [Moles/volume] in Peritoneal fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3036782 | Glucose [Moles/volume] in Pleural fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 1.000 | 30,130 |
-| 3015024 | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 14,270 |
-| 3016701 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 13,640 |
-| 3012413 | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
-| 46236367 | Glucose [Moles/volume] in Serum, Plasma or Blood --2 hours post meal | LOINC | TRUE | mmol/L | 0.987 | 0 |
-| 3019047 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.971 | 0 |
-| 3034101 | Glucose [Moles/volume] in Serum or Plasma --2.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.970 | 0 |
-| 3036895 | Glucose [Moles/volume] in Serum or Plasma --1.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.969 | 0 |
-| 3006520 | Glucose [Moles/volume] in Serum or Plasma --2.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.965 | 0 |
-| 3007619 | Glucose [Moles/volume] in Serum or Plasma --1.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.963 | 0 |
-| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
-| 3003912 | Glucose [Moles/volume] in Serum or Plasma --1.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.962 | 0 |
-| 3040659 | Glucose [Moles/volume] in Serum or Plasma --1 hour post meal | LOINC | TRUE | mmol/L | 0.960 | 0 |
-| 3009154 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.955 | 0 |
-| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.955 | 0 |
-| 3042995 | Glucose [Moles/volume] in Serum or Plasma --1.5 hours post meal | LOINC | TRUE | mmol/L | 0.953 | 3,350 |
-| 3037432 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.950 | 0 |
-| 40757389 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
-| 3017538 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.948 | 17,160 |
-| 3021737 | Glucose [Mass/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mg/L | 0.948 | 527,660 |
-| 3039422 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
-| 3026300 | Glucose [Mass/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mg/L | 0.947 | 435,380 |
-| 3010300 | Glucose [Mass/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mg/L | 0.947 | 2,348,200 |
-| 3041930 | Glucose [Moles/volume] in Serum or Plasma --post meal | LOINC | TRUE | mmol/L | 0.947 | 0 |
-| 3015544 | Glucose [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.946 | 6,490 |
-| 3020869 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 50 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 0 |
-| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.937 | 15,729,290 |
-| 3002240 | Glucose [Mass/volume] in Peritoneal fluid | LOINC | TRUE | mg/L | 0.936 | 20,990 |
-| 3002666 | Glucose [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | mg/L | 0.936 | 29,890 |
-| 43054914 | Glucose tolerance 2 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.934 | 0 |
-| 40758510 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.933 | 0 |
-| 3003403 | Glucose [Mass/volume] in Pleural fluid | LOINC | TRUE | mg/L | 0.933 | 39,120 |
-| 3030737 | Glucose tolerance 5 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.928 | 0 |
-| 3022548 | Glucose [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.927 | 172,140 |
-| 21492444 | Glucose [Moles/volume] in Peritoneal dialysis fluid --overnight dwell | LOINC | TRUE | mmol/L | 0.925 | 0 |
-| 3030997 | Glucose tolerance 3 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.923 | 0 |
-| 37175290 | Glucose molar concentration in peritoneal dialysis fluid | SNOMED | TRUE |  | 0.922 | 0 |
-| 3029335 | Glucose tolerance 4 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.918 | 0 |
-| 3016083 | Glucose [Mass/volume] in 24 hour Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.914 | 0 |
-| 3031266 | Glucose [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.913 | 794,670 |
-| 3033408 | Glucose [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.912 | 348,250 |
-| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.911 | 622,780 |
-| 3029596 | Glucose tolerance 6 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.908 | 0 |
-| 21491018 | Glucose [Moles/volume] in Peritoneal dialysis fluid --4 hour dwell specimen | LOINC | TRUE | mmol/L | 0.908 | 0 |
-| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
-| 21491017 | Glucose [Moles/volume] in Peritoneal dialysis fluid --2 hour dwell specimen | LOINC | TRUE | mmol/L | 0.905 | 0 |
-| 3004077 | Glucose [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.904 | 14,238,870 |
-| 3020722 | Glucose [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.904 | 8,830 |
-| 648103 | Glucose [Measurement] in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.904 | 0 |
-| 1002388 | Glucose tolerance and insulin sensitivity 2 hour panel - Serum or Plasma | LOINC | TRUE |  | 0.902 | 0 |
-| 3042469 | Glucose [Moles/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | mmol/L | 0.902 | 0 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.898 | 0 |
-| 3007308 | Glucose [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.895 | 0 |
-| 1761753 | Glucose [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.893 | 0 |
-| 21492888 | Glucose tolerance 2 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.890 | 0 |
-| 46235205 | Glucose [Moles/volume] in Cerebral spinal fluid --3rd tube | LOINC | TRUE | mmol/L | 0.890 | 0 |
-| 3048522 | Glucose [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | mmol/L | 0.889 | 0 |
-| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.889 | 0 |
-| 3030753 | Glucose tolerance 3 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.886 | 7,100 |
-| 46236950 | Fasting glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.885 | 0 |
-| 3019474 | Glucose [Mass/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mg/L | 0.885 | 0 |
-| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.882 | 19,218,720 |
-| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
-| 46235204 | Glucose [Moles/volume] in Cerebral spinal fluid --2nd tube | LOINC | TRUE | mmol/L | 0.879 | 0 |
-| 46235203 | Glucose [Moles/volume] in Cerebral spinal fluid --1st tube | LOINC | TRUE | mmol/L | 0.878 | 0 |
-| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3025791 | Fasting glucose [Presence] in Urine | LOINC | TRUE |  | 0.876 | 3,060 |
-| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
-| 3030783 | Glucose tolerance gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
-| 46235206 | Glucose [Moles/volume] in Cerebral spinal fluid --4th tube | LOINC | TRUE | mmol/L | 0.871 | 0 |
-| 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
-| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
-| 3966401 | Fasting glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 3042173 | Glucose [Moles/volume] in Pericardial fluid | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 43055143 | Glucose [Moles/volume] in Blood by Automated test strip | LOINC | TRUE | mmol/L | 0.866 | 14,810 |
-| 37020480 | Glucose post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.865 | 0 |
-| 3017703 | Fasting glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.863 | 0 |
-| 37151665 | Glucose molar concentration in CSF | SNOMED | TRUE |  | 0.853 | 0 |
-| 648264 | Glucose [Measurement] in Arterial blood | LOINC | FALSE |  | 0.852 | 0 |
-| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.852 | 3,683,640 |
-| 648698 | Glucose [Measurement] in Venous blood | LOINC | FALSE |  | 0.850 | 0 |
-| 645854 | Glucose [Measurement] in Urine | LOINC | FALSE |  | 0.846 | 0 |
-| 3049817 | Glucose [Mass/volume] in Peritoneal fluid --24 hours post peritoneal dialysis | LOINC | TRUE | mg/L | 0.842 | 0 |
-| 3004617 | Glucose [Mass/volume] in Peritoneal fluid --2 hours post peritoneal dialysis | LOINC | TRUE | mg/L | 0.841 | 0 |
-| 3028016 | Galactose [Presence] in Urine | LOINC | TRUE |  | 0.841 | 0 |
-| 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
-| 3034962 | Glucose [Mass/volume] in Capillary blood by Glucometer | LOINC | TRUE | mg/L | 0.839 | 105,889,160 |
-| 1092005 | Glucose [Mass/volume] in Venous blood by Glucometer | LOINC | TRUE | mg/L | 0.838 | 0 |
-| 647347 | Glucose [Measurement] in Capillary blood | LOINC | FALSE |  | 0.835 | 0 |
-| 3039379 | Sucrose [Presence] in Urine | LOINC | TRUE |  | 0.834 | 0 |
-| 1091312 | Glucose [Mass/volume] in Arterial blood by Glucometer | LOINC | TRUE | mg/L | 0.833 | 0 |
-| 3020399 | Glucose [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.830 | 12,905,940 |
-| 3020618 | Glucose [Moles/volume] in Synovial fluid | LOINC | TRUE | mmol/L | 0.817 | 0 |
-| 3040980 | Glucose [Presence] in Stool | LOINC | TRUE |  | 0.816 | 0 |
-| 1091284 | Glucose [Moles/volume] in Interstitial fluid | LOINC | TRUE | mmol/L | 0.815 | 0 |
-| 3023929 | Glycine [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.815 | 0 |
-| 40762874 | Glucose [Moles/volume] in Capillary blood by Glucometer --7 AM specimen | LOINC | TRUE | mmol/L | 0.812 | 0 |
-| 40757417 | Glycolate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.810 | 0 |
-| 3030618 | Glucose [Mass/volume] in Pericardial fluid | LOINC | TRUE | mg/L | 0.785 | 2,720 |
-| 43055485 | Glucose in serum - glucose in pleural fluid [Molar concentration difference] | LOINC | TRUE | mmol/L | 0.783 | 0 |
-| 3042010 | Triglyceride [Moles/volume] in Pleural fluid | LOINC | TRUE | mmol/L | 0.783 | 0 |
-| 36304575 | Protein and creatinine panel - Urine | LOINC | TRUE |  | 0.755 | 280,910 |
-| 40757377 | Protein and Glucose panel [Mass/volume] - Body fluid | LOINC | TRUE |  | 0.746 | 0 |
-| 3044927 | Protein electrophoresis panel - Urine | LOINC | TRUE |  | 0.739 | 10,820 |
-| 40481341 | Measurement of protein and glucose in urine specimen using reagent test strip | SNOMED | TRUE |  | 0.739 | 0 |
-| 40758523 | Protein and Glucose panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.728 | 15,900 |
-| 3029645 | Glucose screen gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.716 | 4,240 |
+| 3030635 | PL-7 Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 14,560 |
+| 40759863 | PL-7 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.931 | 8,540 |
+| 3030939 | PL-12 Ab [Presence] in Serum | LOINC | TRUE |  | 0.907 | 14,500 |
+| 42529058 | PL-7 IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.877 | 0 |
+| 647596 | PL-7 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.875 | 0 |
+| 40759864 | PL-12 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.859 | 8,540 |
+| 1091206 | PL-7 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.U/L | 0.855 | 0 |
+| 3025123 | LW Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
+| 3016608 | B Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
+| 3016597 | I Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | ab-gluk | mmol/l | mmol/l | 3961 | 2037 | 93% | name+unit+values | 0 | [5.3, 5.8, 6.3, 6.8, 7.4, 8, 8.8, 10.1, 13] | AF[4,6] AM[4,6] | A[2409] |  |  | Glukoosi; -Glukoosi | Arterial blood |  | Glucose [Moles/volume] in Arterial blood |
-| 2 | ab-glukoosi | mmol/l | mmol/l | 645 | 399 | 97% | name+unit+values | 0 | [5.1, 5.6, 6, 6.4, 7, 7.5, 8.4, 9.9, 13] |  | L[12];H[107] |  |  |  | Arterial blood |  | Glucose [Moles/volume] in Arterial blood |
-| 3 | as-gluk | mmol/l | mmol/l | 749 | 603 | 90% | name+unit+values | 0 | [4.7, 5.5, 5.9, 6.2, 6.6, 7, 7.6, 8.7, 11.5] |  | N[280] |  | As-Glukoosi |  | Ascitic fluid |  | Glucose [Moles/volume] in Peritoneal fluid |
-| 4 | b-gluk | mmol/l | mmol/l | 663 | 352 | 44% | name+unit+values | 0 | [4.9, 5.4, 5.7, 6, 6.5, 7.1, 8, 9.4, 11.8] | AF[4,6] AM[4,6] | N[107];A[301];H[9] |  | B -Glukoosi |  | Blood |  | Glucose [Moles/volume] in Blood |
-| 5 | b-gluk |  |  | 841 | 687 | 56% | name+values | 5.23 | [5.1, 5.5, 5.8, 6.2, 6.7, 7.4, 8.4, 10.1, 13.4] |  | N[48] |  | B -Glukoosi |  | Blood |  | Glucose [Moles/volume] in Blood |
-| 6 | b-gluk-vt | mmol/l | mmol/l | 26387 | 3812 | 99% | name+unit+values | 0 | [5.3, 5.8, 6.4, 6.9, 7.4, 8, 8.8, 9.8, 11.9] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[6008];L[200];H[20122] |  |  |  | Blood |  | Glucose [Moles/volume] in Blood by Glucometer |
-| 7 | cb-gluk | mmol/l | mmol/l | 4603 | 2817 | 91% | name+unit+values | 0.02 | [4.8, 5.2, 5.6, 5.9, 6.4, 7, 7.8, 9.2, 12.7] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[245];A[1417];L[15];H[657];HH[116] |  | cB-Glukoosi |  | Capillary blood |  | Glucose [Moles/volume] in Capillary blood |
-| 8 | fp-gluk | mmol/l | mmol/l | 2036668 | 409949 | 98% | name+unit+values | 0.01 | [5, 5.3, 5.5, 5.7, 5.9, 6.1, 6.4, 6.9, 7.9] | AF[4,6] AM[4,6] MF[4,6] MM[3.8,7] | N[341826];A[549669];AA[6];L[1476];LL[8];H[327859];HH[379] |  | fP-Glukoosi |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 9 | fp-gluk | nmol/l | nmol/l | 551 | 347 | 0% | name+unit+values | 0 | [5.1, 5.4, 5.6, 5.8, 6.1, 6.4, 6.8, 7.6, 9] | AM[4,6] | N[6];A[279] |  | fP-Glukoosi |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 10 | fp-gluk |  |  | 40040 | 30854 | 2% | name | 100 |  | AF[4.2,6] AM[4.2,6] MF[4.2,6] MM[4.2,6] | N[1299];A[1097];L[367];H[117] |  | fP-Glukoosi |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 11 | fp-gluk,t |  |  | 773 | 566 | 100% | name+values | 2.98 | [5.6, 6, 6.3, 6.7, 7.1, 7.5, 7.9, 8.8, 10.4] | AF[,6.1] AM[,6.1] |  |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 12 | fp-gluk,tk |  |  | 1207 | 1054 | 100% | name+values | 0 | [4.8, 5, 5.3, 5.5, 5.9, 6.4, 7.1, 7.9, 9.3] | AF[,6.1] AM[,6.1] | N[657];H[540] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 13 | fp-gluk-sn | mmol/l | mmol/l | 1398 | 180 | 98% | name+unit+values | 0 | [5, 5.7, 6.2, 6.7, 7.2, 7.7, 8.3, 9.1, 10.8] |  |  |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 14 | fp-gluk0 | mmol/l | mmol/l | 1777 | 1283 | 91% | name+unit+values | 0 | [4.6, 4.7, 4.9, 5, 5.2, 5.4, 5.7, 6, 6.5] | AF[4,6] AM[4,6] | N[14];A[174] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 15 | fp-glukoosi | mmol/l | mmol/l | 36443 | 21595 | 99% | name+unit+values | 0 | [5.1, 5.4, 5.6, 5.8, 6, 6.2, 6.6, 7.2, 8.3] | AF[4,6] AM[4,6] | N[2352];A[16949];H[454] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 16 | fp-glukos | mmol/l | mmol/l | 977 | 374 | 100% | name+unit+values | 0 | [4.8, 5.1, 5.4, 5.6, 5.9, 6.1, 6.4, 7, 8] | AM[4,6] | N[555];A[422] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 17 | fp-glukr0h | mmol/l | mmol/l | 961 | 889 | 97% | name+unit+values | 0 | [5.4, 5.7, 5.9, 6, 6.2, 6.3, 6.5, 6.8, 7.2] |  | N[13];A[7];H[35] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 18 | fs-gluk | mmol/l | mmol/l | 18673 | 11336 | 98% | name+unit+values | 0 | [4.8, 5, 5.1, 5.3, 5.5, 5.6, 5.8, 6.1, 6.7] | AF[4,6] AM[4,6] MF[4.2,6] | N[6603];A[1637];L[44];H[2521] |  | fS-Glukoosi |  | Fasting serum |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 19 | fs-glukoosi | mmol/l | mmol/l | 854 | 735 | 99% | name+unit+values | 0 | [4.9, 5.1, 5.2, 5.4, 5.5, 5.6, 5.8, 6, 6.5] | AF[4,6] AM[4,6] | N[698];A[156] |  |  |  | Fasting serum |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 20 | glukbel-vp | mmol/l | mmol/l | 664 | 216 | 76% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.1, 6.4, 6.9, 7.3, 8.2, 10.2] | AF[0,8.6] AM[0,7.7] | N[649];A[15] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 21 | glukoosi | mmol/l | mmol/l | 724 | 607 | 73% | name+unit+values | 0 | [5, 5.2, 5.4, 5.6, 5.7, 5.9, 6.1, 6.5, 7.1] | AF[4,6.1] AM[4,6.1] | N[537];A[187] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma |
-| 22 | glukr0-n | mmol/l | mmol/l | 618 | 413 | 100% | name+unit+values | 0 | [4.7, 4.9, 5.1, 5.3, 5.6, 5.8, 6, 6.3, 6.7] |  | A[184] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 23 | glukr2h | mmol/l | mmol/l | 780 | 506 | 100% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.6, 7, 7.5, 8.2, 9.8] |  | A[205] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 24 | glukrvalm |  |  | 2879 | 2044 | 100% | name | 100 |  |  | N[110] |  |  |  |  |  | Glucose tolerance panel - Serum or Plasma |
-| 25 | li-gluk | mmol/l | mmol/l | 14177 | 10834 | 94% | name+unit+values | 0.08 | [2.9, 3.1, 3.3, 3.4, 3.5, 3.7, 3.8, 4.1, 4.8] | AF[2.3,4.3] AM[2.3,4.3] MF[2.3,4.3] MM[2.3,4.3] | N[2908];A[2390];L[115];H[527] |  | Li-Glukoosi |  | Cerebrospinal fluid |  | Glucose [Moles/volume] in Cerebral spinal fluid |
-| 26 | li-gluk |  |  | 892 | 777 | 6% | name+values | 42.94 | [3, 3.1, 3.2, 3.4, 3.5, 3.7, 4, 4.1, 4.9] | AF[2.2,4.2] AM[2.2,4.2] MF[2.3,4.3] MM[2.3,4.3] | A[189];L[8];H[11] | BELOW 3% | Li-Glukoosi |  | Cerebrospinal fluid |  | Glucose [Moles/volume] in Cerebral spinal fluid |
-| 27 | p-glu/0 | mmol/l | mmol/l | 1832 | 1314 | 99% | name+unit+values | 0 | [4.4, 4.6, 4.9, 5.1, 5.3, 5.6, 5.9, 6.2, 6.7] | AF[,5.3] AM[,6.1] | N[337];A[440] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 28 | p-glu/1h | mmol/l | mmol/l | 684 | 451 | 98% | name+unit+values | 0 | [5.2, 5.9, 6.4, 7, 7.4, 7.8, 8.3, 8.8, 9.7] | AF[,10] | N[184];A[57] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
-| 29 | p-glu/2h | mmol/l | mmol/l | 1814 | 1307 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.5, 5.9, 6.39, 6.9, 7.7, 8.86, 11] | AF[,8.6] AM[,7.8] | N[328];A[456] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 30 | p-gluc | mmol/l | mmol/l | 904 | 448 | 38% | name+unit+values | 0 | [5.7, 6.1, 6.5, 6.9, 7.2, 7.6, 8.2, 8.9, 10.5] | AF[4,6] AM[4,6] | N[162];A[742] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 31 | p-gluc |  |  | 1464 | 464 | 62% | name | 100 |  | AF[4,6] AM[4,6] | N[142];A[1322] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 32 | p-gluk | mmol/l | mmol/l | 1278664 | 254265 | 98% | name+unit+values | 0.04 | [5.1, 5.5, 5.8, 6.2, 6.6, 7.1, 7.8, 8.8, 10.8] | AF[4,6] AM[4,6] MF[3.8,7] MM[3.8,7] | N[148826];A[291915];L[3060];LL[48];H[320603];HH[2476] |  | P -Glukoosi |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 33 | p-gluk |  |  | 27331 | 11906 | 2% | name | 100 |  | AF[4.2,6] AM[4.2,6] MF[4.2,6] MM[4.2,6] | N[4339];A[10470];L[52];H[744];HH[40] | ABOVE <1% | P -Glukoosi |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 34 | p-gluk,tk |  | mmol/l | 7423 | 2698 | 100% | name+unit+values | 1.75 | [5.6, 6.2, 6.7, 7.3, 8.1, 9, 10.2, 11.8, 14.5] | AF[,6.1] AM[,6.1] | N[630];H[2768] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 35 | p-gluk-0h | mmol/l | mmol/l | 761 | 548 | 99% | name+unit+values | 0 | [4.5, 4.7, 5, 5.2, 5.4, 5.8, 6.1, 6.3, 6.7] |  | A[138] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 36 | p-gluk-2h | mmol/l | mmol/l | 888 | 652 | 77% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.5, 7.1, 7.7, 8.5, 10] | AF[,7.8] AM[,7.8] | N[16];A[200];H[6] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 37 | p-gluk-a2 | mmol/l | mmol/l | 1644 | 1311 | 85% | name+unit+values | 0.06 | [6.1, 7.4, 8.8, 10.1, 11.3, 12.7, 14.3, 16.7, 19.4] |  | N[711] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal |
-| 38 | p-gluk-o | mmol/l | mmol/l | 1307 | 486 | 88% | name+unit+values | 0.08 | [3.8, 4.3, 4.5, 4.7, 4.9, 5.2, 5.4, 5.9, 6.6] |  | N[188];H[8] |  |  | Glukoosi (kval) | Plasma | Qualitative test (also semi-quantitative) | Glucose [Moles/volume] in Serum or Plasma |
-| 39 | p-gluk-po | mmol/l | mmol/l | 820 | 282 | 75% | name+unit+values | 0 | [5.7, 6.4, 7.2, 7.8, 8.6, 9.4, 10.2, 11.5, 13.5] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 40 | p-gluk-sn | mmol/l | mmol/l | 1252 | 343 | 32% | name+unit+values | 0 | [5.6, 6.2, 6.9, 7.6, 8.7, 10.1, 11.5, 13.6, 16.4] |  | N[1252] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 41 | p-gluk-sn |  |  | 2688 | 413 | 68% | name | 100 |  |  | N[2688] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 42 | p-gluk-vt | 1 | 1 | 3378 | 1431 | 62% | name+unit+values | 0 | [5, 5.7, 6.3, 7.2, 8.2, 9.4, 11, 12.8, 15.9] | AF[4.2,6.3] AM[4.2,6] | N[247];A[792];H[30] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma by Glucometer |
-| 43 | p-gluk-vt | mmol/l | mmol/l | 2049 | 1377 | 38% | name+unit+values | 0.05 | [4.5, 4.7, 4.9, 5.1, 5.4, 5.8, 6.5, 7.6, 9.7] | AF[3.7,6.2] | N[154];A[633] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma by Glucometer |
-| 44 | p-gluk. | mmol/l | mmol/l | 752 | 269 | 92% | name+unit+values | 0 | [4.6, 4.9, 5.2, 5.6, 5.9, 6.4, 6.8, 7.4, 8.6] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 45 | p-gluk120 | mmol/l | mmol/l | 1796 | 1221 | 96% | name+unit+values | 0 | [4.8, 5.3, 5.7, 6.1, 6.5, 7, 7.6, 8.4, 10] |  | N[30] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 46 | p-gluk60 | mmol/l | mmol/l | 1023 | 649 | 96% | name+unit+values | 0.2 | [5.6, 6.2, 6.7, 7.2, 7.6, 8.1, 8.7, 9.3, 10.2] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
-| 47 | p-gluk: | mmol/l | mmol/l | 627 | 281 | 100% | name+unit+values | 0 | [5.4, 6, 6.3, 6.7, 7.1, 7.7, 8.5, 9.6, 11.8] |  | A[118] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 48 | p-glukoosi | mmol/l | mmol/l | 15416 | 8713 | 98% | name+unit+values | 0.01 | [5.1, 5.5, 5.8, 6.1, 6.5, 7, 7.6, 8.7, 10.9] | AF[4,6] AM[4,6] | N[762];A[5981];L[15];H[960];HH[9] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
-| 49 | p-glukpoc | mmol/l | mmol/l | 2518 | 878 | 100% | name+unit+values | 0 | [5.9, 6.6, 7.1, 7.8, 8.3, 9.1, 9.9, 11.2, 13.1] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma by Glucometer |
-| 50 | p-glukr0h | mmol/l | mmol/l | 535 | 344 | 100% | name+unit+values | 0 | [4.5, 4.7, 4.9, 5, 5.1, 5.3, 5.4, 5.7, 6.2] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 51 | p-glukr2h | mmol/l | mmol/l | 1610 | 1289 | 96% | name+unit+values | 0 | [4.6, 5.2, 5.7, 6.1, 6.6, 7.2, 7.9, 9, 10.5] |  | N[8];H[7] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 52 | pd-gluk | mmol/l | mmol/l | 729 | 136 | 94% | name+unit+values | 0 | [9.4, 21.2, 28.7, 34.7, 38.1, 41.9, 46.7, 54.8, 74.5] |  | N[98] |  | Pd-Glukoosi |  | Peritoneal dialysis fluid |  | Glucose [Moles/volume] in Peritoneal dialysis fluid |
-| 53 | pf-gluk | mmol/l | mmol/l | 5455 | 4161 | 91% | name+unit+values | 0.13 | [3.5, 4.8, 5.3, 5.7, 6.1, 6.5, 7, 7.8, 9.4] | AF[4,6.1] AM[4,6.1] | N[1402];A[463];L[7];H[58] |  | Pf-Glukoosi |  | Pleural fluid |  | Glucose [Moles/volume] in Pleural fluid |
-| 54 | pf-gluk |  |  | 543 | 490 | 9% | name+values | 82.69 | [3.1, 5, 5.5, 6.1, 6.5, 6.9, 7.5, 8.1, 9.5] |  | N[47];A[13] | BELOW 28% | Pf-Glukoosi |  | Pleural fluid |  | Glucose [Moles/volume] in Pleural fluid |
-| 55 | pt-gluk-0h | mmol/l | mmol/l | 955 | 621 | 87% | name+unit+values | 0 | [4.4, 4.6, 4.8, 4.9, 5, 5.2, 5.5, 5.8, 6.5] |  | A[13] |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 56 | pt-gluk-1h | mmol/l | mmol/l | 773 | 513 | 99% | name+unit+values | 0 | [5.2, 5.9, 6.4, 6.9, 7.4, 8, 8.6, 9.3, 10.4] |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
-| 57 | pt-gluk-2h | mmol/l | mmol/l | 1500 | 1089 | 91% | name+unit+values | 0 | [4.5, 5, 5.4, 5.8, 6.3, 6.7, 7.4, 8.2, 9.8] |  | A[18] |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 58 | pt-gluk-sd |  |  | 824 | 527 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
-| 59 | pt-glukr1p |  |  | 902 | 831 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
-| 60 | pt-glukr1v |  |  | 1247 | 990 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
-| 61 | pt-glukr2h |  |  | 5359 | 3639 | 100% | name | 100 |  |  | N[12] |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
-| 62 | u-gluk |  |  | 8196 | 4230 | 99% | name+values | 92.98 | [0, 0, 0, 0, 0, 1, 2, 3, 4] |  | N[140] | POS 5%, NEG 71%, BELOW <1% | U -Glukoosi |  | Urine |  | Glucose [Presence] in Urine |
-| 63 | u-gluk-0 |  |  | 9319 | 2064 | 100% | name+values | 46.82 | [0, 0, 0, 0, 0, 0, 0, 0, 3] |  | N[8271];A[111] | POS 9%, NEG 27% |  |  | Urine |  | Glucose [Presence] in Urine |
-| 64 | u-gluk-hy |  |  | 2667 | 1395 | 100% | name | 100 |  |  | A[286] | NEG 89% |  |  | Urine |  | Glucose [Presence] in Urine |
-| 65 | u-gluk-o. |  |  | 25748 | 11469 | 100% | name | 99.96 |  |  | N[6967] | POS 9%, NEG 90% |  |  | Urine |  | Glucose [Presence] in Urine |
-| 66 | u-gluk-ov |  |  | 816 | 549 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  | Urine |  | Glucose [Presence] in Urine |
-| 67 | u-gluprot |  |  | 2096 | 1917 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Glucose and Protein panel - Urine |
-| 68 | vb-gluk | mmol/l | mmol/l | 16908 | 5741 | 96% | name+unit+values | 0 | [5.1, 5.5, 5.8, 6.3, 6.7, 7.3, 8.2, 9.6, 12] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | A[11078] |  |  | Glukoosi; -Glukoosi | Venous blood |  | Glucose [Moles/volume] in Venous blood |
-| 69 | vb-gluk |  |  | 634 | 543 | 4% | name+values | 81.39 | [5.3, 5.6, 5.9, 6.1, 6.7, 7.2, 7.8, 9, 11.8] | AF[4,6] AM[4,6] | A[66] |  |  | Glukoosi; -Glukoosi | Venous blood |  | Glucose [Moles/volume] in Venous blood |
+| 1 | 23392 |  |  | 123 | 121 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2 | 48390 |  |  | 203 | 175 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3 | 8119 |  |  | 769 | 732 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4 | 8316 |  |  | 1235 | 858 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 5 | 8595 |  |  | 273 | 70 | 100% | name | 100 |  |  | A[66] |  |  |  |  |  |  |
+| 6 | 8627 |  |  | 327 | 265 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |  |
+| 7 | 8628 |  |  | 327 | 265 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 8 | 8633 |  |  | 1745 | 1195 | 100% | name | 100 |  |  | A[66] | NEG 78% |  |  |  |  |  |
+| 9 | 8634 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 10 | 8635 |  |  | 1744 | 1195 | 100% | name | 100 |  |  | A[53] | POS 3%, NEG 94% |  |  |  |  |  |
+| 11 | 8636 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 12 | 8637 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 13 | 8638 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 14 | 8639 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 15 | 8640 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 16 | 8641 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
+| 17 | 8653 |  |  | 948 | 610 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 18 | 8656 |  |  | 1790 | 1203 | 100% | name | 100 |  |  | A[59] | POS 4%, NEG 95% |  |  |  |  |  |
+| 19 | 8657 |  |  | 1762 | 1186 | 100% | name | 100 |  |  | A[9] | POS <1%, NEG 98% |  |  |  |  |  |
+| 20 | 8658 |  |  | 1762 | 1186 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |  |
+| 21 | 8659 |  |  | 1762 | 1186 | 100% | name | 100 |  |  | A[12] | POS <1%, NEG 98% |  |  |  |  |  |
+| 22 | 8665 |  |  | 233 | 179 | 100% | name | 100 |  |  | A[30] | POS 13%, NEG 85% |  |  |  |  |  |
+| 23 | 8666 |  |  | 233 | 179 | 100% | name | 100 |  |  |  | NEG 95% |  |  |  |  |  |
+| 24 | 8667 |  |  | 233 | 179 | 100% | name | 100 |  |  | A[60] | POS 26%, NEG 72% |  |  |  |  |  |
+| 25 | 8668 |  |  | 347 | 293 | 100% | name | 100 |  |  | A[10] | NEG 96% |  |  |  |  |  |
+| 26 | 8669 |  |  | 351 | 292 | 100% | name | 100 |  |  | A[110] | NEG 67% |  |  |  |  |  |
+| 27 | 8670 |  |  | 347 | 292 | 100% | name | 100 |  |  | A[22] | NEG 93% |  |  |  |  |  |
+| 28 | 8671 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 29 | 8672 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 30 | 8673 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 31 | 8674 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 32 | 8675 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 33 | 8676 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 34 | 8677 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 35 | 8678 |  |  | 343 | 292 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 36 | 8679 |  |  | 535 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 37 | 8680 |  |  | 534 | 483 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 38 | 8681 |  |  | 534 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 39 | 8682 |  |  | 534 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 40 | 8692 |  |  | 467 | 407 | 100% | name | 100 |  |  | A[7] | POS 1%, NEG 97% |  |  |  |  |  |
+| 41 | 8693 |  |  | 273 | 70 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 42 | 8818 |  |  | 1203 | 843 | 100% | name | 100 |  |  | A[203] | NEG <1% |  |  |  |  |  |
+| 43 | 8819 |  |  | 1711 | 1204 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 99% |  |  |  |  |  |
+| 44 | 8821 |  |  | 1217 | 846 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |  |
+| 45 | 8822 |  |  | 1217 | 846 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |  |
+| 46 | 8824 |  |  | 1711 | 1204 | 100% | name | 100 |  |  | A[151] | POS 9%, NEG 91% |  |  |  |  |  |
+| 47 | 8826 |  |  | 1791 | 1203 | 100% | name | 100 |  |  | A[93] | POS 5%, NEG 1% |  |  |  |  |  |
+| 48 | 8828 |  |  | 1198 | 831 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |  |
+| 49 | 8830 |  |  | 493 | 388 | 100% | name | 100 |  |  | A[65] |  |  |  |  |  |  |
+| 50 | 8831 |  |  | 493 | 388 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |  |
+| 51 | 8832 |  |  | 493 | 388 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |  |
+| 52 | 8836 |  |  | 6806 | 4187 | 100% | name | 100 |  |  | A[1132] | POS <1%, NEG 2% |  |  |  |  |  |
+| 53 | pl-7 |  |  | 1164 | 1043 | 100% | name | 100 |  |  |  | POS 2%, NEG 87% |  |  | Placenta |  | PL-7 Ab [Presence] in Serum |
 

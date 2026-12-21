@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,285 +142,256 @@ Here is group 48.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 246,772,240 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,355,120 |
-| 3027953 | Aldolase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 427,700 |
-| 3016771 | Amylase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 7,957,750 |
-| 42870305 | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 0 |
-| 42870306 | Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 0 |
-| 3035062 | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 2,690 |
-| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 16,160 |
-| 3036185 | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 44,200 |
-| 1091762 | Alpha 1 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
-| 1092292 | Alpha 2 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
-| 3012133 | Amylase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 1.000 | 141,670 |
-| 3017315 | Amylase [Enzymatic activity/volume] in Urine | LOINC | TRUE | U/L | 1.000 | 26,340 |
-| 3015401 | Amylase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 1.000 | 49,570 |
-| 3011912 | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 42,660 |
-| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 1.000 | 30,113,660 |
-| 43533860 | Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 24,840 |
-| 3045209 | Lutropin/Follitropin [Ratio] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 3034485 | Albumin/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*3 | 0.972 | 18,042,310 |
-| 3028348 | Apolipoprotein A-I/Apolipoprotein B [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.968 | 15,930 |
-| 3044947 | aPTT.lupus sensitive in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.968 | 11,420 |
-| 46236951 | Amylase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.965 | 25,350 |
-| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.964 | 11,270 |
-| 42868742 | Amylase.pancreatic [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.954 | 0 |
-| 3005685 | Amylase.salivary [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.949 | 6,430 |
-| 3002812 | Albumin/Creatinine [Molar ratio] in Urine | LOINC | TRUE | /10*3 | 0.945 | 77,890 |
-| 3037884 | Follitropin/Lutropin [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.940 | 0 |
-| 3016417 | Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.939 | 13,270 |
-| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.937 | 0 |
-| 3014729 | Amylase.P1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.935 | 0 |
-| 3019396 | Amylase.pancreatic [Enzymatic activity/volume] in Urine | LOINC | TRUE | U/L | 0.935 | 0 |
-| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.933 | 702,620 |
-| 3016625 | Amylase S1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.933 | 0 |
-| 3048601 | Amylase.pancreatic [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.932 | 6,020 |
-| 3038606 | aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.932 | 0 |
-| 3000819 | Albumin/Creatinine [Mass Ratio] in 24 hour Urine | LOINC | TRUE | /10*3 | 0.931 | 137,720 |
-| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.930 | 233,686,740 |
-| 3020682 | Albumin/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 0.929 | 547,330 |
-| 3004155 | Amylase S2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.924 | 0 |
-| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.922 | 2,246,980 |
-| 3001415 | Amylase [Enzymatic activity/volume] in 24 hour Urine | LOINC | TRUE | U/L | 0.921 | 0 |
-| 649500 | Albumin/Creatinine [Measurement] in Urine | LOINC | FALSE |  | 0.920 | 0 |
-| 3005229 | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.919 | 2,244,770 |
-| 3000570 | Elastase.pancreatic [Mass/mass] in Stool | LOINC | TRUE | /10*6 | 0.919 | 119,170 |
-| 37173201 | Albumin/creatinine mass concentration ratio in urine | SNOMED | TRUE |  | 0.917 | 0 |
-| 3009039 | Amylase.P2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.916 | 0 |
-| 40771878 | Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting | LOINC | TRUE | U/L | 0.915 | 0 |
-| 40759157 | Apolipoprotein B/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.914 | 0 |
-| 3037597 | Macroamylase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.910 | 1,180 |
-| 3007783 | Galactose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.908 | 0 |
-| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.907 | 0 |
-| 3040995 | Amylase [Enzymatic activity/volume] in 12 hour Urine | LOINC | TRUE | U/L | 0.904 | 0 |
-| 3036705 | Amylase [Enzymatic activity/volume] in 2 hour Urine | LOINC | TRUE | U/L | 0.904 | 0 |
-| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.903 | 64,100 |
-| 1002269 | aPTT.lupus sensitive in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.898 | 61,100 |
-| 40757478 | Albumin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.898 | 613,550 |
-| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.898 | 0 |
-| 3028622 | Alkaline phosphatase.lung [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.897 | 0 |
-| 3010316 | Galactose [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.897 | 0 |
-| 46235897 | Albumin/Creatinine [Ratio] in 24 hour Urine | LOINC | TRUE | g/mol | 0.896 | 0 |
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.896 | 535,060 |
-| 3042436 | aPTT in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.894 | 0 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.894 | 71,900 |
-| 3965752 | Albumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.893 | 0 |
-| 3032449 | Aldolase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.891 | 0 |
-| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.891 | 3,020 |
-| 42870307 | Alkaline phosphatase.placental 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.890 | 0 |
-| 3002000 | Albumin [Mass/volume] in Specimen | LOINC | TRUE | g/L | 0.889 | 20,960 |
-| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.889 | 0 |
-| 3001467 | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.888 | 17,390 |
-| 3045498 | Galactose [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.888 | 0 |
-| 646542 | Albumin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.888 | 0 |
-| 3003279 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma by Heat stability | LOINC | TRUE | U/L | 0.885 | 0 |
-| 3030968 | Amylase [Enzymatic activity/volume] in Urine collected for unspecified duration | LOINC | TRUE | U/L | 0.884 | 0 |
-| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.884 | 0 |
-| 3008691 | Amylase [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE | U/L | 0.883 | 110,530 |
-| 1260115 | Albumin [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | g/L | 0.882 | 0 |
-| 3021162 | Amylase [Enzymatic activity/volume] in Specimen | LOINC | TRUE | U/L | 0.882 | 11,860 |
-| 3039730 | Alkaline phosphatase.intestinal 3/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.882 | 0 |
-| 3009827 | Alpha-2-Macroglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.882 | 117,980 |
-| 3045509 | PT and aPTT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.882 | 160,480 |
-| 3043739 | Amylase [Enzymatic activity/volume] in Pericardial fluid | LOINC | TRUE | U/L | 0.881 | 0 |
-| 36031617 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --1H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.880 | 0 |
-| 3045368 | Cholesterol in LDL/Apolipoprotein B [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.880 | 0 |
-| 3039488 | Alkaline phosphatase.intestinal 2/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.880 | 0 |
-| 40759156 | Apolipoprotein A-I/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.879 | 0 |
-| 36032410 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.878 | 0 |
-| 36305571 | Albumin goal [Mass/volume] Serum or Plasma | LOINC | TRUE |  | 0.877 | 0 |
-| 46235169 | Amylase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.876 | 59,400 |
-| 1450376 | Amylase enzyme activity in urine | SNOMED | TRUE |  | 0.876 | 0 |
-| 3005166 | Alpha 1 globulin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.875 | 55,930 |
-| 3026285 | Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.873 | 522,450 |
-| 3049125 | Alpha-1-Microglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.873 | 0 |
-| 3038812 | Alkaline phosphatase.liver 1 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
-| 3010541 | Alpha 2 globulin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.871 | 55,520 |
-| 3000837 | Albumin/Creatinine [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.871 | 19,700 |
-| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.871 | 0 |
-| 3052968 | aPTT in Platelet poor plasma by Coagulation assay --after addition of APC | LOINC | TRUE | s | 0.870 | 10,610 |
-| 37170103 | Amylase arbitrary concentration in pleural fluid | SNOMED | TRUE |  | 0.870 | 0 |
-| 3028286 | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.869 | 1,860,420 |
-| 3043798 | Albumin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 15,160 |
-| 3003860 | Alkaline phosphatase.regan [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U | 0.869 | 0 |
-| 3040652 | Amylase [Units/volume] in 24 hour Urine | LOINC | TRUE | [dye'U] | 0.869 | 0 |
-| 3002214 | Alkaline phosphatase.renal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.868 | 0 |
-| 3042572 | Alkaline phosphatase.liver 2 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.867 | 0 |
-| 37171037 | Aldolase enzyme activity in serum | SNOMED | TRUE |  | 0.865 | 0 |
-| 3026942 | Alkaline phosphatase.liver 2/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.865 | 2,620 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.865 | 72,776,170 |
-| 3021434 | Alkaline phosphatase.liver 1/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.864 | 2,710 |
-| 3001802 | Microalbumin/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*3 | 0.864 | 17,752,190 |
-| 3043024 | Amylase [Presence] in Body fluid | LOINC | TRUE |  | 0.862 | 0 |
-| 3018519 | Aldolase [Enzymatic activity/volume] in Red Blood Cells | LOINC | TRUE | 10*3.U/L | 0.862 | 0 |
-| 3025313 | Albumin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.861 | 529,700 |
-| 4166837 | Amylase measurement, pleural fluid | SNOMED | TRUE |  | 0.861 | 0 |
-| 44816883 | Amylase [Enzymatic activity/volume] in Saliva (oral fluid) | LOINC | TRUE | U/L | 0.860 | 0 |
-| 3004142 | Amylase [Enzymatic activity/volume] in Synovial fluid | LOINC | TRUE | U/L | 0.860 | 0 |
-| 3008877 | Alpha-1-acid glycoprotein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.859 | 0 |
-| 3048752 | Lipase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.859 | 1,500 |
-| 40763956 | Albumin [Mass/volume] in Serum or Plasma from Fetus | LOINC | TRUE | g/L | 0.859 | 5,520 |
-| 3046505 | Aldolase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.858 | 0 |
-| 1002443 | aPTT.lupus sensitive.excess phospholipid in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.855 | 0 |
-| 3016436 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 11,396,950 |
-| 3011288 | Drugs identified in Urine by Screen method Nominal | LOINC | TRUE |  | 0.854 | 817,190 |
-| 3045800 | Lipoprotein.beta/Lipoprotein.alpha [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 13,400 |
-| 3000235 | Alkaline phosphatase.placental [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.853 | 11,240 |
-| 3050954 | Galactose [Moles/volume] in DBS | LOINC | TRUE | mmol/L | 0.853 | 0 |
-| 1002376 | aPTT.lupus sensitive.excess phospholipid actual/normal in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | % | 0.852 | 0 |
-| 3012516 | Albumin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.851 | 18,841,060 |
-| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.851 | 3,902,940 |
-| 3009214 | Lutropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.851 | 2,042,340 |
-| 4019563 | Follitropin/lutropin ratio measurement | SNOMED | TRUE |  | 0.851 | 0 |
-| 647582 | Lutropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.851 | 0 |
-| 3012326 | Beta galactosidase IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
-| 1469937 | Drugs tested for in Urine by Screen method | LOINC | TRUE |  | 0.849 | 0 |
-| 3026848 | Alpha subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.848 | 10,230 |
-| 3023878 | aPTT.inhibitor sensitive in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.848 | 231,700 |
-| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.848 | 13,290 |
-| 1091804 | Beta globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.847 | 0 |
-| 3044002 | Follitropin and Lutropin panel [Units/volume] - Serum or Plasma | LOINC | TRUE |  | 0.846 | 1,700 |
-| 3017341 | Amylase [Enzymatic activity/volume] in Amniotic fluid | LOINC | TRUE | U/L | 0.844 | 0 |
-| 1175184 | Apolipoprotein CIII-0/Apolipoprotein CIII-2 [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.842 | 0 |
-| 3045490 | Galactose [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.840 | 0 |
-| 3052634 | Cholesterol/Apolipoprotein B [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.840 | 0 |
-| 3023596 | Amphetamines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.839 | 8,191,070 |
-| 1176197 | Apolipoprotein CIII-1/Apolipoprotein CIII-2 [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.839 | 0 |
-| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.839 | 295,160 |
-| 3018060 | Cocaine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.837 | 5,203,540 |
-| 3015208 | Opiates [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.837 | 25,430,930 |
-| 3039375 | aPTT.factor sensitive in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.836 | 0 |
-| 3005783 | Lactate dehydrogenase 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.835 | 1,060 |
-| 3010582 | Lutropin [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE |  | 0.834 | 0 |
-| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.833 | 29,280 |
-| 3010043 | Alpha 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.833 | 146,640 |
-| 3965135 | Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.833 | 0 |
-| 3011402 | Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.832 | 246,110 |
-| 4108431 | Albumin/creatinine ratio measurement | SNOMED | TRUE |  | 0.832 | 2,174,500 |
-| 3017861 | Lactate dehydrogenase 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.832 | 21,760 |
-| 3014791 | Apolipoprotein B [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.831 | 559,670 |
-| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
-| 1259791 | Lupus anticoagulant aPTT screening panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.831 | 0 |
-| 3036078 | Lutropin [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.830 | 150,640 |
-| 3019460 | Gelatin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.830 | 2,260 |
-| 3009059 | Enolase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.829 | 0 |
-| 42529220 | Lutropin [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [iU]/L | 0.827 | 25,920 |
-| 3023323 | Follitropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.827 | 2,568,390 |
-| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.827 | 0 |
-| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.824 | 0 |
-| 3006769 | Lactate dehydrogenase 3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.823 | 0 |
-| 3033893 | Apple IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.823 | 68,200 |
-| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
-| 3008227 | Lactalbumin alpha IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.822 | 29,340 |
-| 3014599 | Egg white IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.821 | 414,710 |
-| 3028471 | Vanilla IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.819 | 6,330 |
-| 3018352 | Whole Egg IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.818 | 112,440 |
-| 37173294 | nGal-alpha-1,3-Gal (alpha-Gal) thyroglobulin, bovine specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.817 | 0 |
-| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
-| 3006687 | Galactose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.815 | 48,070 |
-| 1616462 | Apolipoprotein E and beta amyloid Alzheimer's risk panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.812 | 0 |
-| 37169940 | Galactose molar concentration in serum | SNOMED | TRUE |  | 0.812 | 0 |
-| 3004684 | Galactose [Presence] in Blood | LOINC | TRUE |  | 0.812 | 0 |
-| 46235692 | aPTT.lupus sensitive/aPTT.lupus sensitive W excess phospholipid (screen to confirm ratio) | LOINC | TRUE | 1 | 0.811 | 14,260 |
-| 1091801 | Beta-Amyloid 1-42 and 1-40 panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.810 | 0 |
-| 46235122 | aPTT.lupus sensitive with 1:1 PNP actual/Normal (normalized LA mix) | LOINC | TRUE | % | 0.809 | 2,050 |
-| 3034965 | Elastase.pancreatic [Presence] in Stool | LOINC | TRUE |  | 0.808 | 202,760 |
-| 46235123 | aPTT.lupus sensitive with 1:1 PNP (LA mix) | LOINC | TRUE | s | 0.802 | 90,980 |
-| 1617702 | Prion disease biomarker panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.801 | 0 |
-| 3000374 | Elastase.pancreatic [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.799 | 7,030 |
-| 3008960 | Albumin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.798 | 25,290 |
-| 37162425 | Elastase mass content in faeces | SNOMED | TRUE |  | 0.797 | 0 |
-| 3024291 | Alpha 1 globulin [Presence] in Urine | LOINC | TRUE |  | 0.796 | 24,700 |
-| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
-| 37173623 | Albumin mass concentration in urine | SNOMED | TRUE |  | 0.784 | 0 |
-| 36659857 | Dementia autoimmune Ab panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.782 | 0 |
-| 3048518 | aPTT.lupus sensitive actual/normal (normalized LA screen) | LOINC | TRUE |  | 0.780 | 9,210 |
-| 1260014 | Dementia evaluation panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.775 | 0 |
-| 3003101 | Alpha 1 antitrypsin [Mass/mass] in Stool | LOINC | TRUE | /10*3 | 0.775 | 1,950 |
-| 3001667 | Chymotrypsin [Mass/mass] in Stool | LOINC | TRUE | /10*9 | 0.775 | 0 |
-| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.774 | 0 |
-| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
-| 3003815 | Chymotrypsin [Enzymatic activity/mass] in Stool | LOINC | TRUE | 10*3.U/kg | 0.764 | 0 |
-| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
-| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.758 | 540,620 |
-| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.757 | 2,300,850 |
-| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
-| 3014717 | Alpha 1 antitrypsin [Mass/volume] in Stool | LOINC | TRUE | mg/L | 0.749 | 1,080 |
-| 3020535 | Elastase.pancreatic [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.739 | 14,260 |
-| 3048689 | Calprotectin [Mass/mass] in Stool | LOINC | TRUE | /10*6 | 0.737 | 327,940 |
-| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.734 | 1,095,870 |
-| 1617401 | Alzheimer's disease risk [Score] in Cerebral spinal fluid by calculation | LOINC | TRUE | 1 | 0.709 | 0 |
-| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.708 | 1,005,460 |
-| 3015749 | Type of Urine collection method | LOINC | TRUE |  | 0.704 | 153,390 |
-| 36660602 | Encephalopathy autoimmune Ab panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.704 | 0 |
-| 21492887 | Urine collection associated observations panel - 24 hour Urine | LOINC | TRUE |  | 0.689 | 0 |
-| 3004268 | Protein electrophoresis panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.678 | 1,280 |
-| 745491 | -amyloid (Abeta42) and total tau (tTau), electrochemiluminescent immunoassay (ECLIA), cerebral spinal fluid, ratio reported as positive or negative for amyloid pathology | CPT4 | TRUE |  | 0.675 | 0 |
-| 3017817 | Protein [Mass] in Urine collected for unspecified duration | LOINC | TRUE | g | 0.673 | 7,700 |
-| 745535 | Neurology (Alzheimer disease), beta amyloid (A40, A42, A42/40 ratio) and tau-protein (ptau217, np-tau217, ptau217/np-tau217 ratio), blood, immunoprecipitation with quantitation by liquid chromatography with tandem mass spectrometry (LC-MS/MS), algor... | CPT4 | TRUE |  | 0.672 | 0 |
-| 3037052 | Creatinine [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.667 | 299,840 |
-| 3015872 | Creatinine [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.662 | 4,320 |
-| 3035511 | Protein [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.661 | 154,850 |
-| 4065542 | Measurement of urine volume over 6 hours | SNOMED | TRUE |  | 0.657 | 0 |
-| 3024240 | Urea [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.656 | 0 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
+| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
+| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 39,235,080 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
+| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 73,560,830 |
+| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
+| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
+| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
+| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
+| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
+| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.949 | 754,820 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
+| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
+| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
+| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.943 | 1,410 |
+| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
+| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.935 | 3,715,660 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
+| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
+| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
+| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
+| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
+| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
+| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
+| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
+| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
+| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
+| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
+| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.903 | 30,130 |
+| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.899 | 11,072,790 |
+| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
+| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.894 | 83,500 |
+| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.894 | 192,550 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
+| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.890 | 11,507,800 |
+| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.889 | 10,082,680 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3005897 | Protein [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.886 | 129,934,090 |
+| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.886 | 4,275,810 |
+| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
+| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
+| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
+| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
+| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.884 | 17,660 |
+| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
+| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 0.883 | 38,093,470 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
+| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
+| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.880 | 0 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
+| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.876 | 880,220 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
+| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.874 | 21,201,480 |
+| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 622,780 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.873 | 3,902,940 |
+| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
+| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.873 | 0 |
+| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
+| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.870 | 0 |
+| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.868 | 1,687,850 |
+| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
+| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
+| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
+| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
+| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.857 | 3,715,640 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
+| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
+| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
+| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
+| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
+| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 535,060 |
+| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
+| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
+| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.847 | 2,545,970 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.844 | 0 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
+| 3030267 | Hemoglobin [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.843 | 604,640 |
+| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
+| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.841 | 0 |
+| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.839 | 45,060 |
+| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.837 | 94,940 |
+| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
+| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.835 | 827,210 |
+| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
+| 3029872 | Protein [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.828 | 1,383,240 |
+| 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.825 | 0 |
+| 1616736 | Protein/Creatinine Qualitative in Urine by Test strip | LOINC | TRUE |  | 0.824 | 0 |
+| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
+| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.817 | 0 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
+| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.813 | 211,150 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
+| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.802 | 3,768,370 |
+| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
+| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
+| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
+| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
+| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.785 | 0 |
+| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
+| 3003309 | Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.777 | 22,940 |
+| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
+| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.770 | 15,200 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
+| 36032094 | Hemoglobin A1c/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.765 | 23,240 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
+| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
+| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.748 | 0 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
+| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
+| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
+| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
+| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
+| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2174 | -amyl | u/l | u/l | 4453 | 805 | 92% | name+unit+values | 0.02 | [41, 91, 165, 271, 442, 758, 1320, 2643, 7634] |  | N[1649] |  |  |  |  |  | Amylase [Enzymatic activity/volume] in Body fluid |
-| 2175 | ab-artkaas |  |  | 698 | 421 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
-| 2176 | afosmaksa1 | u/l | u/l | 673 | 589 | 75% | name+unit+values | 0 | [31, 42, 53, 61, 69, 78, 93, 112, 156] | AF[0,68] | N[27] |  |  |  |  |  | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma |
-| 2177 | afosmaksa2 | u/l | u/l | 604 | 532 | 74% | name+unit+values | 0.17 | [4, 5, 7, 8, 10, 13, 21, 32, 65] | AF[0,12] | N[28] |  |  |  |  |  | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma |
-| 2178 | alfa-1 | g/l | g/l | 1630 | 744 | 100% | name+unit+values | 0 | [1.5, 2, 2.3, 2.5, 2.7, 2.8, 3, 3.3, 3.8] |  | A[59] |  |  |  |  |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
-| 2179 | alfa-2 | g/l | g/l | 1634 | 745 | 100% | name+unit+values | 0 | [5.2, 5.8, 6.2, 6.5, 6.8, 7.1, 7.5, 8, 8.8] |  | A[177] |  |  |  |  |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
-| 2180 | amylaasi | u/l | u/l | 2491 | 2032 | 99% | name+unit+values | 0 | [30, 38, 43, 49, 56, 62, 70, 80, 97] | AF[25,120] AM[25,120] | N[2259];L[118] |  |  |  |  |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
-| 2181 | b-gal | mmol/l | mmol/l | 1067 | 126 | 99% | name+unit+values | 2.16 | [0.48, 0.87, 1.32, 1.91, 2.55, 3.13, 3.7, 4.44, 5.25] |  |  |  | B -Galaktoosi |  | Blood |  | Galactose [Moles/volume] in Blood |
-| 2182 | cu-aika(s) | s | s | 1457 | 669 | 93% | name+unit+values | 0 | [25080, 27060, 28320, 29460, 30420, 31440, 32490, 33780, 36000] |  |  |  |  |  | Collected urine |  | Collection duration of Urine |
-| 2183 | f-elast1 | ug/g | ug/g | 13968 | 9810 | 67% | name+unit+values | 1.45 | [48, 96, 145, 197, 248, 304, 359, 415, 474] | AF[200,] AM[200,] MF[200,] MM[200,] | N[1625];A[3689];L[1389];H[282] |  | F -Elastaasi 1 |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
-| 2184 | f-elast1 |  |  | 6995 | 5851 | 33% | name | 100 |  | AF[200,] AM[200,] MF[200,] MM[200,] | N[1223];A[1389];L[395] | ABOVE 69%, BELOW 22% | F -Elastaasi 1 |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
-| 2185 | li-alzheim |  |  | 552 | 538 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Alzheimer disease biomarkers panel - Cerebral spinal fluid |
-| 2186 | nu-albkrea | mg/mmol | mg/mmol | 20992 | 10617 | 44% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.8, 1.2, 1.9, 3.3, 7.2, 23] | AF[,3.5] AM[,2.5] MF[,3.5] MM[,2.5] | N[3565];A[967];H[5751] |  |  |  | Night (morning) urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2187 | nu-albkrea |  |  | 26250 | 10809 | 56% | name | 100 |  | AF[,3.5] AM[,2.5] MM[,3] | N[4701];A[12];H[55] | BELOW 50% |  |  | Night (morning) urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2188 | p-amyl | u/l | u/l | 393532 | 142269 | 98% | name+unit+values | 0.02 | [26, 34, 41, 47, 53, 59, 68, 80, 104] | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[59270];A[48781];L[4841];H[6469] |  | P -Amylaasi |  | Plasma |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
-| 2189 | p-amyl |  |  | 6138 | 4243 | 2% | name | 100 |  | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[108];A[826];L[792] | ABOVE <1%, BELOW 17% | P -Amylaasi |  | Plasma |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
-| 2190 | p-amylaasi | u/l | u/l | 3263 | 1952 | 98% | name+unit+values | 0.09 | [25, 34, 40, 46, 52, 59, 67, 79, 103] | AF[25,120] AM[25,120] | N[498];A[528] |  |  |  | Plasma |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
-| 2191 | p-fs |  |  | 1596 | 1324 | 83% | name | 100 |  |  | N[32] |  |  |  | Plasma |  | aPTT in Platelet poor plasma by Coagulation assay |
-| 2192 | p-fsl | s | s | 1808 | 1477 | 95% | name+unit+values | 0 | [24, 25, 26, 26, 27, 28, 29, 31, 34] |  | N[9] |  |  |  | Plasma |  | aPTT.lupus sensitive in Platelet poor plasma by Coagulation assay |
-| 2193 | p-fsl/fs |  |  | 1900 | 1514 | 100% | name+values | 83.42 | [0.93, 0.98, 1.01, 1.03, 1.06, 1.1, 1.14, 1.19, 1.27] |  | N[33] |  |  |  | Plasma |  | aPTT.lupus sensitive/aPTT [Ratio] in Platelet poor plasma |
-| 2194 | p-lh/fsh |  |  | 906 | 761 | 100% | name+values | 0.55 | [0.5, 0.7, 0.9, 1, 1.2, 1.4, 1.7, 2.1, 2.8] |  | N[51] |  |  |  | Plasma |  | Lutropin/Follitropin [Ratio] in Serum or Plasma |
-| 2195 | pf-amyl | u/l | u/l | 557 | 446 | 69% | name+unit+values | 0 | [12, 16, 20, 24, 28, 33, 39, 48, 64] |  |  |  | Pf-Amylaasi |  | Pleural fluid |  | Amylase [Enzymatic activity/volume] in Pleural fluid |
-| 2196 | s-afmakro | u/l | u/l | 2960 | 2368 | 83% | name+unit+values | 0 | [4, 5, 6, 8, 10, 14, 22, 34, 65] | AF[,13] AM[,13] | N[634];A[504];H[754] |  |  |  | Serum |  | Alkaline phosphatase.macromolecular [Enzymatic activity/volume] in Serum or Plasma |
-| 2197 | s-afmakro |  |  | 588 | 551 | 17% | name+values | 64.12 | [4, 5, 6, 8, 10, 15, 22, 31, 48] | AF[,13] AM[,13] | N[138];A[32];H[58] |  |  |  | Serum |  | Alkaline phosphatase.macromolecular [Enzymatic activity/volume] in Serum or Plasma |
-| 2198 | s-afmaksa | u/l | u/l | 3077 | 2464 | 83% | name+unit+values | 0 | [25, 38, 47, 57, 68, 81, 96, 128, 204] | AF[,71] AM[,71] | N[608];A[621];H[841] |  |  |  | Serum |  | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma |
-| 2199 | s-afmaksa |  |  | 553 | 522 | 15% | name+values | 69.44 | [33, 46, 58, 72, 80, 84, 95, 123, 240] | AF[,71] AM[,71] | N[130];A[41];H[63] |  |  |  | Serum |  | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma |
-| 2200 | s-afsuol1 | u/l | u/l | 1064 | 914 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 11] | AF[,13] AM[,13] | N[12];A[78];H[19] |  |  |  | Serum |  | Alkaline phosphatase.intestinal 1 [Enzymatic activity/volume] in Serum or Plasma |
-| 2201 | s-afsuol2 | u/l | u/l | 1070 | 918 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 4, 9] | AF[,13] AM[,13] | N[12];A[44];H[12] |  |  |  | Serum |  | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma |
-| 2202 | s-afsuol3 | u/l | u/l | 1075 | 923 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[,13] AM[,13] | N[12];A[9] |  |  |  | Serum |  | Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma |
-| 2203 | s-albu | g/l | g/l | 617 | 171 | 98% | name+unit+values | 0 | [35, 36.9, 38.5, 39.9, 40.8, 41.9, 43.2, 44.8, 46.8] | AF[39,46] AM[39,46] | N[26];A[312] |  |  |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma |
-| 2204 | s-album | g/l | g/l | 30234 | 13147 | 100% | name+unit+values | 0 | [31.1, 34.4, 36.3, 37.7, 38.9, 40, 41.1, 42.3, 44] | AF[31,46.5] AM[31,46.5] MF[31,46.5] | N[13715];A[2052];L[1701];H[307] |  |  |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma |
-| 2205 | s-aldol | u/l | u/l | 3521 | 2409 | 85% | name+unit+values | 0.09 | [3, 3.9, 4, 4.9, 5, 6, 6.1, 7, 10] | AF[1.5,7.5] AM[1.5,7.6] | N[752];A[697];H[194] |  | S -Aldolaasi |  | Serum |  | Aldolase [Enzymatic activity/volume] in Serum or Plasma |
-| 2206 | s-aldol |  |  | 618 | 526 | 15% | name+values | 76.21 | [2.9, 3.6, 4.1, 4.4, 5.3, 5.7, 6.1, 7.2, 9.7] | AF[,6] AM[,8] | N[22];A[101] | BELOW 57% | S -Aldolaasi |  | Serum |  | Aldolase [Enzymatic activity/volume] in Serum or Plasma |
-| 2207 | s-alfa-1 | g/l | g/l | 32809 | 14291 | 100% | name+unit+values | 0 | [2.1, 2.4, 2.6, 2.7, 2.9, 3, 3.2, 3.5, 4.1] | AF[2.1,5] AM[2.1,5] MF[2.1,5] | N[14715];A[1297];L[404];H[629] |  |  |  | Serum |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
-| 2208 | s-alfa-2 | g/l | g/l | 32747 | 14235 | 100% | name+unit+values | 0 | [5.5, 6, 6.3, 6.7, 7, 7.4, 7.8, 8.4, 9.3] | AF[4.7,10.5] AM[4.7,10.5] MF[4.7,10.5] | N[14567];A[1348];L[381];H[730] |  |  |  | Serum |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
-| 2209 | s-alfa1 | g/l | g/l | 1779 | 978 | 95% | name+unit+values | 0 | [1.5, 1.6, 1.7, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1,3] AM[1,3] | N[291];A[168] |  |  |  | Serum |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
-| 2210 | s-alfa2 | g/l | g/l | 1839 | 1023 | 95% | name+unit+values | 0 | [5.7, 6.3, 6.7, 7, 7.3, 7.6, 8.1, 8.6, 9.4] | AF[2,8] AM[2,8] | N[216];A[644] |  |  |  | Serum |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
-| 2211 | s-alfgale | u/ml | u/ml | 583 | 557 | 68% | name+unit+values | 11.49 | [0, 0, 0, 0, 0, 0, 0.01, 0.01, 0.07] |  | N[249];A[14];H[16] |  |  |  | Serum |  | Galactose-alpha-1,3-galactose (alpha-gal) IgE Ab [Units/volume] in Serum |
-| 2212 | s-amyl | u/l | u/l | 11796 | 10044 | 99% | name+unit+values | 0.03 | [33, 40, 45, 50, 54, 60, 66, 75, 91] | AF[25,120] AM[25,120] MF[25,120] | N[4376];A[160];L[252];H[313] |  | S -Amylaasi |  | Serum |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
-| 2213 | s-apob/a1 |  | ratio | 2607 | 2051 | 100% | name+unit+values | 0.08 | [0.39, 0.44, 0.5, 0.55, 0.6, 0.65, 0.71, 0.79, 0.92] | AF[,0.6] | H[957] |  |  |  | Serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
-| 2214 | s-apob/a1-suhde |  |  | 841 | 729 | 100% | name+values | 0 | [0.38, 0.43, 0.49, 0.53, 0.58, 0.63, 0.69, 0.77, 0.89] |  | N[180];H[61] |  |  |  | Serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
-| 2215 | s-apob/apoa1-suhde |  | ratio | 23390 | 21072 | 100% | name+unit+values | 0.58 | [0.38, 0.43, 0.48, 0.52, 0.57, 0.61, 0.67, 0.74, 0.84] |  | H[2853] |  |  |  | Serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
-| 2216 | se-amyl | u/l | u/l | 1785 | 667 | 87% | name+unit+values | 0.78 | [8, 15, 24, 42, 80, 197, 551, 1620, 8901] |  | N[23] |  | Se-Amylaasi |  | Secretion |  | Amylase [Enzymatic activity/volume] in Body fluid |
-| 2217 | u-alb-0 |  |  | 992 | 423 | 100% | name | 100 |  |  | A[100] | POS 10%, NEG 90% |  |  | Urine |  | Albumin [Presence] in Urine |
-| 2218 | u-alb/kre | mg/mmol | mg/mmol | 2590 | 1380 | 50% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.8, 1.2, 2, 4, 8.9, 29.1] | AF[0,3] AM[,3] | N[261];A[906];L[10] |  |  |  | Urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2219 | u-alb/kre |  |  | 2487 | 1352 | 48% | name | 96.82 |  | AF[,3] AM[,3] | N[131];A[29] | BELOW 78% |  |  | Urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2220 | u-alb/krea | mg/mmol | mg/mmol | 879 | 488 | 51% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.7, 1.1, 1.9, 2.8, 5.6, 14.8] | AM[0,2.5] | N[16];A[265] |  |  |  | Urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2221 | u-alb/krea |  |  | 812 | 522 | 47% | name | 100 |  | AF[0,3.5] AM[0,2.5] | N[21] | BELOW 27% |  |  | Urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2222 | u-albkrea | mg/mmol | mg/mmol | 10666 | 5842 | 41% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.7, 1, 1.3, 1.8, 3, 9.1] | AF[,3.5] AM[,2.5] MF[,3.5] MM[,2.5] | N[89];A[1759];H[349] |  |  |  | Urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2223 | u-albkrea |  |  | 15520 | 7699 | 59% | name+values | 73.85 | [0.4, 0.7, 1.1, 2, 3.5, 5, 7.9, 14.5, 37.6] | AF[,3.5] AM[,2.5] | N[290];A[1698];H[628] | BELOW 55% |  |  | Urine |  | Albumin/Creatinine [Mass/moles] in Urine |
-| 2224 | u-alvhu4a |  |  | 760 | 672 | 100% | name | 100 |  |  |  | NEG 74% |  |  | Urine |  | Drugs of abuse [Presence] in Urine by Screen method |
-| 2225 | u-alvhu5b |  |  | 912 | 833 | 100% | name | 100 |  |  |  | NEG 58% |  |  | Urine |  | Drugs of abuse [Presence] in Urine by Screen method |
-| 2226 | u-alvhu6a |  |  | 1275 | 1199 | 100% | name | 100 |  |  | N[7] | POS <1%, NEG 45% |  |  | Urine |  | Drugs of abuse [Presence] in Urine by Screen method |
-| 2227 | u-amyl | u/l | u/l | 2813 | 2261 | 94% | name+unit+values | 0.04 | [40, 61, 85, 111, 143, 184, 245, 330, 543] | AF[17,580] AM[17,580] | N[121];A[105];L[40];H[128];HH[34] |  | U -Amylaasi |  | Urine |  | Amylase [Enzymatic activity/volume] in Urine |
+| 2177 | (pikacrp) |  |  | 853 | 521 | 98% | name+values | 54.04 | [13, 17, 22, 26, 31, 38, 47, 64, 88] |  |  | ABOVE <1%, BELOW 51% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2178 | (pikahb) |  |  | 112 | 95 | 91% | name+values | 0.89 | [99, 115, 120, 126, 128, 132, 135, 141, 148] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2179 | b-pikacrp | mg/l | mg/l | 2727 | 1102 | 69% | name+unit+values | 0 | [6, 8, 11, 16, 22, 30, 43, 61, 94] | AF[0,8] AM[0,8] MF[0,8] | N[584];H[2143] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 2180 | b-pikacrp |  |  | 1239 | 737 | 31% | name | 100 |  | AF[0,8] AM[0,8] | N[1207] | BELOW 97% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 2181 | pika-crp | mg/l | mg/l | 4919 | 2231 | 64% | name+unit+values | 0 | [6, 8, 11, 16, 22, 31, 44, 63, 95] | AF[0,10] AM[0,10] MF[0,10] | N[378];A[145];H[1038] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2182 | pika-crp |  |  | 2772 | 1618 | 36% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] | N[610];H[15] | ABOVE 2%, BELOW 95% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2183 | pika-crp-o | mg/l | mg/l | 1103 | 473 | 61% | name+unit+values | 0 | [6, 8, 11, 16, 23, 31, 49, 72, 107] | AF[,8] AM[,8] | H[857] |  |  |  |  | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2184 | pika-crp-o |  |  | 709 | 466 | 39% | name+values | 86.18 | [5, 8.7, 12, 17, 24, 28, 42, 59, 103] | AF[,8] AM[,8] | N[557];A[23];H[21] | ABOVE 2%, BELOW 84% |  |  |  | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2185 | pika-ekg |  |  | 954 | 652 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
+| 2186 | pika-ghb-a,pika-ghb-a1c | % | % | 216 | 64 | 100% | name+unit+values | 0 | [5.7, 6, 6.3, 6.6, 6.9, 7.2, 7.7, 8.5, 9.8] | AF[4,6] AM[4,6] | N[46];H[170] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 2187 | pika-ghb-a,pika-hba1c | mmol/mol | mmol/mol | 216 | 64 | 100% | name+unit+values | 0 | [39, 42, 46, 49, 52, 55, 61, 69, 84] | AF[20,42] AM[20,42] | H[171] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 2188 | pika-ghb-a1c,pika-ghb-a1c | % | % | 309 | 79 | 100% | name+unit+values | 0 | [5.9, 6.2, 6.4, 6.7, 7, 7.3, 7.7, 8.3, 9.3] | AF[4,6] AM[4,6] | N[41];H[268] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 2189 | pika-ghb-a1c,pika-hba1c | mmol/mol | mmol/mol | 305 | 79 | 100% | name+unit+values | 0 | [41, 44, 46, 49, 53, 56, 61, 67, 78] | AF[20,42] AM[20,42] | H[264] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 2190 | pika-gluk | mmol/l | mmol/l | 1899 | 740 | 97% | name+unit+values | 0 | [5.3, 5.8, 6.2, 6.7, 7.3, 8.2, 9.2, 10.8, 13.8] |  | N[26] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2191 | pika-hb | g/l | g/l | 1101 | 710 | 88% | name+unit+values | 0 | [99, 112, 119, 126, 130, 134, 139, 144, 152] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2192 | pika-hb |  |  | 150 | 91 | 12% | name+values | 2.67 | [91, 101, 112, 115, 121, 129, 133, 139, 147] |  | A[20] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2193 | pika-hba1c | % | % | 125 | 72 | 25% | name+unit+values | 0 | [5.9, 6.2, 6.6, 7.1, 7.5, 7.8, 8.1, 8.5, 9.3] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 2194 | pika-hba1c |  |  | 335 | 177 | 67% | name+values | 67.16 | [38, 43, 49, 53, 56, 59, 65, 69, 77] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 2195 | pika-inr |  |  | 4491 | 162 | 100% | name+values | 0.38 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.3] | AF[2,3] AM[1.4,3] | N[196];L[23];H[16] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 2196 | pika-k | mmol/l | mmol/l | 147 | 91 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.8, 3.9, 4, 4.1, 4.3, 4.4, 4.8] |  |  |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
+| 2197 | pika-krea | umol/l | umol/l | 144 | 91 | 100% | name+unit+values | 0 | [49, 61, 67, 76, 85, 93, 111, 128, 183] |  |  |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 2198 | pika-leuk |  |  | 109 | 72 | 100% | name+values | 0 | [4.2, 5.2, 6, 6.6, 7, 8.6, 9.8, 11.6, 14.8] |  |  |  |  |  |  |  | Leukocytes [#/volume] in Blood |
+| 2199 | pika-na | mmol/l | mmol/l | 145 | 90 | 100% | name+unit+values | 0 | [131, 135, 137, 138, 139, 140, 141, 142, 144] |  |  |  |  |  |  | Native preparation | Sodium [Moles/volume] in Serum or Plasma |
+| 2200 | pika-tnt |  |  | 190 | 129 | 100% | name | 84.21 |  | AF[0,0.03] AM[0,0.03] |  | NEG 4%, BELOW 78% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 2201 | pika-tropt |  |  | 1014 | 644 | 100% | name | 92.6 |  |  |  | BELOW 88% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 2202 | pika-virtsaliuska,u-gluk-o |  |  | 169 | 109 | 100% | name | 100 |  |  |  | POS 4%, NEG 51% |  |  |  | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine by Test strip |
+| 2203 | pika-virtsaliuska,u-hb-o |  |  | 169 | 109 | 100% | name | 68.64 |  |  |  | POS 36%, NEG 25% |  |  |  | Qualitative test (also semi-quantitative) | Hemoglobin [Presence] in Urine by Test strip |
+| 2204 | pika-virtsaliuska,u-keto-o |  |  | 169 | 109 | 100% | name | 91.12 |  |  |  | POS 11%, NEG 48% |  |  |  | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine by Test strip |
+| 2205 | pika-virtsaliuska,u-leuk-o |  |  | 167 | 109 | 100% | name | 67.66 |  |  |  | POS 40%, NEG 34% |  |  |  | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine by Test strip |
+| 2206 | pika-virtsaliuska,u-nitr-o |  |  | 167 | 109 | 100% | name | 100 |  |  |  | POS 10%, NEG 48% |  |  |  | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine by Test strip |
+| 2207 | pika-virtsaliuska,u-ph |  |  | 168 | 109 | 100% | name+values | 0 | [5, 5.5, 6, 6, 6, 6.5, 6.5, 7, 7.5] |  |  |  |  |  |  |  | pH of Urine by Test strip |
+| 2208 | pika-virtsaliuska,u-prot-o |  |  | 167 | 109 | 100% | name | 77.84 |  |  |  | POS 29%, NEG 27% |  |  |  | Qualitative test (also semi-quantitative) | Protein [Presence] in Urine by Test strip |
+| 2209 | pika-virtsaliuska,u-suhti-o |  |  | 169 | 109 | 100% | name+values | 1.18 | [1.005, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Specific gravity of Urine by Test strip |
+| 2210 | pikacrp | mg/l | mg/l | 574 | 198 | 95% | name+unit+values | 0 | [8, 8, 8, 8, 8, 8, 8, 14, 28] | AF[0,9] AM[0,9] | N[480];A[94] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2211 | pikagluk |  |  | 503 | 289 | 100% | name+values | 0.2 | [5.1, 5.4, 5.8, 6, 6.4, 6.9, 7.6, 8.4, 10.7] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2212 | pikahb |  |  | 1111 | 621 | 100% | name+values | 0.09 | [111, 119, 124, 128, 133, 137, 141, 147, 154] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2213 | pikainr |  |  | 1043 | 166 | 100% | name+values | 2.01 | [1.5, 1.8, 1.9, 2.1, 2.2, 2.4, 2.7, 2.9, 3.4] | AF[3.5,5.5] | L[21] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 2214 | pikatnt |  |  | 300 | 236 | 100% | name | 94.67 |  |  |  | BELOW 91% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 2215 | pikau-sti,u-eryt-o |  |  | 447 | 329 | 100% | name+values | 1.12 | [0, 0, 0, 0, 0, 1, 1, 2, 3] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Erythrocytes [Presence] in Urine by Test strip |
+| 2216 | pikau-sti,u-gluk-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine by Test strip |
+| 2217 | pikau-sti,u-keto-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine by Test strip |
+| 2218 | pikau-sti,u-leuk-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine by Test strip |
+| 2219 | pikau-sti,u-nitr-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine by Test strip |
+| 2220 | pikau-sti,u-ph |  |  | 448 | 330 | 100% | name+values | 1.34 | [5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7, 7] |  |  |  |  |  |  |  | pH of Urine by Test strip |
+| 2221 | pikau-sti,u-prot-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Protein [Presence] in Urine by Test strip |
+| 2222 | pikau-stix,u-eryt-o |  |  | 1496 | 948 | 100% | name+values | 0.53 | [0, 0, 0, 0, 1, 1, 1, 2, 3] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Erythrocytes [Presence] in Urine by Test strip |
+| 2223 | pikau-stix,u-gluk-o |  |  | 1503 | 952 | 100% | name+values | 0.53 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine by Test strip |
+| 2224 | pikau-stix,u-keto-o |  |  | 1500 | 949 | 100% | name+values | 0.6 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine by Test strip |
+| 2225 | pikau-stix,u-leuk-o |  |  | 1482 | 940 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine by Test strip |
+| 2226 | pikau-stix,u-nitr-o |  |  | 1486 | 942 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine by Test strip |
+| 2227 | pikau-stix,u-ph |  |  | 1494 | 946 | 100% | name+values | 0.74 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  |  |  | pH of Urine by Test strip |
+| 2228 | pikau-stix,u-prot-o |  |  | 1490 | 945 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Protein [Presence] in Urine by Test strip |
 

@@ -1,391 +1,467 @@
 {
   "rows": [
     {
-      "row_id": 5593,
-      "omop_concept_id": "3000060",
-      "omop_concept_name": "B lymphocytes [#/volume] in Blood",
-      "reasoning": "B lymphocytes bcs b-lymfosyytit ; [#/volume] bcs UNIT e6/l and deciles 0-399 ; in Blood bcs b- prefix",
+      "row_id": 5832,
+      "omop_concept_id": "3030960",
+      "omop_concept_name": "Fetal nuchal translucency measured by US",
+      "reasoning": "Fetal nuchal translucency bcs nt (niskaturvotus) and values 0.8-1.8 mm ; [Length] bcs unit mm and values 0.8-1.8 ; in Fetus bcs nt is fetal screening ; by US bcs nuchal translucency is an ultrasound measurement",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5594,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs ly and LongName Lymfosyytit ; /Leukocytes bcs UNIT % and reference ranges 20-45 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5833,
+      "omop_concept_id": "3030960",
+      "omop_concept_name": "Fetal nuchal translucency measured by US",
+      "reasoning": "Fetal nuchal translucency bcs nt (niskaturvotus) ; no unit or values in row ; in Fetus bcs nt is fetal screening ; by US bcs nuchal translucency is an ultrasound measurement",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5834,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs be in ab-be-vt and values -4.7 to 3.7 ; [Moles/volume] bcs values -4.7 to 3.7 fit mmol/L ; in Arterial blood bcs ab- prefix ; by calculation bcs standard LOINC BE concept",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5595,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs ly and LongName Lymfosyytit ; [#/volume] bcs UNIT e9/l and reference ranges 1.3-3.6 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5835,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs hb02sat in ab-hb02sat and values 90-99.7% ; [%] bcs unit % ; in Arterial blood bcs ab- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869607",
+          "reason": "Pure mass fraction variant in arterial blood, though 3016502 is standard"
+        }
+      ]
+    },
+    {
+      "row_id": 5836,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2sat in ab-o2sat and ref range 95-98.5 ; [%] bcs unit % and values 92.2-99.7 ; in Arterial blood bcs ab- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5596,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs ly and LongName Lymfosyytit ; [#/volume] bcs reference ranges 1.2-3.5 despite missing UNIT and values ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5837,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2sat in ab-o2sat and ref range 95-98.5 ; [%] bcs values 79.8-97.6 and ref range 95-98.5 ; in Arterial blood bcs ab- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5597,
-      "omop_concept_id": "3028167",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs lycd4 and LongName Lymfosyytti CD4-alaluokka ; [#/volume] bcs b- prefix convention in Finnish coding rather than Ly- percentage prefix despite missing UNIT and values ; in Blood bcs b- prefix",
+      "row_id": 5838,
+      "omop_concept_id": "3027946",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "reasoning": "Carbon dioxide bcs pco2 in ab-pco2-vt ; [Partial pressure] bcs values 3.63-6.42 fit kPa ; in Arterial blood bcs ab- prefix ; no method stated (-vt is POC)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5839,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs ph in ab-ph-vt and values 7.356-7.502 ; [pH] bcs values 7.356-7.502 ; in Arterial blood bcs ab- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5840,
+      "omop_concept_id": "3027801",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
+      "reasoning": "Oxygen bcs po2 in ab-po2-vt ; [Partial pressure] bcs values 6.37-13.91 fit kPa ; in Arterial blood bcs ab- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5841,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs t in ab-t and values 36.2-37.9 ; [Temperature] bcs unit °c ; in Arterial blood bcs ab- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5842,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs cl in b-cl-vt and ref range 99-111 ; [Moles/volume] bcs unit mmol/l and values 98-112 ; in Blood bcs b- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5843,
+      "omop_concept_id": "3015586",
+      "omop_concept_name": "Segmented neutrophils [#/volume] in Blood",
+      "reasoning": "Segmented neutrophils bcs lt (liuskatumaiset) in b-lt and values 1.93-6.61 ; [#/volume] bcs unit e9/l ; in Blood bcs b- prefix ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3014037",
-          "reason": "Missing UNIT, values, and reference ranges leave open whether local b-lycd4 reported percentage of lymphocytes instead of absolute count"
+          "omop_concept_id": "3017732",
+          "reason": "If lt represented total neutrophils rather than specifically segmented neutrophils (liuskatumaiset)"
         }
       ]
     },
     {
-      "row_id": 5598,
-      "omop_concept_id": "21493690",
-      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood",
-      "reasoning": "Lymphocyte T-cell and B-cell and Natural killer subsets panel bcs b-lydiff and LongName B -Lymfosyytit, erittely (Finnish lymphocyte subsetting panel) ; in Blood bcs b- prefix",
+      "row_id": 5844,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs o2sat in cb-o2sat ; [%] bcs unit % and values 85-97 ; in Capillary blood bcs cb- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5845,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat in cbhbo2satp and ref range 95-98 ; [%] bcs unit % and values 78-95 ; in Capillary blood bcs cb prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869606",
+          "reason": "Pure mass fraction variant in capillary blood if hbo2sat distinguishes oxyhemoglobin fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 5846,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code f-kystat denotes protozoan/parasite cysts in feces, but the candidate list contains no general protozoa cysts or cysts in stool concept (only Giardia lamblia cysts, which is too narrow)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5847,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat (transferrin iron saturation) in fp-tffesat ; [Mass Fraction] bcs unit % and values 11-45 (plain concept used as no fasting candidate exists) ; in Serum or Plasma bcs fp- prefix (fasting plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction variant, since Finnish laboratories compute transferrin saturation from micromolar Fe and transferrin/TIBC"
+        }
+      ]
+    },
+    {
+      "row_id": 5848,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs nlt (neutrofiilit, liuskatumaiset) and l- prefix with ref range 41-81 ; [%] bcs unit % and values 22-83 ; in Blood bcs l- differential is reported in blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5849,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs nst (neutrofiilit, sauvatumaistet) and l- prefix with ref range 0-5 ; [%] bcs unit % and values 0-5 ; in Blood bcs l- differential is reported in blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5850,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs nst (neutrofiilit, sauvatumaistet) and l- prefix ; [%] bcs ref range 0-6 ; in Blood bcs l- differential is reported in blood ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5851,
+      "omop_concept_id": "3018465",
+      "omop_concept_name": "Oxygen saturation in Mixed venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and analyte_meaning Happikyllästeisyys (hemoglobiini) ; [%] bcs unit % ; in Mixed venous blood bcs mb- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032663",
+          "reason": "Fractional oxyhemoglobin in mixed venous blood if hbo2sat specifically measures FO2Hb"
+        }
+      ]
+    },
+    {
+      "row_id": 5852,
+      "omop_concept_id": "3018465",
+      "omop_concept_name": "Oxygen saturation in Mixed venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and analyte_meaning Happikyllästeisyys (hemoglobiini) ; no unit or values in row ; in Mixed venous blood bcs mb- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032663",
+          "reason": "Fractional oxyhemoglobin in mixed venous blood if hbo2sat specifically measures FO2Hb"
+        }
+      ]
+    },
+    {
+      "row_id": 5853,
+      "omop_concept_id": "3018465",
+      "omop_concept_name": "Oxygen saturation in Mixed venous blood",
+      "reasoning": "Oxygen saturation bcs o2sat in mb-o2sat ; [%] bcs unit % and values 54-78.1 ; in Mixed venous blood bcs mb- prefix and values 54-78.1 ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5854,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs nlt (neutrofiilit, liuskatumaiset) and ref range 41-81 ; [%] bcs unit % and values 21-80 ; in Blood bcs routine leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5855,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs nst (neutrofiilit, sauvatumaistet) and ref range 0-5 ; [%] bcs unit % and values 0-5 ; in Blood bcs routine leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5856,
+      "omop_concept_id": "3005629",
+      "omop_concept_name": "Inhaled oxygen flow rate",
+      "reasoning": "Inhaled oxygen flow rate bcs o2-virt (happivirtaus) and values 0-8 fitting L/min ; no unit in row ; no specimen stated (patient-level gas flow) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5857,
+      "omop_concept_id": "3006096",
+      "omop_concept_name": "Cobalamin (Vitamin B12).unsaturated Binding Capacity [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12).unsaturated Binding Capacity bcs b12-bc and suffix_meaning Binding capacity ; [Moles/volume] bcs unit pmol/l ; in Serum or Plasma bcs p- prefix ; no method stated",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "4293725",
-          "reason": "Generic SNOMED Lymphocyte subsets concept does not assume T/B/NK scope, though it is non-LOINC and lacks Blood specimen"
+          "omop_concept_id": "4148855",
+          "reason": "SNOMED general Vitamin B12 binding capacity measurement without the unsaturated qualifier"
         },
         {
-          "omop_concept_id": "40768448",
-          "reason": "Could be limited to CD4 and CD8 T-cell subsets if local lab used b-lydiff narrowly"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "The generic LOINC Lymphocyte subsets panel - Blood concept matching loinc_name_guess was not in the candidate list"
+          "omop_concept_id": "43054903",
+          "reason": "Values 48-119 pmol/l are unusually low for UBBC and closely match holotranscobalamin (active B12)"
         }
       ]
     },
     {
-      "row_id": 5599,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs UNIT % and reference range AF[20,45] (lower deciles 0.276-0.433 reflect some labs reporting as decimal fraction) ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5858,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat and ref range 12-61 / 14-59 ; [Mass Fraction] bcs unit % and values 9-40 ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction variant, as Finnish transferrin saturation is calculated from micromolar concentrations"
+        }
+      ]
+    },
+    {
+      "row_id": 5859,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat ; no unit or values in row ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5860,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs plt and ref range 150-360 ; [#/volume] bcs unit e9/l and values 172-350 ; in Blood bcs routine blood count (no specimen prefix in code) ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5600,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs UNIT e9/l and reference ranges 1.2-3.5 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5861,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-aiv-pet denotes brain PET imaging (aivot = brain), and the candidate list contains no PET imaging concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5862,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-fdg-pet denotes 18F-FDG PET imaging, and the candidate list contains no PET imaging concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5863,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-fdgvpet denotes whole-body 18F-FDG PET imaging (vartalo = body), and the candidate list contains no PET imaging concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5864,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-som-pet denotes somatostatin receptor PET imaging, and the candidate list contains no PET imaging concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5865,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-syd-pet denotes cardiac PET imaging (sydän = heart), and the candidate list contains no PET imaging concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5866,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-akt (active B12) and ref range >50 ; [Moles/volume] bcs unit pmol/l and values 63-210 ; in Serum bcs s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5601,
-      "omop_concept_id": "3004327",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Automated count",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs UNIT e9/l and reference ranges 1.3-3.6 ; in Blood bcs b- prefix ; by Automated count bcs 3-osa (3-part automated hematology analyzer differential)",
+      "row_id": 5867,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-akt (active B12) ; [Moles/volume] bcs ref range >50 fits pmol/l ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5868,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12t-c2 (Finnish S-B12-TC2, TC2-bound B12) and values 56.6-134.5 ; [Moles/volume] bcs unit pmol/l ; in Serum bcs s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5602,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs abs suffix, UNIT e9/l, and reference ranges 1.3-3.6 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5869,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12t-c2 (Finnish S-B12-TC2) ; [Moles/volume] bcs ABOVE 100% censored numeric upper limit ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5870,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs b12vit in s-b12vit ; [Moles/volume] bcs unit pmol/l and values 201-877 ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5603,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs suhde (ratio), UNIT %, and reference ranges 20-45 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5871,
+      "omop_concept_id": "3030960",
+      "omop_concept_name": "Fetal nuchal translucency measured by US",
+      "reasoning": "Fetal nuchal translucency bcs nt (niskaturvotus, bundled under s- prenatal serum screening) ; [Length] bcs unit mm and values 1-1.9 ; in Fetus bcs nt is fetal screening (s- prefix is bundle artifact) ; by US bcs nuchal translucency is an ultrasound measurement",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5604,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monos and LongName Monosyytit ; /Leukocytes bcs UNIT % and reference ranges 1-11 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5872,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat ; [Mass Fraction] bcs unit % and values 7.7-37.1 ; in Serum or Plasma bcs routine chemistry (no specimen stated in code) ; no method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction variant, as Finnish transferrin saturation is calculated from micromolar concentrations"
+        }
+      ]
+    },
+    {
+      "row_id": 5873,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat ; no unit or values in row ; in Serum or Plasma bcs routine chemistry (no specimen stated in code) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5874,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transf-sat and ref range 15-50 ; [Mass Fraction] bcs unit % and values 9-37 ; in Serum or Plasma bcs routine chemistry (no specimen stated in code) ; no method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction variant, as Finnish transferrin saturation is calculated from micromolar concentrations"
+        }
+      ]
+    },
+    {
+      "row_id": 5875,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in vb-be-vt ; [Moles/volume] bcs unit mmol/l and values -2 to 5 ; in Venous blood bcs vb- prefix ; by calculation bcs standard LOINC BE concept",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5605,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monos and LongName Monosyytit ; [#/volume] bcs UNIT e9/l and reference ranges 0.2-0.8 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5876,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in vb-be-vt ; [Moles/volume] bcs values -3.3 to 3.2 fit mmol/L ; in Venous blood bcs vb- prefix ; by calculation bcs standard LOINC BE concept",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5606,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monos and LongName Monosyytit ; [#/volume] bcs reference ranges 0.2-0.8 despite missing UNIT and values ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5877,
+      "omop_concept_id": "3035285",
+      "omop_concept_name": "Chloride [Moles/volume] in Venous blood",
+      "reasoning": "Chloride bcs cl in vb-cl-vt ; [Moles/volume] bcs values 98-108 fit mmol/L ; in Venous blood bcs vb- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5607,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs UNIT e9/l and reference ranges 0.2-0.8 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5878,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs o2sat in vb-o2sat and ref range 65-80 ; [%] bcs unit % and values 39.5-94.5 ; in Venous blood bcs vb- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5608,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs reference ranges 0.2-0.8 despite missing UNIT and values ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5879,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs o2sat in vb-o2sat and ref range 65-80 ; [%] bcs values 35.7-91 and ref range 65-80 ; in Venous blood bcs vb- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5609,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs suhde (ratio), UNIT %, and reference ranges 1-11 ; in Blood bcs b- prefix ; no method stated in code",
+      "row_id": 5880,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 in vb-pco2-vt ; [Partial pressure] bcs unit kpa and values 4.29-6.61 ; in Venous blood bcs vb- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5610,
-      "omop_concept_id": "3028167",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 ; [#/volume] bcs UNIT e6/l, deciles 168-1243, and reference ranges 404-1612 ; in Blood bcs b- prefix",
+      "row_id": 5881,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 in vb-pco2-vt ; [Partial pressure] bcs values 4.42-7.17 (90th decile 24) fit kPa ; in Venous blood bcs vb- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5611,
-      "omop_concept_id": "3028167",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 ; [#/volume] bcs UNIT e9/l, deciles 0.168-1.306, and reference ranges 0.4-1.61 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5612,
-      "omop_concept_id": "3001405",
-      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood",
-      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs t-cd8 ; [#/volume] bcs UNIT e6/l, deciles 142-1174, and reference ranges 220-1129 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5613,
-      "omop_concept_id": "3001405",
-      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood",
-      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs t-cd8 ; [#/volume] bcs UNIT e9/l and deciles 0.15-1.14 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5614,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs ly ; /Leukocytes bcs l- prefix, UNIT %, and reference ranges 18-52 ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5615,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs ly ; [#/volume] bcs UNIT e9/l, deciles 1.1-2.9, and reference ranges 1.2-3.5 overriding l- prefix ; in Blood bcs routine blood count ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5616,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs ly ; /Leukocytes bcs l- prefix and reference ranges 18-52 despite missing UNIT and values ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5617,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs l- prefix, UNIT %, and reference ranges 20-45 ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5618,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytti ; /Leukocytes bcs l- prefix, UNIT %, and reference ranges 23-53 ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5619,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monos ; /Leukocytes bcs l- prefix, UNIT %, and reference ranges 3-11 ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5620,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monos ; [#/volume] bcs UNIT e9/l, deciles 0.33-0.87, and reference ranges 0.2-0.8 overriding l- prefix ; in Blood bcs routine blood count ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5621,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monos ; /Leukocytes bcs l- prefix and reference ranges 4-12 despite missing UNIT and values ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5622,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs l- prefix, UNIT %, and reference ranges 1-11 ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5623,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monosyytti ; /Leukocytes bcs l- prefix, UNIT %, and reference ranges 3-11 ; in Blood bcs routine leukocyte differential ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5624,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs ly ; /Leukocytes bcs UNIT % and reference ranges 20-45 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5625,
-      "omop_concept_id": "3014037",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 and LongName T-auttajasolujen osuus ; /cells bcs ly- prefix, UNIT %, and reference ranges 33-58 ; in Blood bcs standard blood lymphocyte subsetting",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5626,
-      "omop_concept_id": "3014037",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 and LongName T-auttajasolujen osuus ; /cells bcs ly- prefix and reference ranges 33-58 despite missing UNIT and values ; in Blood bcs standard blood lymphocyte subsetting",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5627,
-      "omop_concept_id": "3007449",
-      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells/cells in Blood",
-      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs t-cd8 and LongName T-estäjäsolujen osuus ; /cells bcs ly- prefix, UNIT %, and reference ranges 13-39 ; in Blood bcs standard blood lymphocyte subsetting",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5628,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs UNIT % and reference ranges 23-53 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5629,
-      "omop_concept_id": "3037511",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs UNIT % and reference ranges 20-45 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; by Automated count bcs 3-osa (3-part automated differential)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5630,
-      "omop_concept_id": "3037511",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs UNIT % and reference ranges 20-45 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; by Automated count bcs 5-osa (5-part automated differential)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5631,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs osuus (proportion), UNIT %, and reference ranges 20-45 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5632,
-      "omop_concept_id": "3002030",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs osuus (proportion), UNIT %, and reference ranges 20-45 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5633,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monos ; /Leukocytes bcs UNIT % and reference ranges 2-10 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5634,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs UNIT % and reference ranges 3-11 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5635,
-      "omop_concept_id": "3011948",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs UNIT % and reference ranges 2-10 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; by Automated count bcs 5-osa (5-part automated differential)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5636,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs osuus (proportion), UNIT %, and reference ranges 1-11 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5637,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs osuus (proportion), UNIT %, and reference ranges 2-12 ; in Blood bcs routine CBC differential reference ranges despite no specimen prefix in code ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5638,
-      "omop_concept_id": "3003329",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Synovial fluid",
-      "reasoning": "Lymphocytes bcs ly and LongName Sy-Lymfosyytit ; /Leukocytes bcs UNIT % and deciles 2-75 ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "row_id": 5882,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs ph in vb-ph-vt ; [pH] bcs values 7.345-7.457 ; in Venous blood bcs vb- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "All 46 rows in group 128 could be mapped, covering blood and synovial-fluid lymphocytes, monocytes, B-cells, and CD4/CD8 T-cell subsets. Two notable data phenomena appeared: first, `l-ly` (`5615`) and `l-monos` (`5620`) carry a `Leukocyte` denominator prefix (`L-`) yet were reported in `e9/l` with `[#/volume]` reference ranges, so unit and value evidence properly overrode the prefix; second, `b-lymfosyytit` in `%` (`5599`) shows mixed fraction (`0.276-0.433`) and percentage (`27-40`) reporting under the `%` unit. The main candidate-list gap is for `b-lydiff` (`5598`): the plain `Lymphocyte subsets panel - Blood` LOINC concept was absent, leaving only more specific panels such as `Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood` (`21493690`)."
+  "reflection": "Of the 51 rows in group 128, 45 could be mapped cleanly (mostly arterial/venous/capillary/mixed-venous blood gas parameters, blood count components, transferrin iron saturation, cobalamin/holotranscobalamin, and fetal nuchal translucency). Six rows could not be mapped because the candidate list lacked the required concepts: the five PET imaging codes (`pt-aiv-pet`, `pt-fdg-pet`, `pt-fdgvpet`, `pt-som-pet`, `pt-syd-pet`) had no PET concepts retrieved (falling back to ultrasound/heart concepts instead), and `f-kystat` (protozoan/parasite cysts in stool) had only `Giardia lamblia cysts` rather than a general protozoa cysts concept. Two nuances in this group worth noting: `s-nt` carries an `s-` prefix from first-trimester serum screening bundles despite actually being an ultrasound nuchal translucency measurement in `mm`, and `p-b12-bc` has `pmol/l` values (48-119) that are much lower than typical unsaturated B12 binding capacity and closer to holotranscobalamin, making it a low-certainty mapping requiring review."
 }

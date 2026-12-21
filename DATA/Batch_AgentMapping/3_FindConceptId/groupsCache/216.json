@@ -1,0 +1,377 @@
+{
+  "rows": [
+    {
+      "row_id": 9611,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs verikaasupaketti means blood gas panel ; in Arterial blood bcs ab- prefix means arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9612,
+      "omop_concept_id": "40758528",
+      "omop_concept_name": "Diabetes tracking panel",
+      "reasoning": "Diabetes panel bcs diabetespaketti means diabetes test panel ; no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4064918",
+          "reason": "SNOMED Diabetes mellitus screening could fit if the package is ordered for screening rather than tracking, though local panel contents are unspecified."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Local diabetespaketti bundle constituents vary across laboratories and may not match a single LOINC panel."
+        }
+      ]
+    },
+    {
+      "row_id": 9613,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs kol-paketti denotes a cholesterol/lipid panel ; in Serum or Plasma bcs fp- prefix means fasting plasma (no fasting lipid panel in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Higher record count, but specifies direct LDL which is not stated in fp-kol-paketti."
+        },
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Higher record count, but specifies 1996 panel version which is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9614,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local occupational health basic checkup bundle (fs-työterveyshuollonperuspaketti) with unspecified constituent analytes and no matching occupational health panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9615,
+      "omop_concept_id": "3026893",
+      "omop_concept_name": "Collection duration of Specimen",
+      "reasoning": "Collection duration bcs keräyksenkesto means duration of collection ; [Time] bcs UNIT is min and value_deciles 406-621 fit minutes ; of Specimen bcs no specimen is stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "Collection duration of Urine has much higher record_count (1,005,460) and 406-621 min (~7-10 h) is typical for timed overnight urine collections, though urine is not stated in keräyksenkesto."
+        }
+      ]
+    },
+    {
+      "row_id": 9616,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local comprehensive male checkup bundle (laajatutkimuspaketti,mies) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9617,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local comprehensive female checkup bundle (laajatutkimuspaketti,nainen) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9618,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs lipidipaketti literally means lipid panel ; in Serum or Plasma bcs no specimen stated in the code and routine lipid panels use serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Used by more records, but adds direct LDL qualifier not stated in lipidipaketti."
+        },
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Used by more records, but adds 1996 qualifier not stated in lipidipaketti."
+        }
+      ]
+    },
+    {
+      "row_id": 9619,
+      "omop_concept_id": "3013094",
+      "omop_concept_name": "Hepatic function 2000 panel - Serum or Plasma",
+      "reasoning": "Hepatic function panel bcs maksapaketti means liver panel ; in Serum or Plasma bcs no specimen stated in the code and liver chemistry uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098135",
+          "reason": "SNOMED Hepatic function panel avoids specifying 2000 panel version or specimen, which are not stated in maksapaketti."
+        },
+        {
+          "omop_concept_id": "3026863",
+          "reason": "Older 1996 LOINC hepatic function panel variant."
+        }
+      ]
+    },
+    {
+      "row_id": 9620,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mbo-paketti stands for metabolic syndrome (metabolinen oireyhtymä) panel; constituent analytes are unspecified and no metabolic syndrome panel is present in the candidate list (Comprehensive metabolic 2000 panel lacks lipids).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9621,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local metabolism/metabolic checkup bundle (metaboliapaketti) with unspecified constituent analytes; ambiguous between US Comprehensive metabolic panel and Finnish metabolic syndrome/lipid-glucose panels.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9622,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local men's health checkup bundle (miehenterveyspaketti) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9623,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local women's health customer bundle (naisenterveysasiakaspaketti) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9624,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local comprehensive women's health checkup bundle (naistenterveystarkastuspaketti,laaja) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9625,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local maternity/child health clinic bundle (neuvolapaketti1) with unspecified constituent analytes and no matching prenatal panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9626,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs vwf-aktt means vWF activity ; actual/normal bcs UNIT is % and value_deciles 37-218 fit percent normal activity ; in Platelet poor plasma bcs p- prefix means plasma ; by Immunoassay bcs only general vWF activity candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469953",
+          "reason": "von Willebrand factor activity.ristocetin cofactor (GPIbR) by Turbidimetry could apply if the assay uses GPIbR turbidimetry rather than immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 9627,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs alat in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT is u/l and value_deciles 16-54 fit U/L ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry ALAT uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236949",
+          "reason": "Includes Blood as well as Serum or Plasma, since the specimen is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9628,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and value_deciles 5-6.8 fit mmol/L ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry glucose uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Includes Blood as well as Serum or Plasma, since the specimen is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9629,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs gt in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT is u/l and value_deciles 14-63 fit U/L ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry GGT uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9630,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs hdl-kol in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and value_deciles 1.06-2.29 fit mmol/L ; in Serum or Plasma bcs no specimen stated in the code and routine lipid testing uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9631,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and value_deciles 4.4-7.2 fit mmol/L ; in Serum or Plasma bcs no specimen stated in the code and routine lipid testing uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015548",
+          "reason": "Cholesterol [Moles/volume] in Specimen avoids assuming Serum or Plasma since no specimen is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9632,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT is umol/l and value_deciles 66-100 fit umol/L ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry creatinine uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Includes Blood as well as Serum or Plasma, since the specimen is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9633,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs lowdensitylipoprot in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and value_deciles 2.2-4.8 fit mmol/L ; in Serum or Plasma bcs no specimen stated in the code and routine lipid testing uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038988",
+          "reason": "LDL cholesterol is often calculated (Friedewald), though calculation is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9634,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs trigly in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and value_deciles 0.58-2.42 fit mmol/L ; in Serum or Plasma bcs no specimen stated in the code and routine lipid testing uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012789",
+          "reason": "Triglyceride [Moles/volume] in Specimen avoids assuming Serum or Plasma since no specimen is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9635,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative/clinical health checkup code (pt-terveystarkastus, patient health examination) with no specific laboratory analyte or defined lab panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9636,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local rheumatology screening bundle (reumapaketti) with unspecified constituent analytes; candidate list only contains specialized panels (VectraDA, RF IgM+IgA, connective tissue IgG) that do not match a general Finnish arthritis panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9637,
+      "omop_concept_id": "1989156",
+      "omop_concept_name": "Adalimumab and Adalimumab Ab panel - Serum or Plasma by Immunoassay",
+      "reasoning": "Adalimumab and Adalimumab Ab panel bcs s-adalimumabi,paketti is a serum adalimumab therapeutic drug monitoring bundle ; in Serum or Plasma bcs s- prefix means serum ; by Immunoassay bcs only adalimumab panel candidate available",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9638,
+      "omop_concept_id": "1259853",
+      "omop_concept_name": "Infliximab and Infliximab Ab Panel - Serum or Plasma",
+      "reasoning": "Infliximab and Infliximab Ab Panel bcs s-infliksimabi,paketti is a serum infliximab therapeutic drug monitoring bundle ; in Serum or Plasma bcs s- prefix means serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9639,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local checkup bundle (tarkastuspaketti) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9640,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local numbered checkup bundle (tarkastuspaketti1) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9641,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local numbered checkup bundle (tarkastuspaketti3) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9642,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local numbered checkup bundle (tarkastuspaketti4) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9643,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local non-fasting health checkup bundle (terveystarkeipaastoa) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9644,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local occupational health bundle (tth-paketti) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9645,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local occupational health bundle (tth-pakettia) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9646,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local occupational health bundle (työterveyshuollonpaketti) with unspecified constituent analytes and no matching panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9647,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs verikaasupaketti means blood gas panel ; in Venous blood bcs vb- prefix means venous blood",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 216 Summary\n\n- **Mapped cleanly (17 rows):**\n  - Blood gas panels (`9611` `ab-verikaasupaketti`, `9647` `vb-verikaasupaketti`) matched arterial and venous gas panels with high certainty.\n  - All 8 individual components reported under `perusterveyspaketti*` (`9627`–`9634`: ALAT, glucose, GT, HDL, total cholesterol, creatinine, LDL, triglycerides) had units and value distributions matching standard SI concepts in `Serum or Plasma` (certainty `medium` because no specimen prefix is present in those local names).\n  - Specific named bundles (`9613` `fp-kol-paketti`, `9618` `lipidipaketti`, `9619` `maksapaketti`, `9612` `diabetespaketti`, `9637` `s-adalimumabi,paketti`, `9638` `s-infliksimabi,paketti`), plus `9626` `p-vwf-aktt` and `9615` `keräyksenkesto`, could be mapped to existing LOINC concepts.\n- **Unmapped local checkup/administrative bundles (20 rows):**\n  - Rows `9614`, `9616`, `9617`, `9622`–`9625`, `9635`, `9639`–`9646` are local clinic, occupational health (`tth`), maternity (`neuvolapaketti1`), or sex-specific checkup order bundles whose constituent analytes are completely unspecified; mapping them to a generic SNOMED `General health panel` or US metabolic panels would introduce false equivalence.\n  - `9620` (`mbo-paketti`), `9621` (`metaboliapaketti`), and `9636` (`reumapaketti`) represent Finnish clinical panels (metabolic syndrome, general metabolic package, general rheumatology panel) that have no corresponding LOINC panel in the candidates; the earlier pass's guess of `Comprehensive metabolic panel` for `mbo-paketti` (metabolic syndrome) would have dropped lipids entirely."
+}

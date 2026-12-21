@@ -1,0 +1,561 @@
+{
+  "rows": [
+    {
+      "row_id": 10561,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs TEST_NAME is -cdt ; [Mass/volume] bcs UNIT is mg/l and value_deciles 30.8-58.9 match mass concentration ; in Serum or Plasma bcs no specimen prefix in -cdt so standard Serum or Plasma assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10562,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs TEST_NAME is -cdt ; [Mass/volume] bcs UNIT is mg/l and value_deciles 31.3-77 match mass concentration ; in Serum or Plasma bcs no specimen prefix in -cdt so standard Serum or Plasma assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10563,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for the GGT-CDT (gamma-glutamyl transferase and carbohydrate-deficient transferrin) composite index.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10564,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs LongName Hygienianäyte, viljely is a hygiene screening culture ; in Specimen bcs no specimen prefix in -hygvi ; by Culture bcs -vi and viljely mean culture",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Hygiene culture could also report non-bacterial microorganisms (e.g., yeast), which Microorganism identified in Specimen by Culture would cover."
+        }
+      ]
+    },
+    {
+      "row_id": 10565,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs TEST_NAME is -transf ; [Mass/volume] bcs UNIT is g/l and value_deciles 2.02-3.29 ; in Serum or Plasma bcs no specimen prefix in -transf so standard Serum or Plasma assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10566,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs TEST_NAME is -transf ; [Mass/volume] bcs UNIT is empty but value_deciles 2.01-3.12 match g/l rather than umol/l ; in Serum or Plasma bcs no specimen prefix in -transf so standard Serum or Plasma assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10567,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for the GGT-CDT (gamma-glutamyl transferase and carbohydrate-deficient transferrin) composite index.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10568,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: TEST_NAME biopankkinäyte,veri,helsinginbiobankki is an administrative biobank blood sample collection code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10569,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: TEST_NAME biopankkinäyte,veri,helsinginbiobankki is an administrative biobank blood sample collection code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10570,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fP-Transferriini and TEST_NAME fp-transf ; [Mass/volume] bcs UNIT g/l, value_deciles 1.55-3, and reference_ranges 1.9-3.3 ; in Serum or Plasma bcs fp- prefix (Fasting plasma), no fasting transferrin concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10571,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fP-Transferriini and TEST_NAME fp-transf ; [Mass/volume] bcs UNIT is empty but reference_ranges 1.9-3.5 confirm g/l ; in Serum or Plasma bcs fp- prefix (Fasting plasma), no fasting transferrin concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10572,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs TEST_NAME fp-transferriini ; [Mass/volume] bcs UNIT g/l, value_deciles 1.6-3, and reference_ranges 1.75-3.13 ; in Serum or Plasma bcs fp- prefix (Fasting plasma), no fasting transferrin concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10573,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs TEST_NAME fp-transferriini ; [Mass/volume] bcs UNIT is empty but value_deciles 1.8-3.1 and reference_ranges 2-3.6 confirm g/l ; in Serum or Plasma bcs fp- prefix (Fasting plasma), no fasting transferrin concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10574,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs UNIT %, value_deciles 13-45, and reference_ranges 15-50 under fs-transf indicate transferrin iron saturation rather than transferrin mass ; [Mass Fraction] bcs % unit and highest record_count ; in Serum or Plasma bcs fs- prefix (Fasting serum), no fasting saturation concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in Finnish labs is often calculated from serum iron in umol/l and transferrin in g/l (molar ratio), which fits Molar fraction, though Mass Fraction is vastly more common in OMOP."
+        }
+      ]
+    },
+    {
+      "row_id": 10575,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fS-Transferriini and TEST_NAME fs-transf ; [Mass/volume] bcs UNIT g/l, value_deciles 1.7-3.11, and reference_ranges 1.8-3.2 ; in Serum or Plasma bcs fs- prefix (Fasting serum), no fasting transferrin concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10576,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fS-Transferriini and TEST_NAME fs-transf ; [Mass/volume] bcs UNIT is empty but value_deciles 1.9-3.6 and reference_ranges 1.8-3.2 confirm g/l ; in Serum or Plasma bcs fs- prefix (Fasting serum), no fasting transferrin concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10577,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs TEST_NAME fs-transferriini ; [Mass/volume] bcs UNIT g/l, value_deciles 2.1-3.4, and reference_ranges 1.8-3.6 ; in Serum or Plasma bcs fs- prefix (Fasting serum), no fasting transferrin concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10578,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for the GGT-CDT (gamma-glutamyl transferase and carbohydrate-deficient transferrin) composite index in serum.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10579,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for the GGT-CDT (gamma-glutamyl transferase and carbohydrate-deficient transferrin) composite index.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10580,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for the GGT-CDT (gamma-glutamyl transferase and carbohydrate-deficient transferrin) composite index.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10581,
+      "omop_concept_id": "1469856",
+      "omop_concept_name": "Bacteria identified in Mother's milk by Culture",
+      "reasoning": "Bacteria identified bcs hygienianäyte,viljely is a hygiene bacterial culture ; in Mother's milk bcs äidinmaito in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10582,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: TEST_NAME hyperkineettisethäiriöt refers to hyperkinetic disorders (a clinical condition or questionnaire item), and no matching candidate is present.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10583,
+      "omop_concept_id": "1469856",
+      "omop_concept_name": "Bacteria identified in Mother's milk by Culture",
+      "reasoning": "Bacteria identified bcs hygienianäyte,viljely is a hygiene bacterial culture ; in Mother's milk bcs mm- prefix and äidinmaito in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10584,
+      "omop_concept_id": "1469856",
+      "omop_concept_name": "Bacteria identified in Mother's milk by Culture",
+      "reasoning": "Bacteria identified bcs LongName Mm-Hygienianäyte, viljely (äidinmaito) ; in Mother's milk bcs mm- prefix and äidinmaito in LongName ; by Culture bcs -vi suffix and viljely in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10585,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for ABO isoagglutinins (anti-A and anti-B) IgG panel or antibodies; only general Blood group antibody investigation [Interpretation] or B IgM Ab [Titer] were retrieved.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10586,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate covering both anti-A and anti-B IgM isoagglutinins; candidate 3029945 covers only B IgM Ab and would drop anti-A.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10587,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs TEST_NAME p-vonwillebrand-tekijä,aktiivisuus(t) ; actual/normal bcs UNIT % ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs only LOINC vWF activity % candidate without ristocetin/GPIb specificity",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469900",
+          "reason": "Modern Finnish vWF activity assays often use GPIbM turbidimetry, though the code does not state the method."
+        },
+        {
+          "omop_concept_id": "1469953",
+          "reason": "Could be ristocetin cofactor GPIbR turbidimetry if an older or GPIbR assay was used, not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 10588,
+      "omop_concept_id": "3036035",
+      "omop_concept_name": "von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf) Ag bcs LongName P -von Willebrand-tekijä, antigeeni ; actual/normal bcs UNIT %, value_deciles 48-249, and reference_ranges 50-190 ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs standard method for vWF antigen though not explicitly stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10589,
+      "omop_concept_id": "3036035",
+      "omop_concept_name": "von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf) Ag bcs LongName P -von Willebrand-tekijä, antigeeni ; actual/normal bcs UNIT is empty but value_deciles 42-221 and reference_ranges 50-190 confirm % ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs standard method for vWF antigen though not explicitly stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10590,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs LongName P -von Willebrand -tekijä, aktiivisuus (GPIb sitoutuminen) ; actual/normal bcs UNIT %, value_deciles 39-244, and reference_ranges 50-190 ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs GPIb binding is specified in LongName without distinguishing GPIbM vs GPIbR so general vWF activity is chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469900",
+          "reason": "LongName states GPIb binding without ristocetin, which commonly corresponds to GPIbM gain-of-function turbidimetry."
+        },
+        {
+          "omop_concept_id": "1469953",
+          "reason": "Could correspond to GPIbR ristocetin cofactor turbidimetry depending on the assay platform."
+        }
+      ]
+    },
+    {
+      "row_id": 10591,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs LongName P -von Willebrand -tekijä, aktiivisuus (GPIb sitoutuminen) ; actual/normal bcs UNIT is empty but value_deciles 56-220, reference_ranges 50-190, and ABOVE/BELOW 42% confirm % ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs LongName states GPIb binding without distinguishing GPIbM vs GPIbR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469900",
+          "reason": "LongName states GPIb binding without ristocetin, which commonly corresponds to GPIbM gain-of-function turbidimetry."
+        },
+        {
+          "omop_concept_id": "1469953",
+          "reason": "Could correspond to GPIbR ristocetin cofactor turbidimetry depending on the assay platform."
+        }
+      ]
+    },
+    {
+      "row_id": 10592,
+      "omop_concept_id": "3029847",
+      "omop_concept_name": "von Willebrand factor (vWf).collagen binding activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).collagen binding activity bcs LongName P -von Willebrand -tekijä, kollageenin sitomiskyky ; actual/normal bcs UNIT % and value_deciles 20-94 ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs standard method for vWF:CB though not explicitly stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10593,
+      "omop_concept_id": "43055193",
+      "omop_concept_name": "Pathologic casts [Presence] in Urine by Automated",
+      "reasoning": "Pathologic casts bcs TEST_NAME patologisetlieriöt ; [Presence] bcs pos_neg_p is POS 95% and value_missing_p is 100 ; in Urine bcs casts are urinary though specimen not stated in code ; by Automated bcs highest record_count among the two pathologic casts presence candidates though method is not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965477",
+          "reason": "Method is not stated in patologisetlieriöt, so it could be Urine sediment by Light microscopy rather than Automated."
+        }
+      ]
+    },
+    {
+      "row_id": 10594,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for fatty liver disease risk comparison/interpretation; candidate 1001921 represents liver steatosis presence/grading rather than disease risk comparison.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10595,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: TEST_NAME rytmihäiriöt refers to cardiac arrhythmias (a clinical diagnosis/condition), and no candidate represents Cardiac arrhythmia [Presence].",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10596,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs LongName S -Desialotransferriini and TEST_NAME s-cdt ; % ratio bcs UNIT %, value_deciles 0.8-2.3, and reference_ranges 0-2.5 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003031",
+          "reason": "Modern HPLC/CE CDT assays in Finland measure the disialotransferrin/total transferrin fraction specifically, and 3003031 has higher record_count, though the code does not state disialo."
+        }
+      ]
+    },
+    {
+      "row_id": 10597,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs LongName S -Desialotransferriini and TEST_NAME s-cdt ; % ratio bcs UNIT is empty but reference_ranges 0-2.5 confirm % rather than mg/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003031",
+          "reason": "Modern HPLC/CE CDT assays in Finland measure the disialotransferrin/total transferrin fraction specifically, though the code does not state disialo."
+        }
+      ]
+    },
+    {
+      "row_id": 10598,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs TEST_NAME s-desialotransferriin ; % ratio bcs UNIT % and value_deciles 1.3-2 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003031",
+          "reason": "Could specifically be disialotransferrin/total transferrin depending on the assay method."
+        }
+      ]
+    },
+    {
+      "row_id": 10599,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs TEST_NAME s-desialotransferriini ; % ratio bcs UNIT %, value_deciles 0.6-2.1, and reference_ranges 0-1.29 / 0-2.5 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003031",
+          "reason": "Reference range AF[0,1.29] alongside 0-2.5 is consistent with disialotransferrin/total CDT assays, though disialo is not stated in the name."
+        }
+      ]
+    },
+    {
+      "row_id": 10600,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs TEST_NAME s-desialotransferriini,-osuus (-osuus = fraction) ; % ratio bcs UNIT % and value_deciles 1.3-2.1 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003031",
+          "reason": "Could specifically be disialotransferrin/total transferrin depending on the assay method."
+        }
+      ]
+    },
+    {
+      "row_id": 10601,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs TEST_NAME s-desialotransferriini,kontrollitutkimus ; [Mass/volume] bcs UNIT mg/l and value_deciles 30.4-53.2 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10602,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for the GGT-CDT (gamma-glutamyl transferase and carbohydrate-deficient transferrin) composite index in serum.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10603,
+      "omop_concept_id": "3001686",
+      "omop_concept_name": "Cold agglutinin [Titer] in Serum or Plasma",
+      "reasoning": "Cold agglutinin bcs LongName S -Kylmähemagglutiniinit and TEST_NAME s-kyhemag ; [Titer] bcs UNIT titre and value_deciles 8-1024 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10604,
+      "omop_concept_id": "3001686",
+      "omop_concept_name": "Cold agglutinin [Titer] in Serum or Plasma",
+      "reasoning": "Cold agglutinin bcs LongName S -Kylmähemagglutiniinit and TEST_NAME s-kyhemag ; [Titer] bcs UNIT is empty but reference_ranges [,16] and pos_neg_p ABOVE 16%, BELOW 33% indicate titer ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10605,
+      "omop_concept_id": "1988260",
+      "omop_concept_name": "Cardiovascular disease 10Y risk [Likelihood]",
+      "reasoning": "Cardiovascular disease 10Y risk bcs TEST_NAME s-sydäntautiriski (10Y timeframe not explicitly stated) ; [Likelihood] bcs UNIT %, value_deciles 0.98-18.36, and reference_ranges 0-100 ; no serum system in candidate though s- prefix states Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4201940",
+          "reason": "SNOMED Coronary heart disease risk does not impose an unstated 10Y horizon, though it lacks the [Likelihood] property."
+        }
+      ]
+    },
+    {
+      "row_id": 10606,
+      "omop_concept_id": "609162",
+      "omop_concept_name": "Atherosclerotic cardiovascular disease risk assessment score",
+      "reasoning": "Atherosclerotic cardiovascular disease risk assessment score bcs TEST_NAME s-sydäntautiriskinpisteytys and value_deciles 50-87 indicate a numeric risk score ; no serum system in SNOMED candidate though s- prefix states Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The exact serum-based metabolomic risk score concept (values 50-87) is absent from the candidate list and may not exist in LOINC."
+        }
+      ]
+    },
+    {
+      "row_id": 10607,
+      "omop_concept_id": "36031264",
+      "omop_concept_name": "Diabetes 8Y risk [Likelihood] Calculation",
+      "reasoning": "Diabetes 8Y risk bcs TEST_NAME s-tyypin2diabetesriski (Type 2 specified in code, 8Y horizon not stated) ; [Likelihood] bcs UNIT %, value_deciles 1.03-11.68, and reference_ranges 0-100 ; no serum system in candidate though s- prefix states Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The candidate specifies an 8Y timeframe and generic Diabetes rather than Type 2 diabetes risk from serum biomarkers."
+        }
+      ]
+    },
+    {
+      "row_id": 10608,
+      "omop_concept_id": "36659912",
+      "omop_concept_name": "Diabetes risk [Score] Calculated",
+      "reasoning": "Diabetes risk bcs TEST_NAME s-tyypin2diabetesriskinpisteytys (Type 2 specified in code) ; [Score] Calculated bcs pisteytys = scoring and value_deciles 60-93 ; no serum system in candidate though s- prefix states Serum",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 10609,
+      "omop_concept_id": "3965527",
+      "omop_concept_name": "Cardiovascular risk panel - Serum or Plasma",
+      "reasoning": "Cardiovascular risk panel bcs TEST_NAME sydän-javerisuonitaudit-tutkimuspaketti (cardiovascular diseases test panel, risk inferred) ; in Serum or Plasma bcs no specimen stated in code so Serum or Plasma inferred for a lab CVD panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21491691",
+          "reason": "Coronary artery disease risk factor panel lacks the Serum or Plasma constraint but narrows cardiovascular disease to coronary artery disease."
+        }
+      ]
+    },
+    {
+      "row_id": 10610,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for qualitative Cardiovascular disease risk [Interpretation] (N/A abnormality flags); available candidates are quantitative scores, likelihoods, or lipid ratios.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10611,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for qualitative Cardiovascular disease risk [Interpretation] comparison (N/A abnormality flags).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10612,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for Myocardial infarction risk [Interpretation].",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10613,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for Myocardial infarction risk [Interpretation] comparison.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10614,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs TEST_NAME transferriini ; [Mass/volume] bcs UNIT g/l, value_deciles 1.8-3.16, and reference_ranges 1.9-3.3 ; in Serum or Plasma bcs no specimen stated in code so standard Serum or Plasma assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10615,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for qualitative Type 2 diabetes mellitus risk [Interpretation] (N/A abnormality flags).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10616,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search returned no candidate for qualitative Type 2 diabetes mellitus risk [Interpretation] comparison (N/A abnormality flags).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10617,
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs TEST_NAME u-hyaliinilieriöt ; [#/volume] bcs UNIT e6/l (10*6/L) and value_deciles 0-0.7 ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030981",
+          "reason": "e6/l (10*6/L) is typically generated by automated urine particle counting and 3030981 has 813,770 records, though the code does not state the method."
+        }
+      ]
+    },
+    {
+      "row_id": 10618,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: TEST_NAME unihäiriöt refers to sleep disorders (a clinical condition or questionnaire item), and only a PhenX screener protocol was returned.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 246, the core clinical laboratory analytes—transferrin (`fp-transf`, `fs-transf`, `-transf`, `transferriini`, and the `%` iron saturation row `10574`), CDT (`-cdt`, `s-cdt`, `s-desialotransferriini*`), von Willebrand factor (`p-vwf-*`), cold agglutinins (`s-kyhemag`), hyaline/pathologic casts (`u-hyaliinilieriöt`, `patologisetlieriöt`), and breast milk/hygiene cultures (`mm-hygvi`, `-hygvi`)—mapped cleanly to standard `in_target` LOINC concepts. Two notable missing LOINC areas blocked several rows: the Finnish GGT-CDT composite index (`10563`, `10567`, `10578`-`10580`, `10602`) and ABO IgG/IgM isoagglutinin panels (`p-aboabg`, `p-aboabm`). Additionally, the group contains administrative/non-laboratory codes (`biopankkinäyte,veri,helsinginbiobankki`, `hyperkineettisethäiriöt`, `rytmihäiriöt`, `unihäiriöt`) and qualitative metabolomic/cardiovascular risk interpretations (`rasvamaksatautiriski`, `sydän-javerisuonitautiriski`, `sydäninfarktiriski`, `tyypin2diabetesriski`) whose guessed `[Interpretation]` LOINC names do not exist in OMOP, while the related serum risk scores/likelihoods (`10605`-`10608`) only had approximate matches with `low` certainty."
+}

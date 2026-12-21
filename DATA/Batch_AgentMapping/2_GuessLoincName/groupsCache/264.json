@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "row_id": 11411,
+      "loinc_name_guess": "WBC Differential panel - Peritoneal fluid"
+    },
+    {
+      "row_id": 11412,
+      "loinc_name_guess": "Leukocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11413,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 11414,
+      "loinc_name_guess": "WBC Differential panel - Blood"
+    },
+    {
+      "row_id": 11415,
+      "loinc_name_guess": "WBC Differential panel - Blood"
+    },
+    {
+      "row_id": 11416,
+      "loinc_name_guess": "WBC Differential panel - Blood"
+    },
+    {
+      "row_id": 11417,
+      "loinc_name_guess": "WBC Differential panel - Blood by Manual count"
+    },
+    {
+      "row_id": 11418,
+      "loinc_name_guess": "WBC Differential panel - Blood by Automated count"
+    },
+    {
+      "row_id": 11419,
+      "loinc_name_guess": "WBC Differential panel - Blood by Manual count"
+    },
+    {
+      "row_id": 11420,
+      "loinc_name_guess": "WBC Differential panel - Blood"
+    },
+    {
+      "row_id": 11421,
+      "loinc_name_guess": "WBC Differential panel - Blood"
+    },
+    {
+      "row_id": 11422,
+      "loinc_name_guess": "WBC Differential panel - Blood"
+    },
+    {
+      "row_id": 11423,
+      "loinc_name_guess": "WBC Differential panel - Blood by Manual count"
+    },
+    {
+      "row_id": 11424,
+      "loinc_name_guess": "WBC Differential panel - Blood by Manual count"
+    },
+    {
+      "row_id": 11425,
+      "loinc_name_guess": "WBC Differential panel - Blood by Automated count"
+    },
+    {
+      "row_id": 11426,
+      "loinc_name_guess": "WBC Differential panel - Blood by Manual count"
+    },
+    {
+      "row_id": 11427,
+      "loinc_name_guess": "WBC Differential panel"
+    },
+    {
+      "row_id": 11428,
+      "loinc_name_guess": "WBC Differential panel - Synovial fluid"
+    },
+    {
+      "row_id": 11429,
+      "loinc_name_guess": "WBC Differential panel - Blood"
+    },
+    {
+      "row_id": 11430,
+      "loinc_name_guess": "WBC Differential panel by Manual count"
+    },
+    {
+      "row_id": 11431,
+      "loinc_name_guess": "WBC Differential panel"
+    },
+    {
+      "row_id": 11432,
+      "loinc_name_guess": "WBC Differential panel - Cerebral spinal fluid"
+    },
+    {
+      "row_id": 11433,
+      "loinc_name_guess": "WBC Differential panel - Cerebral spinal fluid"
+    },
+    {
+      "row_id": 11434,
+      "loinc_name_guess": "WBC Differential panel - Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 11435,
+      "loinc_name_guess": "WBC Differential panel - Pleural fluid"
+    },
+    {
+      "row_id": 11436,
+      "loinc_name_guess": "Leukocytes/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 11437,
+      "loinc_name_guess": "WBC Differential panel - Synovial fluid"
+    },
+    {
+      "row_id": 11438,
+      "loinc_name_guess": "WBC Differential panel - Synovial fluid"
+    },
+    {
+      "row_id": 11439,
+      "loinc_name_guess": "WBC Differential panel - Synovial fluid"
+    }
+  ],
+  "reflection": "This group consists of leukocyte differential counts (`diffi` / `leukosyytit, erittelylaskenta`) across several fluids (blood, ascitic/peritoneal fluid, CSF, peritoneal dialysis fluid, pleural fluid, synovial fluid) and several local variants specifying manual/microscopic versus automated methods. A key ambiguity appears in rows 11412 (`b-diffi` with `%`, `AF[18,52]`), 11413 (`b-diffi` with `e9/l`), and 11436 (`sy-diffi` with `%`): `b-diffi` and `sy-diffi` are normally panel order codes, yet these low-share rows (`0%`–`1%`) carry single-component units (`%` or `e9/l`) without identifying which leukocyte subpopulation (e.g., lymphocytes or neutrophils) was reported under the panel code. Additionally, row 11414 (`b-diffi` with no unit) carries a reference range `AF[0.01,0.06]` (typical of eosinophils or monocytes as a fraction) alongside `value_missing_p=100`, suggesting a single subpopulation's reference range leaked onto the panel-level code. Rows 11427, 11430, and 11431 also omit the specimen entirely (`leukosyytit,erittelylaskenta`), making it impossible to distinguish blood from body fluids without specimen metadata."
+}

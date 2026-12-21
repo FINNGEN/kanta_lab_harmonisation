@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,31 +158,67 @@ Here is group 8 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 264 | pt-tutkn-2 |  |  | 514 | 98 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 265 | u-tutk-1,bld |  |  | 1267 | 347 | 100% | name | 100 |  |  |  | POS 20% |  |  | Urine |  |
-| 266 | u-tutk-1,eryt |  |  | 1022 | 285 | 100% | name+values | 76.91 | [1, 1, 1, 2, 2, 2, 2, 3, 3] |  |  | POS 23%, NEG 66% |  |  | Urine |  |
-| 267 | u-tutk-1,gluk |  |  | 2300 | 639 | 100% | name | 97.61 |  |  |  | POS 3%, NEG 42% |  |  | Urine |  |
-| 268 | u-tutk-1,keto |  |  | 2288 | 630 | 100% | name+values | 96.11 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  |  | POS 7%, NEG 40% |  |  | Urine |  |
-| 269 | u-tutk-1,leuk |  |  | 2279 | 632 | 100% | name+values | 86.57 | [1, 1, 2, 2, 2, 3, 4, 4, 4] |  |  | POS 32%, NEG 31% |  |  | Urine |  |
-| 270 | u-tutk-1,nitr |  |  | 2277 | 630 | 100% | name | 100 |  |  |  | POS 12%, NEG 40% |  |  | Urine |  |
-| 271 | u-tutk-1,ph |  |  | 2547 | 694 | 100% | name+values | 1.49 | [5.5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
-| 272 | u-tutk-1,prot |  |  | 2288 | 635 | 100% | name+values | 93.66 | [1, 1, 1, 1, 2, 2, 2, 2, 3] |  |  | POS 10%, NEG 36% |  |  | Urine |  |
-| 273 | u-tutk-1,sg |  |  | 1259 | 345 | 100% | name+values | 21.84 | [1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] | AF[1,1.03] AM[1,1.03] MF[1,1.03] | N[1245] | ABOVE 10%, BELOW 11% |  |  | Urine |  |
-| 274 | u-tutk-1-,blo |  |  | 1705 | 765 | 100% | name+values | 73.55 | [1, 1, 1, 1, 2, 2, 3, 3, 3] |  |  | POS 41%, NEG 34% |  |  | Urine |  |
-| 275 | u-tutk-1-,glu |  |  | 1743 | 772 | 100% | name | 96.84 |  |  |  | POS 4%, NEG 57% |  |  | Urine |  |
-| 276 | u-tutk-1-,ket |  |  | 1714 | 768 | 100% | name | 97.55 |  |  |  | POS 7%, NEG 56% |  |  | Urine |  |
-| 277 | u-tutk-1-,leu |  |  | 1702 | 764 | 100% | name+values | 76.44 | [1, 1, 1, 2, 2, 2, 2, 3, 3] |  |  | POS 30%, NEG 41% |  |  | Urine |  |
-| 278 | u-tutk-1-,nit |  |  | 1706 | 765 | 100% | name | 100 |  |  |  | POS 12%, NEG 53% |  |  | Urine |  |
-| 279 | u-tutk-1-,ph |  |  | 1705 | 765 | 100% | name+values | 2.05 | [5.5, 5.5, 6, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
-| 280 | u-tutk-1-,pro |  |  | 1707 | 766 | 100% | name+values | 88.22 | [1, 1, 1, 1, 2, 2, 2, 2, 2] |  |  | POS 15%, NEG 50% |  |  | Urine |  |
-| 281 | u-tutk-1-,sg |  |  | 1708 | 766 | 100% | name+values | 20.9 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  |
-| 282 | u-tutk-1-oma,blo |  |  | 2489 | 909 | 100% | name+values | 73.89 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  |  | POS 38%, NEG 35% |  |  | Urine |  |
-| 283 | u-tutk-1-oma,glu |  |  | 2537 | 913 | 100% | name+values | 94.72 | [1, 1, 2, 2, 3, 3, 3, 3, 3] |  |  | POS 6%, NEG 54% |  |  | Urine |  |
-| 284 | u-tutk-1-oma,ket |  |  | 2548 | 915 | 100% | name | 97.49 |  |  |  | POS 6%, NEG 54% |  |  | Urine |  |
-| 285 | u-tutk-1-oma,leu |  |  | 2474 | 908 | 100% | name+values | 75.06 | [1, 1, 1, 1, 2, 2, 2, 3, 3] |  |  | POS 31%, NEG 39% |  |  | Urine |  |
-| 286 | u-tutk-1-oma,nit |  |  | 2503 | 912 | 100% | name | 100 |  |  |  | POS 12%, NEG 51% |  |  | Urine |  |
-| 287 | u-tutk-1-oma,ph |  |  | 2526 | 913 | 100% | name+values | 2.22 | [5.5, 5.5, 6, 6, 6, 6.5, 7, 7, 7.5] |  |  |  |  |  | Urine |  |
-| 288 | u-tutk-1-oma,pro |  |  | 2514 | 914 | 100% | name+values | 88.39 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  |  | POS 15%, NEG 47% |  |  | Urine |  |
-| 289 | u-tutk-1-oma,sg |  |  | 2534 | 914 | 100% | name+values | 18.71 | [1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE <1%, BELOW <1% |  |  | Urine |  |
-| 290 | u-tutkesi |  |  | 144496 | 36800 | 100% | name | 100 |  |  | N[3876] |  |  |  | Urine |  |
+| 320 | ab-gluk | mmol/l | mmol/l | 3961 | 2037 | 93% | name+unit+values | 0 | [5.3, 5.8, 6.3, 6.8, 7.4, 8, 8.8, 10.1, 13] | AF[4,6] AM[4,6] | A[2409] |  |  | Glukoosi; -Glukoosi | Arterial blood |  |
+| 321 | ab-gluk |  |  | 309 | 272 | 7% | name | 86.73 |  | AF[4,6] AM[4,6] | A[40] |  |  | Glukoosi; -Glukoosi | Arterial blood |  |
+| 322 | ab-glukoosi | mmol/l | mmol/l | 645 | 399 | 97% | name+unit+values | 0 | [5.1, 5.6, 6, 6.4, 7, 7.5, 8.4, 9.9, 13] |  | L[12];H[107] |  |  |  | Arterial blood |  |
+| 323 | as-gluk | mmol/l | mmol/l | 749 | 603 | 90% | name+unit+values | 0 | [4.7, 5.5, 5.9, 6.2, 6.6, 7, 7.6, 8.7, 11.5] |  | N[280] |  | As-Glukoosi |  | Ascitic fluid |  |
+| 324 | b-gluk | mmol/l | mmol/l | 663 | 352 | 44% | name+unit+values | 0 | [4.9, 5.4, 5.7, 6, 6.5, 7.1, 8, 9.4, 11.8] | AF[4,6] AM[4,6] | N[107];A[301];H[9] |  | B -Glukoosi |  | Blood |  |
+| 325 | b-gluk |  |  | 841 | 687 | 56% | name+values | 5.23 | [5.1, 5.5, 5.8, 6.2, 6.7, 7.4, 8.4, 10.1, 13.4] |  | N[48] |  | B -Glukoosi |  | Blood |  |
+| 326 | b-gluk-o |  |  | 129 | 95 | 95% | name+values | 0.78 | [5.5, 5.8, 6.2, 6.6, 7.1, 7.5, 8.4, 10, 15.8] |  |  |  |  | Glukoosi (kval) | Blood | Qualitative test (also semi-quantitative) |
+| 327 | b-gluk-pika |  |  | 114 | 92 | 72% | name+values | 1.75 | [5.2, 5.6, 5.8, 6.2, 6.7, 7.3, 8.2, 9.7, 11.6] |  |  |  |  |  | Blood |  |
+| 328 | b-gluk/pi | mmol/l | mmol/l | 1414 | 680 | 99% | name+unit+values | 0 | [5.2, 5.7, 6.2, 6.6, 7.2, 7.9, 8.9, 10.3, 12.8] | AF[3.5,5.5] AM[3.5,5.5] MF[3.5,5.5] MM[3.5,5.5] | H[1181] |  |  |  | Blood |  |
+| 329 | b-gluk/pik | mmol/l | mmol/l | 947 | 556 | 100% | name+unit+values | 0 | [5.2, 5.7, 6, 6.4, 6.8, 7.3, 8.1, 9.4, 11.7] | AF[3.5,5.5] AM[3.5,5.5] | H[791] |  |  |  | Blood |  |
+| 330 | b-gluk/pika |  |  | 1779 | 1051 | 100% | name+values | 1.63 | [5.3, 5.7, 6.2, 6.6, 7.1, 7.7, 8.5, 9.8, 11.9] | AF[3.5,5.5] AM[3.5,5.5] | N[279];H[1473] |  |  |  | Blood |  |
+| 331 | cb-gluk | mmol/l | mmol/l | 4603 | 2817 | 91% | name+unit+values | 0.02 | [4.8, 5.2, 5.6, 5.9, 6.4, 7, 7.8, 9.2, 12.7] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[245];A[1417];L[15];H[657];HH[116] |  | cB-Glukoosi |  | Capillary blood |  |
+| 332 | cb-gluk |  |  | 478 | 409 | 9% | name+values | 43.1 | [5.2, 5.6, 5.9, 6.3, 6.8, 7.3, 8.2, 10.3, 13.9] | AF[4,6] AM[4,6] | N[13];H[7] |  | cB-Glukoosi |  | Capillary blood |  |
+| 333 | di-gluk | mmol/l | mmol/l | 498 | 80 | 100% | name+unit+values | 0 | [16.1, 28.1, 33.7, 38.6, 41.2, 45.8, 51.5, 58.8, 77.9] |  |  |  | Di-Glukoosi |  | Dialysis fluid |  |
+| 334 | fb-gluk | mmol/l | mmol/l | 334 | 165 | 43% | name+unit+values | 0 | [5, 5.5, 6, 6.5, 7.1, 7.6, 8.8, 9.9, 12.7] | AF[3.3,5.6] AM[3.3,5.6] | N[45];A[194];H[22] |  | fB-Glukoosi |  | Fasting blood; Foreign body / implant |  |
+| 335 | fb-gluk |  |  | 446 | 374 | 57% | name+values | 13.45 | [4.9, 5.1, 5.3, 5.4, 5.6, 5.8, 5.9, 6.1, 6.6] |  | N[40];A[39] |  | fB-Glukoosi |  | Fasting blood; Foreign body / implant |  |
+| 336 | fp-gluk | mmol/l | mmol/l | 2036668 | 409949 | 98% | name+unit+values | 0.01 | [5, 5.3, 5.5, 5.7, 5.9, 6.1, 6.4, 6.9, 7.9] | AF[4,6] AM[4,6] MF[4,6] MM[3.8,7] | N[341826];A[549669];AA[6];L[1476];LL[8];H[327859];HH[379] |  | fP-Glukoosi |  | Fasting plasma |  |
+| 337 | fp-gluk | nmol/l | nmol/l | 551 | 347 | 0% | name+unit+values | 0 | [5.1, 5.4, 5.6, 5.8, 6.1, 6.4, 6.8, 7.6, 9] | AM[4,6] | N[6];A[279] |  | fP-Glukoosi |  | Fasting plasma |  |
+| 338 | fp-gluk |  |  | 40040 | 30854 | 2% | name | 100 |  | AF[4.2,6] AM[4.2,6] MF[4.2,6] MM[4.2,6] | N[1299];A[1097];L[367];H[117] |  | fP-Glukoosi |  | Fasting plasma |  |
+| 339 | fp-gluk-o | mmol/l | mmol/l | 104 | 86 | 95% | name+unit+values | 0 | [4.6, 4.9, 5.2, 5.4, 5.7, 6, 6.3, 6.7, 6.9] | AF[3,6.1] AM[3,6.1] | N[68];H[36] |  |  | Glukoosi (kval) | Fasting plasma | Qualitative test (also semi-quantitative) |
+| 340 | fp-gluk/pi |  |  | 114 | 94 | 100% | name+values | 4.39 | [5.2, 5.4, 5.6, 5.9, 6.2, 6.6, 7.1, 7.9, 9.9] |  |  |  |  |  | Fasting plasma |  |
+| 341 | fp-glukoosi | mmol/l | mmol/l | 36443 | 21595 | 99% | name+unit+values | 0 | [5.1, 5.4, 5.6, 5.8, 6, 6.2, 6.6, 7.2, 8.3] | AF[4,6] AM[4,6] | N[2352];A[16949];H[454] |  |  |  | Fasting plasma |  |
+| 342 | fp-glukoosi |  |  | 366 | 332 | 1% | name | 100 |  | AF[4,6] AM[4,6] | N[15] |  |  |  | Fasting plasma |  |
+| 343 | fp-glukos | mmol/l | mmol/l | 977 | 374 | 100% | name+unit+values | 0 | [4.8, 5.1, 5.4, 5.6, 5.9, 6.1, 6.4, 7, 8] | AM[4,6] | N[555];A[422] |  |  |  | Fasting plasma |  |
+| 344 | fs-gluk | mmol/l | mmol/l | 18673 | 11336 | 98% | name+unit+values | 0 | [4.8, 5, 5.1, 5.3, 5.5, 5.6, 5.8, 6.1, 6.7] | AF[4,6] AM[4,6] MF[4.2,6] | N[6603];A[1637];L[44];H[2521] |  | fS-Glukoosi |  | Fasting serum |  |
+| 345 | fs-gluk |  |  | 437 | 390 | 2% | name+values | 31.81 | [4.8, 5, 5.2, 5.3, 5.5, 5.6, 5.8, 6, 6.7] | AF[4,6] AM[4,6] | N[254];A[39];L[21] |  | fS-Glukoosi |  | Fasting serum |  |
+| 346 | fs-glukoosi | mmol/l | mmol/l | 854 | 735 | 99% | name+unit+values | 0 | [4.9, 5.1, 5.2, 5.4, 5.5, 5.6, 5.8, 6, 6.5] | AF[4,6] AM[4,6] | N[698];A[156] |  |  |  | Fasting serum |  |
+| 347 | glucocheck |  |  | 130 | 77 | 100% | name+values | 36.92 | [5.3, 5.5, 5.7, 6, 6.3, 6.7, 7.4, 8.6, 12.4] |  | N[130] |  |  |  |  |  |
+| 348 | gluk-pika | mmol/l | mmol/l | 1868 | 760 | 98% | name+unit+values | 0 | [5.3, 5.8, 6.2, 6.7, 7.3, 7.9, 8.9, 10.2, 12.4] |  | A[103] |  |  |  |  |  |
+| 349 | glukoosi | mmol/l | mmol/l | 724 | 607 | 73% | name+unit+values | 0 | [5, 5.2, 5.4, 5.6, 5.7, 5.9, 6.1, 6.5, 7.1] | AF[4,6.1] AM[4,6.1] | N[537];A[187] |  |  |  |  |  |
+| 350 | glukoosi |  |  | 268 | 233 | 27% | name | 100 |  |  | N[104] | NEG 21% |  |  |  |  |
+| 351 | glukpika | mmol/l | mmol/l | 2279 | 1439 | 84% | name+unit+values | 0 | [5, 5.4, 5.6, 5.9, 6.2, 6.5, 7, 7.7, 9.3] | AF[4,6] AM[4,6] | A[1248] |  |  |  |  |  |
+| 352 | glukpika |  |  | 421 | 178 | 16% | name+values | 1.66 | [5.3, 5.6, 6.1, 6.5, 7, 7.7, 8.6, 9.8, 11.7] | AF[4,7] AM[4,7] | N[97];H[59] |  |  |  |  |  |
+| 353 | gluteeni |  |  | 234 | 228 | 87% | name | 100 |  |  |  |  |  |  |  |  |
+| 354 | li-gluk | mmol/l | mmol/l | 14177 | 10834 | 94% | name+unit+values | 0.08 | [2.9, 3.1, 3.3, 3.4, 3.5, 3.7, 3.8, 4.1, 4.8] | AF[2.3,4.3] AM[2.3,4.3] MF[2.3,4.3] MM[2.3,4.3] | N[2908];A[2390];L[115];H[527] |  | Li-Glukoosi |  | Cerebrospinal fluid |  |
+| 355 | li-gluk |  |  | 892 | 777 | 6% | name+values | 42.94 | [3, 3.1, 3.2, 3.4, 3.5, 3.7, 4, 4.1, 4.9] | AF[2.2,4.2] AM[2.2,4.2] MF[2.3,4.3] MM[2.3,4.3] | A[189];L[8];H[11] | BELOW 3% | Li-Glukoosi |  | Cerebrospinal fluid |  |
+| 356 | li-glukoosi | mmol/l | mmol/l | 165 | 158 | 95% | name+unit+values | 0 | [3, 3.2, 3.3, 3.5, 3.6, 3.7, 4, 4.5, 5.5] |  | A[39] |  |  |  | Cerebrospinal fluid |  |
+| 357 | p-glkg | ng/l | ng/l | 415 | 228 | 84% | name+unit+values | 1.69 | [139, 155, 170, 183, 194, 210, 236, 278, 337] | AF[0,209] AM[0,209] | N[61];A[142];H[21] |  | P -Glukagoni |  | Plasma |  |
+| 358 | p-gluk | mmol | mmol | 470 | 376 | 0% | name+unit+values | 0.43 | [5.1, 5.5, 5.8, 6.1, 6.4, 7, 7.7, 9.1, 12.1] | AF[4,11] AM[4,11] | A[65] |  | P -Glukoosi |  | Plasma |  |
+| 359 | p-gluk | mmol/l | mmol/l | 1278664 | 254265 | 98% | name+unit+values | 0.04 | [5.1, 5.5, 5.8, 6.2, 6.6, 7.1, 7.8, 8.8, 10.8] | AF[4,6] AM[4,6] MF[3.8,7] MM[3.8,7] | N[148826];A[291915];L[3060];LL[48];H[320603];HH[2476] |  | P -Glukoosi |  | Plasma |  |
+| 360 | p-gluk |  |  | 27331 | 11906 | 2% | name | 100 |  | AF[4.2,6] AM[4.2,6] MF[4.2,6] MM[4.2,6] | N[4339];A[10470];L[52];H[744];HH[40] | ABOVE <1% | P -Glukoosi |  | Plasma |  |
+| 361 | p-gluk-o | mmol/l | mmol/l | 1307 | 486 | 88% | name+unit+values | 0.08 | [3.8, 4.3, 4.5, 4.7, 4.9, 5.2, 5.4, 5.9, 6.6] |  | N[188];H[8] |  |  | Glukoosi (kval) | Plasma | Qualitative test (also semi-quantitative) |
+| 362 | p-gluk-o |  |  | 186 | 99 | 12% | name | 26.88 |  |  |  |  |  | Glukoosi (kval) | Plasma | Qualitative test (also semi-quantitative) |
+| 363 | p-glukhoi | mmol/l | mmol/l | 279 | 193 | 42% | name+unit+values | 0 | [5.1, 5.6, 6.1, 6.9, 7.8, 9, 10.8, 12.6, 15.8] |  |  |  |  |  | Plasma |  |
+| 364 | p-glukhoi |  |  | 384 | 295 | 58% | name+values | 1.04 | [5.1, 5.6, 6, 6.3, 6.7, 7.4, 8.3, 10.3, 13.1] |  |  |  |  |  | Plasma |  |
+| 365 | p-glukoosi | mmol/l | mmol/l | 15416 | 8713 | 98% | name+unit+values | 0.01 | [5.1, 5.5, 5.8, 6.1, 6.5, 7, 7.6, 8.7, 10.9] | AF[4,6] AM[4,6] | N[762];A[5981];L[15];H[960];HH[9] |  |  |  | Plasma |  |
+| 366 | p-glukoosi |  |  | 269 | 216 | 2% | name+values | 60.97 | [5.1, 5.7, 6.3, 7.3, 8.4, 9.4, 10.4, 11.4, 13.6] |  | N[81] |  |  |  | Plasma |  |
+| 367 | p-glukpik | mmol/l | mmol/l | 200 | 134 | 90% | name+unit+values | 0 | [5, 5.2, 5.4, 5.6, 5.8, 6.1, 6.2, 6.4, 7.6] |  | A[42] |  |  |  | Plasma |  |
+| 368 | p-glukpoc | mmol/l | mmol/l | 2518 | 878 | 100% | name+unit+values | 0 | [5.9, 6.6, 7.1, 7.8, 8.3, 9.1, 9.9, 11.2, 13.1] |  |  |  |  |  | Plasma |  |
+| 369 | pd-gluk | mmol/l | mmol/l | 729 | 136 | 94% | name+unit+values | 0 | [9.4, 21.2, 28.7, 34.7, 38.1, 41.9, 46.7, 54.8, 74.5] |  | N[98] |  | Pd-Glukoosi |  | Peritoneal dialysis fluid |  |
+| 370 | pf-gluk | mmol/l | mmol/l | 5455 | 4161 | 91% | name+unit+values | 0.13 | [3.5, 4.8, 5.3, 5.7, 6.1, 6.5, 7, 7.8, 9.4] | AF[4,6.1] AM[4,6.1] | N[1402];A[463];L[7];H[58] |  | Pf-Glukoosi |  | Pleural fluid |  |
+| 371 | pf-gluk |  |  | 543 | 490 | 9% | name+values | 82.69 | [3.1, 5, 5.5, 6.1, 6.5, 6.9, 7.5, 8.1, 9.5] |  | N[47];A[13] | BELOW 28% | Pf-Glukoosi |  | Pleural fluid |  |
+| 372 | ps-gluk |  |  | 190 | 71 | 100% | name+values | 2.63 | [4.7, 5, 5.2, 5.4, 5.6, 5.8, 6.1, 6.7, 7.6] |  |  |  |  | Glukoosi; -Glukoosi | Pharyngeal secretion |  |
+| 373 | pt-glukoos |  |  | 256 | 188 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 374 | s-gluk | mmol/l | mmol/l | 363 | 294 | 95% | name+unit+values | 0.28 | [4.7, 5, 5.2, 5.5, 5.8, 6.3, 7, 8.4, 10.9] | AF[4,7.8] AM[4,6] | N[79];A[35];H[61] |  | S -Glukoosi |  | Serum |  |
+| 375 | s-glukoosi | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [4.5, 4.7, 4.8, 4.9, 5, 5.2, 5.3, 5.5, 5.8] | AF[4,6] AM[4,6] | N[249] |  |  |  | Serum |  |
+| 376 | se-gluk | mmol/l | mmol/l | 226 | 99 | 82% | name+unit+values | 0 | [7.9, 29.9, 37.7, 42.3, 46.8, 54.3, 61.6, 91.6, 108] |  |  |  |  | Glukoosi; -Glukoosi | Secretion |  |
+| 377 | sy-gluk | mmol/l | mmol/l | 119 | 114 | 71% | name+unit+values | 0 | [1.3, 2.7, 3.5, 4.5, 4.9, 5.5, 5.9, 6.5, 7.8] |  | A[9] |  | Sy-Glukoosi |  | Synovial fluid |  |
+| 378 | u-gluk |  |  | 8196 | 4230 | 99% | name+values | 92.98 | [0, 0, 0, 0, 0, 1, 2, 3, 4] |  | N[140] | POS 5%, NEG 71%, BELOW <1% | U -Glukoosi |  | Urine |  |
+| 379 | u-gluk-pika |  |  | 247 | 185 | 100% | name | 100 |  |  |  | POS 4%, NEG 92% |  |  | Urine |  |
+| 380 | u-gluprot |  |  | 2096 | 1917 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 381 | vb-gluk | mmol/l | mmol/l | 16908 | 5741 | 96% | name+unit+values | 0 | [5.1, 5.5, 5.8, 6.3, 6.7, 7.3, 8.2, 9.6, 12] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | A[11078] |  |  | Glukoosi; -Glukoosi | Venous blood |  |
+| 382 | vb-gluk |  |  | 634 | 543 | 4% | name+values | 81.39 | [5.3, 5.6, 5.9, 6.1, 6.7, 7.2, 7.8, 9, 11.8] | AF[4,6] AM[4,6] | A[66] |  |  | Glukoosi; -Glukoosi | Venous blood |  |
 

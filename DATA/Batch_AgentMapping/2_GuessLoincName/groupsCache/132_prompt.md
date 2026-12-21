@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,33 @@ Here is group 132 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5769 | -syto |  |  | 5695 | 4049 | 100% | name | 100 |  |  | N[356];A[16];AA[838] |  | -Irtosolututkimus, muu |  |  |  |
-| 5770 | b-erybla,osatutkimus(19978b-erybla) | e9/l | e9/l | 1577 | 976 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] |  |  |  |  | Blood |  |
-| 5771 | b-erybla,osatutkimus(b-erybla) | e9/l | e9/l | 3732 | 1897 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] |  |  |  |  | Blood |  |
-| 5772 | b-hlaad |  |  | 1527 | 1502 | 96% | name | 100 |  |  | N[358] |  | B -HLA-A, DNA-tutkimus |  | Blood |  |
-| 5773 | b-hlabd |  |  | 1638 | 1537 | 96% | name | 100 |  |  | N[369] |  | B -HLA-B, DNA-tutkimus |  | Blood |  |
-| 5774 | b-hladrbd |  |  | 1486 | 1463 | 96% | name | 100 |  |  | N[346] |  | B -HLA-DRB, DNA-tutkimus |  | Blood |  |
-| 5775 | b-kromhem |  |  | 664 | 599 | 100% | name | 100 |  |  | N[35] |  | B -Kromosomitutkimus, hematologinen |  | Blood |  |
-| 5776 | b-kromos |  |  | 1994 | 1944 | 97% | name | 100 |  |  | N[398] |  | B -Kromosomitutkimus |  | Blood |  |
-| 5777 | b-mito,osatutkimus |  |  | 606 | 557 | 100% | name | 100 |  |  | N[29] |  |  |  | Blood |  |
-| 5778 | b-nil,osatutkimus |  |  | 649 | 595 | 100% | name | 100 |  |  | N[29] |  |  |  | Blood |  |
-| 5779 | b-nipttri |  |  | 2476 | 2222 | 96% | name | 100 |  |  | N[399] |  | B -Sikiön trisomiatutkimus äidin verinäytteestä |  | Blood |  |
-| 5780 | b-pvk+t,osatutkimus |  |  | 1055 | 309 | 100% | name | 100 |  |  | N[1055] |  |  |  | Blood |  |
-| 5781 | b-pvk+t,osatutkimus2474 |  |  | 632 | 183 | 100% | name | 100 |  |  | N[632] |  |  |  | Blood |  |
-| 5782 | b-tb1,osatutkimus |  |  | 646 | 593 | 100% | name | 100 |  |  | N[143] | BELOW 48% |  |  | Blood |  |
-| 5783 | b-tb2,osatutkimus |  |  | 648 | 595 | 100% | name | 100 |  |  | N[143] | BELOW 48% |  |  | Blood |  |
-| 5784 | bm-kromos |  |  | 4235 | 3554 | 99% | name | 100 |  |  | N[839];A[34] |  | Bm-Kromosomitutkimus |  | Bone marrow |  |
-| 5785 | bm-mggfe | form | form | 660 | 470 | 5% | name+unit | 100 |  |  |  |  | Bm-Luuydintutkimus, MGG- ja rautavärjäys |  | Bone marrow |  |
-| 5786 | bm-mggfe |  |  | 12278 | 7151 | 95% | name | 100 |  |  | N[2124];A[106] |  | Bm-Luuydintutkimus, MGG- ja rautavärjäys |  | Bone marrow |  |
-| 5787 | e-rdw,osatutkimus(19976e-rdw) | % | % | 1578 | 976 | 100% | name+unit+values | 0 | [12, 13, 13, 13, 13, 13, 14, 14, 14] | AF[0,15] AM[0,14] | N[1478];A[100] |  |  |  | Erythrocyte |  |
-| 5788 | e-rdw,osatutkimus(e-rdw) | % | % | 3731 | 1897 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] | AF[0,15] AM[0,14] | N[3515];A[216] |  |  |  | Erythrocyte |  |
-| 5789 | hpvaptimapanther,apututkimustulostensiirtoon |  |  | 649 | 447 | 100% | name | 100 |  |  |  | POS 37%, NEG 63% |  |  |  |  |
-| 5790 | huume-jalääkeainetutkimus,laaja,varmistus |  |  | 749 | 181 | 100% | name | 100 |  |  | N[36] | NEG 3% |  |  |  |  |
-| 5791 | keliakiaperustutkimuspaketti |  |  | 2590 | 2548 | 100% | name | 100 |  |  | N[1278] |  |  |  |  |  |
-| 5792 | kilpirauhasentutkimuspaketti |  |  | 9919 | 7371 | 100% | name | 100 |  |  | N[4933] |  |  |  |  |  |
-| 5793 | laajatutkimuspaketti,mies |  |  | 5536 | 3990 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5794 | laajatutkimuspaketti,nainen |  |  | 2800 | 2293 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5795 | ln-padsent |  |  | 3157 | 2991 | 100% | name | 100 |  |  | N[151];A[61];AA[75] |  | Ln-Vartijaimusolmuketutkimus (sentinel node) |  | Lymph node |  |
-| 5796 | p-krea,osatutki4600 | umol/l | umol/l | 589 | 161 | 98% | name+unit+values | 0 | [54, 62, 70, 77, 87, 98, 111, 127, 157] | AF[50,90] AM[60,100] | N[296];A[293] |  |  |  | Plasma |  |
-| 5797 | p-krea,osatutkimus | umol/l | umol/l | 914 | 283 | 99% | name+unit+values | 0 | [58, 64, 69, 73, 80, 87, 96, 107, 135] | AF[50,90] AM[60,100] | N[576];A[338] |  |  |  | Plasma |  |
-| 5798 | perusteellinentutkimuspaketti |  |  | 2925 | 2457 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5799 | perustutkimus,esitiedot |  |  | 7384 | 4810 | 100% | name | 100 |  |  | N[982] |  |  |  |  |  |
-| 5800 | perustutkimus,esitiedot(u-tutkesi) |  |  | 655 | 486 | 100% | name | 100 |  |  | N[655] |  |  |  |  |  |
-| 5801 | pt-sper-1 |  |  | 766 | 664 | 99% | name | 98.83 |  |  | N[60];A[15] | POS 4%, NEG 21% | Pt-Siemennestetutkimus, suppea |  | Patient |  |
-| 5802 | pt-sper-2 |  |  | 516 | 435 | 93% | name | 100 |  |  | N[28] |  | Pt-Siemennestetutkimus, laaja |  | Patient |  |
-| 5803 | pt-sper-3 |  |  | 745 | 645 | 100% | name | 100 |  |  |  |  | Pt-Siemennestetutkimus, laaja lisätutkimuksin |  | Patient |  |
-| 5804 | syto |  |  | 1107 | 814 | 100% | name | 100 |  |  |  |  |  | -Irtosolututkimus, muu; Peritoneaalinesteen irtosolututkimus; Bronkuseritteen irtosolututkimus; Likvorin irtosolututkimus; Mahalaukun irtosolututkimus; Nenän irtosolututkimus; Pleuranesteen irtosolututkimus; Rintarauhaseritteen irtosolututkimus; Virtsan irtosolututkimus; Ysköksen irtosolututkimus; Kohdun irtosolututkimus; Irtosolututkimus, nivelneste; Irtosolututkimus, poskiontelo; Irtosolututkimus, silmän sidekalvo |  |  |
-| 5805 | ts-kromhem |  |  | 895 | 734 | 100% | name | 100 |  |  | N[17] |  | Ts-Kromosomitutkimus, hematologinen |  | Tissue |  |
-| 5806 | u-huumlct |  |  | 17848 | 4927 | 100% | name | 100 |  |  | N[8151] | POS <1%, NEG 5% | U -Huume- ja lääkeainetutkimus, laaja, varmistus |  | Urine |  |
-| 5807 | u-laajahuume-jalääkeainetutkimus |  |  | 709 | 90 | 100% | name | 100 |  |  |  | NEG 4% |  |  | Urine |  |
-| 5808 | u-laajahuume-jalääkeainetutkimus,semikvantitatiivinen |  |  | 771 | 157 | 100% | name | 100 |  |  |  | NEG 12% |  |  | Urine |  |
-| 5809 | u-tutk-1 |  |  | 10761 | 4570 | 100% | name+values | 93.26 | [0, 0, 1, 2, 5, 5, 5, 6, 7] |  | N[768];A[87] | POS 3%, NEG 3% | U -Virtsatutkimus 1 |  | Urine |  |
-| 5810 | u-tutk-2 |  |  | 2373 | 1480 | 100% | name | 100 |  |  | N[53] |  | U -Virtsatutkimus 2 |  | Urine |  |
+| 6058 | b-hkrhoi |  |  | 155 | 130 | 90% | name+values | 0 | [0.3, 0.32, 0.36, 0.38, 0.4, 0.42, 0.44, 0.46, 0.49] |  | A[65] |  |  |  | Blood |  |
+| 6059 | fl-gyn-hoi |  |  | 722 | 625 | 100% | name | 100 |  |  | N[54] |  |  |  | Vaginal discharge |  |
+| 6060 | fp-kolhdl | mmol/l | mmol/l | 1223 | 406 | 100% | name+unit+values | 0 | [0.97, 1.1, 1.22, 1.33, 1.44, 1.55, 1.7, 1.88, 2.12] | AF[1,] AM[1,] | A[148] |  |  |  | Fasting plasma |  |
+| 6061 | fs-kol/hdl/mbo |  |  | 163 | 135 | 100% | name+values | 0 | [2.1, 2.2, 2.4, 2.6, 2.8, 3.1, 3.3, 3.6, 4] |  |  |  |  |  | Fasting serum |  |
+| 6062 | fs-non-hdl/mbo | mmol/l | mmol/l | 163 | 135 | 100% | name+unit+values | 0 | [2, 2.2, 2.4, 2.6, 2.8, 3.1, 3.3, 3.7, 4.2] |  |  |  |  |  | Fasting serum |  |
+| 6063 | kol-hdl/kol | mmol/l | mmol/l | 129 | 102 | 100% | name+unit+values | 0 | [0.2, 0.23, 0.26, 0.29, 0.31, 0.33, 0.35, 0.39, 0.44] |  | N[129] |  |  |  |  |  |
+| 6064 | kol/hdl |  | ratio | 397 | 276 | 100% | name+unit+values | 0 | [2.3, 2.7, 2.9, 3.2, 3.4, 3.7, 4, 4.5, 5] |  | N[207];A[71];H[36] |  |  |  |  |  |
+| 6065 | kol/hdl-su |  | ratio | 980 | 739 | 100% | name+unit+values | 0.1 | [2.5, 2.7, 2.9, 3.1, 3.4, 3.6, 3.8, 4.3, 4.9] |  | H[249] |  |  |  |  |  |
+| 6066 | kol/hdlsuh |  | ratio | 67038 | 40389 | 100% | name+unit+values | 0.06 | [2.3, 2.6, 2.9, 3.1, 3.4, 3.7, 4, 4.5, 5.3] |  | N[12];A[10] |  |  |  |  |  |
+| 6067 | non-hdl(paasto) |  |  | 9008 | 7024 | 100% | name+values | 0.1 | [2.1, 2.5, 2.8, 3.1, 3.4, 3.6, 3.9, 4.3, 4.8] |  | N[3220];H[1510] |  |  |  |  |  |
+| 6068 | non-hdlvv65 |  |  | 250 | 226 | 100% | name+values | 0 | [2.1, 2.4, 2.6, 2.8, 3.2, 3.4, 3.6, 3.9, 4.5] |  | N[188];H[62] |  |  |  |  |  |
+| 6069 | p-clhoi | mmol/l | mmol/l | 161 | 125 | 100% | name+unit+values | 0 | [97, 99, 101, 102, 103, 105, 106, 107, 108] |  | A[17] |  |  |  | Plasma |  |
+| 6070 | p-khoi |  |  | 242 | 195 | 84% | name+values | 0 | [3.4, 3.6, 3.7, 3.9, 4, 4.1, 4.3, 4.5, 4.7] |  | A[28] |  |  |  | Plasma |  |
+| 6071 | p-ko-hdl | mmol/l | mmol/l | 298 | 275 | 83% | name+unit+values | 0 | [0.91, 1.03, 1.14, 1.24, 1.33, 1.42, 1.52, 1.65, 1.91] |  | N[215];L[83] |  |  |  | Plasma |  |
+| 6072 | p-nahoi | mmol/l | mmol/l | 289 | 235 | 100% | name+unit+values | 0 | [132, 134, 135, 137, 139, 140, 141, 142, 144] |  | A[121] |  |  |  | Plasma |  |
+| 6073 | p-non-hdl. |  |  | 9467 | 8794 | 100% | name+values | 0.41 | [1.6, 1.8, 2.1, 2.3, 2.6, 2.8, 3.2, 3.5, 4.1] |  |  |  |  |  | Plasma |  |
+| 6074 | p-tnt-hoi |  |  | 157 | 93 | 89% | name | 94.27 |  |  |  | BELOW 92% |  |  | Plasma |  |
+| 6075 | p-tnthoi |  |  | 202 | 174 | 95% | name | 100 |  |  |  | NEG 50%, BELOW 45% |  |  | Plasma |  |
+| 6076 | pt-ekghoi |  |  | 14150 | 4665 | 100% | name | 100 |  |  | N[89] |  |  |  | Patient |  |
+| 6077 | s-kol/hdl |  |  | 744 | 435 | 100% | name+values | 37.5 | [2.1, 2.3, 2.6, 2.7, 2.9, 3.1, 3.4, 3.8, 4.4] |  |  |  |  |  | Serum |  |
+| 6078 | s-w-h:a |  |  | 1091 | 1021 | 99% | name | 100 |  | AF[,320] AM[,320] | N[207] | BELOW 98% |  |  | Serum |  |
+| 6079 | s-w-h:b | titre | titre | 338 | 318 | 31% | name+unit+values | 0 | [160, 160, 320, 320, 320, 320, 640, 640, 2500] | AF[,320] AM[,320] | N[14];A[110];H[23] |  |  |  | Serum |  |
+| 6080 | s-w-h:b |  |  | 761 | 726 | 69% | name | 95.8 |  | AF[,320] AM[,320] | N[179];H[14] | BELOW 92% |  |  | Serum |  |
+| 6081 | s-w-h:d | titre | titre | 161 | 144 | 15% | name+unit+values | 0 | [160, 160, 320, 320, 320, 640, 640, 1280, 2500] | AF[,320] | A[56];H[12] |  |  |  | Serum |  |
+| 6082 | s-w-h:d |  |  | 938 | 891 | 85% | name | 97.76 |  | AF[,320] AM[,320] | N[197];A[6] | BELOW 95% |  |  | Serum |  |
+| 6083 | s-w-h:g.m | titre | titre | 121 | 113 | 11% | name+unit+values | 0 | [160, 160, 160, 320, 320, 320, 640, 640, 1280] | AF[,320] | N[7];A[36];H[9] |  |  |  | Serum |  |
+| 6084 | s-w-h:g.m |  |  | 978 | 920 | 89% | name | 98.16 |  | AF[,320] AM[,320] | N[192] | BELOW 96% |  |  | Serum |  |
+| 6085 | s-w-h:i | titre | titre | 243 | 225 | 22% | name+unit+values | 0 | [160, 160, 160, 160, 320, 320, 320, 640, 640] | AF[,320] AM[,320] | N[15];A[42];H[17] |  |  |  | Serum |  |
+| 6086 | s-w-h:i |  |  | 856 | 811 | 78% | name | 97.78 |  | AF[,320] AM[,320] | N[177] | BELOW 95% |  |  | Serum |  |
 

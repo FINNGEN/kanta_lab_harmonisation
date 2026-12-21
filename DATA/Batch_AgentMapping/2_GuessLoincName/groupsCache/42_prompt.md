@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,26 +158,41 @@ Here is group 42 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1921 | u-kemseul,bld |  |  | 3949 | 1209 | 100% | name | 99.34 |  |  |  | POS 28%, NEG 71% |  |  | Urine |  |
-| 1922 | u-kemseul,eryt |  |  | 6369 | 2187 | 100% | name+values | 82.68 | [1, 1, 1, 1, 2, 2, 2, 3, 3] | AF[5,7] AM[5,7] |  | POS 21%, NEG 49% |  |  | Urine |  |
-| 1923 | u-kemseul,glu |  |  | 3993 | 1216 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  | Urine |  |
-| 1924 | u-kemseul,gluk |  |  | 11618 | 4763 | 100% | name+values | 97.75 | [1, 1, 2, 3, 3, 3, 3, 3, 4] |  | N[3256] | POS 3%, NEG 35% |  |  | Urine |  |
-| 1925 | u-kemseul,ket |  |  | 4814 | 1595 | 100% | name | 99.83 |  |  |  | POS 5%, NEG 79% |  |  | Urine |  |
-| 1926 | u-kemseul,keto |  |  | 1299 | 825 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 1927 | u-kemseul,leu |  |  | 3936 | 1208 | 100% | name | 99.19 |  |  |  | POS 27%, NEG 72% |  |  | Urine |  |
-| 1928 | u-kemseul,leuk |  |  | 6355 | 2186 | 100% | name+values | 78.73 | [1, 1, 2, 2, 2, 3, 3, 3, 4] |  |  | POS 26%, NEG 46% |  |  | Urine |  |
-| 1929 | u-kemseul,nit |  |  | 4375 | 1405 | 100% | name | 100 |  |  |  | POS 11%, NEG 81% |  |  | Urine |  |
-| 1930 | u-kemseul,nitr |  |  | 5947 | 1991 | 100% | name | 100 |  |  |  | POS 7%, NEG 65% |  |  | Urine |  |
-| 1931 | u-kemseul,omin.p |  |  | 4066 | 962 | 100% | name+values | 15.27 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 4%, BELOW 2% |  |  | Urine |  |
-| 1932 | u-kemseul,ph |  |  | 9754 | 3191 | 100% | name+values | 15.59 | [5.5, 5.5, 6, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
-| 1933 | u-kemseul,pro |  |  | 3972 | 1211 | 100% | name | 99.67 |  |  |  | POS 6%, NEG 94% |  |  | Urine |  |
-| 1934 | u-kemseul,prot |  |  | 6363 | 2188 | 100% | name+values | 89.56 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  |  | POS 12%, NEG 56% |  |  | Urine |  |
-| 1935 | u-kemseul,u-gluk-o |  |  | 1845 | 539 | 100% | name | 92.68 |  |  |  | POS 7%, NEG 91% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 1936 | u-kemseul,u-hb-o |  |  | 1652 | 454 | 100% | name+values | 85.23 | [1, 1, 1, 2, 2, 2, 2, 2, 3] |  |  | POS 17%, NEG 68% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 1937 | u-kemseul,u-keto-o |  |  | 1842 | 539 | 100% | name | 96.53 |  |  |  | POS 4%, NEG 95% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 1938 | u-kemseul,u-leuk-o |  |  | 1817 | 539 | 100% | name+values | 77.49 | [1, 1, 2, 2, 2, 3, 3, 3, 4] |  |  | POS 25%, NEG 74% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 1939 | u-kemseul,u-nitr-o |  |  | 1822 | 539 | 100% | name | 100 |  |  |  | POS 12%, NEG 87% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 1940 | u-kemseul,u-ph |  |  | 2019 | 605 | 100% | name+values | 0.74 | [5.5, 6, 6.5, 6.5, 7, 7, 7, 7, 7.5] |  |  |  |  |  | Urine |  |
-| 1941 | u-kemseul,u-prot-o |  |  | 1642 | 454 | 100% | name+values | 88.12 | [1, 1, 1, 1, 1, 2, 2, 2, 3] |  |  | POS 13%, NEG 79% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 1942 | u-kemseul,u-suhti |  |  | 1659 | 458 | 100% | name+values | 11.15 | [1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  | ABOVE <1% |  |  | Urine |  |
+| 1939 | -pdgfr(ib) |  |  | 126 | 123 | 100% | name | 100 |  |  | N[30] | NEG 100% |  |  |  |  |
+| 1940 | -pl-12 |  |  | 867 | 759 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
+| 1941 | -pl-7 |  |  | 867 | 759 | 100% | name | 100 |  |  | A[20] | POS 3%, NEG 97% |  |  |  |  |
+| 1942 | ab-pco2(t) | kpa | kpa | 5147 | 1547 | 98% | name+unit+values | 0 | [3.8, 4.2, 4.53, 4.8, 5, 5.3, 5.6, 6.1, 7.1] | AF[4.5,6] AM[4.5,6] | A[2480] |  |  |  | Arterial blood |  |
+| 1943 | ab-pco2(t) |  |  | 127 | 103 | 2% | name | 70.08 |  | AF[4.5,6] AM[4.5,6] | A[25] |  |  |  | Arterial blood |  |
+| 1944 | ab-ph(t) |  |  | 5275 | 1584 | 100% | name+values | 1.73 | [7.31, 7.37, 7.4, 7.42, 7.43, 7.45, 7.46, 7.48, 7.5] | AF[7.35,7.45] AM[7.35,7.45] | A[2407] |  |  |  | Arterial blood |  |
+| 1945 | ab-po2(t) | kpa | kpa | 5149 | 1547 | 98% | name+unit+values | 0 | [7.6, 8.6, 9.3, 9.9, 10.5, 11.2, 12, 13.1, 15.1] | AF[11,14.4] AM[11,14.4] | A[3499] |  |  |  | Arterial blood |  |
+| 1946 | ab-po2(t) |  |  | 123 | 100 | 2% | name | 69.92 |  | AF[11,14.4] AM[11,14.4] | A[34] |  |  |  | Arterial blood |  |
+| 1947 | p-pg1/pg2 |  |  | 214 | 208 | 100% | name+values | 3.27 | [5.71, 7.28, 7.9, 8.44, 9.13, 9.67, 10.2, 11.31, 12.54] |  | N[15] |  |  |  | Plasma |  |
+| 1948 | pdgfr |  |  | 466 | 436 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1949 | ph(akt) | ph | ph | 16095 | 6589 | 98% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  | N[776] |  |  |  |  |  |
+| 1950 | ph(akt) |  |  | 402 | 273 | 2% | name | 95.52 |  |  |  |  |  |  |  |  |
+| 1951 | phakt. | ph | ph | 142 | 76 | 100% | name+unit+values | 0 | [7.35, 7.37, 7.38, 7.39, 7.4, 7.4, 7.42, 7.43, 7.44] |  |  |  |  |  |  |  |
+| 1952 | polynuk | osuus | osuus | 181 | 148 | 73% | name+unit+values | 0 | [0.03, 0.05, 0.09, 0.14, 0.17, 0.25, 0.43, 0.63, 0.82] |  |  |  |  |  |  |  |
+| 1953 | pt-polambl |  |  | 350 | 341 | 100% | name | 100 |  |  | N[9] |  |  |  | Patient |  |
+| 1954 | pt-polambs |  |  | 698 | 695 | 100% | name | 100 |  |  | N[43] |  |  |  | Patient |  |
+| 1955 | pöly-er |  |  | 123 | 108 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1956 | s-flt/pgf |  |  | 326 | 204 | 100% | name+values | 1.23 | [2.25, 4.49, 7.49, 14.06, 24.98, 41.76, 56.32, 84.19, 135.5] |  |  |  |  |  | Serum |  |
+| 1957 | s-ph(akt) | ph | ph | 116414 | 29619 | 99% | name+unit+values | 0.44 | [7.34, 7.36, 7.38, 7.39, 7.4, 7.41, 7.42, 7.43, 7.45] |  | N[1883] |  |  |  | Serum |  |
+| 1958 | s-ph(akt) |  |  | 1357 | 1036 | 1% | name | 100 |  |  | N[10] |  |  |  | Serum |  |
+| 1959 | s-pl12-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1960 | s-plgf | ng/l | ng/l | 289 | 185 | 100% | name+unit+values | 0 | [58.5, 79.1, 106.6, 128, 157, 207, 288, 412, 651] |  |  |  |  |  | Serum |  |
+| 1961 | s-pöly-s | u/ml | u/ml | 165 | 144 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.05, 0.07, 0.1, 0.28, 1.04, 9.36] |  | A[48] |  |  |  | Serum | Stimulation, stimulated |
+| 1962 | s-pölyryh | u/ml | u/ml | 228 | 225 | 64% | name+unit+values | 0 | [0.02, 0.03, 0.05, 0.07, 0.12, 0.36, 1.24, 3.44, 10] | AF[,0.35] AM[,0.35] | A[48];H[44] |  |  |  | Serum |  |
+| 1963 | s-pölyryh |  |  | 129 | 128 | 36% | name+values | 38.76 | [0.02, 0.03, 0.05, 0.06, 0.11, 0.25, 0.78, 4.02, 21.2] | AF[0,0.35] | A[16];H[14] | BELOW 35% |  |  | Serum |  |
+| 1964 | s-pölyt | u/ml | u/ml | 223 | 223 | 45% | name+unit+values | 0 | [0.14, 0.21, 0.42, 0.87, 1.5, 2.5, 4.49, 10, 17.1] |  | N[20];A[36];H[124] |  |  |  | Serum |  |
+| 1965 | s-pölyt |  |  | 272 | 254 | 55% | name | 100 |  |  | N[91] | BELOW 93% |  |  | Serum |  |
+| 1966 | sy-polymor | osuus | osuus | 274 | 188 | 77% | name+unit+values | 0 | [0.14, 0.35, 0.48, 0.62, 0.72, 0.8, 0.87, 0.91, 0.94] |  |  |  |  |  | Synovial fluid |  |
+| 1967 | u-ph-0 |  |  | 1802 | 446 | 100% | name+values | 4.94 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] | AF[5,7] AM[5,7] | N[1719];A[74] |  |  |  | Urine |  |
+| 1968 | u-ph-huu |  |  | 13759 | 5238 | 100% | name+values | 3.15 | [5, 5.5, 6, 6, 6.5, 6.5, 7, 7, 7.5] |  | N[4021] | ABOVE <1% |  |  | Urine |  |
+| 1969 | u-ph-hy |  |  | 2442 | 1331 | 100% | name+values | 0.25 | [5.5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
+| 1970 | u-ph. |  |  | 25786 | 11483 | 100% | name+values | 1.59 | [5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7, 7] |  | N[6983] | ABOVE <1% |  |  | Urine |  |
+| 1971 | u-phhu |  |  | 214 | 141 | 100% | name | 90.19 |  |  | N[14];A[8] |  |  |  | Urine |  |
+| 1972 | u-phv |  |  | 737 | 515 | 100% | name+values | 0.27 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
+| 1973 | zb-pco2(t) | kpa | kpa | 157 | 17 | 100% | name+unit | 0 |  |  |  |  |  |  | Central blood |  |
+| 1974 | zb-ph(t) |  |  | 158 | 17 | 100% | name | 0.63 |  |  | A[30] |  |  |  | Central blood |  |
+| 1975 | zb-po2(t) | kpa | kpa | 157 | 17 | 100% | name+unit | 0 |  |  | A[124] |  |  |  | Central blood |  |
 

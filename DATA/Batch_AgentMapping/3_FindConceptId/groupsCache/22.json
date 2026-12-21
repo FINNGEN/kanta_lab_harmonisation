@@ -1,275 +1,397 @@
 {
   "rows": [
     {
-      "row_id": 894,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-vitamiini-25-oh names total 25-OH vitamin D ; [Moles/volume] bcs UNIT nmol/l and deciles [49..119] ; in Serum or Plasma bcs no specimen stated in code, standard specimen matching ref range AF[50,] AM[50,]",
+      "row_id": 1039,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs c19ag in TEST_NAME ; [Presence] bcs pos_neg_p NEG 98% ; in Respiratory system specimen bcs no specimen stated in code, respiratory is standard for COVID-19 Ag ; by Rapid immunoassay bcs vt (vieritesti, point-of-care/rapid test) in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "No specimen prefix is stated in TEST_NAME d-vitamiini-25-oh, though Serum or Plasma is standard."
+          "omop_concept_id": "36033641",
+          "reason": "Specifies Upper respiratory specimen instead of Respiratory system specimen, though no anatomical subsite is stated in -c19agvt."
         }
       ]
     },
     {
-      "row_id": 895,
-      "omop_concept_id": "3006653",
-      "omop_concept_name": "Thiamine [Moles/volume] in Blood",
-      "reasoning": "Thiamine bcs b1-vit and LongName B1-vitamiini ; [Moles/volume] bcs UNIT nmol/l and deciles [94..186] ; in Blood bcs prefix fb- (fasting blood), no --fasting concept in candidates",
+      "row_id": 1040,
+      "omop_concept_id": "36032419",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag in TEST_NAME ; [Presence] bcs qualitative antigen test ; in Upper respiratory specimen bcs no specimen prefix in -cv19agj, standard COVID-19 Ag swab site ; by Immunoassay bcs j suffix does not state rapid test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "44787087",
-          "reason": "Whole-blood vitamin B1 assays often measure thiamine pyrophosphate specifically, though TEST_NAME and LongName state only B1-vitamiini."
+          "omop_concept_id": "723477",
+          "reason": "Used by 3.6M records and uses broader Respiratory system specimen, if -cv19agj is a rapid immunoassay."
         }
       ]
     },
     {
-      "row_id": 896,
-      "omop_concept_id": "3028717",
-      "omop_concept_name": "Thiamine [Mass/volume] in Blood",
-      "reasoning": "Thiamine bcs b1-vit and LongName B1-vitamiini ; [Mass/volume] bcs UNIT ug/l and deciles [44..82] ; in Blood bcs prefix fb- (fasting blood), no --fasting concept in candidates",
+      "row_id": 1041,
+      "omop_concept_id": "36032419",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag in TEST_NAME ; [Presence] bcs qualitative antigen test ; in Upper respiratory specimen bcs no specimen prefix in -cv19agl, standard COVID-19 Ag swab site ; by Immunoassay bcs l suffix does not state rapid test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Fasting status from fb- is not represented in the LOINC candidate, and mass/volume thiamine pyrophosphate in blood is absent from candidates."
+          "omop_concept_id": "723477",
+          "reason": "Uses broader Respiratory system specimen and has 3.6M records, if -cv19agl is a rapid immunoassay."
         }
       ]
     },
     {
-      "row_id": 897,
-      "omop_concept_id": "44787085",
-      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Blood",
-      "reasoning": "Pyridoxal phosphate bcs b6-vit and analyte_meaning B6-vitamiini (clinical vitamin B6 assay measures PLP) ; [Moles/volume] bcs UNIT nmol/l and deciles [66..233] ; in Blood bcs prefix fb- (fasting blood), no --fasting concept in candidates",
+      "row_id": 1042,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19 in TEST_NAME and non-blood rapid test ; [Presence] bcs pos_neg_p POS 8%, NEG 52% and test_outcome A[816] ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs pika (pikatesti, rapid test) in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME names B6-vitamiini rather than pyridoxal phosphate explicitly, and fasting status from fb- is not represented."
+          "omop_concept_id": "36033641",
+          "reason": "Specifies Upper respiratory specimen instead of Respiratory system specimen, though no subsite is stated in -cv19pika."
         }
       ]
     },
     {
-      "row_id": 898,
-      "omop_concept_id": "3013005",
-      "omop_concept_name": "Retinol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Retinol bcs a-vit and LongName fP-A-vitamiini ; [Moles/volume] bcs UNIT umol/l and deciles [0.9..2.6] ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting concept in candidates",
+      "row_id": 1043,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19 in TEST_NAME and non-blood rapid test ; [Presence] bcs pos_neg_p POS 5%, NEG 94% and test_outcome A[166] ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs vt (vieritesti, point-of-care/rapid test) in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Fasting status from fp- is not represented in the LOINC candidate."
+          "omop_concept_id": "36033641",
+          "reason": "Specifies Upper respiratory specimen instead of Respiratory system specimen, though no subsite is stated in -cv19vt."
         }
       ]
     },
     {
-      "row_id": 899,
-      "omop_concept_id": "40764997",
-      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma",
-      "reasoning": "Pyridoxal phosphate bcs b6-vit and LongName fP-B6-vitamiini with ref range [20,120] matching plasma PLP ; [Moles/volume] bcs UNIT nmol/l and deciles [28..347] ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting concept in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME names B6-vitamiini rather than pyridoxal phosphate explicitly, and fasting status from fp- is not represented."
-        }
-      ]
-    },
-    {
-      "row_id": 900,
-      "omop_concept_id": "40764997",
-      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma",
-      "reasoning": "Pyridoxal phosphate bcs b6-vit and LongName fP-B6-vitamiini with ref range [20,120] ; [Moles/volume] bcs deciles [53..342] and ref range AF[20,120] matching nmol/l ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting concept in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT is missing (evidence_level name+values), and fasting status from fp- is not represented."
-        }
-      ]
-    },
-    {
-      "row_id": 901,
-      "omop_concept_id": "3013005",
-      "omop_concept_name": "Retinol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Retinol bcs a-vit and LongName fS-A-vitamiini ; [Moles/volume] bcs UNIT umol/l, deciles [1..2.9] and ref range [0.7,4.2] ; in Serum or Plasma bcs prefix fs- (fasting serum), no --fasting concept in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Fasting status from fs- is not represented in the LOINC candidate."
-        }
-      ]
-    },
-    {
-      "row_id": 902,
-      "omop_concept_id": "3000208",
-      "omop_concept_name": "Alpha tocopherol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Alpha tocopherol bcs e-vit and LongName fS-E-Vitamiini (vitamin E is clinically assayed as alpha-tocopherol, ref [12,37]) ; [Moles/volume] bcs UNIT umol/l and deciles [15..40] ; in Serum or Plasma bcs prefix fs- (fasting serum), no --fasting concept in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3006398",
-          "reason": "Could be total tocopherols if the Finnish fS-E-Vit code does not distinguish alpha-tocopherol from other tocopherols; fasting status from fs- is also unrepresented."
-        }
-      ]
-    },
-    {
-      "row_id": 903,
-      "omop_concept_id": "3009035",
-      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cobalamin (Vitamin B12) bcs b-12-vitamiini ; [Moles/volume] bcs UNIT pmol/l, deciles [230..968] and ref range [145,570] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "row_id": 1044,
+      "omop_concept_id": "3044331",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Arterial blood",
+      "reasoning": "Calcium.ionized bcs ca++ in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 1.08-1.24 ; in Arterial blood bcs ab- prefix (Arterial blood)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 904,
-      "omop_concept_id": "3009035",
-      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cobalamin (Vitamin B12) bcs b12-vit and LongName P -B-12-Vitamiini ; [Moles/volume] bcs UNIT pmol/l, deciles [205..744] and ref range [145,570] ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 905,
-      "omop_concept_id": "3009035",
-      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cobalamin (Vitamin B12) bcs b12-vit and LongName P -B-12-Vitamiini ; [Moles/volume] bcs ref range [145,570] pmol/l and pos_neg_p ABOVE 53%, BELOW 5% confirming quantitative reporting ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "medium",
+      "row_id": 1045,
+      "omop_concept_id": "3039152",
+      "omop_concept_name": "Microscopic observation [Identifier] in Blood by Giemsa stain",
+      "reasoning": "Microscopic observation [Identifier] bcs sively (sivelyvalmiste, peripheral blood smear) in TEST_NAME ; in Blood bcs b- prefix (Blood) ; by Giemsa stain bcs Finnish blood smears use May-Grunwald-Giemsa stain and no unstained/light-microscopy Blood candidate exists",
+      "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing (evidence_level name), though reference range [145,570] indicates pmol/l."
+          "reason": "Microscopic observation [Identifier] in Blood by Light microscopy (without specifying Giemsa stain) is missing from the candidate table."
+        },
+        {
+          "omop_concept_id": "1091136",
+          "reason": "Microscopic observation [Identifier] in Specimen avoids assuming Giemsa stain, but drops the Blood specimen stated by b-."
         }
       ]
     },
     {
-      "row_id": 906,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-25 and LongName P -D-vitamiini-25-OH ; [Moles/volume] bcs UNIT nmol/l, deciles [48..122] and ref range [50,] ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 907,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-25 and LongName P -D-vitamiini-25-OH ; [Moles/volume] bcs ref range lower bound 50 and Finnish SI convention (nmol/l), with BELOW 9% indicating quantitative reporting ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "row_id": 1046,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca++ in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, value_deciles 1.13-1.3, and reference_ranges 1.15-1.3 ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing (evidence_level name)."
+          "omop_concept_id": "3021119",
+          "reason": "Calcium.ionized [Moles/volume] in Blood is equally plausible if unprefixed ca++ comes from whole-blood analyzers, as no specimen prefix is present."
         }
       ]
     },
     {
-      "row_id": 908,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-vitamiini-25-oh ; [Moles/volume] bcs UNIT nmol/l, deciles [51..114] and ref range [50,] ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 909,
-      "omop_concept_id": "3009035",
-      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cobalamin (Vitamin B12) bcs b12-vit and LongName S -B12-vitamiini ; [Moles/volume] bcs UNIT pmol/l, deciles [231..782] and ref range [145,570] ; in Serum or Plasma bcs prefix s- (Serum)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 910,
-      "omop_concept_id": "3009035",
-      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cobalamin (Vitamin B12) bcs b12-vit and LongName S -B12-vitamiini ; [Moles/volume] bcs ref range [145,652] pmol/l and pos_neg_p ABOVE 23%, BELOW 8% confirming quantitative reporting ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 1047,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca++ in TEST_NAME ; [Moles/volume] bcs reference_ranges 1.15-1.3 (mmol/L) ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing (evidence_level name), though reference range [145,652] indicates pmol/l."
+          "omop_concept_id": "3021119",
+          "reason": "Calcium.ionized [Moles/volume] in Blood is equally plausible if unprefixed ca++ comes from whole-blood analyzers, as no specimen prefix is present."
         }
       ]
     },
     {
-      "row_id": 911,
-      "omop_concept_id": "3009035",
-      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cobalamin (Vitamin B12) bcs b12-vitamiini ; [Moles/volume] bcs UNIT pmol/l, deciles [231..862] and ref range [145,570]/[180,700] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 1048,
+      "omop_concept_id": "3026402",
+      "omop_concept_name": "Cephalexin [Susceptibility]",
+      "reasoning": "Cephalexin bcs cefalexin in TEST_NAME ; [Susceptibility] bcs plain antimicrobial name without serum prefix or IgE suffix and test_outcome N[931]",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 912,
-      "omop_concept_id": "40764997",
-      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma",
-      "reasoning": "Pyridoxal phosphate bcs b6-vit and LongName S -B6-vitamiini with ref range [51,183] ; [Moles/volume] bcs UNIT nmol/l and deciles [39..338] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 1049,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladhe (Cladosporium herbarum) and e (IgE) in TEST_NAME ; [Units/volume] bcs UNIT u/ml, value_deciles 0-0.33, and reference_ranges [,0.35] ; in Serum bcs no specimen prefix in code, specific IgE is measured in serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1050,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladhe (Cladosporium herbarum) and e (IgE) in TEST_NAME ; [Units/volume] bcs pos_neg_p BELOW 90% indicating censored quantitative values ; in Serum bcs no specimen prefix in code, specific IgE is measured in serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1051,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue-celle in TEST_NAME ; [Presence] bcs pos_neg_p POS 13%, NEG 85% ; in Vaginal fluid bcs clue cells are examined in vaginal fluid despite no prefix ; by Wet preparation bcs no method-free in-Vaginal-fluid candidate in list and wet prep is standard",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME and LongName state B6-vitamiini rather than pyridoxal phosphate explicitly."
+          "omop_concept_id": "3047152",
+          "reason": "Uses unspecified Specimen instead of Vaginal fluid, matching the lack of specimen prefix in clue-celle."
         }
       ]
     },
     {
-      "row_id": 913,
-      "omop_concept_id": "3011391",
-      "omop_concept_name": "Calcitriol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Calcitriol bcs d-1,25 and LongName S -D-vitamiini-1,25-OH ; [Moles/volume] bcs UNIT pmol/l, deciles [55..170] and ref range [48,190] ; in Serum or Plasma bcs prefix s- (Serum)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 914,
-      "omop_concept_id": "3011391",
-      "omop_concept_name": "Calcitriol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Calcitriol bcs d-1,25 and LongName S -D-vitamiini-1,25-OH ; [Moles/volume] bcs deciles [54..168] and ref range [48,190] matching pmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 915,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-25 and LongName S -D-vitamiini-25-OH ; [Moles/volume] bcs UNIT nmol/l, deciles [47..117] and ref range [50,] ; in Serum or Plasma bcs prefix s- (Serum)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 916,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-25 and LongName S -D-vitamiini-25-OH ; [Moles/volume] bcs ref range lower bound 50 and Finnish SI convention (nmol/l) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 1052,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19nho in TEST_NAME ; [Presence] bcs nho (nukleiinihappo osoitus, qualitative) ; in Specimen bcs no specimen prefix in cv19nhopth ; by NAA with probe detection bcs nho (nucleic acid test)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing (evidence_level name)."
+          "omop_concept_id": "706163",
+          "reason": "Specifies Respiratory system specimen (16.8M records), which is the usual specimen for SARS-CoV-2 PCR though not stated in cv19nhopth."
         }
       ]
     },
     {
-      "row_id": 917,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-vitamiini-25-oh ; [Moles/volume] bcs UNIT nmol/l, deciles [49..120] and ref range [50,] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 1053,
+      "omop_concept_id": "1989163",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) lineage [Type] in Specimen by Sequencing",
+      "reasoning": "SARS-CoV-2 (COVID-19) lineage [Type] bcs cv19 in TEST_NAME ; in Specimen bcs no specimen stated in code ; by Sequencing bcs sekv (sekvensointi) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033652",
+          "reason": "SARS-CoV-2 (COVID-19) lineage [Identifier] in Specimen by Molecular genetics method has 45,850 records and is the standard LOINC term for lineage reporting."
+        },
+        {
+          "omop_concept_id": "36033667",
+          "reason": "SARS-CoV-2 (COVID-19) variant [Type] in Specimen by Sequencing if the local test reports variant rather than lineage."
+        }
+      ]
+    },
+    {
+      "row_id": 1054,
+      "omop_concept_id": "3032057",
+      "omop_concept_name": "Clostridioides difficile [Presence] in Stool",
+      "reasoning": "Clostridioides difficile bcs cldi in TEST_NAME (seul = seulonta, screening) ; [Presence] bcs pos_neg_p POS 10%, NEG 85% ; in Stool bcs f- prefix (Feces)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492321",
+          "reason": "Clostridioides difficile glutamate dehydrogenase and toxins A+B [Presence] in Stool by Rapid immunoassay, as Finnish F-CldiSeul often uses combined GDH/toxin rapid screening."
+        },
+        {
+          "omop_concept_id": "42529204",
+          "reason": "Clostridioides difficile glutamate dehydrogenase [Presence] in Stool by Immunoassay, if F-CldiSeul is a GDH-only screening assay."
+        }
+      ]
+    },
+    {
+      "row_id": 1055,
+      "omop_concept_id": "3032068",
+      "omop_concept_name": "Clostridioides difficile toxin A+B [Presence] in Stool",
+      "reasoning": "Clostridioides difficile toxin A+B bcs cldi and tx (toxin) in TEST_NAME ; [Presence] bcs qualitative toxin detection ; in Stool bcs f- prefix (Feces)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025307",
+          "reason": "Clostridioides difficile toxin A+B [Presence] in Stool by Cytotoxin tissue culture assay, if v in vtx stands for viljely (culture)."
+        },
+        {
+          "omop_concept_id": "3023270",
+          "reason": "Clostridioides difficile toxin B [Presence] in Stool, if the assay detects toxin B only."
+        }
+      ]
+    },
+    {
+      "row_id": 1056,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue in TEST_NAME ; [Presence] bcs pos_neg_p POS 25%, NEG 40% ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs no method-free in-Vaginal-fluid candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Clue cells [Presence] in Vaginal fluid concept without a method is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 1057,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue in TEST_NAME ; [Presence] bcs pos_neg_p POS 35%, NEG 65% ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs -na suffix (Native preparation)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 918,
-      "omop_concept_id": "3024390",
-      "omop_concept_name": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-hydroxyvitamin D3 bcs d3-25 and LongName S -D3-vitamiini-25-OH ; [Moles/volume] bcs UNIT nmol/l and deciles [41..108] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 1058,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca++ in TEST_NAME ; [Moles/volume] bcs value_deciles 1.1-1.26 (mmol/L) ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1059,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs cl in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles 99-111 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1060,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation [Identifier] bcs pipelle (endometrial biopsy sampler) in TEST_NAME ; in Tissue by Hematoxylin and eosin stain bcs Pipelle obtains endometrial tissue for histology and no in-Endometrium histology candidate is present",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758733",
+          "reason": "Microscopic observation [Identifier] in Endometrium by Cyto stain matches the exact Endometrium specimen, though Pipelle is typically histology rather than cytology."
+        },
+        {
+          "omop_concept_id": "1091136",
+          "reason": "Microscopic observation [Identifier] in Specimen avoids assuming H&E or Cyto stain."
+        }
+      ]
+    },
+    {
+      "row_id": 1061,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca(akt) (aktiivinen kalsium, ionized calcium) in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, value_deciles 1.11-1.31, and reference_ranges 1.2-1.35 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1062,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca(akt) (aktiivinen kalsium, ionized calcium) in TEST_NAME ; [Moles/volume] bcs reference_ranges 1.2-1.35 (mmol/L) ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1063,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca-akt (aktiivinen kalsium, ionized calcium) in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, value_deciles 1.17-1.32, and reference_ranges 1-1.5 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1064,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs ca153 in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 8-146 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1065,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs ca199 in TEST_NAME ; [Units/volume] bcs UNIT u/ml, value_deciles 3-194, and reference_ranges [,37] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1066,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs cea in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and value_deciles 1.4-12.8 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1067,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs cea in TEST_NAME ; [Mass/volume] bcs UNIT ug/l, value_deciles 1.3-17.9, and reference_ranges [,5] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1068,
+      "omop_concept_id": "3035457",
+      "omop_concept_name": "Cefaclor IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cefaclor IgE Ab bcs cefac (cefaclor) and ie (IgE) in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 0.01-0.06 ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1069,
+      "omop_concept_id": "3015531",
+      "omop_concept_name": "Creatine kinase.macromolecular [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.macromolecular bcs ckmakr in TEST_NAME ; [Enzymatic activity/volume] bcs pos_neg_p BELOW 94% indicating numeric values below detection limit ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1070,
+      "omop_concept_id": "40759848",
+      "omop_concept_name": "Cladosporium cladosporioides IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium cladosporioides IgE Ab bcs cladcl (Cladosporium cladosporioides) and e (IgE) in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 0-0.02 ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1071,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladhe (Cladosporium herbarum) and e (IgE) in TEST_NAME ; [Units/volume] bcs UNIT u/ml, value_deciles 0-0.35, and reference_ranges [,0.35] ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1072,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladhe (Cladosporium herbarum) and e (IgE) in TEST_NAME ; [Units/volume] bcs value_deciles 0-0.55, reference_ranges [0,0.35], and pos_neg_p BELOW 64% ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1073,
+      "omop_concept_id": "586515",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ab bcs cv19ab in TEST_NAME ; [Presence] bcs p suffix and no numeric values ; in Serum or Plasma bcs s- prefix (Serum) ; by Immunoassay bcs no method-free Ab [Presence] candidate in Serum or Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36661369",
+          "reason": "SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay if the trailing p stands for pikatesti (rapid test)."
+        },
+        {
+          "omop_concept_id": "723480",
+          "reason": "SARS-CoV-2 (COVID-19) Ab [Interpretation] in Serum or Plasma if reported as an interpretive result rather than presence."
+        }
+      ]
+    },
+    {
+      "row_id": 1074,
+      "omop_concept_id": "36305723",
+      "omop_concept_name": "Liver fibrosis score in Serum or Plasma by Calculated by ELF",
+      "reasoning": "Liver fibrosis score by Calculated by ELF bcs elf in TEST_NAME and value_deciles 8.93-11.5 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "All 25 rows in group 22 (covering vitamins A, B1, B6, B12, D-25, D3-25, D-1,25, and E) were mappable to in-target LOINC concepts. A recurring pattern in this group is that Finnish fasting prefixes (`fb-`, `fp-`, `fs-` on rows 895-902) caused the earlier pass to append `--fasting` to its guesses, but no `--fasting` LOINC concepts exist for these vitamins in the candidate list (or in LOINC generally), so the plain concepts were selected with `medium` certainty. Similarly, generic Finnish vitamin names such as `B6-vitamiini` (`fb-b6-vit`, `fp-b6-vit`, `s-b6-vit`), `B1-vitamiini` (`fb-b1-vit`), and `E-Vitamiini` (`fs-e-vit`) required mapping to the specific biochemical forms routinely assayed (pyridoxal phosphate, thiamine, alpha tocopherol), with alternatives noted where ambiguity exists (e.g., thiamine vs thiamine pyrophosphate in whole blood, alpha tocopherol vs total tocopherols). For rows missing `UNIT` (`900`, `905`, `907`, `910`, `914`, `916`), `reference_ranges`, `value_deciles`, and `pos_neg_p` (`ABOVE`/`BELOW` percentages) consistently confirmed the quantitative SI molar concentrations."
+  "reflection": "All 36 rows in group 22 could be mapped, mostly with high or medium certainty. Routine chemistry, allergen/drug IgE (`cladhee`, `s-cladhee`, `s-cladcle`, `s-cefacie`), tumor markers (`s-ca153ver`, `s-ca199ver`, `s-ceakym`, `s-ceaver`), ionized calcium (`ab-ca++`, `p-ca++hoi`, `s-ca(akt)`, `s-ca-akt`), chloride (`p-cl:`), `s-ckmakr`, `s-elf`, and `cefalexin` matched cleanly.\n\nKey gaps and ambiguities in the candidate list:\n- **Method-free microscopic observations**: `b-sively` (peripheral blood smear) lacked `Microscopic observation [Identifier] in Blood by Light microscopy`, forcing a choice between `by Giemsa stain` (`3039152`) and `in Specimen` (`1091136`). Similarly, `pipelle` (endometrial biopsy) lacked `Microscopic observation [Identifier] in Endometrium` without `Cyto stain` (`40758733`), so `in Tissue by Hematoxylin and eosin stain` (`3011173`) was chosen with low certainty.\n- **Method-free Clue cells and SARS-CoV-2 Ab**: `clue-celle` and `fl-clue` had no `Clue cells [Presence] in Vaginal fluid` without a method (`by Wet preparation`, `3014792`), and `s-cv19abp` had no `SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma` without `by Immunoassay` (`586515`).\n- **Local suffixes**: Suffixes such as `-j` and `-l` in `-cv19agj` / `-cv19agl` and `vtx` in `f-cldivtx` are ambiguous as to whether they indicate rapid vs. automated immunoassays or culture-confirmed toxin testing, lowering certainty to medium."
 }

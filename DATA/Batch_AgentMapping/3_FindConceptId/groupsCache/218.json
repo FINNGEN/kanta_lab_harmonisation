@@ -1,0 +1,290 @@
+{
+  "rows": [
+    {
+      "row_id": 9663,
+      "omop_concept_id": "40760409",
+      "omop_concept_name": "HLA-A [Type] by High resolution",
+      "reasoning": "HLA-A bcs hlaa and LongName HLA-A ; [Type] bcs HLA DNA typing ; by High resolution bcs dt and LongName tarkennettu ; no Blood system in candidate so generic system accepted",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9664,
+      "omop_concept_id": "40760410",
+      "omop_concept_name": "HLA-B [Type] by High resolution",
+      "reasoning": "HLA-B bcs hlab and LongName HLA-B ; [Type] bcs HLA DNA typing ; by High resolution bcs dt and LongName tarkennettu ; no Blood system in candidate so generic system accepted",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9665,
+      "omop_concept_id": "46236302",
+      "omop_concept_name": "HLA-C [Type] by High resolution typing",
+      "reasoning": "HLA-C bcs hlac and LongName HLA-C ; [Type] bcs HLA DNA typing ; by High resolution typing bcs dt and LongName tarkennettu ; no Blood system in candidate so generic system accepted",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9666,
+      "omop_concept_id": "40762110",
+      "omop_concept_name": "HLA-DPB1 [Type] by High resolution",
+      "reasoning": "HLA-DPB1 bcs hladpb and LongName HLA-DPB ; [Type] bcs HLA DNA typing ; by High resolution bcs LongName tarkennettu ; no Blood system in candidate so generic system accepted",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code and LongName specify HLA-DPB without locus number 1, though clinical HLA-DPB DNA typing targets DPB1."
+        }
+      ]
+    },
+    {
+      "row_id": 9667,
+      "omop_concept_id": "40760418",
+      "omop_concept_name": "HLA-DQB1 [Type] by High resolution",
+      "reasoning": "HLA-DQB1 bcs hladqb and LongName HLA-DQB ; [Type] bcs HLA DNA typing ; by High resolution bcs LongName tarkennettu ; no Blood system in candidate so generic system accepted",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code and LongName specify HLA-DQB without locus number 1, though clinical HLA-DQB DNA typing targets DQB1."
+        }
+      ]
+    },
+    {
+      "row_id": 9668,
+      "omop_concept_id": "40760412",
+      "omop_concept_name": "HLA-DRB1 [Type] by High resolution",
+      "reasoning": "HLA-DRB1 bcs hladrld and LongName HLA-DRB ; [Type] bcs HLA DNA typing ; by High resolution bcs LongName tarkennettu ; no Blood system in candidate so generic system accepted",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code has hladrld and LongName writes HLA-DRB without specifying 1 versus 3/4/5, though DRB1 is the primary DRB locus typed at high resolution."
+        }
+      ]
+    },
+    {
+      "row_id": 9669,
+      "omop_concept_id": "3661627",
+      "omop_concept_name": "Serum metabolic panel",
+      "reasoning": "metabolic panel bcs monikanava4-7tthperuspaketti multichannel chemistry basic panel ; Serum bcs fs prefix and Fasting serum prefix_meaning (fasting not represented in SNOMED candidate)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022035",
+          "reason": "LOINC Basic metabolic 2000 panel - Serum or Plasma is widely used, though it specifies 8 US analytes rather than a Finnish 4-7 analyte occupational health chemistry panel."
+        },
+        {
+          "omop_concept_id": "4101715",
+          "reason": "General health panel if the occupational health basic package includes non-chemistry tests."
+        }
+      ]
+    },
+    {
+      "row_id": 9670,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiaperustutkimuspaketti ; in Serum bcs standard celiac serology specimen (not explicitly stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly state Serum or serology, though basic celiac screening panels in Finland are serum antibody panels."
+        }
+      ]
+    },
+    {
+      "row_id": 9671,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiatutkimuspaketti ; in Serum bcs standard celiac serology specimen (not explicitly stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly state Serum or serology."
+        }
+      ]
+    },
+    {
+      "row_id": 9672,
+      "omop_concept_id": "3041230",
+      "omop_concept_name": "Basic metabolic panel - Blood",
+      "reasoning": "Basic metabolic panel bcs kemianperustutkimukset ; in Blood bcs pikatesti point-of-care chemistry typically uses whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964676",
+          "reason": "Point-of-care basic chemistry cartridges sometimes include hematocrit."
+        },
+        {
+          "omop_concept_id": "3022035",
+          "reason": "Basic metabolic 2000 panel - Serum or Plasma if the point-of-care analyzer uses plasma or serum."
+        }
+      ]
+    },
+    {
+      "row_id": 9673,
+      "omop_concept_id": "4261836",
+      "omop_concept_name": "Thyroid panel",
+      "reasoning": "Thyroid panel bcs kilpirauhasentutkimuspaketti ; no specimen or specific component analytes stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "Free T4 and TSH panel - Serum or Plasma is commonly the underlying Finnish thyroid panel, though the code does not name the analytes."
+        }
+      ]
+    },
+    {
+      "row_id": 9674,
+      "omop_concept_id": "4261836",
+      "omop_concept_name": "Thyroid panel",
+      "reasoning": "Thyroid panel bcs kilpirauhastutkimus with 100% missing values indicating an order panel ; no specimen or specific analytes stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "Free T4 and TSH panel - Serum or Plasma if this order corresponds to the standard TSH and Free T4 bundle."
+        }
+      ]
+    },
+    {
+      "row_id": 9675,
+      "omop_concept_id": "4261836",
+      "omop_concept_name": "Thyroid panel",
+      "reasoning": "Thyroid panel bcs kilpirauhastutkimus(paketti) ; no specimen or specific analytes stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "Free T4 and TSH panel - Serum or Plasma if this bundle consists of TSH and Free T4."
+        }
+      ]
+    },
+    {
+      "row_id": 9676,
+      "omop_concept_id": "4261836",
+      "omop_concept_name": "Thyroid panel",
+      "reasoning": "Thyroid panel bcs kilpirauhastutkimuspaketti ; no specimen or specific analytes stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "Free T4 and TSH panel - Serum or Plasma if this bundle consists of TSH and Free T4."
+        }
+      ]
+    },
+    {
+      "row_id": 9677,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs laihduttajantutkimuspaketti broad health checkup bundle for weight management ; exact analytes not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Local commercial weight-loss laboratory bundle with unspecified analytes; General health panel is only a broad approximation."
+        }
+      ]
+    },
+    {
+      "row_id": 9678,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code is a metabolic syndrome laboratory panel (mbo = metabolinen oireyhtyma), but the candidate list has no metabolic syndrome lab panel (3032984 is a [Presence] finding, not a panel) and the exact bundled analytes are not stated.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9679,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs perusteellinentutkimuspaketti thorough general checkup bundle ; no specific analytes stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3661905",
+          "reason": "Comprehensive metabolic panel if the package only covers blood chemistry."
+        }
+      ]
+    },
+    {
+      "row_id": 9680,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code is a rheumatology DMARD safety monitoring panel (typically CBC, creatinine, liver enzymes), and the search returned no combined CBC and chemistry monitoring panel candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9681,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs s-t4vjas-tsh in code ; in Serum or Plasma bcs s prefix and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9682,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs sukupuolitautientutkimuspaketti ; Specimen and by NAA with probe detection bcs only in_target STI panel in candidate list (specimen and method not stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "646145",
+          "reason": "Out-of-target immunoassay serology panel for blood-borne STIs; the local STI bundle may include serology, NAA, or both."
+        }
+      ]
+    },
+    {
+      "row_id": 9683,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs sukupuolitautientutkimuspaketti,naiset ; Specimen and by NAA with probe detection bcs only in_target STI panel in candidate list (specimen and method not stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "646145",
+          "reason": "Out-of-target immunoassay serology panel for blood-borne STIs; the women's STI bundle may include serology as well as NAA."
+        }
+      ]
+    },
+    {
+      "row_id": 9684,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code is a local preoperative/arthroplasty laboratory test bundle (tekonivelpotilaan laboratoriotutkimuspaketti), and the candidate list contains no preoperative or orthopedic surgical lab panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9685,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs tthmiehentutkimuspaketti occupational health men's screening bundle ; exact sex-specific analytes not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Local sex-specific occupational health checkup bundle with unspecified analytes and no exact sex-specific panel in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 9686,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs tthnaisentutkimuspaketti occupational health women's screening bundle ; exact sex-specific analytes not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Local sex-specific occupational health checkup bundle with unspecified analytes and no exact sex-specific panel in candidates."
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 218 Reflection\n\n- **Mapped cleanly:**\n  - **HLA typing (`9663`–`9668`):** All six `B -HLA-*, DNA-tutkimus, tarkennettu` codes mapped to high-resolution LOINC HLA typing concepts (`tarkennettu` = high resolution). Note that LOINC HLA typing concepts omit `in Blood`, and `b-hladpbd`/`b-hladqbd`/`b-hladrld` omit the locus digit `1` in the Finnish code/LongName.\n  - **Explicit thyroid panel (`9681`):** `s-kilpirauhastutkimuspaketti(s-t4vjas-tsh)` mapped cleanly to `3001019` (`Free T4 and TSH panel - Serum or Plasma`).\n  - **Generic thyroid, celiac, and point-of-care chemistry panels (`9670`–`9676`):** `kilpirauhas*` panels without listed analytes mapped to SNOMED `4261836` (`Thyroid panel`) rather than assuming `Free T4 and TSH`; `keliakia*` mapped to `36660697` (`Celiac disease serology panel - Serum`); `kemianperustutkimukset,pikatesti` mapped to `3041230` (`Basic metabolic panel - Blood`).\n- **Mapped with low certainty (broad/local checkup bundles):**\n  - `9669` (`fs-monikanava4-7tthperuspaketti`) mapped to SNOMED `3661627` (`Serum metabolic panel`) because US `Basic metabolic 2000 panel` specifies 8 fixed analytes.\n  - `9677`, `9679`, `9685`, `9686` (`laihduttajantutkimuspaketti`, `perusteellinentutkimuspaketti`, `tthmiehen*`, `tthnaisen*`) mapped to SNOMED `4101715` (`General health panel`).\n  - `9682` and `9683` (`sukupuolitautientutkimuspaketti*`) mapped to `1175825` (`Sexually transmitted pathogens panel - Specimen by NAA with probe detection`), as it is the only `in_target` STI panel candidate, though local STI panels may combine NAA and serology.\n- **Unmapped (`9678`, `9680`, `9684`):**\n  - `9678` (`mbo-tutkimuspaketti`): The guess `Metabolic syndrome panel - Serum or Plasma` retrieved `3032984` (`Metabolic syndrome [Presence] in Serum or Plasma`), which is a diagnostic finding rather than a test panel.\n  - `9680` (`reumanturvakokeet-tutkimuspaketti`) and `9684` (`tekonivelpotilaanlaboratoriotutkimuspaketti`): Local clinical monitoring/pre-op order bundles with no matching candidates in LOINC/SNOMED."
+}

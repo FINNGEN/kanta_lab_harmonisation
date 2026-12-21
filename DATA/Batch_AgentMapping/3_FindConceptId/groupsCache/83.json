@@ -1,514 +1,428 @@
 {
   "rows": [
     {
-      "row_id": 3815,
-      "omop_concept_id": "3027801",
-      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
-      "reasoning": "Oxygen bcs happi in ab-happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[10,13] ; in Arterial blood bcs prefix ab-",
+      "row_id": 3697,
+      "omop_concept_id": "3033229",
+      "omop_concept_name": "Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma",
+      "reasoning": "Signal Recognition Particle (SRP) Ab bcs srp in TEST_NAME ; [Presence] bcs POS <1%, NEG 98% in pos_neg_p ; in Serum or Plasma bcs no specimen stated in TEST_NAME and Serum or Plasma is standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3698,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hkr in TEST_NAME ; [Volume Fraction] bcs % UNIT and deciles 35.4-46.8 and ref range AF[35,46] AM[39,50] ; of Blood bcs b- prefix ; by calculation bcs no method stated in TEST_NAME and no methodless LOINC Blood hematocrit candidate is available",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3816,
-      "omop_concept_id": "1988420",
-      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
-      "reasoning": "Gas and electrolytes panel bcs happoemastase (blood gas/acid-base) and laajapaketti (extended panel) in ab-happoemästase,laajapaketti ; in Arterial blood bcs prefix ab-",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "1001509",
-          "reason": "laajapaketti (extended panel) could also include carbon monoxide/oximetry and electrolytes"
-        },
-        {
-          "omop_concept_id": "1259511",
-          "reason": "laajapaketti (extended panel) could mean blood gases plus lactate"
-        },
-        {
-          "omop_concept_id": "3019060",
-          "reason": "if laajapaketti only denotes a full blood gas panel without electrolytes"
-        }
-      ]
-    },
-    {
-      "row_id": 3817,
-      "omop_concept_id": "1988420",
-      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
-      "reasoning": "Gas and electrolytes panel bcs het-ion and analyte_meaning Happoemästase ja elektrolyytit ; in Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3818,
-      "omop_concept_id": "3027946",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
-      "reasoning": "Carbon dioxide bcs hiilidioksidi in ab-hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4.5,6] ; in Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3819,
-      "omop_concept_id": "40762365",
-      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
-      "reasoning": "Oxygen content bcs o2-sis and LongName aB-Happisisältö ; volume fraction (%) bcs UNIT %, deciles 11.6-19.9, and ref AF[18,23] matching target_unit % ; in Arterial blood bcs prefix ab- ; by calculation bcs blood gas O2 content in % is calculated and only this candidate has target_unit %",
+      "row_id": 3699,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs mg/l UNIT and deciles 7-90 ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3017569",
-          "reason": "Oxygen content in Arterial blood has no method stated (matching the code), but its target_unit is mol/L rather than %"
+          "omop_concept_id": "1469985",
+          "reason": "qr in b-qr-crp refers to QuikRead, a rapid point-of-care immunoassay"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "most widely mapped standard CRP concept in Serum or Plasma if capillary/blood CRP is calibrated to plasma"
         }
       ]
     },
     {
-      "row_id": 3820,
-      "omop_concept_id": "40762365",
-      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
-      "reasoning": "Oxygen content bcs o2-sis and LongName aB-Happisisältö ; volume fraction (%) bcs ref AF[18,23] matching target_unit % ; in Arterial blood bcs prefix ab- ; by calculation bcs only this candidate matches the % scale",
+      "row_id": 3700,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs deciles 9-90 and BELOW 77% in pos_neg_p indicating quantitative mg/l censored at detection limit ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3017569",
-          "reason": "Oxygen content in Arterial blood has no method stated, though its target_unit is mol/L rather than the % reference range"
+          "omop_concept_id": "1469985",
+          "reason": "qr in b-qr-crp refers to QuikRead, a rapid point-of-care immunoassay"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "most widely mapped standard CRP concept in Serum or Plasma"
         }
       ]
     },
     {
-      "row_id": 3821,
-      "omop_concept_id": "3027946",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName aB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4.5,6] ; in Arterial blood bcs prefix ab-",
+      "row_id": 3701,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles 1.9-3.3 and ref range AF[2,3] AM[2,3] ; in Blood bcs b- prefix ; by Coagulation assay bcs standard LOINC method for INR",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3822,
-      "omop_concept_id": "3027946",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName aB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine and ref AF[4.5,6] in kPa ; in Arterial blood bcs prefix ab-",
+      "row_id": 3702,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles 1.8-3.5 ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard LOINC method for INR",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3823,
-      "omop_concept_id": "3027801",
-      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
-      "reasoning": "Oxygen bcs po2 and LongName aB-Happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[9.7,12.7] ; in Arterial blood bcs prefix ab-",
+      "row_id": 3703,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs ttinr in TEST_NAME ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3704,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME and analyte_meaning ; [Mass/volume] bcs mg/l UNIT and deciles 6-108 and ref range [0,10] ; in Serum or Plasma bcs cp- prefix denotes capillary plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "if cp- is mapped as Capillary blood rather than Plasma"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "covers both plasma and blood specimens"
+        }
+      ]
+    },
+    {
+      "row_id": 3705,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME and analyte_meaning ; [Mass/volume] bcs ref range [0,10] and ABOVE 5%, BELOW 90% in pos_neg_p indicating quantitative mg/l ; in Serum or Plasma bcs cp- prefix denotes capillary plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "if cp- is mapped as Capillary blood rather than Plasma"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "covers both plasma and blood specimens"
+        }
+      ]
+    },
+    {
+      "row_id": 3706,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs mchc in TEST_NAME ; [Entitic Mass/volume] bcs g/l UNIT and deciles 315-340 and ref range [320,355] ; in Red Blood Cells bcs e- prefix (Erythrocyte) and no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3824,
-      "omop_concept_id": "3027801",
-      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
-      "reasoning": "Oxygen bcs po2 and LongName aB-Happiosapaine ; [Partial pressure] bcs osapaine and ref AF[11,13] in kPa ; in Arterial blood bcs prefix ab-",
+      "row_id": 3707,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs mch in TEST_NAME and e- prefix (Erythrocyte) ; [Entitic mass] bcs pg UNIT and deciles 27.5-32.1 and ref range [27,33] ; no method stated in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3825,
-      "omop_concept_id": "3013290",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
-      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4.5,6] ; in Blood bcs prefix b-",
+      "row_id": 3708,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs mcv in TEST_NAME ; [Entitic mean volume] bcs fl UNIT and deciles 85-97.2 and ref range [82,98] ; in Red Blood Cells bcs e- prefix (Erythrocyte) and no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3826,
-      "omop_concept_id": "3013290",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
-      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, deciles 4.2-6.9, and ref AF[4.5,6] in kPa ; in Blood bcs prefix b-",
+      "row_id": 3709,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME and analyte_meaning ; [Mass/volume] bcs mg/l UNIT and deciles 6-96 and ref range [8,10] ; in Serum or Plasma bcs no specimen stated in oma-crp and Serum or Plasma is standard for routine CRP",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "no specimen is stated in oma-crp, so Serum, Plasma or Blood covers whole blood point-of-care testing too"
+        }
+      ]
+    },
+    {
+      "row_id": 3710,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME and analyte_meaning ; [Mass/volume] bcs ref range [8,10] and ABOVE 2%, BELOW 93% in pos_neg_p indicating quantitative mg/l ; in Serum or Plasma bcs no specimen stated in oma-crp and Serum or Plasma is standard for routine CRP",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "no specimen is stated in oma-crp, so Serum, Plasma or Blood covers whole blood point-of-care testing too"
+        }
+      ]
+    },
+    {
+      "row_id": 3711,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs mg/l UNIT and deciles 6-96 ; in Serum or Plasma bcs p- in oma-p-crp denotes Plasma",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3827,
-      "omop_concept_id": "3027315",
-      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
-      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[10,14.7] ; in Blood bcs prefix b-",
+      "row_id": 3712,
+      "omop_concept_id": "4268295",
+      "omop_concept_name": "Plasma antithrombin III activity",
+      "reasoning": "antithrombin III bcs at3 in TEST_NAME ; activity bcs % UNIT and deciles 87-116 and ref range AF[87,111] ; Plasma bcs p- prefix ; SNOMED chosen because no LOINC actual/normal (%) antithrombin candidate is in the list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018676",
+          "reason": "LOINC Chromogenic Antithrombin [Units/volume] if % is harmonized as 100% = 1.0 kIU/L, though % is not directly convertible via UCUM and Chromogenic method is unstated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 3713,
+      "omop_concept_id": "4268295",
+      "omop_concept_name": "Plasma antithrombin III activity",
+      "reasoning": "antithrombin III bcs at3 in TEST_NAME ; activity bcs deciles 91-116 and ref range [87,111] matching % activity ; Plasma bcs p- prefix ; SNOMED chosen because no LOINC actual/normal (%) antithrombin candidate is in the list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018676",
+          "reason": "LOINC Chromogenic Antithrombin [Units/volume] if mapped as kIU/L equivalent"
+        }
+      ]
+    },
+    {
+      "row_id": 3714,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs mg/l UNIT and deciles 0.3-6.2 ; in Serum or Plasma bcs p- prefix ; by High sensitivity method bcs hs in p-hs-crp and ref range [0,3]",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3828,
-      "omop_concept_id": "3027315",
-      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
-      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs osapaine, deciles 6.2-10.3, and ref AF[10,14.7] in kPa ; in Blood bcs prefix b-",
+      "row_id": 3715,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3716,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME, inr UNIT, deciles 1.9-3.5 and ref range [0.9,1.2] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard LOINC method for INR",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3829,
+      "row_id": 3717,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME, deciles 1.9-3.4 and ref range [0.9,1.2] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3718,
+      "omop_concept_id": "3033658",
+      "omop_concept_name": "Prothrombin time (PT) actual/Normal",
+      "reasoning": "Prothrombin time (PT) bcs tt (tromboplastiiniaika) in p-tt-spa ; actual/Normal bcs % UNIT, deciles 62-122 and ref range [70,130] ; no explicit method stated beyond SPA assay name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005353",
+          "reason": "specifies Platelet poor plasma (matching p-) and Coagulation assay, though uses Prothrombin activity rather than Prothrombin time (PT)"
+        }
+      ]
+    },
+    {
+      "row_id": 3719,
+      "omop_concept_id": "3033658",
+      "omop_concept_name": "Prothrombin time (PT) actual/Normal",
+      "reasoning": "Prothrombin time (PT) bcs tt (tromboplastiiniaika) in p-tt-spa ; actual/Normal bcs deciles 77-128 and ref range [75,123] matching % ; no explicit method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005353",
+          "reason": "specifies Platelet poor plasma (matching p-) and Coagulation assay, though uses Prothrombin activity rather than Prothrombin time (PT)"
+        }
+      ]
+    },
+    {
+      "row_id": 3720,
+      "omop_concept_id": "3033658",
+      "omop_concept_name": "Prothrombin time (PT) actual/Normal",
+      "reasoning": "Prothrombin time (PT) bcs tt (tromboplastiiniaika) in p-tt-spr ; actual/Normal bcs % UNIT, deciles 72-124 and ref range [75,123] ; no explicit method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005353",
+          "reason": "specifies Platelet poor plasma (matching p-) and Coagulation assay, though uses Prothrombin activity rather than Prothrombin time (PT)"
+        }
+      ]
+    },
+    {
+      "row_id": 3721,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME, inr UNIT and deciles 0.9-1.1 ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3722,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "cb-het-ion (cB-Happoemästase ja elektrolyytit) is a Gas and electrolytes panel - Capillary blood, which is absent from the candidate list; the only capillary gas panel returned is 3022313 (Gas panel - Capillary blood), which omits the electrolytes component",
+      "reasoning": "local occupational health (tth = tyoterveyshuolto) screening order code (pt-tthscr1) with no identifiable analyte, no unit, and 100% missing values",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3830,
-      "omop_concept_id": "40767503",
-      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
-      "reasoning": "Oxygen content bcs o2-sis and LongName cB-Happisisältö ; volume fraction (%) bcs UNIT % and deciles 11.8-20.2 matching target_unit % ; in Capillary blood bcs prefix cb- ; by calculation bcs only this candidate has target_unit %",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004097",
-          "reason": "Oxygen content in Capillary blood has no method stated and 29,550 records, but its target_unit is mol/L rather than %"
-        }
-      ]
-    },
-    {
-      "row_id": 3831,
-      "omop_concept_id": "3023024",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName cB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4.5,6] ; in Capillary blood bcs prefix cb-",
+      "row_id": 3723,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs mg/l UNIT and deciles 0.5-7.3 ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs h in s-hcrp (herkka CRP) and ref range [,3]",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3832,
-      "omop_concept_id": "3023024",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName cB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine and ref AF[4.5,6] in kPa ; in Capillary blood bcs prefix cb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3833,
-      "omop_concept_id": "3028626",
-      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
-      "reasoning": "Oxygen bcs po2 and LongName cB-Happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[9,14] ; in Capillary blood bcs prefix cb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3834,
-      "omop_concept_id": "3028626",
-      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
-      "reasoning": "Oxygen bcs po2 and LongName cB-Happiosapaine ; [Partial pressure] bcs osapaine and ref AF[9,14] in kPa ; in Capillary blood bcs prefix cb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3835,
-      "omop_concept_id": "3002032",
-      "omop_concept_name": "Base excess in Venous blood by calculation",
-      "reasoning": "Base excess bcs emäsylimäärä ; substance concentration (mmol/L) bcs UNIT mmol/l and deciles 0-8 ; in Venous blood bcs laskimoverestä ; by calculation bcs base excess is calculated and no unmethoded venous candidate exists (pikatesti POC aspect not in candidate name)",
+      "row_id": 3724,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs ref range [,3] and BELOW 99% in pos_neg_p indicating quantitative mg/l ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs h in s-hcrp and ref range [,3]",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 3836,
-      "omop_concept_id": "3009343",
-      "omop_concept_name": "pH of Capillary blood",
-      "reasoning": "pH bcs happamusaste, deciles 7.35-7.47, and ref AF[7.35,7.45] ; in Capillary blood bcs kapillaariverestä (pikatesti POC aspect not in LOINC name)",
+      "row_id": 3725,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs mg/l UNIT and deciles 0.31-8.13 ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs hs in s-hs-crp and ref range [0.05,3]",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3837,
-      "omop_concept_id": "3009343",
-      "omop_concept_name": "pH of Capillary blood",
-      "reasoning": "pH bcs happamuusaste, UNIT ph, deciles 7.34-7.46, and ref AF[7.35,7.45] ; in Capillary blood bcs kapillaariveri",
+      "row_id": 3726,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs deciles 0.3-9.6, BELOW 71% in pos_neg_p and ref range [0.05,3] ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs hs in s-hs-crp",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3838,
-      "omop_concept_id": "3012544",
-      "omop_concept_name": "pH of Venous blood",
-      "reasoning": "pH bcs happamuusaste and deciles 7.3-7.45 ; in Venous blood bcs laskimoverestä (pikatesti POC aspect not in LOINC name)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3839,
-      "omop_concept_id": "3021901",
-      "omop_concept_name": "Oxygen saturation in Capillary blood",
-      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; fraction (%) bcs UNIT % and deciles 76-95 ; in Capillary blood bcs kapillaariverestä (pikatesti POC aspect not in LOINC name)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "42869606",
-          "reason": "Oxygen saturation [Pure mass fraction] in Capillary blood explicitly lists target_unit %, though 3021901 has 682,180 records vs 1,070"
-        },
-        {
-          "omop_concept_id": "3039986",
-          "reason": "if the POC analyzer calculates oxygen saturation from pO2 rather than measuring it spectrophotometrically"
-        }
-      ]
-    },
-    {
-      "row_id": 3840,
-      "omop_concept_id": "3028626",
-      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
-      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and deciles 6-10 ; in Capillary blood bcs kapillaariverestä (pikatesti POC aspect not in LOINC name)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3841,
-      "omop_concept_id": "3028626",
-      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
-      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and deciles 6-10.5 ; in Capillary blood bcs kapillaariveri",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3842,
-      "omop_concept_id": "3027315",
-      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
-      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine and UNIT kpa ; in Blood bcs koneveri (machine/extracorporeal circuit blood, mapped to generic Blood)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3843,
-      "omop_concept_id": "3024354",
-      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
-      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4,6.7] ; in Venous blood bcs laskimoveri",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3844,
-      "omop_concept_id": "40767503",
-      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
-      "reasoning": "Oxygen content bcs happisisältö ; volume fraction (%) bcs UNIT % and deciles 11.8-20.3 matching target_unit % ; in Capillary blood bcs kapillaariveri ; by calculation bcs only this candidate has target_unit %",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004097",
-          "reason": "Oxygen content in Capillary blood has no method stated and 29,550 records, but its target_unit is mol/L rather than %"
-        }
-      ]
-    },
-    {
-      "row_id": 3845,
-      "omop_concept_id": "40767503",
-      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
-      "reasoning": "Oxygen content bcs happisisältö ; volume fraction (%) bcs Finnish labs report blood oxygen content in vol% (%) matching target_unit % ; in Capillary blood bcs kapillaariveri ; by calculation bcs only this candidate has target_unit %",
+      "row_id": 3727,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs seerp interpreted as seerumin proteiini ; [Mass/volume] bcs standard Finnish reporting (g/l) for serum protein though no unit or values present ; in Serum or Plasma bcs s- prefix",
       "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004097",
-          "reason": "Oxygen content in Capillary blood has no method stated and 29,550 records, and could be right if reported in mmol/L (no unit or values on this row)"
-        }
-      ]
+      "alternatives": []
     },
     {
-      "row_id": 3846,
-      "omop_concept_id": "40763791",
-      "omop_concept_name": "Oxygen content in Venous blood by calculation",
-      "reasoning": "Oxygen content bcs happisisältö ; volume fraction (%) bcs UNIT %, deciles 4.2-15.8, and ref AF[13,18] matching target_unit % ; in Venous blood bcs laskimoveri ; by calculation bcs only this candidate has target_unit %",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011648",
-          "reason": "Oxygen content in Venous blood has no method stated and 1,080,290 records, but its target_unit is mol/L rather than %"
-        }
-      ]
-    },
-    {
-      "row_id": 3847,
-      "omop_concept_id": "40762365",
-      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
-      "reasoning": "Oxygen content bcs happisisältö ; volume fraction (%) bcs UNIT % and deciles 12.2-19.8 matching target_unit % ; in Arterial blood bcs valtimoveri ; by calculation bcs only this candidate has target_unit %",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3017569",
-          "reason": "Oxygen content in Arterial blood has no method stated, but its target_unit is mol/L rather than %"
-        }
-      ]
-    },
-    {
-      "row_id": 3848,
-      "omop_concept_id": "3000991",
-      "omop_concept_name": "Gas panel - Venous blood",
-      "reasoning": "Gas panel bcs happoemästase (acid-base/blood gas panel) ; in Venous blood bcs laskimoverestä",
+      "row_id": 3728,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs mg/l UNIT and deciles 0.4-10 ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs u in s-ucrp (ultrasensitive CRP) and ref range [,3]",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3849,
-      "omop_concept_id": "3022313",
-      "omop_concept_name": "Gas panel - Capillary blood",
-      "reasoning": "Gas panel bcs happoemästasejahappi (acid-base balance and oxygen blood gas panel) ; in Capillary blood bcs kapillaariverestä",
+      "row_id": 3729,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs deciles 1-7, BELOW 45% in pos_neg_p and ref range [,3] ; in Serum or Plasma bcs s- prefix ; by High sensitivity method bcs u in s-ucrp (ultrasensitive CRP) and ref range [,3]",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3850,
-      "omop_concept_id": "3000991",
-      "omop_concept_name": "Gas panel - Venous blood",
-      "reasoning": "Gas panel bcs happoemästasejahappi (acid-base balance and oxygen blood gas panel) ; in Venous blood bcs laskimoverestä (pikatesti POC aspect not in LOINC name)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3964699",
-          "reason": "Gas and electrolytes point of care panel - Venous blood includes point of care (pikatesti), but adds electrolytes not named in happoemästasejahappi"
-        }
-      ]
-    },
-    {
-      "row_id": 3851,
-      "omop_concept_id": "3023024",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
-      "reasoning": "Carbon dioxide bcs hiilidioksidi in hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and deciles 4.2-6.7 ; in Capillary blood bcs kapillaariveri",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3852,
-      "omop_concept_id": "3013290",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
-      "reasoning": "Carbon dioxide bcs hiilidioksidi in hiilidioksidiosapaine ; [Partial pressure] bcs osapaine and UNIT kpa ; in Blood bcs koneveri (machine/extracorporeal circuit blood, mapped to generic Blood)",
+      "row_id": 3730,
+      "omop_concept_id": "3033229",
+      "omop_concept_name": "Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma",
+      "reasoning": "Signal Recognition Particle (SRP) Ab bcs srp in TEST_NAME ; [Presence] bcs POS <1%, NEG 91% in pos_neg_p ; in Serum or Plasma bcs no specimen stated in TEST_NAME and Serum or Plasma is standard for autoantibodies",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 3853,
-      "omop_concept_id": "3021447",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
-      "reasoning": "Carbon dioxide bcs hiilidioksidi in hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and deciles 4.3-7 ; in Venous blood bcs laskimoverestä (pikatesti POC aspect not in LOINC name)",
-      "certainty": "high",
+      "row_id": 3731,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health (tth = tyoterveyshuolto) screening order code (tth-scng) too abbreviated to identify specific analytes or specimen, with no unit and 100% missing values",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3854,
-      "omop_concept_id": "3021447",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
-      "reasoning": "Carbon dioxide bcs hiilidioksidi in hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[5.3,7.3] ; in Venous blood bcs laskimoveri",
-      "certainty": "high",
+      "row_id": 3732,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health (tth = tyoterveyshuolto) screening bundle adding CDT (tth-scrcdt); mapping to a CDT-only panel would drop the rest of the tth-screen bundle and no candidate covers the combined occupational health screening panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3855,
-      "omop_concept_id": "3024354",
-      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
-      "reasoning": "Oxygen bcs happi in vb-happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4,6.7] ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "row_id": 3733,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health (tth = tyoterveyshuolto) screening bundle order code (tth-screen) with no specified analytes or specimen, no unit, and 100% missing values",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3856,
-      "omop_concept_id": "3966454",
-      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
-      "reasoning": "Gas and electrolytes panel bcs het-ion and LongName vB-Happoemästase ja elektrolyytit ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "row_id": 3734,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health broad nextgen screening bundle adding PEth (tth-screenlaajapethnextgen); mapping to a PEth-only panel would drop the rest of the tth-screen bundle and no candidate covers the combined panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3857,
-      "omop_concept_id": "3021447",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
-      "reasoning": "Carbon dioxide bcs hiilidioksidi in vb-hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[5.3,7.3] ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "row_id": 3735,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health nextgen screening bundle order code (tth-screennextgen) with no specified analytes or specimen, no unit, and 100% missing values",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3858,
-      "omop_concept_id": "40763791",
-      "omop_concept_name": "Oxygen content in Venous blood by calculation",
-      "reasoning": "Oxygen content bcs o2-sis and LongName vB-Happisisältö ; volume fraction (%) bcs UNIT %, deciles 4.7-15.8, and ref AF[13,18] matching target_unit % ; in Venous blood bcs prefix vb- ; by calculation bcs only this candidate has target_unit %",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011648",
-          "reason": "Oxygen content in Venous blood has no method stated and 1,080,290 records, but its target_unit is mol/L rather than %"
-        }
-      ]
-    },
-    {
-      "row_id": 3859,
-      "omop_concept_id": "40763791",
-      "omop_concept_name": "Oxygen content in Venous blood by calculation",
-      "reasoning": "Oxygen content bcs o2-sis and LongName vB-Happisisältö ; volume fraction (%) bcs UNIT ml/l and deciles 56-152 (5.6-15.2 %) convertible to target_unit % ; in Venous blood bcs prefix vb- ; by calculation bcs only this candidate has target_unit %",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011648",
-          "reason": "Oxygen content in Venous blood has no method stated and 1,080,290 records, but its target_unit is mol/L rather than volume fraction"
-        }
-      ]
-    },
-    {
-      "row_id": 3860,
-      "omop_concept_id": "40763791",
-      "omop_concept_name": "Oxygen content in Venous blood by calculation",
-      "reasoning": "Oxygen content bcs o2-sis and LongName vB-Happisisältö ; volume fraction (%) bcs ref AF[13,18] matching target_unit % ; in Venous blood bcs prefix vb- ; by calculation bcs only this candidate matches the % scale",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011648",
-          "reason": "Oxygen content in Venous blood has no method stated, though its target_unit is mol/L rather than %"
-        }
-      ]
-    },
-    {
-      "row_id": 3861,
-      "omop_concept_id": "3021447",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName vB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[5.3,7.3] ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "row_id": 3736,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health nextgen screening bundle adding PEth (tth-screenpethnextgen); mapping to a PEth-only panel would drop the rest of the tth-screen bundle and no candidate covers the combined panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3862,
-      "omop_concept_id": "3021447",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName vB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine and ref AF[5.3,7.3] in kPa ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "row_id": 3737,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health narrow screening bundle order code (tth-screensuppea) with no specified analytes or specimen, no unit, and 100% missing values",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3863,
-      "omop_concept_id": "3024354",
-      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
-      "reasoning": "Oxygen bcs po2 and LongName vB-Happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4,6.7] ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "row_id": 3738,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health broad screening bundle order code (tth-scrlaa) with no specified analytes or specimen, no unit, and 100% missing values",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3864,
-      "omop_concept_id": "3024354",
-      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
-      "reasoning": "Oxygen bcs po2 and LongName vB-Happiosapaine ; [Partial pressure] bcs osapaine and ref AF[4,6.7] in kPa ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "row_id": 3739,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health screening bundle adding PEth (tth-scrpet); mapping to a PEth-only panel would drop the rest of the tth-screen bundle and no candidate covers the combined panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3865,
-      "omop_concept_id": "1616989",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Central venous blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName zB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[5,6.7] ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3866,
-      "omop_concept_id": "1616989",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Central venous blood",
-      "reasoning": "Carbon dioxide bcs pco2 and LongName zB-Hiilidioksidiosapaine ; [Partial pressure] bcs osapaine ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3867,
-      "omop_concept_id": "1616654",
-      "omop_concept_name": "Oxygen [Partial pressure] in Central venous blood",
-      "reasoning": "Oxygen bcs po2 and LongName zB-Happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and ref AF[4,6.1] ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3868,
-      "omop_concept_id": "1616654",
-      "omop_concept_name": "Oxygen [Partial pressure] in Central venous blood",
-      "reasoning": "Oxygen bcs po2 and LongName zB-Happiosapaine ; [Partial pressure] bcs osapaine ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri)",
-      "certainty": "medium",
+      "row_id": 3740,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local occupational health narrow screening bundle order code (tth-scrsup) with no specified analytes or specimen, no unit, and 100% missing values",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "Mapped 53 of 54 rows in group 83, covering arterial (`ab-`), venous (`vb-`), capillary (`cb-`), central venous (`zb-`), and unspecified/machine blood (`b-`, `koneveri`) blood gas measurements (pO2, pCO2, pH, base excess, oxygen saturation, oxygen content, and blood gas panels). Row 3829 (`cb-het-ion`, `cB-Happoemästase ja elektrolyytit`) was left unmapped because `Gas and electrolytes panel - Capillary blood` was not present in the candidate list (only `Gas panel - Capillary blood`, 3022313, was retrieved, which omits electrolytes). For oxygen content (`-o2-sis` / `happisisältö`, rows 3819-3820, 3830, 3844-3847, 3858-3860), checking `target_unit` was decisive: the plain `Oxygen content in ... blood` candidates have `target_unit` `mol/L`, whereas the `... by calculation` candidates have `target_unit` `%`, matching the Finnish `%` / `ml/l` volume-fraction values and reference ranges (`18-23%` arterial, `13-18%` venous). Notice also that `prefix_meaning` truncated `zB-` to `Central blood` on rows 3865-3868, whereas in Finnish lab coding `zB-` specifically means central venous blood (`keskuslaskimoveri`)."
+  "reflection": "**Mapped (33 rows):** All CRP (`b-qr-crp`, `cp-crp`, `oma-crp`, `oma-p-crp`, `p-hs-crp`, `s-hcrp`, `s-hs-crp`, `s-ucrp`), INR (`b-tt-inrv`, `cb-tt-inrp`, `cb-ttinrvt`, `p-tt-inrp`, `p-tt-inrqc`, `p-ttinrsp`), PT% (`p-tt-spa`, `p-tt-spr`), RBC indices (`b-hkrp`, `e-mchcp`, `e-mchp`, `e-mcvp`), SRP antibodies (`-srp`, `srp`), antithrombin (`p-at3-spr`), and serum protein (`s-seerp`) were mapped. **Unmapped (11 rows):** All `tth-*` / `pt-tthscr1` codes (`3722`, `3731`–`3740`) are local occupational health (*työterveyshuolto*) screening order bundles with 100% missing values and no specimen prefixes; notably, the earlier pass guessed single-analyte CDT or PEth panels for `tth-scrcdt`, `tth-scrpet`, `tth-screenpethnextgen`, and `tth-screenlaajapethnextgen`, missing that `cdt`/`peth` are add-ons to the `tth-screen` / `nextgen` screening bundle. **Candidate list gaps:** No LOINC `Antithrombin actual/normal` (%) concept was retrieved for `p-at3-spr` (`%`), requiring fallback to SNOMED `Plasma antithrombin III activity` (`4268295`); similarly, no methodless LOINC `Hematocrit [Volume Fraction] of Blood` concept was present for `b-hkrp`. Also `Prothrombin time (PT) actual/Normal` (`3033658`) lacks a `Platelet poor plasma` qualifier while `3005353` uses `Prothrombin activity` instead of `Prothrombin time (PT)`."
 }

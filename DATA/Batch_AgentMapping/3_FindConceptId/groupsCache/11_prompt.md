@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,248 +142,165 @@ Here is group 11.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 407,178,970 |
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 1.000 | 3,403,090 |
-| 3028286 | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 1,860,420 |
-| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,246,980 |
-| 3005229 | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,244,770 |
-| 3043723 | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 486,640 |
-| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 489,520 |
-| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 1.000 | 2,510,070 |
-| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 9,677,810 |
-| 3020891 | Body temperature | LOINC | TRUE |  | 1.000 | 1,936,061,220 |
-| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 5,502,240 |
-| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,440,160 |
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 1.000 | 361,155,380 |
-| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,355,980 |
 | 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3006804 | Neuronal Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 1.000 | 0 |
+| 3024869 | Neuronal Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 0 |
+| 3030628 | Neuronal nuclear type 1 Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 5,380 |
 | 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
-| 3046681 | Beta 2 globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.955 | 0 |
-| 3027694 | Calcium.ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.940 | 1,648,920 |
-| 3044331 | Calcium.ionized [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.937 | 2,055,570 |
-| 3048816 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood | LOINC | TRUE | mmol/L | 0.937 | 10,440 |
-| 3015774 | Calcium.ionized [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.934 | 71,120 |
-| 3048248 | Gamma 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.933 | 0 |
-| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.933 | 0 |
-| 3003396 | Base excess in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.932 | 25,185,360 |
-| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.932 | 12,293,620 |
-| 3016431 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma | LOINC | TRUE | mmol/L | 0.932 | 288,870 |
-| 3013784 | Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.930 | 42,760 |
-| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 0.930 | 185,449,030 |
-| 3036426 | Calcium.ionized [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.927 | 24,992,550 |
-| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.922 | 544,330 |
-| 1091762 | Alpha 1 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.922 | 0 |
-| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.922 | 5,620,990 |
-| 3033705 | Calcium.ionized [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.921 | 349,580 |
-| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.921 | 1,936,440 |
-| 1092292 | Alpha 2 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.919 | 0 |
-| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.917 | 300,519,620 |
-| 3030664 | Beta 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 12,710 |
-| 3044821 | Beta 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 146,840 |
-| 3003129 | Base excess in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.914 | 420,320 |
-| 3020192 | Gamma globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.914 | 163,820 |
-| 647174 | Calcium.ionized [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
+| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 282,512,310 |
+| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 1,878,280 |
+| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 142,440,150 |
+| 3007461 | Platelets [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 67,064,170 |
+| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 1.000 | 102,610 |
+| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,120 |
+| 40761895 | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid | LOINC | FALSE |  | 1.000 | 23,920 |
+| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 1.000 | 88,370 |
+| 3010683 | Neuronal nuclear type 2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.956 | 4,390 |
+| 3001307 | Neutrophil Ab [Presence] in Serum | LOINC | TRUE |  | 0.952 | 7,470 |
+| 3035848 | Granulocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.948 | 53,320 |
+| 3046662 | Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.948 | 0 |
+| 3032813 | Neuronal nuclear type 3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.947 | 6,720 |
+| 3023099 | Granulocytes/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.947 | 28,640 |
+| 3013435 | Neuronal nuclear type 2 Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.945 | 0 |
+| 3031698 | Neuronal nuclear type 1 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.943 | 0 |
+| 3046186 | Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.941 | 0 |
+| 3027260 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.940 | 0 |
+| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 25,690 |
+| 3025879 | Neuronal nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.938 | 9,620 |
+| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.937 | 108,200 |
+| 3012767 | Neuronal Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.936 | 0 |
+| 3026240 | Neuronal Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.935 | 0 |
+| 42868526 | Granulocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
+| 42868525 | Granulocytes/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.931 | 0 |
+| 649427 | Neuronal nuclear type 1 Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.931 | 0 |
+| 3019041 | Neuronal nuclear type 1 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.925 | 22,980 |
+| 3006297 | Platelets [#/volume] in Plasma | LOINC | TRUE | 10*9/L | 0.925 | 55,200 |
+| 3042259 | Neuronal nuclear type 1 Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.924 | 0 |
+| 645461 | Neuronal nuclear type 1 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.922 | 0 |
+| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.918 | 27,380 |
+| 3031171 | Neutrophil associated Ab [Presence] in Blood | LOINC | TRUE |  | 0.917 | 0 |
+| 646969 | Neuronal Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.913 | 0 |
+| 646079 | Neuronal Ab [Measurement] in Serum | LOINC | FALSE |  | 0.913 | 0 |
+| 40766023 | Neuronal nuclear type 2 Ab [Presence] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE |  | 0.913 | 0 |
 | 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.912 | 0 |
-| 1988791 | Gamma globulin [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.912 | 0 |
-| 3029431 | Calcium.ionized [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.911 | 0 |
-| 3030947 | Beta 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.910 | 99,000 |
-| 3028602 | Gamma globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.910 | 53,670 |
-| 3029859 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M | LOINC | TRUE | mL/min | 0.909 | 1,502,770 |
-| 40757485 | Beta 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.908 | 6,790 |
-| 40757484 | Beta 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 1,400 |
-| 3008512 | Albumin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 111,620 |
+| 3029756 | Neuronal nuclear type 2 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.911 | 2,450 |
+| 3045054 | Neuronal nuclear type 2 Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.911 | 9,460 |
+| 3018562 | Neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.911 | 68,730 |
+| 40761896 | Mononuclear cells/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.910 | 20,300 |
+| 3026443 | Neuronal nuclear type 1 Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.909 | 1,430 |
+| 3014502 | Neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.906 | 2,658,390 |
 | 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
-| 3021421 | Base excess standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.904 | 142,410 |
-| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.904 | 24,831,800 |
-| 3000516 | Gamma globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.904 | 0 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 6,801,420 |
-| 3012633 | Alpha 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 270,020 |
-| 3022361 | Alpha 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 21,130 |
-| 3045286 | Beta globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.902 | 0 |
+| 3025275 | Neuronal Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.904 | 0 |
+| 3046854 | Neuronal IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.904 | 0 |
+| 3013511 | Neuronal nuclear type 1 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.903 | 4,440 |
+| 40760078 | Neuronal nuclear type 2 Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.902 | 0 |
+| 21494111 | Neuronal nuclear type 2 Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.902 | 0 |
+| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.901 | 58,800 |
 | 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.901 | 0 |
-| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.900 | 1,178,870 |
-| 3965919 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)/1.73 sq M | LOINC | TRUE | mL/min | 0.899 | 0 |
-| 3045561 | Albumin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.899 | 0 |
-| 3026613 | Base excess standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.896 | 34,070 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.896 | 1,963,280 |
-| 21490592 | Base excess in Extracellular fluid by calculation | LOINC | TRUE | mmol/L | 0.895 | 44,500 |
-| 1619025 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.895 | 19,297,660 |
-| 3037039 | Alpha 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.895 | 15,160 |
-| 3030972 | Beta 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.895 | 99,000 |
+| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.897 | 20,710 |
+| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.896 | 48,290 |
+| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.895 | 3,280 |
+| 44786798 | Granulocytes/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.895 | 0 |
+| 3032065 | Neuronal nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.895 | 2,420 |
+| 3040949 | Neutrophils/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.894 | 30,900 |
 | 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.894 | 98,080 |
-| 43055428 | Alpha 1 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.894 | 49,490 |
 | 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.894 | 14,910 |
-| 42869913 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population | LOINC | TRUE | mL/min | 0.893 | 16,400 |
-| 3010043 | Alpha 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.893 | 146,640 |
-| 3041671 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood | LOINC | TRUE | mmol/L | 0.892 | 0 |
-| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.892 | 953,280 |
-| 40757498 | Calcium.ionized [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.891 | 0 |
-| 1988608 | Beta 2 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.890 | 0 |
-| 1988171 | Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.889 | 0 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 1989002 | Beta 1 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.888 | 0 |
-| 40759043 | IgG [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 3041415 | Base excess in Nonbiological fluid by calculation | LOINC | TRUE | mmol/L | 0.888 | 0 |
-| 3002590 | Prealbumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 8,740 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 36031714 | Neutrophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.891 | 0 |
+| 3022340 | Neutrophils/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.890 | 19,950 |
+| 3025450 | Polymorphonuclear cells/100 leukocytes in Body fluid | LOINC | FALSE |  | 0.890 | 67,960 |
+| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.889 | 10,781,090 |
+| 3026305 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.889 | 0 |
+| 3007902 | Neuronal Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.888 | 0 |
+| 3964621 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.888 | 0 |
 | 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
-| 43055424 | Alpha 2 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
-| 43055432 | Albumin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
-| 3018997 | Alpha 1 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.886 | 0 |
-| 3020320 | Base excess in Cord blood by calculation | LOINC | TRUE | mmol/L | 0.885 | 86,050 |
-| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.885 | 24,690 |
-| 3024800 | Alpha 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.885 | 455,340 |
-| 3015205 | Calcium.ionized [Moles/volume] in Serum or Plasma --5th specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.884 | 0 |
+| 3024929 | Platelets [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.886 | 220,887,590 |
+| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.885 | 7,427,620 |
+| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.885 | 85,270 |
 | 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
-| 3006330 | Alpha 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.881 | 433,330 |
+| 3023570 | Neutrophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.884 | 2,970 |
+| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.882 | 13,205,110 |
+| 3030945 | Neutrophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.882 | 38,530 |
 | 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
-| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.878 | 1,240,060 |
 | 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
-| 3024655 | Bicarbonate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.878 | 110,840 |
-| 3046948 | Albumin/Globulin [Mass Ratio] in Serum or Plasma by Electrophoresis | LOINC | TRUE | 1 | 0.878 | 99,050 |
 | 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
-| 3000939 | Alpha 2 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.876 | 0 |
-| 3030511 | Albumin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.874 | 0 |
-| 3016293 | Bicarbonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 32,866,510 |
+| 3041780 | Neutrophils/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.875 | 6,270 |
+| 3019580 | Neutrophils/Leukocytes in Cerebral spinal fluid by Microscopy | LOINC | TRUE | % | 0.874 | 0 |
+| 3010834 | Platelets [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.874 | 296,530 |
+| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.874 | 19,828,660 |
 | 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 1,504,690 |
-| 3027389 | Bicarbonate [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.872 | 0 |
+| 3039547 | Neutrophil Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.871 | 0 |
+| 21494110 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid by Line blot | LOINC | TRUE |  | 0.871 | 0 |
 | 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
 | 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
 | 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
-| 3965752 | Albumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.870 | 0 |
-| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.869 | 246,772,240 |
-| 3009581 | Albumin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.868 | 0 |
-| 3014218 | Bicarbonate [Moles/volume] standard in Arterial blood | LOINC | TRUE | mmol/L | 0.864 | 3,062,860 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3042847 | Granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.869 | 4,810 |
+| 3011358 | Neutrophil Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.868 | 0 |
+| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.866 | 1,185,480 |
+| 3017900 | Segmented neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.864 | 6,520 |
+| 3031586 | Platelets [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.863 | 9,187,420 |
+| 3030884 | Polymorphonuclear cells [#/volume] in Cerebral spinal fluid | LOINC | FALSE |  | 0.862 | 53,660 |
 | 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
-| 42868453 | Bicarbonate [Moles/volume] standard in Plasma | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
-| 36305033 | Bicarbonate goal [Moles/volume] Blood | LOINC | TRUE |  | 0.859 | 0 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3026514 | Neutrophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.860 | 36,630 |
 | 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
-| 21490586 | Blood temperature | LOINC | TRUE |  | 0.851 | 0 |
-| 3046299 | Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.848 | 952,780 |
+| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.854 | 18,073,290 |
 | 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 1761382 | Granulocytes [#/volume] in Peritoneal dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.846 | 0 |
 | 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.839 | 11,134,140 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.834 | 0 |
-| 40759046 | IgM [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.821 | 0 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.818 | 18,125,380 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.810 | 39,847,170 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.806 | 1,537,530 |
-| 3045398 | Protein.monoclonal [Units/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.803 | 1,530 |
-| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.801 | 0 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.799 | 682,320 |
-| 3025926 | Body temperature - Core | LOINC | TRUE |  | 0.792 | 0 |
-| 3030635 | PL-7 Ab [Presence] in Serum | LOINC | TRUE |  | 0.790 | 14,560 |
-| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.788 | 3,876,790 |
-| 3046859 | Protein.monoclonal/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.786 | 83,190 |
-| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.779 | 28,990,570 |
-| 37019573 | Body temperature - Brain | LOINC | TRUE |  | 0.779 | 0 |
-| 3035797 | Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.778 | 98,300 |
-| 3039818 | Protein.monoclonal [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.771 | 20,630 |
-| 3029338 | Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.770 | 59,730 |
-| 1176181 | Protein electrophoresis and M protein isotype panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
-| 3029379 | Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.768 | 0 |
-| 40759863 | PL-7 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.767 | 8,540 |
-| 42529058 | PL-7 IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.766 | 0 |
-| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.761 | 59,584,140 |
-| 37173399 | Paraprotein mass concentration in serum | SNOMED | TRUE |  | 0.760 | 0 |
-| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.759 | 0 |
-| 42528824 | Thyrotropin receptor Ab [Presence] in Serum | LOINC | TRUE |  | 0.758 | 0 |
-| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 0.754 | 2,714,570 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.754 | 409,190 |
-| 3030091 | pH of Blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.749 | 2,047,740 |
-| 3012528 | Ribosomal Ab [Presence] in Serum | LOINC | TRUE |  | 0.747 | 190,160 |
-| 21490688 | Body surface temperature | LOINC | TRUE |  | 0.747 | 0 |
-| 1988175 | Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.741 | 0 |
-| 3051588 | U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum | LOINC | TRUE |  | 0.740 | 0 |
-| 4174894 | Core body temperature | SNOMED | TRUE |  | 0.738 | 1,367,330 |
-| 4186275 | Paraprotein detected | SNOMED | TRUE |  | 0.737 | 19,550 |
-| 3024516 | IgM.monoclonal [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.737 | 0 |
-| 3004750 | Body temperature 10 hour | LOINC | TRUE |  | 0.735 | 0 |
-| 3039725 | Gamma 3 globulin.abnormal band [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.735 | 0 |
-| 1761618 | Protein.abnormal band [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.733 | 0 |
-| 3002846 | Reticulin Ab [Presence] in Serum | LOINC | TRUE |  | 0.733 | 0 |
-| 3008025 | Ribonucleoprotein extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.733 | 103,210 |
-| 3016819 | Reticulin IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.732 | 2,490 |
-| 1988377 | Body temperature - Hand surface | LOINC | TRUE |  | 0.731 | 0 |
-| 3018333 | Ribosomal P Ab [Presence] in Serum | LOINC | TRUE |  | 0.730 | 98,550 |
-| 4082632 | Body temperature medium | SNOMED | TRUE |  | 0.727 | 0 |
-| 37169715 | Paraprotein mass concentration in urine | SNOMED | TRUE |  | 0.726 | 0 |
-| 3038648 | Gamma 2 globulin.abnormal band [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.726 | 0 |
-| 3031047 | Protein.monoclonal band 2 [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.725 | 9,570 |
-| 3029713 | Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.725 | 180,750 |
-| 4101789 | Paraprotein profile | SNOMED | TRUE |  | 0.723 | 0 |
-| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.721 | 2,795,540 |
-| 44809207 | Target body temperature | SNOMED | TRUE |  | 0.720 | 0 |
+| 3009628 | Neutrophil cytoplasmic Ab [Presence] in Serum | LOINC | TRUE |  | 0.840 | 121,560 |
+| 3016682 | Platelets [#/volume] in Plasma by Automated count | LOINC | TRUE | 10*9/L | 0.840 | 368,958,620 |
+| 1616298 | Platelets [#/volume] in Blood by Automated count.optical | LOINC | TRUE | 10*9/L | 0.840 | 0 |
+| 43055369 | Neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.840 | 5,500 |
+| 3032532 | Neutrophil Ab [Presence] in Serum by Flow cytometry (FC) | LOINC | TRUE |  | 0.837 | 2,020 |
+| 645974 | Neutrophil Ab [Measurement] in Serum | LOINC | FALSE |  | 0.836 | 0 |
+| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.835 | 325,230 |
+| 646144 | Platelets [Measurement] in Blood | LOINC | FALSE |  | 0.826 | 0 |
+| 3039827 | Platelets [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.826 | 11,552,610 |
+| 36203196 | Neutrophil membrane Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.824 | 0 |
+| 3051319 | Platelets [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.823 | 0 |
+| 1092120 | Neutrophil membrane Ab [Presence] in Serum or Plasma by Agglutination | LOINC | TRUE |  | 0.822 | 0 |
+| 3022600 | Neutrophil cytoplasmic IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.815 | 186,780 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 373 | 10299 | mmol/l | mmol/l | 25390 | 6491 | 99% | name+unit+values | 0 | [1.14, 1.19, 1.21, 1.24, 1.25, 1.27, 1.29, 1.31, 1.35] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] | A[8918] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 374 | 10900 |  |  | 1521 | 1097 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 375 | 11086 | % | % | 802 | 262 | 99% | name+unit+values | 0 | [12.4, 12.7, 12.9, 13.1, 13.4, 13.8, 14.3, 15.3, 17] | AF[,15] AM[,14] | N[794];A[8] |  |  |  |  |  | Erythrocyte distribution width [Ratio] |
-| 376 | 11554 |  |  | 25524 | 6501 | 100% | name+values | 0.54 | [7.36, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46, 7.48] |  |  |  |  |  |  |  | pH of Blood |
-| 377 | 11564 | mmol/l | mmol/l | 22675 | 5845 | 99% | name+unit+values | 0 | [1.12, 1.18, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31, 1.35] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
-| 378 | 11615 | ug/l | ug/l | 1551 | 69 | 97% | name+unit+values | 0 | [61, 74, 86, 101, 118, 137.9, 160, 195, 248.5] |  |  |  |  |  |  |  |  |
-| 379 | 11616 | ug/l | ug/l | 3186 | 112 | 99% | name+unit+values | 0 | [5.2, 6.1, 6.7, 7.4, 8, 8.7, 9.6, 10.7, 12.6] |  |  |  |  |  |  |  |  |
-| 380 | 11659 | ug/l | ug/l | 974 | 254 | 94% | name+unit+values | 0 | [0.1, 0.16, 0.24, 0.36, 0.55, 0.82, 1.57, 3.19, 9.43] |  | A[863] |  |  |  |  |  |  |
-| 381 | 11663 |  |  | 507 | 353 | 63% | name | 100 |  |  |  | BELOW 97% |  |  |  |  |  |
-| 382 | 11664 |  |  | 764 | 727 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 383 | 13187 | % | % | 1165 | 761 | 84% | name+unit+values | 0 | [8, 12, 19, 27, 38, 51, 67, 81, 92] |  |  |  |  |  |  |  |  |
-| 384 | 13189 | % | % | 558 | 397 | 96% | name+unit+values | 0 | [36, 61, 75, 84, 89, 92, 95, 97, 98] |  |  |  |  |  |  |  |  |
-| 385 | 13192 |  |  | 600 | 528 | 74% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 386 | 13193 |  |  | 604 | 530 | 74% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 387 | 13982 | ug/l | ug/l | 936 | 294 | 50% | name+unit+values | 0 | [0.007, 0.009, 0.011, 0.014, 0.018, 0.024, 0.032, 0.054, 0.092] |  |  |  |  |  |  |  |  |
-| 388 | 13982 |  |  | 950 | 304 | 50% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 389 | 13983 | ug/l | ug/l | 860 | 325 | 78% | name+unit+values | 0 | [0.014, 0.03, 0.052, 0.087, 0.124, 0.175, 0.271, 0.406, 0.749] |  |  |  |  |  |  |  |  |
-| 390 | 13984 | ug/l | ug/l | 985 | 300 | 79% | name+unit+values | 0 | [0.018, 0.056, 0.135, 0.302, 0.848, 2.5, 5.13, 6.87, 8.98] |  |  |  |  |  |  |  |  |
-| 391 | 14272 | e9/l | e9/l | 84724 | 9616 | 100% | name+unit+values | 0 | [1.08, 1.73, 2.24, 2.73, 3.24, 3.83, 4.61, 5.76, 8.02] | AF[1.5,6.7] AM[1.5,6.7] | A[25759] |  |  |  |  |  | Neutrophils [#/volume] in Blood |
-| 392 | 14273 | e9/l | e9/l | 681 | 511 | 91% | name+unit+values | 0 | [0.07, 0.11, 0.15, 0.17, 0.22, 0.26, 0.34, 0.46, 0.66] |  | A[157] |  |  |  |  |  |  |
-| 393 | 14346 | g/l | g/l | 3889 | 1671 | 100% | name+unit+values | 0 | [35.3, 38.3, 40.1, 41.4, 42.6, 43.6, 44.6, 45.8, 47.5] | AF[41.9,53.5] AM[41.9,53.5] | A[1630] |  |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 394 | 14347 | g/l | g/l | 3883 | 1667 | 99% | name+unit+values | 0 | [1.3, 1.5, 1.6, 1.6, 1.7, 1.8, 1.9, 2.1, 2.5] | AF[1,2.1] AM[1,2.1] | A[629] |  |  |  |  |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 395 | 14348 | g/l | g/l | 3880 | 1670 | 99% | name+unit+values | 0 | [5.5, 5.9, 6.3, 6.6, 6.8, 7.2, 7.5, 7.9, 8.7] | AF[5.1,8.1] AM[5.1,8.1] | A[790] |  |  |  |  |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 396 | 14349 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.6, 3.8, 4, 4.2, 4.4, 4.5, 4.7, 5, 5.3] | AF[3.8,5.8] AM[3.8,5.8] | A[730] |  |  |  |  |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 397 | 14350 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [1.8, 2.1, 2.2, 2.4, 2.6, 2.8, 3.1, 3.6, 4.8] | AF[0.9,3.4] AM[0.9,3.4] | A[826] |  |  |  |  |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 398 | 14351 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.5, 5, 6.2, 7.1, 8, 8.9, 10.2, 12, 16.5] | AF[4.7,12.2] AM[4.7,12.2] | A[1407] |  |  |  |  |  | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 399 | 14352 | g/l | g/l | 3664 | 1529 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1.9, 4.3, 7.7, 14.5] | AF[,0] AM[,0] | A[1462] |  |  |  |  |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 400 | 14353 | g/l | g/l | 627 | 391 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[38] |  |  |  |  |  | Paraprotein.peak 2 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 401 | 14354 | g/l | g/l | 524 | 362 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  | Paraprotein.peak 3 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 402 | 21318 |  |  | 793 | 642 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 403 | 21550 |  |  | 2882 | 346 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |  |
-| 404 | 21585 | ug/l | ug/l | 1430 | 276 | 81% | name+unit+values | 0 | [0.09, 0.14, 0.25, 0.51, 1.4, 3.24, 5.53, 7.58, 10.4] |  | A[444] |  |  |  |  |  |  |
-| 405 | 21586 |  |  | 2059 | 2045 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 406 | 21595 |  |  | 775 | 350 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 407 | 21610 |  |  | 707 | 695 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 408 | 21622 | ug/l | ug/l | 16261 | 821 | 99% | name+unit+values | 0 | [4.8, 5.8, 6.6, 7.4, 8.1, 9, 9.9, 11.1, 12.9] |  |  |  |  |  |  |  |  |
-| 409 | 21773 |  |  | 2660 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 410 | 21795 |  |  | 2962 | 2484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 411 | 21808 |  |  | 845 | 844 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 412 | 21904 | ml/min/173m2 | ml/min/173m2 | 889 | 521 | 100% | name+unit+values | 0 | [19, 26, 32, 38, 45, 52, 62, 72, 87] |  | A[718] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 413 | 21905 |  |  | 1603 | 578 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 414 | 21909 |  |  | 1415 | 1186 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |  |
-| 415 | 22059 |  |  | 576 | 574 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 416 | 22083 |  |  | 4338 | 2291 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 417 | 22108 | s | s | 750 | 646 | 96% | name+unit+values | 0 | [31, 33, 34, 35, 37, 38, 41, 45, 57] |  |  |  |  |  |  |  |  |
-| 418 | 5381 | mmol/l | mmol/l | 853 | 560 | 93% | name+unit+values | 0 | [18.3, 21, 22.6, 23.7, 24.7, 25.6, 26.6, 28.6, 31.5] |  | A[445] |  |  |  |  |  | Bicarbonate [Moles/volume] in Blood |
-| 419 | 5382 | mmol/l | mmol/l | 814 | 550 | 89% | name+unit+values | 0 | [-7.3, -4, -1.9, -0.7, 0.4, 1.5, 2.7, 4.2, 6.9] |  | A[411] |  |  |  |  |  | Base excess in Blood by calculation |
-| 420 | 5383 | °c | °c | 854 | 563 | 93% | name+unit+values | 0 | [35.9, 36.3, 36.7, 36.9, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  |  |  | Body temperature |
-| 421 | 5384 | g/l | g/l | 851 | 559 | 93% | name+unit+values | 0 | [102, 114, 122, 128, 133, 139, 146, 153, 160] |  | A[380] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 422 | 5385 | mmol/l | mmol/l | 569 | 436 | 94% | name+unit+values | 0 | [20.3, 22.7, 24, 25.3, 26.5, 27.5, 28.6, 29.6, 31.4] |  | A[238] |  |  |  |  |  | Bicarbonate [Moles/volume] in Blood |
-| 423 | 5387 | °c | °c | 568 | 436 | 94% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  | Body temperature |
-| 424 | 5388 | g/l | g/l | 568 | 436 | 94% | name+unit+values | 0 | [94, 109, 118, 127, 134, 141, 147, 153, 160] |  | A[251] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 425 | 5389 | mmol/l | mmol/l | 503 | 191 | 95% | name+unit+values | 0 | [17.9, 19.4, 20.4, 21.3, 22.1, 23, 23.8, 25, 27] |  | A[293] |  |  |  |  |  | Bicarbonate [Moles/volume] in Blood |
-| 426 | 5401 | g/l | g/l | 503 | 191 | 95% | name+unit+values | 0 | [104, 110, 116, 122, 127, 133, 140, 147, 159] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 427 | 54070 |  |  | 748 | 545 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 428 | 5408 | mmol/l | mmol/l | 561 | 431 | 93% | name+unit+values | 0 | [4.8, 5.3, 5.6, 6.1, 6.5, 7.1, 8.2, 10, 14.5] |  | A[346] |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 429 | pl-7 |  |  | 1164 | 1043 | 100% | name | 100 |  |  |  | POS 2%, NEG 87% |  |  | Placenta |  | Threonyl tRNA synthetase (PL-7) Ab [Presence] in Serum |
+| 498 | as-neut+eo | % | % | 313 | 179 | 66% | name+unit+values | 12.78 | [3, 6, 8, 12, 15, 20, 30, 43, 71] |  |  |  |  |  | Ascitic fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal fluid |
+| 499 | as-neut+eo |  |  | 159 | 72 | 34% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal fluid |
+| 500 | b-dextro | mmol/l | mmol/l | 307 | 222 | 100% | name+unit+values | 0 | [5.2, 5.6, 5.9, 6.2, 6.5, 6.9, 7.6, 8.4, 11] |  |  |  |  |  | Blood |  | Glucose [Moles/volume] in Blood |
+| 501 | b-neu | % | % | 2479 | 1037 | 40% | name+unit+values | 0 | [40, 46, 50, 54, 57, 60, 63, 67, 72] | AF[41,81] AM[41,81] MF[41,81] | A[360] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood |
+| 502 | b-neu | e9/l | e9/l | 3653 | 1173 | 60% | name+unit+values | 0 | [1.97, 2.44, 2.8, 3.17, 3.58, 4.02, 4.61, 5.53, 6.91] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | A[531] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 503 | b-neutp | % | % | 184 | 162 | 100% | name+unit+values | 0 | [41, 46, 51, 54, 58, 61, 65, 68, 73] |  | L[14] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood |
+| 504 | b-neutr | % | % | 2372 | 414 | 8% | name+unit+values | 0 | [43.1, 47.6, 51.8, 55, 57.9, 61, 64.4, 68.4, 74.4] | AF[40,75] AM[40,75] | N[59];A[308] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood |
+| 505 | b-neutr | e9/l | e9/l | 28857 | 11196 | 92% | name+unit+values | 0 | [2.01, 2.51, 2.94, 3.35, 3.76, 4.23, 4.81, 5.62, 7.11] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | N[107];A[4654] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 506 | b-neutrof | e9/l | e9/l | 11558 | 6969 | 100% | name+unit+values | 0 | [2.2, 2.7, 3.1, 3.5, 3.9, 4.4, 4.97, 5.8, 7.3] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | A[440];L[92];H[1101] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 507 | b-neuvspr |  |  | 257 | 174 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Neutrophil Ab [Presence] in Blood |
+| 508 | b-pseudtr |  |  | 172 | 148 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
+| 509 | b-pseutro | e9/l | e9/l | 222 | 176 | 90% | name+unit+values | 0 | [53, 81, 94, 114, 142, 165, 196, 226, 263] |  |  |  |  |  | Blood |  | Platelets [#/volume] in Blood |
+| 510 | b-pseutrom |  |  | 115 | 101 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Platelets [#/volume] in Blood |
+| 511 | l-neut(a) | % | % | 681298 | 85656 | 99% | name+unit+values | 0 | [41, 48, 52, 55, 59, 62, 66, 70, 77] | AF[41,81] AM[41,81] MF[36,76] MM[36,76] | N[274824];A[42948];L[35780];H[22861] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood by Automated count |
+| 512 | l-neut(a) |  |  | 3467 | 1313 | 1% | name | 100 |  | AF[41,81] AM[41,81] MM[36,77] | N[1054];A[19] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood by Automated count |
+| 513 | l-neut-hy | % | % | 146 | 123 | 100% | name+unit+values | 1.37 | [47, 56, 58, 62, 65, 68, 72, 76, 81] |  | A[19] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
+| 514 | l-neut-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[40,75] | N[88];L[13];H[10] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
+| 515 | l-neut-m | % | % | 7328 | 2222 | 91% | name+unit+values | 0 | [20, 31, 39, 46, 52, 58, 65, 73, 82] | AF[35,72] AM[35,72] | N[17];A[3217] |  |  |  | Leukocyte | Supine (lying down) | Neutrophils/100 leukocytes in Blood by Manual count |
+| 516 | l-neut-m |  |  | 764 | 339 | 9% | name+values | 48.17 | [10, 17, 21.5, 26, 35, 43, 52, 62, 78] | AF[35,72] AM[35,72] | N[31];A[413] |  |  |  | Leukocyte | Supine (lying down) | Neutrophils/100 leukocytes in Blood by Manual count |
+| 517 | l-neutr | % | % | 109397 | 23559 | 99% | name+unit+values | 0 | [44, 49, 53, 56, 59, 62, 66, 70, 76] | AF[41,81] AM[41,81] MF[41,81] MM[41,81] | N[5230];A[12601] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
+| 518 | l-neutr | e9/l | e9/l | 296 | 39 | 0% | name+unit | 0 |  |  | A[65] |  |  |  | Leukocyte |  | Neutrophils [#/volume] in Blood |
+| 519 | l-neutr |  |  | 309 | 223 | 0% | name | 100 |  | AF[41,81] AM[41,81] | N[9] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
+| 520 | l-neutrof | % | % | 1733 | 461 | 100% | name+unit+values | 0 | [41, 47, 51, 53, 56, 59, 62, 66, 71] | AF[40,76] AM[40,76] | A[246] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
+| 521 | li-neu |  |  | 218 | 206 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Neuronal Ab [Presence] in Cerebral spinal fluid |
+| 522 | li-neur1 |  |  | 295 | 272 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Neuronal nuclear type 1 Ab [Presence] in Cerebral spinal fluid |
+| 523 | li-neut+eo | % | % | 622 | 479 | 37% | name+unit+values | 64.15 | [0, 1, 3, 9, 26, 38, 58, 65, 80] | AF[0,6] AM[0,6] | A[137] |  |  |  | Cerebrospinal fluid |  | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 524 | li-neut+eo |  |  | 975 | 841 | 58% | name | 100 |  | AF[0,6] AM[0,6] |  |  |  |  | Cerebrospinal fluid |  | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 525 | neutro | % | % | 7687 | 5978 | 100% | name+unit+values | 0 | [49, 54, 58, 60.2, 64, 66, 69, 73, 78] | AF[40,75] AM[40,75] MF[40,75] MM[40,75] | L[181];H[1135] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
+| 526 | neutrof | % | % | 432 | 50 | 80% | name+unit | 0 |  |  | N[6] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
+| 527 | neutrof |  |  | 108 | 17 | 20% | name | 20.37 |  |  |  |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
+| 528 | neutros | % | % | 18074 | 13208 | 100% | name+unit+values | 0 | [42.9, 47.4, 50.4, 53.1, 55.5, 57.9, 60.6, 63.7, 68.1] | AF[40,75] AM[40,75] MF[40,75] | L[1072];H[493] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
+| 529 | p-nest-pt |  |  | 530 | 308 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
+| 530 | p-nest-vt |  |  | 2207 | 936 | 100% | name | 99.09 |  |  | N[453] |  |  |  | Plasma |  |  |
+| 531 | pd-neut+eo | % | % | 588 | 67 | 61% | name+unit+values | 16.67 | [14, 23, 32, 44, 53, 65, 75, 84, 89] |  |  |  |  |  | Peritoneal dialysis fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid |
+| 532 | pd-neut+eo |  |  | 372 | 79 | 39% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid |
+| 533 | s-neu |  |  | 277 | 258 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Neuronal Ab [Presence] in Serum |
+| 534 | s-neur1 |  |  | 320 | 288 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Neuronal nuclear type 1 Ab [Presence] in Serum |
+| 535 | sy-neut+eo | % | % | 2019 | 1307 | 62% | name+unit+values | 15.8 | [10, 27, 46, 60, 71, 79, 86, 90, 94] | AF[0,25] AM[0,25] | N[13];A[625] |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
+| 536 | sy-neut+eo |  |  | 1246 | 980 | 38% | name+values | 90.85 | [18, 39, 50, 62, 73, 77, 84, 89, 92] | AF[0,25] AM[0,25] | N[6];A[64];H[24] |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
 

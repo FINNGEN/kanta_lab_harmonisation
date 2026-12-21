@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,53 +158,50 @@ Here is group 82 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3766 | -ph |  |  | 2721 | 1970 | 100% | name+values | 0.81 | [7.2, 7.37, 7.39, 7.42, 7.5, 7.5, 7.5, 7.5, 7.7] | AM[7.2,] MM[7.2,] | N[963];A[17];L[13] | ABOVE <1% |  |  |  |  |
-| 3767 | ab-happamuusaste |  |  | 1589 | 810 | 98% | name+values | 1.07 | [7.32, 7.37, 7.4, 7.41, 7.43, 7.44, 7.45, 7.47, 7.49] | AF[7.35,7.45] AM[7.35,7.45] | N[82];A[698] |  |  |  | Arterial blood |  |
-| 3768 | ab-happikyllästeisyys | % | % | 528 | 142 | 98% | name+unit+values | 0 | [94, 96, 98, 98, 99, 99, 99, 100, 100] |  | A[361] |  |  |  | Arterial blood |  |
-| 3769 | ab-he-tase |  |  | 7782 | 3973 | 100% | name | 100 |  |  | N[1079] |  | aB-Happoemästase |  | Arterial blood |  |
-| 3770 | ab-ph | form | form | 1072 | 421 | 0% | name+unit+values | 0 | [7.37, 7.4, 7.41, 7.42, 7.43, 7.44, 7.46, 7.47, 7.49] | AM[7.35,7.45] | A[454] |  | aB-Happamuusaste |  | Arterial blood |  |
-| 3771 | ab-ph | ph | ph | 416966 | 50709 | 96% | name+unit+values | 0 | [7.33, 7.36, 7.39, 7.4, 7.42, 7.43, 7.45, 7.46, 7.49] | AF[7.35,7.45] AM[7.35,7.45] MF[7.35,7.43] MM[7.35,7.43] | N[163740];A[53250];L[47033];H[77470] |  | aB-Happamuusaste |  | Arterial blood |  |
-| 3772 | ab-ph |  |  | 18457 | 4496 | 4% | name | 100 |  | AF[7.35,7.45] AM[7.35,7.42] MM[7.35,7.42] | N[52];A[9442] | BELOW <1% | aB-Happamuusaste |  | Arterial blood |  |
-| 3773 | b-happamuusaste |  |  | 1462 | 600 | 100% | name+values | 0.07 | [7.32, 7.35, 7.37, 7.38, 7.39, 7.41, 7.42, 7.44, 7.46] | AF[7.32,7.42] AM[7.32,7.42] | A[534] |  |  |  | Blood |  |
-| 3774 | b-ph | ph | ph | 39803 | 10091 | 98% | name+unit+values | 1.65 | [7.34, 7.37, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46, 7.47] | AF[7.35,7.44] AM[7.35,7.44] MF[7.35,7.44] MM[7.35,7.44] | A[14542] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Blood |  |
-| 3775 | b-ph |  |  | 699 | 547 | 2% | name | 100 |  | AF[7.35,7.44] AM[7.35,7.44] MM[7.35,7.44] |  |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Blood |  |
-| 3776 | cb-happamuusaste |  |  | 1181 | 731 | 100% | name+values | 2.88 | [7.35, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46, 7.48] | AF[7.35,7.45] AM[7.35,7.45] | N[64];A[403] |  |  |  | Capillary blood |  |
-| 3777 | cb-he-tase |  |  | 73688 | 19818 | 100% | name | 99.92 |  |  | N[3438];A[11] |  | cB-Happoemästase |  | Capillary blood |  |
-| 3778 | cb-ph | ph | ph | 122099 | 30244 | 99% | name+unit+values | 0 | [7.35, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.45, 7.47] | AF[7.35,7.43] AM[7.35,7.43] MF[7.35,7.43] MM[7.35,7.43] | N[16538];A[42200];L[1353];H[4055] |  | cB-Happamuusaste |  | Capillary blood |  |
-| 3779 | cb-ph |  |  | 1706 | 1340 | 1% | name | 100 |  | AF[7.35,7.45] AM[7.35,7.45] MF[7.35,7.45] MM[7.35,7.45] | N[66];A[128] |  | cB-Happamuusaste |  | Capillary blood |  |
-| 3780 | crp-pikamääritys | mg/l | mg/l | 670 | 289 | 86% | name+unit+values | 0 | [2, 6, 10, 17, 27, 40, 54, 80, 107] | AF[0,8] AM[0,8] | N[185];H[485] |  |  |  |  |  |
-| 3781 | fp-ph |  |  | 1029 | 558 | 100% | name+values | 0.39 | [7.33, 7.35, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.43] |  | N[22] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Fasting plasma |  |
-| 3782 | fs-ph | ph | ph | 33046 | 9444 | 100% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] | AF[7.32,7.42] AM[7.32,7.42] MM[7.32,7.42] | N[241];A[814] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Fasting serum |  |
-| 3783 | happamuusaste |  |  | 630 | 516 | 100% | name+values | 1.43 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7] |  | N[452] |  |  |  |  |  |
-| 3784 | happamuusaste,koneveri |  |  | 563 | 81 | 90% | name+values | 1.95 | [7.3, 7.33, 7.35, 7.36, 7.37, 7.39, 7.4, 7.41, 7.43] |  |  |  |  |  |  |  |
-| 3785 | happamuusaste,laskimoveri | ph | ph | 7649 | 3799 | 96% | name+unit+values | 0 | [7.32, 7.35, 7.37, 7.38, 7.39, 7.4, 7.41, 7.43, 7.45] | AF[7.32,7.42] AM[7.32,7.42] MF[7.32,7.42] MM[7.32,7.42] | A[2390] |  |  |  |  |  |
-| 3786 | happamuusaste,seerumi | ph | ph | 7706 | 3117 | 99% | name+unit+values | 0 | [7.33, 7.35, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  | N[78] |  |  |  |  |  |
-| 3787 | happamuusaste,valtimoveri |  |  | 966 | 544 | 93% | name+values | 4.97 | [7.32, 7.36, 7.38, 7.4, 7.41, 7.42, 7.44, 7.45, 7.47] | AM[7.35,7.45] | A[270];L[14];H[22] |  |  |  |  |  |
-| 3788 | happamuusaste,virtsasta |  |  | 1714 | 300 | 100% | name+values | 0.29 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7] |  |  |  |  |  |  |  |
-| 3789 | happamuusaste,virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name+values | 2.29 | [5.5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7, 7] | AF[5,9] AM[5,9] |  |  |  |  |  |  |
-| 3790 | happamuusaste,virtsasta,vieritesti |  |  | 709 | 531 | 100% | name+values | 0.42 | [5.5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7, 7.5] |  |  |  |  |  |  |  |
-| 3791 | p-happamuusaste(ionis.ca) |  |  | 40366 | 13656 | 100% | name+values | 0.34 | [7.33, 7.35, 7.36, 7.37, 7.38, 7.39, 7.4, 7.42, 7.44] |  | N[8689] |  |  |  | Plasma |  |
-| 3792 | p-ph |  |  | 8494 | 5051 | 100% | name+values | 5.14 | [7.33, 7.35, 7.37, 7.38, 7.39, 7.4, 7.41, 7.43, 7.45] |  | N[1532];A[33] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Plasma |  |
-| 3793 | pf-ph |  |  | 2812 | 2212 | 99% | name+values | 9.07 | [7.2, 7.31, 7.39, 7.4, 7.44, 7.48, 7.5, 7.51, 7.57] |  | N[349];A[171];L[46];LL[6] | BELOW <1% |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Pleural fluid |  |
-| 3794 | ph |  |  | 169399 | 40650 | 100% | name+values | 0.64 | [7.33, 7.35, 7.36, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] | AF[5,7] AM[5,7] MF[5,7] | N[3159];A[1315] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  |
-| 3795 | s-happamuusaste |  |  | 4345 | 1471 | 100% | name+values | 0.35 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  |  |  |  |  | Serum |  |
-| 3796 | s-ph | 1 | ph | 429834 | 96040 | 98% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.42, 7.43, 7.45] | AF[7.35,7.45] AM[7.35,7.45] MF[7.32,7.42] MM[7.35,7.45] | N[121775];A[3975];L[419];H[996] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Serum |  |
-| 3797 | s-ph |  |  | 10713 | 4544 | 2% | name | 100 |  | AF[7.35,7.45] AM[7.35,7.45] | N[187];A[1044] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti | Serum |  |
-| 3798 | s-seeruminhappamuusaste | 1 | 1 | 2968 | 2057 | 99% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.38, 7.39, 7.4, 7.41, 7.43] |  |  |  |  |  | Serum |  |
-| 3799 | seeruminhappamuusaste |  |  | 11199 | 4628 | 100% | name+values | 0.2 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.39, 7.4, 7.41, 7.43] |  | N[2117] |  |  |  |  |  |
-| 3800 | u-hapaamuusaste(kval) |  |  | 812 | 554 | 100% | name+values | 0.99 | [6.5, 6.5, 7, 7, 7, 7.5, 7.5, 7.5, 8] |  | A[365] |  |  |  | Urine |  |
-| 3801 | u-happamuusaste |  |  | 12184 | 6964 | 98% | name+values | 1.01 | [5.5, 6, 6, 6.5, 6.5, 7, 7, 7.5, 7.5] | AF[5,7] AM[5,7] | N[3857];A[1512];H[1073] | ABOVE <1% |  |  | Urine |  |
-| 3802 | u-happamuusaste(kval) | form | form | 3612 | 1712 | 100% | name+unit+values | 0 | [5, 5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7] | AF[5,7] AM[5,7] MM[5,7] | N[112];H[86] |  |  |  | Urine |  |
-| 3803 | u-ph | 1 | 1 | 663 | 536 | 0% | name+unit+values | 0 | [5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7, 7] |  |  |  | U -Happamuusaste |  | Urine |  |
-| 3804 | u-ph | form | ph | 688672 | 200736 | 97% | name+unit+values | 0 | [5, 5.5, 6, 6, 6.5, 6.5, 7, 7, 7.5] | AF[5,7] AM[5,7] MF[5,7] MM[5,7] | N[158652];A[46636];L[28];H[44888] |  | U -Happamuusaste |  | Urine |  |
-| 3805 | u-ph |  |  | 21310 | 13674 | 3% | name | 100 |  | AF[5,9] AM[5,9] MF[5,9] | N[1538];A[177];L[70];H[98] | POS <1%, NEG <1%, ABOVE 4%, BELOW <1% | U -Happamuusaste |  | Urine |  |
-| 3806 | u-ph-o | N | ph | 55589 | 24346 | 96% | name+unit+values | 0 | [5.5, 5.5, 6, 6, 6, 6.5, 7, 7, 7.5] | AF[5,7] AM[5,7] MF[5,9] | N[14284];A[822];H[80] |  | U -Happamuusaste (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 3807 | u-ph-o | form | ph | 1990 | 1493 | 3% | name+unit+values | 0.1 | [5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] | AF[5,7] AM[5,7] MF[5,7] MM[5,7] | N[870];A[47];H[40] |  | U -Happamuusaste (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 3808 | u-ph-o |  |  | 614 | 526 | 1% | name | 100 |  | AF[5,7] AM[5,7] | N[200];L[11] | NEG 1%, ABOVE 6% | U -Happamuusaste (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 3809 | vb-happamuusaste | 1 | 1 | 3158 | 1573 | 100% | name+unit+values | 0 | [7.31, 7.34, 7.36, 7.37, 7.39, 7.4, 7.41, 7.43, 7.45] | AF[7.32,7.42] AM[7.32,7.42] MF[7.32,7.42] | N[151];A[966];L[22];H[52] |  |  |  | Venous blood |  |
-| 3810 | vb-he-tase |  |  | 54963 | 11042 | 100% | name | 100 |  |  | N[18251] |  | vB-Happoemästase |  | Venous blood |  |
-| 3811 | vb-ph | ph | ph | 189845 | 45113 | 98% | name+unit+values | 0 | [7.3, 7.33, 7.35, 7.37, 7.38, 7.39, 7.41, 7.42, 7.45] | AF[7.32,7.42] AM[7.32,7.42] MF[7.32,7.42] MM[7.32,7.42] | N[51798];A[35813];L[13713];LL[558];H[17840];HH[29] |  | vB-Happamuusaste |  | Venous blood |  |
-| 3812 | vb-ph |  |  | 3758 | 2070 | 2% | name | 100 |  | AF[7.32,7.43] AM[7.32,7.43] MF[7.32,7.42] MM[7.32,7.42] | N[145];A[751] |  | vB-Happamuusaste |  | Venous blood |  |
-| 3813 | vp-happamuusaste |  |  | 2401 | 575 | 100% | name+values | 0.37 | [7.25, 7.29, 7.31, 7.32, 7.34, 7.35, 7.37, 7.39, 7.41] | AF[7.32,7.42] AM[7.32,7.42] | A[1009] |  |  |  |  |  |
-| 3814 | zb-ph |  |  | 5880 | 850 | 100% | name+values | 23.72 | [7.29, 7.32, 7.34, 7.35, 7.37, 7.38, 7.39, 7.41, 7.44] | AF[7.32,7.42] AM[7.32,7.42] | N[115];A[1412];L[37];H[9] |  | zB-Happamuusaste |  | Central blood |  |
+| 3651 | pt-tutkn-2 |  |  | 514 | 98 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3652 | pt-tutkn-3 |  |  | 103 | 21 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3653 | trik-od |  |  | 384 | 178 | 100% | name | 79.17 |  |  | N[384] | NEG 76% |  |  |  |  |
+| 3654 | tutk: |  |  | 104 | 60 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3655 | u-tutk-1,bld |  |  | 1267 | 347 | 100% | name | 100 |  |  |  | POS 20% |  |  | Urine |  |
+| 3656 | u-tutk-1,eryt |  |  | 1022 | 285 | 100% | name+values | 76.91 | [1, 1, 1, 2, 2, 2, 2, 3, 3] |  |  | POS 23%, NEG 66% |  |  | Urine |  |
+| 3657 | u-tutk-1,eryt-0 |  |  | 256 | 57 | 100% | name | 100 |  |  |  | POS 47% |  |  | Urine |  |
+| 3658 | u-tutk-1,gluk |  |  | 2300 | 639 | 100% | name | 97.61 |  |  |  | POS 3%, NEG 42% |  |  | Urine |  |
+| 3659 | u-tutk-1,gluk-0 |  |  | 256 | 57 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3660 | u-tutk-1,keto |  |  | 2288 | 630 | 100% | name+values | 96.11 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  |  | POS 7%, NEG 40% |  |  | Urine |  |
+| 3661 | u-tutk-1,keto-0 |  |  | 256 | 57 | 100% | name | 100 |  |  |  | POS 5% |  |  | Urine |  |
+| 3662 | u-tutk-1,leuk |  |  | 2279 | 632 | 100% | name+values | 86.57 | [1, 1, 2, 2, 2, 3, 4, 4, 4] |  |  | POS 32%, NEG 31% |  |  | Urine |  |
+| 3663 | u-tutk-1,leuk-0 |  |  | 253 | 57 | 100% | name | 100 |  |  |  | POS 40% |  |  | Urine |  |
+| 3664 | u-tutk-1,nitr |  |  | 2277 | 630 | 100% | name | 100 |  |  |  | POS 12%, NEG 40% |  |  | Urine |  |
+| 3665 | u-tutk-1,nitr-0 |  |  | 253 | 57 | 100% | name | 100 |  |  |  | POS 13% |  |  | Urine |  |
+| 3666 | u-tutk-1,ph |  |  | 2547 | 694 | 100% | name+values | 1.49 | [5.5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
+| 3667 | u-tutk-1,prot |  |  | 2288 | 635 | 100% | name+values | 93.66 | [1, 1, 1, 1, 2, 2, 2, 2, 3] |  |  | POS 10%, NEG 36% |  |  | Urine |  |
+| 3668 | u-tutk-1,prot-0 |  |  | 254 | 57 | 100% | name | 100 |  |  |  | POS 14% |  |  | Urine |  |
+| 3669 | u-tutk-1,sg |  |  | 1259 | 345 | 100% | name+values | 21.84 | [1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] | AF[1,1.03] AM[1,1.03] MF[1,1.03] | N[1245] | ABOVE 10%, BELOW 11% |  |  | Urine |  |
+| 3670 | u-tutk-1,u-gluk |  |  | 194 | 75 | 100% | name | 90.21 |  |  |  | NEG 89% |  |  | Urine |  |
+| 3671 | u-tutk-1,u-keto |  |  | 194 | 75 | 100% | name | 94.85 |  |  |  | NEG 94% |  |  | Urine |  |
+| 3672 | u-tutk-1,u-leuk |  |  | 193 | 75 | 100% | name | 74.09 |  |  |  | NEG 73% |  |  | Urine |  |
+| 3673 | u-tutk-1,u-nitr |  |  | 194 | 75 | 100% | name | 100 |  |  |  | NEG 87% |  |  | Urine |  |
+| 3674 | u-tutk-1,u-omp |  |  | 194 | 75 | 100% | name+values | 11.34 | [1.015, 1.015, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] | AF[1.01,1.04] AM[1.01,1.04] |  | ABOVE 9% |  |  | Urine |  |
+| 3675 | u-tutk-1,u-ph |  |  | 194 | 75 | 100% | name+values | 1.03 | [5.5, 6, 6.5, 7, 7, 7, 7, 7.5, 7.5] |  |  |  |  |  | Urine |  |
+| 3676 | u-tutk-1,u-prot |  |  | 194 | 75 | 100% | name | 76.8 |  |  |  | NEG 76% |  |  | Urine |  |
+| 3677 | u-tutk-1,u-veri |  |  | 194 | 75 | 100% | name | 64.43 |  |  |  | NEG 63% |  |  | Urine |  |
+| 3678 | u-tutk-1-,blo |  |  | 1705 | 765 | 100% | name+values | 73.55 | [1, 1, 1, 1, 2, 2, 3, 3, 3] |  |  | POS 41%, NEG 34% |  |  | Urine |  |
+| 3679 | u-tutk-1-,glu |  |  | 1743 | 772 | 100% | name | 96.84 |  |  |  | POS 4%, NEG 57% |  |  | Urine |  |
+| 3680 | u-tutk-1-,ket |  |  | 1714 | 768 | 100% | name | 97.55 |  |  |  | POS 7%, NEG 56% |  |  | Urine |  |
+| 3681 | u-tutk-1-,leu |  |  | 1702 | 764 | 100% | name+values | 76.44 | [1, 1, 1, 2, 2, 2, 2, 3, 3] |  |  | POS 30%, NEG 41% |  |  | Urine |  |
+| 3682 | u-tutk-1-,nit |  |  | 1706 | 765 | 100% | name | 100 |  |  |  | POS 12%, NEG 53% |  |  | Urine |  |
+| 3683 | u-tutk-1-,ph |  |  | 1705 | 765 | 100% | name+values | 2.05 | [5.5, 5.5, 6, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
+| 3684 | u-tutk-1-,pro |  |  | 1707 | 766 | 100% | name+values | 88.22 | [1, 1, 1, 1, 2, 2, 2, 2, 2] |  |  | POS 15%, NEG 50% |  |  | Urine |  |
+| 3685 | u-tutk-1-,sg |  |  | 1708 | 766 | 100% | name+values | 20.9 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  |
+| 3686 | u-tutk-1-oma |  |  | 119 | 104 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3687 | u-tutk-1-oma,blo |  |  | 2489 | 909 | 100% | name+values | 73.89 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  |  | POS 38%, NEG 35% |  |  | Urine |  |
+| 3688 | u-tutk-1-oma,glu |  |  | 2537 | 913 | 100% | name+values | 94.72 | [1, 1, 2, 2, 3, 3, 3, 3, 3] |  |  | POS 6%, NEG 54% |  |  | Urine |  |
+| 3689 | u-tutk-1-oma,ket |  |  | 2548 | 915 | 100% | name | 97.49 |  |  |  | POS 6%, NEG 54% |  |  | Urine |  |
+| 3690 | u-tutk-1-oma,leu |  |  | 2474 | 908 | 100% | name+values | 75.06 | [1, 1, 1, 1, 2, 2, 2, 3, 3] |  |  | POS 31%, NEG 39% |  |  | Urine |  |
+| 3691 | u-tutk-1-oma,nit |  |  | 2503 | 912 | 100% | name | 100 |  |  |  | POS 12%, NEG 51% |  |  | Urine |  |
+| 3692 | u-tutk-1-oma,ph |  |  | 2526 | 913 | 100% | name+values | 2.22 | [5.5, 5.5, 6, 6, 6, 6.5, 7, 7, 7.5] |  |  |  |  |  | Urine |  |
+| 3693 | u-tutk-1-oma,pro |  |  | 2514 | 914 | 100% | name+values | 88.39 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  |  | POS 15%, NEG 47% |  |  | Urine |  |
+| 3694 | u-tutk-1-oma,sg |  |  | 2534 | 914 | 100% | name+values | 18.71 | [1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE <1%, BELOW <1% |  |  | Urine |  |
+| 3695 | u-tutk-ped |  |  | 182 | 61 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3696 | u-tutkesi |  |  | 144496 | 36800 | 100% | name | 100 |  |  | N[3876] |  |  |  | Urine |  |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,325 +142,333 @@ Here is group 37.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 407,178,970 |
-| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 12,293,620 |
-| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 5,620,990 |
-| 3029859 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 1,502,770 |
-| 3026008 | Bacteria identified in Urine by Culture | LOINC | TRUE |  | 1.000 | 49,285,820 |
-| 3036472 | Blood group antibodies identified in Serum or Plasma | LOINC | TRUE |  | 1.000 | 50,730 |
-| 3001079 | Blood group antibody screen [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 2,520,530 |
-| 3004072 | Borrelia burgdorferi Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,297,670 |
-| 3020518 | Borrelia burgdorferi IgG Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 163,120 |
-| 3021623 | Borrelia burgdorferi IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 315,360 |
-| 3016888 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 1.000 | 5,430 |
-| 3008230 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 5,430 |
-| 3007452 | Citrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
-| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 192,550 |
-| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 880,220 |
-| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 2,932,900 |
-| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 1,185,480 |
-| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 33,370 |
-| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 993,040 |
-| 3024135 | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 1.000 | 60,470 |
-| 3048773 | Triglyceride [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3036525 | Urea [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 5,460 |
-| 43534077 | Urea [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 1,086,630 |
-| 3012898 | Urea [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 5,310 |
-| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3014594 | Urea [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3040661 | Urea [Moles/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3039815 | Urea [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3042602 | Urea [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3044883 | Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.974 | 362,220 |
-| 3013859 | Borrelia burgdorferi IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.973 | 68,920 |
-| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 0.972 | 185,449,030 |
-| 46235781 | Urea [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.968 | 0 |
-| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
-| 1619026 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.966 | 512,980 |
-| 3001463 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.966 | 6,430 |
-| 3025090 | Borrelia burgdorferi Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.964 | 2,360 |
-| 3024045 | Urea nitrogen [Moles/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mmol/L | 0.962 | 0 |
-| 1619025 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.962 | 19,297,660 |
-| 3035695 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.962 | 250,920 |
-| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.954 | 300,519,620 |
-| 3024641 | Urea nitrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.953 | 1,499,880 |
-| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.949 | 2,326,960 |
-| 40761979 | Urea [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.948 | 0 |
-| 3041972 | Borrelia burgdorferi 49736 IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 0 |
-| 3039868 | Borrelia burgdorferi 49736 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
-| 3965919 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)/1.73 sq M | LOINC | TRUE | mL/min | 0.947 | 0 |
-| 3011408 | Urea nitrogen [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.947 | 3,180 |
-| 3015672 | Urea [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.947 | 0 |
-| 3045020 | Borrelia burgdorferi IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
-| 36303797 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M among non black population | LOINC | TRUE | mL/min | 0.946 | 25,689,800 |
-| 3026758 | Borrelia burgdorferi IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.945 | 0 |
-| 3021877 | Borrelia burgdorferi Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.944 | 138,650 |
-| 3037431 | Blood group antibody screen.cell II [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.942 | 10,280 |
-| 40762632 | Urea nitrogen [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.941 | 57,380 |
-| 36031725 | Borrelia burgdorferi IgM Ab [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 0 |
-| 3037131 | Borrelia burgdorferi IgG Ab [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 0 |
-| 3020614 | Blood group antibody screen.cell I [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.938 | 0 |
-| 3038856 | Urea [Moles/volume] in Peritoneal fluid | LOINC | TRUE | mmol/L | 0.938 | 0 |
-| 3019038 | Triglyceride [Moles/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mmol/L | 0.937 | 0 |
-| 3037859 | Borrelia burgdorferi IgM Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.936 | 555,580 |
-| 3005265 | Borrelia burgdorferi IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.936 | 0 |
-| 3011493 | Urea nitrogen [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.935 | 0 |
-| 42529198 | Borrelia burgdorferi IgG+IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.934 | 79,990 |
-| 3016351 | Blood group antibody screen [Presence] in Serum or Plasma from Blood product unit | LOINC | TRUE |  | 0.934 | 1,444,220 |
-| 3034204 | Urea [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.933 | 2,687,660 |
-| 3003645 | Borrelia burgdorferi Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.933 | 249,450 |
-| 3017906 | Streptococcus pyogenes Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.932 | 5,070 |
-| 3011653 | Blood group antibodies identified in Serum or Plasma from Donor | LOINC | TRUE |  | 0.931 | 0 |
-| 3000535 | Borrelia burgdorferi IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.931 | 547,830 |
-| 3012997 | Blood group antibodies identified in Serum or Plasma from Blood product unit | LOINC | TRUE |  | 0.931 | 0 |
-| 3011327 | Borrelia burgdorferi IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.931 | 44,690 |
-| 44786739 | Urea [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.930 | 0 |
-| 3037553 | Citrate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.929 | 0 |
-| 42869913 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population | LOINC | TRUE | mL/min | 0.928 | 16,400 |
-| 43534101 | Urea [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.928 | 0 |
-| 3039288 | Borrelia burgdorferi IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.928 | 4,940 |
-| 3016576 | Blood group antibody screen [Presence] in Serum or Plasma from Donor | LOINC | TRUE |  | 0.928 | 3,570 |
-| 40760504 | Urea [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.927 | 76,530 |
-| 3025839 | Triglyceride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.925 | 3,225,460 |
-| 3032587 | Borrelia burgdorferi Ab [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
-| 3040167 | Schistocytes/1000 erythrocytes in Blood by Light microscopy | LOINC | TRUE | % | 0.924 | 0 |
-| 3021103 | Borrelia burgdorferi IgM Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
-| 3034104 | Urea nitrogen [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.923 | 133,530 |
-| 3038227 | Urea [Moles/time] in 24 hour Body fluid | LOINC | TRUE | mmol/(24.h) | 0.922 | 0 |
-| 3050448 | Urea [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.922 | 60,520 |
-| 44817152 | Blood group antibody screen [Presence] in Serum or Plasma by GEL | LOINC | TRUE |  | 0.922 | 2,990 |
-| 3049187 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among non black population | LOINC | TRUE | mL/min | 0.921 | 119,983,520 |
-| 40761025 | Borrelia burgdorferi C6 Ab [Presence] in Serum | LOINC | TRUE |  | 0.920 | 21,440 |
-| 3016836 | Blood group antibody screen [Presence] in Serum or Plasma by Prewarmed | LOINC | TRUE |  | 0.920 | 0 |
-| 43534100 | Urea [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.920 | 0 |
-| 21491428 | Borrelia burgdorferi IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.920 | 0 |
-| 40760500 | Urea [Mass/volume] in 24 hour Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.920 | 0 |
-| 1092202 | Streptococcus pyogenes [Presence] in Specimen | LOINC | TRUE |  | 0.919 | 0 |
-| 3043203 | Urea [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.919 | 0 |
-| 3022164 | Urea nitrogen [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.918 | 35,780 |
-| 3009451 | Bacteria identified in 24 hour Urine by Culture | LOINC | TRUE |  | 0.916 | 46,470 |
-| 3011207 | Borrelia burgdorferi Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.916 | 3,320 |
-| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.916 | 19,828,660 |
-| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.916 | 0 |
-| 3013067 | Urea nitrogen [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.916 | 4,040 |
-| 648165 | Urea [Measurement] in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.915 | 0 |
-| 3011745 | Borrelia burgdorferi Ab [Presence] in Serum by Hemagglutination | LOINC | TRUE |  | 0.915 | 0 |
-| 40762261 | Urea [Moles/time] in 24 hour Stool | LOINC | TRUE | mmol/(24.h) | 0.913 | 0 |
-| 3040504 | Urea [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.913 | 0 |
-| 3008953 | Blood group antibody screen [Presence] in Serum or Plasma by Warm absorption | LOINC | TRUE |  | 0.913 | 0 |
-| 3046011 | Blood group antibody screen [Presence] in Serum or Plasma by Saline method | LOINC | TRUE |  | 0.913 | 0 |
-| 3014715 | Blood group antibody screen [Presence] in Serum or Plasma by Elution | LOINC | TRUE |  | 0.912 | 1,610 |
-| 3009810 | Urea [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.912 | 0 |
-| 46236724 | Urea [Molar ratio] in Serum or Plasma --post dialysis/pre dialysis | LOINC | TRUE | 1 | 0.912 | 0 |
-| 3046582 | Urea nitrogen [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.911 | 0 |
-| 3018201 | Streptococcus pyogenes Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.910 | 73,410 |
-| 3964702 | Creatinine [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.910 | 0 |
-| 44786800 | Granulocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.909 | 186,000 |
-| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
-| 3025932 | Borrelia burgdorferi Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
-| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.908 | 6,710 |
-| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
-| 3034531 | Granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.905 | 26,001,190 |
-| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.904 | 174,950 |
-| 3005124 | Urea [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.904 | 0 |
-| 3024740 | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.903 | 1,086,600 |
-| 21492445 | Urea nitrogen [Moles/volume] in Peritoneal dialysis fluid --overnight dwell | LOINC | TRUE | mmol/L | 0.902 | 0 |
-| 40760862 | Urea [Mass/volume] in Peritoneal dialysis fluid --overnight | LOINC | TRUE | mg/L | 0.899 | 0 |
-| 3038784 | Granulocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.899 | 5,830 |
-| 3019479 | Bacteria # 2 identified in Urine by Culture | LOINC | TRUE |  | 0.896 | 9,020 |
-| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.893 | 1,900 |
-| 3014320 | Bacteria identified in Urethra by Culture | LOINC | TRUE |  | 0.893 | 45,780 |
-| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.893 | 17,660 |
-| 3034734 | Urea [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.891 | 548,000 |
-| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.890 | 4,300 |
-| 3002949 | Streptococcus pyogenes Ag [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.889 | 0 |
-| 3035583 | Leukocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.887 | 76,162,200 |
-| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.886 | 4,280 |
-| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
-| 3003392 | Bacteria # 4 identified in Urine by Culture | LOINC | TRUE |  | 0.885 | 8,980 |
-| 40771542 | Immature granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 0 |
-| 3017250 | Creatinine [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.884 | 35,760,710 |
-| 3051825 | Creatinine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.884 | 5,017,720 |
-| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.883 | 20,710 |
-| 3044295 | Blood group antibodies identified in Serum or Plasma by Cold absorption | LOINC | TRUE |  | 0.882 | 0 |
-| 3013682 | Urea nitrogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.881 | 237,270,300 |
-| 645941 | Urea [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.880 | 0 |
-| 3044004 | Blood group antibodies identified in Serum or Plasma by Elution | LOINC | TRUE |  | 0.880 | 3,010 |
-| 3040510 | Creatinine [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.879 | 0 |
-| 3046484 | Bacteria # 8 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 3013678 | Triglyceride [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mg/L | 0.879 | 4,620 |
-| 3045335 | Bacteria # 7 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.878 | 0 |
-| 3038830 | Creatinine [Moles/volume] in Urine --baseline | LOINC | TRUE | mmol/L | 0.878 | 0 |
-| 3017457 | Urea nitrogen [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.878 | 1,051,020 |
-| 3003113 | Bacteria # 5 identified in Urine by Culture | LOINC | TRUE |  | 0.878 | 0 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 278,180,760 |
-| 3005024 | Bacteria # 3 identified in Urine by Culture | LOINC | TRUE |  | 0.877 | 8,980 |
-| 1091027 | Streptococcus pyogenes DNA [Presence] in Specimen | LOINC | TRUE |  | 0.877 | 0 |
-| 3002013 | Bacteria # 6 identified in Urine by Culture | LOINC | TRUE |  | 0.876 | 0 |
-| 44786799 | Granulocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.875 | 2,320 |
-| 3019930 | Urea nitrogen [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.875 | 32,980 |
-| 46236980 | Schistocytes/cells in Cord blood | LOINC | TRUE | % | 0.875 | 0 |
-| 3044930 | Blood group antibodies identified in Serum or Plasma by Cold incubation | LOINC | TRUE |  | 0.874 | 0 |
-| 3007738 | Microscopic observation [Identifier] in Breast fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.874 | 0 |
-| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.873 | 0 |
-| 3044025 | Blood group antibodies identified in Serum or Plasma by Warm absorption | LOINC | TRUE |  | 0.871 | 0 |
-| 3031142 | Granulocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.870 | 6,450 |
-| 3022192 | Triglyceride [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.870 | 122,062,100 |
-| 1616911 | Urea [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 645576 | Urea [Measurement] in Body fluid | LOINC | FALSE |  | 0.868 | 0 |
-| 3004295 | Urea nitrogen [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.867 | 398,360,290 |
-| 37208942 | Schistocytes per thousand erythrocytes count in blood by light microscopy | SNOMED | TRUE |  | 0.866 | 0 |
-| 3044013 | Blood group antibodies identified in Serum or Plasma by Warm incubation | LOINC | TRUE |  | 0.864 | 0 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.863 | 8,120 |
-| 3044105 | Urea [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | mmol/L | 0.863 | 0 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 282,512,310 |
-| 3022008 | Streptococcus agalactiae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.861 | 46,680 |
-| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.861 | 3,361,380 |
-| 3007625 | Streptococcus pneumoniae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.860 | 7,690 |
-| 3053158 | Urea [Moles/volume] in Dialysis fluid --overnight | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 3023105 | Blood group antibodies identified in Blood product unit | LOINC | TRUE |  | 0.859 | 0 |
-| 3042847 | Granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.853 | 4,810 |
-| 3044319 | Citrate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.853 | 0 |
-| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.852 | 25,690 |
-| 3038920 | Triglyceride in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.852 | 1,410 |
-| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.850 | 14,850 |
-| 3027613 | 2-Methylcitrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.845 | 8,340 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.840 | 375,926,800 |
-| 3038899 | Granulocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.840 | 0 |
-| 42869455 | Granulocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.839 | 1,400 |
-| 3036523 | Granulocytes/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.839 | 0 |
-| 3012789 | Triglyceride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.838 | 7,410 |
-| 3028053 | Eosinophils [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.837 | 28,720 |
-| 3040168 | Immature granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.836 | 22,683,030 |
-| 42868692 | Triglyceride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.835 | 54,410 |
-| 3012127 | Citrate [Moles/volume] in Semen | LOINC | TRUE | mmol/L | 0.835 | 0 |
-| 3036007 | Streptococcus agalactiae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.834 | 41,320 |
-| 37173957 | Granulocytes percent in blood | SNOMED | TRUE |  | 0.830 | 0 |
-| 37208986 | Schistocyte count in blood by light microscopy | SNOMED | TRUE |  | 0.829 | 0 |
-| 3050630 | Triglyceride in HDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.829 | 0 |
-| 3005214 | Streptococcus.beta-hemolytic [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.827 | 5,460 |
-| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.827 | 474,580 |
-| 3024765 | Citrate [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.826 | 0 |
-| 3050658 | Leukocyte clumps [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.826 | 2,169,020 |
-| 3011173 | Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.825 | 49,040 |
-| 3041899 | Schistocytes [Presence] in Blood by Automated count | LOINC | TRUE |  | 0.824 | 194,330 |
-| 3038101 | Streptococcus agalactiae Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.823 | 1,560 |
-| 3050479 | Immature granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.821 | 33,833,080 |
-| 4016792 | I blood group antibody identification | SNOMED | TRUE |  | 0.820 | 0 |
-| 3029829 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among female population | LOINC | TRUE | mL/min | 0.818 | 65,860 |
-| 37208985 | Schistocyte count in blood by automated count | SNOMED | TRUE |  | 0.818 | 0 |
-| 1091726 | Schistocytes [Presence] in Blood | LOINC | TRUE |  | 0.817 | 0 |
-| 3006413 | Microscopic observation [Identifier] in Nipple discharge by Cyto stain | LOINC | TRUE |  | 0.817 | 0 |
-| 3036843 | Microscopic observation [Identifier] in Soft tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.816 | 0 |
-| 3004916 | Granulocytes/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.816 | 0 |
-| 3028208 | Granulocytes/Leukocytes in Vaginal fluid | LOINC | TRUE | % | 0.814 | 0 |
-| 3047065 | Granular casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.814 | 7,140 |
-| 1091136 | Microscopic observation [Identifier] in Specimen | LOINC | TRUE |  | 0.813 | 0 |
-| 3029549 | Blood group antibody titered [Identifier] in Serum or Plasma | LOINC | TRUE |  | 0.813 | 39,820 |
-| 3043507 | Leukocytes [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.813 | 29,270 |
-| 43055189 | Lymphocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.811 | 0 |
-| 3004993 | Microscopic observation [Identifier] in Superficial tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.811 | 0 |
-| 3000745 | Histiocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.810 | 0 |
-| 3004472 | Leukocytes [#/area] in Sputum by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.809 | 0 |
-| 3014500 | Microscopic observation [Identifier] in Deep tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.808 | 0 |
-| 43055190 | Macrophages [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.808 | 0 |
-| 3044287 | Blood group antibodies identified in Blood by Chromogenic method | LOINC | TRUE |  | 0.806 | 0 |
-| 3037998 | Microscopic observation [Identifier] in Specimen by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.805 | 0 |
-| 3001977 | Microscopic observation [Identifier] in Tissue by Hematoxylin-eosin-Mayers progressive stain | LOINC | TRUE |  | 0.804 | 0 |
-| 3019880 | Schistocytes [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.802 | 1,911,260 |
-| 44816979 | Isocitrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.801 | 0 |
-| 3037684 | Citrulline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.801 | 30,640 |
-| 3036910 | Microscopic observation [Identifier] in Tissue by Trichrome stain | LOINC | TRUE |  | 0.800 | 0 |
-| 1091594 | Streptococcus.beta-hemolytic [Presence] in Specimen | LOINC | TRUE |  | 0.799 | 0 |
-| 3008956 | Granulocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.798 | 0 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.794 | 6,801,420 |
-| 3033554 | Citrate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.791 | 5,680 |
-| 3015789 | Blood group antigens present [Identifier] in Blood | LOINC | TRUE |  | 0.783 | 3,460 |
-| 4013279 | D blood group antibody identification | SNOMED | TRUE |  | 0.780 | 0 |
-| 3022562 | Streptococcus pyogenes [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.780 | 96,860 |
-| 3011263 | Bordetella pertussis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.776 | 0 |
-| 4016101 | H blood group antibody identification | SNOMED | TRUE |  | 0.774 | 0 |
-| 4016659 | S blood group antibody identification | SNOMED | TRUE |  | 0.773 | 0 |
-| 36305005 | Neisseria meningitidis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.766 | 0 |
-| 3026966 | Neisseria gonorrhoeae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.764 | 4,500 |
-| 3039114 | Acanthocytes/1000 erythrocytes in Blood by Light microscopy | LOINC | TRUE | % | 0.711 | 4,310 |
+| 3046519 | Ej Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 39,120 |
+| 3046209 | OJ Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 13,910 |
+| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 255,264,390 |
+| 3017362 | Filaria Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
+| 3033533 | Heterophile Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 1,320,340 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 267,765,170 |
+| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 263,055,230 |
+| 3028432 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3021082 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 20,860 |
+| 3030635 | PL-7 Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 14,560 |
+| 3009201 | Thyrotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 78,070,970 |
+| 3019832 | Treponema pallidum Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,043,280 |
+| 3028299 | Trichinella spiralis Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
+| 3026493 | Urate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,228,620 |
+| 3046684 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.968 | 6,540 |
+| 3013924 | Clostridium tetani IgG Ab [Units/volume] in Serum | LOINC | TRUE |  | 0.966 | 0 |
+| 3045439 | Clostridium tetani toxoid Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.962 | 22,900 |
+| 3031881 | Trichinella spiralis Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 0 |
+| 3018786 | Clostridium tetani toxoid IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.960 | 9,740 |
+| 3040489 | Toxocara sp Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.958 | 0 |
+| 3008230 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.955 | 5,430 |
+| 40761804 | Gliadin peptide IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.953 | 214,350 |
+| 1988317 | Clostridium tetani toxoid IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.953 | 0 |
+| 3016888 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.952 | 5,430 |
+| 3027238 | Thyroperoxidase Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.952 | 2,028,510 |
+| 3035243 | Filaria Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.951 | 0 |
+| 3010521 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.951 | 102,470 |
+| 3035420 | Mycoplasma pneumoniae Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 5,340 |
+| 3016357 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 0 |
+| 3011330 | Toxocara canis Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
+| 3023534 | Trichinella spiralis IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
+| 3023158 | Filaria IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.946 | 0 |
+| 3039183 | Clostridium tetani toxoid IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 39,120 |
+| 3007414 | Filaria Ab [Units/volume] in Serum by Hemagglutination | LOINC | TRUE | 10*3.[arb'U]/L | 0.944 | 0 |
+| 3011520 | Treponema pallidum Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.940 | 261,010 |
+| 40761802 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.939 | 0 |
+| 3039869 | Mycoplasma pneumoniae Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.939 | 0 |
+| 40761803 | Gliadin peptide IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.939 | 250,340 |
+| 3004786 | Treponema pallidum Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.939 | 82,360 |
+| 3044883 | Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.938 | 362,220 |
+| 3043467 | Toxocara sp Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.937 | 6,350 |
+| 3016901 | Lambda lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.936 | 0 |
+| 3020946 | Heterophile Ab [Presence] in Serum by Latex agglutination | LOINC | TRUE |  | 0.935 | 253,680 |
+| 3022109 | Rabies virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.935 | 0 |
+| 40766189 | Gliadin peptide IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.933 | 32,790 |
+| 3023399 | Thyrotropin [Units/volume] in Blood | LOINC | TRUE | 10*-3.[iU]/L | 0.933 | 103,253,800 |
+| 3011981 | Treponema pallidum IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.932 | 1,142,110 |
+| 40759863 | PL-7 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.931 | 8,540 |
+| 3034959 | Clostridium tetani toxoid Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.931 | 4,640 |
+| 3030731 | Filaria IgG1 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.930 | 0 |
+| 3026802 | Heterophile Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.929 | 21,450 |
+| 3019600 | Filaria IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.929 | 0 |
+| 40761864 | Clostridium tetani toxoid IgG Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 0 |
+| 3043126 | Trichinella sp IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
+| 42528824 | Thyrotropin receptor Ab [Presence] in Serum | LOINC | TRUE |  | 0.926 | 0 |
+| 3024623 | Toxocara canis IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
+| 3024286 | Treponema pallidum Ab [Presence] in Serum by Immobilization | LOINC | TRUE |  | 0.925 | 0 |
+| 3041972 | Borrelia burgdorferi 49736 IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
+| 3025090 | Borrelia burgdorferi Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 2,360 |
+| 3040010 | Toxocara canis IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.924 | 0 |
+| 3001770 | Rabies virus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.924 | 0 |
+| 3017559 | Toxocara canis Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
+| 3045068 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.923 | 4,630 |
+| 3039868 | Borrelia burgdorferi 49736 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.923 | 0 |
+| 3020022 | Filaria IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.923 | 0 |
+| 3035695 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.922 | 250,920 |
+| 3018517 | Mitochondria Ab [Presence] in Serum | LOINC | TRUE |  | 0.921 | 190,160 |
+| 3037556 | Urate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.921 | 38,093,470 |
+| 3028061 | Treponema pallidum Ab [Presence] in Serum by Hemagglutination | LOINC | TRUE |  | 0.920 | 170,480 |
+| 3003966 | Gliadin IgG Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.920 | 72,770 |
+| 3029699 | Filaria IgG2 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.919 | 0 |
+| 3016587 | Treponema sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 23,850 |
+| 3030520 | Filaria IgG3 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.918 | 0 |
+| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.917 | 153,493,630 |
+| 3021408 | Trichinella spiralis IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.917 | 0 |
+| 3965091 | Gliadin peptide IgA+IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.917 | 0 |
+| 3046383 | Heterophile Ab [Presence] in Control Serum | LOINC | TRUE |  | 0.917 | 0 |
+| 1761598 | Borrelia burgdorferi.VlsE1+pepC10 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.916 | 1,500 |
+| 648858 | Trichinella spiralis Ab [Measurement] in Serum | LOINC | FALSE |  | 0.916 | 0 |
+| 3002814 | Trichinella spiralis Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.916 | 0 |
+| 3013461 | Toxocara canis IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.916 | 0 |
+| 3045020 | Borrelia burgdorferi IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 0 |
+| 3001463 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 6,430 |
+| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.915 | 137,788,160 |
+| 3004772 | Treponema pallidum Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.915 | 518,360 |
+| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.914 | 1,283,810 |
+| 40766183 | Gliadin peptide IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.914 | 39,580 |
+| 3017558 | Chlamydophila pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.913 | 1,100 |
+| 3018441 | Toxocara canis IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.913 | 0 |
+| 40760151 | Treponema pallidum Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.912 | 0 |
+| 42870556 | OJ Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.912 | 8,530 |
+| 645270 | Filaria Ab [Measurement] in Serum | LOINC | FALSE |  | 0.912 | 0 |
+| 3041955 | Toxocara canis Ab [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.912 | 0 |
+| 3035973 | Thyroperoxidase IgG Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.911 | 17,990 |
+| 40759598 | Thyroperoxidase Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.911 | 99,600 |
+| 3013437 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.910 | 0 |
+| 42870530 | Heterophile Ab [Presence] in Blood by Immunoassay | LOINC | TRUE |  | 0.910 | 0 |
+| 36660727 | Heterophile Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.909 | 0 |
+| 42529529 | Ej Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.908 | 0 |
+| 3010055 | Treponema pallidum Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
+| 3017726 | Gliadin Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.907 | 8,710 |
+| 3030939 | PL-12 Ab [Presence] in Serum | LOINC | TRUE |  | 0.907 | 14,500 |
+| 3026395 | Mycoplasma pneumoniae Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.906 | 18,210 |
+| 3046303 | Trichinella sp IgA Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U] | 0.905 | 0 |
+| 37020636 | Mycoplasma pneumoniae Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.905 | 0 |
+| 36031415 | Gliadin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.905 | 0 |
+| 3009486 | Mycoplasma pneumoniae Ab [Titer] in Cerebral spinal fluid by Complement fixation | LOINC | TRUE | 1 | 0.904 | 0 |
+| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.903 | 158,057,640 |
+| 3036480 | Mycoplasma pneumoniae Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.902 | 0 |
+| 3037820 | Gliadin IgA Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.902 | 78,960 |
+| 3033090 | Heterophile Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.902 | 0 |
+| 3010967 | Trichinella sp IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.902 | 0 |
+| 646518 | Clostridium tetani toxoid Ab [Measurement] in Serum | LOINC | FALSE |  | 0.901 | 0 |
+| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.901 | 2,504,440 |
+| 3017531 | Toxocara canis IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.900 | 0 |
+| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.900 | 519,720 |
+| 3001660 | Gliadin IgM Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.899 | 0 |
+| 3016735 | Thyrotropin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.898 | 2,990 |
+| 3027545 | Mycoplasma pneumoniae Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.898 | 0 |
+| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.897 | 0 |
+| 3005730 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation --1st specimen | LOINC | TRUE | 1 | 0.897 | 0 |
+| 648182 | Rabies virus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.896 | 0 |
+| 3015352 | Thyroperoxidase Ab [Units/volume] in Serum or Plasma by Radioimmunoassay (RIA) | LOINC | TRUE | 10*3.[iU]/L | 0.895 | 97,480 |
+| 648694 | Thyrotropin receptor Ab [Measurement] in Serum | LOINC | FALSE |  | 0.895 | 0 |
+| 40760525 | Mitochondria Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.894 | 0 |
+| 3032307 | Rabies virus Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.893 | 0 |
+| 3027700 | Thyrotropin [Units/volume] in Serum or Plasma --baseline | LOINC | TRUE | 10*-3.[iU]/L | 0.893 | 0 |
+| 3032084 | Eosinophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 1,335,220 |
+| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 2,008,570 |
+| 3010004 | Heterophile Ab [Presence] in Serum by Sheep Cell Agglutination | LOINC | TRUE |  | 0.890 | 9,490 |
+| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,990,990 |
+| 3028873 | Trichinella sp IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.890 | 0 |
+| 42868500 | Enterovirus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.888 | 0 |
+| 3041139 | Rabies virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.888 | 0 |
+| 3034770 | Mitochondria Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.887 | 85,270 |
+| 3032917 | Immature eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 0 |
+| 3031141 | Monocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.887 | 1,329,820 |
+| 3028566 | Urate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.886 | 0 |
+| 648030 | Heterophile Ab [Measurement] in Serum | LOINC | FALSE |  | 0.886 | 0 |
+| 645442 | OJ Ab [Measurement] in Serum | LOINC | FALSE |  | 0.885 | 0 |
+| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.885 | 412,020 |
+| 1091665 | Lymphocytes [#/volume] in Specimen | LOINC | TRUE | 10*9/L | 0.885 | 0 |
+| 3031781 | Immature monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 0 |
+| 647250 | Thyrotropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
+| 3019025 | Thyrotropin.long acting [Units/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.884 | 0 |
+| 646093 | Mitochondria Ab [Measurement] in Serum | LOINC | FALSE |  | 0.882 | 0 |
+| 3027379 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation --2nd specimen | LOINC | TRUE | 1 | 0.882 | 0 |
+| 3034702 | Rabies virus Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.882 | 0 |
+| 3048570 | Clostridium tetani toxoid IgG Ab [Units/volume] in Serum --1st specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.882 | 0 |
+| 44787042 | Monocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
+| 3032946 | Lymphoblasts [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
+| 42529566 | Thyroperoxidase IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.880 | 2,990 |
+| 3031729 | Lymphocytes Immunoblastic [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
+| 3025760 | Thyroperoxidase IgM Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.879 | 0 |
+| 40763587 | Mycoplasma pneumoniae Ab [Titer] in Serum by Latex agglutination | LOINC | TRUE | 1 | 0.878 | 0 |
+| 3049540 | Clostridium tetani toxoid IgG Ab [Units/volume] in Serum --2nd specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.877 | 0 |
+| 42529058 | PL-7 IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.877 | 0 |
+| 3032069 | Thyrotropin Ab [Presence] in Serum | LOINC | TRUE |  | 0.877 | 7,340 |
+| 3005277 | Mitochondria Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.877 | 94,480 |
+| 3021778 | Mycoplasma pneumoniae IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.876 | 1,950 |
+| 647596 | PL-7 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.875 | 0 |
+| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.874 | 0 |
+| 3027874 | Urate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.874 | 27,490 |
+| 3029985 | Thyrotropin [Units/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.872 | 0 |
+| 44787047 | Eosinophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.871 | 0 |
+| 3043429 | Thyroperoxidase Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.871 | 73,150 |
+| 647936 | Urate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.870 | 0 |
+| 3017044 | Thyrotropin receptor Ab [Units/volume] in Serum | LOINC | TRUE | [iU]/L | 0.869 | 268,030 |
+| 3030198 | Thyrotropin [Units/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.869 | 0 |
+| 40761127 | Rabies virus IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.868 | 0 |
+| 40766093 | Thyroperoxidase Ab [Units/volume] in Body fluid by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.868 | 95,280 |
+| 648215 | Thyroperoxidase Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.867 | 0 |
+| 3047203 | Thyrotropin [Units/volume] in Serum or Plasma --1 hour post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
+| 3030538 | Thyrotropin [Units/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
+| 3026260 | Monocytes Abnormal [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.865 | 7,850 |
+| 3008797 | Heterophile Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.864 | 2,020 |
+| 3013968 | Basement membrane Ab [Presence] in Serum | LOINC | TRUE |  | 0.862 | 0 |
+| 3011617 | Mitochondria Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.862 | 11,440 |
+| 649313 | Ej Ab [Measurement] in Serum | LOINC | FALSE |  | 0.860 | 0 |
+| 3033086 | Enterovirus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.859 | 0 |
+| 40759864 | PL-12 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.859 | 8,540 |
+| 3008520 | Urate [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.858 | 1,860 |
+| 3031805 | Promonocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.858 | 66,730 |
+| 1617492 | Rabies virus Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.857 | 0 |
+| 3048888 | OJ Ab [Presence] in Serum by Radioimmunoprecipitation assay (RIPA) | LOINC | TRUE |  | 0.856 | 1,690 |
+| 3044036 | Mitochondria M4 Ab [Presence] in Serum | LOINC | TRUE |  | 0.856 | 0 |
+| 3005413 | Rabies virus Ab [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.855 | 0 |
+| 1091206 | PL-7 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.U/L | 0.855 | 0 |
+| 37173372 | Rabies virus antibody in serum qualitative result | SNOMED | TRUE |  | 0.854 | 0 |
+| 3965145 | Mitochondria M2-3E Ab [Presence] in Serum | LOINC | TRUE |  | 0.854 | 0 |
+| 37172360 | Enterovirus IgM antibody in serum qualitative result | SNOMED | TRUE |  | 0.853 | 0 |
+| 3044037 | Mitochondria M9 Ab [Presence] in Serum | LOINC | TRUE |  | 0.850 | 0 |
+| 3001981 | E Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.849 | 6,100 |
+| 42868498 | Enterovirus IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.849 | 0 |
+| 3016156 | Mitochondria M2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.848 | 190,200 |
+| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,700 |
+| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.846 | 252,239,060 |
+| 1091390 | OJ Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.846 | 0 |
+| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.845 | 0 |
+| 646767 | Enterovirus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.841 | 0 |
+| 3003810 | PM-SCL extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.838 | 2,040 |
+| 3049001 | Basement membrane zone Ab [Presence] in Serum | LOINC | TRUE |  | 0.837 | 0 |
+| 40768021 | He Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.837 | 0 |
+| 3052971 | Ej Ab [Presence] in Serum by Radioimmunoprecipitation assay (RIPA) | LOINC | TRUE |  | 0.837 | 2,160 |
+| 3032072 | Eosinophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.836 | 1,110 |
+| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.836 | 0 |
+| 3012713 | Urate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.833 | 0 |
+| 3025123 | LW Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
+| 44807525 | Enterovirus IgG antibody/total antibody measurement | SNOMED | TRUE |  | 0.832 | 0 |
+| 3037225 | Intercellular substance Ab [Presence] in Serum | LOINC | TRUE |  | 0.830 | 13,030 |
+| 3017651 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.830 | 8,090 |
+| 40757291 | Ki Ab [Presence] in Serum | LOINC | TRUE |  | 0.829 | 0 |
+| 40760528 | Thyrotropin receptor Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [iU]/L | 0.829 | 42,380 |
+| 3014568 | SCL-70 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.829 | 109,190 |
+| 3042301 | Urate [Moles/volume] in Synovial fluid | LOINC | TRUE | umol/L | 0.828 | 0 |
+| 21491327 | Allopurinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 0 |
+| 3046961 | Epidermis Ab [Presence] in Serum | LOINC | TRUE |  | 0.825 | 0 |
+| 43055558 | PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.823 | 0 |
+| 4198582 | Enterovirus IgM level | SNOMED | TRUE |  | 0.822 | 0 |
+| 3044649 | Blood type and Indirect antibody screen panel - Blood | LOINC | TRUE |  | 0.819 | 591,100 |
+| 3016608 | B Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
+| 1091391 | Ej Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.819 | 0 |
+| 3022634 | Basement membrane IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.818 | 0 |
+| 3009924 | Helminth IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.814 | 0 |
+| 1988087 | Thyrotropin blocking Ab [Presence] in Serum by Cell binding immunofluorescent assay | LOINC | TRUE |  | 0.814 | 0 |
+| 3016597 | I Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
+| 3028091 | Thyrotropin blocking Ab [Units/volume] in Serum | LOINC | TRUE | % | 0.812 | 0 |
+| 3966040 | Es^a Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
+| 3000452 | Basement membrane IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.811 | 0 |
+| 40766097 | Thyrotropin receptor Ab [Units/volume] in Body fluid | LOINC | TRUE | [iU]/L | 0.810 | 0 |
+| 3004818 | Ascaris sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.810 | 0 |
+| 3041679 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.809 | 0 |
+| 3001270 | Basement membrane Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.809 | 0 |
+| 3007647 | Enterovirus Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.809 | 0 |
+| 40759840 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.808 | 0 |
+| 3025726 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.807 | 0 |
+| 3003351 | S Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.802 | 2,280 |
+| 3043485 | Basement membrane IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.801 | 0 |
+| 3041973 | Echovirus IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.801 | 0 |
+| 21491243 | Platelet aggregation thrombin receptor activating peptide-6 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.800 | 0 |
+| 3000049 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.798 | 27,120 |
+| 1001763 | ABO and Rh group panel - Cord blood | LOINC | TRUE |  | 0.797 | 0 |
+| 3006499 | Thyrotropin binding inhibitory immunoglobulins [Presence] in Serum | LOINC | TRUE |  | 0.796 | 1,090 |
+| 3016762 | Intercellular substance Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.795 | 0 |
+| 648010 | Basement membrane Ab [Measurement] in Serum | LOINC | FALSE |  | 0.794 | 0 |
+| 3006486 | P Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.793 | 0 |
+| 1001606 | ABO and Rh group post transfusion reaction panel - Blood | LOINC | TRUE |  | 0.793 | 0 |
+| 3017897 | Schistosoma sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.792 | 0 |
+| 3039998 | Platelet aggregation arachidonate induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.790 | 28,290 |
+| 3010350 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.789 | 29,030 |
+| 3005824 | Mi sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.788 | 0 |
+| 1002448 | ABO and Rh group panel - Blood from Blood product unit | LOINC | TRUE |  | 0.787 | 0 |
+| 3015350 | Toxocara sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.787 | 0 |
+| 3033229 | Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.787 | 14,980 |
+| 1002387 | ABO and Rh group during infancy panel - Blood | LOINC | TRUE |  | 0.786 | 0 |
+| 42529588 | OJ Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | 10*3.[arb'U]/L | 0.786 | 1,560 |
+| 40761166 | Jr sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.785 | 0 |
+| 3965285 | Dr^a Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.783 | 0 |
+| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.781 | 6,530 |
+| 3012905 | Yt sup(b) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.777 | 0 |
+| 40761162 | Go sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.777 | 0 |
+| 646665 | PM-SCL extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.777 | 0 |
+| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.777 | 0 |
+| 40761177 | Yk sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.775 | 0 |
+| 21491244 | Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.770 | 0 |
+| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.768 | 0 |
+| 40759140 | Platelet aggregation thrombin induced ATP secretion in Blood --1 U/mL | LOINC | TRUE |  | 0.767 | 0 |
+| 3021204 | Schistosoma mansoni Ab [Presence] in Serum | LOINC | TRUE |  | 0.764 | 0 |
+| 3966679 | Jo sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.764 | 0 |
+| 3013403 | Strongyloides stercoralis IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.762 | 1,170 |
+| 3042918 | Ascaris sp IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.760 | 0 |
+| 3050758 | Platelet aggregation arachidonate induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.759 | 32,370 |
+| 42529265 | OJ IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.758 | 0 |
+| 3022802 | Platelet aggregation thrombin induced [Units threshold] in Platelet rich plasma | LOINC | TRUE |  | 0.758 | 0 |
+| 3007189 | Brugia malayi Ab [Presence] in Serum | LOINC | TRUE |  | 0.757 | 0 |
+| 3017423 | Schistosoma sp Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.756 | 0 |
+| 3017800 | H Ab [Presence] in Serum | LOINC | TRUE |  | 0.755 | 0 |
+| 1002100 | ABO and Rh group post hematopoietic stem cell transplant panel - Blood | LOINC | TRUE |  | 0.753 | 0 |
+| 3048603 | Platelet aggregation ADP induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.749 | 33,770 |
+| 40759141 | Platelet aggregation thrombin induced ATP secretion in Blood --5 U/mL | LOINC | TRUE |  | 0.747 | 0 |
+| 1001651 | Rh antigens and K Ag panel - Blood | LOINC | TRUE |  | 0.744 | 0 |
+| 4098070 | Blood group antibody screening | SNOMED | TRUE |  | 0.743 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1672 | b-krea-pt | umol/l | umol/l | 568 | 460 | 82% | name+unit+values | 0 | [60, 69, 76, 84, 91, 98, 112, 129, 167] | AF[50,90] AM[60,100] | N[275];A[270] |  |  |  | Blood |  | Creatinine [Moles/volume] in Blood |
-| 1673 | b-urea-vt | mmol/l | mmol/l | 1121 | 851 | 100% | name+unit+values | 0 | [3.6, 4.5, 5.3, 5.9, 6.6, 7.6, 8.8, 10.9, 15.1] |  | N[650];L[54];H[417] |  |  |  | Blood |  | Urea [Moles/volume] in Blood |
-| 1674 | b-vrabtsp |  |  | 1139 | 567 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Blood group antibodies identified in Blood |
-| 1675 | b-vrabtu5 |  |  | 3163 | 1621 | 100% | name | 100 |  |  | N[656] |  |  |  | Blood |  | Blood group antibodies identified in Blood |
-| 1676 | b-vrabtua |  |  | 846 | 343 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Blood group antibodies identified in Blood |
-| 1677 | du-urea | mmol | mmol | 1272 | 516 | 59% | name+unit+values | 0.39 | [18, 32, 45, 59, 75, 95, 117, 147, 197] | AF[300,600] AM[300,600] | N[8];A[1010];L[47] |  | dU-Urea |  | 24-hour urine |  | Urea [Moles/time] in 24 hour Urine |
-| 1678 | du-urea |  |  | 876 | 312 | 41% | name | 96.46 |  | AF[7.35,7.45] | N[21];A[9] |  | dU-Urea |  | 24-hour urine |  | Urea [Moles/time] in 24 hour Urine |
-| 1679 | e-fragm | % | % | 1827 | 631 | 97% | name+unit+values | 0.05 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.1, 1.5, 2.4] |  | N[719] |  |  |  | Erythrocyte |  | Schistocytes/100 erythrocytes in Blood |
-| 1680 | fp-trigl | mmol/l | mmol/l | 8568 | 1590 | 99% | name+unit+values | 0 | [0.76, 0.92, 1.06, 1.21, 1.36, 1.53, 1.75, 2.06, 2.55] | AF[0,2] AM[0,2] | N[6594];A[1974] |  |  |  | Fasting plasma |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 1681 | fp-urea | mmol/l | mmol/l | 140204 | 17885 | 98% | name+unit+values | 0.12 | [5, 6.9, 8.9, 11.3, 13.8, 16.3, 19, 22.3, 27.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,6.4] MM[3.2,8.1] | N[4005];A[95961];L[90];H[10596] |  | fP-Urea |  | Fasting plasma |  | Urea [Moles/volume] in Serum or Plasma --fasting |
-| 1682 | fp-urea |  |  | 3149 | 1149 | 2% | name | 100 |  | AF[3.1,7.9] AM[3.5,8.1] | N[6];A[1348] | BELOW <1% | fP-Urea |  | Fasting plasma |  | Urea [Moles/volume] in Serum or Plasma --fasting |
-| 1683 | fs-urea | mmol/l | mmol/l | 819 | 615 | 99% | name+unit+values | 0 | [3.8, 4.4, 4.8, 5.3, 5.7, 6.2, 6.9, 8.3, 12.7] | AF[3.1,7.9] AM[3.5,8.1] | N[246];A[30];L[18];H[163] |  | fS-Urea |  | Fasting serum |  | Urea [Moles/volume] in Serum or Plasma --fasting |
-| 1684 | gra | % | % | 687 | 115 | 50% | name+unit+values | 0 | [45.9, 50.4, 54.3, 58.1, 61.7, 64.7, 67.8, 72.9, 77] |  | A[160] |  |  |  |  |  | Granulocytes/100 leukocytes in Blood |
-| 1685 | gra | e9/l | e9/l | 685 | 113 | 50% | name+unit+values | 0 | [2.3, 2.9, 3.3, 3.7, 4.1, 4.5, 4.9, 5.5, 6.4] |  |  |  |  |  |  |  | Granulocytes [#/volume] in Blood |
-| 1686 | l-gran | % | % | 2190 | 1503 | 100% | name+unit+values | 0 | [49, 54, 57, 60, 62.8, 65, 68, 71, 76] | AF[40,75] AM[40,75] | N[24];A[31];L[32];H[89] |  |  |  | Leukocyte |  | Granulocytes/100 leukocytes in Blood |
-| 1687 | p-citratm |  |  | 1710 | 1119 | 100% | name | 100 |  |  | N[285] |  |  |  | Plasma |  | Citrate [Moles/volume] in Serum or Plasma |
-| 1688 | p-gfreepi | ml/min/173m2 | ml/min/173m2 | 7585 | 1211 | 25% | name+unit+values | 0.03 | [22.7, 36.9, 43.6, 49, 53.4, 56.8, 60.6, 66.5, 74] | AF[69,] AM[59,] | A[7387] |  |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1689 | p-gfreepi |  |  | 22586 | 3417 | 75% | name | 100 |  | AF[69,] AM[69,] | N[13] | ABOVE 98% |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1690 | p-gfrtest |  |  | 1166 | 584 | 100% | name+values | 0.09 | [70.8, 78.4, 82.9, 87.4, 93, 96.4, 99.9, 103.6, 110.5] |  | N[1166] |  |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 1691 | p-krea-pt | umol/l | umol/l | 530 | 309 | 100% | name+unit+values | 0 | [58, 67, 72, 77, 82, 89, 94, 102, 115] |  | A[121] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 1692 | p-krea. | umol/l | umol/l | 1719 | 861 | 100% | name+unit+values | 0 | [55, 62, 68, 72, 78, 85, 94, 107, 142] |  | A[525] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 1693 | p-urea | mmol/l | mmol/l | 184105 | 25109 | 100% | name+unit+values | 0 | [4.2, 5.6, 7, 8.7, 10.9, 13.4, 16.4, 20, 25.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,5.9] MM[3,5.9] | N[23248];A[71032];L[2311];H[53503];HH[22] |  | P -Urea |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma |
-| 1694 | p-urea |  |  | 821 | 611 | 0% | name | 100 |  | AF[2.6,6.4] AM[3.5,8.1] MF[3,5.9] MM[3,5.9] | N[240];A[84];L[199] | BELOW 39% | P -Urea |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma |
-| 1695 | p-urea-de | mmol/l | mmol/l | 1912 | 94 | 98% | name+unit+values | 0 | [13.3, 15.3, 16.7, 18, 19.1, 20.3, 21.6, 23.3, 25.9] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
-| 1696 | p-urea-dj | mmol/l | mmol/l | 7790 | 711 | 97% | name+unit+values | 0.01 | [2.8, 3.4, 3.8, 4.3, 4.8, 5.3, 5.8, 6.6, 8.2] |  | N[1932] |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
-| 1697 | p-urea-ed | mmol/l | mmol/l | 745 | 83 | 90% | name+unit+values | 0 | [12.7, 14.8, 16.1, 17.5, 18.7, 20.2, 21.7, 23.2, 25.1] |  | A[168] |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
-| 1698 | p-urea-jd | mmol/l | mmol/l | 711 | 82 | 89% | name+unit+values | 0 | [3, 3.5, 4, 4.4, 4.7, 5.2, 5.9, 6.6, 8] |  | A[37] |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
-| 1699 | p-vrab-0 |  |  | 892 | 453 | 100% | name | 100 |  |  | N[848];A[8] | POS 5%, NEG 91% |  |  | Plasma |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 1700 | p-vrabo |  |  | 646 | 466 | 100% | name | 100 |  |  |  | NEG 92% |  |  | Plasma |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 1701 | p-vrabosp |  |  | 14196 | 6479 | 100% | name | 100 |  |  | N[553] | POS 7%, NEG 93% |  |  | Plasma |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 1702 | pd-urea | mmol/l | mmol/l | 969 | 166 | 93% | name+unit+values | 0.52 | [8.6, 12.3, 14.1, 15.8, 17.3, 19, 20.8, 22.5, 25.4] |  | N[96] |  | Pd-Urea |  | Peritoneal dialysis fluid |  | Urea [Moles/volume] in Peritoneal dialysis fluid |
-| 1703 | ps-stra-ag |  |  | 621 | 413 | 100% | name | 100 |  |  | A[36] | POS 11%, NEG 88% |  |  | Pharyngeal secretion | Antigen | Streptococcus pyogenes Ag [Presence] in Throat |
-| 1704 | ps-stragho |  |  | 583 | 477 | 100% | name | 100 |  |  | A[120] | NEG 79% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
-| 1705 | ps-straohy |  |  | 1140 | 866 | 100% | name | 100 |  |  | A[125] | POS 14%, NEG 85% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
-| 1706 | ps-straolb |  |  | 774 | 588 | 100% | name | 100 |  |  | A[91] | NEG 87% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
-| 1707 | ps-strcult |  |  | 3207 | 2416 | 100% | name | 100 |  |  |  | POS 26%, NEG 68% |  |  | Pharyngeal secretion |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
-| 1708 | pt-gfr-arv | ml/min | ml/min | 1247 | 681 | 97% | name+unit+values | 0 | [46.2, 57, 65, 71.3, 76.7, 81.3, 87.4, 94.3, 104.7] |  | L[51] |  |  |  | Patient |  | Glomerular filtration rate.predicted [Volume Rate] in Serum, Plasma or Blood |
-| 1709 | pt-gfr-las |  |  | 765 | 230 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 1710 | pt-gfre-3 | ml/min/173m2 | ml/min/173m2 | 1588 | 433 | 71% | name+unit+values | 0 | [11, 13, 18, 23, 29, 37, 49, 62, 77] |  | A[181] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 1711 | pt-gfre-3 |  |  | 661 | 436 | 29% | name+values | 37.52 | [33, 46, 55, 60, 66, 72, 79, 87, 96] | AF[60,] AM[60,] | N[156];A[50];L[156] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 1712 | pt-gfreep | ml/min/173m2 | ml/min/173m2 | 12678 | 2687 | 94% | name+unit+values | 0 | [43, 54, 62, 68, 74, 80, 85, 90, 96] | AF[60,] AM[60,] | N[1506];A[4292] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1713 | pt-gfreep |  |  | 798 | 589 | 6% | name+values | 3.38 | [48, 58, 66, 72, 78, 82, 87, 92, 100] | AF[69,] AM[59,] | N[18];H[214] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1714 | pt-gfreepi | ml/min | ml/min | 5569 | 1047 | 0% | name+unit+values | 0.02 | [34, 45, 54, 61, 68, 74, 81, 86, 93] | AF[60,] AM[60,] | N[4547];A[909] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1715 | pt-gfreepi | ml/min/173m2 | ml/min/173m2 | 2790519 | 286078 | 95% | name+unit+values | 0 | [39, 53, 63, 71, 79, 85, 90, 96, 105] | AF[69,] AM[60,] | N[191547];A[617282];L[160281];H[44330] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1716 | pt-gfreepi | form | ml/min/173m2 | 17022 | 3023 | 1% | name+unit+values | 0 | [41.4, 52.9, 61.2, 68, 74.2, 80.3, 85.6, 90.5, 97.1] | AF[60,] AM[60,] | N[782];A[409] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1717 | pt-gfreepi |  |  | 131365 | 40533 | 4% | name | 100 |  | AF[77,] AM[69,] | N[20019];A[138];L[25884] | ABOVE 87%, BELOW <1% |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1718 | pt-gfreepio1 | ml/min/173m2 | ml/min/173m2 | 680 | 237 | 47% | name+unit+values | 0 | [63, 68, 75, 79, 82, 85, 87, 92, 99] |  | N[27];L[22] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1719 | pt-gfreepio1 |  |  | 768 | 218 | 53% | name+values | 43.49 | [21, 27, 36, 42, 48, 52, 54, 58, 64] |  | A[437] | ABOVE 43% |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 1720 | pt-gfrekce | ml/min/173m2 | ml/min/173m2 | 9922 | 3634 | 98% | name+unit+values | 0 | [19, 25, 31, 37, 43, 50, 58, 68, 84] | AF[77,] AM[77,] | N[1228];A[570];L[7972] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI) |
-| 1721 | pt-gfrekre |  |  | 5274 | 4884 | 100% | name+values | 2.03 | [46, 56, 63, 69, 75, 80, 84, 89, 95] | AF[59,] | A[1384] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula |
-| 1722 | pt-gfrekys | ml/min/173m2 | ml/min/173m2 | 6944 | 2636 | 85% | name+unit+values | 0 | [12, 16, 21, 26, 32, 39, 48, 60, 79] | AF[60,] AM[60,] | N[20];A[1453];L[3488] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula |
-| 1723 | pt-gfrekys |  |  | 1250 | 798 | 15% | name+values | 26.32 | [22, 30, 38, 46, 52, 60, 68, 77, 94] | AF[60,] AM[60,] | N[247];A[77];L[549] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula |
-| 1724 | s-borabgjt |  |  | 752 | 635 | 100% | name | 100 |  |  | N[7];A[10] | POS 32%, NEG 57% |  |  | Serum |  | Borrelia burgdorferi IgG Ab [Presence] in Serum |
-| 1725 | s-borabgv |  |  | 754 | 643 | 70% | name+values | 74.54 | [9, 15, 24, 35, 47, 60, 95, 133, 190] | AF[,10] AM[,10] | N[9];A[255] | ABOVE 13%, BELOW 59% |  |  | Serum |  | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
-| 1726 | s-borabjt |  |  | 2551 | 2269 | 100% | name | 100 |  |  | N[295];A[10] | POS 7%, NEG 12% |  |  | Serum |  | Borrelia burgdorferi Ab [Presence] in Serum |
-| 1727 | s-borabmjt |  |  | 768 | 647 | 100% | name | 100 |  |  | N[7];A[8] | POS 20%, NEG 74% |  |  | Serum |  | Borrelia burgdorferi IgM Ab [Presence] in Serum |
-| 1728 | s-borabmv | au/ml | au/ml | 622 | 514 | 58% | name+unit+values | 0 | [3, 5, 7, 9, 12, 15, 18, 29, 50] |  | A[116];H[52] |  |  |  | Serum |  | Borrelia burgdorferi IgM Ab [Units/volume] in Serum |
-| 1729 | s-vrabtu |  |  | 571 | 318 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Blood group antibodies identified in Serum or Plasma |
-| 1730 | se-urea | mmol/l | mmol/l | 511 | 113 | 93% | name+unit+values | 0 | [3.2, 7.5, 9.9, 11.7, 13.2, 14.9, 16.7, 19.3, 22.3] |  | N[17] |  | Se-Urea |  | Secretion |  | Urea [Moles/volume] in Body fluid |
-| 1731 | sprv-laus |  |  | 5452 | 3421 | 100% | name | 100 |  |  | N[650] |  |  |  |  |  |  |
-| 1732 | sprv-lelau |  |  | 7672 | 1743 | 100% | name | 100 |  |  | N[2496] |  |  |  |  |  |  |
-| 1733 | sprv-neula |  |  | 794 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1734 | strep-a |  |  | 1498 | 1068 | 100% | name | 100 |  |  |  | POS 13%, NEG 84% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Specimen |
-| 1735 | sy-gran | % | % | 1467 | 1036 | 66% | name+unit+values | 0.89 | [6, 16, 35, 58, 71, 80, 86, 90, 94] |  | N[8];A[532];H[30] |  |  |  | Synovial fluid |  | Granulocytes/100 leukocytes in Synovial fluid |
-| 1736 | sy-gran |  |  | 760 | 661 | 34% | name+values | 67.5 | [7, 21, 40, 60, 71, 80, 85, 89, 93] | AF[,25] AM[,25] | N[14];A[82] |  |  |  | Synovial fluid |  | Granulocytes/100 leukocytes in Synovial fluid |
-| 1737 | ts-breast |  |  | 1475 | 1384 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Breast tissue |
-| 1738 | u-gran | u/field | u/field | 518 | 431 | 67% | name+unit+values | 5.21 | [0, 0, 0, 1, 1, 1, 1, 2, 6] |  |  |  |  |  | Urine |  | Granulocytes [#/area] in Urine sediment by Microscopy high power field |
-| 1739 | u-kreat | mmol/l | mmol/l | 2905 | 1917 | 99% | name+unit+values | 0 | [3.6, 4.5, 5.4, 6.2, 7.1, 8.1, 9.4, 11.3, 14] |  | N[2905] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
-| 1740 | u-urea | mmol/l | mmol/l | 768 | 476 | 91% | name+unit+values | 0.65 | [64, 79, 98, 117, 141, 175, 219, 280, 356] |  | N[35] |  | U -Urea |  | Urine |  | Urea [Moles/volume] in Urine |
-| 1741 | u-uricult |  |  | 650 | 237 | 100% | name | 100 |  |  | N[650] |  |  |  | Urine |  | Bacteria identified in Urine by Culture |
+| 1711 | -ej-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  | Antibodies | EJ Ab [Presence] in Serum |
+| 1712 | -oj-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  |  |  |  |  | Antibodies | OJ Ab [Presence] in Serum |
+| 1713 | b-eosabs | e9/l | e9/l | 1670 | 403 | 95% | name+unit+values | 0 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] | AF[0,0.5] | A[71] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
+| 1714 | b-ly/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [1.01, 1.24, 1.47, 1.65, 1.83, 2.01, 2.2, 2.5, 2.99] |  |  |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
+| 1715 | b-mo/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.37, 0.43, 0.49, 0.53, 0.58, 0.64, 0.69, 0.77, 0.91] |  |  |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
+| 1716 | b-trap | auc | auc | 392 | 103 | 100% | name+unit+values | 0 | [29, 40, 50, 59, 68, 79, 95, 107, 126] |  | N[141];A[8];L[196];H[27] |  |  |  | Blood |  | Platelet aggregation.TRAP induced [Units] in Blood |
+| 1717 | b-vr+vrab |  |  | 11938 | 11015 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | ABO and Rh group and Antibody screen panel - Blood |
+| 1718 | ej-ab |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies | EJ Ab [Presence] in Serum |
+| 1719 | oj-ab |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies | OJ Ab [Presence] in Serum |
+| 1720 | p-urarasb | umol/l | umol/l | 373 | 125 | 44% | name+unit+values | 0 | [31, 40, 54, 68, 91, 113, 148, 205, 293] |  | N[47];A[130];L[133] |  |  |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 1721 | p-urarasb |  |  | 474 | 125 | 56% | name | 100 |  |  | A[261];L[187] | BELOW 98% |  |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 1722 | s-clteabg | iu/ml | iu/ml | 128 | 122 | 74% | name+unit+values | 0 | [0.2, 0.4, 0.7, 1.1, 1.4, 2, 2.4, 3.9, 5.3] |  | A[6] |  |  |  | Serum |  | Clostridium tetani toxoid IgG Ab [Units/volume] in Serum |
+| 1723 | s-ejab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) | EJ Ab [Presence] in Serum |
+| 1724 | s-enteabg |  |  | 132 | 120 | 86% | name | 100 |  |  | N[34] | NEG 53%, BELOW 36% |  |  | Serum |  | Enterovirus IgG Ab in Serum |
+| 1725 | s-filaab. | od | od | 150 | 138 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0.36] |  | N[44] |  |  |  | Serum |  | Filaria Ab [Units/volume] in Serum |
+| 1726 | s-glpepabg | au | au | 181 | 176 | 42% | name+unit+values | 0 | [2, 2, 5, 8, 10, 12, 16, 20, 38] |  |  |  |  |  | Serum |  | Gliadin peptide.deamidated IgG Ab [Units/volume] in Serum |
+| 1727 | s-glpepabg |  |  | 243 | 227 | 56% | name | 96.3 |  |  | A[9] | BELOW 96% |  |  | Serum |  | Gliadin peptide.deamidated IgG Ab [Units/volume] in Serum |
+| 1728 | s-ihoab |  |  | 2634 | 2087 | 100% | name | 100 |  |  | N[461] |  |  |  | Serum |  | Skin basement membrane and intercellular substance Ab [Presence] in Serum |
+| 1729 | s-matoab |  |  | 308 | 273 | 100% | name | 100 |  |  | N[53] |  |  |  | Serum |  | Helminth Ab [Presence] in Serum |
+| 1730 | s-mito-ab |  |  | 385 | 355 | 98% | name | 100 |  | AF[,40] AM[,40] | A[12] | NEG 69%, BELOW 28% |  |  | Serum | Antibodies | Mitochondrial Ab in Serum |
+| 1731 | s-monabo |  |  | 173 | 161 | 100% | name | 100 |  |  | A[17] | NEG 87% |  |  | Serum |  | Heterophile Ab [Presence] in Serum |
+| 1732 | s-mpnabcf |  |  | 110 | 95 | 89% | name | 100 |  |  |  |  |  |  | Serum |  | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation |
+| 1733 | s-mypabm-o |  |  | 1355 | 1272 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) | Mycoplasma pneumoniae IgM Ab [Presence] in Serum |
+| 1734 | s-ojab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) | OJ Ab [Presence] in Serum |
+| 1735 | s-pl7ab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 3%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) | PL-7 Ab [Presence] in Serum |
+| 1736 | s-pm75abo |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 2%, NEG 97% |  |  | Serum |  | PM/Scl-75 Ab [Presence] in Serum |
+| 1737 | s-raab |  |  | 142 | 119 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Rabies virus Ab in Serum |
+| 1738 | s-srpab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | SRP Ab [Presence] in Serum |
+| 1739 | s-tocaab. | od | od | 150 | 138 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[45] |  |  |  | Serum |  | Toxocara Ab [Units/volume] in Serum |
+| 1740 | s-tpo-ab |  |  | 213 | 201 | 71% | name | 82.63 |  | AF[,25] AM[,25] | A[41] | ABOVE 5%, BELOW 72% |  |  | Serum | Antibodies | Thyroid peroxidase Ab [Units/volume] in Serum |
+| 1741 | s-trspab. | od | od | 150 | 138 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[46] |  |  |  | Serum |  | Trichinella spiralis Ab [Units/volume] in Serum |
+| 1742 | s-tsh-abr | mu/l | mu/l | 2402 | 947 | 88% | name+unit+values | 0 | [0.52, 0.75, 0.97, 1.22, 1.5, 1.83, 2.29, 3.13, 4.95] |  | N[115] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 1743 | s-tsh-abr |  |  | 316 | 224 | 12% | name | 91.46 |  |  | N[39] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 1744 | s-tyrab |  |  | 253 | 235 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Thyrotropin receptor Ab in Serum |
+| 1745 | s-viseabg |  |  | 817 | 646 | 95% | name+values | 73.19 | [13, 18, 25, 35, 43, 57, 83, 124, 175] | AF[,10] AM[,10] | N[80];A[147];H[92] | ABOVE 4%, BELOW 24% |  |  | Serum |  | Borrelia burgdorferi VlsE IgG Ab [Units/volume] in Serum |
+| 1746 | s-viseabm | au/ml | au/ml | 128 | 107 | 14% | name+unit+values | 0 | [7, 7, 8, 11, 12, 14, 15, 17, 23] |  | A[15] |  |  |  | Serum |  | Borrelia burgdorferi VlsE IgM Ab [Units/volume] in Serum |
+| 1747 | s-viseabm |  |  | 765 | 601 | 86% | name+values | 63.66 | [8, 13, 17, 22, 25, 30, 34, 45, 73] | AF[,18] AM[,18] | N[88];A[154];H[76] | ABOVE 5%, BELOW 10% |  |  | Serum |  | Borrelia burgdorferi VlsE IgM Ab [Units/volume] in Serum |
+| 1748 | s-vlseabg | au/ml | au/ml | 1332 | 980 | 23% | name+unit+values | 0 | [8, 12, 17, 25, 36, 55, 80, 117, 173] | AF[,10] AM[,10] MF[,10] MM[,10] | N[66];A[549];H[559] |  |  |  | Serum |  | Borrelia burgdorferi VlsE IgG Ab [Units/volume] in Serum |
+| 1749 | s-vlseabg |  |  | 4486 | 3833 | 77% | name+values | 95.32 | [8, 12, 16, 22, 34, 47, 64, 79, 156] | AF[,10] AM[,10] MF[,10] MM[,10] | N[2410];A[141];H[260] | ABOVE 5%, BELOW 36% |  |  | Serum |  | Borrelia burgdorferi VlsE IgG Ab [Units/volume] in Serum |
+| 1750 | s-vlseabm | au/ml | au/ml | 2311 | 1766 | 40% | name+unit+values | 0 | [7, 9, 12, 15, 18, 22, 29, 41, 66] | AF[,18] AM[,18] MF[,18] MM[,18] | N[410];A[634];H[502] |  |  |  | Serum |  | Borrelia burgdorferi VlsE IgM Ab [Units/volume] in Serum |
+| 1751 | s-vlseabm |  |  | 3502 | 3068 | 60% | name+values | 89.41 | [7, 9, 12, 16, 19, 24, 32, 38, 76] | AF[,18] AM[,18] MF[,18] MM[,18] | N[2116];A[103];H[259] | ABOVE 5%, BELOW 15% |  |  | Serum |  | Borrelia burgdorferi VlsE IgM Ab [Units/volume] in Serum |
+| 1752 | trpaab. |  |  | 527 | 524 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Treponema pallidum Ab [Presence] in Serum |
 

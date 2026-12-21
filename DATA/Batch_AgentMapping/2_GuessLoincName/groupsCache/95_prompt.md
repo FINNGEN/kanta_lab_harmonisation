@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,28 +158,26 @@ Here is group 95 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4309 | -covid-19-koronavirustauti,nho(kval) |  |  | 1823 | 1074 | 100% | name | 100 |  |  |  | NEG 89% |  |  |  |  |
-| 4310 | -covid-19-koronavirustauti,nho-pikatesti(kval) |  |  | 971 | 687 | 100% | name | 100 |  |  | N[11];A[214] | POS 22%, NEG 76% |  |  |  |  |
-| 4311 | -covid-19-koronavirustauti,nukleiinihappo(kval) |  |  | 6315 | 3978 | 100% | name | 100 |  |  | N[150];A[848] | POS 13%, NEG 83% |  |  |  |  |
-| 4312 | -cv19ag |  |  | 12376 | 8088 | 99% | name | 99.12 |  | AF[4,8.2] | N[104];A[459] | POS 5%, NEG 93% | COVID-19-koronavirustauti, antigeeni |  |  |  |
-| 4313 | -cv19nho |  |  | 900997 | 282535 | 100% | name | 100 |  |  | N[99921];A[36618];AA[9];POS[2245];NEG[4005] | POS 14%, NEG 83% | -COVID-19-koronavirustauti, nukleiinihappo (kval) |  |  |  |
-| 4314 | -hpvseul |  |  | 10840 | 10758 | 100% | name | 100 |  |  | A[275] | POS 3%, NEG 29% | -Papilloomavirus, seulonta |  |  |  |
-| 4315 | -koronavirus229e,nho |  |  | 1244 | 909 | 100% | name | 100 |  |  | N[14] | NEG 100% |  |  |  |  |
-| 4316 | -koronavirushku1,nho |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[18] | NEG 99% |  |  |  |  |
-| 4317 | -koronavirusnl63,nho |  |  | 1244 | 909 | 100% | name | 100 |  |  | N[13];A[6] | NEG 99% |  |  |  |  |
-| 4318 | -koronavirusoc43,nho |  |  | 1143 | 837 | 100% | name | 100 |  |  | N[14];A[18] | NEG 98% |  |  |  |  |
-| 4319 | -papilloomavirus(hpv),suurenriskin,dna-osoitus |  |  | 1702 | 1032 | 100% | name | 100 |  |  | N[225];A[689] | POS 40%, NEG 59% |  |  |  |  |
-| 4320 | covid-19-koronavirustauti,nukleiinihappo |  |  | 1941 | 1470 | 100% | name | 100 |  |  | A[163] | NEG 49% |  |  |  |  |
-| 4321 | covid-19-koronavirustauti,nukleiinihappo(kval) |  |  | 2530 | 1866 | 100% | name | 100 |  |  | N[109];A[94] | POS 5%, NEG 65% |  |  |  |  |
-| 4322 | covid-19-koronavirustauti,nukleiinihappo,osatutkimus |  |  | 1271 | 786 | 100% | name | 100 |  |  | A[55] | POS 6%, NEG 64% |  |  |  |  |
-| 4323 | covid-19koronavirus,2019-ncov,pcr-tutkimus |  |  | 6668 | 4308 | 100% | name | 100 |  |  | N[1391];A[849] | POS 18%, NEG 81% |  |  |  |  |
-| 4324 | cv19ag |  |  | 984 | 736 | 100% | name | 100 |  |  |  | POS 3%, NEG 96% |  | COVID-19-koronavirustauti, antigeeni |  |  |
-| 4325 | cv19nho |  |  | 71407 | 36178 | 100% | name | 100 |  |  | N[52];A[2542] | POS 11%, NEG 87% |  | -COVID-19-koronavirustauti, nukleiinihappo (kval) |  |  |
-| 4326 | papilloomavirus(hpv),suurenriskin,mrna-osoitus |  |  | 523 | 334 | 100% | name | 100 |  |  | A[241] |  |  |  |  |  |
-| 4327 | papilloomavirus,seulonta |  |  | 572 | 539 | 100% | name | 100 |  |  | A[55] | POS 10%, NEG 88% |  |  |  |  |
-| 4328 | papiloomavirusseulonta |  |  | 3763 | 3704 | 100% | name | 100 |  |  | A[340] | POS 9%, NEG 90% |  |  |  |  |
-| 4329 | s-covid-19-koronavirustauti,iga-vasta-aineet |  |  | 2501 | 2213 | 100% | name | 100 |  |  |  | POS 4%, NEG <1% |  |  | Serum |  |
-| 4330 | s-covid-19-koronavirustauti,igg-vasta-aineet |  |  | 2515 | 2216 | 100% | name | 100 |  |  |  | POS 6%, NEG 91% |  |  | Serum |  |
-| 4331 | s-cv19ab |  |  | 3692 | 3280 | 99% | name | 100 |  |  | N[2828];A[13] | POS 3%, NEG 13% | S -COVID-19 -koronavirustauti, vasta-aineet |  | Serum |  |
-| 4332 | s-cv19abg |  |  | 1278 | 1111 | 100% | name | 100 |  |  | N[311];A[34] | POS 38%, NEG 50% | S -COVID-19 -koronavirustauti, IgG-vasta-aineet |  | Serum |  |
+| 4339 | b-igshm |  |  | 166 | 149 | 100% | name | 100 |  |  | N[65] |  |  |  | Blood |  |
+| 4340 | bm-mgg |  |  | 314 | 81 | 100% | name | 100 |  |  | N[21] |  |  |  | Bone marrow |  |
+| 4341 | globul | mg/l | mg/l | 113 | 31 | 81% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 4342 | iga+g+m |  |  | 132 | 130 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4343 | igekoira | u/ml | u/ml | 238 | 224 | 88% | name+unit+values | 0 | [0.16, 0.23, 0.34, 0.56, 0.8, 1.3, 2.2, 4.24, 8.59] |  | H[136] |  |  |  |  |  |
+| 4344 | igekoivu | u/ml | u/ml | 241 | 236 | 84% | name+unit+values | 0 | [0.28, 0.74, 1.97, 3.4, 5.67, 7.2, 12, 20, 43.9] |  | H[169] |  |  |  |  |  |
+| 4345 | igg-summa | g/l | g/l | 202 | 171 | 100% | name+unit+values | 0 | [7.03, 8.25, 9.41, 10.12, 10.91, 11.86, 12.9, 13.76, 16.25] |  | N[7] |  |  |  |  |  |
+| 4346 | li-igg. | mg/l | mg/l | 603 | 566 | 95% | name+unit+values | 0 | [13, 17, 22, 26, 31, 37, 46, 59, 86] |  | N[237];A[47];L[51];H[211] |  |  |  | Cerebrospinal fluid |  |
+| 4347 | p-ig |  |  | 2169 | 1429 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 4348 | p-iga+g+m |  |  | 376 | 318 | 100% | name | 100 |  |  | N[21] |  |  |  | Plasma |  |
+| 4349 | pt-glomfr |  |  | 357 | 245 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4350 | s-gglobul | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [3.6, 5.2, 6.5, 7.5, 8.4, 9.3, 10.5, 12.3, 16.2] |  | A[407] |  |  |  | Serum |  |
+| 4351 | s-iga+g+m |  |  | 173 | 171 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4352 | s-ige2pöl | u/ml | u/ml | 504 | 460 | 77% | name+unit+values | 0 | [0.01, 0.02, 0.03, 0.04, 0.07, 0.16, 0.77, 3.6, 10] |  | N[18];A[170] |  |  |  | Serum |  |
+| 4353 | s-ige2pöl |  |  | 152 | 144 | 23% | name+values | 36.84 | [0.01, 0.05, 0.16, 0.35, 0.57, 1.31, 4.83, 16.2, 25.2] | AF[,0.35] AM[,0.35] | A[62] | BELOW 34% |  |  | Serum |  |
+| 4354 | s-ige2ruo | u/ml | u/ml | 405 | 385 | 77% | name+unit+values | 0 | [0.01, 0.02, 0.03, 0.05, 0.08, 0.09, 0.13, 0.19, 0.4] |  | N[21];A[47] |  |  |  | Serum |  |
+| 4355 | s-ige2ruo |  |  | 120 | 116 | 23% | name+values | 48.33 | [0.02, 0.04, 0.05, 0.06, 0.11, 0.21, 0.47, 0.52, 1.15] | AF[,0.35] AM[,0.35] | A[22] | BELOW 47% |  |  | Serum |  |
+| 4356 | s-ige3pöl |  |  | 198 | 182 | 100% | name | 100 |  |  | N[10] |  |  |  | Serum |  |
+| 4357 | s-igesiru |  |  | 179 | 174 | 100% | name | 100 |  |  | N[26] |  |  |  | Serum |  |
+| 4358 | s-igf-1 | nmol/l | nmol/l | 135 | 93 | 85% | name+unit+values | 0 | [8, 10, 12, 14, 17, 19, 22, 25, 33] | AF[6,23] AM[6,23] | A[22] |  |  |  | Serum |  |
+| 4359 | s-igf1sds | nmol/l | nmol/l | 1410 | 857 | 100% | name+unit+values | 0 | [-2.3, -1.4, -0.9, -0.4, 0, 0.4, 0.9, 1.4, 2.3] | AF[-2,2] AM[-2,2] MF[-2,2] MM[-2,2] | A[351] |  |  |  | Serum |  |
+| 4360 | s-igg-sum | g/l | g/l | 1912 | 1318 | 99% | name+unit+values | 0 | [7.06, 8.28, 9.14, 9.9, 10.77, 11.67, 12.78, 14.31, 17.39] |  |  |  |  |  | Serum |  |
 

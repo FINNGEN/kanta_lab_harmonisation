@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,353 +142,180 @@ Here is group 12.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
-| 3021513 | Carbon dioxide [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 278,560 |
-| 3038071 | Oxygen [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 416,130 |
-| 3023081 | Carboxyhemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 1,158,940 |
-| 3034030 | Carboxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 1.000 | 11,410 |
-| 3031282 | Methemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 1.000 | 2,840 |
-| 1761323 | Chloride [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 1.000 | 545,330 |
-| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 1.000 | 156,950 |
-| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,072,790 |
-| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
-| 3019284 | Hepatitis B virus surface Ag [Presence] in Serum | LOINC | TRUE |  | 1.000 | 13,563,770 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
-| 3007930 | Methemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 785,300 |
-| 3018465 | Oxygen saturation in Mixed venous blood | LOINC | TRUE |  | 1.000 | 2,218,670 |
-| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 1.000 | 52,179,580 |
-| 3021901 | Oxygen saturation in Capillary blood | LOINC | TRUE |  | 1.000 | 682,180 |
-| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 1.000 | 3,100,570 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 1.000 | 409,190 |
-| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 993,040 |
-| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
-| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
-| 3017797 | Hepatitis B virus surface Ab [Presence] in Serum | LOINC | TRUE |  | 0.952 | 2,521,900 |
-| 3022023 | Deoxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 0.949 | 0 |
-| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
-| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
-| 3028653 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.946 | 4,826,990 |
-| 3025412 | Methemoglobin/Hemoglobin.total in Red Blood Cells | LOINC | TRUE | % | 0.945 | 0 |
-| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.939 | 45,060 |
-| 3006217 | Methemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.936 | 4,375,210 |
-| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
-| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.929 | 275,340 |
-| 3024317 | Carboxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.929 | 4,530 |
-| 3013637 | Mi-2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.928 | 15,100 |
-| 3024889 | Methemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.928 | 331,590 |
-| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 3019510 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.922 | 5,099,370 |
-| 3021447 | Carbon dioxide [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.921 | 1,584,440 |
-| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
-| 1092194 | Hemoglobin [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.919 | 0 |
-| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
-| 3010517 | Carboxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.918 | 328,480 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
-| 46235391 | Hemoglobin [Mass/volume] in Mixed venous blood by Oximetry | LOINC | TRUE | g/L | 0.917 | 0 |
-| 3025543 | Methemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.916 | 4,740 |
-| 3049865 | Hepatitis B virus surface IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 0 |
-| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.916 | 55,160 |
-| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
-| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
-| 3041682 | Base deficit in Mixed venous blood | LOINC | TRUE | mmol/L | 0.911 | 0 |
-| 3042397 | Hepatitis B virus surface Ag [Presence] in Body fluid | LOINC | TRUE |  | 0.910 | 24,450 |
-| 42869635 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE | % | 0.910 | 0 |
-| 3021879 | Hepatitis B virus core Ab [Presence] in Serum | LOINC | TRUE |  | 0.910 | 2,588,590 |
-| 1616989 | Carbon dioxide [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.910 | 0 |
-| 1091111 | Hemoglobin [Mass/volume] in Mixed venous blood by calculation | LOINC | TRUE | g/L | 0.910 | 0 |
-| 3006453 | Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.910 | 1,970,780 |
-| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.908 | 4,788,950 |
-| 3010329 | Base excess standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.908 | 0 |
-| 40762499 | Oxygen saturation in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.907 | 430,503,000 |
-| 42869640 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE |  | 0.905 | 0 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
-| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.904 | 174,950 |
-| 37208994 | Hepatitis B virus surface antigen presence in serum | SNOMED | TRUE |  | 0.904 | 0 |
-| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
-| 1616317 | Hemoglobin [Mass/volume] in Capillary blood by Oximetry | LOINC | TRUE | g/L | 0.903 | 0 |
-| 1616670 | Carboxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.902 | 0 |
-| 649018 | Hemoglobin [Measurement] in Mixed venous blood | LOINC | FALSE |  | 0.901 | 0 |
-| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
-| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.899 | 39,235,080 |
-| 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.898 | 0 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.898 | 3,880,820 |
-| 3004563 | Hepatitis B virus surface Ag [Presence] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE |  | 0.898 | 496,700 |
-| 1616557 | Methemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.897 | 0 |
-| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
-| 1616654 | Oxygen [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.896 | 0 |
-| 42869592 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE |  | 0.896 | 0 |
-| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.894 | 1,136,100 |
-| 40771903 | t(9;22)(q34.1;q11)(ABL1,BCR) b3a2 fusion transcript/control transcript (International Scale) in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.891 | 0 |
-| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 0.890 | 33,370 |
-| 3045115 | Hepatitis B virus core IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.890 | 146,190 |
-| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.890 | 4,300 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 3049056 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | 1 | 0.888 | 12,020 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 40771902 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2 fusion transcript/control transcript (International Scale) in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.887 | 6,700 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.886 | 4,280 |
-| 36305056 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.885 | 0 |
-| 40759862 | Mi-2 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.884 | 0 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.883 | 1,537,530 |
-| 42529125 | Mi-2 alpha IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.882 | 0 |
-| 3041559 | t(9;22)(q34.1;q11)(ABL1,BCR) b3a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.882 | 25,960 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.881 | 622,250 |
-| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
-| 42869645 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.879 | 0 |
-| 40483539 | Capillary oxygen saturation | SNOMED | TRUE |  | 0.879 | 0 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
-| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.879 | 754,820 |
-| 3039381 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.879 | 25,960 |
-| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.878 | 0 |
-| 3004097 | Oxygen content in Capillary blood | LOINC | TRUE | mol/L | 0.878 | 29,550 |
-| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.878 | 1,080,290 |
-| 3041541 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by FISH | LOINC | TRUE |  | 0.877 | 179,340 |
-| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.875 | 0 |
-| 42869638 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE | % | 0.874 | 0 |
-| 3042391 | t(9;22)(q34.1;q11)(ABL1,BCR) e1a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.874 | 28,840 |
-| 46236265 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.872 | 0 |
-| 40759063 | Methemoglobin/Hemoglobin.total in Cord blood | LOINC | TRUE | % | 0.871 | 0 |
-| 40758277 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2+b3a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.871 | 11,600 |
-| 36031325 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.870 | 0 |
-| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
-| 3029271 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [Log Number Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | 1 | 0.869 | 3,090 |
-| 40766250 | Carboxyhemoglobin/Hemoglobin.total in Arterial cord blood | LOINC | TRUE | % | 0.869 | 0 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.869 | 989,750 |
-| 3005872 | Hemoglobin [Presence] in Blood | LOINC | TRUE |  | 0.867 | 143,870 |
-| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.867 | 0 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.865 | 2,069,150 |
-| 42529124 | Mi-2 beta IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.864 | 0 |
-| 37019810 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.862 | 0 |
-| 3033173 | Hemoglobin [Presence] in Specimen | LOINC | TRUE |  | 0.862 | 153,620 |
-| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 3028956 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.860 | 74,400 |
-| 3023024 | Carbon dioxide [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.859 | 1,363,370 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
-| 3007696 | Carbon dioxide [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.858 | 149,390 |
-| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.858 | 0 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 42869643 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE |  | 0.858 | 0 |
-| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
-| 42869636 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE | % | 0.855 | 0 |
-| 3029306 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.854 | 85,140 |
-| 43055556 | Base excess.100% oxygenated [Moles/volume] standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.854 | 0 |
-| 42869601 | Oxygen saturation [Pure mass fraction] in Mixed venous blood | LOINC | TRUE | % | 0.853 | 0 |
-| 43055688 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen | LOINC | TRUE |  | 0.853 | 109,370 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
-| 37021472 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.852 | 0 |
-| 3028874 | Hemoglobin [Presence] in Body fluid | LOINC | TRUE |  | 0.852 | 0 |
-| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
-| 40766251 | Carboxyhemoglobin/Hemoglobin.total in Venous cord blood | LOINC | TRUE | % | 0.851 | 0 |
-| 3013290 | Carbon dioxide [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 0.851 | 14,704,950 |
-| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.850 | 0 |
-| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.850 | 0 |
-| 3002719 | Hemoglobin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.849 | 2,338,500 |
-| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
-| 1616373 | Oxygen saturation in Central venous blood | LOINC | TRUE | % | 0.847 | 0 |
-| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.847 | 2,545,970 |
-| 3017333 | Oxygen [Partial pressure] saturation adjusted to 0.5 in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.846 | 0 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.844 | 0 |
-| 3025817 | Bicarbonate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.844 | 275,350 |
-| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.844 | 1,178,870 |
-| 3032663 | Fractional oxyhemoglobin in Mixed venous blood | LOINC | TRUE | % | 0.843 | 97,900 |
-| 3027946 | Carbon dioxide [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.843 | 30,284,470 |
-| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.841 | 0 |
-| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.841 | 24,690 |
-| 3014204 | Oxygen saturation in Venous cord blood | LOINC | TRUE | % | 0.839 | 104,540 |
-| 3034037 | Hematocrit [Volume Fraction] of Mixed venous blood by calculation | LOINC | TRUE | % | 0.837 | 2,510 |
-| 42869634 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.837 | 0 |
-| 3013502 | Oxygen saturation in Blood | LOINC | TRUE |  | 0.836 | 2,836,020,740 |
-| 40483108 | Venous oxygen saturation | SNOMED | TRUE |  | 0.836 | 0 |
-| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.835 | 0 |
-| 40483579 | Arterial oxygen saturation | SNOMED | TRUE |  | 0.835 | 140,470 |
-| 1092148 | Glucose [Mass/volume] in Mixed venous blood | LOINC | TRUE | mg/L | 0.834 | 0 |
-| 1617410 | Deoxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.834 | 0 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.833 | 534,400 |
-| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.833 | 32,190 |
-| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.832 | 0 |
-| 42869606 | Oxygen saturation [Pure mass fraction] in Capillary blood | LOINC | TRUE | % | 0.831 | 1,070 |
-| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.831 | 6,720,790 |
-| 36303431 | Mi-2 beta Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | [arb'U]/L | 0.831 | 8,030 |
-| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.829 | 78,560 |
-| 3002949 | Streptococcus pyogenes Ag [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.829 | 0 |
-| 36304323 | Mi-2 alpha Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | [arb'U]/L | 0.829 | 8,030 |
-| 21490848 | Carbon dioxide [Partial pressure] in Pulmonary artery | LOINC | TRUE |  | 0.828 | 0 |
-| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.828 | 3,361,380 |
-| 3026677 | Oxygen [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.827 | 117,690 |
-| 3006278 | Deoxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.826 | 81,480 |
-| 3038101 | Streptococcus agalactiae Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.823 | 1,560 |
-| 647101 | Mi-2 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.822 | 0 |
-| 42868638 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.818 | 0 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.817 | 3,119,440 |
-| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.816 | 682,270 |
-| 42868635 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.814 | 0 |
-| 1092020 | Mi-2 Ab [Units/volume] in Serum Qualitative | LOINC | TRUE |  | 0.814 | 0 |
-| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.813 | 417,580 |
-| 1175837 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.812 | 0 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.811 | 2,371,690 |
-| 40766734 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.809 | 354,370 |
-| 40484911 | Mixed venous oxygen saturation | SNOMED | TRUE |  | 0.809 | 0 |
-| 3041392 | Hydrogen ion [Moles/volume] in Mixed venous blood | LOINC | TRUE | nmol/L | 0.808 | 0 |
-| 3031579 | Sodium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.808 | 229,070 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
-| 3027901 | Hemoglobin [Mass/volume] in Arterial cord blood | LOINC | TRUE | g/L | 0.807 | 0 |
-| 3014295 | Oxygen saturation in Arterial cord blood | LOINC | TRUE | % | 0.807 | 248,660 |
-| 3011470 | Myoglobin [Presence] in Urine | LOINC | TRUE |  | 0.806 | 6,480 |
-| 3030238 | pH of Mixed venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.806 | 84,960 |
-| 3006538 | Bicarbonate [Moles/volume] standard in Mixed venous blood | LOINC | TRUE | mmol/L | 0.805 | 0 |
-| 1761792 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Throat by NAA with probe detection | LOINC | TRUE |  | 0.805 | 0 |
-| 40767502 | Oxygen content in Mixed venous blood by calculation | LOINC | TRUE | % | 0.803 | 0 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.802 | 225,450 |
-| 3041041 | Hemoglobin [Mass/volume] in Cord blood | LOINC | TRUE | g/L | 0.802 | 2,080 |
-| 3031219 | Potassium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.801 | 228,640 |
-| 4095045 | Capillary oxygen saturation measurement | SNOMED | TRUE |  | 0.801 | 7,127,730 |
-| 40766008 | Mi-2 Ab [Presence] in Body fluid by Immunoassay | LOINC | TRUE |  | 0.800 | 0 |
-| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.799 | 114,270 |
-| 3039986 | Oxygen saturation Calculated from oxygen partial pressure in Capillary blood | LOINC | TRUE | % | 0.793 | 544,030 |
-| 44786981 | MICA*011 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.792 | 0 |
-| 4096222 | Measurement of oxygen dissolved in mixed venous blood | SNOMED | TRUE |  | 0.791 | 0 |
-| 44786988 | MICA*002 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.791 | 0 |
-| 4160052 | Capillary oxygen content | SNOMED | TRUE |  | 0.790 | 0 |
-| 37019535 | Polyclonal plasma cells [#] in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | 1 | 0.786 | 0 |
-| 40767503 | Oxygen content in Capillary blood by calculation | LOINC | TRUE | % | 0.784 | 0 |
-| 3019230 | Fractional oxyhemoglobin in Venous blood | LOINC | TRUE | % | 0.783 | 855,820 |
-| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.781 | 0 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 3003309 | Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.777 | 22,940 |
-| 3002717 | M1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.775 | 0 |
-| 40762508 | Oxygen saturation in Arterial blood by Pulse oximetry --resting | LOINC | TRUE |  | 0.774 | 0 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.773 | 30,240,600 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
-| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.769 | 2,250 |
-| 40762501 | Oxygen saturation in Arterial blood by Pulse oximetry --on room air | LOINC | TRUE |  | 0.769 | 0 |
-| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
-| 40761809 | Adulterants panel - Urine | LOINC | TRUE |  | 0.767 | 0 |
-| 37020295 | Plasma cells with abnormal marker pattern [#] in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | 1 | 0.766 | 0 |
-| 36032094 | Hemoglobin A1c/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.765 | 23,240 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.761 | 682,320 |
-| 37020063 | Plasma cells [#] in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | 1 | 0.761 | 0 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
-| 3032641 | Amino acids panel - Urine | LOINC | TRUE |  | 0.753 | 0 |
-| 3019733 | Toxoplasma gondii [Presence] in Stool | LOINC | TRUE |  | 0.750 | 0 |
-| 37019751 | Plasma cells with abnormal marker pattern/Cells counted in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | % | 0.747 | 0 |
-| 37021317 | Polyclonal plasma cells/Total plasma cells in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | % | 0.744 | 0 |
-| 3008935 | Taenia hydatigena Ag [Presence] in Stool | LOINC | TRUE |  | 0.743 | 0 |
-| 1002361 | Polyclonal plasma cells/Cells counted in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | % | 0.742 | 0 |
-| 3014875 | Echinococcus sp Ag [Presence] in Stool | LOINC | TRUE |  | 0.741 | 0 |
-| 1002183 | Plasma cells monotypic population [Identifier] in Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.738 | 0 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 1002254 | Monotypic plasma cells in S phase/cells in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | % | 0.724 | 0 |
-| 3025088 | Taenia sp eggs [Presence] in Stool by Probe | LOINC | TRUE |  | 0.724 | 0 |
-| 1002351 | Plasma cell DNA content and proliferation panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.722 | 0 |
-| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
-| 3050138 | Taenia solium Ag [Presence] in Stool | LOINC | TRUE |  | 0.719 | 0 |
-| 4275185 | Presence of ova cysts and parasites - finding | SNOMED | TRUE |  | 0.717 | 0 |
-| 3007585 | Taenia sp Ag [Presence] in Stool | LOINC | TRUE |  | 0.716 | 0 |
-| 3042694 | Eosinophils [Presence] in Stool by Light microscopy | LOINC | TRUE |  | 0.715 | 80,410 |
-| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
-| 3053230 | Eosinophils [Presence] in Stool by Wright stain | LOINC | TRUE |  | 0.710 | 1,640 |
-| 3012301 | Taenia hydatigena Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.708 | 0 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
-| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
-| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
-| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
-| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
-| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
-| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
-| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
-| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
-| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
-| 3053279 | X and Y chromosome [Interpretation] in Blood or Marrow by FISH--post bone marrow transplant | LOINC | TRUE |  | 0.608 | 0 |
-| 3046876 | Cell Fractions/Differential [Interpretation] in Blood | LOINC | TRUE |  | 0.602 | 1,381,880 |
-| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.600 | 4,080 |
-| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.599 | 1,440 |
-| 3040037 | Lymphocyte proliferation [Interpretation] in Blood | LOINC | TRUE |  | 0.599 | 1,210 |
-| 44816843 | Lymphocyte proliferation [Interpretation] in Blood Narrative | LOINC | TRUE |  | 0.597 | 0 |
-| 21493691 | Lymphocyte T-cell and B-cell and Natural killer subsets [Interpretation] in Blood Narrative | LOINC | TRUE |  | 0.594 | 0 |
-| 3034112 | Fetal cell screen [Interpretation] in Blood | LOINC | TRUE |  | 0.594 | 13,630 |
-| 42742321 | Chimerism (engraftment) analysis, post transplantation specimen (eg, hematopoietic stem cell), includes comparison to previously performed baseline analyses; with cell selection (eg, CD3, CD33), each cell type | CPT4 | TRUE |  | 0.590 | 111,620 |
-| 3032453 | Leukemia markers [Interpretation] in Blood Narrative | LOINC | TRUE |  | 0.590 | 33,850 |
+| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
+| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 1,687,850 |
+| 3016543 | Leukocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*6/L | 1.000 | 149,180 |
+| 3029856 | Leukocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 1.000 | 6,270 |
+| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,498,510 |
+| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
+| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.955 | 0 |
+| 3042733 | HLA Ab [Presence] in Serum | LOINC | TRUE |  | 0.948 | 12,760 |
+| 1988100 | Leukocytes [#/volume] in Peritoneal dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.946 | 0 |
+| 3040562 | Leukocytes [#/volume] in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | 10*9/L | 0.940 | 0 |
+| 46234826 | Other cells/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.938 | 88,370 |
+| 46234832 | Other cells/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.938 | 0 |
+| 46234831 | Other cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.937 | 2,190 |
+| 3011710 | Leukocytes other [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.935 | 0 |
+| 3002125 | Leukocytes [#/volume] in Cerebral spinal fluid by Automated count | LOINC | TRUE | 10*6/L | 0.934 | 17,720 |
+| 46234850 | Other cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.934 | 0 |
+| 3023694 | Leukocytes [#/volume] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 10*6/L | 0.928 | 132,110 |
+| 3023487 | Leukocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.914 | 32,990 |
+| 3052389 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.911 | 0 |
+| 3029315 | Leukocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.911 | 2,363,030 |
+| 3003542 | Nonhematic cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.909 | 0 |
+| 3005489 | Leukocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.908 | 1,484,820 |
+| 3035516 | HLA Ab [Presence] | LOINC | TRUE |  | 0.907 | 3,710 |
+| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
+| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
+| 3033463 | Neutrophils [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.905 | 59,040 |
+| 3004560 | Lymphocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.902 | 108,590 |
+| 3051232 | Leukocytes [#/volume] in Dialysis fluid | LOINC | TRUE | 10*9/L | 0.901 | 0 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.898 | 407,940 |
+| 44786797 | Granulocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.898 | 0 |
+| 40761896 | Mononuclear cells/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.898 | 20,300 |
+| 40761895 | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.895 | 23,920 |
+| 3031314 | Other cells/Leukocytes [Identifier] in Cerebral spinal fluid | LOINC | TRUE |  | 0.894 | 2,200 |
+| 3029037 | Other cells/Leukocytes [Identifier] in Synovial fluid | LOINC | TRUE |  | 0.893 | 0 |
+| 3008855 | Leukocytes other/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.891 | 68,100 |
+| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.890 | 11,507,800 |
+| 3037442 | Leukocytes other [#/volume] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,020 |
+| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.889 | 4,275,810 |
+| 3030862 | Granulocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.889 | 0 |
+| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.889 | 3,590 |
+| 3052599 | HLA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.888 | 26,800 |
+| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.888 | 0 |
+| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
+| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
+| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
+| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.885 | 379,610 |
+| 36660377 | HLA-A+B+C (class I) Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.885 | 26,780 |
+| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.885 | 58,800 |
+| 3004437 | Lymphocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.884 | 61,580 |
+| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
+| 3044435 | Leukocytes [#/volume] in Cerebral spinal fluid --3rd tube | LOINC | TRUE | 10*6/L | 0.882 | 0 |
+| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.880 | 85,270 |
+| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.880 | 94,940 |
+| 3032882 | Unidentified cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.879 | 0 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
+| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
+| 44786796 | Mononuclear cells [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.877 | 0 |
+| 3022840 | Leukocytes other/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.877 | 93,390 |
+| 4077498 | Leukocytes in urine | SNOMED | TRUE |  | 0.876 | 37,480 |
+| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
+| 3032908 | Unidentified cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.875 | 13,430 |
+| 3028029 | Mesothelial cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.875 | 18,630 |
+| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.875 | 88,370 |
+| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
+| 3029285 | HLA Ab [Type] in Serum | LOINC | TRUE |  | 0.872 | 9,140 |
+| 3033206 | Leukocytes other [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.872 | 0 |
+| 3015094 | Leukocytes other/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.871 | 44,820 |
+| 3036822 | Unidentified cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.871 | 1,690 |
+| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
+| 3048411 | HLA-DP+DQ+DR (class II) Ab in Serum | LOINC | TRUE | % | 0.871 | 50,150 |
+| 3043889 | HLA Ab in Serum | LOINC | TRUE | % | 0.870 | 35,540 |
+| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.869 | 27,380 |
+| 46235833 | Other cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.869 | 4,090 |
+| 3032894 | Unidentified cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.868 | 0 |
+| 3020951 | Lymphocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.867 | 68,730 |
+| 3024271 | Mesothelial cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.865 | 21,010 |
+| 3001307 | Neutrophil Ab [Presence] in Serum | LOINC | TRUE |  | 0.865 | 7,470 |
+| 3033822 | Leukocytes [#/volume] in Peritoneal fluid by Automated count | LOINC | TRUE | 10*9/L | 0.864 | 19,060 |
+| 3013794 | Leukocytes other/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.864 | 11,570 |
+| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
+| 44786798 | Granulocytes/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.860 | 0 |
+| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.860 | 8,420 |
+| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.859 | 36,910 |
+| 3021437 | Nonhematic cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.859 | 0 |
+| 43055285 | HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.859 | 277,130 |
+| 3046003 | Blasts/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.858 | 0 |
+| 1989586 | Cerebroventricular lining cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.858 | 0 |
+| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.857 | 48,290 |
+| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
+| 3048757 | HLA-A+B+C (class I) Ab in Serum | LOINC | TRUE | % | 0.857 | 50,170 |
+| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
+| 1091922 | Leukocytes [#/volume] in Urethra by Wet preparation | LOINC | TRUE | 10*6/L | 0.857 | 0 |
+| 3002858 | Leukocytes [#/volume] in Peritoneal fluid by Manual count | LOINC | TRUE | 10*9/L | 0.856 | 157,370 |
+| 3053157 | Plasma cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.854 | 0 |
+| 3005532 | Lymphocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.848 | 80,160 |
+| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
+| 3044629 | Leukocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.848 | 1,250 |
+| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.847 | 8,120 |
+| 1091414 | Leukocyte esterase [Presence] in Urine | LOINC | TRUE |  | 0.846 | 0 |
+| 3038692 | Leukocytes other/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.846 | 22,950 |
+| 40762648 | HLA IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.846 | 0 |
+| 3003329 | Lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.845 | 50,660 |
+| 46234828 | Other cells/Leukocytes in Pericardial fluid by Manual count | LOINC | TRUE | % | 0.845 | 0 |
+| 3017800 | H Ab [Presence] in Serum | LOINC | TRUE |  | 0.845 | 0 |
+| 37021492 | Other cells/Leukocytes in Dialysis fluid by Manual count | LOINC | TRUE | % | 0.845 | 0 |
+| 3028296 | Leukocytes other/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.844 | 6,970 |
+| 3034891 | Synovial lining cells/cells in Synovial fluid | LOINC | TRUE | % | 0.844 | 28,280 |
+| 43055286 | HLA-A+B+C (class I) IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.842 | 276,990 |
+| 3028880 | Blasts/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.842 | 0 |
+| 3044864 | Leukocytes [Presence] in Semen | LOINC | TRUE |  | 0.837 | 2,760 |
+| 3048433 | Leukocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.835 | 0 |
+| 3041780 | Neutrophils/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.831 | 6,270 |
+| 3018291 | Platelet Ab [Presence] in Serum | LOINC | TRUE |  | 0.819 | 12,370 |
+| 3039495 | Lysozyme Ab [Presence] in Serum | LOINC | TRUE |  | 0.812 | 0 |
+| 3025123 | LW Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.811 | 0 |
+| 3039759 | Lactoferrin Ab [Presence] in Serum | LOINC | TRUE |  | 0.809 | 0 |
+| 3049683 | HLA Ab panel - Serum | LOINC | TRUE |  | 0.804 | 18,220 |
+| 3020811 | Streptococcus sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.793 | 2,240 |
+| 3011358 | Neutrophil Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.792 | 0 |
+| 3039547 | Neutrophil Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.790 | 0 |
+| 3016080 | Myeloperoxidase Ab [Presence] in Serum | LOINC | TRUE |  | 0.789 | 10,370 |
+| 40768030 | Rh32 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.755 | 0 |
+| 3966430 | Hro Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.751 | 0 |
+| 648009 | HLA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.745 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 430 | -mi-2a |  |  | 874 | 765 | 100% | name | 100 |  |  |  |  |  |  |  |  | Mi-2 alpha Ab [Presence] in Serum |
-| 431 | -mi-2b |  |  | 874 | 765 | 100% | name | 100 |  |  | A[12] | NEG 98% |  |  |  |  | Mi-2 beta Ab [Presence] in Serum |
-| 432 | -omactgc |  |  | 606 | 360 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel |
-| 433 | ab-hb02sat | % | % | 749 | 283 | 99% | name+unit+values | 0 | [90, 93, 95, 96.2, 97.3, 98, 98.9, 99, 99.7] |  | A[424] |  |  |  | Arterial blood |  | Oxygen saturation in Arterial blood |
-| 434 | ab-o2sat | % | % | 270140 | 19523 | 100% | name+unit+values | 0 | [92.2, 94.3, 95.5, 96.4, 97.2, 97.8, 98.5, 99, 99.7] | AF[95,98.5] AM[95,98.5] MF[95,98.5] MM[95,98.5] | N[126066];A[835];L[66530];H[76190] |  |  |  | Arterial blood |  | Oxygen saturation in Arterial blood |
-| 435 | b-hb-co. | % | % | 1009 | 238 | 99% | name+unit+values | 0 | [1, 1.4, 1.6, 1.8, 1.9, 2.1, 2.3, 2.5, 2.9] |  | A[74] |  |  |  | Blood |  | Carboxyhemoglobin/Hemoglobin.total in Blood |
-| 436 | b-hb-met. | % | % | 1016 | 242 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1.1, 1.1, 1.2, 1.3, 1.4, 1.6] |  | A[111] |  |  |  | Blood |  | Methemoglobin/Hemoglobin.total in Blood |
-| 437 | b-hb-pt | g/l | g/l | 651 | 540 | 80% | name+unit+values | 0 | [100, 115, 122, 129, 134, 139, 144, 149, 155] | AF[117,155] AM[134,167] | N[274];A[228] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 438 | b-hb: | g/l | g/l | 625 | 280 | 100% | name+unit+values | 0 | [92, 100, 109, 115, 120, 125, 132, 139, 148] |  | A[385] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 439 | b-hbp | g/l | g/l | 6698 | 4247 | 100% | name+unit+values | 0 | [122, 129, 133, 136, 140, 143, 147, 151, 158] | AF[117,155] AM[134,167] MF[117,155] | N[928];L[703];H[277] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 440 | b-hbpoc | g/l | g/l | 639 | 342 | 100% | name+unit+values | 0 | [98, 107, 113, 118, 123, 127, 132, 139, 147] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 441 | b-kim-fd |  |  | 1600 | 179 | 100% | name | 100 |  |  | N[767] |  |  |  | Blood |  | Chimerism [Interpretation] in Blood |
-| 442 | b-kml-qr |  |  | 1947 | 206 | 100% | name | 100 |  |  | N[550] |  |  |  | Blood |  | t(9;22)(q34;q11)(ABL1,BCR) fusion transcript/control transcript in Blood |
-| 443 | bm-mm-ift |  |  | 703 | 572 | 100% | name | 100 |  |  | N[247] |  |  |  | Bone marrow |  | Myeloma immunophenotyping [Interpretation] in Bone marrow by Flow cytometry (FC) |
-| 444 | cb-hb-hy | g/l | g/l | 1578 | 939 | 100% | name+unit+values | 0.19 | [99, 112, 119, 124, 129, 133, 138, 144, 153] |  | A[649] |  |  |  | Capillary blood |  | Hemoglobin [Mass/volume] in Capillary blood |
-| 445 | cb-o2sat | % | % | 655 | 336 | 98% | name+unit+values | 0 | [85, 90, 92, 93, 94, 95, 96, 96, 97] |  |  |  |  |  | Capillary blood |  | Oxygen saturation in Capillary blood |
-| 446 | cbhbo2satp | % | % | 1695 | 710 | 100% | name+unit+values | 0 | [78, 83, 86, 88, 90, 91, 93, 94, 95] | AF[95,98] AM[95,98] | A[1359] |  |  |  |  |  | Oxygen saturation in Capillary blood |
-| 447 | f-mm-touk |  |  | 6835 | 3676 | 100% | name | 100 |  |  | N[373] | NEG <1% |  |  | Feces |  | Helminth ova and larvae [Presence] in Stool |
-| 448 | mb-be | mmol/l | mmol/l | 2349 | 150 | 75% | name+unit+values | 0 | [-4.6, -3.1, -1.9, -0.8, 0.2, 0.7, 1.3, 2.2, 3.6] |  | N[153] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä |  |  | Base excess in Mixed venous blood |
-| 449 | mb-be |  |  | 794 | 78 | 25% | name+values | 12.97 | [-5.1, -3.5, -2.7, -2.2, -1.7, -1.3, -1, -0.7, -0.4] |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä |  |  | Base excess in Mixed venous blood |
-| 450 | mb-cl | mmol/l | mmol/l | 2506 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Kloridi |  | Clearance | Chloride [Moles/volume] in Mixed venous blood |
-| 451 | mb-hb | g/l | g/l | 3102 | 268 | 97% | name+unit+values | 0 | [90, 95, 100, 104, 107, 110, 114, 119, 127] |  | N[82];L[510] |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  | Hemoglobin [Mass/volume] in Mixed venous blood |
-| 452 | mb-hb-co | % | % | 594 | 218 | 100% | name+unit+values | 0 | [0.8, 0.9, 1.1, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  | N[551] |  |  | Hemoglobiini, hiilimonoksidi |  |  | Carboxyhemoglobin/Hemoglobin.total in Mixed venous blood |
-| 453 | mb-hb-met | % | % | 594 | 218 | 100% | name+unit+values | 0 | [0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.1, 1.3] |  | N[576] |  |  | Methemoglobiini |  |  | Methemoglobin/Hemoglobin.total in Mixed venous blood |
-| 454 | mb-hbo2 | % | % | 594 | 218 | 100% | name+unit+values | 0 | [52.5, 58.1, 61.5, 63.4, 65.6, 68, 69.6, 72.2, 75.6] |  | N[472] |  |  | Oksihemoglobiini |  |  | Oxyhemoglobin/Hemoglobin.total in Mixed venous blood |
-| 455 | mb-hbo2sat | % | % | 2509 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Happikyllästeisyys (hemoglobiini) |  |  | Oxygen saturation in Mixed venous blood |
-| 456 | mb-o2sat | % | % | 620 | 226 | 100% | name+unit+values | 0 | [54, 59.7, 63.1, 65.3, 67.6, 69.8, 71.9, 74.7, 78.1] |  | N[498] |  |  |  |  |  | Oxygen saturation in Mixed venous blood |
-| 457 | mb-pco2 | kpa | kpa | 3447 | 316 | 96% | name+unit+values | 0 | [4.7, 5, 5.2, 5.4, 5.6, 5.88, 6.2, 6.5, 6.74] |  | N[268];A[63];L[12];H[310] |  |  | Hiilidioksidiosapaine |  |  | Carbon dioxide [Partial pressure] in Mixed venous blood |
-| 458 | mb-ph | ph | ph | 3745 | 426 | 97% | name+unit+values | 0 | [7.29, 7.32, 7.34, 7.36, 7.375, 7.39, 7.402, 7.419, 7.437] |  | N[474] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  | pH of Mixed venous blood |
-| 459 | mb-po2 | kpa | kpa | 3444 | 314 | 96% | name+unit+values | 0 | [4.4, 4.8, 5.3, 6, 9.1, 10.5, 11.5, 12.5, 13.8] |  | A[237];L[591] |  |  | Happiosapaine |  |  | Oxygen [Partial pressure] in Mixed venous blood |
-| 460 | mi-2a |  |  | 1482 | 1327 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 91% |  |  |  |  | Mi-2 alpha Ab [Presence] in Serum |
-| 461 | mi-2b |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | POS 1%, NEG 89% |  |  |  |  | Mi-2 beta Ab [Presence] in Serum |
-| 462 | oma-b-hb | g/l | g/l | 614 | 435 | 68% | name+unit+values | 0 | [91, 102, 112, 117, 123, 128, 133, 139, 147] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 463 | oma-crp | mg/l | mg/l | 23782 | 11341 | 63% | name+unit+values | 0 | [6, 8, 11, 16, 22, 30, 42, 61, 96] | AF[8,10] AM[8,10] | N[274];L[380];H[1565] |  |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 464 | oma-crp |  |  | 13954 | 8690 | 37% | name | 100 |  | AF[8,10] AM[8,10] | N[151];L[1219];H[24] | ABOVE 2%, BELOW 93% |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 465 | oma-ekg |  |  | 833 | 560 | 100% | name | 98.8 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
-| 466 | oma-ghb-a1 | mmol/mol | mmol/mol | 787 | 373 | 42% | name+unit+values | 0 | [50, 55, 59, 63, 66, 69, 74, 79, 87] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 467 | oma-ghb-a1 |  |  | 1087 | 477 | 58% | name+values | 2.85 | [40, 43, 49, 53, 57, 62, 66, 73, 79] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 468 | oma-ghb-a1c | mmol/mol | mmol/mol | 3249 | 1035 | 71% | name+unit+values | 0 | [46, 51, 55, 58, 62, 65, 69, 75, 82] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 469 | oma-ghb-a1c |  |  | 1331 | 516 | 29% | name+values | 1.35 | [39, 43, 46, 50, 53, 56, 60, 65, 71] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 470 | oma-ghba1c | % | % | 1078 | 465 | 40% | name+unit+values | 0 | [6.3, 6.8, 7.2, 7.5, 7.8, 8.1, 8.5, 9, 9.8] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
-| 471 | oma-ghba1c | mmol/mol | mmol/mol | 1077 | 413 | 40% | name+unit+values | 0 | [48, 54, 57, 61, 64, 67, 72, 77, 87] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 472 | oma-ghba1c |  |  | 546 | 257 | 20% | name | 83.7 |  |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
-| 473 | oma-hb |  |  | 6322 | 2617 | 100% | name+values | 0.27 | [104, 115, 122, 127, 131, 136, 141, 146, 154] | AF[120,160] AM[130,180] MF[120,160] | N[362];L[193] |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  | Hemoglobin [Mass/volume] in Blood |
-| 474 | oma-hba1c | mmol/mol | mmol/mol | 922 | 353 | 23% | name+unit+values | 0 | [43, 47, 50, 53, 56, 60, 63, 68, 76] |  |  |  |  | Hemoglobiini-A1c |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 475 | oma-hba1c |  |  | 2563 | 904 | 65% | name+values | 8.58 | [43, 49, 53, 57, 61, 65, 68, 75, 83] |  |  | ABOVE <1% |  | Hemoglobiini-A1c |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 476 | oma-inr |  |  | 6426 | 361 | 100% | name+values | 2.75 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.7, 2.9, 3.3] |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
-| 477 | oma-inr-pi |  |  | 966 | 86 | 100% | name+values | 2.69 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
-| 478 | oma-p-crp |  | mg/l | 14773 | 6234 | 100% | name+unit+values | 38.72 | [6, 8, 11, 15, 21, 30, 43, 63, 96] |  |  | ABOVE 1%, BELOW 35% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 479 | oma-p-tnt |  |  | 2260 | 1438 | 100% | name+values | 90.27 | [41, 44, 49, 58, 65, 70, 95, 138, 272] |  |  | ABOVE <1%, BELOW 77% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 480 | oma-pt-ekg |  |  | 14257 | 5122 | 100% | name+values | 97.36 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  | 12 lead EKG panel |
-| 481 | oma-strag |  |  | 636 | 532 | 100% | name | 100 |  |  |  | POS 9%, NEG 82% |  | -Streptococcus, antigeeni |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
-| 482 | oma-tnt |  |  | 584 | 434 | 100% | name+values | 83.22 | [42, 45, 49, 51, 55, 62, 85, 137, 235] |  |  | NEG 9%, BELOW 72% |  | Troponiini T |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 483 | oma-trop-2 |  |  | 1066 | 670 | 99% | name+values | 87.62 | [0.05, 41, 45, 48, 52, 58, 66, 113, 209] |  |  | NEG 2%, BELOW 79% |  |  |  |  | Troponin [Mass/volume] in Serum or Plasma |
-| 484 | oma-u-kems |  |  | 761 | 529 | 100% | name | 100 |  |  |  |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
-| 485 | oma-u-tutk |  |  | 2419 | 1415 | 100% | name | 100 |  |  |  | POS 3%, NEG 18% |  |  |  |  | Urinalysis panel - Urine |
-| 486 | pt-omaekg |  |  | 522 | 375 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
-| 487 | s-hbs-ag |  |  | 1216 | 859 | 100% | name | 100 |  |  | N[20] | NEG 96% |  |  | Serum | Antigen | Hepatitis B virus surface Ag [Presence] in Serum |
-| 488 | s-mi-2a-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) | Mi-2 alpha Ab [Presence] in Serum |
-| 489 | s-mi-2b-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) | Mi-2 beta Ab [Presence] in Serum |
-| 490 | sms-1mak |  |  | 1192 | 288 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 491 | u-hb-o. |  |  | 24394 | 10983 | 100% | name | 99.96 |  |  | N[6982] | POS 32%, NEG 67% |  |  | Urine |  | Hemoglobin [Presence] in Urine |
-| 492 | vb-o2sat | % | % | 40241 | 11951 | 98% | name+unit+values | 0 | [39.5, 52.9, 60.5, 65.9, 70.3, 74.8, 80, 87.4, 94.5] | AF[65,80] AM[65,80] MF[65,80] MM[65,80] | N[12067];A[1488];L[14571];H[11301] |  |  |  | Venous blood |  | Oxygen saturation in Venous blood |
-| 493 | vb-o2sat |  |  | 908 | 653 | 2% | name+values | 7.93 | [35.7, 44.1, 51.1, 58.5, 64.9, 71.8, 77.7, 84.1, 91] | AF[65,80] AM[65,80] | N[27];A[61];L[376];H[213] |  |  |  | Venous blood |  | Oxygen saturation in Venous blood |
+| 537 | as-leukmuu | % | % | 118 | 75 | 94% | name+unit+values | 0 | [4, 10, 17, 22, 30, 40, 49, 60, 70] |  |  |  |  |  | Ascitic fluid |  | Other cells/100 leukocytes in Peritoneal fluid |
+| 538 | b-leuc | e9/l | e9/l | 4051 | 1240 | 100% | name+unit+values | 0 | [4.6, 5.3, 5.9, 6.4, 7, 7.6, 8.3, 9.3, 11.2] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] | A[1248];H[101] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 539 | b-leuc-v |  |  | 1002 | 614 | 100% | name+values | 0.5 | [4.4, 5.6, 6.5, 7.3, 8.4, 9.2, 10.5, 12, 14.6] |  | A[524] |  |  |  | Blood | Free or unconjugated | Leukocytes [#/volume] in Blood |
+| 540 | b-leuk-hoi |  |  | 107 | 70 | 100% | name+values | 0.93 | [5.2, 6.4, 6.7, 7.9, 8.9, 9.7, 10.5, 11.8, 13.5] |  |  |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 541 | b-leuk-pt | e9/l | e9/l | 678 | 563 | 71% | name+unit+values | 0 | [4.8, 5.4, 6.2, 6.9, 7.5, 8.2, 9.2, 10.4, 11.9] | AF[3.4,8.2] AM[3.4,8.2] | N[319];A[280] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 542 | b-leuk-pt |  |  | 278 | 231 | 29% | name+values | 10.43 | [4.9, 5.7, 6.4, 7.2, 7.7, 8.3, 9.3, 10.3, 12.3] | AF[3.4,8.2] AM[3.4,8.2] | N[115];A[101] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 543 | b-leuk/pi |  |  | 379 | 292 | 100% | name+values | 0 | [4.5, 5, 5.8, 6.5, 7.5, 8.5, 9.3, 10.9, 13.4] |  |  |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 544 | b-leukos | e9/l | e9/l | 102 | 69 | 100% | name+unit+values | 0 | [14.8, 21.5, 28.8, 35.8, 41.6, 46, 47.7, 53.8, 63.3] |  | N[35] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 545 | b-leukp | e9/l | e9/l | 7467 | 4618 | 99% | name+unit+values | 0 | [4.7, 5.5, 6, 6.6, 7.2, 7.8, 8.5, 9.5, 11.1] | AF[3.3,8.2] AM[3.3,8.2] MF[3.3,8.2] MM[3.3,8.2] | N[893];L[99];H[2476] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 546 | b-leukpä | e9/l | e9/l | 105 | 73 | 100% | name+unit+values | 0 | [4.2, 5.3, 6.3, 7.4, 8.3, 9.3, 10.9, 12.2, 14.6] | AF[3.4,8.2] AM[3.4,8.2] | H[53] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 547 | b-leukvt | e9/l | e9/l | 600 | 428 | 100% | name+unit+values | 0 | [4.6, 5.6, 6.4, 7.1, 7.9, 8.6, 9.4, 10.5, 12.7] | AF[3.4,8.2] AM[3.4,8.2] | N[351];L[29];H[220] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 548 | b-neu/abs | e9/l | e9/l | 2097 | 641 | 100% | name+unit+values | 0 | [1.9, 2.3, 2.7, 3, 3.3, 3.8, 4.3, 5, 6.2] |  |  |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 549 | b-neutab | e9/l | e9/l | 108 | 88 | 100% | name+unit+values | 0 | [2.34, 2.62, 2.88, 3.38, 3.77, 4.3, 4.82, 5.5, 6.63] |  | H[9] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 550 | b-neutabs | e9/l | e9/l | 5579 | 1190 | 100% | name+unit+values | 0 | [1.9, 2.5, 2.9, 3.3, 3.7, 4.1, 4.6, 5.35, 6.7] | AF[1.7,7] AM[1.7,7] | N[78];A[561] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 551 | cb-leuk-hy | e9/l | e9/l | 281 | 238 | 60% | name+unit+values | 0 | [5, 6.2, 7, 7.7, 8.6, 9.4, 10.4, 11.5, 14] |  | A[90] |  |  |  | Capillary blood |  | Leukocytes [#/volume] in Capillary blood |
+| 552 | cb-leuk-hy |  |  | 189 | 154 | 40% | name+values | 1.06 | [5, 6.4, 7.2, 7.7, 8.6, 9.8, 11.4, 12.8, 15.2] |  | A[40] |  |  |  | Capillary blood |  | Leukocytes [#/volume] in Capillary blood |
+| 553 | leuc |  |  | 286 | 139 | 100% | name | 100 |  |  | N[286] | NEG 3% |  |  |  |  | Leukocytes [Presence] in Urine |
+| 554 | li-leuk-3 | e6/l | e6/l | 242 | 226 | 96% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 2, 4, 7] |  | A[50] |  |  |  | Cerebrospinal fluid |  | Leukocytes [#/volume] in Cerebral spinal fluid |
+| 555 | li-leukmuu | % | % | 113 | 83 | 58% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 11] |  |  |  |  |  | Cerebrospinal fluid |  | Other cells/100 leukocytes in Cerebral spinal fluid |
+| 556 | pd-leuk. | e6/l | e6/l | 143 | 38 | 100% | name+unit | 0 |  |  | N[13] |  |  |  | Peritoneal dialysis fluid |  | Leukocytes [#/volume] in Peritoneal dialysis fluid |
+| 557 | pd-leukmuu | % | % | 149 | 24 | 96% | name+unit | 0 |  |  |  |  |  |  | Peritoneal dialysis fluid |  | Other cells/100 leukocytes in Peritoneal dialysis fluid |
+| 558 | pf-leukmuu | % | % | 383 | 316 | 96% | name+unit+values | 0 | [2, 6, 8, 11, 15, 20, 28, 37, 54] |  |  |  |  |  | Pleural fluid |  | Other cells/100 leukocytes in Pleural fluid |
+| 559 | s-leu-eo |  |  | 8411 | 1691 | 100% | name | 100 |  |  | N[2035] |  |  |  | Serum |  | Leukocyte Ab [Presence] in Serum |
+| 560 | s-leu-es |  |  | 1575 | 733 | 100% | name | 100 |  |  | N[460] |  |  |  | Serum |  | Leukocyte Ab [Presence] in Serum |
+| 561 | s-leuab1 |  |  | 281 | 40 | 100% | name | 100 |  |  | A[119] |  |  |  | Serum |  | HLA class I Ab [Presence] in Serum |
+| 562 | s-leuab2 |  |  | 276 | 37 | 100% | name | 100 |  |  | A[51] |  |  |  | Serum |  | HLA class II Ab [Presence] in Serum |
+| 563 | s-leuk-abo |  |  | 836 | 165 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Leukocyte Ab [Presence] in Serum |
+| 564 | s-leukab |  |  | 671 | 122 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Leukocyte Ab [Presence] in Serum |
+| 565 | s-leukab1 |  |  | 181 | 46 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | HLA class I Ab [Presence] in Serum |
+| 566 | s-leukab2 |  |  | 194 | 45 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | HLA class II Ab [Presence] in Serum |
+| 567 | s-leukabw |  |  | 151 | 32 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Leukocyte Ab [Presence] in Serum |
+| 568 | s-leukpra |  |  | 198 | 113 | 100% | name | 100 |  |  | N[57] |  |  |  | Serum |  | HLA panel reactive Ab [Presence] in Serum |
+| 569 | sy-leukmuu | % | % | 986 | 762 | 87% | name+unit+values | 0 | [2, 3, 5, 7, 9, 12, 19, 29, 47] |  |  |  |  |  | Synovial fluid |  | Other cells/100 leukocytes in Synovial fluid |
+| 570 | sy-leukmuu |  |  | 151 | 141 | 13% | name+values | 46.36 | [0, 2, 5, 7, 12, 14, 30, 38, 47] |  |  |  |  |  | Synovial fluid |  | Other cells/100 leukocytes in Synovial fluid |
+| 571 | u-leuk-0 |  |  | 2964 | 987 | 100% | name+values | 90.49 | [0, 1, 1, 2, 2, 2, 3, 4, 4] |  | N[1829];A[276] | POS 19%, NEG 32% |  |  | Urine |  | Leukocytes [Presence] in Urine |
+| 572 | u-leuk-bv | e6/l | e6/l | 19306 | 5846 | 97% | name+unit+values | 0 | [0.9, 1.7, 2.7, 4.2, 7.2, 13.9, 34.2, 117.3, 598.2] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1101];A[8519] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
+| 573 | u-leuk-bv |  |  | 640 | 441 | 3% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[55] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
+| 574 | u-leuk-de |  |  | 156 | 154 | 100% | name+values | 2.56 | [984, 1017, 1058, 1070, 1083, 1096, 1115, 1155, 1269] |  |  |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
+| 575 | u-leuk-hy |  |  | 2751 | 1425 | 100% | name | 100 |  |  | A[1201] | NEG 56% |  |  | Urine |  | Leukocytes [Presence] in Urine |
+| 576 | u-leuk-o. |  |  | 25779 | 11481 | 100% | name | 99.96 |  |  | N[6982] | POS 36%, NEG 62% |  |  | Urine |  | Leukocytes [Presence] in Urine |
+| 577 | u-leuk-ov |  |  | 818 | 553 | 100% | name | 97.56 |  |  |  | POS 48%, NEG 52% |  |  | Urine |  | Leukocytes [Presence] in Urine |
+| 578 | u-leuk. |  |  | 150054 | 51126 | 100% | name+values | 99.79 | [0.4, 0.9, 1.2, 1.7, 2.5, 4.5, 10, 30.9, 464.3] |  | N[100358] | POS 29%, NEG 69% |  |  | Urine |  | Leukocytes [Presence] in Urine |
+| 579 | u-leukb |  |  | 210 | 145 | 100% | name+values | 4.29 | [0.5, 1, 1.5, 2.2, 2.9, 4.8, 14.8, 61.2, 387.7] |  | N[210] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
+| 580 | u-leukbv | e6/l | e6/l | 3982 | 1601 | 98% | name+unit+values | 0 | [1, 1, 2, 4, 8, 17, 52, 173, 958] |  |  |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
+| 581 | u-leukla | e6/l | e6/l | 2575 | 1462 | 96% | name+unit+values | 0.04 | [1, 2, 3, 4, 7, 13, 29, 110, 550] | AF[,10] AM[,10] | A[1113] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
+| 582 | u-leukla |  |  | 103 | 84 | 4% | name | 100 |  | AF[,10] AM[,10] | A[38] | ABOVE 37% |  |  | Urine |  | Leukocytes [#/volume] in Urine |
+| 583 | u-leuko-o |  |  | 235 | 161 | 100% | name | 100 |  |  | A[67] | POS 29%, NEG 71% |  |  | Urine | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine |
 

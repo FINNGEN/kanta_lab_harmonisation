@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,59 +142,173 @@ Here is group 2.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
-| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 1.000 | 30,130 |
-| 3015024 | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 14,270 |
-| 3016701 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 13,640 |
-| 3019047 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.971 | 0 |
-| 3034101 | Glucose [Moles/volume] in Serum or Plasma --2.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.970 | 0 |
-| 3036895 | Glucose [Moles/volume] in Serum or Plasma --1.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.969 | 0 |
-| 3006520 | Glucose [Moles/volume] in Serum or Plasma --2.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.965 | 0 |
-| 3007619 | Glucose [Moles/volume] in Serum or Plasma --1.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.963 | 0 |
-| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
-| 3003912 | Glucose [Moles/volume] in Serum or Plasma --1.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.962 | 0 |
-| 3012413 | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mmol/L | 0.955 | 0 |
-| 3040659 | Glucose [Moles/volume] in Serum or Plasma --1 hour post meal | LOINC | TRUE | mmol/L | 0.951 | 0 |
-| 3037432 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.950 | 0 |
-| 40757389 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
-| 3039422 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
-| 3009154 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
-| 3026300 | Glucose [Mass/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mg/L | 0.947 | 435,380 |
-| 3010300 | Glucose [Mass/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mg/L | 0.947 | 2,348,200 |
-| 3017538 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 17,160 |
-| 3020869 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 50 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 0 |
-| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.937 | 15,729,290 |
-| 3002666 | Glucose [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | mg/L | 0.936 | 29,890 |
-| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
-| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.899 | 0 |
-| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.880 | 0 |
-| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.874 | 3,902,940 |
-| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
-| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 622,780 |
-| 43055143 | Glucose [Moles/volume] in Blood by Automated test strip | LOINC | TRUE | mmol/L | 0.866 | 14,810 |
-| 3017703 | Fasting glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.863 | 0 |
-| 3048522 | Glucose [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 3042469 | Glucose [Moles/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | mmol/L | 0.857 | 0 |
-| 3034962 | Glucose [Mass/volume] in Capillary blood by Glucometer | LOINC | TRUE | mg/L | 0.839 | 105,889,160 |
-| 1092005 | Glucose [Mass/volume] in Venous blood by Glucometer | LOINC | TRUE | mg/L | 0.838 | 0 |
-| 1091312 | Glucose [Mass/volume] in Arterial blood by Glucometer | LOINC | TRUE | mg/L | 0.833 | 0 |
-| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.824 | 0 |
-| 40762874 | Glucose [Moles/volume] in Capillary blood by Glucometer --7 AM specimen | LOINC | TRUE | mmol/L | 0.812 | 0 |
+| 3028286 | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 1,860,420 |
+| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,246,980 |
+| 3005229 | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,244,770 |
+| 3043723 | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 486,640 |
+| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 489,520 |
+| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 5,502,240 |
+| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 255,264,390 |
+| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 1.000 | 361,155,380 |
+| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,355,980 |
+| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
+| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 1.000 | 3,403,090 |
+| 3046681 | Beta 2 globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.955 | 0 |
+| 3044331 | Calcium.ionized [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.937 | 2,055,570 |
+| 3048816 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood | LOINC | TRUE | mmol/L | 0.937 | 10,440 |
+| 3048248 | Gamma 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.933 | 0 |
+| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.933 | 0 |
+| 3036426 | Calcium.ionized [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.927 | 24,992,550 |
+| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.922 | 544,330 |
+| 1091762 | Alpha 1 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.922 | 0 |
+| 3033705 | Calcium.ionized [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.921 | 349,580 |
+| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.921 | 1,936,440 |
+| 1092292 | Alpha 2 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.919 | 0 |
+| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.917 | 153,493,630 |
+| 3030664 | Beta 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 12,710 |
+| 3044821 | Beta 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 146,840 |
+| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.914 | 1,283,810 |
+| 3020192 | Gamma globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.914 | 163,820 |
+| 1988791 | Gamma globulin [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.912 | 0 |
+| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.911 | 1,440,160 |
+| 3029431 | Calcium.ionized [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.911 | 0 |
+| 3030947 | Beta 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.910 | 99,000 |
+| 3028602 | Gamma globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.910 | 53,670 |
+| 40757485 | Beta 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.908 | 6,790 |
+| 40757484 | Beta 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 1,400 |
+| 3008512 | Albumin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 111,620 |
+| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
+| 3000516 | Gamma globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.904 | 0 |
+| 3012633 | Alpha 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 270,020 |
+| 3022361 | Alpha 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 21,130 |
+| 3045286 | Beta globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.902 | 0 |
+| 3045561 | Albumin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.899 | 0 |
+| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.896 | 1,963,280 |
+| 3037039 | Alpha 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.895 | 15,160 |
+| 3030972 | Beta 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.895 | 99,000 |
+| 43055428 | Alpha 1 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.894 | 49,490 |
+| 3010043 | Alpha 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.893 | 146,640 |
+| 3032084 | Eosinophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 1,335,220 |
+| 3041671 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood | LOINC | TRUE | mmol/L | 0.892 | 0 |
+| 40757498 | Calcium.ionized [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.891 | 0 |
+| 1988608 | Beta 2 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.890 | 0 |
+| 1988171 | Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.889 | 0 |
+| 1989002 | Beta 1 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.888 | 0 |
+| 40759043 | IgG [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3002590 | Prealbumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 8,740 |
+| 3032917 | Immature eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 0 |
+| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
+| 43055424 | Alpha 2 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
+| 43055432 | Albumin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
+| 3018997 | Alpha 1 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.886 | 0 |
+| 3024800 | Alpha 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.885 | 455,340 |
+| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
+| 3006330 | Alpha 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.881 | 433,330 |
+| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
+| 3046948 | Albumin/Globulin [Mass Ratio] in Serum or Plasma by Electrophoresis | LOINC | TRUE | 1 | 0.878 | 99,050 |
+| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
+| 3000939 | Alpha 2 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.876 | 0 |
+| 3030511 | Albumin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.874 | 0 |
+| 44787047 | Eosinophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.871 | 0 |
+| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
+| 3965752 | Albumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.870 | 0 |
+| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.869 | 246,772,240 |
+| 3009581 | Albumin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.868 | 0 |
+| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
+| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
+| 3046299 | Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.848 | 952,780 |
+| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
+| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,700 |
+| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
+| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.846 | 252,239,060 |
+| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.839 | 11,134,140 |
+| 3032072 | Eosinophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.836 | 1,110 |
+| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.836 | 0 |
+| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.834 | 0 |
+| 40759046 | IgM [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.821 | 0 |
+| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.818 | 18,125,380 |
+| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
+| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.810 | 39,847,170 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.806 | 1,537,530 |
+| 3045398 | Protein.monoclonal [Units/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.803 | 1,530 |
+| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.801 | 0 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.799 | 682,320 |
+| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.788 | 3,876,790 |
+| 3046859 | Protein.monoclonal/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.786 | 83,190 |
+| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.779 | 28,990,570 |
+| 3039818 | Protein.monoclonal [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.771 | 20,630 |
+| 1176181 | Protein electrophoresis and M protein isotype panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
+| 3029379 | Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.768 | 0 |
+| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.761 | 59,584,140 |
+| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.759 | 0 |
+| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 0.754 | 2,714,570 |
+| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.754 | 409,190 |
+| 3030091 | pH of Blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.749 | 2,047,740 |
+| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.721 | 2,795,540 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 70 | b-gluk/pi | mmol/l | mmol/l | 1414 | 680 | 99% | name+unit+values | 0 | [5.2, 5.7, 6.2, 6.6, 7.2, 7.9, 8.9, 10.3, 12.8] | AF[3.5,5.5] AM[3.5,5.5] MF[3.5,5.5] MM[3.5,5.5] | H[1181] |  |  |  | Blood |  | Glucose [Moles/volume] in Blood by Glucometer |
-| 71 | b-gluk/pik | mmol/l | mmol/l | 947 | 556 | 100% | name+unit+values | 0 | [5.2, 5.7, 6, 6.4, 6.8, 7.3, 8.1, 9.4, 11.7] | AF[3.5,5.5] AM[3.5,5.5] | H[791] |  |  |  | Blood |  | Glucose [Moles/volume] in Blood by Glucometer |
-| 72 | b-gluk/pika |  |  | 1779 | 1051 | 100% | name+values | 1.63 | [5.3, 5.7, 6.2, 6.6, 7.1, 7.7, 8.5, 9.8, 11.9] | AF[3.5,5.5] AM[3.5,5.5] | N[279];H[1473] |  |  |  | Blood |  | Glucose [Moles/volume] in Blood by Glucometer |
-| 73 | gluk-pika | mmol/l | mmol/l | 1868 | 760 | 98% | name+unit+values | 0 | [5.3, 5.8, 6.2, 6.7, 7.3, 7.9, 8.9, 10.2, 12.4] |  | A[103] |  |  |  |  |  | Glucose [Moles/volume] in Blood by Glucometer |
-| 74 | glukpika | mmol/l | mmol/l | 2279 | 1439 | 84% | name+unit+values | 0 | [5, 5.4, 5.6, 5.9, 6.2, 6.5, 7, 7.7, 9.3] | AF[4,6] AM[4,6] | A[1248] |  |  |  |  |  | Glucose [Moles/volume] in Blood by Glucometer |
-| 75 | glukvieri | mmol/l | mmol/l | 823 | 431 | 77% | name+unit+values | 0 | [5.3, 5.7, 6.1, 6.4, 6.9, 7.6, 8.6, 10.2, 12.3] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood by Glucometer |
-| 76 | p-gluk-0min |  |  | 17457 | 11482 | 100% | name+values | 0 | [4.5, 4.7, 4.9, 5.1, 5.4, 5.7, 6, 6.3, 6.7] |  | N[199];A[66] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 77 | p-gluk-120min |  |  | 19838 | 13038 | 100% | name+values | 0 | [4.7, 5.3, 5.7, 6.1, 6.5, 7, 7.7, 8.6, 10.3] |  | N[198];A[44] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 78 | p-gluk-60min |  |  | 9049 | 5697 | 100% | name+values | 0 | [5.4, 6.1, 6.6, 7.1, 7.6, 8.1, 8.6, 9.3, 10.3] |  | N[126] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
-| 79 | p-gluk-vt-0min |  |  | 2452 | 1489 | 100% | name+values | 0 | [4.3, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.2, 5.3] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
-| 80 | p-gluveka | mmol/l | mmol/l | 1581 | 551 | 98% | name+unit+values | 0 | [4.7, 5.1, 5.4, 5.8, 6.2, 6.9, 7.8, 9.2, 12.1] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 54 | 10081 | mmol/l | mmol/l | 240 | 48 | 100% | name+unit | 0 |  |  | A[111] |  |  |  |  |  |  |
+| 55 | 10299 | mmol/l | mmol/l | 25390 | 6491 | 99% | name+unit+values | 0 | [1.14, 1.19, 1.21, 1.24, 1.25, 1.27, 1.29, 1.31, 1.35] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] | A[8918] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
+| 56 | 10299 |  |  | 159 | 148 | 1% | name | 100 |  | AF[1.2,1.33] AM[1.2,1.33] |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
+| 57 | 10503 | mmol/l | mmol/l | 176 | 149 | 100% | name+unit+values | 0 | [2.4, 3.1, 4.4, 5.5, 6.8, 8.1, 9.2, 11.3, 14.2] |  |  |  |  |  |  |  |  |
+| 58 | 10900 |  |  | 1521 | 1097 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 59 | 11086 | % | % | 802 | 262 | 99% | name+unit+values | 0 | [12.4, 12.7, 12.9, 13.1, 13.4, 13.8, 14.3, 15.3, 17] | AF[,15] AM[,14] | N[794];A[8] |  |  |  |  |  | Erythrocyte distribution width [Ratio] |
+| 60 | 11090 |  |  | 115 | 105 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 61 | 11092 |  |  | 169 | 89 | 81% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 62 | 11253 |  |  | 199 | 196 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 63 | 11308 | nmol/l | nmol/l | 246 | 184 | 76% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3] |  |  |  |  |  |  |  |  |
+| 64 | 11505 |  |  | 323 | 285 | 100% | name | 100 |  |  |  | NEG 3% |  |  |  |  |  |
+| 65 | 11554 |  |  | 25524 | 6501 | 100% | name+values | 0.54 | [7.36, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46, 7.48] |  |  |  |  |  |  |  | pH of Blood |
+| 66 | 11564 | mmol/l | mmol/l | 22675 | 5845 | 99% | name+unit+values | 0 | [1.12, 1.18, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31, 1.35] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
+| 67 | 11564 |  |  | 136 | 127 | 1% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 68 | 11615 | ug/l | ug/l | 1551 | 69 | 97% | name+unit+values | 0 | [61, 74, 86, 101, 118, 137.9, 160, 195, 248.5] |  |  |  |  |  |  |  |  |
+| 69 | 11616 | ug/l | ug/l | 3186 | 112 | 99% | name+unit+values | 0 | [5.2, 6.1, 6.7, 7.4, 8, 8.7, 9.6, 10.7, 12.6] |  |  |  |  |  |  |  |  |
+| 70 | 11624 |  |  | 163 | 163 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 71 | 11659 | ug/l | ug/l | 974 | 254 | 94% | name+unit+values | 0 | [0.1, 0.16, 0.24, 0.36, 0.55, 0.82, 1.57, 3.19, 9.43] |  | A[863] |  |  |  |  |  |  |
+| 72 | 11663 | umol/l | umol/l | 294 | 219 | 37% | name+unit+values | 0 | [0.05, 0.09, 0.13, 0.2, 0.29, 0.45, 0.64, 0.98, 1.54] |  | A[147] |  |  |  |  |  |  |
+| 73 | 11663 |  |  | 507 | 353 | 63% | name | 100 |  |  |  | BELOW 97% |  |  |  |  |  |
+| 74 | 11664 |  |  | 764 | 727 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 75 | 11751 |  |  | 143 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 76 | 11752 |  |  | 143 | 135 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 77 | 11753 |  |  | 143 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 78 | 11784 | nmol/l | nmol/l | 211 | 181 | 95% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.7, 1, 3] |  | A[161] |  |  |  |  |  |  |
+| 79 | 14021 |  |  | 203 | 176 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 80 | 14025 | mg/l | mg/l | 110 | 51 | 100% | name+unit | 3.64 |  |  |  |  |  |  |  |  |  |
+| 81 | 14078 | ug/l | ug/l | 113 | 31 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |  |
+| 82 | 14125 | e9/l | e9/l | 164 | 95 | 100% | name+unit+values | 0 | [2.22, 5.4, 10.4, 15.26, 19.37, 24.24, 29.03, 38.85, 59.88] |  | A[139] |  |  |  |  |  |  |
+| 83 | 14175 | ug/l | ug/l | 116 | 7 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |  |
+| 84 | 14228 |  |  | 256 | 140 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 85 | 14272 | e9/l | e9/l | 84724 | 9616 | 100% | name+unit+values | 0 | [1.08, 1.73, 2.24, 2.73, 3.24, 3.83, 4.61, 5.76, 8.02] | AF[1.5,6.7] AM[1.5,6.7] | A[25759] |  |  |  |  |  | Neutrophils [#/volume] in Blood |
+| 86 | 14272 |  |  | 317 | 221 | 0% | name | 100 |  | AF[1.5,6.7] AM[1.5,6.7] | A[13] |  |  |  |  |  | Neutrophils [#/volume] in Blood |
+| 87 | 14273 | e9/l | e9/l | 681 | 511 | 91% | name+unit+values | 0 | [0.07, 0.11, 0.15, 0.17, 0.22, 0.26, 0.34, 0.46, 0.66] |  | A[157] |  |  |  |  |  | Eosinophils [#/volume] in Blood |
+| 88 | 14286 | ng/l | ng/l | 219 | 213 | 100% | name+unit+values | 0 | [3823, 5303, 6056, 6866, 7531, 8384, 9368, 10070, 12390] |  |  |  |  |  |  |  |  |
+| 89 | 14288 |  |  | 202 | 182 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 90 | 14346 | g/l | g/l | 3889 | 1671 | 100% | name+unit+values | 0 | [35.3, 38.3, 40.1, 41.4, 42.6, 43.6, 44.6, 45.8, 47.5] | AF[41.9,53.5] AM[41.9,53.5] | A[1630] |  |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 91 | 14347 | g/l | g/l | 3883 | 1667 | 99% | name+unit+values | 0 | [1.3, 1.5, 1.6, 1.6, 1.7, 1.8, 1.9, 2.1, 2.5] | AF[1,2.1] AM[1,2.1] | A[629] |  |  |  |  |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 92 | 14348 | g/l | g/l | 3880 | 1670 | 99% | name+unit+values | 0 | [5.5, 5.9, 6.3, 6.6, 6.8, 7.2, 7.5, 7.9, 8.7] | AF[5.1,8.1] AM[5.1,8.1] | A[790] |  |  |  |  |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 93 | 14349 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.6, 3.8, 4, 4.2, 4.4, 4.5, 4.7, 5, 5.3] | AF[3.8,5.8] AM[3.8,5.8] | A[730] |  |  |  |  |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 94 | 14350 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [1.8, 2.1, 2.2, 2.4, 2.6, 2.8, 3.1, 3.6, 4.8] | AF[0.9,3.4] AM[0.9,3.4] | A[826] |  |  |  |  |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 95 | 14351 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.5, 5, 6.2, 7.1, 8, 8.9, 10.2, 12, 16.5] | AF[4.7,12.2] AM[4.7,12.2] | A[1407] |  |  |  |  |  | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 96 | 14352 | g/l | g/l | 3664 | 1529 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1.9, 4.3, 7.7, 14.5] | AF[,0] AM[,0] | A[1462] |  |  |  |  |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 97 | 14353 | g/l | g/l | 627 | 391 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[38] |  |  |  |  |  |  |
+| 98 | 14354 | g/l | g/l | 524 | 362 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |  |
+| 99 | 14355 | g/l | g/l | 216 | 177 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |  |
+| 100 | 14401 | ug/l | ug/l | 111 | 55 | 100% | name+unit | 0 |  |  | A[15] |  |  |  |  |  |  |
+| 101 | 14416 |  |  | 103 | 90 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 102 | 14584 |  |  | 108 | 106 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 103 | 14585 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 104 | 14586 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 105 | 14587 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 106 | 14588 |  |  | 201 | 196 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 107 | 14589 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 108 | 14590 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 109 | 14591 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 110 | 14592 |  |  | 202 | 197 | 100% | name | 96.04 |  |  |  |  |  |  |  |  |  |
+| 111 | 14593 |  |  | 202 | 197 | 100% | name+values | 28.71 | [11, 11, 11, 11, 15, 137, 1415, 1515, 1520] |  |  |  |  |  |  |  |  |
+| 112 | 14594 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 113 | 14595 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 114 | 30431 |  |  | 1294 | 470 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |  |
 

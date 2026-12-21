@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,53 +158,65 @@ Here is group 20 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 815 | -bocanho |  |  | 1114 | 832 | 100% | name | 100 |  |  | N[11] | POS <1%, NEG 98% |  |  |  |  |
-| 816 | -bopanho |  |  | 1796 | 1336 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 817 | -bopenho. |  |  | 1755 | 1344 | 100% | name | 100 |  |  | N[368] | NEG 98% |  |  |  |  |
-| 818 | -boppnho |  |  | 3772 | 2551 | 100% | name | 100 |  |  | N[69] | NEG 66% |  |  |  |  |
-| 819 | -calbnho |  |  | 592 | 515 | 100% | name | 100 |  |  | N[91] | POS 4%, NEG 94% |  |  |  |  |
-| 820 | -ctngnho |  |  | 13455 | 6721 | 100% | name | 100 |  |  | N[129] |  |  |  |  |  |
-| 821 | -eflonho |  |  | 553 | 480 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
-| 822 | -hinnho |  |  | 3635 | 2441 | 100% | name | 100 |  |  | N[14] | POS 7%, NEG 61% |  |  |  |  |
-| 823 | -maudnho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
-| 824 | -mcannho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
-| 825 | -piconh0 |  |  | 1477 | 802 | 100% | name | 100 |  |  | N[6] | POS 13%, NEG 86% |  |  |  |  |
-| 826 | -pinfnho |  |  | 5039 | 3387 | 100% | name | 100 |  |  | N[17] | POS 2%, NEG 69% |  |  |  |  |
-| 827 | -pncanho |  |  | 1152 | 828 | 100% | name | 100 |  |  | A[39] | POS 9%, NEG 36% |  |  |  |  |
-| 828 | -rmiknho |  |  | 1328 | 939 | 100% | name | 100 |  |  | N[12] | POS <1%, NEG 5% |  |  |  |  |
-| 829 | -rvirnho |  |  | 8825 | 5718 | 100% | name | 100 |  |  | N[149];A[22] | NEG <1% |  |  |  |  |
-| 830 | -tintnho |  |  | 606 | 507 | 100% | name | 100 |  |  | N[105] | POS 4%, NEG 93% |  |  |  |  |
-| 831 | -trrunho |  |  | 501 | 485 | 100% | name | 100 |  |  | N[7] | NEG 62% |  |  |  |  |
-| 832 | -trubnho |  |  | 595 | 515 | 100% | name | 100 |  |  | N[91];A[26] | POS 38%, NEG 59% |  |  |  |  |
-| 833 | -tvernho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
-| 834 | -tvionho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
-| 835 | bparanho |  |  | 1752 | 1418 | 100% | name | 100 |  |  | N[6] |  |  |  |  |  |
-| 836 | f-adenonho |  |  | 2772 | 1978 | 100% | name | 100 |  |  | N[37];A[7] | POS <1%, NEG 99% |  |  | Feces |  |
-| 837 | f-astronho |  |  | 2770 | 1977 | 100% | name | 100 |  |  | N[37];A[11] | POS <1%, NEG 99% |  |  | Feces |  |
-| 838 | f-crypnho |  |  | 4358 | 3530 | 100% | name | 100 |  |  | N[109];A[39] | POS 3%, NEG 93% |  |  | Feces |  |
-| 839 | f-cyclnho |  |  | 561 | 452 | 100% | name | 100 |  |  | N[16] | NEG 98% |  |  | Feces |  |
-| 840 | f-eaecnho |  |  | 856 | 738 | 100% | name | 100 |  |  | N[7] | POS 3%, NEG 96% |  |  | Feces |  |
-| 841 | f-ehisnho |  |  | 2519 | 2053 | 100% | name | 100 |  |  | N[61] | NEG 94% |  |  | Feces |  |
-| 842 | f-ehistnho |  |  | 1595 | 1265 | 100% | name | 100 |  |  | N[34] | NEG 99% |  |  | Feces |  |
-| 843 | f-epecnho |  |  | 858 | 738 | 100% | name | 100 |  |  | N[7];A[20] | POS 6%, NEG 92% |  |  | Feces |  |
-| 844 | f-giarnho |  |  | 4304 | 3484 | 100% | name | 100 |  |  | N[112];A[15] | POS <1%, NEG 95% |  |  | Feces |  |
-| 845 | f-mikrnho |  |  | 596 | 483 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Feces |  |
-| 846 | f-vibrnho |  |  | 1293 | 1056 | 100% | name | 100 |  |  | N[110] | NEG 97% |  |  | Feces |  |
-| 847 | f-virnho |  |  | 4753 | 3483 | 100% | name | 100 |  |  | N[49];A[189] | POS 2%, NEG 15% |  |  | Feces |  |
-| 848 | f-vparnho |  |  | 553 | 444 | 100% | name | 100 |  |  | N[8] | NEG 98% |  |  | Feces |  |
-| 849 | hinflnho |  |  | 752 | 648 | 100% | name | 100 |  |  | A[20] | POS 8%, NEG 92% |  |  |  |  |
-| 850 | inanho |  |  | 7498 | 5287 | 100% | name | 100 |  |  |  | POS 3%, NEG 64% |  |  |  |  |
-| 851 | inbnho |  |  | 7498 | 5287 | 100% | name | 100 |  |  |  | POS <1%, NEG 67% |  |  |  |  |
-| 852 | infnho |  |  | 766 | 674 | 100% | name | 100 |  |  | A[24] |  |  |  |  |  |
-| 853 | kv229enho |  |  | 6137 | 3780 | 100% | name | 100 |  |  | A[33] | POS <1%, NEG 99% |  |  |  |  |
-| 854 | kvhku1nho |  |  | 537 | 438 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 855 | kvnl63nho |  |  | 6136 | 3780 | 100% | name | 100 |  |  | A[11] | POS <1%, NEG 99% |  |  |  |  |
-| 856 | kvoc43nho |  |  | 6138 | 3780 | 100% | name | 100 |  |  | A[29] | POS 2%, NEG 98% |  |  |  |  |
-| 857 | li-hinfnho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 858 | li-mibnho |  |  | 647 | 469 | 100% | name | 100 |  |  | A[10] |  |  |  | Cerebrospinal fluid |  |
-| 859 | li-spnenho |  |  | 685 | 585 | 100% | name | 100 |  |  |  | NEG 99% |  |  | Cerebrospinal fluid |  |
-| 860 | resvirnho |  |  | 3262 | 1634 | 100% | name | 100 |  |  | A[590] |  |  |  |  |  |
-| 861 | sh/eiecnho |  |  | 8409 | 5946 | 100% | name | 100 |  |  | N[247] | POS <1%, NEG 99% |  |  |  |  |
-| 862 | u-ctngnho |  |  | 27134 | 12270 | 100% | name | 100 |  |  | N[206] |  |  |  | Urine |  |
-| 863 | vibrnho |  |  | 7901 | 5585 | 100% | name | 100 |  |  | N[248] | POS <1%, NEG 99% |  |  |  |  |
+| 933 | ab-ca++7.4 | mmol/l | mmol/l | 1106 | 618 | 100% | name+unit+values | 0 | [1.08, 1.12, 1.14, 1.16, 1.18, 1.2, 1.21, 1.23, 1.26] | AM[1.18,1.3] | A[550] |  |  |  | Arterial blood |  |
+| 934 | ab-ca-i7.4 | mmol/l | mmol/l | 52782 | 8383 | 87% | name+unit+values | 0 | [1, 1.05, 1.08, 1.11, 1.13, 1.15, 1.17, 1.2, 1.24] | AF[1.15,1.27] AM[1.15,1.27] MF[1.15,1.27] MM[1.15,1.27] | A[32695] |  |  |  | Arterial blood |  |
+| 935 | ab-ca-i7.4 |  |  | 8124 | 1528 | 13% | name | 99.85 |  | AF[1.16,1.32] AM[1.16,1.32] | A[5387] |  |  |  | Arterial blood |  |
+| 936 | ab-caionvt |  |  | 124 | 88 | 60% | name+values | 1.61 | [1.1, 1.14, 1.15, 1.17, 1.19, 1.2, 1.23, 1.25, 1.28] |  | A[43] |  |  |  | Arterial blood |  |
+| 937 | ap-ca-ion | mmol/l | mmol/l | 1484 | 747 | 94% | name+unit+values | 0 | [1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.2, 1.23] | AF[1.18,1.3] AM[1.18,1.3] | A[908] |  |  | Kalsium, ionisoitunut |  | Ionized |
+| 938 | ap-ca-ion |  |  | 102 | 98 | 6% | name | 100 |  |  |  |  |  | Kalsium, ionisoitunut |  | Ionized |
+| 939 | b-caionpf | mmol/l | mmol/l | 647 | 35 | 85% | name+unit | 0 |  |  | A[265] |  |  |  | Blood |  |
+| 940 | b-caionpf |  |  | 111 | 8 | 15% | name | 100 |  |  | A[55] |  |  |  | Blood |  |
+| 941 | ca++/7.40 | mmol/l | mmol/l | 126654 | 31319 | 100% | name+unit+values | 0 | [1.15, 1.18, 1.2, 1.22, 1.23, 1.25, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[2795];A[29473] |  |  |  |  |  |
+| 942 | ca++/7.40 |  |  | 570 | 510 | 0% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] | N[7] |  |  |  |  |  |
+| 943 | ca++/ph7.4 | mmol/l | mmol/l | 20208 | 4881 | 97% | name+unit+values | 0 | [1.11, 1.16, 1.18, 1.2, 1.22, 1.23, 1.25, 1.27, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] | N[77];A[6267] |  |  |  |  |  |
+| 944 | ca++/ph7.4 |  |  | 606 | 446 | 3% | name+values | 16.34 | [1.08, 1.12, 1.13, 1.14, 1.15, 1.16, 1.21, 1.26, 1.34] | AF[1.16,1.3] AM[1.16,1.3] | A[385] |  |  |  |  |  |
+| 945 | ca++ph7.4 | mmol/l | mmol/l | 16678 | 4213 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.29] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[757];A[3556] |  |  |  |  |  |
+| 946 | ca++ph7.4 |  |  | 184 | 129 | 1% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[8] |  |  |  |  |  |
+| 947 | cb-ca-i7.4 | mmol/l | mmol/l | 1462 | 648 | 89% | name+unit+values | 0 | [1.11, 1.15, 1.17, 1.19, 1.21, 1.22, 1.23, 1.26, 1.29] |  | A[425] |  |  |  | Capillary blood |  |
+| 948 | cb-ca-i7.4 |  |  | 187 | 75 | 11% | name | 100 |  |  | A[28] |  |  |  | Capillary blood |  |
+| 949 | cp-ca-ion | mmol/l | mmol/l | 307 | 140 | 92% | name+unit+values | 0 | [1.04, 1.1, 1.13, 1.15, 1.16, 1.18, 1.2, 1.22, 1.25] |  | A[179] |  |  | Kalsium, ionisoitunut |  | Ionized |
+| 950 | di-ca-iona | mmol/l | mmol/l | 456 | 35 | 100% | name+unit | 0 |  |  |  |  |  |  | Dialysis fluid |  |
+| 951 | fp-ca-ion. | mmol/l | mmol/l | 24113 | 4344 | 99% | name+unit+values | 0.12 | [1.05, 1.09, 1.11, 1.13, 1.15, 1.16, 1.18, 1.2, 1.23] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | L[12620];LL[635];H[581] |  |  |  | Fasting plasma |  |
+| 952 | fp-ca-ion. |  |  | 240 | 154 | 1% | name | 72.5 |  | AF[1.16,1.3] AM[1.16,1.3] | L[26] |  |  |  | Fasting plasma |  |
+| 953 | fp-ca-iona | mmol/l | mmol/l | 383 | 279 | 97% | name+unit+values | 0 | [1.16, 1.19, 1.2, 1.21, 1.22, 1.23, 1.25, 1.26, 1.29] |  | N[16] |  |  |  | Fasting plasma |  |
+| 954 | fs-ca++/7.40 |  |  | 10907 | 6526 | 100% | name+values | 3.63 | [1.18, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.28, 1.32] | AF[1.16,1.3] AM[1.16,1.3] | A[1791] |  |  |  | Fasting serum |  |
+| 955 | fs-ca++7.4 | mmol/l | mmol/l | 8088 | 2339 | 99% | name+unit+values | 0 | [1.15, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.28, 1.33] | AF[1.18,1.3] AM[1.18,1.3] MF[1.18,1.3] MM[1.18,1.3] | A[2409] |  |  |  | Fasting serum |  |
+| 956 | fs-ca-7.40 | mmol/l | mmol/l | 987 | 387 | 100% | name+unit+values | 0 | [1.19, 1.23, 1.25, 1.26, 1.28, 1.29, 1.31, 1.34, 1.38] |  | A[297] |  |  |  | Fasting serum |  |
+| 957 | fs-ca-ion/ph7.40 | mmol/l | mmol/l | 38397 | 12776 | 99% | name+unit+values | 0 | [1.13, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] | N[25825];A[10103] |  |  |  | Fasting serum |  |
+| 958 | fs-ca-ion/ph7.40 |  |  | 276 | 218 | 1% | name+values | 55.8 | [1.14, 1.31, 1.32, 1.33, 1.33, 1.34, 1.36, 1.38, 1.42] | AF[1.16,1.3] AM[1.16,1.3] | N[147];A[122] |  |  |  | Fasting serum |  |
+| 959 | fs-ca-iona | mmol/l | mmol/l | 1060 | 408 | 87% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.22, 1.23, 1.26, 1.28, 1.35] |  |  |  |  |  | Fasting serum |  |
+| 960 | fs-ca-iona |  |  | 162 | 149 | 13% | name+values | 2.47 | [1.15, 1.16, 1.18, 1.19, 1.2, 1.21, 1.22, 1.24, 1.3] |  |  |  |  |  | Fasting serum |  |
+| 961 | fs-ph(ca-ion) |  |  | 2651 | 998 | 100% | name+values | 0.49 | [7.33, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] | AF[7.32,7.42] AM[7.32,7.42] MM[7.32,7.42] | N[21];A[108];L[138];H[396] |  |  |  | Fasting serum |  |
+| 962 | mb-ca(7.4) | mmol/l | mmol/l | 2504 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 963 | mb-ca(7.4) |  |  | 108 | 30 | 4% | name | 100 |  |  |  |  |  |  |  |  |
+| 964 | mb-ca-ion | mmol/l | mmol/l | 2506 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Kalsium, ionisoitunut |  | Ionized |
+| 965 | mb-ca-ion |  |  | 105 | 30 | 4% | name | 100 |  |  |  |  |  | Kalsium, ionisoitunut |  | Ionized |
+| 966 | p-ca(7.4) | mmol/l | mmol/l | 23254 | 8840 | 95% | name+unit+values | 0 | [1.1, 1.14, 1.16, 1.17, 1.18, 1.2, 1.21, 1.23, 1.26] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | A[6094];L[258];H[24] |  |  |  | Plasma |  |
+| 967 | p-ca(7.4) |  |  | 1269 | 1007 | 5% | name | 98.5 |  | AF[1.15,1.3] AM[1.15,1.3] |  |  |  |  | Plasma |  |
+| 968 | p-ca-ion. | mmol/l | mmol/l | 393534 | 42639 | 100% | name+unit+values | 0 | [1.03, 1.08, 1.11, 1.13, 1.16, 1.18, 1.2, 1.22, 1.25] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[140195];A[40789];L[156471];H[8134] |  |  |  | Plasma |  |
+| 969 | p-ca-ion. |  |  | 809 | 624 | 0% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] MM[1.16,1.3] | N[161];A[23] |  |  |  | Plasma |  |
+| 970 | p-ca-ion: | mmol/l | mmol/l | 626 | 281 | 100% | name+unit+values | 0 | [1.1, 1.14, 1.15, 1.17, 1.18, 1.19, 1.2, 1.22, 1.24] |  | A[207] |  |  |  | Plasma |  |
+| 971 | p-ca-iona | mmol/l | mmol/l | 442718 | 48820 | 100% | name+unit+values | 0.01 | [1.04, 1.08, 1.11, 1.13, 1.15, 1.17, 1.19, 1.21, 1.25] |  | N[234167] |  |  |  | Plasma |  |
+| 972 | p-ca-iona |  |  | 995 | 861 | 0% | name | 100 |  |  | N[167] |  |  |  | Plasma |  |
+| 973 | p-caio7.4: | mmol/l | mmol/l | 608 | 277 | 100% | name+unit+values | 0 | [1.09, 1.13, 1.15, 1.17, 1.19, 1.2, 1.21, 1.23, 1.25] |  | A[209] |  |  |  | Plasma |  |
+| 974 | s-ca(7.4) | mmol/l | mmol/l | 134637 | 34536 | 99% | name+unit+values | 0.38 | [1.13, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.27, 1.31] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[9291];A[12714];L[245];H[902] |  |  |  | Serum |  |
+| 975 | s-ca(7.4) |  |  | 1639 | 1234 | 1% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[21] |  |  |  | Serum |  |
+| 976 | s-ca++/7.40 |  |  | 7463 | 5333 | 100% | name+values | 0.4 | [1.18, 1.2, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29, 1.32] | AF[1.16,1.3] AM[1.16,1.3] | A[1345] |  |  |  | Serum |  |
+| 977 | s-ca-17.4 | mmol/l | mmol/l | 835 | 393 | 100% | name+unit+values | 0 | [1.18, 1.21, 1.22, 1.24, 1.25, 1.27, 1.28, 1.3, 1.33] | AF[1.2,1.33] AM[1.2,1.33] | N[164];A[204] |  |  |  | Serum |  |
+| 978 | s-ca-i7.4 | mmol/l | mmol/l | 48174 | 15157 | 92% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.24, 1.25, 1.27, 1.28, 1.3, 1.34] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] MM[1.2,1.33] | N[1339];A[13288] |  |  |  | Serum |  |
+| 979 | s-ca-i7.4 |  |  | 4123 | 1723 | 8% | name | 100 |  | AF[1.2,1.33] AM[1.2,1.33] MM[1.16,1.32] | N[11];A[1252] |  |  |  | Serum |  |
+| 980 | s-ca-ion/ph7.40 |  |  | 1644 | 1464 | 100% | name+values | 0.3 | [1.19, 1.21, 1.22, 1.24, 1.25, 1.26, 1.28, 1.3, 1.33] | AF[1.16,1.3] | N[1297] |  |  |  | Serum |  |
+| 981 | s-ca-iona | mmol/l | mmol/l | 416822 | 95675 | 99% | name+unit+values | 0 | [1.14, 1.18, 1.2, 1.22, 1.23, 1.25, 1.27, 1.29, 1.32] |  | N[116346] |  |  |  | Serum |  |
+| 982 | s-ca-iona |  |  | 3056 | 1883 | 1% | name | 100 |  |  | N[187] |  |  |  | Serum |  |
+| 983 | s-caio7.4 | mmol/l | mmol/l | 860 | 372 | 100% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.23, 1.25, 1.26, 1.28, 1.3, 1.35] |  | A[270] |  |  |  | Serum |  |
+| 984 | s-caion7.4 | mmol/l | mmol/l | 5309 | 1512 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29] | AF[1.16,1.3] AM[1.16,1.3] | A[847] |  |  |  | Serum |  |
+| 985 | s-caionac | mmol/l | mmol/l | 863 | 372 | 98% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.23, 1.24, 1.26, 1.28, 1.3, 1.34] |  | A[256] |  |  |  | Serum |  |
+| 986 | s-caph7.4 | mmol/l | mmol/l | 5238 | 2741 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.28, 1.31] | AF[1.15,1.3] AM[1.15,1.3] | A[915] |  |  |  | Serum |  |
+| 987 | vb-ca-i7.4 | mmol/l | mmol/l | 2473 | 948 | 81% | name+unit+values | 0 | [0.99, 1.06, 1.1, 1.13, 1.15, 1.17, 1.19, 1.22, 1.26] | AF[1.15,1.27] AM[1.15,1.27] MF[1.15,1.27] MM[1.15,1.27] | A[1360] |  |  |  | Venous blood |  |
+| 988 | vb-ca-i7.4 |  |  | 580 | 185 | 19% | name | 98.45 |  |  | A[234] |  |  |  | Venous blood |  |
+| 989 | vb-ca-ion-vt |  |  | 113 | 97 | 100% | name+values | 0 | [1.07, 1.11, 1.14, 1.17, 1.18, 1.2, 1.22, 1.24, 1.28] |  |  |  |  |  | Venous blood |  |
+| 990 | vb-caionvt | mmol/l | mmol/l | 307 | 222 | 39% | name+unit+values | 0 | [1.11, 1.13, 1.15, 1.18, 1.19, 1.21, 1.22, 1.24, 1.27] |  | A[97] |  |  |  | Venous blood |  |
+| 991 | vb-caionvt |  |  | 422 | 301 | 53% | name+values | 0.24 | [1.12, 1.15, 1.17, 1.18, 1.2, 1.22, 1.23, 1.25, 1.27] |  | A[113] |  |  |  | Venous blood |  |
+| 992 | vp-ca-ion | mmol/l | mmol/l | 10808 | 4526 | 98% | name+unit+values | 0 | [1.13, 1.16, 1.17, 1.19, 1.2, 1.21, 1.23, 1.24, 1.27] | AF[1.15,1.3] AM[1.15,1.3] | A[2110] |  |  | Kalsium, ionisoitunut |  | Ionized |
+| 993 | vp-ca-ion |  |  | 173 | 168 | 2% | name | 100 |  |  |  |  |  | Kalsium, ionisoitunut |  | Ionized |
 

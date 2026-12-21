@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,187 +142,237 @@ Here is group 123.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 1.000 | 10,283,980 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 1.000 | 545,330 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 1.000 | 622,250 |
-| 3028653 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 1.000 | 4,826,990 |
-| 3023081 | Carboxyhemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 1,158,940 |
-| 3010517 | Carboxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 1.000 | 328,480 |
-| 3011689 | Deoxyhemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 336,840 |
-| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,072,790 |
-| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
-| 3018738 | Hemoglobin F/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 990,390 |
-| 3035941 | MCH [Entitic mass] | LOINC | TRUE | pg | 1.000 | 347,881,280 |
-| 3003338 | MCHC [Entitic Mass/volume] in Red Blood Cells | LOINC | TRUE | g/L | 1.000 | 412,003,450 |
-| 3020277 | Hemoglobin F1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.969 | 0 |
-| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
-| 3012471 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.945 | 8,500,280 |
-| 3016251 | Hemoglobin.gastrointestinal [Presence] in Stool | LOINC | TRUE |  | 0.945 | 11,360,700 |
-| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.939 | 45,060 |
-| 3024317 | Carboxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.929 | 4,530 |
-| 36305056 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.927 | 0 |
-| 21492860 | Hemoglobin.gastrointestinal [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.926 | 3,160 |
-| 1616670 | Carboxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.923 | 0 |
-| 3029071 | Hemoglobin F/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.923 | 18,170 |
-| 3024867 | Hemoglobin F/Hemoglobin.total in Blood from Newborn | LOINC | TRUE | % | 0.919 | 0 |
-| 3007998 | Deoxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.918 | 0 |
-| 3006278 | Deoxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.917 | 81,480 |
-| 3004839 | Deoxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.914 | 555,650 |
-| 40762530 | MCHC [Entitic Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.913 | 0 |
-| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
-| 3034030 | Carboxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 0.912 | 11,410 |
-| 1092073 | Hemoglobin.gastrointestinal.lower [Presence] in Stool | LOINC | TRUE |  | 0.911 | 0 |
-| 40761554 | Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay | LOINC | TRUE | ug/L | 0.911 | 389,550 |
-| 40766251 | Carboxyhemoglobin/Hemoglobin.total in Venous cord blood | LOINC | TRUE | % | 0.907 | 0 |
-| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
-| 40766250 | Carboxyhemoglobin/Hemoglobin.total in Arterial cord blood | LOINC | TRUE | % | 0.903 | 0 |
-| 1616317 | Hemoglobin [Mass/volume] in Capillary blood by Oximetry | LOINC | TRUE | g/L | 0.903 | 0 |
-| 1091321 | Hemoglobin [Mass/volume] in Venous blood by calculation | LOINC | TRUE | g/L | 0.903 | 0 |
-| 3045405 | Hemoglobin F/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.902 | 108,140 |
-| 1002216 | Hemoglobin [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.899 | 0 |
-| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.899 | 39,235,080 |
-| 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.898 | 0 |
-| 21490721 | Hemoglobin [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.896 | 0 |
-| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
-| 40762531 | MCH [Entitic substance] | LOINC | TRUE | fmol | 0.895 | 71,840 |
-| 42869639 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood | LOINC | TRUE |  | 0.892 | 0 |
-| 3006239 | Hemoglobin [Mass/volume] in Arterial blood by Oximetry | LOINC | TRUE | g/L | 0.890 | 934,310 |
-| 46235392 | Hemoglobin [Mass/volume] in Venous blood by Oximetry | LOINC | TRUE | g/L | 0.889 | 97,550 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 40761014 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --1st specimen | LOINC | TRUE |  | 0.885 | 1,413,640 |
-| 3018663 | Hemoglobin F/Hemoglobin.total in Amniotic fluid | LOINC | TRUE | % | 0.884 | 0 |
-| 42869644 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood | LOINC | TRUE |  | 0.883 | 0 |
-| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.883 | 0 |
-| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 0.881 | 156,950 |
-| 42869645 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.879 | 0 |
-| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.879 | 754,820 |
-| 3024098 | Hemoglobin.gastrointestinal [Presence] in Stool --1st specimen | LOINC | TRUE |  | 0.877 | 7,808,600 |
-| 3024966 | Hemoglobin.gastrointestinal [Mass/mass] in Stool | LOINC | TRUE | /10*9 | 0.874 | 192,270 |
-| 645703 | Hemoglobin [Measurement] in Arterial blood | LOINC | FALSE |  | 0.871 | 0 |
-| 646927 | Hemoglobin [Measurement] in Stool from gastrointestinal | LOINC | FALSE |  | 0.870 | 0 |
-| 42869619 | Hemoglobin F/Hemoglobin.total [Pure mass fraction] in Blood by HPLC | LOINC | TRUE |  | 0.869 | 0 |
-| 649284 | Hemoglobin [Measurement] in Venous blood | LOINC | FALSE |  | 0.868 | 0 |
-| 3005872 | Hemoglobin [Presence] in Blood | LOINC | TRUE |  | 0.867 | 143,870 |
-| 3040832 | Hemoglobin G/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.867 | 0 |
-| 3033173 | Hemoglobin [Presence] in Specimen | LOINC | TRUE |  | 0.862 | 153,620 |
-| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 40759611 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --2nd specimen | LOINC | TRUE |  | 0.861 | 135,490 |
-| 1617410 | Deoxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.860 | 0 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 3009744 | MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count | LOINC | TRUE | g/L | 0.858 | 210,549,670 |
-| 42869643 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE |  | 0.858 | 0 |
-| 42869642 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial cord blood | LOINC | TRUE |  | 0.857 | 0 |
-| 3028134 | Hemoglobin.gastrointestinal [Presence] in Stool --5th specimen | LOINC | TRUE |  | 0.857 | 0 |
-| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
-| 3005720 | Hemoglobin.gastrointestinal [Presence] in Stool --6th specimen | LOINC | TRUE |  | 0.854 | 0 |
-| 40759612 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --3rd specimen | LOINC | TRUE |  | 0.852 | 135,560 |
-| 3027901 | Hemoglobin [Mass/volume] in Arterial cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
-| 3026820 | Hemoglobin [Mass/volume] in Venous cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
-| 3028874 | Hemoglobin [Presence] in Body fluid | LOINC | TRUE |  | 0.852 | 0 |
-| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
-| 3011473 | Hemoglobin.gastrointestinal [Presence] in Stool --3rd specimen | LOINC | TRUE |  | 0.851 | 5,801,040 |
-| 3002719 | Hemoglobin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.849 | 2,338,500 |
-| 3024622 | Hemoglobin.gastrointestinal [Presence] in Stool --2nd specimen | LOINC | TRUE |  | 0.849 | 5,044,910 |
-| 42869640 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE |  | 0.849 | 0 |
-| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
-| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.847 | 2,545,970 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 1469947 | Hemoglobin.gastrointestinal [Mass/volume] in Stool --1st specimen | LOINC | TRUE | ug/L | 0.842 | 0 |
-| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.841 | 0 |
-| 3022023 | Deoxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 0.839 | 0 |
-| 3051396 | Hemoglobin.other/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.824 | 9,130 |
-| 1469504 | Hemoglobin.gastrointestinal [Mass/volume] in Stool --3rd specimen | LOINC | TRUE | ug/L | 0.822 | 0 |
-| 1470053 | Hemoglobin.gastrointestinal [Mass/volume] in Stool --2nd specimen | LOINC | TRUE | ug/L | 0.819 | 0 |
-| 3029461 | Hemoglobin [Mass/volume] in Arterial cord blood by calculation | LOINC | TRUE | g/L | 0.818 | 5,240 |
-| 3012030 | MCH [Entitic mass] by Automated count | LOINC | TRUE | pg | 0.817 | 223,843,360 |
-| 42869609 | Deoxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood | LOINC | TRUE |  | 0.816 | 0 |
-| 3051314 | MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood | LOINC | TRUE | g/L | 0.813 | 1,350 |
-| 3051341 | MCH [Entitic mass] in Cord blood | LOINC | TRUE | pg | 0.807 | 11,720 |
-| 36203863 | Transferrin.gastrointestinal [Mass/volume] in Stool by Immunoassay | LOINC | TRUE | ug/L | 0.806 | 0 |
-| 3011470 | Myoglobin [Presence] in Urine | LOINC | TRUE |  | 0.806 | 6,480 |
-| 3041041 | Hemoglobin [Mass/volume] in Cord blood | LOINC | TRUE | g/L | 0.802 | 2,080 |
-| 37393850 | MCHC - Mean corpuscular haemoglobin concentration | SNOMED | TRUE |  | 0.780 | 0 |
-| 3003309 | Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.777 | 22,940 |
-| 36032094 | Hemoglobin A1c/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.765 | 23,240 |
-| 40765007 | MCHC [Entitic Mass/volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | g/L | 0.753 | 0 |
-| 40765004 | MCH [Entitic mass] in Fetus by Automated count | LOINC | TRUE | pg | 0.724 | 0 |
-| 37398674 | MCH - Mean corpuscular haemoglobin | SNOMED | TRUE |  | 0.703 | 10,513,270 |
-| 3024731 | MCV [Entitic mean volume] in Red Blood Cells | LOINC | TRUE | fL | 0.700 | 360,858,490 |
+| 3003694 | ABO and Rh group [Type] in Blood | LOINC | TRUE |  | 1.000 | 22,778,540 |
+| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 10,020 |
+| 3013867 | Bacteria identified in Specimen by Aerobe culture | LOINC | TRUE |  | 1.000 | 1,859,200 |
+| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 252,239,060 |
+| 3033427 | Fungus identified in Specimen | LOINC | TRUE |  | 1.000 | 3,560 |
+| 3007286 | Helminth identified in Specimen | LOINC | TRUE |  | 1.000 | 304,920 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 267,765,170 |
+| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 263,055,230 |
+| 3042552 | Rheumatoid factor [Units/volume] in Pleural fluid | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 0 |
+| 3021614 | Rheumatoid factor [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 3,621,630 |
+| 44786773 | Adalimumab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.962 | 7,420 |
+| 36303365 | Adalimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.944 | 0 |
+| 3030625 | Rheumatoid factor IgG [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.941 | 37,100 |
+| 3016901 | Lambda lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.936 | 0 |
+| 3003129 | Base excess in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.933 | 420,320 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
+| 3022632 | Rheumatoid factor IgM [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.931 | 53,760 |
+| 3026031 | Bacteria identified in Urethra by Aerobe culture | LOINC | TRUE |  | 0.927 | 1,720 |
+| 3024447 | Bacteria identified in Specimen by Anaerobe+Aerobe culture | LOINC | TRUE |  | 0.927 | 125,120 |
+| 36304805 | Adalimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3015688 | Rheumatoid factor [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.924 | 38,810 |
+| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 140,363,950 |
+| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.920 | 1,178,870 |
+| 3024763 | Rheumatoid factor [Units/volume] in Serum by Nephelometry | LOINC | TRUE | 10*3.[iU]/L | 0.918 | 199,410 |
+| 1091917 | Rheumatoid factor [Units/volume] in Specimen | LOINC | TRUE | 10*3.[iU]/L | 0.918 | 0 |
+| 3003396 | Base excess in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.917 | 25,185,360 |
+| 36304052 | Adalimumab Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 0 |
+| 3010133 | Helminth identified in Specimen by Macro/micro identification | LOINC | TRUE |  | 0.915 | 3,990 |
+| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.915 | 137,788,160 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
+| 649422 | Adalimumab Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
+| 3053009 | Bacteria # 3 identified in Specimen by Aerobe culture | LOINC | TRUE |  | 0.911 | 0 |
+| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.911 | 0 |
+| 3002529 | ABO group [Type] in Blood | LOINC | TRUE |  | 0.910 | 5,546,280 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.909 | 220,360 |
+| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.909 | 5,629,740 |
+| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 0.909 | 2,510,070 |
+| 3048895 | Bacteria # 8 identified in Specimen by Aerobe culture | LOINC | TRUE |  | 0.908 | 0 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
+| 3049818 | Bacteria # 7 identified in Specimen by Aerobe culture | LOINC | TRUE |  | 0.906 | 0 |
+| 3000494 | Fungus identified in Specimen by Culture | LOINC | TRUE |  | 0.906 | 543,550 |
+| 3026613 | Base excess standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.904 | 34,070 |
+| 3030548 | Basophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.903 | 1,330,220 |
+| 1617227 | Adalimumab [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.903 | 0 |
+| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.903 | 158,057,640 |
+| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.901 | 2,504,440 |
+| 3030930 | Rheumatoid factor IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.900 | 43,860 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.899 | 24,690 |
+| 3015532 | Bacteria identified in Bronchial specimen by Aerobe culture | LOINC | TRUE |  | 0.897 | 7,490 |
+| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.897 | 232,970 |
+| 3021421 | Base excess standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.897 | 142,410 |
+| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.897 | 0 |
+| 4030916 | Base excess | SNOMED | TRUE |  | 0.896 | 0 |
+| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.896 | 0 |
+| 3002619 | Bacteria identified in Specimen by Culture | LOINC | TRUE |  | 0.895 | 12,736,890 |
+| 3018069 | Bacteria identified in Genital specimen by Aerobe culture | LOINC | TRUE |  | 0.894 | 957,190 |
+| 3003095 | Rheumatoid factor [Units/volume] in Synovial fluid | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 0 |
+| 3019199 | Base deficit in Capillary blood | LOINC | TRUE | mmol/L | 0.894 | 216,190 |
+| 3016102 | Rheumatoid factor IgM [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 58,790 |
+| 3027293 | Helminth identified in Specimen by Permanent mount | LOINC | TRUE |  | 0.893 | 0 |
+| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 2,008,570 |
+| 3005745 | Bacteria identified in Blood by Aerobe culture | LOINC | TRUE |  | 0.891 | 69,300 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
+| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,990,990 |
+| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.890 | 0 |
+| 3023800 | Rheumatoid factor [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.890 | 3,200 |
+| 37020691 | Bacteria identified in Upper respiratory specimen by Aerobe culture | LOINC | TRUE |  | 0.888 | 0 |
+| 3026008 | Bacteria identified in Urine by Culture | LOINC | TRUE |  | 0.888 | 49,285,820 |
+| 3031141 | Monocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.887 | 1,329,820 |
+| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.885 | 412,020 |
+| 1091665 | Lymphocytes [#/volume] in Specimen | LOINC | TRUE | 10*9/L | 0.885 | 0 |
+| 3001499 | ABO and Rh group [Type] in Capillary blood | LOINC | TRUE |  | 0.885 | 0 |
+| 3031781 | Immature monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 0 |
+| 3006108 | Helminth+Arthropod identified in Specimen | LOINC | TRUE |  | 0.881 | 1,340 |
+| 44787042 | Monocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
+| 3023548 | Base deficit in Arterial blood | LOINC | TRUE | mmol/L | 0.881 | 3,191,980 |
+| 3032946 | Lymphoblasts [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
+| 3031729 | Lymphocytes Immunoblastic [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
+| 3013607 | Fungus # 2 identified in Specimen by Culture | LOINC | TRUE |  | 0.880 | 152,390 |
+| 44787049 | Basophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
+| 1175363 | Bacteria identified in Semen by Aerobe culture | LOINC | TRUE |  | 0.877 | 0 |
+| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.874 | 0 |
+| 3046138 | Fungus # 5 identified in Specimen by Culture | LOINC | TRUE |  | 0.873 | 0 |
+| 3014948 | Fungus # 4 identified in Specimen by Culture | LOINC | TRUE |  | 0.873 | 151,960 |
+| 3049736 | Fungus # 7 identified in Specimen by Culture | LOINC | TRUE |  | 0.873 | 0 |
+| 3026870 | Bacteria identified in Penis by Aerobe culture | LOINC | TRUE |  | 0.872 | 0 |
+| 3011033 | Fungus # 3 identified in Specimen by Culture | LOINC | TRUE |  | 0.871 | 151,950 |
+| 3029977 | Fungus # 8 identified in Specimen by Culture | LOINC | TRUE |  | 0.871 | 0 |
+| 37166968 | Adalimumab mass concentration in serum | SNOMED | TRUE |  | 0.869 | 0 |
+| 3021800 | Base deficit in Blood | LOINC | TRUE | mmol/L | 0.868 | 391,650 |
+| 3045765 | ABO and Rh group [Type] in Cord blood | LOINC | TRUE |  | 0.868 | 1,708,890 |
+| 44813260 | Base excess measurement | SNOMED | TRUE |  | 0.867 | 136,570 |
+| 3052845 | Fungus # 6 identified in Specimen by Culture | LOINC | TRUE |  | 0.867 | 0 |
+| 3008193 | Fungus identified in Specimen by Fungus stain | LOINC | TRUE |  | 0.866 | 72,430 |
+| 43055554 | Base excess.100% oxygenated [Moles/volume] standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.866 | 0 |
+| 3013221 | ABO and Rh group [Type] in Blood from Newborn | LOINC | TRUE |  | 0.865 | 5,180 |
+| 3028269 | Bacteria identified in Vaginal fluid by Aerobe culture | LOINC | TRUE |  | 0.865 | 115,580 |
+| 43055555 | Base excess.100% oxygenated [Moles/volume] standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.865 | 0 |
+| 3026260 | Monocytes Abnormal [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.865 | 7,850 |
+| 43055557 | Base excess.100% oxygenated [Moles/volume] standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.864 | 0 |
+| 3016114 | Bacteria identified in Body fluid by Aerobe culture | LOINC | TRUE |  | 0.863 | 63,050 |
+| 3004607 | ABO and Rh group [Type] in Blood from Donor | LOINC | TRUE |  | 0.860 | 255,940 |
+| 3032890 | Immature basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.860 | 0 |
+| 1616423 | Base deficit in Central venous blood | LOINC | TRUE | % | 0.860 | 0 |
+| 3031805 | Promonocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.858 | 66,730 |
+| 4007816 | Helminth identification | SNOMED | TRUE |  | 0.854 | 0 |
+| 3000437 | ABO and Rh group [Type] in Blood from Blood product unit | LOINC | TRUE |  | 0.852 | 11,700 |
+| 3025602 | Rheumatoid factor [Units/volume] in Synovial fluid by Nephelometry | LOINC | TRUE | 10*3.[iU]/L | 0.852 | 0 |
+| 1175645 | Adalimumab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.848 | 2,360 |
+| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 255,264,390 |
+| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.846 | 211,920 |
+| 3030537 | Base excess in Capillary blood from Fetus by calculation | LOINC | TRUE | mmol/L | 0.846 | 0 |
+| 3030902 | Basophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.846 | 0 |
+| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
+| 3004959 | Base excess in Arterial cord blood by calculation | LOINC | TRUE | mmol/L | 0.843 | 378,200 |
+| 3011259 | Rheumatoid factor [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[iU]/L | 0.843 | 0 |
+| 3027452 | Rheumatoid factor [Units/volume] in Body fluid by Nephelometry | LOINC | TRUE | 10*3.[iU]/L | 0.841 | 11,970 |
+| 1176221 | Bacteria identified in Catheter tip by Aerobe culture | LOINC | TRUE |  | 0.841 | 0 |
+| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.840 | 275,340 |
+| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.840 | 114,250 |
+| 40757548 | ABO and Rh group [Type] in Blood from Fetus | LOINC | TRUE |  | 0.837 | 0 |
+| 1989156 | Adalimumab and Adalimumab Ab panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.836 | 0 |
+| 646959 | Rheumatoid factor [Measurement] in Serum | LOINC | FALSE |  | 0.835 | 0 |
+| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.832 | 14,130 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
+| 3010329 | Base excess standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.827 | 0 |
+| 1616880 | Base excess standard in Arterial cord blood by calculation | LOINC | TRUE | mmol/L | 0.823 | 0 |
+| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
+| 1175944 | Helminth identified in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.820 | 0 |
+| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 1002240 | ABO and Rh group [Type] in Blood--during infancy | LOINC | TRUE |  | 0.812 | 0 |
+| 46236098 | ABO and Rh group [Type] in Blood by Confirmatory method | LOINC | TRUE |  | 0.811 | 221,070 |
+| 43055556 | Base excess.100% oxygenated [Moles/volume] standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.805 | 0 |
+| 1091149 | Ova and parasites identified in Specimen | LOINC | TRUE |  | 0.801 | 0 |
+| 3009597 | Helminth+Arthropod identified in Specimen by Rearing/Culture | LOINC | TRUE |  | 0.785 | 0 |
+| 4264419 | Parity | SNOMED | TRUE |  | 0.782 | 0 |
+| 3020039 | Parasite identified in Specimen by Inspection | LOINC | TRUE |  | 0.779 | 0 |
+| 4036360 | Helminth OR arthropod identification | SNOMED | TRUE |  | 0.761 | 0 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 0.733 | 116,475,150 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.728 | 1,518,890 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.727 | 192,170 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.722 | 72,776,170 |
+| 646570 | Warfarin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.665 | 0 |
+| 1469676 | Birth plurality Pregnancy | LOINC | TRUE |  | 0.665 | 0 |
+| 3002252 | Warfarin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.664 | 7,750 |
+| 4078008 | Number of previous pregnancies | SNOMED | TRUE |  | 0.660 | 0 |
+| 3040344 | Warfarin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.660 | 0 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.658 | 0 |
+| 21493275 | Clotting time of Capillary blood by Sukharev method | LOINC | TRUE | min | 0.651 | 0 |
+| 37170592 | Warfarin mass concentration in plasma | SNOMED | TRUE |  | 0.644 | 0 |
+| 4091279 | Number of lost pregnancies | SNOMED | TRUE |  | 0.644 | 0 |
+| 4120298 | Capillary blood glucose measurement | SNOMED | TRUE |  | 0.640 | 2,073,500 |
+| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.639 | 0 |
+| 40760833 | Birth plurality of Pregnancy | LOINC | TRUE |  | 0.638 | 0 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.629 | 682,320 |
+| 3041830 | Prothrombin time (PT) PIVKA sensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.626 | 0 |
+| 4077859 | Number of fetuses | SNOMED | TRUE |  | 0.601 | 0 |
+| 4095945 | Number of miscarriages | SNOMED | TRUE |  | 0.592 | 0 |
+| 21492335 | Maternal pregnancy information Narrative | LOINC | TRUE |  | 0.592 | 0 |
+| 4086147 | Number of fetuses started with | SNOMED | TRUE |  | 0.589 | 0 |
+| 36203529 | Number of children under the age of 18 living in mother's household during the pregnancy | LOINC | TRUE |  | 0.558 | 0 |
+| 4090055 | Number of miscarriages or induced terminations of pregnancy | SNOMED | TRUE |  | 0.554 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5330 | ab-hb-co | % | % | 316133 | 29488 | 100% | name+unit+values | 0 | [0.4, 0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1] | AF[0.4,2] AM[0.4,2] MF[0.4,2] MM[0.4,2] | N[222782];A[286];L[25804];H[17556] |  |  | Hemoglobiini, hiilimonoksidi | Arterial blood |  | Carboxyhemoglobin/Hemoglobin.total in Arterial blood |
-| 5331 | ab-hb-co |  |  | 639 | 461 | 0% | name | 86.07 |  | AF[0.4,2] AM[0.4,2] | N[78];A[76] | BELOW 17% |  | Hemoglobiini, hiilimonoksidi | Arterial blood |  | Carboxyhemoglobin/Hemoglobin.total in Arterial blood |
-| 5332 | ab-hemoglobiini,hiilimonoksidi | % | % | 657 | 408 | 98% | name+unit+values | 0 | [0.8, 1, 1.1, 1.3, 1.4, 1.6, 1.8, 2.1, 2.7] |  | H[131] |  |  |  | Arterial blood |  | Carboxyhemoglobin/Hemoglobin.total in Arterial blood |
-| 5333 | ab-hiilimonoksidi-hb | % | % | 4809 | 2139 | 98% | name+unit+values | 0 | [0.4, 0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4, 1.8] | AF[0,3] AM[0,3] | N[3083];A[75] |  |  |  | Arterial blood |  | Carboxyhemoglobin/Hemoglobin.total in Arterial blood |
-| 5334 | ab-kokonaishemoglobiini,verikaasuanalysaattorista | g/l | g/l | 4918 | 2178 | 100% | name+unit+values | 0 | [90, 98, 105, 113, 119, 125, 131, 138, 148] | AF[117,155] AM[134,167] | N[1163];A[2110];L[818];H[61] |  |  |  | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
-| 5335 | b-hb-a1c | % | % | 62555 | 36564 | 87% | name+unit+values | 0 | [5.3, 5.4, 5.6, 5.8, 5.9, 6.2, 6.5, 7, 7.8] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[5967];A[15680];H[12196] |  | B -Hemoglobiini-A1C, glykoitunut |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
-| 5336 | b-hb-a1c | mmol/mol | mmol/mol | 7687 | 3578 | 11% | name+unit+values | 0 | [34, 36, 38, 39, 41, 43, 47, 52, 62] | AF[20,42] AM[20,42] MF[20,42] | N[1675];A[3310];H[68] |  | B -Hemoglobiini-A1C, glykoitunut |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5337 | b-hb-a1c |  |  | 1238 | 1143 | 2% | name | 100 |  | AF[4,6] AM[4,6] | N[73];A[13];L[25] |  | B -Hemoglobiini-A1C, glykoitunut |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
-| 5338 | b-hb-co | % | % | 85107 | 17740 | 90% | name+unit+values | 0 | [0.9, 1.2, 1.4, 1.6, 1.7, 1.9, 2, 2.3, 2.6] | AF[,3] AM[,3] MF[,2.3] MM[,2.3] | N[3389];A[5208];H[117] |  | B -Hemoglobiini, hiilimonoksidi |  | Blood |  | Carboxyhemoglobin/Hemoglobin.total in Blood |
-| 5339 | b-hb-co |  |  | 9351 | 2377 | 10% | name+values | 97.66 | [-0.4, -0.2, -0.2, -0.1, 0, 1, 1, 1, 2] | AF[,3] AM[,3] MF[,3] MM[,3] | A[273] |  | B -Hemoglobiini, hiilimonoksidi |  | Blood |  | Carboxyhemoglobin/Hemoglobin.total in Blood |
-| 5340 | b-hb-f | % | % | 645 | 135 | 53% | name+unit+values | 1.09 | [0, 0.8, 2, 5.5, 12.4, 22, 25, 27, 30] |  | N[206];A[88];H[322] |  | B -Hemoglobiini, fetaali |  | Blood |  | Hemoglobin F/Hemoglobin.total in Blood |
-| 5341 | b-hb-f |  |  | 575 | 271 | 47% | name | 100 |  |  | N[433] | BELOW 97% | B -Hemoglobiini, fetaali |  | Blood |  | Hemoglobin F/Hemoglobin.total in Blood |
-| 5342 | b-hb-vt | g/l | g/l | 6685 | 3535 | 100% | name+unit+values | 0 | [103, 113, 120, 126, 130, 135, 140, 146, 154] | AF[117,155] AM[134,167] | N[396];A[182];L[164];H[29] |  | B -Hemoglobiini, vieritutkimus |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 5343 | b-hba1c | % | % | 848 | 629 | 0% | name+unit+values | 0 | [5.3, 5.6, 5.8, 5.9, 6.1, 6.4, 6.8, 7.4, 8.5] | AF[4,6] AM[4,6] | N[21];A[320];H[57] |  | B -Hemoglobiini-A1c |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
-| 5344 | b-hba1c | mmol | mmol | 1357 | 649 | 0% | name+unit+values | 0 | [34, 36, 38, 39, 41, 43, 46, 51, 61] | AF[20,42] AM[20,42] | A[438] |  | B -Hemoglobiini-A1c |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5345 | b-hba1c | mmol/mol | mmol/mol | 2160569 | 405478 | 94% | name+unit+values | 0 | [33, 35, 37, 38, 40, 42, 45, 50, 60] | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[413656];A[502076];L[154];H[317096] |  | B -Hemoglobiini-A1c |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5346 | b-hba1c |  |  | 140698 | 68255 | 6% | name | 100 |  | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[1291];A[1470];L[789];H[328] | ABOVE <1%, BELOW <1% | B -Hemoglobiini-A1c |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5347 | b-hba1cvt | % | % | 7633 | 1183 | 32% | name+unit+values | 0 | [5.8, 6.1, 6.4, 6.6, 6.9, 7.2, 7.6, 8, 8.7] | AF[4,6] AM[4,6] | N[930];A[5127] |  | B -Hemoglobiini-A1c, vieritutkimus |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
-| 5348 | b-hba1cvt | mmol/mol | mmol/mol | 15288 | 3739 | 65% | name+unit+values | 0.01 | [42, 46, 49, 52, 56, 59, 63, 68, 77] | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[1660];A[7039];H[1213] |  | B -Hemoglobiini-A1c, vieritutkimus |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5349 | b-hba1cvt |  |  | 594 | 292 | 3% | name | 100 |  | AF[20,41] AM[20,41] | N[79];A[84] | ABOVE 4% | B -Hemoglobiini-A1c, vieritutkimus |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5350 | b-hemoglobiini(oma) | g/l | g/l | 2852 | 1982 | 100% | name+unit+values | 0 | [102, 114, 121, 127, 131, 135, 139, 144, 151] | AF[117,155] AM[134,167] | N[1859];L[897];LL[40];H[56] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 5351 | b-hemoglobiini,poc-tutkimus | g/l | g/l | 528 | 148 | 100% | name+unit+values | 0 | [116, 128, 132, 135, 138, 142, 145, 148, 155] | AF[117,155] AM[134,167] | N[398];L[107];H[23] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 5352 | b-hemoglobiini,vieritutkimus |  |  | 510 | 355 | 87% | name+values | 0.2 | [97, 108, 117, 124, 129, 134, 141, 147, 155] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 5353 | b-hemoglobiini-a1c | mmol/mol | mmol/mol | 112723 | 69273 | 100% | name+unit+values | 0 | [33, 35, 37, 38, 39, 41, 44, 48, 57] | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[44084];A[24562];H[14561] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5354 | b-hemoglobiinipikahoitoyksiköt | g/l | g/l | 682 | 467 | 100% | name+unit+values | 0 | [92, 102, 110, 119, 125, 131, 137, 143, 153] |  | A[51];L[276];H[36] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 5355 | b-hhb | % | % | 580 | 265 | 93% | name+unit+values | 0 | [0.4, 0.8, 1.3, 1.9, 2.5, 3.4, 4.5, 6.2, 9.3] |  |  |  |  | Hemoglobiini, ihmisen (kvant) | Blood |  | Deoxyhemoglobin/Hemoglobin.total in Blood |
-| 5356 | e-hemoglobiini(massa) | pg | pg | 115376 | 16506 | 100% | name+unit+values | 0 | [28, 29, 30, 30, 31, 31, 31, 32, 33] | AF[27,33] AM[27,33] MF[27,33] | N[4064];A[17259] |  |  |  | Erythrocyte |  | MCH [Entitic mass] |
-| 5357 | e-hemoglobiini(massakonsentraatio) | g/l | g/l | 45365 | 7875 | 100% | name+unit+values | 0 | [314, 320, 324, 327, 329, 332, 335, 339, 344] | AF[320,355] AM[320,355] | N[3478];A[9422] |  |  |  | Erythrocyte |  | MCHC [Mass/volume] |
-| 5358 | e-hemoglobiini,keskimassa | pg | pg | 108774 | 45272 | 100% | name+unit+values | 0 | [28, 29, 29, 30, 30, 31, 31, 32, 33] | AF[27,33] AM[27,33] MF[25,33] MM[25,33] | N[98106];A[3635];L[3433];H[3303] |  |  |  | Erythrocyte |  | MCH [Entitic mass] |
-| 5359 | e-hemoglobiini,keskimassa,poc-tutkimus | pg | pg | 583 | 151 | 100% | name+unit+values | 0 | [28.1, 29, 29.6, 30, 30.5, 30.9, 31.4, 31.9, 32.4] | AF[27,33] AM[27,33] | N[536];L[27];H[20] |  |  |  | Erythrocyte |  | MCH [Entitic mass] |
-| 5360 | e-hemoglobiini,keskimassakonsentraatio | g/l | g/l | 162880 | 39427 | 100% | name+unit+values | 0 | [314, 320, 324, 327, 330, 332, 335, 339, 343] | AF[320,355] AM[320,355] MF[315,355] MM[320,355] | N[80653];A[15532];L[9401];H[138] |  |  |  | Erythrocyte |  | MCHC [Mass/volume] |
-| 5361 | e-hemoglobiini,keskimassakonsentraatiopoc-tutkimus | g/l | g/l | 583 | 151 | 100% | name+unit+values | 0 | [318, 323, 325, 328, 331, 333, 337, 340, 344] | AF[320,355] AM[320,355] | N[510] |  |  |  | Erythrocyte |  | MCHC [Mass/volume] |
-| 5362 | e-mch | fl | fl | 772 | 636 | 0% | name+unit+values | 0 | [29, 29, 30, 30, 30, 31, 31, 32, 32] |  | N[749] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  | MCH [Entitic mass] |
-| 5363 | e-mch | pg | pg | 11775191 | 477026 | 99% | name+unit+values | 0.02 | [28, 29, 29, 30, 30, 31, 31, 32, 33] | AF[27,33] AM[27,33] MF[25,33] MM[25,33] | N[2896991];A[965546];L[240610];H[302934] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  | MCH [Entitic mass] |
-| 5364 | e-mch | pg/cell | pg/cell | 21295 | 2115 | 0% | name+unit+values | 0 | [27.4, 28.6, 29.2, 29.8, 30.2, 30.7, 31, 31.7, 32.4] | AF[27,33] | N[18633];A[2662] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  | MCH [Entitic mass] |
-| 5365 | e-mch |  |  | 97379 | 44253 | 1% | name | 100 |  | AF[27,33] AM[27,33] MF[27,33] MM[27,33] | N[2904];A[7637];L[223];H[25] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  | MCH [Entitic mass] |
-| 5366 | e-mchc | g/l | g/l | 7596794 | 376152 | 99% | name+unit+values | 0 | [314, 320, 324, 328, 331, 333, 337, 340, 346] | AF[320,355] AM[320,355] MF[310,370] MM[310,370] | N[1948676];A[705820];L[636276];LL[5779];H[48937];HH[190] |  | E -Hemoglobiini, keskimassakonsentraatio |  | Erythrocyte |  | MCHC [Mass/volume] |
-| 5367 | e-mchc |  |  | 69271 | 26156 | 1% | name | 100 |  | AF[320,355] AM[320,355] MF[320,355] MM[320,355] | N[2316];A[7164];L[311] | NEG <1%, ABOVE <1% | E -Hemoglobiini, keskimassakonsentraatio |  | Erythrocyte |  | MCHC [Mass/volume] |
-| 5368 | f-hb-o |  |  | 2083 | 1054 | 100% | name | 100 |  |  | N[263];A[188] | POS 25%, NEG 68%, BELOW <1% | F -Hemoglobiini (kval) |  | Feces | Qualitative test (also semi-quantitative) | Hemoglobin.gastrointestinal [Presence] in Stool |
-| 5369 | f-hemoglobiini,ihmisen(kval) |  |  | 667 | 521 | 100% | name | 100 |  |  | N[86];A[49] | POS 23%, NEG 73% |  |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool by Immunoassay |
-| 5370 | f-hemoglobiini,ihmisen(kvant) |  |  | 3089 | 2164 | 100% | name | 100 |  |  | N[47] | NEG 3%, ABOVE 8%, BELOW 65% |  |  | Feces |  | Hemoglobin.gastrointestinal in Stool by Immunoassay |
-| 5371 | f-hemoglobiini,uloste(kvant) |  |  | 760 | 364 | 100% | name | 100 |  |  |  | BELOW 53% |  |  | Feces |  | Hemoglobin.gastrointestinal in Stool |
-| 5372 | f-hhb |  |  | 9523 | 6762 | 96% | name | 100 |  | AF[,15] AM[,15] | N[501] | NEG 5%, ABOVE 4%, BELOW 79% | F -Hemoglobiini, ihmisen (kvant) |  | Feces |  | Hemoglobin.gastrointestinal [Mass/mass] in Stool by Immunoassay |
-| 5373 | f-hhb-o |  |  | 52417 | 22026 | 100% | name | 100 |  |  | N[9209];A[4224] | POS 25%, NEG 70%, BELOW <1% | F -Hemoglobiini, ihmisen (kval) |  | Feces | Qualitative test (also semi-quantitative) | Hemoglobin.gastrointestinal [Presence] in Stool by Immunoassay |
-| 5374 | f-hhbseul |  |  | 19209 | 19182 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% | F-Hemoglobiini, ihmisen, seulontatutkimus |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool by Immunoassay |
-| 5375 | hba1c |  |  | 2372 | 935 | 100% | name | 100 |  |  |  |  |  | Hemoglobiini-A1c |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
-| 5376 | hemoglobiini(totaali),kapill | g/l | g/l | 3888 | 1545 | 95% | name+unit+values | 0 | [95, 104, 112, 120, 127, 133, 141, 149, 159] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Capillary blood |
-| 5377 | hemoglobiini(totaali),kapillaariveri | g/l | g/l | 3565 | 1566 | 92% | name+unit+values | 0 | [99, 108, 116, 123, 129, 136, 142, 150, 160] |  | N[21] |  |  |  |  |  | Hemoglobin [Mass/volume] in Capillary blood |
-| 5378 | hemoglobiini(totaali),koneveri | g/l | g/l | 503 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 5379 | hemoglobiini(totaali),laskimoveri | g/l | g/l | 7650 | 3840 | 95% | name+unit+values | 0 | [97, 108, 116, 123, 129, 135, 140, 146, 155] | AF[117,155] AM[134,167] | N[93];A[3549];L[35];H[7] |  |  |  |  |  | Hemoglobin [Mass/volume] in Venous blood |
-| 5380 | hemoglobiini(totaali),valtim | g/l | g/l | 750 | 303 | 88% | name+unit+values | 0 | [87, 92, 99, 106, 112, 121, 131, 143, 154] | AF[117,155] AM[134,167] | N[228];A[433] |  |  |  |  |  | Hemoglobin [Mass/volume] in Arterial blood |
-| 5381 | hemoglobiini(totaali),valtimoveri | g/l | g/l | 1379 | 690 | 92% | name+unit+values | 0 | [89, 99, 108, 115, 123, 129, 135, 142, 153] | AF[117,155] AM[134,167] | N[82];A[438];L[346];H[34] |  |  |  |  |  | Hemoglobin [Mass/volume] in Arterial blood |
-| 5382 | hemoglobiini,hiilimonoksidi,veri | % | % | 7839 | 3951 | 95% | name+unit+values | 0.01 | [0.8, 1, 1.1, 1.1, 1.2, 1.3, 1.5, 1.6, 2] | AF[,2.3] AM[,2.3] MF[,2.3] MM[,2.3] | N[221];A[547];H[26] |  |  |  |  |  | Carboxyhemoglobin/Hemoglobin.total in Blood |
-| 5383 | hemoglobiini,keskimassa | pg | pg | 1360 | 1054 | 100% | name+unit+values | 0 | [28, 29, 30, 30, 30, 31, 31, 32, 32] | AF[27,33] | N[1278];A[82] |  |  |  |  |  | MCH [Entitic mass] |
-| 5384 | hemoglobiini,pikatesti | g/l | g/l | 530 | 298 | 100% | name+unit+values | 0 | [114, 123, 129, 133, 137, 141, 145, 150, 158] |  | A[164] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 5385 | hemoglobiini,verestä,vieritesti | g/l | g/l | 828 | 621 | 100% | name+unit+values | 0 | [90, 101, 111, 119, 125, 130, 137, 143, 152] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 5386 | hemoglobiini-a1c | mmol/mol | mmol/mol | 535 | 472 | 60% | name+unit+values | 0 | [33, 35, 36, 37, 38, 40, 41, 44, 49] | AF[20,42] AM[20,42] | N[395];A[140] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5387 | hemoglobiini-a1c,glykoitunut(6128b-hba1c) | mmol/mol | mmol/mol | 754 | 522 | 100% | name+unit+values | 0 | [34, 36, 37, 38, 39, 40, 42, 44, 48] | AF[20,42] AM[20,42] | N[560];A[194] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5388 | hemoglobiini-a1c,glykoitunut(b-hba1c) | mmol/mol | mmol/mol | 1452 | 796 | 98% | name+unit+values | 0 | [33, 35, 36, 37, 38, 39, 41, 44, 50] | AM[20,42] | N[1109];A[343] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5389 | hemoglobiini-a1c,verestä | mmol/mol | mmol/mol | 1766 | 1278 | 99% | name+unit+values | 0 | [33, 35, 36, 38, 39, 42, 45, 50, 58] | AF[20,42] AM[20,42] | A[658] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 5390 | u-hb-o | form | estimate | 3871 | 2713 | 1% | name+unit+values | 0 | [1, 1, 1, 1, 1, 2, 2, 2, 3] |  | N[88];A[606] | POS 81% | U -Hemoglobiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Hemoglobin [Presence] in Urine |
-| 5391 | u-hb-o |  |  | 380771 | 99995 | 99% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[116476];A[55154] | POS 28%, NEG 70% | U -Hemoglobiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Hemoglobin [Presence] in Urine |
-| 5392 | u-hemoglobiini(kval) |  |  | 17664 | 9015 | 100% | name+values | 98.14 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[1438];A[5164] | POS 32%, NEG 66% |  |  | Urine |  | Hemoglobin [Presence] in Urine |
-| 5393 | vb-hb-co | % | % | 66974 | 21473 | 99% | name+unit+values | 0 | [0.3, 0.6, 0.8, 0.9, 1.1, 1.2, 1.4, 1.7, 2.2] | AF[0.4,2] AM[0.4,2] MF[0.4,2] MM[0.4,2] | N[26299];A[198];L[6813];H[2469] |  |  | Hemoglobiini, hiilimonoksidi | Venous blood |  | Carboxyhemoglobin/Hemoglobin.total in Venous blood |
-| 5394 | vb-hb-vt | g/l | g/l | 789 | 483 | 62% | name+unit+values | 0 | [111, 125, 132, 138, 143, 147, 152, 159, 166] |  | A[289] |  |  | Hemoglobiini, vieritutkimus | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
-| 5395 | vb-hemoglobiini,hiilimonoksidi | % | % | 1362 | 561 | 98% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1, 1.1, 1.2, 1.4, 1.6, 2.2] |  |  |  |  |  | Venous blood |  | Carboxyhemoglobin/Hemoglobin.total in Venous blood |
-| 5396 | vb-hiilimonoksidi-hb | % | % | 16516 | 5878 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1, 1.1, 1.3, 1.4, 1.6, 2] | AF[0,3] AM[0,3] MF[0,3] MM[0,3] | N[10410];A[436] |  |  |  | Venous blood |  | Carboxyhemoglobin/Hemoglobin.total in Venous blood |
-| 5397 | vb-kokonaishemoglobiini,verikaasuanalysaattorista | g/l | g/l | 18294 | 6575 | 100% | name+unit+values | 0 | [95, 106, 115, 122, 129, 135, 141, 148, 157] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | N[5323];A[6483];L[2207];H[439] |  |  |  | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
+| 5598 | -matolm |  |  | 166 | 136 | 100% | name | 100 |  |  | N[28];A[8] | NEG 14% | -Mato, lajimääritys |  |  |  | Helminth identified in Specimen |
+| 5599 | -sienlm |  |  | 200 | 162 | 100% | name | 100 |  |  | N[37] |  | -Sieni, lajimääritys |  |  |  | Fungus identified in Specimen |
+| 5600 | ab-be | mmol/l | mmol/l | 412646 | 49343 | 98% | name+unit+values | 0 | [-5.1, -2.9, -1.6, -0.6, 0.4, 1.3, 2.4, 3.7, 5.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[135778];A[76456];L[52005];LL[8];H[78847];HH[137] |  | aBE-emäsylimäärä |  | Arterial blood |  | Base excess [Moles/volume] in Arterial blood |
+| 5601 | ab-be |  |  | 6985 | 2241 | 2% | name | 100 |  | AF[-2.5,2.5] AM[-2.5,2.5] | N[49];A[3389] |  | aBE-emäsylimäärä |  | Arterial blood |  | Base excess in Arterial blood |
+| 5602 | ab-emäsylimäärä | mmol/l | mmol/l | 19174 | 6270 | 100% | name+unit+values | 0 | [-5.9, -3.3, -1.9, -0.8, 0.3, 1.3, 2.4, 4, 6.6] | AF[-2.5,2.5] AM[-2.5,2.5] | N[3429];A[7360];L[1462];H[1701] |  |  |  | Arterial blood |  | Base excess [Moles/volume] in Arterial blood |
+| 5603 | baktlm |  |  | 897 | 357 | 100% | name | 100 |  |  |  |  |  | -Bakteeri, aerobinen lajimääritys |  |  | Bacteria identified in Specimen by Aerobe culture |
+| 5604 | basofiilienabs.määrä | e9/l | e9/l | 178 | 80 | 100% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.05, 0.06] |  | N[178] |  |  |  |  |  | Basophils [#/volume] in Blood |
+| 5605 | cb-be | mmol/l | mmol/l | 101016 | 25864 | 99% | name+unit+values | 0 | [-4.8, -2.7, -1.3, -0.3, 0.6, 1.5, 2.6, 4, 6.5] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[3342];A[45865];L[1783];H[2997] |  | cBE-emäsylimäärä |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
+| 5606 | cb-be |  |  | 1262 | 1032 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MF[-2.5,2.5] MM[-2.5,2.5] | N[12];A[74] |  | cBE-emäsylimäärä |  | Capillary blood |  | Base excess in Capillary blood |
+| 5607 | cb-emäsylimäärä | mmol/l | mmol/l | 15666 | 6549 | 95% | name+unit+values | 0 | [-5, -2.4, -1, 0, 0.8, 1.6, 2.7, 4.2, 6.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] | N[7482];A[7760];H[152] |  |  |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
+| 5608 | cb-emäsylimäärä |  |  | 749 | 436 | 5% | name+values | 12.82 | [-7.3, -5.4, -3.8, -3, -2.3, -1.7, -1.2, -0.7, -0.2] | AF[-2.5,2.5] AM[-2.5,2.5] | N[91];A[325] |  |  |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
+| 5609 | cb-inr,pikamääritys |  |  | 201 | 198 | 100% | name+values | 0.5 | [1, 1, 1, 1, 1, 1.1, 1.1, 1.1, 1.2] |  | N[181];A[20] |  |  |  | Capillary blood |  | INR in Capillary blood |
+| 5610 | crp-pikamääritys | mg/l | mg/l | 670 | 289 | 86% | name+unit+values | 0 | [2, 6, 10, 17, 27, 40, 54, 80, 107] | AF[0,8] AM[0,8] | N[185];H[485] |  |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 5611 | crp-pikamääritys |  |  | 106 | 95 | 14% | name | 100 |  | AF[0,8] AM[0,8] | N[87];H[19] | ABOVE 16%, BELOW 84% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 5612 | e-abo-jarh-veriryhmämääritys |  |  | 294 | 253 | 100% | name | 100 |  |  | N[252] |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
+| 5613 | e-abo-jarh-veriryhmämääritys,neuvolanäyte |  |  | 273 | 219 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
+| 5614 | emäsylimäärä,kapillaariveri | mmol/l | mmol/l | 7701 | 2922 | 97% | name+unit+values | 0 | [-6.4, -4, -2.2, -0.9, 0.2, 1.5, 2.9, 4.8, 7.8] | AF[3,3] AM[3,3] MF[-3,3] MM[-3,3] | N[2076];A[1660];L[1106];H[1684] |  |  |  |  |  | Base excess [Moles/volume] in Capillary blood |
+| 5615 | emäsylimäärä,kapillaariveri |  |  | 263 | 235 | 3% | name | 100 |  | AF[-3,3] AM[-3,3] |  |  |  |  |  |  | Base excess in Capillary blood |
+| 5616 | emäsylimäärä,koneveri | mmol/l | mmol/l | 221 | 31 | 44% | name+unit | 0 |  |  |  |  |  |  |  |  | Base excess [Moles/volume] in Blood |
+| 5617 | emäsylimäärä,koneveri |  |  | 285 | 26 | 56% | name | 1.05 |  |  |  |  |  |  |  |  | Base excess in Blood |
+| 5618 | emäsylimäärä,laskimoveri | mmol/l | mmol/l | 5321 | 3216 | 63% | name+unit+values | 0 | [0.5, 1.2, 1.7, 2.3, 2.9, 3.5, 4.2, 5.3, 6.9] | AF[-3,3] AM[-3,3] MM[3,3] | N[121];A[2600];L[21];H[45] |  |  |  |  |  | Base excess [Moles/volume] in Venous blood |
+| 5619 | emäsylimäärä,laskimoveri |  |  | 3118 | 1613 | 37% | name+values | 13.44 | [-8, -5.5, -4.1, -3.2, -2.5, -1.8, -1.2, -0.8, -0.4] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[1130] |  |  |  |  |  | Base excess [Moles/volume] in Venous blood |
+| 5620 | emäsylimäärä,valtimoveri | mmol/l | mmol/l | 1740 | 766 | 74% | name+unit+values | 0 | [-1.9, 0, 0.9, 1.7, 2.4, 3.4, 4.4, 6, 8.2] | AF[3,3] AM[3,3] | N[232];A[854];L[38];H[308] |  |  |  |  |  | Base excess [Moles/volume] in Arterial blood |
+| 5621 | emäsylimäärä,valtimoveri |  |  | 606 | 408 | 26% | name+values | 29.54 | [-10.5, -6.5, -4.6, -3.6, -2.8, -2.2, -1.7, -1.1, -0.6] | AF[-3,3] AM[-3,3] | A[194] |  |  |  |  |  | Base excess [Moles/volume] in Arterial blood |
+| 5622 | fp-rf |  |  | 130 | 119 | 79% | name | 95.38 |  |  | A[6] | BELOW 95% |  | Reumafaktori, määritys | Fasting plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma --fasting |
+| 5623 | fs-reumafaktori |  |  | 228 | 215 | 83% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma --fasting |
+| 5624 | fs-rf | iu/ml | iu/ml | 1088 | 966 | 21% | name+unit+values | 0 | [7, 9, 10, 12, 15, 18, 25.2, 41, 107.9] | AF[0,14] AM[,14] | A[527];H[41] |  |  | Reumafaktori, määritys | Fasting serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma --fasting |
+| 5625 | fs-rf |  |  | 3875 | 3364 | 77% | name+values | 91.02 | [6, 7, 8, 9, 9, 10, 12, 17, 29] | AF[,14] AM[,14] MF[,14] MM[,14] | A[88] | BELOW 90% |  | Reumafaktori, määritys | Fasting serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma --fasting |
+| 5626 | lymfosyyttienabsol.määrä | e9/l | e9/l | 178 | 80 | 100% | name+unit+values | 0 | [0.86, 1.1, 1.33, 1.48, 1.73, 1.93, 2.11, 2.38, 2.93] |  | N[178] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
+| 5627 | monosyyttienabs.määrä | e9/l | e9/l | 178 | 80 | 100% | name+unit+values | 0 | [0.42, 0.48, 0.53, 0.59, 0.64, 0.69, 0.78, 0.89, 1.02] |  | N[178] |  |  |  |  |  | Monocytes [#/volume] in Blood |
+| 5628 | p-inr(pikamittari) |  |  | 481 | 69 | 100% | name+values | 0.42 | [1.7, 1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 3, 3.3] |  |  |  |  |  | Plasma |  | INR in Plasma |
+| 5629 | p-reumafaktori | iu/ml | iu/ml | 1616 | 1459 | 29% | name+unit+values | 0 | [5, 6, 8, 10, 10.8, 12.1, 15, 22, 47.4] | AF[0,14] AM[0,14] | N[853];A[385];H[128] |  |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5630 | p-reumafaktori |  |  | 3823 | 3355 | 69% | name | 99.48 |  | AF[0,14] AM[0,14] | N[3206];H[7] | BELOW 76% |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5631 | p-reumafaktori,määritys | iu/ml | iu/ml | 696 | 641 | 28% | name+unit+values | 0 | [6, 10, 11, 12, 13, 14, 16, 23, 50] | AF[0,15] AM[0,15] | N[307];A[228];H[7] |  |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5632 | p-reumafaktori,määritys |  |  | 1763 | 1613 | 72% | name | 96.65 |  | AF[0,14] AM[0,14] | N[1397];A[33] | BELOW 85% |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5633 | p-reumafaktori,rf | iu/ml | iu/ml | 441 | 367 | 42% | name+unit+values | 0 | [10.3, 10.9, 11.6, 12.6, 14.5, 17.3, 24.7, 38.7, 85.8] | AF[0,14] AM[0,14] | H[231] |  |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5634 | p-reumafaktori,rf |  |  | 615 | 555 | 58% | name | 100 |  | AF[0,14] AM[0,14] |  |  |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5635 | p-rf | iu/ml | iu/ml | 18603 | 15479 | 31% | name+unit+values | 4.26 | [6, 8, 10, 11.2, 13.4, 17, 24, 43, 99] | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[3500];A[5095];H[3276] |  | P -Reumafaktori, määritys |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5636 | p-rf | u/ml | u/ml | 823 | 727 | 1% | name+unit+values | 0 | [10, 11, 13, 15, 20, 27, 42, 75, 145] | AF[,14] AM[,14] | N[42];A[513] |  | P -Reumafaktori, määritys |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5637 | p-rf |  |  | 40266 | 33643 | 67% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[9928];A[46];H[22] | ABOVE <1%, BELOW 99% | P -Reumafaktori, määritys |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5638 | pf-rf | iu/ml | iu/ml | 127 | 117 | 37% | name+unit+values | 19.69 | [0, 0, 3, 5, 7, 9, 16, 27, 57] |  | A[18] |  |  | Reumafaktori, määritys | Pleural fluid |  | Rheumatoid factor [Units/volume] in Pleural fluid |
+| 5639 | pf-rf |  |  | 218 | 210 | 63% | name | 100 |  |  |  | BELOW 37% |  | Reumafaktori, määritys | Pleural fluid |  | Rheumatoid factor [Units/volume] in Pleural fluid |
+| 5640 | raskauksienmäärä,g |  |  | 8015 | 4395 | 100% | name+values | 0.05 | [1, 1, 1, 2, 2, 2, 3, 3, 4] |  |  |  |  |  |  |  | [#] Pregnancies |
+| 5641 | reumafaktori | iu/ml | iu/ml | 126 | 113 | 22% | name+unit+values | 0 | [11, 13, 14, 17, 21, 27, 37, 57, 104] |  | A[87] |  |  |  |  |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5642 | reumafaktori |  |  | 451 | 433 | 78% | name | 100 |  | AF[0,] AM[0,] | N[34] | BELOW 97% |  |  |  |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5643 | reumafaktori,määritys,seerumista | kiu/l | kiu/l | 148 | 140 | 52% | name+unit+values | 0 | [4, 5, 5, 6, 7, 9, 13, 20, 42] |  | A[33];H[10] |  |  |  |  |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5644 | reumafaktori,määritys,seerumista |  |  | 134 | 127 | 48% | name | 100 |  |  |  |  |  |  |  |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5645 | s-adalimumabipitoisuusmääritys | mg/l | mg/l | 126 | 74 | 100% | name+unit+values | 0 | [5.3, 7.4, 8.9, 9.8, 11.2, 12.3, 13.5, 15.1, 17.3] |  |  |  |  |  | Serum |  | Adalimumab [Mass/volume] in Serum or Plasma |
+| 5646 | s-adalimumabivasta-ainemääritys |  |  | 119 | 75 | 84% | name | 100 |  |  | N[38] |  |  |  | Serum |  | Adalimumab Ab in Serum or Plasma |
+| 5647 | s-reumafaktori,määritys | kiu/l | kiu/l | 249 | 236 | 39% | name+unit+values | 0 | [4, 5, 5, 6, 7, 8, 9, 16, 41] |  | N[10];A[56] |  |  |  | Serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5648 | s-reumafaktori,määritys |  |  | 352 | 343 | 56% | name | 100 |  | AF[0,14] AM[0,14] | N[104] | BELOW 82% |  |  | Serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5649 | s-rf | iu/ml | iu/ml | 12892 | 11581 | 28% | name+unit+values | 0 | [7, 8.8, 9.6, 10.3, 11, 12, 14, 21, 52.8] | AF[0,14] AM[0,14] MF[0,14] MM[,14] | N[2060];A[1259];H[2112] |  | S -Reumafaktori, määritys |  | Serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5650 | s-rf | kiu/l | kiu/l | 6015 | 5299 | 13% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 12, 16, 34] | AF[,14] AM[,14] MF[,14] | N[724];A[1076];H[243] |  | S -Reumafaktori, määritys |  | Serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5651 | s-rf | u/ml | u/ml | 275 | 261 | 1% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 15.8, 36] | AF[0,14] | N[26];A[47] |  | S -Reumafaktori, määritys |  | Serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5652 | s-rf |  |  | 26737 | 23619 | 58% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[8175];A[61] | ABOVE <1%, BELOW 95% | S -Reumafaktori, määritys |  | Serum |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5653 | synnytystenmäärä,p |  |  | 6910 | 4104 | 100% | name+values | 0.06 | [0, 0, 0, 0, 1, 1, 1, 1, 2] |  |  |  |  |  |  |  | [#] Parity |
+| 5654 | u-baktlm |  |  | 1437 | 559 | 100% | name | 100 |  |  |  |  |  | -Bakteeri, aerobinen lajimääritys | Urine |  | Bacteria identified in Urine by Aerobe culture |
+| 5655 | vb-be | mmol/l | mmol/l | 181353 | 41795 | 99% | name+unit+values | 0 | [-5.1, -2.9, -1.5, -0.4, 0.5, 1.4, 2.3, 3.4, 5.2] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[33676];A[48058];L[16113];LL[58];H[24022];HH[153] |  | vBE-emäsylimäärä |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
+| 5656 | vb-be |  |  | 1969 | 1417 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] | N[123];A[292] |  | vBE-emäsylimäärä |  | Venous blood |  | Base excess in Venous blood |
+| 5657 | vb-emäsylimäärä | mmol/l | mmol/l | 23825 | 8817 | 99% | name+unit+values | 0 | [-4.8, -2.3, -0.8, 0.3, 1.2, 2.1, 3, 4.1, 6] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] MM[-2.5,2.5] | N[5911];A[8611];L[1169];H[2404] |  |  |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
+| 5658 | vb-emäsylimäärä |  |  | 120 | 98 | 1% | name | 100 |  | AF[-2.5,2.5] AM[-2.5,2.5] | N[29] |  |  |  | Venous blood |  | Base excess in Venous blood |
+| 5659 | zb-emäsylimäärä | mmol/l | mmol/l | 230 | 90 | 46% | name+unit+values | 0 | [0.1, 0.5, 0.9, 1.2, 1.6, 2.3, 3.2, 4.3, 6.2] |  | N[40];A[68];H[27] |  |  |  | Central blood |  | Base excess [Moles/volume] in Central venous blood |
+| 5660 | zb-emäsylimäärä |  |  | 270 | 120 | 54% | name+values | 0.37 | [-5.5, -4.4, -3.6, -3, -2.6, -2.2, -1.6, -1.2, -0.6] |  | N[46];A[88];L[49] |  |  |  | Central blood |  | Base excess [Moles/volume] in Central venous blood |
 

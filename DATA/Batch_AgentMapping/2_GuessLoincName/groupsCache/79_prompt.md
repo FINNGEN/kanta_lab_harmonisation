@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,38 +158,58 @@ Here is group 79 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3656 | -chl.trach.janeisser.gonorrh,nukl.hapon(kval) |  |  | 909 | 402 | 100% | name | 100 |  |  | N[97] |  |  |  |  |  |
-| 3657 | -chlamydiatrachomatis,nukleiinihaponosoitus |  |  | 1714 | 1140 | 100% | name | 100 |  |  | N[8];A[27] | POS 2%, NEG 94% |  |  |  |  |
-| 3658 | -chlamydiatrachomatis,nukleiinihappo(kval) |  |  | 5049 | 3101 | 100% | name | 100 |  |  | N[12];A[56] | POS 2%, NEG 64% |  |  |  |  |
-| 3659 | -chlamydiatrachomatis,nukleiinihappokotona |  |  | 4816 | 2703 | 100% | name | 100 |  |  | N[4635];A[181] | POS 4%, NEG 96% |  |  |  |  |
-| 3660 | -chlamydiatrachomatis,osoittaminennukleiinihap |  |  | 1881 | 964 | 100% | name | 100 |  |  | A[44] | POS 2%, NEG 97% |  |  |  |  |
-| 3661 | -chlamydiatrachomatisjaneisseriagonorrhoea, |  |  | 991 | 462 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3662 | -chlamydiatrachomatisjaneisseriagonorrhoeae,n |  |  | 1109 | 564 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3663 | -chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 4049 | 2514 | 100% | name | 100 |  |  |  | NEG 9% |  |  |  |  |
-| 3664 | -chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappokotona(kval) |  |  | 6639 | 3643 | 100% | name | 100 |  |  | N[6639] |  |  |  |  |  |
-| 3665 | -chtrnho |  |  | 102786 | 43337 | 100% | name | 100 |  |  | N[27361];A[1489] | POS 2%, NEG 90% | -Chlamydia trachomatis, nukleiinihappo (kval) |  |  |  |
-| 3666 | -ctgcnho |  |  | 78058 | 34276 | 100% | name | 100 |  |  | N[20889];A[135] | NEG <1% | -Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) |  |  |  |
-| 3667 | ..-chlamydiatrachomatis,nukl.haponos.(kval) |  |  | 606 | 321 | 100% | name | 100 |  |  | A[24] | POS 4%, NEG 93% |  |  |  |  |
-| 3668 | chlamydiatrachom.janeissgono(kval) |  |  | 2428 | 964 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3669 | chlamydiatrachomatis,nhosoitus |  |  | 687 | 489 | 100% | name | 100 |  |  | A[7] | NEG 36% |  |  |  |  |
-| 3670 | chlamydiatrachomatis,nukleiinihappo(kval) |  |  | 1941 | 1391 | 100% | name | 100 |  |  | N[113];A[38] | POS 3%, NEG 96% |  |  |  |  |
-| 3671 | chlamydiatrachomatisjaneisseriagonorrhoeae,nho,limakalvoilta |  |  | 694 | 487 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3672 | chlamydiatrachomatisjaneisseriagonorrhoeae,nho,virtsasta |  |  | 1103 | 721 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3673 | chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 3155 | 1566 | 100% | name | 100 |  |  | N[16] | NEG 55% |  |  |  |  |
-| 3674 | chtrnho |  |  | 3627 | 2544 | 100% | name | 100 |  |  | A[64] | POS 3%, NEG 94% |  | Chlamydia trachomatis, nukleiinihappo (kval); -Chlamydia trachomatis, nukleiinihappo (kval) |  |  |
-| 3675 | ctgcnho |  |  | 3180 | 2167 | 100% | name | 100 |  |  |  |  |  | -Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval); Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) |  |  |
-| 3676 | klamydia,tippuri.chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 1086 | 534 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3677 | s-chtrabg | u/ml | u/ml | 795 | 761 | 36% | name+unit+values | 0.13 | [0.1, 0.1, 0.1, 0.1, 0.1, 5.2, 7, 11.2, 24.6] | AF[,18] AM[,18] | N[170];H[110] |  | S -Chlamydia trachomatis, IgG-vasta-aineet |  | Serum |  |
-| 3678 | s-chtrabg |  |  | 1355 | 1288 | 61% | name | 96.61 |  | AF[0,22] AM[0,1] | N[114];A[6];H[20] | NEG 4%, ABOVE <1%, BELOW 89% | S -Chlamydia trachomatis, IgG-vasta-aineet |  | Serum |  |
-| 3679 | s-chtrabm |  |  | 690 | 645 | 100% | name | 100 |  |  | N[47] | BELOW 98% | S -Chlamydia trachomatis, IgM-vasta-aineet |  | Serum |  |
-| 3680 | u-chlam.trachomatisjaneisseriagonorr,nukleiinihappo(kval) |  |  | 1116 | 862 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 3681 | u-chlamydiatrachomatis,nho(kval) |  |  | 1103 | 721 | 100% | name | 100 |  |  | A[32] | POS 3%, NEG 97% |  |  | Urine |  |
-| 3682 | u-chlamydiatrachomatis,nukleiinihappo |  |  | 1653 | 983 | 100% | name | 100 |  |  |  | POS 2%, NEG 96% |  |  | Urine |  |
-| 3683 | u-chlamydiatrachomatis,nukleiinihappo(kval) |  |  | 3571 | 2771 | 100% | name | 100 |  |  | N[902];A[51] | POS 2%, NEG 75% |  |  | Urine |  |
-| 3684 | u-chlamydiatrachomatis,nukleiinihappokotona(kval) |  |  | 1889 | 1166 | 100% | name | 100 |  |  | N[1822];A[67] | POS 4%, NEG 96% |  |  | Urine |  |
-| 3685 | u-chlamydiatrachomatis,virtsasta,osnukleiinihappo |  |  | 1117 | 863 | 100% | name | 100 |  |  | A[22] | POS 2%, NEG 93% |  |  | Urine |  |
-| 3686 | u-chlamydiatrachomatisjaneisseriagonorrhoeae, |  |  | 686 | 535 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 3687 | u-chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 2215 | 1699 | 100% | name | 100 |  |  | N[94] | NEG 17% |  |  | Urine |  |
-| 3688 | u-chtrnho |  |  | 159031 | 67952 | 100% | name | 100 |  |  | N[23580];A[2873];AA[15] | POS 3%, NEG 93% | U -Chlamydia trachomatis, nukleiinihappo (kval) |  | Urine |  |
-| 3689 | u-ctgcnho |  |  | 105374 | 50612 | 100% | name | 100 |  |  | N[21423];A[417] | NEG <1% | U -Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) |  | Urine |  |
+| 3497 | -pr+np | % | % | 1415 | 1060 | 100% | name+unit+values | 0 | [21, 31, 39, 44, 50, 56, 61, 67, 74] | AM[40,] | N[520];A[191];L[239] |  |  |  |  |  |
+| 3498 | b-erybla | e9/l | e9/l | 1256425 | 99802 | 99% | name+unit+values | 0.31 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[228338];A[31312];H[8345] |  |  |  | Blood |  |
+| 3499 | b-erybla |  |  | 16161 | 9888 | 1% | name | 100 |  | AF[,0.02] AM[,0.02] MF[,0.02] | N[1220];A[21] |  |  |  | Blood |  |
+| 3500 | b-erytbl | e9/l | e9/l | 1110 | 613 | 34% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] | N[1110] |  |  |  | Blood |  |
+| 3501 | b-erytbl | u/100l | u/100l | 1457 | 563 | 45% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 2, 3, 6] | AF[,0] AM[,0] MF[,0] | A[1067] |  |  |  | Blood |  |
+| 3502 | b-erytbl |  |  | 619 | 275 | 19% | name+values | 56.06 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[87] |  |  |  | Blood |  |
+| 3503 | b-erytp | e12/l | e12/l | 7635 | 4767 | 100% | name+unit+values | 0 | [4.07, 4.3, 4.4, 4.5, 4.67, 4.8, 4.9, 5, 5.29] | AF[3.85,5.2] AM[4.2,5.7] MF[3.85,5.2] MM[4.2,5.7] | N[1167];L[576];H[241] |  |  |  | Blood |  |
+| 3504 | b-ntprobnp | ng/l | ng/l | 898 | 449 | 67% | name+unit+values | 0 | [116, 197, 288, 454, 651, 980, 1592, 2401, 4419] | AF[,125] AM[,125] | A[798] |  |  |  | Blood |  |
+| 3505 | b-ntprobnp |  |  | 434 | 258 | 33% | name+values | 30.18 | [127, 184, 281, 410, 592, 865, 1467, 2558, 4192] | AF[,125] | A[314] | ABOVE 9%, BELOW 21% |  |  | Blood |  |
+| 3506 | du-prot. | mg | mg/24h | 1702 | 1075 | 83% | name+unit+values | 0 | [130, 172, 216, 289, 419, 600, 954, 1630, 3350] | AF[0,150] AM[0,150] | N[199];A[111];H[1366] |  |  |  | 24-hour urine |  |
+| 3507 | du-prot. |  |  | 339 | 241 | 17% | name | 100 |  |  | N[216] |  |  |  | 24-hour urine |  |
+| 3508 | e-erybla | e9/l | e9/l | 380 | 143 | 89% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Erythrocyte |  |
+| 3509 | e-erytbla | e9/l | e9/l | 20587 | 2926 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0.01] | AF[,0.02] AM[,0.02] | A[397] |  |  |  | Erythrocyte |  |
+| 3510 | e-erytbla |  |  | 730 | 492 | 3% | name | 100 |  | AF[,0.02] AM[,0.02] |  |  |  |  | Erythrocyte |  |
+| 3511 | li-eryt-1 |  |  | 221 | 207 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3512 | li-eryt-3 | e6/l | e6/l | 240 | 224 | 96% | name+unit+values | 0 | [0, 0, 0, 1, 1, 3, 8, 24, 131] |  | A[148] |  |  |  | Cerebrospinal fluid |  |
+| 3513 | p-ntprobnp | ng/l | ng/l | 1429 | 409 | 88% | name+unit+values | 0 | [162, 293, 451, 669, 946, 1310, 1878, 2747, 5293] | AF[0,300] AM[0,300] | N[295];A[1134] |  |  |  | Plasma |  |
+| 3514 | p-ntprobnp |  |  | 204 | 104 | 12% | name | 100 |  | AF[0,300] | N[85];A[119] | BELOW 40% |  |  | Plasma |  |
+| 3515 | p-pbnp-o | ng/l | ng/l | 223 | 165 | 86% | name+unit+values | 0 | [128, 233, 362, 716, 1077, 1724, 2546, 4639, 5969] |  | A[16];H[78] |  |  |  | Plasma | Qualitative test (also semi-quantitative) |
+| 3516 | p-prbnpvt | ng/l | ng/l | 110 | 94 | 66% | name+unit+values | 0 | [89, 156, 240, 391, 557, 1343, 2173, 2986, 5537] | AF[,125] AM[,125] | A[83] |  |  |  | Plasma |  |
+| 3517 | p-pro-bnp | ng/l | ng/l | 715 | 262 | 96% | name+unit+values | 0 | [75, 158, 322, 557, 868, 1328, 1866, 2519, 4730] | AF[0,738] AM[0,486] | N[283];A[432] |  |  |  | Plasma |  |
+| 3518 | p-probnp(k | ng/l | ng/l | 199 | 145 | 96% | name+unit+values | 0 | [48, 110, 184, 299, 434, 592, 818, 1650, 2800] | AF[,285] AM[,486] | A[105] |  |  |  | Plasma |  |
+| 3519 | p-probnp(ksks) | ng/l | ng/l | 594 | 298 | 89% | name+unit+values | 0 | [97, 155, 233, 362, 540, 832, 1340, 2280, 3430] | AF[0,285] AM[0,486] | A[349] |  |  |  | Plasma |  |
+| 3520 | p-probnp(pika) | ng/l | ng/l | 103 | 61 | 87% | name+unit+values | 0 | [143, 302, 503, 748, 1080, 1523, 2349, 2912, 4372] | AF[0,352] AM[0,229] | N[18];H[85] |  |  |  | Plasma |  |
+| 3521 | p-probnpvt | ng/l | ng/l | 198 | 87 | 85% | name+unit+values | 0 | [110, 201, 320, 458, 733, 1106, 1750, 2468, 3728] | AF[0,125] AM[0,] | N[22];A[176] |  |  |  | Plasma |  |
+| 3522 | p-protc | % | % | 163 | 161 | 68% | name+unit+values | 0 | [88, 96, 104, 109, 114, 124, 128, 136, 153] | AF[73,126] AM[73,126] | A[30];H[23] |  |  |  | Plasma |  |
+| 3523 | p-vprobnp | ng/l | ng/l | 109 | 46 | 100% | name+unit | 0 |  |  | A[96] |  |  |  | Plasma |  |
+| 3524 | s-prltot | mu/l | mu/l | 252 | 228 | 93% | name+unit+values | 0 | [208, 263, 326, 385, 436, 512, 642, 795, 1273] | AF[102,496] AM[86,324] | A[123] |  |  |  | Serum |  |
+| 3525 | s-propgly |  |  | 376 | 248 | 100% | name | 100 |  |  | N[151] |  |  |  | Serum |  |
+| 3526 | s-prot+fr |  |  | 239 | 178 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3527 | s-protks | g/l | g/l | 215 | 158 | 100% | name+unit+values | 0 | [57, 61, 64, 65, 67, 68, 70, 72.7, 75.6] |  | A[53] |  |  |  | Serum |  |
+| 3528 | s-tr1tutk |  |  | 213 | 199 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3529 | u-ery |  |  | 3782 | 2080 | 100% | name+values | 97.65 | [1, 2, 2, 2, 2, 3, 3, 3, 3] |  |  | POS 41%, NEG 31% |  |  | Urine |  |
+| 3530 | u-eryt,tk |  |  | 127 | 117 | 100% | name+values | 37.01 | [0, 0, 1, 1, 2, 3, 3, 4, 4] | AF[,0] AM[,0] |  | POS 36%, NEG 11% |  |  | Urine |  |
+| 3531 | u-eryt-0 |  |  | 1007 | 437 | 100% | name | 98.71 |  |  | A[140] | POS 14%, NEG 85% |  |  | Urine |  |
+| 3532 | u-eryt-fk |  |  | 123 | 111 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3533 | u-eryt-hy |  |  | 2694 | 1408 | 100% | name | 100 |  |  | A[1349] | POS 50%, NEG 48% |  |  | Urine |  |
+| 3534 | u-eryt-ov |  |  | 813 | 548 | 100% | name | 97.54 |  |  |  | POS 43%, NEG 41% |  |  | Urine |  |
+| 3535 | u-eryt-pi |  |  | 421 | 272 | 100% | name+values | 66.98 | [1, 1, 2, 2, 2, 2, 3, 3, 3] |  |  | POS 38%, NEG 48% |  |  | Urine |  |
+| 3536 | u-eryt-pika |  |  | 247 | 185 | 100% | name | 74.49 |  |  |  | POS 32%, NEG 51% |  |  | Urine |  |
+| 3537 | u-eryt. |  |  | 320 | 290 | 97% | name+values | 1.25 | [2.6, 3.8, 4.4, 5.7, 7.3, 10.2, 13.2, 22.4, 76.8] |  |  |  |  |  | Urine |  |
+| 3538 | u-erytla | e6/l | e6/l | 2595 | 1462 | 97% | name+unit+values | 0.04 | [5, 6, 8, 9, 12, 15, 20, 31, 73] | AF[,20] AM[,20] | A[841] |  |  |  | Urine |  |
+| 3539 | u-erytstix |  |  | 1439 | 1006 | 100% | name+values | 73.8 | [1, 2, 2, 2, 3, 3, 3, 4, 25] |  |  | POS 44%, NEG 31% |  |  | Urine |  |
+| 3540 | u-prot,tk |  |  | 128 | 118 | 100% | name+values | 39.84 | [0, 0, 0, 1, 1, 1, 1, 1, 2] | AF[,0] AM[,0] |  | POS 34%, NEG 12% |  |  | Urine |  |
+| 3541 | u-prot,u-gluk |  |  | 134 | 23 | 100% | name | 100 |  |  |  | NEG 90% |  |  | Urine |  |
+| 3542 | u-prot-0 |  |  | 182 | 130 | 100% | name | 71.98 |  |  | N[167] | POS 10% |  |  | Urine |  |
+| 3543 | u-prot-de |  |  | 155 | 152 | 100% | name+values | 0 | [1101, 1185, 1256, 1322, 1375, 1443, 1551, 1652, 1812] |  |  |  |  |  | Urine |  |
+| 3544 | u-prot-hy |  |  | 2720 | 1412 | 100% | name | 100 |  |  | A[945] | POS 35%, NEG 65% |  |  | Urine |  |
+| 3545 | u-prot-o. |  |  | 25728 | 11456 | 100% | name | 99.96 |  |  | N[6955] | POS 22%, NEG 77% |  |  | Urine |  |
+| 3546 | u-prot-ou |  |  | 1081 | 562 | 100% | name | 100 |  |  | A[179] | NEG 83% |  |  | Urine |  |
+| 3547 | u-prot-ov |  |  | 799 | 546 | 100% | name | 98 |  |  |  | POS 32%, NEG 60% |  |  | Urine |  |
+| 3548 | u-prot-pi |  |  | 420 | 272 | 100% | name+values | 75.71 | [1, 1, 1, 1, 2, 2, 2, 2, 3] |  |  | POS 29%, NEG 64% |  |  | Urine |  |
+| 3549 | u-prot-pika |  |  | 247 | 185 | 100% | name | 77.33 |  |  |  | POS 28%, NEG 60% |  |  | Urine |  |
+| 3550 | u-protkre | mg/mmol | mg/mmol | 121 | 20 | 100% | name+unit | 0 |  |  |  |  |  |  | Urine |  |
 

@@ -1,0 +1,607 @@
+{
+  "rows": [
+    {
+      "row_id": 6303,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Cow milk IgA Ab candidate is present in the candidate list (only IgG, IgG4, and IgE concepts for cow milk, plus Casein IgA Ab in Units/volume), and the row unit is %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6304,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The row measures Cow milk IgG Ab in % (ratio/relative units), but the Cow milk IgG Ab candidates in the table are only in [Mass/volume] (mg/L) and [Units/volume] (10*3.[arb'U]/L), which do not match the % property",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6305,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs LongName '-Tuma, vasta-aineet' and TEST_NAME '-ana' ; [Titer] bcs pos_neg_p shows BELOW 43% (censored titer cutoffs) with 0% POS/NEG and Finnish ANA is routinely reported as a titer ; in Serum bcs no specimen stated in the code, assumed Serum as standard for ANA",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004616",
+          "reason": "Could be [Presence] if reported purely qualitatively without titer values"
+        },
+        {
+          "omop_concept_id": "3021587",
+          "reason": "Could be [Units/volume] if an ELISA/FEIA ANA assay was used"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in '-ana'"
+        }
+      ]
+    },
+    {
+      "row_id": 6306,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'-mikrobi-x,vasta-aineet' is a generic/placeholder code for unspecified microorganism antibodies, and no matching generic Microorganism Ab candidate exists in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6307,
+      "omop_concept_id": "42868647",
+      "omop_concept_name": "JC virus Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "JC virus Ab bcs analyte_meaning 'JC-virus, vasta-aineet' and TEST_NAME 'b-jcvab' ; [Presence] bcs pos_neg_p POS 18%, NEG 52% and test_outcome A[9] with no numeric values ; in Serum or Plasma bcs code has prefix 'b-' (Blood) but no JC virus Ab in Blood candidate exists and JCV serology is performed on separated serum/plasma ; by Immunoassay bcs only immunoassay candidate available for JCV Ab",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen prefix 'b-' indicates Blood whereas the candidate is Serum or Plasma, and method 'by Immunoassay' is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6308,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs TEST_NAME 'keliakiavasta-aineet' (plural celiac antibodies bundle) ; in Serum bcs no specimen stated in the code, assumed Serum as standard for celiac serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED 'Celiac disease screen' avoids assuming Serum when no specimen is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6309,
+      "omop_concept_id": "3965644",
+      "omop_concept_name": "Contactin-associated protein 2 Ab [Presence] in Cerebral spinal fluid by Immunofluorescence",
+      "reasoning": "Contactin-associated protein 2 Ab bcs LongName 'Li-CASPR2, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 93% ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid' ; by Immunofluorescence bcs no methodless CSF candidate exists and Immunofluorescence adds less than cell-binding assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175157",
+          "reason": "CASPR2 antibodies are commonly tested by Cell binding immunofluorescent assay, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6310,
+      "omop_concept_id": "3965906",
+      "omop_concept_name": "Leucine-rich glioma-inactivated protein 1 Ab [Presence] in Cerebral spinal fluid by Immunofluorescence",
+      "reasoning": "Leucine-rich glioma-inactivated protein 1 Ab bcs LongName 'Li-LGI1, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 91% ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid' ; by Immunofluorescence bcs no methodless CSF candidate exists and Immunofluorescence adds less than cell-binding assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175310",
+          "reason": "LGI1 antibodies are commonly tested by Cell binding immunofluorescent assay, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6311,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs LongName 'S -Tuma, vasta-aineet' and TEST_NAME 's-ana' ; [Titer] bcs UNIT 'titre', value_deciles 80 to 1280, and reference_ranges [0,320] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6312,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs LongName 'S -Tuma, vasta-aineet' and TEST_NAME 's-ana' ; [Titer] bcs reference_ranges [0,320] and pos_neg_p BELOW 67%, ABOVE <1% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6313,
+      "omop_concept_id": "3014455",
+      "omop_concept_name": "Brucella sp Ab [Titer] in Serum",
+      "reasoning": "Brucella sp Ab bcs LongName 'S -Brucella, vasta-aineet' (genus level) ; [Titer] bcs pos_neg_p BELOW 85% indicating numeric values censored below a lower limit ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035128",
+          "reason": "Brucella titer is often performed by Agglutination, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6314,
+      "omop_concept_id": "3964668",
+      "omop_concept_name": "Contactin-associated protein 2 Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Contactin-associated protein 2 Ab bcs LongName 'S -CASPR2, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 71% predominating over BELOW 21% ; in Serum or Plasma bcs prefix 's-' (Serum) ; by Immunofluorescence bcs no methodless candidate exists and Immunofluorescence adds least",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36032198",
+          "reason": "pos_neg_p has BELOW 21%, suggesting some laboratories report CASPR2 Ab as a titer (<1:10) in Serum by Cell binding immunofluorescent assay"
+        }
+      ]
+    },
+    {
+      "row_id": 6315,
+      "omop_concept_id": "3045604",
+      "omop_concept_name": "Chlamydia sp Ab [Presence] in Serum",
+      "reasoning": "Chlamydia sp Ab bcs LongName 'S -Chlamydia, vasta-aineet' ; [Presence] bcs no unit, values, or pos_neg_p to establish a quantitative scale ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005011",
+          "reason": "Could be [Titer] if measured by complement fixation or dilution titer"
+        },
+        {
+          "omop_concept_id": "3017234",
+          "reason": "Could be [Units/volume] if measured by quantitative EIA"
+        }
+      ]
+    },
+    {
+      "row_id": 6316,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName 'S -CRMP-5/CV2, vasta-aineet' identifies Collapsin response mediator protein 5 (CRMP-5/CV2) antibodies, for which no candidate was returned in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6317,
+      "omop_concept_id": "3018803",
+      "omop_concept_name": "Fasciola sp Ab [Units/volume] in Serum",
+      "reasoning": "Fasciola sp Ab bcs LongName 'S -Fasciola, vasta-aineet' (species hepatica not stated in code) ; [Units/volume] bcs UNIT 'od' and reference_ranges AF[,0.3] indicating a continuous quantitative ELISA readout ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018268",
+          "reason": "Fasciola hepatica is the clinically tested Fasciola species, though 'hepatica' is not stated in the Finnish code"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is 'od' (optical density, ref <0.3), which is an absorbance readout rather than 10*3.[arb'U]/L"
+        }
+      ]
+    },
+    {
+      "row_id": 6318,
+      "omop_concept_id": "3050945",
+      "omop_concept_name": "Nuclear pore protein gp210 Ab [Presence] in Serum",
+      "reasoning": "Nuclear pore protein gp210 Ab bcs LongName 'S -gp210, vasta-aineet' ; [Presence] bcs no unit or values and plainest qualitative form for a PBC autoantibody ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031587",
+          "reason": "Could be [Units/volume] if reported quantitatively by immunoassay"
+        },
+        {
+          "omop_concept_id": "40759835",
+          "reason": "Could be [Presence] by Immunoblot if performed as part of a liver blot"
+        }
+      ]
+    },
+    {
+      "row_id": 6319,
+      "omop_concept_id": "3038177",
+      "omop_concept_name": "Helicobacter pylori Ab [Presence] in Serum",
+      "reasoning": "Helicobacter pylori Ab bcs TEST_NAME 's-helicobakt.vasta-ainee' ; [Presence] bcs pos_neg_p NEG 80% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6320,
+      "omop_concept_id": "3000636",
+      "omop_concept_name": "Histone Ab [Presence] in Serum",
+      "reasoning": "Histone Ab bcs LongName 'S -Histoni, vasta-aineet' ; [Presence] bcs pos_neg_p POS 6%, NEG 83% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6321,
+      "omop_concept_id": "3020171",
+      "omop_concept_name": "HIV 1+2 Ab [Units/volume] in Serum",
+      "reasoning": "HIV 1+2 Ab bcs LongName 'S -HI-virus, vasta-aineet' ; [Units/volume] (target_unit 1) bcs value_deciles 0.067 to 0.091 representing a dimensionless S/CO index ratio ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011325",
+          "reason": "Could be [Presence] since pos_neg_p also has NEG 13%, though 71% of records carry numeric S/CO ratio values 0.067-0.091"
+        }
+      ]
+    },
+    {
+      "row_id": 6322,
+      "omop_concept_id": "36031674",
+      "omop_concept_name": "3-Hydroxy-3-Methylglutaryl-coenzyme A reductase Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "3-Hydroxy-3-Methylglutaryl-coenzyme A reductase Ab bcs LongName 'S -HMGCoAR-vasta-aineet' ; [Units/volume] bcs pos_neg_p BELOW 47% indicating quantitative reporting cut at a lower limit ; in Serum or Plasma bcs prefix 's-' (Serum) ; by Immunoassay bcs no methodless [Units/volume] candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1002162",
+          "reason": "Exact Serum specimen and U/ml-scale target_unit with 2,130 records, though it specifies IgG Ab which is not stated in the code"
+        },
+        {
+          "omop_concept_id": "42529526",
+          "reason": "Could be [Presence] by Line blot given NEG 16%, though BELOW 47% points to quantitative immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 6323,
+      "omop_concept_id": "3030628",
+      "omop_concept_name": "Neuronal nuclear type 1 Ab [Presence] in Serum",
+      "reasoning": "Neuronal nuclear type 1 Ab bcs LongName 'S -Hu-D, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 83% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6324,
+      "omop_concept_id": "3016273",
+      "omop_concept_name": "Islet cell 512 Ab [Units/volume] in Serum",
+      "reasoning": "Islet cell 512 Ab bcs LongName 'S -IA2-vasta-aineet' ; [Units/volume] bcs reference_ranges AM[,15] and pos_neg_p ABOVE 9%, BELOW 75% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6325,
+      "omop_concept_id": "40769532",
+      "omop_concept_name": "Skin Ab [Titer] in Serum",
+      "reasoning": "Skin Ab bcs TEST_NAME 's-iho,vasta-aineet' (iho = skin) ; [Titer] bcs no unit or values and skin autoantibodies by IIF are traditionally reported as titers ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769531",
+          "reason": "Could be Skin Ab pattern [Interpretation] in Serum if reported qualitatively as pattern"
+        },
+        {
+          "omop_concept_id": "3021171",
+          "reason": "Could be Epidermis Ab [Titer] in Serum"
+        }
+      ]
+    },
+    {
+      "row_id": 6326,
+      "omop_concept_id": "42868647",
+      "omop_concept_name": "JC virus Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "JC virus Ab bcs LongName 'S -JC-virus, vasta-aineet' ; [Presence] bcs pos_neg_p POS 29%, NEG 62% and test_outcome N[545], A[109] ; in Serum or Plasma bcs prefix 's-' (Serum) ; by Immunoassay bcs only JC virus Ab candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method 'by Immunoassay' is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6327,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 's-kudos,vasta-aineet' ('tissue antibodies', a Finnish IIF autoantibody screen or unspecified tissue antibody test) has no matching candidate in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6328,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 's-kudosvasta-aineet' ('tissue antibodies', a Finnish IIF autoantibody screen or unspecified tissue antibody test) has no matching candidate in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6329,
+      "omop_concept_id": "3016759",
+      "omop_concept_name": "Leptospira sp Ab [Presence] in Serum",
+      "reasoning": "Leptospira sp Ab bcs LongName 'S -Leptospira, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 9% and no values or unit ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017421",
+          "reason": "Could be [Titer] if measured by microscopic agglutination titer"
+        },
+        {
+          "omop_concept_id": "3005257",
+          "reason": "Could be [Units/volume] if measured by quantitative ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 6330,
+      "omop_concept_id": "3965665",
+      "omop_concept_name": "Leucine-rich glioma-inactivated protein 1 Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Leucine-rich glioma-inactivated protein 1 Ab bcs LongName 'S -LGI1, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 70% predominating over BELOW 21% ; in Serum or Plasma bcs prefix 's-' (Serum) ; by Immunofluorescence bcs no methodless candidate exists and Immunofluorescence adds least",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031259",
+          "reason": "pos_neg_p has BELOW 21%, suggesting some laboratories report LGI1 Ab as a titer (<1:10) in Serum by Cell binding immunofluorescent assay"
+        }
+      ]
+    },
+    {
+      "row_id": 6331,
+      "omop_concept_id": "3017816",
+      "omop_concept_name": "Listeria sp Ab [Presence] in Serum",
+      "reasoning": "Listeria sp Ab bcs LongName 'S -Listeria, vasta-aineet' (genus Listeria without monocytogenes) ; [Presence] bcs pos_neg_p NEG 59% with 0% BELOW/ABOVE ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029612",
+          "reason": "Could be Listeria sp Ab [Titer] in Serum if reported as agglutination titer"
+        },
+        {
+          "omop_concept_id": "3007165",
+          "reason": "Could be Listeria monocytogenes Ab [Titer] in Serum if the clinical assay specifically targets L. monocytogenes"
+        }
+      ]
+    },
+    {
+      "row_id": 6332,
+      "omop_concept_id": "3966229",
+      "omop_concept_name": "Ma2 Antibody [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "Ma2 Antibody bcs LongName 'S -Ma2 (Ta), vasta-aineet' ; [Presence] bcs pos_neg_p NEG 92% ; in Serum or Plasma bcs prefix 's-' (Serum) ; by Immunoassay bcs only Ma2-specific candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036703",
+          "reason": "Ma+Ta Ab [Presence] in Serum has exact Serum specimen, no invented method, and 1,260 records, though Ma+Ta includes Ma1 whereas the code specifies Ma2 (Ta)"
+        }
+      ]
+    },
+    {
+      "row_id": 6333,
+      "omop_concept_id": "3034770",
+      "omop_concept_name": "Mitochondria Ab [Titer] in Serum",
+      "reasoning": "Mitochondria Ab bcs LongName 'S -Mitokondria, vasta-aineet' ; [Titer] bcs UNIT 'titre', value_deciles 50 to 2560, and reference_ranges [0,40] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6334,
+      "omop_concept_id": "3034770",
+      "omop_concept_name": "Mitochondria Ab [Titer] in Serum",
+      "reasoning": "Mitochondria Ab bcs LongName 'S -Mitokondria, vasta-aineet' ; [Titer] bcs value_deciles 160 to 2560, reference_ranges [0,50], and pos_neg_p BELOW 67% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6335,
+      "omop_concept_id": "3034770",
+      "omop_concept_name": "Mitochondria Ab [Titer] in Serum",
+      "reasoning": "Mitochondria Ab bcs TEST_NAME 's-mitokondria,vasta-aineet' ; [Titer] bcs reference_ranges AF[,40] matching standard mitochondrial antibody titer cutoff ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6336,
+      "omop_concept_id": "3044866",
+      "omop_concept_name": "Ovary Ab [Titer] in Serum",
+      "reasoning": "Ovary Ab bcs LongName 'S -Munasarja, vasta-aineet' ; [Titer] bcs pos_neg_p BELOW 97% indicating quantitative values below a titer detection floor ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036648",
+          "reason": "Could be [Units/volume] if reported in arbitrary units rather than titer"
+        }
+      ]
+    },
+    {
+      "row_id": 6337,
+      "omop_concept_id": "3966363",
+      "omop_concept_name": "PML Ab [Presence] in Serum",
+      "reasoning": "PML Ab bcs LongName 'S -PML, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6338,
+      "omop_concept_id": "3034702",
+      "omop_concept_name": "Rabies virus Ab [Units/volume] in Serum",
+      "reasoning": "Rabies virus Ab bcs LongName 'S -Rabiesvirus, vasta-aineet' ; [Units/volume] bcs pos_neg_p ABOVE 40%, BELOW 20% and test_outcome N[24];L[16];H[11] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001770",
+          "reason": "Could be [Titer] if neutralization results are reported as a dilution titer rather than IU/ml"
+        }
+      ]
+    },
+    {
+      "row_id": 6339,
+      "omop_concept_id": "3010683",
+      "omop_concept_name": "Neuronal nuclear type 2 Ab [Presence] in Serum",
+      "reasoning": "Neuronal nuclear type 2 Ab bcs LongName 'S -Ri/Nova-1, vasta-aineet' ; [Presence] bcs pos_neg_p NEG 87% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6340,
+      "omop_concept_id": "3007440",
+      "omop_concept_name": "Rickettsia sp Ab [Titer] in Serum",
+      "reasoning": "Rickettsia sp Ab bcs LongName 'S -Rickettsia, vasta-aineet' ; [Titer] bcs no unit or values and Rickettsia serology is classically IFA titer ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011561",
+          "reason": "Could be [Units/volume] if performed by quantitative EIA"
+        }
+      ]
+    },
+    {
+      "row_id": 6341,
+      "omop_concept_id": "3007566",
+      "omop_concept_name": "Smooth muscle Ab [Titer] in Serum",
+      "reasoning": "Smooth muscle Ab bcs TEST_NAME 's-sileälihas,vasta-aineet' ; [Titer] bcs reference_ranges AF[,80] matching standard smooth muscle titer cutoff ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6342,
+      "omop_concept_id": "3007566",
+      "omop_concept_name": "Smooth muscle Ab [Titer] in Serum",
+      "reasoning": "Smooth muscle Ab bcs LongName 'S -Sileälihas, vasta-aineet' ; [Titer] bcs UNIT 'titre', value_deciles 40 to 250, and reference_ranges [0,80] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6343,
+      "omop_concept_id": "3007566",
+      "omop_concept_name": "Smooth muscle Ab [Titer] in Serum",
+      "reasoning": "Smooth muscle Ab bcs LongName 'S -Sileälihas, vasta-aineet' ; [Titer] bcs value_deciles 40 to 320, reference_ranges [0,50], and pos_neg_p BELOW 67% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6344,
+      "omop_concept_id": "3016921",
+      "omop_concept_name": "Smith extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Smith extractable nuclear Ab bcs TEST_NAME 's-sm(smith),vasta-aineet' ; [Units/volume] bcs pos_neg_p BELOW 30% with 0% POS/NEG and Finnish SmAb assays report in U/ml ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023428",
+          "reason": "Could be [Presence] if reported purely qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 6345,
+      "omop_concept_id": "3016921",
+      "omop_concept_name": "Smith extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Smith extractable nuclear Ab bcs LongName 'S -Sm (Smith), vasta-aineet' ; [Units/volume] bcs UNIT 'u/ml', value_deciles 1 to 11, and reference_ranges [,7] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6346,
+      "omop_concept_id": "3016921",
+      "omop_concept_name": "Smith extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Smith extractable nuclear Ab bcs LongName 'S -Sm (Smith), vasta-aineet' ; [Units/volume] bcs value_deciles 1 to 4, reference_ranges [,7], and pos_neg_p BELOW 42% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6347,
+      "omop_concept_id": "3050937",
+      "omop_concept_name": "sp100 Ab [Presence] in Serum",
+      "reasoning": "sp100 Ab bcs LongName 'S -Sp100, vasta-aineet' ; [Presence] bcs no unit or values and plainest qualitative form for a PBC autoantibody ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031343",
+          "reason": "Could be [Units/volume] if reported quantitatively by immunoassay"
+        },
+        {
+          "omop_concept_id": "40759873",
+          "reason": "Could be [Presence] by Immunoblot if performed as part of a liver blot"
+        }
+      ]
+    },
+    {
+      "row_id": 6348,
+      "omop_concept_id": "3026480",
+      "omop_concept_name": "Teichoate Ab [Titer] in Serum",
+      "reasoning": "Teichoate Ab bcs LongName 'S -Teikkohappo, vasta-aineet' ; [Titer] bcs reference_ranges AF[,2] AM[,2] and pos_neg_p BELOW 29% indicating a titer cutoff <2 ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036055",
+          "reason": "pos_neg_p has NEG 66%, so many laboratories report it qualitatively as [Presence]"
+        },
+        {
+          "omop_concept_id": "3008752",
+          "reason": "Could be [Units/volume] if the <2 cutoff represents arbitrary ELISA units"
+        }
+      ]
+    },
+    {
+      "row_id": 6349,
+      "omop_concept_id": "3021330",
+      "omop_concept_name": "Testes IgG Ab [Titer] in Serum",
+      "reasoning": "Testes IgG Ab bcs LongName 'S -Kives, vasta-aineet' (no non-IgG LOINC candidate available) ; [Titer] bcs no unit or values and gonadal IIF autoantibodies are typically reported as titers ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4045328",
+          "reason": "SNOMED 'Measurement of testis antibody' avoids adding IgG and [Titer] which are not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6350,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs TEST_NAME 's-tuma,vasta-aineet' (tuma = nuclear) ; [Titer] bcs UNIT 'titre', value_deciles 80 to 1280, and reference_ranges [0,320] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6351,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs TEST_NAME 's-tuma,vasta-aineet' (tuma = nuclear) ; [Titer] bcs reference_ranges [0,320] and pos_neg_p BELOW 25% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6352,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName 'S -Virus, vasta-aineet' ('s-virab') is an unspecified/generic viral antibody code, and no matching generic Virus Ab candidate exists in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6353,
+      "omop_concept_id": "3036352",
+      "omop_concept_name": "Purkinje cells Ab [Presence] in Serum",
+      "reasoning": "Purkinje cells Ab bcs LongName 'S -Yo (PCA1,CDR62), vasta-aineet' ; [Presence] bcs pos_neg_p NEG 90% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6354,
+      "omop_concept_id": "1091099",
+      "omop_concept_name": "Spermatozoa IgG Ab/Spermatozoa in Semen",
+      "reasoning": "Spermatozoa IgG Ab/Spermatozoa bcs LongName 'Sp-Siittiö, IgG-vasta-aineet' and Finnish MAR IgG semen tests are normally reported as % of motile sperm bound ; in Semen bcs prefix 'sp-' and prefix_meaning 'Sperm / semen'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043988",
+          "reason": "Could be Spermatozoa IgG Ab [Presence] in Semen if reported qualitatively"
+        },
+        {
+          "omop_concept_id": "3035745",
+          "reason": "Could be Spermatozoa IgG Ab [Units/volume] in Semen"
+        }
+      ]
+    },
+    {
+      "row_id": 6355,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'valkosolu,vasta-aineet,' means leukocyte antibodies (with no specimen stated), and the candidate table contains only Neutrophil Ab and HLA Ab rather than a Leukocyte Ab concept",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 53 rows in group 139, 45 were mapped and 8 were left unmapped. Strong `high`-certainty mappings came from well-evidenced autoantibodies with units, value deciles, or reference ranges (`s-ana`, `s-tuma`, `s-mitoab`, `s-siliab`, `s-smab`) and qualitative antibodies with >=80% POS/NEG reporting (`s-helicobakt`, `s-histab`, `s-huab`, `s-pmlab`, `s-riab`, `s-yoab`). The 8 unmapped rows fall into two clear patterns: (1) generic/placeholder Finnish codes (`-mikrobi-x,vasta-aineet`, `s-virab`, `s-kudos,vasta-aineet`, `s-kudosvasta-aineet`) that have no LOINC equivalent, and (2) real analytes missing the needed concept or unit property in the candidate pool (`!pak.maitoigavasta-aineet` lacking any Cow milk IgA Ab, `!pak.maitoiggvasta-aineet` lacking a `%` ratio property, `s-crmp5ab` lacking CRMP-5/CV2 Ab, and `valkosolu,vasta-aineet,` lacking Leukocyte Ab since only Neutrophil Ab and HLA Ab were retrieved). In several rows (`s-fascab` guessed as *Fasciola hepatica* vs code *S -Fasciola*, and `s-listab` guessed as *Listeria monocytogenes* vs code *S -Listeria*), the earlier pass added a species not present in the Finnish code, pushing species-specific candidates to the top of the search results while the genus-level candidates (`Fasciola sp`, `Listeria sp`) scored lower in the pooled list. Similarly, `s-hivab` carried dimensionless S/CO ratio values (`0.067`–`0.091`) where LOINC represents the concept as `HIV 1+2 Ab [Units/volume] in Serum` (`target_unit: 1`) rather than `[Ratio]`."
+}

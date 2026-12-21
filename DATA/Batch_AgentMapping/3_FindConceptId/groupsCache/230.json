@@ -1,0 +1,220 @@
+{
+  "rows": [
+    {
+      "row_id": 10085,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list lacks Aspergillus sp Ag [Presence] in Specimen or Serum/Plasma; it only contains Aspergillus antibody tests in Serum, Aspergillus DNA by NAA, and Aspergillus Ag in Tissue.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10086,
+      "omop_concept_id": "21493690",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood",
+      "reasoning": "Lymphocyte T-cell and B-cell and Natural killer subsets panel bcs lymfosyyttienimmunofenotyypitys,suppea (narrow lymphocyte immunophenotyping panel) ; in Blood bcs b- prefix (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175938",
+          "reason": "Lymphocyte subset and B-cell phenotyping panel if the narrow panel emphasizes B-cell phenotyping rather than T/B/NK."
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "T-cell subsets CD4 and CD8 panel - Blood if the narrow panel only reports CD4 and CD8 subsets."
+        }
+      ]
+    },
+    {
+      "row_id": 10087,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs pahanlaatuisenveritaudinimmunofenotyypitys (malignant blood disease immunophenotyping) ; in Specimen Document bcs no Blood-specific panel candidate is present for b- prefix ; by Flow cytometry (FC) bcs immunophenotyping is performed by flow cytometry",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757357",
+          "reason": "Lymphoma panel - Specimen by Flow cytometry (FC) if a panel concept is preferred over a Document concept, though it narrows to lymphoma."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate specifies Specimen Document rather than a Blood panel."
+        }
+      ]
+    },
+    {
+      "row_id": 10088,
+      "omop_concept_id": "40758294",
+      "omop_concept_name": "Paroxysmal nocturnal panel - Blood",
+      "reasoning": "Paroxysmal nocturnal panel bcs PNH, Immunofenotyypitys in LongName and pnhfc in TEST_NAME ; in Blood bcs b- prefix (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175525",
+          "reason": "PNH GPI-Linked WBC and RBC Ag Panel - Blood explicitly names the GPI-linked antigens tested by PNH flow cytometry."
+        }
+      ]
+    },
+    {
+      "row_id": 10089,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs pahanlaatuisenveritaudinimmunofenotyypitys (malignant blood disease immunophenotyping) ; in Specimen Document bcs no Bone marrow-specific leukemia and lymphoma immunophenotyping panel candidate is present for bm- prefix ; by Flow cytometry (FC) bcs immunophenotyping is performed by flow cytometry",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate specifies Specimen Document rather than a Bone marrow panel."
+        }
+      ]
+    },
+    {
+      "row_id": 10090,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list lacks a general minimal residual disease (MRD) immunophenotyping panel in Bone marrow; all MRD LOINC candidates are restricted to single diseases (AML, B-ALL, T-ALL, CLL, or Multiple myeloma).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10091,
+      "omop_concept_id": "3020073",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen",
+      "reasoning": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells bcs cd4/cd8 and analyte_meaning Auttaja- ja tappajasolujen suhde ; [# Ratio] bcs UNIT ratio and value_deciles 0.3-3.29 ; in Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757349",
+          "reason": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood if this unprefixed code is used exclusively for peripheral blood samples."
+        }
+      ]
+    },
+    {
+      "row_id": 10092,
+      "omop_concept_id": "36304260",
+      "omop_concept_name": "Rh group Ag [Type] on Red Blood Cells",
+      "reasoning": "Rh group Ag bcs Rh, antigeenityypitys in LongName and rh-ty in TEST_NAME ; [Type] bcs -ty suffix (Typing) ; on Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10093,
+      "omop_concept_id": "1001526",
+      "omop_concept_name": "Blood group antigens panel - Red Blood Cells",
+      "reasoning": "Blood group antigens panel bcs Veriryhmä antigeenityypitys in LongName and vr-ty in TEST_NAME ; in Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015789",
+          "reason": "Blood group antigens present [Identifier] in Blood if reported as a single string identifier rather than a panel, and has higher record_count."
+        }
+      ]
+    },
+    {
+      "row_id": 10094,
+      "omop_concept_id": "37019628",
+      "omop_concept_name": "Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal bacterial pathogens panel bcs bakteeri,ulosteenpatogeenienosoitus (detection of stool bacterial pathogens) ; in Stool bcs f- prefix (Feces) and ulosteen ; by NAA with probe detection bcs osoitus typically denotes nucleic acid detection and no non-method bacterial stool panel is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091245",
+          "reason": "Enteric bacteria panel - Stool by NAA with probe detection is a near-synonym for the same panel."
+        },
+        {
+          "omop_concept_id": "42529411",
+          "reason": "Gastrointestinal pathogens panel - Stool by Culture if the test uses stool culture rather than NAA."
+        }
+      ]
+    },
+    {
+      "row_id": 10095,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs imusolmukkeenimmunofenotyypitys (lymph node immunophenotyping) ; in Specimen Document bcs no Lymph node-specific candidate is present for ln- prefix ; by Flow cytometry (FC) bcs immunophenotyping is performed by flow cytometry",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757357",
+          "reason": "Lymphoma panel - Specimen by Flow cytometry (FC) if lymph node immunophenotyping is modeled as a lymphoma panel."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate specifies Specimen Document rather than Lymph node."
+        }
+      ]
+    },
+    {
+      "row_id": 10096,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells bcs cd4/cd8 and LongName Ly-Auttaja- ja tappajasolujen suhde ; [# Ratio] bcs UNIT ratio and value_deciles 0.37-3.21 ; in Blood bcs ly- (Lymphocyte) immunophenotyping with peripheral blood reference_ranges 0.8-3.7",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020073",
+          "reason": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen because the ly- prefix denotes Lymphocyte rather than explicitly Blood."
+        }
+      ]
+    },
+    {
+      "row_id": 10097,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs streptokokkia,antigeeni ; [Presence] bcs pos_neg_p NEG 79% ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Rapid immunoassay bcs hoitoyksiköt indicates point-of-care rapid testing in care units",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "Streptococcus pyogenes Ag [Presence] in Throat if hoitoyksiköt is treated purely as an administrative tag rather than Rapid immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 10098,
+      "omop_concept_id": "1469525",
+      "omop_concept_name": "Bacteria identified in Pus by Culture",
+      "reasoning": "Bacteria identified bcs aerobinenjaanaerobinenbakteerityypitysjaan ; in Pus bcs pu- prefix (Pus) ; by Culture bcs no Anaerobe+Aerobe culture in Pus candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234833",
+          "reason": "Bacteria identified in Abscess by Anaerobe+Aerobe culture matches the combined aerobic and anaerobic method, though it changes Pus to Abscess."
+        }
+      ]
+    },
+    {
+      "row_id": 10099,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list lacks Aspergillus sp Ag [Presence] in Serum or Serum or Plasma; it only contains Aspergillus antibodies in Serum, Aspergillus DNA by NAA, and Aspergillus Ag in Tissue.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10100,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list lacks any concept for cerebrospinal fluid detection in secretion or body fluid (or beta-2-transferrin).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10101,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The test detects Streptococcus groups A, C, and G together, whereas the candidate list only contains single-species Streptococcus concepts (S. pyogenes, S. agalactiae, S. pneumoniae).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10102,
+      "omop_concept_id": "3011363",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Urine",
+      "reasoning": "Streptococcus pneumoniae Ag bcs pneumokokki,antigeeninosoitus ; [Presence] bcs osoitus and pos_neg_p POS 6%, NEG 92% ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 230, 13 of 18 rows could be mapped, while 5 rows (`10085`, `10090`, `10099`, `10100`, `10101`) had to be left unmapped due to missing concepts in the candidate pool.\n\n### Mapped rows\n- **High certainty**: `10092` (`e-rh-ty` -> `36304260`) and `10102` (`u-pneumokokki,antigeeninosoitus` -> `3011363`) matched cleanly on analyte, property, and specimen.\n- **Medium certainty**: `10086`, `10088`, `10091`, `10093`, `10094`, `10096`, `10097`, `10098` had solid analyte matches with minor ambiguity in panel scope (`b-lymfosyyttienimmunofenotyypitys,suppea`, `e-vr-ty`), specimen specificity (`cd4/cd8`, `ly-cd4/cd8`, `pu-aerobinenjaanaerobinenbakteerityypitysjaan`), or method (`f-bakteeri,ulosteenpatogeenienosoitus`, `ps-streptokokkia,antigeeni,hoitoyksiköt`).\n- **Low certainty**: `10087`, `10089`, and `10095` (`...immunofenotyypitys` in Blood, Bone marrow, and Lymph node) lacked specimen-specific flow cytometry immunophenotyping panels in the candidate list and had to fall back to `3966204` (`Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)`).\n\n### Gaps in the candidate list\n- **Aspergillus antigen (`10085`, `10099`)**: Even though `loinc_name_guess` was `Aspergillus sp Ag [Presence] in Specimen` and `Aspergillus sp Ag [Presence] in Serum or Plasma`, semantic search returned only `Aspergillus sp Ab` in Serum, `Aspergillus DNA`, and `Aspergillus Ag` in Tissue (omitting galactomannan / `Aspergillus sp Ag` in Serum or Specimen).\n- **Generic MRD flow cytometry (`10090`)**: Only disease-specific MRD concepts (AML, B-ALL, T-ALL, CLL, Multiple myeloma) were retrieved.\n- **CSF leak detection (`10100` `se-likvo-o`)**: No concept for CSF presence in body fluid/secretion or beta-2-transferrin was retrieved.\n- **Multi-group Streptococcus (`10101` `streptococcusa,c,g,osoitus(kval.)`)**: Only single-species concepts (`S. pyogenes`, `S. agalactiae`, `S. pneumoniae`) were present."
+}

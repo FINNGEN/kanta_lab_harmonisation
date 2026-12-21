@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,178 +142,207 @@ Here is group 43.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3023430 | Cat dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 487,440 |
-| 3014133 | Dog dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 483,290 |
-| 3030366 | Cystatin C [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 680,530 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3027300 | Silver Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 214,120 |
-| 3016848 | Dog dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 0 |
-| 3003557 | Cat dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.970 | 90,660 |
-| 3053209 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum | LOINC | TRUE | 1 | 0.970 | 651,890 |
-| 36660697 | Celiac disease serology panel - Serum | LOINC | TRUE |  | 0.966 | 0 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 1091281 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.966 | 0 |
-| 648276 | Silver Birch IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.954 | 0 |
-| 40759832 | Dog dander+Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.948 | 0 |
-| 21493215 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum by Nephelometry | LOINC | TRUE | 1 | 0.947 | 6,660 |
-| 40765809 | Dog dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.932 | 0 |
-| 40765808 | Cat dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.930 | 0 |
-| 3034683 | White Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.928 | 33,280 |
-| 3035624 | Silver Birch IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 3027065 | Silver Birch IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 40759331 | Cat dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.925 | 0 |
-| 40759369 | Dog dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.923 | 0 |
-| 3035514 | Cat dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.920 | 0 |
-| 40763989 | Silver Birch IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.919 | 0 |
-| 3045716 | Anion gap in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.918 | 284,864,180 |
-| 40764094 | Dog dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.915 | 0 |
-| 37173033 | Kappa/Lambda free light chain ratio in serum | SNOMED | TRUE |  | 0.912 | 0 |
-| 3007778 | Kappa light chains/Lambda light chains [Mass Ratio] in Serum | LOINC | TRUE | 1 | 0.908 | 325,930 |
-| 3031501 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Urine | LOINC | TRUE |  | 0.904 | 32,790 |
-| 21492476 | Cat dander native (nFel d) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.903 | 1,600 |
-| 3005199 | Silver Birch recombinant (rBet v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 0 |
-| 3032461 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in 24 hour Urine | LOINC | TRUE |  | 0.899 | 3,390 |
-| 3000214 | Silver Birch recombinant (rBet v) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 2,700 |
-| 3048227 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.894 | 0 |
-| 3034860 | Kappa light chains.free [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.893 | 705,000 |
-| 42528750 | Silver Birch recombinant (rBet v) 6 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.892 | 0 |
-| 1989008 | Silver Birch IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.891 | 0 |
-| 37172937 | Free kappa/lambda light chain ratio in serum | SNOMED | TRUE |  | 0.890 | 0 |
-| 3019999 | Cat serum albumin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 1,620 |
-| 3039000 | Anion gap in Blood by calculation | LOINC | TRUE | mmol/L | 0.888 | 68,480,970 |
-| 3018469 | Dog Fennel IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 38,270 |
-| 3051083 | Cystatin C [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.886 | 1,190 |
-| 649237 | Dog IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.886 | 0 |
-| 3008136 | Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 97,180 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
-| 37170500 | Cat dander specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.877 | 0 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 37208599 | Cystatin C mass concentration in plasma | SNOMED | TRUE |  | 0.857 | 0 |
-| 3021391 | Anion gap in Serum or Plasma by Calculated.3Ions | LOINC | TRUE | mmol/L | 0.856 | 27,381,980 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
-| 3012965 | Cystine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.853 | 1,120 |
-| 37208600 | Cystatin C mass concentration in serum | SNOMED | TRUE |  | 0.850 | 0 |
-| 40760886 | Gliadin peptide IgA and IgG panel - Serum | LOINC | TRUE |  | 0.846 | 2,060 |
-| 3037278 | Anion gap in Serum or Plasma by Calculated.4Ions | LOINC | TRUE | mmol/L | 0.845 | 8,222,180 |
-| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.843 | 409,586,930 |
-| 40757511 | Cystatin C [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.837 | 0 |
-| 3026603 | Cystine+Cysteine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.830 | 0 |
-| 46236046 | Anion gap in Serum, Plasma or Blood by Calculated.4Ions | LOINC | TRUE | mmol/L | 0.828 | 2,650 |
-| 42870586 | Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum | LOINC | TRUE |  | 0.822 | 3,540 |
-| 40758856 | Tissue transglutaminase IgA and IgG panel - Serum | LOINC | TRUE |  | 0.820 | 0 |
-| 37173598 | Plasma anion gap molar concentration in plasma | SNOMED | TRUE |  | 0.812 | 0 |
-| 3005335 | Cystine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.812 | 30,050 |
-| 3020900 | Cysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.809 | 0 |
-| 36032372 | Anion gap in Blood by Calculated.3Ions | LOINC | TRUE | mmol/L | 0.808 | 0 |
-| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.806 | 10,660 |
-| 43533607 | Anion gap in Blood by Calculated.4Ions | LOINC | TRUE | mmol/L | 0.803 | 91,720 |
-| 3052641 | Anion gap in Body fluid by calculation | LOINC | TRUE | mmol/L | 0.800 | 0 |
-| 46235161 | Fetal Trisomy 13 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.800 | 0 |
-| 43533991 | Fetal Trisomy 13 risk [Likelihood] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.799 | 4,840 |
-| 46235164 | Fetal Trisomy 13 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA Narrative | LOINC | TRUE |  | 0.797 | 1,920 |
-| 1616507 | Trisomy 13, trisomy 18 or triploidy risk [Likelihood] in Plasma cell-free+WBC DNA by calculation | LOINC | TRUE | 1 | 0.795 | 0 |
-| 40761863 | Trisomy 13 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.790 | 4,160 |
-| 43533990 | Fetal Trisomy 18 risk [Likelihood] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.790 | 4,840 |
-| 36660558 | Celiac disease IgA and HLA typing and serology panel - Blood or Tissue | LOINC | TRUE |  | 0.783 | 0 |
-| 3049207 | Fetal Trisomy 21 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.783 | 248,480 |
-| 46235241 | Fetal Trisomy 18 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA Narrative | LOINC | TRUE |  | 0.782 | 1,920 |
-| 46236729 | Fetal Trisomy 18 risk [Interpretation] based on Plasma cell-free DNA by Sequencing Qualitative | LOINC | TRUE |  | 0.781 | 0 |
-| 46235239 | Fetal Trisomy 18 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.779 | 0 |
-| 4310351 | Celiac disease screen | SNOMED | TRUE |  | 0.778 | 83,730 |
-| 46235246 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.777 | 1,960 |
-| 3020389 | Ova and parasites identified in Stool by Concentration | LOINC | TRUE |  | 0.775 | 1,962,380 |
-| 43533606 | Anion gap in Arterial blood by Calculated.4Ions | LOINC | TRUE | mmol/L | 0.775 | 4,090 |
-| 46235165 | Fetal Trisomy 13 risk [Interpretation] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA Qualitative | LOINC | TRUE |  | 0.775 | 0 |
-| 1617201 | Trisomy 13, trisomy 18 or triploidy risk [Interpretation] in Plasma cell-free+WBC DNA Qualitative by calculation | LOINC | TRUE |  | 0.774 | 0 |
-| 3047352 | Trisomy 18 risk [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.773 | 257,130 |
-| 43533847 | Fetal Trisomy 13 risk [Interpretation] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA Qualitative | LOINC | TRUE |  | 0.773 | 58,390 |
-| 43533992 | Fetal Trisomy 21 risk [Likelihood] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.773 | 4,840 |
-| 46235244 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.772 | 0 |
-| 3043238 | Trisomy 21 risk [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.772 | 253,240 |
-| 3005518 | Ova and parasites identified in Stool by Immune stain | LOINC | TRUE |  | 0.772 | 0 |
-| 3001298 | Ova and parasites identified in Stool by McMaster concentration | LOINC | TRUE |  | 0.771 | 0 |
-| 3029040 | Trisomy 18 risk cutoff in Fetus | LOINC | TRUE |  | 0.770 | 39,420 |
-| 3002388 | Ova and parasites identified in Stool by Parasite sedimentation | LOINC | TRUE |  | 0.770 | 1,320 |
-| 43533848 | Fetal Trisomy 18 risk [Interpretation] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA Qualitative | LOINC | TRUE |  | 0.769 | 8,490 |
-| 3003327 | Ova and parasites identified in Stool by Light microscopy | LOINC | TRUE |  | 0.769 | 197,340 |
-| 3019733 | Toxoplasma gondii [Presence] in Stool | LOINC | TRUE |  | 0.769 | 0 |
-| 46235245 | Fetal Trisomy 21 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.768 | 0 |
-| 46235247 | Fetal Trisomy 21 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA Narrative | LOINC | TRUE |  | 0.768 | 1,960 |
-| 46235242 | Fetal Trisomy 18 risk [Interpretation] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA Qualitative | LOINC | TRUE |  | 0.765 | 49,890 |
-| 3005448 | Ova and parasites identified in Stool by Iron hematoxylin stain | LOINC | TRUE |  | 0.764 | 0 |
-| 46236728 | Fetal Trisomy 21 risk [Interpretation] based on Plasma cell-free DNA by Sequencing Qualitative | LOINC | TRUE |  | 0.759 | 0 |
-| 36303380 | Trisomy 18 risk based on maternal age + Pregnancy associated plasma protein A + Choriogonadotropin + Nuchal translucency [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.759 | 0 |
-| 3004361 | Ova and parasites identified in Stool by Kinyoun iron hematoxylin stain | LOINC | TRUE |  | 0.759 | 0 |
-| 3032190 | Trisomy 21 risk cutoff in Fetus | LOINC | TRUE |  | 0.758 | 38,260 |
-| 3019383 | Ova and parasites identified in Stool by Baermann concentration | LOINC | TRUE |  | 0.757 | 0 |
-| 1091149 | Ova and parasites identified in Specimen | LOINC | TRUE |  | 0.756 | 0 |
-| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.754 | 31,430 |
-| 3050401 | Trisomy 21 risk based on maternal age+Pregnancy associated plasma protein A+Choriogonadotropin+Nuchal translucency [Likelihood] in Fetus | LOINC | TRUE |  | 0.752 | 0 |
-| 43533988 | Fetal Trisomy 21 risk [Interpretation] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA Qualitative | LOINC | TRUE |  | 0.752 | 4,850 |
-| 46235248 | Fetal Trisomy 21 risk [Interpretation] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA Qualitative | LOINC | TRUE |  | 0.752 | 0 |
-| 46235163 | Fetal Trisomy 13 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.745 | 1,920 |
-| 40770418 | Trisomy 18 + Trisomy 13 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.738 | 6,510 |
-| 37397947 | Coeliac disease screen | SNOMED | TRUE |  | 0.735 | 0 |
-| 40759277 | Candida albicans IgA and IgG and IgM Ab panel - Serum | LOINC | TRUE |  | 0.729 | 0 |
-| 40771561 | Enterocyte Ab panel - Serum | LOINC | TRUE |  | 0.726 | 0 |
-| 46235238 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.706 | 0 |
-| 46235240 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.704 | 1,920 |
-| 3052868 | Fetal Trisomy 18 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.701 | 205,910 |
-| 3049860 | Trisomy 21+Trisomy 18 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.689 | 0 |
+| 3018954 | Choriogonadotropin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 18,414,760 |
+| 3052912 | Proteinase 3 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 13,420 |
+| 3003898 | Round cells [#/volume] in Semen | LOINC | TRUE | 10*9/L | 1.000 | 5,980 |
+| 3042602 | Urea [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3039815 | Urea [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3009445 | Proteinase 3 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.969 | 103,140 |
+| 3040905 | Dermatophagoides sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.956 | 6,820 |
+| 44786763 | Proteinase 3 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.950 | 23,720 |
+| 3014584 | Bordetella pertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.948 | 0 |
+| 3051669 | Proteinase 3 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.943 | 243,660 |
+| 3012002 | Dermatophagoides microceras IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.941 | 0 |
+| 3019249 | Bordetella pertussis Ab [Presence] in Specimen | LOINC | TRUE |  | 0.930 | 2,360 |
+| 3034104 | Urea nitrogen [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.923 | 133,530 |
+| 1091469 | Bordetella pertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.922 | 0 |
+| 36304353 | Dermatophagoides pteronyssinus recombinant (rDer p) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.922 | 0 |
+| 36031188 | Dermatophagoides pteronyssinus recombinant (rDer p) 23 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.920 | 0 |
+| 21492677 | Synovial fluid analysis panel - Synovial fluid | LOINC | TRUE |  | 0.919 | 0 |
+| 3022164 | Urea nitrogen [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.918 | 35,780 |
+| 21494265 | Dermatophagoides pteronyssinus native (nDer p) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.913 | 0 |
+| 46236724 | Urea [Molar ratio] in Serum or Plasma --post dialysis/pre dialysis | LOINC | TRUE | 1 | 0.912 | 0 |
+| 21492990 | Choriogonadotropin [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.907 | 1,240 |
+| 3009417 | Choriogonadotropin.beta subunit [Presence] in Urine | LOINC | TRUE |  | 0.898 | 1,099,750 |
+| 42868446 | Proteinase 3 IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.898 | 0 |
+| 40766265 | Proteinase 3 Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.896 | 0 |
+| 647180 | Proteinase 3 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.895 | 0 |
+| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.893 | 0 |
+| 648034 | Choriogonadotropin [Measurement] in Urine | LOINC | FALSE |  | 0.891 | 0 |
+| 3023351 | European house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 529,850 |
+| 3036030 | Mite dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.887 | 0 |
+| 3008509 | Bordetella parapertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.887 | 0 |
+| 1091810 | Bordetella parapertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.884 | 0 |
+| 3011175 | Bordetella pertussis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.884 | 0 |
+| 3021147 | House dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.878 | 143,900 |
+| 1617651 | Dermatophagoides pteronyssinus recombinant (rDer p) 1 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.878 | 0 |
+| 40766042 | Proteinase 3 Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.873 | 9,080 |
+| 3036780 | American house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 554,860 |
+| 3043203 | Urea [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.869 | 0 |
+| 1616911 | Urea [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | mmol/L | 0.868 | 0 |
+| 3015760 | Choriogonadotropin [Presence] in Body fluid | LOINC | TRUE |  | 0.864 | 5,250 |
+| 3003191 | Choriogonadotropin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.863 | 3,894,180 |
+| 3018094 | Bordetella bronchiseptica Ag [Presence] in Specimen | LOINC | TRUE |  | 0.863 | 0 |
+| 3044105 | Urea [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | mmol/L | 0.863 | 0 |
+| 37171525 | Round cell number concentration in semen | SNOMED | TRUE |  | 0.862 | 0 |
+| 3024641 | Urea nitrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.861 | 1,499,880 |
+| 3023511 | Choriogonadotropin [Units/volume] in Urine | LOINC | TRUE | [iU]/L | 0.859 | 54,630 |
+| 3053158 | Urea [Moles/volume] in Dialysis fluid --overnight | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 46235781 | Urea [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 1989578 | Choriogonadotropin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.858 | 0 |
+| 3045628 | Bordetella pertussis Ag [Presence] in Nasopharynx | LOINC | TRUE |  | 0.857 | 0 |
+| 3028021 | Bordetella pertussis Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.855 | 1,120 |
+| 3023593 | Bordetella pertussis Ab [Presence] in Serum | LOINC | TRUE |  | 0.852 | 0 |
+| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.850 | 0 |
+| 3008561 | Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.842 | 29,200 |
+| 3038899 | Granulocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.840 | 0 |
+| 44805228 | Proteinase 3 IgG antibody measurement | SNOMED | TRUE |  | 0.838 | 0 |
+| 4216481 | Activated protein C ratio (factor V Leiden deficient plasma) | SNOMED | TRUE |  | 0.837 | 0 |
+| 37208685 | Proteinase 3 antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.833 | 0 |
+| 3000606 | Spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.833 | 52,490 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
+| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.830 | 0 |
+| 3036684 | Cells other than spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.830 | 0 |
+| 3015679 | Neutrophils [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.824 | 0 |
+| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.824 | 207,270 |
+| 3004879 | Leukocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.824 | 12,120 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
+| 3008919 | Primary Spermatocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.822 | 0 |
+| 36304129 | Round cells [Presence] in Semen by Light microscopy | LOINC | TRUE |  | 0.821 | 0 |
+| 43054980 | Round cells [#/volume] in Prostatic fluid by Manual count | LOINC | TRUE | 10*6/L | 0.819 | 0 |
+| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.817 | 7,160 |
+| 21491352 | Peritoneal equilibration test panel - Peritoneal dialysis fluid | LOINC | TRUE |  | 0.816 | 0 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
+| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.809 | 0 |
+| 4310943 | Synovial fluid analysis | SNOMED | TRUE |  | 0.808 | 1,750 |
+| 40763641 | Cell count and Differential panel - Peritoneal dialysis fluid | LOINC | TRUE |  | 0.808 | 0 |
+| 3021788 | Differential panel - Synovial fluid | LOINC | TRUE |  | 0.806 | 7,630 |
+| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.805 | 554,540 |
+| 3045788 | Cell count panel - Pleural fluid | LOINC | TRUE |  | 0.805 | 0 |
+| 3012441 | Differential panel - Pleural fluid | LOINC | TRUE |  | 0.804 | 0 |
+| 3044007 | Cell count panel - Peritoneal fluid | LOINC | TRUE |  | 0.800 | 10,420 |
+| 3040976 | Activated protein C resistance [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.795 | 3,070 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
+| 3044320 | Cell count and Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.794 | 0 |
+| 3044941 | Cell count panel - Synovial fluid | LOINC | TRUE |  | 0.793 | 2,680 |
+| 3044282 | Cell count and Differential panel - Pleural fluid | LOINC | TRUE |  | 0.791 | 0 |
+| 3008607 | Semen analysis panel | LOINC | TRUE |  | 0.791 | 6,430 |
+| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.787 | 0 |
+| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.786 | 0 |
+| 37173171 | APCR (activated protein C resistance) presence in plasma | SNOMED | TRUE |  | 0.786 | 0 |
+| 1989216 | Peritoneal dialysis panel | LOINC | TRUE |  | 0.783 | 0 |
+| 3004268 | Protein electrophoresis panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.783 | 1,280 |
+| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.782 | 0 |
+| 3045777 | Cell count and Differential panel - Synovial fluid | LOINC | TRUE |  | 0.781 | 0 |
+| 4306426 | Plasma activated protein C resistance | SNOMED | TRUE |  | 0.781 | 0 |
+| 3004722 | Prolactin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.780 | 1,509,540 |
+| 3033799 | Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.778 | 0 |
+| 40758523 | Protein and Glucose panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.778 | 15,900 |
+| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.776 | 2,080,280 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.774 | 0 |
+| 3000162 | Prolactin [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.774 | 14,250 |
+| 40480857 | Evaluation of peritoneal fluid | SNOMED | TRUE |  | 0.773 | 0 |
+| 3048887 | Activated protein C resistance [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.773 | 0 |
+| 3044298 | Cell count and Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.773 | 30,610 |
+| 44809987 | Serum prolactin polyethylene glycol recovery measurement | SNOMED | TRUE |  | 0.772 | 0 |
+| 3028788 | Bacterial Ag panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.771 | 0 |
+| 3024925 | Prolactin [Mass/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | ug/L | 0.770 | 0 |
+| 4222561 | Activated protein C resistance assay | SNOMED | TRUE |  | 0.770 | 350,370 |
+| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.769 | 0 |
+| 3032627 | TORCH panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.767 | 0 |
+| 3044290 | Cell count panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.766 | 15,300 |
+| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
+| 3021387 | Prolactin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.765 | 79,800 |
+| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.763 | 37,530 |
+| 3010488 | Prolactin [Mass/volume] in Serum or Plasma --1st specimen post XXX challenge | LOINC | TRUE | ug/L | 0.762 | 1,100 |
+| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
+| 3040847 | Prolactin [Mass/volume] in Serum or Plasma --1 hour post dose triple bolus | LOINC | TRUE | ug/L | 0.762 | 0 |
+| 21495030 | Cell count and Differential panel - Dialysis fluid | LOINC | TRUE |  | 0.762 | 0 |
+| 40757361 | Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid | LOINC | TRUE |  | 0.761 | 0 |
+| 45763566 | Peritoneal dialysate analysis compliance | SNOMED | TRUE |  | 0.760 | 0 |
+| 3050146 | Prolactin [Mass/volume] in Serum or Plasma by 3rd IS | LOINC | TRUE |  | 0.760 | 6,270 |
+| 3023592 | Prolactin [Mass/volume] in Serum or Plasma --2nd specimen post XXX challenge | LOINC | TRUE | ug/L | 0.757 | 1,090 |
+| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.757 | 2,300,850 |
+| 37171541 | Monomeric prolactin/total prolactin ratio in serum | SNOMED | TRUE |  | 0.757 | 0 |
+| 3032093 | Cytomegalovirus IgG and IgM panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.753 | 0 |
+| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.752 | 0 |
+| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
+| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.748 | 1,095,870 |
+| 1260014 | Dementia evaluation panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.747 | 0 |
+| 46235372 | Electrolytes 3 panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.746 | 0 |
+| 40768793 | Breast Pathology biopsy report | LOINC | TRUE |  | 0.745 | 0 |
+| 4056996 | Pleural fluid examination | SNOMED | TRUE |  | 0.742 | 0 |
+| 40757362 | Semen analysis fertility panel | LOINC | TRUE |  | 0.742 | 3,960 |
+| 40762348 | Cell count and Differential panel - Pericardial fluid | LOINC | TRUE |  | 0.741 | 0 |
+| 4133843 | Body fluid analysis | SNOMED | TRUE |  | 0.741 | 167,230 |
+| 4106543 | Complete semen analysis | SNOMED | TRUE |  | 0.740 | 652,380 |
+| 3030682 | Semen analysis post vasectomy panel | LOINC | TRUE |  | 0.740 | 1,660 |
+| 3044045 | Cell count and Differential panel - Body fluid | LOINC | TRUE |  | 0.739 | 130,020 |
+| 36305551 | Protein electrophoresis panel - Body fluid | LOINC | TRUE |  | 0.738 | 0 |
+| 4057620 | Ascitic fluid chemistry test | SNOMED | TRUE |  | 0.734 | 0 |
+| 3044696 | Spermatozoa Progressive [Presence] in Semen --post washing | LOINC | TRUE |  | 0.733 | 0 |
+| 40492414 | Measurement of blood gases in mixed venous blood specimen | SNOMED | TRUE |  | 0.732 | 225,280 |
+| 4057464 | Synovial fluid examination | SNOMED | TRUE |  | 0.729 | 0 |
+| 3029242 | Protein C/Coagulation factor X [Mass Ratio] in Platelet poor plasma | LOINC | TRUE |  | 0.729 | 0 |
+| 42870590 | Cell count panel - Pericardial fluid | LOINC | TRUE |  | 0.729 | 0 |
+| 3047671 | Spermatozoa [#/volume] in Semen --post washing | LOINC | TRUE | 10*9/L | 0.728 | 0 |
+| 3049318 | Spermatozoa Motile/Spermatozoa in Semen --post washing | LOINC | TRUE | % | 0.728 | 0 |
+| 3041849 | Gas panel - Venous cord blood | LOINC | TRUE |  | 0.727 | 4,140 |
+| 3048571 | Activated protein C resistance panel - Platelet poor plasma | LOINC | TRUE |  | 0.724 | 0 |
+| 3007211 | Activated protein C resistance [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.720 | 9,720 |
+| 36304424 | Microbiology CNAMTS panel - Synovial fluid | LOINC | TRUE |  | 0.719 | 0 |
+| 40483626 | Measurement of albumin in peritoneal fluid specimen | SNOMED | TRUE |  | 0.717 | 0 |
+| 4260778 | Dialysis fluid examination | SNOMED | TRUE |  | 0.716 | 0 |
+| 4018047 | Protein electrophoresis, synovial fluid | SNOMED | TRUE |  | 0.715 | 0 |
+| 3048658 | Spermatozoa Motile [Presence] in Semen --post washing | LOINC | TRUE |  | 0.713 | 0 |
+| 4040728 | Semen analysis | SNOMED | TRUE |  | 0.712 | 7,670 |
+| 3045292 | Spermatozoa Progressive [Presence] in Semen --pre washing | LOINC | TRUE |  | 0.706 | 0 |
+| 36203795 | Cancer pathology panel - Breast cancer specimen by CAP cancer protocols | LOINC | TRUE |  | 0.666 | 0 |
+| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.659 | 17,650 |
+| 3045035 | Histologic type in Breast tumor | LOINC | TRUE |  | 0.654 | 0 |
+| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.640 | 57,870 |
+| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.634 | 0 |
+| 42529483 | Pathology report intraoperative observation in Specimen Document | LOINC | TRUE |  | 0.624 | 0 |
+| 4156558 | Cytologic examination of breast | SNOMED | TRUE |  | 0.620 | 0 |
+| 36203165 | Surgical margin DCIS involvement [Presence] in Breast cancer specimen by Light microscopy | LOINC | TRUE |  | 0.616 | 0 |
+| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.614 | 247,690 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1943 | -askirje |  |  | 841 | 741 | 100% | name | 100 |  |  | N[436] |  |  |  |  |  |  |
-| 1944 | -kiire |  |  | 731 | 555 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |  |
-| 1945 | b-angap | mmol/l | mmol/l | 51727 | 8124 | 86% | name+unit+values | 0 | [7, 8, 9, 10, 11, 12, 13, 14, 16] | AF[8,16] AM[8,16] MF[8,16] MM[8,16] | A[11853] |  |  | Anionivaje | Blood |  | Anion gap [Moles/volume] in Blood |
-| 1946 | b-angap |  |  | 8184 | 1531 | 14% | name+values | 98.31 | [-4, -3, -3, -2, -2, -2, -1, -1, -1] | AF[8,16] AM[8,16] | A[122] |  |  | Anionivaje | Blood |  | Anion gap [Moles/volume] in Blood |
-| 1947 | b-anionivaje | mmol/l | mmol/l | 11673 | 2774 | 99% | name+unit+values | 0 | [8, 9, 11, 12, 13, 13, 14, 16, 18] | AF[8,16] AM[8,16] | N[2698];A[2128];L[253];H[503] |  |  |  | Blood |  | Anion gap [Moles/volume] in Blood |
-| 1948 | down-riski |  |  | 3450 | 2634 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  | Trisomy 21 risk in Serum or Plasma |
-| 1949 | down-risuh |  |  | 19824 | 12474 | 100% | name | 100 |  |  | N[4496] |  |  |  |  |  | Trisomy 21 risk [Ratio] in Serum or Plasma |
-| 1950 | f-kystat |  |  | 7018 | 3779 | 100% | name | 100 |  |  | N[460];A[363] | NEG 2% |  |  | Feces |  | Ova and parasites [Presence] in Stool |
-| 1951 | ikäriski |  |  | 21402 | 14476 | 100% | name | 100 |  |  | N[4335] |  |  |  |  |  | Trisomy 21 age related risk |
-| 1952 | kiire |  |  | 507 | 445 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |  |
-| 1953 | kissa |  |  | 638 | 608 | 77% | name+values | 77.27 | [0.16, 0.44, 0.8, 1.2, 2.1, 3, 4.8, 6.8, 15] | AF[,0.35] AM[,0.35] | N[11];A[135] | ABOVE 2%, BELOW 75% |  |  |  |  | Cat dander IgE Ab [Units/volume] in Serum |
-| 1954 | koivu |  |  | 647 | 619 | 73% | name+values | 67.7 | [0.4, 0.76, 1.4, 2.6, 3.9, 6, 9.4, 20, 37] | AF[,0.35] AM[,0.35] MF[,0.35] | N[12];A[216] | ABOVE 4%, BELOW 64% |  |  |  |  | Silver birch IgE Ab [Units/volume] in Serum |
-| 1955 | p-angap | mmol/l | mmol/l | 5888 | 3222 | 96% | name+unit+values | 0 | [6, 7, 8, 8, 9, 9, 10, 11, 13] | AF[8,16] AM[8,16] MM[8,16] | A[1802] |  | P -Anionivaje |  | Plasma |  | Anion gap [Moles/volume] in Serum or Plasma |
-| 1956 | p-k-ses | mmol/l | mmol/l | 571 | 149 | 97% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.2, 4.3, 4.5, 4.7, 5.26] |  | A[136] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 1957 | p-kysc | mg/l | mg/l | 61163 | 13671 | 100% | name+unit+values | 0.03 | [0.85, 0.97, 1.09, 1.23, 1.41, 1.63, 1.92, 2.33, 3.11] | AF[0,1.2] AM[0,1.2] MF[0,1] MM[0,1] | N[6631];A[21864];H[20279] |  | P -Kystatiini C |  | Plasma |  | Cystatin C [Mass/volume] in Serum or Plasma |
-| 1958 | p-kystatiinic | mg/l | mg/l | 1074 | 682 | 98% | name+unit+values | 0 | [0.9, 1.01, 1.13, 1.25, 1.44, 1.63, 1.9, 2.39, 3.13] | AF[0,1.2] AM[0,1.2] | N[23];A[720];H[26] |  |  |  | Plasma |  | Cystatin C [Mass/volume] in Serum or Plasma |
-| 1959 | pt-keli-su |  |  | 1886 | 1771 | 100% | name | 100 |  |  |  | BELOW 4% |  |  | Patient |  | Celiac disease panel - Serum |
-| 1960 | pt-keli-xl |  |  | 692 | 685 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Celiac disease panel - Serum |
-| 1961 | pt-keliseu |  |  | 1388 | 1350 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Celiac disease panel - Serum |
-| 1962 | pt-kiire |  |  | 11794 | 8497 | 100% | name | 100 |  |  | N[300] |  |  |  | Patient |  |  |
-| 1963 | pt-klr-tau |  |  | 661 | 612 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1964 | pt-klr-tje |  |  | 3301 | 3035 | 97% | name | 100 |  |  | N[83] |  |  |  | Patient |  |  |
-| 1965 | s-k/l-s-v | ratio | ratio | 42563 | 13253 | 98% | name+unit+values | 0 | [0.18, 0.77, 1.01, 1.2, 1.39, 1.62, 2.01, 3.55, 14.9] | AF[0.52,1.4] AM[0.52,1.4] | N[4614];A[17001];L[1950];H[6733] |  |  |  | Serum | Free or unconjugated | Kappa light chains.free/Lambda light chains.free [Ratio] in Serum |
-| 1966 | s-k/l-s-v |  |  | 889 | 279 | 2% | name | 100 |  | AF[0.52,1.4] AM[0.52,1.4] | N[72];A[219] | BELOW 3% |  |  | Serum | Free or unconjugated | Kappa light chains.free/Lambda light chains.free [Ratio] in Serum |
-| 1967 | s-keli-s |  |  | 506 | 502 | 100% | name | 100 |  |  |  |  |  |  | Serum | Stimulation, stimulated | Celiac disease panel - Serum |
-| 1968 | s-kelia-l |  |  | 546 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease panel - Serum |
-| 1969 | s-kelia-m |  |  | 1699 | 1667 | 100% | name | 100 |  |  |  |  |  |  | Serum | Supine (lying down) | Celiac disease panel - Serum |
-| 1970 | s-keliab |  |  | 9351 | 6608 | 100% | name | 100 |  |  | N[418] |  |  |  | Serum |  | Celiac disease antibody panel - Serum |
-| 1971 | s-keliat1 |  |  | 535 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease panel - Serum |
-| 1972 | s-kelila |  |  | 1465 | 1334 | 100% | name | 100 |  |  | N[89] |  |  |  | Serum |  | Celiac disease panel - Serum |
-| 1973 | s-keliseu |  |  | 30985 | 26396 | 100% | name | 100 |  |  | N[9044] |  |  |  | Serum |  | Celiac disease panel - Serum |
-| 1974 | s-keliseul |  |  | 10249 | 8340 | 100% | name | 100 |  |  | N[770] |  |  |  | Serum |  | Celiac disease panel - Serum |
-| 1975 | s-kelisu |  |  | 3374 | 2870 | 100% | name | 100 |  |  | N[729] |  |  |  | Serum |  | Celiac disease panel - Serum |
-| 1976 | s-kissae | u/ml | u/ml | 2265 | 2140 | 62% | name+unit+values | 0 | [0, 0.01, 0.03, 0.08, 0.27, 0.71, 1.7, 4.22, 13.2] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[213];A[701];H[382] |  |  |  | Serum |  | Cat dander IgE Ab [Units/volume] in Serum |
-| 1977 | s-kissae |  |  | 1410 | 1311 | 38% | name+values | 80.92 | [0.01, 0.02, 0.08, 0.41, 0.92, 1.77, 3.28, 7.07, 18.4] | AF[0,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[229];A[94];H[109] | ABOVE 3%, BELOW 43% |  |  | Serum |  | Cat dander IgE Ab [Units/volume] in Serum |
-| 1978 | s-koirae | u/ml | u/ml | 2296 | 2167 | 62% | name+unit+values | 0 | [0.01, 0.03, 0.06, 0.12, 0.25, 0.53, 1.14, 2.7, 8.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[224];A[692];H[353] |  |  |  | Serum |  | Dog dander IgE Ab [Units/volume] in Serum |
-| 1979 | s-koirae |  |  | 1426 | 1324 | 38% | name+values | 80.22 | [0.02, 0.04, 0.12, 0.25, 0.46, 0.89, 2, 5.86, 11.7] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[219];A[79];H[106] | ABOVE 2%, BELOW 44% |  |  | Serum |  | Dog dander IgE Ab [Units/volume] in Serum |
-| 1980 | s-koivspe | u/ml | u/ml | 788 | 744 | 75% | name+unit+values | 8.12 | [0.01, 0.1, 0.31, 0.87, 2.15, 4.85, 9.9, 17, 40.9] |  | N[6];A[377] |  |  |  | Serum |  | Silver birch IgE Ab [Units/volume] in Serum |
-| 1981 | s-kysc | mg/l | mg/l | 6022 | 2783 | 87% | name+unit+values | 0 | [0.81, 0.89, 0.97, 1.06, 1.17, 1.31, 1.51, 1.8, 2.32] | AF[0.62,1.11] AM[0.61,1.2] | N[734];A[2059];H[477] |  | S -Kystatiini C |  | Serum |  | Cystatin C [Mass/volume] in Serum or Plasma |
-| 1982 | s-kysc |  |  | 869 | 489 | 13% | name+values | 16 | [0.94, 1.12, 1.25, 1.37, 1.55, 1.78, 1.97, 2.31, 3] | AF[0.7,1.53] AM[0.7,1.53] | A[583] |  | S -Kystatiini C |  | Serum |  | Cystatin C [Mass/volume] in Serum or Plasma |
-| 1983 | t18-riski |  |  | 3421 | 2606 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  | Trisomy 18 risk in Serum or Plasma |
-| 1984 | tr13riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trisomy 13 risk [Ratio] in Serum or Plasma |
-| 1985 | tr18riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trisomy 18 risk [Ratio] in Serum or Plasma |
-| 1986 | tri18risuh |  |  | 18779 | 12300 | 100% | name | 100 |  |  | N[4258] |  |  |  |  |  | Trisomy 18 risk [Ratio] in Serum or Plasma |
-| 1987 | ts-kiire |  |  | 720 | 556 | 100% | name | 100 |  |  | A[243] |  |  |  | Tissue |  |  |
-| 1988 | u-käsma |  |  | 954 | 496 | 100% | name | 100 |  |  | N[252] |  |  |  | Urine |  |  |
+| 1976 | -pyör.s. | e6/ml | e6/ml | 1651 | 1201 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.3, 1.9, 3.3] |  | N[764] |  |  |  |  |  | Round cells [#/volume] in Semen |
+| 1977 | ab-vkperus |  |  | 2759 | 1392 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
+| 1978 | as-perust |  |  | 265 | 108 | 100% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  | Body fluid analysis panel - Peritoneal fluid |
+| 1979 | b.pertus |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Bordetella pertussis [Presence] in Specimen |
+| 1980 | cb-vkperus |  |  | 1032 | 412 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas panel - Capillary blood |
+| 1981 | d.pteronys | u/ml | u/ml | 111 | 108 | 15% | name+unit+values | 0 | [0.39, 0.47, 0.56, 0.66, 0.91, 1.2, 1.7, 2.64, 5.69] |  | A[101] |  |  |  |  |  | Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum |
+| 1982 | d.pteronys |  |  | 603 | 574 | 82% | name+values | 80.43 | [0.35, 0.48, 0.54, 0.82, 1.2, 1.79, 2.77, 4.21, 11.1] | AF[,0.35] AM[,0.35] | N[10];A[104] | BELOW 80% |  |  |  |  | Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum |
+| 1983 | li-perust |  |  | 2389 | 1710 | 100% | name | 100 |  |  | N[7] |  |  |  | Cerebrospinal fluid |  | Cerebral spinal fluid analysis panel |
+| 1984 | li-perust1 |  |  | 245 | 215 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Cerebral spinal fluid analysis panel |
+| 1985 | li-perust2 |  |  | 244 | 214 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Cerebral spinal fluid analysis panel |
+| 1986 | li-perust3 |  |  | 245 | 215 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Cerebral spinal fluid analysis panel |
+| 1987 | p-apcres. | form | form | 3154 | 2854 | 99% | name+unit+values | 0 | [2.5, 2.7, 2.8, 2.9, 2.9, 3, 3, 3.1, 3.2] | AF[2.2,] AM[2.2,] MF[2.2,] MM[2.2,] | N[322];A[163];L[31];H[35] |  |  |  | Plasma |  | Activated protein C resistance [Ratio] in Plasma |
+| 1988 | p-posturea | mmol/l | mmol/l | 1584 | 157 | 92% | name+unit+values | 0.06 | [2.6, 3.2, 3.7, 4.3, 4.8, 5.4, 6.1, 6.8, 8.1] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 1989 | p-posturea |  |  | 146 | 68 | 8% | name+values | 2.05 | [3, 3, 3, 4, 4, 5, 6, 6, 8] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 1990 | p-pre-urea | mmol/l | mmol/l | 338 | 35 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
+| 1991 | p-preurea | mmol/l | mmol/l | 2928 | 178 | 90% | name+unit+values | 0 | [11.6, 13.4, 14.9, 16.4, 17.7, 19, 20.4, 22.2, 24.9] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
+| 1992 | p-preurea |  |  | 327 | 105 | 10% | name+values | 0 | [10, 13, 14, 16, 17, 19, 20, 22, 25] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
+| 1993 | pd-perust |  |  | 238 | 27 | 100% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  | Body fluid analysis panel - Peritoneal dialysis fluid |
+| 1994 | perus-s |  |  | 1124 | 514 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |  |
+| 1995 | pf-perust |  |  | 334 | 260 | 100% | name | 100 |  |  |  |  |  |  | Pleural fluid |  | Body fluid analysis panel - Pleural fluid |
+| 1996 | post-urea | mmol/l | mmol/l | 279 | 31 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 1997 | pt-sppesu |  |  | 141 | 68 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Semen analysis post wash panel - Semen |
+| 1998 | s-pr3abg |  |  | 788 | 744 | 94% | name | 98.6 |  | AF[,2] AM[,2] | N[6];H[9] | BELOW 98% |  |  | Serum |  | Proteinase 3 IgG Ab [Units/volume] in Serum |
+| 1999 | s-prlrec | % | % | 2667 | 1878 | 96% | name+unit+values | 0.04 | [63, 69, 71, 74, 76, 77, 79, 82, 86] | AF[60,] | N[613] |  |  |  | Serum |  | Prolactin recovery [Ratio] in Serum or Plasma |
+| 2000 | s-prlrec |  |  | 123 | 116 | 4% | name+values | 29.27 | [59, 63, 66, 69, 72, 74, 76, 79, 81] |  | N[10] |  |  |  | Serum |  | Prolactin recovery [Ratio] in Serum or Plasma |
+| 2001 | s-prlrec,saanto | % | % | 112 | 80 | 100% | name+unit+values | 0 | [71.6, 75, 77, 78, 79, 80, 82, 83, 86] |  |  |  |  |  | Serum |  | Prolactin recovery [Ratio] in Serum or Plasma |
+| 2002 | sp-pesu |  |  | 1185 | 622 | 100% | name | 100 |  |  |  |  |  |  | Sperm / semen |  | Semen analysis post wash panel - Semen |
+| 2003 | sp-pesud |  |  | 150 | 31 | 100% | name | 100 |  |  | N[76] |  |  |  | Sperm / semen |  | Semen analysis post wash panel - Semen |
+| 2004 | sy-perust |  |  | 1367 | 1076 | 100% | name | 100 |  |  | N[25] |  |  |  | Synovial fluid |  | Body fluid analysis panel - Synovial fluid |
+| 2005 | ts-breast |  |  | 1475 | 1384 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study in Breast tissue |
+| 2006 | u-preg-o |  |  | 103 | 89 | 100% | name | 100 |  |  |  | POS 15%, NEG 85% |  |  | Urine | Qualitative test (also semi-quantitative) | Choriogonadotropin [Presence] in Urine |
+| 2007 | u-pregact |  |  | 495 | 99 | 100% | name | 100 |  |  |  | POS 6%, NEG 42% |  |  | Urine |  | Choriogonadotropin [Presence] in Urine |
+| 2008 | vb-vkperus |  |  | 5512 | 1334 | 100% | name | 100 |  |  | A[3497] |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
+| 2009 | zb-vkperus |  |  | 3759 | 607 | 100% | name | 100 |  |  |  |  |  |  | Central blood |  | Blood gas panel - Central venous blood |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,30 +158,81 @@ Here is group 56 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2611 | ab-pco2(t) | kpa | kpa | 5147 | 1547 | 98% | name+unit+values | 0 | [3.8, 4.2, 4.53, 4.8, 5, 5.3, 5.6, 6.1, 7.1] | AF[4.5,6] AM[4.5,6] | A[2480] |  |  |  | Arterial blood |  |
-| 2612 | ab-ph(t) |  |  | 5275 | 1584 | 100% | name+values | 1.73 | [7.31, 7.37, 7.4, 7.42, 7.43, 7.45, 7.46, 7.48, 7.5] | AF[7.35,7.45] AM[7.35,7.45] | A[2407] |  |  |  | Arterial blood |  |
-| 2613 | ab-po2(t) | kpa | kpa | 5149 | 1547 | 98% | name+unit+values | 0 | [7.6, 8.6, 9.3, 9.9, 10.5, 11.2, 12, 13.1, 15.1] | AF[11,14.4] AM[11,14.4] | A[3499] |  |  |  | Arterial blood |  |
-| 2614 | crp(hoitaja) | mg/l | mg/l | 1228 | 568 | 69% | name+unit+values | 0.08 | [7, 9, 13, 21, 29, 40, 54, 78, 110] |  |  |  |  |  |  |  |
-| 2615 | crp(hoitaja) |  |  | 540 | 387 | 31% | name | 100 |  |  |  | BELOW 96% |  |  |  |  |
-| 2616 | crp(päiv.hoitaja) | mg/l | mg/l | 3291 | 1179 | 58% | name+unit+values | 0 | [6, 8, 10, 14, 18, 26, 38, 55, 90] |  |  |  |  |  |  |  |
-| 2617 | crp(päiv.hoitaja) |  |  | 2390 | 1023 | 42% | name | 100 |  |  |  | ABOVE 2%, BELOW 98% |  |  |  |  |
-| 2618 | ekg(päiv.hoitaja) |  |  | 2449 | 970 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2619 | hb(nla) | g/l | g/l | 1062 | 149 | 100% | name+unit+values | 0 | [110, 115, 118, 121, 124, 127, 130, 135, 140] |  |  |  |  |  |  |  |
-| 2620 | hb(päiv.hoitaja) |  |  | 820 | 494 | 94% | name+values | 0 | [101, 112, 119, 125, 131, 135, 139, 146, 152] |  |  |  |  |  |  |  |
-| 2621 | l-baso(a) | % | % | 142479 | 38369 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[8727];A[5710];H[4751] |  |  |  | Leukocyte |  |
-| 2622 | l-eos(a) | % | % | 142543 | 38375 | 100% | name+unit+values | 0 | [0, 1, 2, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] MF[0,6] MM[0,6] | N[7867];A[14038];L[9616];H[6780] |  |  |  | Leukocyte |  |
-| 2623 | l-mono(a) | % | % | 680666 | 85641 | 99% | name+unit+values | 0 | [6, 7, 8, 8, 9, 10, 11, 12, 13] | AF[1,11] AM[1,11] MF[4,9] MM[4,9] | N[243017];A[68175];L[1401];H[94283] |  |  |  | Leukocyte |  |
-| 2624 | l-mono(a) |  |  | 3490 | 1314 | 1% | name | 100 |  | AF[1,11] AM[1,11] MM[4,9] | N[1062];A[19];H[11] |  |  |  | Leukocyte |  |
-| 2625 | non-hdl(paasto) |  |  | 9008 | 7024 | 100% | name+values | 0.1 | [2.1, 2.5, 2.8, 3.1, 3.4, 3.6, 3.9, 4.3, 4.8] |  | N[3220];H[1510] |  |  |  |  |  |
-| 2626 | p-probnp(ksks) | ng/l | ng/l | 594 | 298 | 89% | name+unit+values | 0 | [97, 155, 233, 362, 540, 832, 1340, 2280, 3430] | AF[0,285] AM[0,486] | A[349] |  |  |  | Plasma |  |
-| 2627 | ph(akt) | ph | ph | 16095 | 6589 | 98% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  | N[776] |  |  |  |  |  |
-| 2628 | ro52(ssa) |  |  | 2384 | 2060 | 100% | name | 100 |  |  | A[64] | POS 8%, NEG 86% |  |  |  |  |
-| 2629 | s-ph(akt) | ph | ph | 116414 | 29619 | 99% | name+unit+values | 0.44 | [7.34, 7.36, 7.38, 7.39, 7.4, 7.41, 7.42, 7.43, 7.45] |  | N[1883] |  |  |  | Serum |  |
-| 2630 | s-ph(akt) |  |  | 1357 | 1036 | 1% | name | 100 |  |  | N[10] |  |  |  | Serum |  |
-| 2631 | tark1(eipaasto) |  |  | 842 | 665 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2632 | tark2(paasto) |  |  | 1510 | 1417 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2633 | tark2b(eipaasto) |  |  | 12862 | 11903 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2634 | tnt(päiv.hoitaja) |  |  | 848 | 447 | 99% | name | 89.98 |  |  |  | BELOW 89% |  |  |  |  |
-| 2635 | u-ketoaineet(päiv.hoitaja) |  |  | 1521 | 736 | 100% | name+values | 85.54 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  |  | POS 16%, NEG 82% |  |  | Urine |  |
-| 2636 | uristix(nla) |  |  | 1053 | 137 | 100% | name | 100 |  |  |  | NEG 86% |  |  |  |  |
+| 2579 | ab-laktaat | mmol/l | mmol/l | 5664 | 2554 | 94% | name+unit+values | 0.9 | [0.6, 0.7, 0.9, 1, 1.1, 1.3, 1.6, 1.9, 2.7] | AM[0.5,1.6] | A[1688] |  |  | Laktaatti; -Laktaatti | Arterial blood |  |
+| 2580 | ab-laktaat |  |  | 386 | 340 | 6% | name | 90.67 |  | AF[0.5,1.6] AM[0.5,1.6] | A[24] |  |  | Laktaatti; -Laktaatti | Arterial blood |  |
+| 2581 | ab-laktaatti | mmol/l | mmol/l | 653 | 403 | 98% | name+unit+values | 0 | [0.6, 0.7, 0.8, 1, 1.1, 1.3, 1.6, 2, 3] |  | L[90];H[154] |  |  |  | Arterial blood |  |
+| 2582 | ap-lakt | mmol/l | mmol/l | 1456 | 704 | 99% | name+unit+values | 0 | [0.7, 0.8, 0.97, 1.1, 1.3, 1.5, 1.8, 2.3, 3.2] | AF[0.5,1.6] AM[0.5,1.6] | A[539] |  |  |  |  |  |
+| 2583 | ap-laktaat | mmol/l | mmol/l | 49219 | 10416 | 99% | name+unit+values | 0.02 | [0.7, 0.8, 0.9, 1, 1.2, 1.3, 1.6, 1.9, 2.6] | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[10523];L[126];H[2759] |  |  | Laktaatti; -Laktaatti |  |  |
+| 2584 | ap-laktaat |  |  | 255 | 214 | 1% | name | 94.51 |  | AF[0.5,1.6] AM[0.5,1.6] | A[35];H[10] | ABOVE 14% |  | Laktaatti; -Laktaatti |  |  |
+| 2585 | ap-laktaatti | mmol/l | mmol/l | 5262 | 2303 | 99% | name+unit+values | 0 | [0.6, 0.7, 0.8, 1, 1.1, 1.3, 1.5, 1.9, 2.9] | AF[0.5,1.6] AM[0.5,1.6] | N[2519];A[954];L[31];H[561] |  |  |  |  |  |
+| 2586 | b-lakt-vt | mmol/l | mmol/l | 25937 | 3575 | 100% | name+unit+values | 0 | [0.5, 0.6, 0.8, 0.9, 1, 1.2, 1.4, 1.7, 2.4] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[21660];L[1308];H[2969] |  |  |  | Blood |  |
+| 2587 | b-lakt-vt |  |  | 102 | 77 | 0% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2588 | b-laktaat | mmol/l | mmol/l | 348 | 266 | 49% | name+unit+values | 21.55 | [0.61, 0.71, 0.82, 0.93, 1.08, 1.22, 1.47, 1.89, 2.79] |  | N[11];A[58] |  | B -Laktaatti |  | Blood |  |
+| 2589 | b-laktaat |  |  | 360 | 324 | 51% | name | 100 |  |  | A[9] |  | B -Laktaatti |  | Blood |  |
+| 2590 | b-laktevt | mmol/l | mmol/l | 409 | 268 | 42% | name+unit+values | 0 | [0.74, 0.85, 1, 1.17, 1.35, 1.53, 1.77, 2.2, 2.88] |  | N[32];A[137] |  |  |  | Blood |  |
+| 2591 | b-laktevt |  |  | 572 | 370 | 58% | name+values | 1.57 | [0.72, 0.87, 1, 1.15, 1.33, 1.54, 1.74, 2.12, 2.85] |  | A[172] |  |  |  | Blood |  |
+| 2592 | b-pvkt-vt |  |  | 264 | 239 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2593 | cb-laktaat | mmol/l | mmol/l | 12061 | 6482 | 98% | name+unit+values | 1.64 | [0.9, 1.1, 1.2, 1.4, 1.5, 1.7, 2, 2.3, 2.9] | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[4919];H[252] |  |  | Laktaatti; -Laktaatti | Capillary blood |  |
+| 2594 | cb-laktaat |  |  | 290 | 272 | 2% | name | 97.93 |  | AF[0.5,1.6] AM[0.5,1.6] | A[6] |  |  | Laktaatti; -Laktaatti | Capillary blood |  |
+| 2595 | cp-laktaat | mmol/l | mmol/l | 301 | 140 | 96% | name+unit+values | 0 | [0.9, 1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.3, 3.1] |  | A[11] |  |  | Laktaatti; -Laktaatti |  |  |
+| 2596 | fp-laktaat | mmol/l | mmol/l | 308301 | 33918 | 99% | name+unit+values | 0.01 | [0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.7, 2.3] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[241598];A[4579];L[13925];H[30092];HH[11] |  | fP-Laktaatti |  | Fasting plasma |  |
+| 2597 | fp-laktaat |  |  | 1661 | 854 | 1% | name | 100 |  | AF[0.5,2.2] AM[0.5,2.2] | N[1248];A[20] | BELOW <1% | fP-Laktaatti |  | Fasting plasma |  |
+| 2598 | fp-laktaatti | mmol/l | mmol/l | 2461 | 1401 | 100% | name+unit+values | 0 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2.1, 2.7] | AF[0.5,2.2] AM[0.5,2.2] MM[0.5,2.2] | A[449] |  |  |  | Fasting plasma |  |
+| 2599 | kt/v |  |  | 1964 | 191 | 100% | name+values | 0.36 | [1.15, 1.26, 1.32, 1.37, 1.42, 1.46, 1.51, 1.57, 1.64] |  |  |  |  |  |  |  |
+| 2600 | li-laktaat | mmol/l | mmol/l | 4275 | 3525 | 92% | name+unit+values | 0.26 | [1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.2, 2.5, 3.3] | AF[0.6,2.7] AM[0.6,2.7] | N[295];A[503];H[16] |  | Li-Laktaatti |  | Cerebrospinal fluid |  |
+| 2601 | li-laktaat |  |  | 385 | 356 | 8% | name+values | 44.68 | [1.49, 1.6, 1.7, 1.9, 2, 2, 2, 2.2, 3] | AF[0.6,2.7] AM[0.6,2.7] | N[41];A[37] |  | Li-Laktaatti |  | Cerebrospinal fluid |  |
+| 2602 | mb-k-veka | mmol/l | mmol/l | 2503 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2603 | mb-k-veka |  |  | 109 | 31 | 4% | name | 100 |  |  |  |  |  |  |  |  |
+| 2604 | mb-laktaat | mmol/l | mmol/l | 2454 | 51 | 94% | name+unit | 0 |  |  |  |  |  | Laktaatti; -Laktaatti |  |  |
+| 2605 | mb-laktaat |  |  | 157 | 35 | 6% | name | 100 |  |  |  |  |  | Laktaatti; -Laktaatti |  |  |
+| 2606 | mb-na-veka | mmol/l | mmol/l | 2502 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2607 | mb-na-veka |  |  | 108 | 30 | 4% | name | 100 |  |  |  |  |  |  |  |  |
+| 2608 | p-gluveka | mmol/l | mmol/l | 1581 | 551 | 98% | name+unit+values | 0 | [4.7, 5.1, 5.4, 5.8, 6.2, 6.9, 7.8, 9.2, 12.1] |  |  |  |  |  | Plasma |  |
+| 2609 | p-k-veka | mmol/l | mmol/l | 22018 | 7621 | 96% | name+unit+values | 0 | [3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.3, 4.5, 4.8] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.8] MM[3.3,4.8] | A[3153] |  |  |  | Plasma |  |
+| 2610 | p-k-veka |  |  | 968 | 809 | 4% | name+values | 88.12 | [3.5, 3.8, 3.8, 3.9, 4, 4.1, 4.3, 4.5, 4.7] | AF[3.3,4.8] AM[3.3,4.8] | A[10] |  |  |  | Plasma |  |
+| 2611 | p-laktaat | mmol/l | mmol/l | 21538 | 7392 | 99% | name+unit+values | 0 | [0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1, 2.7] | AF[0.6,2.4] AM[0.6,2.4] MF[0.6,2.4] MM[0.6,2.4] | A[2165];L[120];H[1017] |  |  | Laktaatti; -Laktaatti | Plasma |  |
+| 2612 | p-laktaat |  |  | 119 | 102 | 1% | name | 58.82 |  | AF[0.6,2.4] AM[0.6,2.4] |  |  |  | Laktaatti; -Laktaatti | Plasma |  |
+| 2613 | p-laktaatti | mmol/l | mmol/l | 18054 | 6560 | 100% | name+unit+values | 0 | [0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1, 2.7] | AF[0.6,2.4] AM[0.6,2.4] MF[0.6,2.4] MM[0.6,2.4] | N[9440];A[1906];L[154];H[849] |  |  |  | Plasma |  |
+| 2614 | p-lakveka | mmol/l | mmol/l | 1581 | 550 | 98% | name+unit+values | 0 | [0.9, 1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.1, 2.8] |  | A[290] |  |  |  | Plasma |  |
+| 2615 | p-na-veka | mmol/l | mmol/l | 22020 | 7618 | 96% | name+unit+values | 0 | [133, 136, 137, 138, 139, 140, 141, 142, 144] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | A[7174] |  |  |  | Plasma |  |
+| 2616 | p-na-veka |  |  | 964 | 808 | 4% | name+values | 87.97 | [132, 136, 138, 139, 140, 141, 142, 142, 144] | AF[137,144] AM[137,144] MM[137,144] | A[35] |  |  |  | Plasma |  |
+| 2617 | p-neste-pika,p-k |  |  | 242 | 120 | 100% | name+values | 0.41 | [3.3, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.5] | AM[3.5,4.8] | N[198];L[35];H[9] |  |  |  | Plasma |  |
+| 2618 | p-neste-pika,p-krea |  |  | 238 | 118 | 100% | name+values | 0.42 | [58, 66, 72, 78, 86, 96, 110, 124, 180] | AM[60,100] | N[124];L[18];H[96] |  |  |  | Plasma |  |
+| 2619 | p-neste-pika,p-na |  |  | 243 | 120 | 100% | name+values | 0.41 | [130, 134, 137, 139, 140, 141, 142, 143, 144] | AM[137,144] | N[155];L[70];H[18] |  |  |  | Plasma | Native preparation |
+| 2620 | p-t4v | pmol/l | pmol/l | 110932 | 30444 | 95% | name+unit+values | 0 | [12.6, 13.7, 14.5, 15.2, 15.9, 16.6, 17.4, 18.4, 20] | AF[11,22] AM[11,22] MF[11.4,21] MM[11.4,21] | N[630];A[1939];L[1526];LL[14];H[2842] |  |  |  | Plasma |  |
+| 2621 | p-t4v |  |  | 5757 | 4154 | 5% | name | 100 |  | AF[11,22] AM[11,22] | A[19] | ABOVE <1%, BELOW <1% |  |  | Plasma |  |
+| 2622 | pf-laktaat | mmol/l | mmol/l | 996 | 774 | 92% | name+unit+values | 0.8 | [1.22, 1.5, 1.8, 2.2, 2.7, 3.3, 4.16, 5.5, 8.14] |  | N[25];A[332];H[33] |  |  | Laktaatti; -Laktaatti | Pleural fluid |  |
+| 2623 | pf-laktaatti | mmol/l | mmol/l | 199 | 164 | 100% | name+unit+values | 0 | [1.2, 1.5, 1.7, 2.1, 2.6, 3.1, 3.9, 5.3, 7.3] |  | A[102] |  |  |  | Pleural fluid |  |
+| 2624 | pt-kt/v |  |  | 2375 | 150 | 100% | name+values | 4.17 | [1.18, 1.28, 1.32, 1.36, 1.39, 1.41, 1.45, 1.49, 1.53] |  | N[6];A[48] |  |  |  | Patient |  |
+| 2625 | pt-kt/v1 |  |  | 6200 | 635 | 100% | name+values | 5.34 | [1.107, 1.28, 1.398, 1.487, 1.568, 1.655, 1.744, 1.853, 2.025] |  | N[1925] |  |  |  | Patient |  |
+| 2626 | pt-tk-ekg |  |  | 522 | 354 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2627 | pt-tko-ekg |  |  | 1342 | 726 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2628 | s-laktaatti | mmol/l | mmol/l | 264 | 242 | 100% | name+unit+values | 0 | [1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.1, 2.4] | AF[0.5,2.2] AM[0.5,2.2] | N[224];H[40] |  |  |  | Serum |  |
+| 2629 | s-sänka |  |  | 102 | 76 | 100% | name+values | 0 | [2, 2, 4, 5, 7, 8, 12, 15, 36] | AF[0,30] AM[0,25] | N[91];A[11] |  |  |  | Serum |  |
+| 2630 | s-t4v | pmol/l | pmol/l | 1087 | 647 | 100% | name+unit+values | 0 | [13, 13, 14, 14, 15, 16, 16, 17, 18] | AF[10.2,21] AM[10.2,21] MF[10.2,21] | A[37] |  |  |  | Serum |  |
+| 2631 | s-tk-äpkl |  |  | 523 | 404 | 100% | name | 100 |  |  | N[100] |  |  |  | Serum |  |
+| 2632 | satks,haj |  |  | 1150 | 341 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2633 | sjukhus |  |  | 698 | 230 | 100% | name | 100 |  |  | N[698] |  |  |  |  |  |
+| 2634 | sy-laktaat | mmol/l | mmol/l | 253 | 217 | 46% | name+unit+values | 1.58 | [2.8, 3.3, 3.8, 4.2, 4.6, 5.4, 6.3, 8.2, 11.6] |  | A[205] |  | Sy-Laktaatti |  | Synovial fluid |  |
+| 2635 | sy-laktaat |  |  | 300 | 256 | 54% | name | 92.33 |  |  | N[47];A[18] |  | Sy-Laktaatti |  | Synovial fluid |  |
+| 2636 | u-sakka |  |  | 2747 | 1892 | 100% | name | 100 |  |  | N[875] |  |  | Sakka | Urine |  |
+| 2637 | u-sakka,bakt |  |  | 330 | 195 | 100% | name | 80.91 |  |  |  | POS 69%, NEG 15% |  |  | Urine |  |
+| 2638 | u-sakka,epit |  |  | 1253 | 611 | 100% | name+values | 71.35 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  | NEG 1% |  |  | Urine |  |
+| 2639 | u-sakka,eryt | u/field | u/field | 1249 | 652 | 91% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3, 7] | AF[0,2] AM[0,2] | N[59];H[27] |  |  |  | Urine |  |
+| 2640 | u-sakka,eryt |  |  | 121 | 84 | 9% | name | 100 |  | AF[0,2] AM[0,2] |  | ABOVE 47% |  |  | Urine |  |
+| 2641 | u-sakka,leuk | u/field | u/field | 1089 | 623 | 81% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 10] | AF[0,4] AM[0,4] | N[75];H[10] |  |  |  | Urine |  |
+| 2642 | u-sakka,leuk |  |  | 261 | 141 | 19% | name | 100 |  | AF[0,4] AM[0,4] |  | ABOVE 55% |  |  | Urine |  |
+| 2643 | u-sakka,lier |  |  | 367 | 231 | 100% | name+values | 5.72 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  |
+| 2644 | u-sakka,makrof |  |  | 367 | 231 | 100% | name+values | 4.63 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  |
+| 2645 | u-sakka,muuta |  |  | 456 | 299 | 100% | name+values | 25.88 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  |
+| 2646 | u-seul-pika,gluk |  |  | 286 | 175 | 100% | name | 95.45 |  |  |  | POS 10%, NEG 48% |  |  | Urine |  |
+| 2647 | u-seul-pika,ket |  |  | 285 | 175 | 100% | name | 95.09 |  |  |  | POS 10%, NEG 47% |  |  | Urine |  |
+| 2648 | u-seul-pika,leuk |  |  | 289 | 176 | 100% | name | 81.31 |  |  |  | POS 40%, NEG 29% |  |  | Urine |  |
+| 2649 | u-seul-pika,nitr |  |  | 288 | 176 | 100% | name | 100 |  |  |  | POS 10%, NEG 49% |  |  | Urine |  |
+| 2650 | u-seul-pika,prot |  |  | 286 | 175 | 100% | name | 86.01 |  |  |  | POS 33%, NEG 31% |  |  | Urine |  |
+| 2651 | u-seul-pika,veri |  |  | 285 | 175 | 100% | name | 84.56 |  |  |  | POS 41%, NEG 26% |  |  | Urine |  |
+| 2652 | vb-laktaat | mmol/l | mmol/l | 17600 | 6205 | 96% | name+unit+values | 0.07 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2.1, 2.8] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | A[3058] |  |  | Laktaatti; -Laktaatti | Venous blood |  |
+| 2653 | vb-laktaat |  |  | 703 | 598 | 4% | name+values | 83.21 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.4] | AF[0.5,2.2] AM[0.5,2.2] | A[17] |  |  | Laktaatti; -Laktaatti | Venous blood |  |
+| 2654 | vp-laktaat | mmol/l | mmol/l | 10893 | 4607 | 98% | name+unit+values | 0 | [0.9, 1.1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.3, 2.9] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | A[2203] |  |  | Laktaatti; -Laktaatti |  |  |
+| 2655 | vp-laktaat |  |  | 179 | 174 | 2% | name | 100 |  | AM[0.5,2.2] |  |  |  | Laktaatti; -Laktaatti |  |  |
 

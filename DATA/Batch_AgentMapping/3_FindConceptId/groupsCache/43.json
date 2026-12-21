@@ -1,502 +1,394 @@
 {
   "rows": [
     {
-      "row_id": 1943,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Administrative or non-laboratory code (-askirje, letter/communication) rather than a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1944,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Administrative priority flag (-kiire, urgent/STAT) rather than a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1945,
-      "omop_concept_id": "3039000",
-      "omop_concept_name": "Anion gap in Blood by calculation",
-      "reasoning": "Anion gap bcs angap and analyte_meaning Anionivaje ; [Moles/volume] bcs UNIT mmol/l, deciles 7 to 16, and reference_ranges [8,16] ; in Blood bcs b- prefix ; by calculation bcs anion gap is inherently calculated and no 3- or 4-ion qualifier is stated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1946,
-      "omop_concept_id": "3039000",
-      "omop_concept_name": "Anion gap in Blood by calculation",
-      "reasoning": "Anion gap bcs angap and analyte_meaning Anionivaje ; [Moles/volume] bcs reference_ranges [8,16] match mmol/l despite missing unit and negative non-missing deciles (-4 to -1) ; in Blood bcs b- prefix ; by calculation bcs anion gap is calculated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "98.31% of values are missing and the remaining deciles are negative (-4 to -1), which does not match the [8,16] reference range"
-        }
-      ]
-    },
-    {
-      "row_id": 1947,
-      "omop_concept_id": "3039000",
-      "omop_concept_name": "Anion gap in Blood by calculation",
-      "reasoning": "Anion gap bcs anionivaje ; [Moles/volume] bcs UNIT mmol/l, deciles 8 to 18, and reference_ranges [8,16] ; in Blood bcs b- prefix ; by calculation bcs anion gap is calculated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1948,
-      "omop_concept_id": "3043238",
-      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
-      "reasoning": "Trisomy 21 risk bcs down-riski (Down syndrome risk) ; [Likelihood] bcs riski denotes calculated risk/likelihood with no cutoff stated ; in Fetus bcs prenatal trisomy screening targets fetal risk",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3050401",
-          "reason": "Could represent first-trimester combined screening risk if calculated from maternal age, PAPP-A, hCG, and nuchal translucency, though the code does not state those inputs"
-        }
-      ]
-    },
-    {
-      "row_id": 1949,
-      "omop_concept_id": "3043238",
-      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
-      "reasoning": "Trisomy 21 risk bcs down-risuh (Down riskisuhde) ; [Likelihood] bcs risuh (riskisuhde, risk ratio) represents fetal risk likelihood ; in Fetus bcs prenatal trisomy risk targets the fetus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3050401",
-          "reason": "Could be combined first-trimester Down risk if derived from maternal age, PAPP-A, hCG, and nuchal translucency"
-        }
-      ]
-    },
-    {
-      "row_id": 1950,
-      "omop_concept_id": "3020389",
-      "omop_concept_name": "Ova and parasites identified in Stool by Concentration",
-      "reasoning": "Ova and parasites identified bcs kystat (protozoan cysts) and test_outcome N/A with NEG 2% ; in Stool bcs f- prefix (Feces) ; by Concentration bcs standard Finnish stool cyst/parasite examination uses concentration, though the method is not stated in the code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3003327",
-          "reason": "Code f-kystat does not specify Concentration versus Light microscopy"
-        }
-      ]
-    },
-    {
-      "row_id": 1951,
-      "omop_concept_id": "3049207",
-      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
-      "reasoning": "Fetal Trisomy 21 risk Based on maternal age bcs ikariski (age-related risk in Finnish prenatal Down screening) ; [Likelihood] bcs riski denotes calculated risk",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3052868",
-          "reason": "Code ikariski does not explicitly name Trisomy 21 and could also refer to Trisomy 18 maternal age risk"
-        }
-      ]
-    },
-    {
-      "row_id": 1952,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Administrative priority flag (kiire, urgent/STAT) rather than a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1953,
-      "omop_concept_id": "3023430",
-      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Cat dander IgE Ab bcs kissa (cat) with reference_ranges [,0.35] typical of Phadia allergen-specific IgE ; [Units/volume] bcs deciles 0.16 to 15 and ref upper limit 0.35 kU/l ; in Serum bcs no specimen stated in code, inferred from specific IgE immunoassay",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1954,
-      "omop_concept_id": "3027300",
-      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
-      "reasoning": "Silver Birch IgE Ab bcs koivu (birch) with reference_ranges [,0.35] typical of Phadia specific IgE (standard Nordic birch t3) ; [Units/volume] bcs deciles 0.4 to 37 and ref upper limit 0.35 kU/l ; in Serum bcs no specimen stated in code, inferred from specific IgE immunoassay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034683",
-          "reason": "Code koivu does not specify Silver Birch versus White Birch"
-        }
-      ]
-    },
-    {
-      "row_id": 1955,
-      "omop_concept_id": "3045716",
-      "omop_concept_name": "Anion gap in Serum or Plasma by calculation",
-      "reasoning": "Anion gap bcs angap and LongName P -Anionivaje ; [Moles/volume] bcs UNIT mmol/l, deciles 6 to 13, and reference_ranges [8,16] ; in Serum or Plasma bcs p- prefix (Plasma) ; by calculation bcs anion gap is calculated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1956,
-      "omop_concept_id": "3023103",
-      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Potassium bcs -k- in p-k-ses and deciles 3.5 to 5.26 ; [Moles/volume] bcs UNIT mmol/l and potassium deciles 3.5 to 5.26 ; in Serum or Plasma bcs p- prefix (Plasma); the -ses suffix is an unexplained local qualifier",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The -ses suffix in p-k-ses is unexplained by the code alone"
-        }
-      ]
-    },
-    {
-      "row_id": 1957,
-      "omop_concept_id": "3030366",
-      "omop_concept_name": "Cystatin C [Mass/volume] in Serum or Plasma",
-      "reasoning": "Cystatin C bcs kysc and LongName P -Kystatiini C ; [Mass/volume] bcs UNIT mg/l, deciles 0.85 to 3.11, and reference_ranges [0,1.2] ; in Serum or Plasma bcs p- prefix (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1958,
-      "omop_concept_id": "3030366",
-      "omop_concept_name": "Cystatin C [Mass/volume] in Serum or Plasma",
-      "reasoning": "Cystatin C bcs kystatiinic ; [Mass/volume] bcs UNIT mg/l, deciles 0.9 to 3.13, and reference_ranges [0,1.2] ; in Serum or Plasma bcs p- prefix (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1959,
-      "omop_concept_id": "4310351",
-      "omop_concept_name": "Celiac disease screen",
-      "reasoning": "Celiac disease screen bcs keli-su (keliakia seulonta, celiac screening) and pt- prefix (Patient) without a serum-specific prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36660697",
-          "reason": "LOINC Serum serology panel if Pt-keli-su is an order bundle exclusively for serum celiac serology"
-        }
-      ]
-    },
-    {
-      "row_id": 1960,
-      "omop_concept_id": "4310351",
-      "omop_concept_name": "Celiac disease screen",
-      "reasoning": "Celiac disease screen bcs keli-xl (extended celiac package) and pt- prefix (Patient)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "36660558",
-          "reason": "Extended XL celiac package may include both serology and HLA-DQ2/DQ8 typing"
-        },
-        {
-          "omop_concept_id": "36660697",
-          "reason": "May represent an extended serum-only celiac serology panel"
-        }
-      ]
-    },
-    {
-      "row_id": 1961,
-      "omop_concept_id": "4310351",
-      "omop_concept_name": "Celiac disease screen",
-      "reasoning": "Celiac disease screen bcs keliseu (keliakia seulonta, celiac screening) and pt- prefix (Patient)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36660697",
-          "reason": "LOINC Serum serology panel if Pt-keliseu orders serum celiac antibodies only"
-        }
-      ]
-    },
-    {
-      "row_id": 1962,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Administrative priority flag (pt-kiire, urgent/STAT) rather than a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1963,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code pt-klr-tau is too abbreviated/garbled to identify the test or analyte and no candidate matches",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1964,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code pt-klr-tje is too abbreviated/garbled to identify the test or analyte and no candidate matches",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1965,
-      "omop_concept_id": "3053209",
-      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
-      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs k/l-s-v (kappa/lambda suhde, vapaa) ; [Mass Ratio] bcs UNIT ratio, deciles 0.18 to 14.9, and reference_ranges [0.52,1.4] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1966,
-      "omop_concept_id": "3053209",
-      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
-      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs k/l-s-v (kappa/lambda suhde, vapaa) ; [Mass Ratio] bcs reference_ranges [0.52,1.4] despite missing unit and values ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1967,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keli-s (keliakia seulonta, truncated -s; automatic stimulation suffix decode is spurious) ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "Broader SNOMED screening concept if exact serology panel composition is unknown"
-        }
-      ]
-    },
-    {
-      "row_id": 1968,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs kelia-l (keliakia, likely laaja/broad antibody panel) ; in Serum bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "42870586",
-          "reason": "May correspond specifically to a tTG IgA + DGP IgA/IgG panel"
-        }
-      ]
-    },
-    {
-      "row_id": 1969,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs kelia-m (keliakia panel with local -m qualifier; automatic supine suffix decode is spurious) ; in Serum bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "Generic celiac screen if the -m qualifier indicates a different non-serology variant"
-        }
-      ]
-    },
-    {
-      "row_id": 1970,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliab (keliakia antibodies) ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034859",
-          "reason": "Could be restricted to tissue transglutaminase antibodies alone if Ab only covers tTG"
-        }
-      ]
-    },
-    {
-      "row_id": 1971,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliat1 (keliakia antibody package 1) ; in Serum bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034859",
-          "reason": "Could represent a tissue transglutaminase antibody panel"
-        }
-      ]
-    },
-    {
-      "row_id": 1972,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs kelila (keliakia laaja, broad celiac serology) ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "42870586",
-          "reason": "Broad celiac serology in Finland often corresponds to tTG IgA plus deamidated gliadin IgA and IgG"
-        }
-      ]
-    },
-    {
-      "row_id": 1973,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliseu (keliakia seulonta, celiac screening) ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "SNOMED Celiac disease screen concept"
-        }
-      ]
-    },
-    {
-      "row_id": 1974,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliseul (keliakia seulonta, celiac screening) ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "SNOMED Celiac disease screen concept"
-        }
-      ]
-    },
-    {
-      "row_id": 1975,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs kelisu (keliakia seulonta/suhde, celiac screening) ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "SNOMED Celiac disease screen concept"
-        }
-      ]
-    },
-    {
       "row_id": 1976,
-      "omop_concept_id": "3023430",
-      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Cat dander IgE Ab bcs kissae (kissa = cat, e = IgE) ; [Units/volume] bcs UNIT u/ml, deciles 0 to 13.2, and reference_ranges [,0.35] ; in Serum bcs s- prefix",
-      "certainty": "high",
+      "omop_concept_id": "3003898",
+      "omop_concept_name": "Round cells [#/volume] in Semen",
+      "reasoning": "Round cells bcs -pyör.s. (pyöreät solut) ; [#/volume] bcs UNIT e6/ml (equivalent to 10*9/L) and values [0.1..3.3] ; in Semen bcs no specimen stated explicitly in code (inferred from round cells test in e6/ml)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 1977,
-      "omop_concept_id": "3023430",
-      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Cat dander IgE Ab bcs kissae (kissa = cat, e = IgE) ; [Units/volume] bcs deciles 0.01 to 18.4, reference_ranges [0,0.35], and ABOVE/BELOW 46% censored numeric results ; in Serum bcs s- prefix",
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Arterial blood bcs prefix ab- (Arterial blood)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1978,
-      "omop_concept_id": "3014133",
-      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Dog dander IgE Ab bcs koirae (koira = dog, e = IgE; standard e5 allergen is dog dander) ; [Units/volume] bcs UNIT u/ml, deciles 0.01 to 8.9, and reference_ranges [,0.35] ; in Serum bcs s- prefix",
-      "certainty": "medium",
+      "omop_concept_id": "40480857",
+      "omop_concept_name": "Evaluation of peritoneal fluid",
+      "reasoning": "Evaluation bcs -perust (perustutkimus, basic fluid analysis panel) ; of peritoneal fluid bcs prefix as- (Ascitic fluid) ; SNOMED chosen bcs no general peritoneal fluid analysis LOINC panel is in candidates",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3008136",
-          "reason": "Code koirae does not distinguish dog dander (e5) from dog epithelium (e2)"
+          "omop_concept_id": "3044320",
+          "reason": "LOINC Cell count and Differential panel - Peritoneal fluid if as-perust only orders cell counts and differential"
+        },
+        {
+          "omop_concept_id": "3044007",
+          "reason": "LOINC Cell count panel - Peritoneal fluid if as-perust only orders cell counts without differential"
         }
       ]
     },
     {
       "row_id": 1979,
-      "omop_concept_id": "3014133",
-      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Dog dander IgE Ab bcs koirae (koira = dog, e = IgE) ; [Units/volume] bcs deciles 0.02 to 11.7, reference_ranges [0,0.35], and ABOVE/BELOW 46% censored numeric results ; in Serum bcs s- prefix",
-      "certainty": "medium",
+      "omop_concept_id": "1091469",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen",
+      "reasoning": "Bordetella pertussis bcs b.pertus ; DNA bcs PCR is the standard qualitative pertussis assay, though code does not specify DNA vs Ag vs culture ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3008136",
-          "reason": "Code koirae does not distinguish dog dander (e5) from dog epithelium (e2)"
+          "omop_concept_id": "3011175",
+          "reason": "Bordetella pertussis [Presence] in Specimen by Organism specific culture if b.pertus is a culture rather than PCR"
+        },
+        {
+          "omop_concept_id": "3014584",
+          "reason": "Bordetella pertussis Ag [Presence] in Specimen if b.pertus is an antigen test"
+        },
+        {
+          "omop_concept_id": "3019249",
+          "reason": "Bordetella pertussis Ab [Presence] in Specimen if b.pertus is qualitative serology"
         }
       ]
     },
     {
       "row_id": 1980,
-      "omop_concept_id": "3027300",
-      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
-      "reasoning": "Silver Birch IgE Ab bcs koivspe (koivu = birch, spE = specific IgE; standard Finnish birch allergen t3) ; [Units/volume] bcs UNIT u/ml and deciles 0.01 to 40.9 ; in Serum bcs s- prefix",
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Capillary blood bcs prefix cb- (Capillary blood)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1981,
-      "omop_concept_id": "3030366",
-      "omop_concept_name": "Cystatin C [Mass/volume] in Serum or Plasma",
-      "reasoning": "Cystatin C bcs kysc and LongName S -Kystatiini C ; [Mass/volume] bcs UNIT mg/l, deciles 0.81 to 2.32, and reference_ranges [0.61,1.2] ; in Serum or Plasma bcs s- prefix",
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs d.pteronys (Dermatophagoides pteronyssinus allergen-specific IgE) ; [Units/volume] bcs UNIT u/ml and values [0.39..5.69] above 0.35 cutoff ; in Serum bcs no specimen stated in code (standard for allergen IgE)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1982,
-      "omop_concept_id": "3030366",
-      "omop_concept_name": "Cystatin C [Mass/volume] in Serum or Plasma",
-      "reasoning": "Cystatin C bcs kysc and LongName S -Kystatiini C ; [Mass/volume] bcs deciles 0.94 to 3 and reference_ranges [0.7,1.53] matching mg/l despite missing unit ; in Serum or Plasma bcs s- prefix",
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs d.pteronys (Dermatophagoides pteronyssinus allergen-specific IgE) ; [Units/volume] bcs reference_ranges AF[,0.35] AM[,0.35], deciles [0.35..11.1], and BELOW 80% ; in Serum bcs no specimen stated in code (standard for allergen IgE)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1983,
-      "omop_concept_id": "3047352",
-      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
-      "reasoning": "Trisomy 18 risk bcs t18-riski ; [Likelihood] bcs riski denotes calculated risk with no cutoff stated ; in Fetus bcs prenatal trisomy screening targets fetal risk",
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust (basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "36303380",
-          "reason": "Could be first-trimester combined screening risk if calculated from maternal age, PAPP-A, hCG, and nuchal translucency"
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if li-perust excludes glucose and protein"
+        },
+        {
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if li-perust only includes cell count"
+        },
+        {
+          "omop_concept_id": "40758523",
+          "reason": "Protein and Glucose panel - Cerebral spinal fluid if li-perust only covers CSF chemistry"
         }
       ]
     },
     {
       "row_id": 1984,
-      "omop_concept_id": "40761863",
-      "omop_concept_name": "Trisomy 13 risk [Likelihood] in Fetus",
-      "reasoning": "Trisomy 13 risk bcs tr13riskisuhde ; [Likelihood] bcs riskisuhde denotes risk likelihood ; in Fetus bcs prenatal trisomy risk targets the fetus",
-      "certainty": "medium",
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust1 (tube 1 basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "43533991",
-          "reason": "Trisomy 13 risk in Finland is commonly part of NIPT (cfDNA), though cfDNA is not stated in the code"
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if numbered li-perust1 orders only cell count on tube 1"
+        },
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if tube 1 covers cell count and differential"
         }
       ]
     },
     {
       "row_id": 1985,
-      "omop_concept_id": "3047352",
-      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
-      "reasoning": "Trisomy 18 risk bcs tr18riskisuhde ; [Likelihood] bcs riskisuhde denotes risk likelihood ; in Fetus bcs prenatal trisomy risk targets the fetus",
-      "certainty": "medium",
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust2 (tube 2 basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "43533990",
-          "reason": "Could be NIPT cfDNA-based risk if ordered alongside tr13riskisuhde, though cfDNA is not stated in the code"
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if numbered li-perust2 orders only cell count on tube 2"
+        },
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if tube 2 covers cell count and differential"
         }
       ]
     },
     {
       "row_id": 1986,
-      "omop_concept_id": "3047352",
-      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
-      "reasoning": "Trisomy 18 risk bcs tri18risuh ; [Likelihood] bcs risuh (riskisuhde) denotes risk likelihood ; in Fetus bcs prenatal trisomy risk targets the fetus",
-      "certainty": "medium",
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust3 (tube 3 basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "36303380",
-          "reason": "Could be first-trimester combined screening risk if derived from maternal age, PAPP-A, hCG, and nuchal translucency"
+          "omop_concept_id": "3044290",
+          "reason": "Cell count panel - Cerebral spinal fluid if numbered li-perust3 orders only cell count on tube 3"
+        },
+        {
+          "omop_concept_id": "3044298",
+          "reason": "Cell count and Differential panel - Cerebral spinal fluid if tube 3 covers cell count and differential"
         }
       ]
     },
     {
       "row_id": 1987,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Administrative priority flag (ts-kiire, tissue urgent/STAT) rather than a laboratory measurement",
-      "certainty": "",
+      "omop_concept_id": "3008561",
+      "omop_concept_name": "Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Activated protein C resistance bcs apcres. ; [Time Ratio] bcs values [2.5..3.2] and reference_ranges [2.2,] (UNIT form is non-standard) ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs clotting time ratio >=2.2",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1988,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l and values [2.6..8.1] ; in Serum or Plasma bcs prefix p- (Plasma) ; --post dialysis bcs post in p-posturea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1989,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs values [3..8] matching post-dialysis mmol/L ; in Serum or Plasma bcs prefix p- (Plasma) ; --post dialysis bcs post in p-posturea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1990,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix p- (Plasma) ; --pre dialysis bcs pre in p-pre-urea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1991,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l and values [11.6..24.9] ; in Serum or Plasma bcs prefix p- (Plasma) ; --pre dialysis bcs pre in p-preurea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1992,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs values [10..25] matching pre-dialysis mmol/L ; in Serum or Plasma bcs prefix p- (Plasma) ; --pre dialysis bcs pre in p-preurea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1993,
+      "omop_concept_id": "4260778",
+      "omop_concept_name": "Dialysis fluid examination",
+      "reasoning": "Dialysis fluid examination bcs prefix pd- (Peritoneal dialysis fluid) and -perust (perustutkimus, basic fluid analysis) ; SNOMED chosen bcs no general peritoneal dialysis fluid analysis LOINC panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763641",
+          "reason": "LOINC Cell count and Differential panel - Peritoneal dialysis fluid if pd-perust only covers cells and differential"
+        },
+        {
+          "omop_concept_id": "1989216",
+          "reason": "Peritoneal dialysis panel if pd-perust is a broader peritoneal dialysis monitoring panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1994,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs perus-s (siemennesteen perustutkimus, basic semen analysis, -s is semen rather than stimulation suffix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757362",
+          "reason": "Semen analysis fertility panel if perus-s specifically denotes a fertility-oriented panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1995,
+      "omop_concept_id": "4056996",
+      "omop_concept_name": "Pleural fluid examination",
+      "reasoning": "Pleural fluid examination bcs prefix pf- (Pleural fluid) and -perust (perustutkimus, basic fluid analysis) ; SNOMED chosen bcs no general pleural fluid analysis LOINC panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044282",
+          "reason": "LOINC Cell count and Differential panel - Pleural fluid if pf-perust only orders cell counts and differential"
+        },
+        {
+          "omop_concept_id": "3045788",
+          "reason": "LOINC Cell count panel - Pleural fluid if pf-perust only orders cell counts without differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1996,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs no specimen stated in code (standard for post-dialysis blood urea) ; --post dialysis bcs post in post-urea",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043203",
+          "reason": "Urea [Moles/volume] in Dialysis fluid if post-urea was measured in dialysate rather than blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1997,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code u-kasma cannot be reliably identified as a specific analyte (likely local handling/processing code) and no candidate matches",
+      "reasoning": "Code pt-sppesu is sperm washing (siittiöiden pesu) with no unit or values, representing a post-wash semen panel/preparation; no post-wash semen panel or sperm washing concept is present in the candidate list (only individual --post washing analytes)",
       "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1998,
+      "omop_concept_id": "3052912",
+      "omop_concept_name": "Proteinase 3 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 IgG Ab bcs pr3abg ; [Units/volume] bcs pos_neg_p BELOW 98% and reference_ranges AF[,2] AM[,2] ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1999,
+      "omop_concept_id": "44809987",
+      "omop_concept_name": "Serum prolactin polyethylene glycol recovery measurement",
+      "reasoning": "Serum bcs prefix s- (Serum) ; prolactin polyethylene glycol recovery measurement bcs prlrec, UNIT %, values [63..86], and reference_ranges AF[60,] ; SNOMED chosen bcs no LOINC prolactin recovery concept is in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2000,
+      "omop_concept_id": "44809987",
+      "omop_concept_name": "Serum prolactin polyethylene glycol recovery measurement",
+      "reasoning": "Serum bcs prefix s- (Serum) ; prolactin polyethylene glycol recovery measurement bcs prlrec and values [59..81] matching recovery % ; SNOMED chosen bcs no LOINC prolactin recovery concept is in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2001,
+      "omop_concept_id": "44809987",
+      "omop_concept_name": "Serum prolactin polyethylene glycol recovery measurement",
+      "reasoning": "Serum bcs prefix s- (Serum) ; prolactin polyethylene glycol recovery measurement bcs prlrec,saanto (saanto = recovery), UNIT %, and values [71.6..86] ; SNOMED chosen bcs no LOINC prolactin recovery concept is in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2002,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code sp-pesu is sperm washing (spermapesu) with no unit or values, representing a semen wash preparation or post-wash panel; no post-wash semen panel or sperm washing concept is present in the candidate list (only individual --post washing analytes)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2003,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code sp-pesud is diagnostic sperm washing (diagnostinen spermapesu) with no unit or values; no post-wash semen panel or sperm washing concept is present in the candidate list (only individual --post washing analytes)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2004,
+      "omop_concept_id": "21492677",
+      "omop_concept_name": "Synovial fluid analysis panel - Synovial fluid",
+      "reasoning": "Synovial fluid analysis panel bcs -perust (perustutkimus, basic fluid analysis) ; - Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045777",
+          "reason": "Cell count and Differential panel - Synovial fluid if sy-perust only covers cell count and differential"
+        },
+        {
+          "omop_concept_id": "3044941",
+          "reason": "Cell count panel - Synovial fluid if sy-perust only covers cell count"
+        }
+      ]
+    },
+    {
+      "row_id": 2005,
+      "omop_concept_id": "40768793",
+      "omop_concept_name": "Breast Pathology biopsy report",
+      "reasoning": "Breast Pathology biopsy report bcs prefix ts- (Tissue) and breast (Breast tissue pathology)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203795",
+          "reason": "Cancer pathology panel - Breast cancer specimen by CAP cancer protocols if ts-breast is a surgical breast cancer pathology panel"
+        },
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report as generic tissue biopsy report if breast-specific report is too narrow"
+        }
+      ]
+    },
+    {
+      "row_id": 2006,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs preg (pregnancy hCG) ; [Presence] bcs suffix -o and pos_neg_p POS 15%, NEG 85% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2007,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs preg (pregnancy hCG) ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 6%, NEG 42% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492990",
+          "reason": "Choriogonadotropin [Presence] in Urine by Rapid immunoassay if act denotes a rapid/point-of-care test"
+        },
+        {
+          "omop_concept_id": "3009417",
+          "reason": "Choriogonadotropin.beta subunit [Presence] in Urine if the assay specifically detects beta-hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 2008,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Venous blood bcs prefix vb- (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2009,
+      "omop_concept_id": "1616796",
+      "omop_concept_name": "Gas panel - Central venous blood",
+      "reasoning": "Gas panel bcs vkperus (verikaasut perustutkimus) ; - Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "Most rows in group 43 mapped cleanly: routine chemistry (Anion gap in Blood/Plasma, Cystatin C in Serum/Plasma, Potassium `p-k-ses`), Free Kappa/Lambda light chain ratio (`s-k/l-s-v`), allergen-specific IgE (`kissa`, `koivu`, `s-kissae`, `s-koirae`, `s-koivspe`), stool cysts (`f-kystat`), and prenatal trisomy risks (`down-riski`, `down-risuh`, `ikariski`, `t18-riski`, `tr13riskisuhde`, `tr18riskisuhde`, `tri18risuh`). Seven rows were left unmapped: four are administrative priority/letter codes (`-askirje`, `-kiire`, `pt-kiire`, `ts-kiire`), and three are opaque local codes (`pt-klr-tau`, `pt-klr-tje`, `u-kasma`) with no matching candidates. For `s-keli-s` and `s-kelia-m`, the automated suffix decoder produced spurious meanings (`Stimulation, stimulated` and `Supine (lying down)`) by misreading truncated celiac panel suffixes (`-s` for screening, `-m` for a local variant), which had to be ignored. Finally, `b-angap` row 1946 has 98.31% missing values and negative non-missing deciles (-4 to -1) despite a [8,16] reference range, warranting medium certainty."
+  "reflection": "In group 43, 31 of 34 rows were mapped and 3 rows (`pt-sppesu`, `sp-pesu`, `sp-pesud`) were left unmapped. The clear successes were the blood gas panels (`ab-vkperus`, `cb-vkperus`, `vb-vkperus`, `zb-vkperus`), pre/post-dialysis plasma urea (`p-posturea`, `p-pre-urea`, `p-preurea`, `post-urea`), *D. pteronyssinus* IgE (`d.pteronys` mapped to `European house dust mite IgE Ab [Units/volume] in Serum`), `p-apcres.` (even though `UNIT` was corrupted to `form`, the reference range `>=2.2` and deciles identified `[Time Ratio]`), `s-pr3abg` (where `BELOW 98%` and `AF[,2]` confirmed quantitative `[Units/volume]`), `s-prlrec` (`SNOMED` `Serum prolactin polyethylene glycol recovery measurement`), `u-preg-o`/`u-pregact`, and `-pyör.s.`. Notably, `perus-s` had an empty `loinc_name_guess` and a misleading decoded `suffix_meaning` (`Stimulation, stimulated`), yet belongs to the semen analysis cluster (`Semen analysis panel`, Finnish *siemennesteen perustutkimus*). Main candidate gaps were: (1) no post-wash semen panel or sperm washing procedure for `pt-sppesu`, `sp-pesu`, and `sp-pesud` (only individual `--post washing` analytes were returned); (2) no general LOINC fluid analysis panels for peritoneal, pleural, and peritoneal dialysis fluid (`as-perust`, `pf-perust`, `pd-perust`), requiring SNOMED fluid examination concepts as primaries with LOINC cell count panels as alternatives; and (3) `b.pertus` lacks a component/method indicator (DNA vs Ag vs culture) and LOINC offers no plain `Bordetella pertussis [Presence] in Specimen`."
 }

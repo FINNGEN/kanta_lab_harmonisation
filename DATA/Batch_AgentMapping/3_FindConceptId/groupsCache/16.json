@@ -1,662 +1,644 @@
 {
   "rows": [
     {
-      "row_id": 616,
-      "omop_concept_id": "1001873",
-      "omop_concept_name": "DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
-      "reasoning": "DPYD gene targeted mutation analysis bcs 'dpyd' in '-dpyd' ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs DPYD pharmacogenetic mutation testing",
+      "row_id": 708,
+      "omop_concept_id": "46234826",
+      "omop_concept_name": "Other cells/Leukocytes in Peritoneal fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol means other cells in differential ; [%] bcs UNIT is % and deciles 0-42 fit percentage ; in Peritoneal fluid bcs prefix as- (ascitic fluid) ; by Manual count bcs only Other cells/Leukocytes candidate for peritoneal fluid carries Manual count",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "36659909",
-          "reason": "Code '-dpyd' does not specify targeted vs full gene sequencing"
+          "omop_concept_id": "3008855",
+          "reason": "Leukocytes other/Leukocytes in Peritoneal fluid has no unstated method and high record_count (68,100), though muutsol literally translates to other cells rather than other leukocytes"
         }
       ]
     },
     {
-      "row_id": 617,
-      "omop_concept_id": "3011371",
-      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Neisseria gonorrhoeae DNA bcs 'gc' (gonococcus) and 'nh' (nucleic acid) in '-gcnho/kau' ; [Presence] bcs '-o' suffix and NEG 99% ; in Specimen bcs '/kau' specimen subcode is ambiguous (possibly cervix or throat) ; by NAA with probe detection bcs 'nh' (nucleic acid test)",
-      "certainty": "medium",
+      "row_id": 709,
+      "omop_concept_id": "46234826",
+      "omop_concept_name": "Other cells/Leukocytes in Peritoneal fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol means other cells ; [%] bcs Finnish body fluid differentials report muutsol as % despite missing unit here ; in Peritoneal fluid bcs prefix as- (ascitic fluid) ; by Manual count bcs only Other cells/Leukocytes candidate for peritoneal fluid carries Manual count",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "36032175",
-          "reason": "If '/kau' stands for kohdunkaula (cervix)"
+          "omop_concept_id": "3008855",
+          "reason": "Leukocytes other/Leukocytes in Peritoneal fluid has no unstated method"
         },
         {
-          "omop_concept_id": "3045028",
-          "reason": "If the nucleic acid assay targets rRNA rather than DNA"
+          "omop_concept_id": "",
+          "reason": "With 97.54% missing values and no unit, this slice may hold free-text cell descriptions rather than percentages, and no Peritoneal fluid [Identifier] concept is in the candidate list"
         }
       ]
     },
     {
-      "row_id": 618,
-      "omop_concept_id": "40768797",
-      "omop_concept_name": "Stomach Pathology biopsy report",
-      "reasoning": "Stomach bcs 'gast' in '4043ts-padgast' ; Pathology biopsy report bcs 'ts' (tissue) and 'pad' (pathologic-anatomic diagnosis, Kuntaliitto 4043)",
+      "row_id": 710,
+      "omop_concept_id": "42869858",
+      "omop_concept_name": "Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "leukemia fusion transcript panel bcs fuus-mr denotes fusion gene mRNA transcript screening ; in Blood or Tissue bcs prefix b- (blood) ; by Molecular genetics method bcs -mr (mRNA molecular genetics)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40768804",
-          "reason": "More general tissue pathology biopsy report if Stomach Pathology biopsy report is too document-specific"
+          "omop_concept_id": "43054875",
+          "reason": "Acute and chronic leukemia fusion transcript per control transcript panel if quantitative ratio per control transcript is reported"
         },
         {
-          "omop_concept_id": "4098214",
-          "reason": "SNOMED Histopathology test with high record count, though it lacks the stomach system"
+          "omop_concept_id": "647789",
+          "reason": "Hematologic malignancy gene fusion panel is broader if non-leukemia hematologic fusions are included, though in_target is FALSE"
         }
       ]
     },
     {
-      "row_id": 619,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation [Identifier] bcs 'papa' (Papanicolaou cytology, 4044pt-papa-1) ; in Cervical or vaginal smear or scraping bcs 'papa-1' is a conventional gynecological VCE smear ; by Cyto stain bcs Pap cytology stain",
+      "row_id": 711,
+      "omop_concept_id": "44816914",
+      "omop_concept_name": "CD63 (Activated) Basophils/Basophils in Blood by Flow cytometry (FC)",
+      "reasoning": "CD63 (Activated) Basophils/Basophils bcs muubat is Basophil Activation Test (BAT) for other allergen ; [%] bcs UNIT is % and deciles 1.4-4.6 match percentage ; in Blood bcs prefix b- ; by Flow cytometry (FC) bcs BAT inherently uses flow cytometry",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3025991",
-          "reason": "Narrative form of the same cervical or vaginal smear cytology concept"
-        },
-        {
-          "omop_concept_id": "3025378",
-          "reason": "Cervix-only Cyto stain concept with much higher record count"
+          "omop_concept_id": "3005706",
+          "reason": "CD63 cells/cells in Blood has no method, though BAT specifically normalizes CD63+ basophils to total basophils rather than all cells"
         }
       ]
     },
     {
-      "row_id": 620,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Tissue bcs 'ts' in '4054ts-pad-1' ; Pathology biopsy report bcs 'pad-1' (histopathology of small tissue specimen, Kuntaliitto 4054)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4098214",
-          "reason": "SNOMED Histopathology test is widely used across OHDSI if a generic histopathology test is preferred over a biopsy report"
-        },
-        {
-          "omop_concept_id": "3964745",
-          "reason": "Pathology report microscopic observation in Specimen avoids the 'biopsy' wording"
-        }
-      ]
-    },
-    {
-      "row_id": 621,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Tissue bcs 'ts' in '4056ts-pad-3' ; Pathology biopsy report bcs 'pad-3' (histopathology of tissue specimen, Kuntaliitto 4056)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3964745",
-          "reason": "Code 'pad-3' denotes a larger surgical specimen rather than a small biopsy, so Specimen microscopic observation may fit better"
-        },
-        {
-          "omop_concept_id": "4098214",
-          "reason": "SNOMED Histopathology test avoids the 'biopsy' restriction"
-        }
-      ]
-    },
-    {
-      "row_id": 622,
-      "omop_concept_id": "40758358",
-      "omop_concept_name": "Immune stain study",
-      "reasoning": "Immune stain study bcs 'ih' (immunohistochemical) and 'pad' in '4191ts-pad-ih' ; no tissue system in this LOINC name despite 'ts' in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "Tissue Pathology biopsy report captures the 'ts-pad' tissue specimen but loses the immunohistochemical stain qualifier"
-        }
-      ]
-    },
-    {
-      "row_id": 623,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Tissue bcs 'ts' in '4764ts-padcolo' ; Pathology biopsy report bcs 'pad' (histopathology, Kuntaliitto 4764); colon site from 'colo' is not represented in target candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "645928",
-          "reason": "Specifies Colon, though it is out-of-target (FALSE) and specifies Endoscopy"
-        },
-        {
-          "omop_concept_id": "4098214",
-          "reason": "SNOMED Histopathology test"
-        }
-      ]
-    },
-    {
-      "row_id": 624,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs 'hb' in 'ab-chb' ; [Mass/volume] bcs UNIT 'g/l' and deciles 109-152 ; in Arterial blood bcs 'ab-' prefix",
+      "row_id": 712,
+      "omop_concept_id": "3008511",
+      "omop_concept_name": "Leukocytes other [#/volume] in Blood",
+      "reasoning": "Leukocytes other bcs muut in blood differential denotes other/mid leukocytes ; [#/volume] bcs UNIT e9/l and deciles 0.3-0.8 fit 10*9/L ; in Blood bcs prefix b- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 625,
-      "omop_concept_id": "42869594",
-      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
-      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'o2hb' in 'ab-o2hb' ; [Pure mass fraction] bcs UNIT '%' and deciles 88.5-96.8 with ref range 95-100 ; in Arterial blood bcs 'ab-' prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 626,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs 'thb' in 'ab-thb' ; [Mass/volume] bcs UNIT 'g/l', deciles 87-147, and ref ranges 117-167 ; in Arterial blood bcs 'ab-' prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 627,
-      "omop_concept_id": "3029161",
-      "omop_concept_name": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells",
-      "reasoning": "6-Methylmercaptopurine bcs '6-me-mp' in 'b-6-me-mp' ; [Entitic substance] bcs deciles 109-7307 match pmol/8x10^8 RBC ; in Red Blood Cells bcs thiopurine metabolites are measured per RBC count despite 'b-' whole blood prefix",
+      "row_id": 713,
+      "omop_concept_id": "42869858",
+      "omop_concept_name": "Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "leukemia fusion transcript panel bcs fuus-mr denotes fusion gene mRNA screening ; in Blood or Tissue bcs prefix bm- (bone marrow tissue) ; by Molecular genetics method bcs -mr (mRNA molecular genetics)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "44812021",
-          "reason": "SNOMED concept if non-entitic RBC measurement is preferred, though no unit is provided"
+          "omop_concept_id": "647789",
+          "reason": "Hematologic malignancy gene fusion panel - Specimen covers bone marrow explicitly as Specimen, though in_target is FALSE"
+        },
+        {
+          "omop_concept_id": "43054875",
+          "reason": "Per control transcript panel if normalized transcript ratio is reported"
         }
       ]
     },
     {
-      "row_id": 628,
-      "omop_concept_id": "3030951",
-      "omop_concept_name": "6-Thioguanine [Entitic substance] in Red Blood Cells",
-      "reasoning": "6-Thioguanine bcs '6-tgn' in 'b-6-tgn' ; [Entitic substance] bcs deciles 79-386 match pmol/8x10^8 RBC ; in Red Blood Cells bcs 6-TGN is measured per RBC count despite 'b-' whole blood prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "44812020",
-          "reason": "SNOMED Red blood cell 6-thioguanine nucleotides measurement"
-        }
-      ]
-    },
-    {
-      "row_id": 629,
+      "row_id": 714,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Analyte abbreviation 'bo3' in 'b-bo3-d' cannot be identified from the code or row evidence, and no candidate matches this specific test",
+      "reasoning": "Code e-luov-vr gives Erythrocyte (e-) and Staining (-vr), but the analyte part luov cannot be identified from Finnish lab nomenclature and has no LongName, unit, or values; the earlier guess of RBC morphology is unsupported by luov",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 630,
-      "omop_concept_id": "3029984",
-      "omop_concept_name": "BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
-      "reasoning": "BRCA1+BRCA2 gene targeted mutation analysis bcs 'brcay' in 'b-brcay-d' ; in Blood or Tissue bcs 'b-' prefix ; by Molecular genetics method bcs '-d' DNA test suffix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "36660362",
-          "reason": "BRCA1+BRCA2 deletion+duplication and full mutation analysis has much higher record count and is commonly performed for combined BRCA1/2 testing"
-        },
-        {
-          "omop_concept_id": "40762134",
-          "reason": "Nominal mutations tested for panel if the test reports the panel of variants tested"
-        }
-      ]
-    },
-    {
-      "row_id": 631,
-      "omop_concept_id": "1001873",
-      "omop_concept_name": "DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
-      "reasoning": "DPYD gene targeted mutation analysis bcs 'dpyd' in 'b-dpyd-d' ; in Blood or Tissue bcs 'b-' prefix ; by Molecular genetics method bcs '-d' DNA test suffix",
+      "row_id": 715,
+      "omop_concept_id": "3003327",
+      "omop_concept_name": "Ova and parasites identified in Stool by Light microscopy",
+      "reasoning": "Ova and parasites identified bcs mm-touk means madonmunat ja toukat (helminth ova and larvae) ; in Stool bcs prefix f- (feces) ; by Light microscopy bcs standard microscopic stool ova/larvae exam without special stain stated",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36659909",
-          "reason": "Code does not explicitly state targeted vs full sequencing"
-        }
-      ]
-    },
-    {
-      "row_id": 632,
-      "omop_concept_id": "3039049",
-      "omop_concept_name": "Pharmacogenetic DNA analysis panel",
-      "reasoning": "Pharmacogenetic bcs 'farma' in 'b-farma-d' ; DNA analysis panel bcs '-d' DNA test suffix; Blood specimen from 'b-' is not explicitly in this LOINC name",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21492686",
-          "reason": "Includes Blood or Tissue specimen explicitly"
-        }
-      ]
-    },
-    {
-      "row_id": 633,
-      "omop_concept_id": "3039049",
-      "omop_concept_name": "Pharmacogenetic DNA analysis panel",
-      "reasoning": "Pharmacogenetic bcs 'pgx' in 'b-pgx-d' ; DNA analysis panel bcs '-d' DNA test suffix; Blood specimen from 'b-' is not explicitly in this LOINC name",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21492686",
-          "reason": "Includes Blood or Tissue specimen explicitly"
-        }
-      ]
-    },
-    {
-      "row_id": 634,
-      "omop_concept_id": "40758294",
-      "omop_concept_name": "Paroxysmal nocturnal panel - Blood",
-      "reasoning": "Paroxysmal nocturnal panel bcs 'pnh-la' (PNH broad/laaja panel) in 'b-pnh-la' ; Blood bcs 'b-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1175525",
-          "reason": "More specific GPI-Linked WBC and RBC Ag Panel in Blood if the broad PNH panel tests both lineages"
-        }
-      ]
-    },
-    {
-      "row_id": 635,
-      "omop_concept_id": "3049122",
-      "omop_concept_name": "Sequencing methodology panel - Blood or Tissue by Molecular genetics method",
-      "reasoning": "Sequencing methodology panel bcs 'sekvy' (sequencing panel) in 'b-sekvy-d' ; Blood or Tissue bcs 'b-' prefix ; by Molecular genetics method bcs '-d' DNA test suffix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3049172",
-          "reason": "Sequence variation panel if 'sekvy' reports detected sequence variants rather than methodology"
-        },
-        {
-          "omop_concept_id": "4233623",
-          "reason": "Generic SNOMED Molecular genetic test"
-        }
-      ]
-    },
-    {
-      "row_id": 636,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs 'thb' in 'b-thb' ; [Mass/volume] bcs UNIT 'g/l', deciles 93-156, and ref ranges 117-167 ; in Blood bcs 'b-' prefix",
-      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 637,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code 'bm-aso2-qd' denotes quantitative ASO-PCR minimal residual disease DNA testing in bone marrow without specifying the hematologic malignancy; candidates are all disease-specific (multiple myeloma, AML, ALL, CLL), use flow cytometry or qualitative sequencing, or are non-LOINC Cancer Modifier concepts",
-      "certainty": "",
+      "row_id": 716,
+      "omop_concept_id": "3050675",
+      "omop_concept_name": "Wet mount panel - Vaginal fluid",
+      "reasoning": "Wet mount panel bcs fl-fluor orders the vaginal discharge wet mount bundle with 100% missing values ; in Vaginal fluid bcs prefix fl- (vaginal discharge)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 638,
-      "omop_concept_id": "3026389",
-      "omop_concept_name": "Candida sp identified in Specimen by Organism specific culture",
-      "reasoning": "Candida sp identified bcs 'cand' in 'cand-odl.' and POS 22%/NEG 43% ; in Specimen bcs no specimen stated in code ; by Organism specific culture bcs 'odl' (odling/culture)",
-      "certainty": "high",
+      "row_id": 717,
+      "omop_concept_id": "3001496",
+      "omop_concept_name": "Yeast [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Yeast bcs cand denotes Candida/yeast in wet mount ; [Presence] bcs POS 8%, NEG 92% ; in Vaginal fluid bcs prefix fl- ; by Wet preparation bcs fluor and -na (natiivi)",
+      "certainty": "medium",
       "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies cand (Candida) whereas LOINC wet preparation concept names Yeast; no Candida sp [Presence] in Vaginal fluid by Wet preparation candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 718,
+      "omop_concept_id": "3034456",
+      "omop_concept_name": "Yeast [Presence] in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast bcs cand denotes Candida/yeast ; [Presence] bcs POS 12%, NEG 85% ; in Genital specimen bcs prefix fl- (vaginal discharge) ; by Organism specific culture bcs -vi (viljely)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026389",
+          "reason": "Candida sp identified in Specimen by Organism specific culture matches Candida specifically, though POS/NEG reporting favors [Presence] and Specimen is less specific than Genital specimen"
+        },
         {
           "omop_concept_id": "3034171",
-          "reason": "Yeast [Presence] in Specimen by Organism specific culture if non-Candida yeasts are also reported"
+          "reason": "Yeast [Presence] in Specimen by Organism specific culture has much higher record_count (2,560,900) but less specific specimen"
         }
       ]
     },
     {
-      "row_id": 639,
-      "omop_concept_id": "42869593",
-      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood",
-      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'o2hb' in 'cb-o2hb' ; [Pure mass fraction] bcs UNIT '%' and deciles 82.6-95.1 ; in Capillary blood bcs 'cb-' prefix",
+      "row_id": 719,
+      "omop_concept_id": "3021466",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Wet preparation",
+      "reasoning": "Microscopic observation [Identifier] bcs muuta denotes other microscopic findings ; in Vaginal fluid bcs prefix fl- ; by Wet preparation bcs fluor",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 720,
+      "omop_concept_id": "42870567",
+      "omop_concept_name": "Bacterial vaginosis [Interpretation] in Vaginal fluid Qualitative",
+      "reasoning": "Bacterial vaginosis bcs nsv denotes nonspecific vaginitis (bacterial vaginosis) ; [Interpretation] Qualitative bcs POS 19%, NEG 81% ; in Vaginal fluid bcs prefix fl-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 721,
+      "omop_concept_id": "3035363",
+      "omop_concept_name": "Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Trichomonas vaginalis bcs tric ; [Presence] bcs NEG 100% ; in Vaginal fluid bcs prefix fl- ; by Wet preparation bcs fluor and -na (natiivi)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 640,
-      "omop_concept_id": "40759853",
-      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum by Immunoblot",
-      "reasoning": "Centromere protein B Ab bcs 'cenp-b' in 'cenp-b-ib' ; [Presence] bcs NEG 93% ; in Serum bcs no specimen stated in code (standard for serum autoantibodies) ; by Immunoblot bcs 'ib' suffix",
+      "row_id": 722,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue ; [Presence] bcs binary value_deciles [0, 0, 0, 0, 0, 0, 1, 1, 1] ; in Vaginal fluid bcs fluor and fl- ; by Wet preparation bcs nat (natiivi)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 723,
+      "omop_concept_id": "3001496",
+      "omop_concept_name": "Yeast [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Yeast bcs hiiva (yeast) ; [Presence] bcs binary presence coding expected for wet mount screening with all deciles 0 (<10% positivity) ; in Vaginal fluid bcs fluor and fl- ; by Wet preparation bcs nat (natiivi)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "42529048",
-          "reason": "IgG Ab by Line blot if the assay is IgG-specific line blot"
-        },
-        {
-          "omop_concept_id": "3042239",
-          "reason": "Unmethoded Centromere protein B Ab [Presence] in Serum"
+          "omop_concept_id": "3046989",
+          "reason": "Yeast [#/area] in Vaginal fluid by Wet preparation could fit if 0 represents counts per field rather than binary 0/1 absence"
         }
       ]
     },
     {
-      "row_id": 641,
+      "row_id": 724,
+      "omop_concept_id": "3046986",
+      "omop_concept_name": "Leukocytes [#/area] in Vaginal fluid by Wet preparation",
+      "reasoning": "Leukocytes bcs leuk ; [#/area] bcs integer deciles [0, 1, 1, 2, 2, 3, 5, 6, 10] represent counts per field ; in Vaginal fluid bcs fluor and fl- ; by Wet preparation bcs nat (natiivi)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 725,
+      "omop_concept_id": "3021466",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Wet preparation",
+      "reasoning": "Microscopic observation [Identifier] bcs muuta (other findings) with binary 0/1 values [0, 0, 0, 1, 1, 1, 1, 1, 1] ; in Vaginal fluid bcs fluor ; by Wet preparation bcs nat (natiivi)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 726,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other/Leukocytes bcs l-muut (leukocyte differential other%) and ref range 1-15%, deciles 4-13 ; [%] bcs UNIT is % ; in Blood bcs prefix l- (blood leukocyte diff) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 727,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other/Leukocytes bcs l-muuta (leukocyte differential other) ; [%] bcs Finnish l- diff prefix denotes % and 7.55% carry numeric values despite missing unit ; in Blood bcs prefix l- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008425",
+          "reason": "Leukocytes other [Identifier] in Blood by Automated count if the 92.45% non-numeric records are qualitative comments"
+        }
+      ]
+    },
+    {
+      "row_id": 728,
+      "omop_concept_id": "3022840",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs li-muut in CSF differential ; [%] bcs Finnish CSF diff normally reported in % despite missing unit ; in Cerebral spinal fluid bcs prefix li- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031314",
+          "reason": "Other cells/Leukocytes [Identifier] in Cerebral spinal fluid if 100% missing values represent text comments"
+        },
+        {
+          "omop_concept_id": "46234850",
+          "reason": "Other cells/Leukocytes in Cerebral spinal fluid by Manual count if component is non-leukocyte other cells"
+        }
+      ]
+    },
+    {
+      "row_id": 729,
+      "omop_concept_id": "46234850",
+      "omop_concept_name": "Other cells/Leukocytes in Cerebral spinal fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol (other cells) ; [%] bcs UNIT % and ref range 0-1 ; in Cerebral spinal fluid bcs prefix li- ; by Manual count bcs only Other cells/Leukocytes CSF candidate carries Manual count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022840",
+          "reason": "Leukocytes other/Leukocytes in Cerebral spinal fluid has no unstated method and high record_count (93,390)"
+        }
+      ]
+    },
+    {
+      "row_id": 730,
+      "omop_concept_id": "46234850",
+      "omop_concept_name": "Other cells/Leukocytes in Cerebral spinal fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol (other cells) ; [%] bcs ref range AF[0,1] AM[0,1] matches % despite missing unit ; in Cerebral spinal fluid bcs prefix li- ; by Manual count bcs only Other cells/Leukocytes CSF candidate carries Manual count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022840",
+          "reason": "Leukocytes other/Leukocytes in Cerebral spinal fluid has no unstated method and high record_count (93,390)"
+        }
+      ]
+    },
+    {
+      "row_id": 731,
+      "omop_concept_id": "46234850",
+      "omop_concept_name": "Other cells/Leukocytes in Cerebral spinal fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsolut (other cells) ; [%] bcs Finnish CSF diff normally reported in % despite missing unit ; in Cerebral spinal fluid bcs prefix li- ; by Manual count bcs only Other cells/Leukocytes CSF candidate carries Manual count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022840",
+          "reason": "Leukocytes other/Leukocytes in Cerebral spinal fluid has no unstated method and high record_count (93,390)"
+        },
+        {
+          "omop_concept_id": "3031314",
+          "reason": "Other cells/Leukocytes [Identifier] in Cerebral spinal fluid if 100% missing numeric values reflect text entries"
+        }
+      ]
+    },
+    {
+      "row_id": 732,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luusto-is (bone isoenzyme) ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 25-105, and ref ranges <66/<77 ; in Serum or Plasma bcs no specimen stated in code, inferred from U/L enzyme activity and ref ranges",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 733,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other/Leukocytes bcs muut (MID) with deciles 4-12 and ref range 2-17 ; [%] bcs UNIT is % ; in Blood bcs no specimen stated in code, inferred from 2-17% blood differential range ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 734,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other/Leukocytes bcs muut and ref range AF[2,17] ; [%] bcs 2-17 ref range indicates % despite missing unit ; in Blood bcs no specimen stated in code, inferred from 2-17% blood differential range ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 735,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other/Leukocytes bcs muut,3-osa (3-part diff MID) with deciles 3.4-7.1 and ref range 2-17 ; [%] bcs UNIT is % ; in Blood bcs no specimen stated in code, inferred from 2-17% blood diff range ; no explicit method word in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042177",
+          "reason": "Leukocytes other/Leukocytes in Blood by Automated count if 3-osa (3-part differential) is treated as specifying automated hematology analyzer method"
+        }
+      ]
+    },
+    {
+      "row_id": 736,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Analyte/procedure component 'gyn-hoi' in 'fl-gyn-hoi' cannot be reliably identified from the code or row evidence (no values, no unit, only N[54]), and no unmethoded vaginal fluid microscopy candidate exists",
+      "reasoning": "Code muuthav. (muut havainnot, other observations) gives neither analyte nor specimen and has no unit, values, reference range, or LongName",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 642,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs 'non-hdl' in 'p-non-hdl.' ; [Moles/volume] bcs deciles 1.6-4.1 match mmol/l ; in Serum or Plasma bcs 'p-' prefix",
+      "row_id": 737,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code muuttutk (muut tutkimukset, other tests) is a generic administrative/miscellaneous placeholder with no identifiable analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 738,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs lupusak. ; [Interpretation] bcs POS 8%, NEG 75% qualitative reporting ; in Platelet poor plasma bcs prefix p- (plasma) and coagulation testing",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 643,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs 'pbnp' in 'p-pbnp-lb' and ref range <125 ; [Mass/volume] bcs UNIT 'ng/l' and deciles 112-3782 ; in Serum or Plasma bcs 'p-' prefix",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "42529224",
-          "reason": "Adds by Immunoassay if the unclear '-lb' suffix denotes an immunoassay method"
-        }
-      ]
-    },
-    {
-      "row_id": 644,
-      "omop_concept_id": "3027923",
-      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
-      "reasoning": "C peptide bcs 'c-pep' in 's-c-pep-a' ; [Moles/volume] bcs UNIT 'nmol/l', deciles 0.3-2.5, and ref range 0.7-1.6 ; in Serum or Plasma bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40759040",
-          "reason": "If '-a' stands for ateria (post meal)"
-        },
-        {
-          "omop_concept_id": "3032836",
-          "reason": "If '-a' denotes a morning/fasting sample"
-        }
-      ]
-    },
-    {
-      "row_id": 645,
-      "omop_concept_id": "3027923",
-      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
-      "reasoning": "C peptide bcs 'c-pep' in 's-c-pep-a' ; [Moles/volume] bcs deciles 0.3-2.37 and ref range 0.7-1.6 match nmol/l ; in Serum or Plasma bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40759040",
-          "reason": "If '-a' stands for ateria (post meal)"
-        },
-        {
-          "omop_concept_id": "3032836",
-          "reason": "If '-a' denotes a morning/fasting sample"
-        }
-      ]
-    },
-    {
-      "row_id": 646,
-      "omop_concept_id": "3038026",
-      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
-      "reasoning": "Centromere Ab bcs 'cenp-ab' in 's-cenp-ab' ; [Units/volume] bcs ref range <7 and ABOVE 2%/BELOW 28% ; in Serum bcs 's-' prefix",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3039162",
-          "reason": "Centromere protein B Ab [Units/volume] in Serum if the assay specifically uses CENP-B antigen"
-        }
-      ]
-    },
-    {
-      "row_id": 647,
-      "omop_concept_id": "40771025",
-      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
-      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs 'd-25-32' in 's-d-25-32' ; [Moles/volume] bcs UNIT 'nmol/l', deciles 43-108, and ref range >50 ; in Serum or Plasma bcs 's-' prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 648,
-      "omop_concept_id": "3033443",
-      "omop_concept_name": "Salmonella paratyphi B O Ab [Titer] in Serum",
-      "reasoning": "Salmonella paratyphi B O Ab bcs 'o4.5.12' (group B Salmonella O antigens 4,5,12) in 's-o4.5.12' ; [Titer] bcs ref range <160 and BELOW 83% ; in Serum bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3036071",
-          "reason": "O4,5,12 is shared by S. paratyphi B and S. typhimurium, so Salmonella sp Ab [Titer] in Serum is an alternative"
-        },
-        {
-          "omop_concept_id": "3011418",
-          "reason": "Adds by Agglutination (standard Widal methodology)"
-        }
-      ]
-    },
-    {
-      "row_id": 649,
-      "omop_concept_id": "3021584",
-      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
-      "reasoning": "Pregnancy associated plasma protein A bcs 'papp-a' in 's-papp-a' ; [Units/volume] bcs UNIT 'mu/l' and deciles 221-2162 ; in Serum or Plasma bcs 's-' prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 650,
-      "omop_concept_id": "40762119",
-      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
-      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs 'rnp70-ab' in 's-rnp70-ab' ; [Units/volume] bcs ref range <7 and BELOW 28% ; in Serum bcs 's-' prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 651,
-      "omop_concept_id": "3002522",
-      "omop_concept_name": "Salmonella paratyphi A H Ab [Titer] in Serum",
-      "reasoning": "Salmonella paratyphi A H Ab bcs 'h:a' (flagellar H antigen a) in 's-w-h:a' ; [Titer] bcs ref range <320 and BELOW 98% ; in Serum bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3038085",
-          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
-        }
-      ]
-    },
-    {
-      "row_id": 652,
-      "omop_concept_id": "3000250",
-      "omop_concept_name": "Salmonella paratyphi B H Ab [Titer] in Serum",
-      "reasoning": "Salmonella paratyphi B H Ab bcs 'h:b' (flagellar H antigen b) in 's-w-h:b' ; [Titer] bcs ref range <320 and BELOW 92% ; in Serum bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3021820",
-          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
-        }
-      ]
-    },
-    {
-      "row_id": 653,
-      "omop_concept_id": "3037615",
-      "omop_concept_name": "Salmonella typhi H Ab [Titer] in Serum",
-      "reasoning": "Salmonella typhi H Ab bcs 'h:d' (flagellar H antigen d) in 's-w-h:d' ; [Titer] bcs ref range <320 and BELOW 95% ; in Serum bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044613",
-          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
-        },
-        {
-          "omop_concept_id": "3008700",
-          "reason": "Explicitly includes 'H D' antigen designation"
-        }
-      ]
-    },
-    {
-      "row_id": 654,
-      "omop_concept_id": "3044323",
-      "omop_concept_name": "Salmonella enteritidis H Ab [Titer] in Serum",
-      "reasoning": "Salmonella enteritidis H Ab bcs 'h:g.m' (flagellar H antigen g,m) in 's-w-h:g.m' ; [Titer] bcs ref range <320 and BELOW 96% ; in Serum bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3045186",
-          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
-        }
-      ]
-    },
-    {
-      "row_id": 655,
-      "omop_concept_id": "3044332",
-      "omop_concept_name": "Salmonella typhimurium H Ab [Titer] in Serum",
-      "reasoning": "Salmonella typhimurium H Ab bcs 'h:i' (flagellar H antigen i) in 's-w-h:i' ; [Titer] bcs ref range <320 and BELOW 95% ; in Serum bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3045198",
-          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
-        }
-      ]
-    },
-    {
-      "row_id": 656,
-      "omop_concept_id": "3044607",
-      "omop_concept_name": "Salmonella paratyphi C O Ab [Titer] in Serum by Agglutination",
-      "reasoning": "Salmonella paratyphi C O Ab bcs 'o6.7' (group C1 O antigens 6,7) in 's-w-o6.7' ; [Titer] bcs ref range <160 and BELOW 97% ; in Serum bcs 's-' prefix ; by Agglutination bcs 'w' (Widal) and no unmethoded O6,7 candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3036071",
-          "reason": "O6,7 is a group C1 Salmonella O antigen not exclusive to S. paratyphi C, so Salmonella sp Ab [Titer] in Serum is a less specific alternative"
-        }
-      ]
-    },
-    {
-      "row_id": 657,
-      "omop_concept_id": "3037960",
-      "omop_concept_name": "Salmonella typhi O Ab [Titer] in Serum",
-      "reasoning": "Salmonella typhi O Ab bcs 'o9.12' (group D1 O antigens 9,12) in 's-w-o9.12' ; [Titer] bcs ref range <160 and BELOW 96% ; in Serum bcs 's-' prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044621",
-          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
-        },
-        {
-          "omop_concept_id": "3043892",
-          "reason": "Salmonella typhi O D Ab [Titer] in Serum"
-        }
-      ]
-    },
-    {
-      "row_id": 658,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs 'om.p.' (ominaispaino) in 'u-om.p.' and deciles 1.01-1.025 ; of Urine bcs 'u-' prefix",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000330",
-          "reason": "Deciles step by 0.005 (1.01, 1.015, 1.02, 1.025), which is characteristic of a test strip, though no method is stated in the code"
-        }
-      ]
-    },
-    {
-      "row_id": 659,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs 'om.p.' (ominaispaino) in 'u-om.p.-o' and deciles 1.01-1.025 ; of Urine bcs 'u-' prefix ; no method stated in '-o' (semi-quantitative)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000330",
-          "reason": "Suffix '-o' and 0.005-step deciles strongly suggest dipstick/test strip measurement"
-        }
-      ]
-    },
-    {
-      "row_id": 660,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs 'ph' in 'u-ph-0', deciles 5-7, and ref range 5-7 ; of Urine bcs 'u-' prefix",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022621",
-          "reason": "Values step by 0.5 and '-0' may be a typo for '-o' (dipstick), though no method is stated in the code"
-        }
-      ]
-    },
-    {
-      "row_id": 661,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs 'ph' in 'u-ph-huu' and deciles 5-7.5 ; of Urine bcs 'u-' prefix",
-      "certainty": "medium",
+      "row_id": 739,
+      "omop_concept_id": "37021492",
+      "omop_concept_name": "Other cells/Leukocytes in Dialysis fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol ; [%] bcs Finnish dialysis fluid cell differential uses % despite missing unit ; in Dialysis fluid bcs prefix pd- (peritoneal dialysis fluid) ; by Manual count bcs only Other cells/Leukocytes dialysis candidate carries Manual count",
+      "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Meaning of local suffix '-huu' in 'u-ph-huu' is unclear"
-        },
-        {
-          "omop_concept_id": "3022621",
-          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+          "reason": "Candidate uses broader Dialysis fluid rather than Peritoneal dialysis fluid and adds unstated by Manual count; no unit or values in row"
         }
       ]
     },
     {
-      "row_id": 662,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs 'ph' in 'u-ph-hy' and deciles 5.5-7 ; of Urine bcs 'u-' prefix",
+      "row_id": 740,
+      "omop_concept_id": "46234832",
+      "omop_concept_name": "Other cells/Leukocytes in Pleural fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol (other cells) ; [%] bcs UNIT is % and deciles 0-40 fit percentage ; in Pleural fluid bcs prefix pf- ; by Manual count bcs only Other cells/Leukocytes pleural candidate carries Manual count",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Meaning of suffix '-hy' in 'u-ph-hy' is unclear"
+          "omop_concept_id": "3015094",
+          "reason": "Leukocytes other/Leukocytes in Pleural fluid has no unstated method and high record_count (44,820)"
+        }
+      ]
+    },
+    {
+      "row_id": 741,
+      "omop_concept_id": "46234832",
+      "omop_concept_name": "Other cells/Leukocytes in Pleural fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol ; [%] bcs Finnish pleural cell diff normally reported in % despite missing unit ; in Pleural fluid bcs prefix pf- ; by Manual count bcs only Other cells/Leukocytes pleural candidate carries Manual count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015094",
+          "reason": "Leukocytes other/Leukocytes in Pleural fluid has no unstated method and high record_count (44,820)"
+        }
+      ]
+    },
+    {
+      "row_id": 742,
+      "omop_concept_id": "46234832",
+      "omop_concept_name": "Other cells/Leukocytes in Pleural fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsolut ; [%] bcs Finnish pleural cell diff normally reported in % despite missing unit ; in Pleural fluid bcs prefix pf- ; by Manual count bcs only Other cells/Leukocytes pleural candidate carries Manual count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015094",
+          "reason": "Leukocytes other/Leukocytes in Pleural fluid has no unstated method and high record_count (44,820)"
+        }
+      ]
+    },
+    {
+      "row_id": 743,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-luuspeg denotes nuclear medicine bone SPECT (luuston SPECT), and the candidate list contains no nuclear medicine / bone SPECT concepts (only DXA and CT bone density)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 744,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-luustog denotes nuclear medicine bone scintigraphy (luuston gammakuvaus), and the candidate list contains no nuclear medicine bone scan concepts (only DXA and CT bone density)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 745,
+      "omop_concept_id": "42529473",
+      "omop_concept_name": "Bone density quantitative measurement by DXA panel",
+      "reasoning": "Bone density quantitative measurement by DXA panel bcs pt-luutih2 is a 2-site whole-patient bone density investigation (luuntiheys) with 100% missing numeric values representing the panel/order",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051343",
+          "reason": "DXA Bone [Mass/Area] Bone density has higher record_count (9,132,640) if mapped to single generic DXA measurement rather than panel"
         },
         {
-          "omop_concept_id": "3022621",
-          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+          "omop_concept_id": "4195803",
+          "reason": "Bone density scan (SNOMED) if treated as procedure/scan record without DXA method specified"
         }
       ]
     },
     {
-      "row_id": 663,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs 'ph' in 'u-ph.' and deciles 5-7 ; of Urine bcs 'u-' prefix",
-      "certainty": "high",
+      "row_id": 746,
+      "omop_concept_id": "42529473",
+      "omop_concept_name": "Bone density quantitative measurement by DXA panel",
+      "reasoning": "Bone density quantitative measurement by DXA panel bcs pt-luutih3 is a 3-site whole-patient bone density investigation (luuntiheys) with 100% missing numeric values representing the panel/order",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3022621",
-          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+          "omop_concept_id": "3051343",
+          "reason": "DXA Bone [Mass/Area] Bone density has higher record_count (9,132,640) if mapped to generic DXA measurement"
         }
       ]
     },
     {
-      "row_id": 664,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs 'ph' in 'u-phv' and deciles 5-7 ; of Urine bcs 'u-' prefix",
-      "certainty": "high",
+      "row_id": 747,
+      "omop_concept_id": "42529473",
+      "omop_concept_name": "Bone density quantitative measurement by DXA panel",
+      "reasoning": "Bone density quantitative measurement by DXA panel bcs pt-luutil2 mirrors 2-site bone density (luutih2 variant) with whole-patient prefix pt- and 100% missing values",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3022621",
-          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+          "omop_concept_id": "3051343",
+          "reason": "DXA Bone [Mass/Area] Bone density if mapped to single measurement"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "luutil2 spelling differs from luutih2 and could represent a local bone density variant without confirmed DXA method"
         }
       ]
     },
     {
-      "row_id": 665,
-      "omop_concept_id": "42869591",
-      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood",
-      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'o2hb' in 'vb-o2hb' ; [Pure mass fraction] bcs UNIT '%' and deciles 54.6-79.4 ; in Venous blood bcs 'vb-' prefix",
+      "row_id": 748,
+      "omop_concept_id": "42529473",
+      "omop_concept_name": "Bone density quantitative measurement by DXA panel",
+      "reasoning": "Bone density quantitative measurement by DXA panel bcs pt-luutil3 mirrors 3-site bone density (luutih3 variant) with whole-patient prefix pt- and 100% missing values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051343",
+          "reason": "DXA Bone [Mass/Area] Bone density if mapped to single measurement"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "luutil3 spelling differs from luutih3 and could represent a local bone density variant without confirmed DXA method"
+        }
+      ]
+    },
+    {
+      "row_id": 749,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luust (bone AFOS) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 20-63.7 ; in Serum or Plasma bcs prefix s- (serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 666,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs 'thb' in 'vb-thb' ; [Mass/volume] bcs UNIT 'g/l', deciles 96-156, and ref ranges 117-167 ; in Venous blood bcs 'vb-' prefix",
+      "row_id": 750,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luusto (bone AFOS) ; [Enzymatic activity/volume] bcs deciles 26-94 fit U/L enzymatic activity rather than ug/L mass concentration ; in Serum or Plasma bcs prefix s- (serum)",
       "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 751,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-puuer (tree pollen IgE screen/specification, u/ml, ref <0.35) has no matching Tree pollen or Tree pollen mix IgE Ab concept in the candidate list, which contains only unrelated single pollen species (pear, olive, mango, etc.)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 752,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs sy-muut in synovial fluid cell diff ; [%] bcs synovial fluid diff normally reported as % despite missing unit ; in Synovial fluid bcs prefix sy- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234831",
+          "reason": "Other cells/Leukocytes in Synovial fluid by Manual count if component is non-leukocyte other cells"
+        },
+        {
+          "omop_concept_id": "3029037",
+          "reason": "Other cells/Leukocytes [Identifier] in Synovial fluid if 100% missing values represent qualitative text notes"
+        }
+      ]
+    },
+    {
+      "row_id": 753,
+      "omop_concept_id": "46234831",
+      "omop_concept_name": "Other cells/Leukocytes in Synovial fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol (other cells) ; [%] bcs UNIT is % and deciles 0-12 fit percentage ; in Synovial fluid bcs prefix sy- ; by Manual count bcs only Other cells/Leukocytes synovial candidate carries Manual count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013794",
+          "reason": "Leukocytes other/Leukocytes in Synovial fluid has no unstated method and higher record_count (11,570)"
+        }
+      ]
+    },
+    {
+      "row_id": 754,
+      "omop_concept_id": "46234831",
+      "omop_concept_name": "Other cells/Leukocytes in Synovial fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsol (other cells) ; [%] bcs deciles 0-11 match % despite missing unit ; in Synovial fluid bcs prefix sy- ; by Manual count bcs only Other cells/Leukocytes synovial candidate carries Manual count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013794",
+          "reason": "Leukocytes other/Leukocytes in Synovial fluid has no unstated method and higher record_count (11,570)"
+        }
+      ]
+    },
+    {
+      "row_id": 755,
+      "omop_concept_id": "46234831",
+      "omop_concept_name": "Other cells/Leukocytes in Synovial fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsolut (other cells) ; [%] bcs UNIT is % and deciles 0-1 fit percentage ; in Synovial fluid bcs prefix sy- ; by Manual count bcs only Other cells/Leukocytes synovial candidate carries Manual count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013794",
+          "reason": "Leukocytes other/Leukocytes in Synovial fluid has no unstated method and higher record_count (11,570)"
+        }
+      ]
+    },
+    {
+      "row_id": 756,
+      "omop_concept_id": "46234831",
+      "omop_concept_name": "Other cells/Leukocytes in Synovial fluid by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muutsolut (other cells) ; [%] bcs Finnish synovial cell diff normally uses % despite missing unit ; in Synovial fluid bcs prefix sy- ; by Manual count bcs only Other cells/Leukocytes synovial candidate carries Manual count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013794",
+          "reason": "Leukocytes other/Leukocytes in Synovial fluid has no unstated method and higher record_count (11,570)"
+        },
+        {
+          "omop_concept_id": "3029037",
+          "reason": "Other cells/Leukocytes [Identifier] in Synovial fluid if 100% missing values reflect text comments"
+        }
+      ]
+    },
+    {
+      "row_id": 757,
+      "omop_concept_id": "21491346",
+      "omop_concept_name": "Pathologic casts [#/volume] in Urine by Automated count",
+      "reasoning": "Pathologic casts bcs muulier (other/non-hyaline casts in automated urinalysis) ; [#/volume] bcs UNIT e6/l and ref range <1 ; in Urine bcs prefix u- ; by Automated count bcs quantized deciles 0.13-0.41 x 10*6/L reflect automated flow cytometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041694",
+          "reason": "Casts type not specified [#/volume] in Urine by Computer assisted method if muulier denotes unspecified rather than pathologic casts"
+        },
+        {
+          "omop_concept_id": "3030467",
+          "reason": "Casts [#/volume] in Urine by Automated count has high record_count (211,150) though it represents total casts"
+        }
+      ]
+    },
+    {
+      "row_id": 758,
+      "omop_concept_id": "21491346",
+      "omop_concept_name": "Pathologic casts [#/volume] in Urine by Automated count",
+      "reasoning": "Pathologic casts bcs muulier (other/non-hyaline casts) ; [#/volume] bcs decile 0.13 and ref range <1 fit 10*6/L despite missing unit ; in Urine bcs prefix u- ; by Automated count bcs quantized 0.13 value reflects automated flow cytometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041694",
+          "reason": "Casts type not specified [#/volume] in Urine by Computer assisted method if unspecified casts rather than pathologic casts"
+        },
+        {
+          "omop_concept_id": "3030467",
+          "reason": "Casts [#/volume] in Urine by Automated count has high record_count (211,150)"
+        }
+      ]
+    },
+    {
+      "row_id": 759,
+      "omop_concept_id": "40761543",
+      "omop_concept_name": "Other elements [Identifier] in Urine sediment by Light microscopy",
+      "reasoning": "Other elements bcs u-muuta ; [Identifier] bcs closest available property in candidate list although UNIT u/field indicates [#/area] ; in Urine sediment bcs prefix u- and u/field microscopy ; by Light microscopy bcs u/field",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761542",
+          "reason": "Other elements in Urine sediment lacks the unstated method, though has 0 records"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT u/field requires Other elements [#/area] in Urine sediment by Light microscopy, which is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 760,
+      "omop_concept_id": "40761543",
+      "omop_concept_name": "Other elements [Identifier] in Urine sediment by Light microscopy",
+      "reasoning": "Other elements [Identifier] bcs u-muuta with 100% missing numeric values ; in Urine sediment bcs prefix u- ; by Light microscopy bcs standard urine sediment microscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038224",
+          "reason": "Microscopic observation [Identifier] in Urine sediment by Light microscopy if broader than Other elements"
+        },
+        {
+          "omop_concept_id": "40761542",
+          "reason": "Other elements in Urine sediment has no unstated method"
+        }
+      ]
     }
   ],
-  "reflection": "In group 16, 48 of 51 rows could be mapped, spanning blood gas hemoglobins and oxyhemoglobin fractions (`ab-*`, `cb-*`, `vb-*`, `b-thb`), routine chemistry/serology (`p-non-hdl.`, `p-pbnp-lb`, `s-c-pep-a`, `s-d-25-32`, `s-papp-a`, `s-cenp-ab`, `cenp-b-ib`, `s-rnp70-ab`), Widal *Salmonella* O/H titers (`s-o4.5.12`, `s-w-*`), thiopurine metabolites (`b-6-me-mp`, `b-6-tgn`), urine specific gravity/pH, pathology codes, and genetic tests. Three rows were left unmapped: `b-bo3-d` and `fl-gyn-hoi` because the local abbreviations (`bo3` and `hoi`) could not be identified, and `bm-aso2-qd` because the candidate list lacked a general quantitative bone marrow MRD by PCR/NAA concept (offering only disease-specific, flow cytometry, qualitative sequencing, or Cancer Modifier concepts). For `fl-gyn-hoi`, the earlier guess (`Microscopic observation [Identifier] in Vaginal fluid`) appeared to be an unsupported guess on an unclear mnemonic, and for `4764ts-padcolo` no `in_target` colon-specific pathology concept was available without adding `Endoscopy` or `Cancer`. Note also a likely metadata issue in candidate `42868678` (`Cholesterol non HDL [Moles/volume] in Serum or Plasma`), whose `target_unit` is listed as `nmol/L` rather than `mmol/L`."
+  "reflection": "In group 16, 47 of 53 rows were mapped and 6 were left unmapped. Mapped codes fell cleanly into body-fluid and blood differential other-cell counts (`as-muutsol`, `b-muut`, `l-muut`, `li-muutsol`, `pd-muutsol`, `pf-muutsol`, `sy-muutsol`), vaginal wet-mount panel and components (`fl-fluor*`, `fluor,nat*`), bone alkaline phosphatase (`luusto-is`, `s-luust`, `s-luusto`), bone DXA panels (`pt-luutih2/3`, `pt-luutil2/3`), leukemia fusion panels (`b-fuus-mr`, `bm-fuus-mr`), stool ova/larvae (`f-mm-touk`), lupus anticoagulant (`p-lupusak.`), and urine casts/sediment (`u-muulier`, `u-muuta`). The 6 unmapped rows expose three distinct gaps: (1) generic/unidentifiable codes (`e-luov-vr` where `luov` is unclear and the earlier guess hallucinated RBC morphology; `muuthav.` and `muuttutk` with no analyte or specimen), (2) missing nuclear-medicine imaging concepts (`pt-luuspeg` bone SPECT and `pt-luustog` bone scan, where only DXA/CT bone density concepts were retrieved), and (3) a search failure on `s-puuer` (tree pollen IgE), where the guess `Tree pollen IgE Ab [Units/volume] in Serum` retrieved only unrelated individual pollens (pear, olive, mango, etc.). Two systematic candidate limitations also appeared: `Other cells/Leukocytes` LOINC concepts in body fluids only existed with `by Manual count` (forcing a trade-off against `Leukocytes other/Leukocytes` without method), and `u-muuta` with `u/field` lacked an `Other elements [#/area] in Urine sediment` candidate."
 }

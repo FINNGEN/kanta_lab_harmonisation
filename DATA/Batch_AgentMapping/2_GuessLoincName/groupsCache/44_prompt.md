@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,39 @@ Here is group 44 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1989 | -pyör.s. | e6/ml | e6/ml | 1651 | 1201 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.3, 1.9, 3.3] |  | N[764] |  |  |  |  |  |
-| 1990 | ab-vkperus |  |  | 2759 | 1392 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 1991 | b-neu | % | % | 2479 | 1037 | 40% | name+unit+values | 0 | [40, 46, 50, 54, 57, 60, 63, 67, 72] | AF[41,81] AM[41,81] MF[41,81] | A[360] |  |  |  | Blood |  |
-| 1992 | b-neu | e9/l | e9/l | 3653 | 1173 | 60% | name+unit+values | 0 | [1.97, 2.44, 2.8, 3.17, 3.58, 4.02, 4.61, 5.53, 6.91] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | A[531] |  |  |  | Blood |  |
-| 1993 | b-perusverenkuva |  |  | 95461 | 17266 | 100% | name | 100 |  |  | N[1163] |  |  |  | Blood |  |
-| 1994 | b-pvk | % | % | 1067 | 687 | 0% | name+unit+values | 0 | [13, 13, 13, 13, 14, 14, 14, 15, 42] | AF[,15] AM[,14] | N[90];H[51] |  | B -Perusverenkuva |  | Blood |  |
-| 1995 | b-pvk |  |  | 1119310 | 97290 | 100% | name | 100 |  |  | N[27831];A[22] | POS <1% | B -Perusverenkuva |  | Blood |  |
-| 1996 | b-tvk | % | % | 787 | 538 | 0% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 1, 3, 40] | AF[0,1] AM[0,1] | N[579];A[23];H[13] |  | B -Täydellinen verenkuva |  | Blood |  |
-| 1997 | b-tvk | e9/l | e9/l | 637 | 491 | 0% | name+unit+values | 0 | [0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.06, 0.07, 0.12] | AF[0.01,0.09] AM[0.01,0.09] | N[535];A[28] |  | B -Täydellinen verenkuva |  | Blood |  |
-| 1998 | b-tvk |  |  | 495921 | 104983 | 100% | name | 100 |  |  | N[26764];A[23] |  | B -Täydellinen verenkuva |  | Blood |  |
-| 1999 | b-täydellinenverenkuva |  |  | 39891 | 12432 | 100% | name | 100 |  |  | N[149] |  |  |  | Blood |  |
-| 2000 | b.pertus |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 2001 | cb-vkperus |  |  | 1032 | 412 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
-| 2002 | d.pteronys |  |  | 603 | 574 | 82% | name+values | 80.43 | [0.35, 0.48, 0.54, 0.82, 1.2, 1.79, 2.77, 4.21, 11.1] | AF[,0.35] AM[,0.35] | N[10];A[104] | BELOW 80% |  |  |  |  |
-| 2003 | li-perust |  |  | 2389 | 1710 | 100% | name | 100 |  |  | N[7] |  |  |  | Cerebrospinal fluid |  |
-| 2004 | p-apcres. | form | form | 3154 | 2854 | 99% | name+unit+values | 0 | [2.5, 2.7, 2.8, 2.9, 2.9, 3, 3, 3.1, 3.2] | AF[2.2,] AM[2.2,] MF[2.2,] MM[2.2,] | N[322];A[163];L[31];H[35] |  |  |  | Plasma |  |
-| 2005 | p-posturea | mmol/l | mmol/l | 1584 | 157 | 92% | name+unit+values | 0.06 | [2.6, 3.2, 3.7, 4.3, 4.8, 5.4, 6.1, 6.8, 8.1] |  |  |  |  |  | Plasma |  |
-| 2006 | p-preurea | mmol/l | mmol/l | 2928 | 178 | 90% | name+unit+values | 0 | [11.6, 13.4, 14.9, 16.4, 17.7, 19, 20.4, 22.2, 24.9] |  |  |  |  |  | Plasma |  |
-| 2007 | paastoseeruminph |  |  | 2310 | 998 | 100% | name+values | 0.22 | [7.35, 7.37, 7.39, 7.4, 7.41, 7.42, 7.43, 7.44, 7.45] |  | N[8] |  |  |  |  |  |
-| 2008 | perus-s |  |  | 1124 | 514 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |
-| 2009 | ps-nieluag |  |  | 2330 | 2108 | 100% | name | 100 |  |  |  | NEG 4% |  |  | Pharyngeal secretion |  |
-| 2010 | pt-erist |  |  | 1541 | 953 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2011 | s-prlrec | % | % | 2667 | 1878 | 96% | name+unit+values | 0.04 | [63, 69, 71, 74, 76, 77, 79, 82, 86] | AF[60,] | N[613] |  |  |  | Serum |  |
-| 2012 | s-seer.tip |  |  | 702 | 40 | 100% | name | 100 |  |  | N[139] |  |  |  | Serum |  |
-| 2013 | s-seerumi |  |  | 867 | 597 | 100% | name | 100 |  |  | N[166] |  |  |  | Serum |  |
-| 2014 | s-seerumn |  |  | 947 | 564 | 100% | name | 100 |  |  | N[200] |  |  |  | Serum |  |
-| 2015 | seeruminph | 1 | 1 | 1027 | 687 | 82% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.43, 7.45] |  |  |  |  |  |  |  |
-| 2016 | sp-pesu |  |  | 1185 | 622 | 100% | name | 100 |  |  |  |  |  |  | Sperm / semen |  |
-| 2017 | sy-perust |  |  | 1367 | 1076 | 100% | name | 100 |  |  | N[25] |  |  |  | Synovial fluid |  |
-| 2018 | ts-hercish |  |  | 1828 | 1638 | 100% | name | 100 |  |  | N[12] |  |  |  | Tissue |  |
-| 2019 | täydellinenverenkuva |  |  | 21183 | 4480 | 100% | name | 100 |  |  | N[1040] |  |  |  |  |  |
-| 2020 | u-levyep | e6/l | e6/l | 235415 | 74712 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0.6, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[139283];A[6803];H[16371] |  |  |  | Urine |  |
-| 2021 | u-levyep |  |  | 11335 | 8478 | 5% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[2793];A[155];H[797] | ABOVE 8%, BELOW <1% |  |  | Urine |  |
-| 2022 | u-levyepi | u/field | u/field | 1272 | 519 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 1, 2] |  |  |  |  |  | Urine |  |
-| 2023 | u-pien.ep | e6/l | e6/l | 1002 | 851 | 95% | name+unit+values | 0 | [0, 0.1, 0.2, 0.4, 0.5, 0.8, 1.1, 1.7, 3.1] |  | H[7] |  |  |  | Urine |  |
-| 2024 | u-pienep | e6/l | e6/l | 218798 | 69568 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 4] | AF[,10] AM[,10] MF[,10] MM[,10] | N[149885];A[5046];H[4060] |  |  |  | Urine |  |
-| 2025 | u-pienep |  |  | 10036 | 7523 | 4% | name | 100 |  | AF[,10] AM[,1] | N[2804];A[6];H[38] | ABOVE <1%, BELOW <1% |  |  | Urine |  |
-| 2026 | u-pneuag |  |  | 2059 | 1665 | 100% | name | 100 |  |  | A[118] | POS 6%, NEG 94% |  |  | Urine |  |
-| 2027 | u-tub.ep |  |  | 2024 | 585 | 94% | name | 100 |  |  | N[2024] |  |  |  | Urine |  |
-| 2028 | u-överg.ep |  |  | 2027 | 587 | 94% | name | 100 |  |  | N[2027] |  |  |  | Urine |  |
-| 2029 | vb-vkperus |  |  | 5512 | 1334 | 100% | name | 100 |  |  | A[3497] |  |  |  | Venous blood |  |
-| 2030 | zb-vkperus |  |  | 3759 | 607 | 100% | name | 100 |  |  |  |  |  |  | Central blood |  |
+| 2010 | -pes.jäl | e6/ml | e6/ml | 1487 | 716 | 91% | name+unit+values | 0 | [0.9, 1.8, 2.5, 3.1, 3.9, 4.6, 6.5, 14, 26] |  | N[754] |  |  |  |  |  |
+| 2011 | -pes.jäl |  |  | 141 | 106 | 9% | name | 100 |  |  | N[70] | BELOW 50% |  |  |  |  |
+| 2012 | -pes.til | ml | ml | 1411 | 688 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2, 2.5, 3, 3, 3.5, 4.5] |  | N[796] |  |  |  |  |  |
+| 2013 | -psvs |  |  | 161 | 84 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2014 | -punavs2 |  |  | 348 | 149 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2015 | ab-vka-o2s |  |  | 153 | 97 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 2016 | b-pcr-kim |  |  | 378 | 102 | 100% | name | 100 |  |  | N[233] |  |  |  | Blood |  |
+| 2017 | bpdna-os |  |  | 292 | 281 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2018 | bpplasm-os |  |  | 288 | 279 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2019 | bpserum-os |  |  | 289 | 280 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2020 | crppäiv.aikana | mg/l | mg/l | 169 | 99 | 74% | name+unit+values | 0 | [4, 7, 8, 14, 20, 26, 43, 64, 126] |  |  |  |  |  |  |  |
+| 2021 | np-pinfrsv |  |  | 4505 | 3272 | 100% | name | 100 |  |  | A[515] |  |  |  |  |  |
+| 2022 | np-pkorsi |  |  | 11509 | 7315 | 100% | name | 100 |  |  | A[1483] |  |  |  |  |  |
+| 2023 | np-päivinf |  |  | 1290 | 1025 | 100% | name | 100 |  |  | A[207] |  |  |  |  |  |
+| 2024 | np-päivrsv |  |  | 131 | 119 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2025 | np-respiag |  |  | 123 | 117 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2026 | np-resplaajasiscv19ag |  |  | 125 | 122 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2027 | p-k-ses | mmol/l | mmol/l | 571 | 149 | 97% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.2, 4.3, 4.5, 4.7, 5.26] |  | A[136] |  |  |  | Plasma |  |
+| 2028 | p-na-ses | mmol/l | mmol/l | 454 | 141 | 97% | name+unit+values | 0 | [134, 135.3, 137, 138, 139, 140, 141, 143, 144] |  | A[155] |  |  |  | Plasma |  |
+| 2029 | penicilg |  |  | 184 | 181 | 100% | name | 100 |  |  |  | BELOW 100% |  |  |  |  |
+| 2030 | penicilv |  |  | 182 | 179 | 100% | name | 100 |  |  |  | BELOW 100% |  |  |  |  |
+| 2031 | psa-v/psa | % | % | 39227 | 10627 | 81% | name+unit+values | 0 | [8.8, 11.5, 13.9, 16.2, 18.4, 20.8, 23.6, 27.1, 32.7] | AM[15,] | N[245];L[829] |  |  |  |  |  |
+| 2032 | psa-v/psa |  |  | 9357 | 6400 | 19% | name | 100 |  | AM[15,] | N[6];A[95];L[9192] |  |  |  |  |  |
+| 2033 | psa-v/psa-suhde | % | % | 4077 | 2481 | 45% | name+unit+values | 0 | [10, 13, 15.1, 18, 20, 23, 25.2, 29, 35] | AM[15,] | N[1461];L[324] |  |  |  |  |  |
+| 2034 | psa-v/psa-suhde |  |  | 5032 | 3949 | 55% | name | 100 |  |  |  |  |  |  |  |  |
+| 2035 | pt-pha-avs |  |  | 122 | 111 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2036 | pt-pol-as |  |  | 1168 | 1120 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2037 | pt-pol-eil |  |  | 1312 | 1235 | 100% | name | 100 |  |  | N[258] |  |  |  | Patient |  |
+| 2038 | pt-pulssi | times/min | times/min | 114 | 104 | 80% | name+unit+values | 0 | [56, 62, 65, 69, 70, 73, 75, 78, 88] |  |  |  |  |  | Patient |  |
+| 2039 | pulssi | form | form | 1324 | 1181 | 86% | name+unit+values | 0 | [56, 60, 63, 66, 69, 73, 76, 81, 88] |  |  |  |  |  |  |  |
+| 2040 | pulssi |  |  | 212 | 210 | 14% | name | 73.58 |  |  |  |  |  |  |  |  |
+| 2041 | pvlisäm |  |  | 1267 | 500 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2042 | s-prkäsit |  |  | 767 | 217 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2043 | u-seul-os |  |  | 186 | 120 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 2044 | vb-vka-o2s |  |  | 718 | 85 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
 

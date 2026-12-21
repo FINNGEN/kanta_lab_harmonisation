@@ -1,473 +1,436 @@
 {
   "rows": [
     {
-      "row_id": 1742,
-      "omop_concept_id": "3013023",
-      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
-      "reasoning": "Jo-1 extractable nuclear Ab bcs jo-1 in TEST_NAME ; [Presence] bcs NEG 97% in pos_neg_p ; in Serum bcs no specimen stated in code and serum is standard for Jo-1 antibodies",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1743,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes/Leukocytes bcs mono in TEST_NAME with ratio values 0.069-0.139 ; in Blood bcs no specimen stated in code and values fit peripheral blood monocyte fraction",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1744,
-      "omop_concept_id": "3035004",
-      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
-      "reasoning": "Microscopic observation [Identifier] bcs 4078u-syto-1 is national code 4078 U-Syto-1 urine cytology ; in Urine bcs u- in TEST_NAME ; by Cyto stain bcs syto in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1745,
-      "omop_concept_id": "40762365",
-      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
-      "reasoning": "Oxygen content bcs to2c in TEST_NAME ; volume fraction target_unit % bcs UNIT ml/dl and deciles 11.3-17.4 fit vol% ; in Arterial blood bcs ab- prefix ; by calculation bcs only VFr candidate and blood gas ctO2 is calculated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3017569",
-          "reason": "Methodless Oxygen content in Arterial blood, though its target_unit is mol/L (substance concentration) rather than vol% / ml/dl"
-        }
-      ]
-    },
-    {
-      "row_id": 1746,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosin in TEST_NAME ; [#/volume] bcs UNIT e9/l and deciles 0.04-0.44 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1747,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs mon in TEST_NAME ; [#/volume] bcs UNIT e9/l and deciles 0.37-0.91 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1748,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes/Leukocytes bcs mono in TEST_NAME with UNIT % and ref range 1-11 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1749,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs mono in TEST_NAME ; [#/volume] bcs UNIT e9/l and ref range 0.2-0.8 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1750,
-      "omop_concept_id": "40767503",
-      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
-      "reasoning": "Oxygen content bcs to2c in TEST_NAME ; volume fraction target_unit % bcs UNIT % and deciles 11.8-20 fit vol% ; in Capillary blood bcs cb- prefix ; by calculation bcs only VFr candidate matching %",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004097",
-          "reason": "Methodless Oxygen content in Capillary blood with 29,550 records, though its target_unit is mol/L rather than %"
-        }
-      ]
-    },
-    {
-      "row_id": 1751,
-      "omop_concept_id": "40767503",
-      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
-      "reasoning": "Oxygen content bcs to2c in TEST_NAME ; volume fraction target_unit % bcs UNIT ml/dl and deciles 12-20.2 fit vol% ; in Capillary blood bcs cb- prefix ; by calculation bcs only VFr candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004097",
-          "reason": "Methodless Oxygen content in Capillary blood with 29,550 records, though its target_unit is mol/L rather than ml/dl (vol%)"
-        }
-      ]
-    },
-    {
-      "row_id": 1752,
-      "omop_concept_id": "40758895",
-      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
-      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs coomc3d in TEST_NAME ; [Presence] bcs POS 11% NEG 15% in pos_neg_p ; on Red Blood Cells bcs e- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 1753,
-      "omop_concept_id": "40758897",
-      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
-      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs coomigg in TEST_NAME ; [Presence] bcs POS 32% NEG 6% in pos_neg_p ; on Red Blood Cells bcs e- prefix",
+      "omop_concept_id": "42869594",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 88.5-96.8 with ref AM[95,100] ; in Arterial blood bcs ab- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1754,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils/Leukocytes bcs eosin in TEST_NAME with UNIT % and ref range 1-6 ; in Blood bcs no specimen stated in code and values fit peripheral blood differential",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1755,
-      "omop_concept_id": "3033173",
-      "omop_concept_name": "Hemoglobin [Presence] in Specimen",
-      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Presence] bcs -o suffix and NEG 61% in pos_neg_p ; in Specimen bcs no specimen prefix in hb-o",
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adalimumabi in TEST_NAME ; [Mass/volume] bcs UNIT is mg/l and values are 4.06-16.1 ; in Serum or Plasma bcs no specimen stated in the code, inferred from therapeutic drug monitoring",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3003344",
-          "reason": "Hemoglobin [Presence] in Urine if the local code hb-o omitted the U- urine dipstick prefix"
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in adalimumabi; Serum or Plasma is inferred from clinical TDM practice."
+        }
+      ]
+    },
+    {
+      "row_id": 1755,
+      "omop_concept_id": "1092084",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Blood",
+      "reasoning": "Beta hydroxybutyrate bcs ohbutm in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and values are 0.1-4.5 ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769111",
+          "reason": "Trailing m in b-ohbutm may denote a POC ketone meter / test strip, though not explicitly stated."
         }
       ]
     },
     {
       "row_id": 1756,
-      "omop_concept_id": "3013023",
-      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
-      "reasoning": "Jo-1 extractable nuclear Ab bcs jo-1 in TEST_NAME ; [Presence] bcs POS 1% NEG 85% in pos_neg_p ; in Serum bcs no specimen stated in code and serum is standard for Jo-1 Ab",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code c-solubl is too obscure and unidentifiable without LongName, unit, or values, and no candidate in the table matches it.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1757,
-      "omop_concept_id": "3015956",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
-      "reasoning": "Eosinophils/Leukocytes bcs l-eos in TEST_NAME with UNIT % and ref range 1-6 ; in Blood bcs l- leukocyte differential prefix ; by Manual count bcs -m microscopic suffix",
+      "omop_concept_id": "42869593",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 82.6-95.1 ; in Capillary blood bcs cb- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1758,
-      "omop_concept_id": "3015956",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
-      "reasoning": "Eosinophils/Leukocytes bcs l-eos in TEST_NAME with deciles 0-5 and ref range 1-6 matching % ; in Blood bcs l- prefix ; by Manual count bcs -m microscopic suffix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1759,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils/Leukocytes bcs l-eosin in TEST_NAME with UNIT % and ref range 1-5 ; in Blood bcs l- leukocyte differential prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1760,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes/Leukocytes bcs l-mon in TEST_NAME with UNIT % and ref range 1-11 ; in Blood bcs l- leukocyte differential prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1761,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs mon in TEST_NAME ; [#/volume] bcs UNIT e9/l and ref range 0.2-0.8 ; in Blood bcs l- leukocyte count prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1762,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes/Leukocytes bcs l-mono in TEST_NAME with UNIT % and ref range 3-11 ; in Blood bcs l- leukocyte differential prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1763,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs mono in TEST_NAME ; [#/volume] bcs UNIT e9/l and ref range 0.2-0.8 ; in Blood bcs l- leukocyte count prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1764,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes/Leukocytes bcs mono+muu in TEST_NAME with UNIT % and ref range 2-12 ; in Blood bcs l- prefix",
+      "omop_concept_id": "3003985",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Beta hydroxybutyrate bcs ohbut in cp-ohbutlb ; [Moles/volume] bcs UNIT is mmol/l and values are 0.1-3.2 ; in Serum or Plasma bcs cp- denotes capillary plasma",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3039367",
-          "reason": "Monocytes+Macrophages/Leukocytes in Blood if +muu includes macrophages, though +muu means plus other cells and 3039367 has 0 records"
+          "omop_concept_id": "1092084",
+          "reason": "Could be whole blood if cp- was a local prefix variant, though cp- normally means capillary plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 1759,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hoihb ; [Mass/volume] bcs values 91-150 fit g/L ; in Blood bcs no specimen stated in hoihb, blood is standard for hemoglobin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006184",
+          "reason": "Prefix hoi- (care unit / nursing) may indicate a capillary point-of-care hemoglobin, though capillary is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 1760,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliksimabi in TEST_NAME ; [Mass/volume] bcs UNIT is mg/l and values are 3.12-17.3 ; in Serum or Plasma bcs no specimen stated in the code, inferred from TDM practice",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in infliksimabi; Serum or Plasma is inferred from therapeutic drug monitoring."
+        }
+      ]
+    },
+    {
+      "row_id": 1761,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliksimabi in TEST_NAME ; [Mass/volume] bcs standard Finnish TDM reporting in mg/L with no unit/values in row ; in Serum or Plasma bcs no specimen stated in the code, inferred from TDM practice",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Row has evidence_level=name only (no unit or values) and no specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 1762,
+      "omop_concept_id": "3031659",
+      "omop_concept_name": "Enterovirus Ab [Titer] in Cerebral spinal fluid",
+      "reasoning": "Enterovirus Ab bcs evirab in TEST_NAME ; [Titer] bcs only total Enterovirus Ab in CSF candidate available with no unit/values ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Row has no unit or values; Li-EVirAb in Finland is often an EIA panel or reported qualitatively/[Units/volume] rather than [Titer]."
+        }
+      ]
+    },
+    {
+      "row_id": 1763,
+      "omop_concept_id": "42868497",
+      "omop_concept_name": "Enterovirus IgM Ab [Presence] in Cerebral spinal fluid by Immunoassay",
+      "reasoning": "Enterovirus IgM Ab bcs evirabm in TEST_NAME ; [Presence] bcs pos_neg_p is NEG 98% ; in Cerebral spinal fluid bcs li- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in li-evirabm."
+        }
+      ]
+    },
+    {
+      "row_id": 1764,
+      "omop_concept_id": "3011325",
+      "omop_concept_name": "HIV 1+2 Ab [Presence] in Serum",
+      "reasoning": "HIV 1+2 Ab bcs hivab in päivhivab ; [Presence] bcs pos_neg_p is NEG 100% ; in Serum bcs no specimen stated in the code, serum is standard for HIV Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032287",
+          "reason": "in Specimen avoids assuming Serum since no specimen prefix is present in päivhivab."
+        },
+        {
+          "omop_concept_id": "21492993",
+          "reason": "päiv- (päivystys/stat) HIV Ab tests are sometimes performed by rapid immunoassay."
         }
       ]
     },
     {
       "row_id": 1765,
-      "omop_concept_id": "3022407",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Monocytes/Leukocytes bcs l-monos in TEST_NAME with UNIT % and ref range 4-12 ; in Blood bcs l- prefix ; by Manual count bcs -m microscopic suffix",
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs s-adali and LongName S -Adalimumabi ; [Mass/volume] bcs UNIT is mg/l and values are 4.32-17.9 ; in Serum or Plasma bcs s- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1766,
-      "omop_concept_id": "3022407",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Monocytes/Leukocytes bcs l-monos in TEST_NAME with deciles 1-15 and ref range 4-12 matching % ; in Blood bcs l- prefix ; by Manual count bcs -m microscopic suffix",
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs s-adali and LongName S -Adalimumabi ; [Mass/volume] bcs values 3.3-17.84 match mg/L TDM range and ABOVE/BELOW cutoffs ; in Serum or Plasma bcs s- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1767,
-      "omop_concept_id": "3029581",
-      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
-      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombo in TEST_NAME states no specific reagent ; [Presence] bcs POS 11% NEG 85% ; on Red Blood Cells bcs e- in l:e-coombo",
+      "omop_concept_id": "44817196",
+      "omop_concept_name": "Complement lectin pathway actual/normal in Serum by Immunoassay",
+      "reasoning": "Complement lectin pathway bcs ch100mbl (MBL pathway) in TEST_NAME ; actual/normal bcs UNIT is % and values are 1-145 ; in Serum bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3022907",
-          "reason": "Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells, which is clinically what E-Coomb-O screening usually uses"
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-ch100mbl, though MBL pathway activity is typically measured by Wieslab ELISA."
         }
       ]
     },
     {
       "row_id": 1768,
-      "omop_concept_id": "3033306",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs mononuk in TEST_NAME with UNIT % and ref range 94-100 ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1769,
-      "omop_concept_id": "3033306",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs mononuk in TEST_NAME with ref range 94-100 confirming % ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1770,
-      "omop_concept_id": "3029713",
-      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 1 bcs m-komp-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 2.1-26.3 ; in Serum or Plasma bcs no specimen stated in code but g/l values fit serum ; by Electrophoresis bcs M-protein band quantification is electrophoretic",
+      "omop_concept_id": "3002224",
+      "omop_concept_name": "Coxsackievirus B IgG Ab [Units/volume] in Serum",
+      "reasoning": "Coxsackievirus B IgG Ab bcs cobuabg in TEST_NAME ; [Units/volume] bcs pos_neg_p is BELOW 93% confirming quantitative limit-censored results and Finnish EIA unit convention ; in Serum bcs s- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3046299",
-          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if -1 is not mapped to band-specific LOINC"
+          "omop_concept_id": "40761874",
+          "reason": "Without a unit, Coxsackievirus B IgG Ab could be reported as [Titer] instead of [Units/volume]."
+        }
+      ]
+    },
+    {
+      "row_id": 1769,
+      "omop_concept_id": "3001120",
+      "omop_concept_name": "Coxsackievirus B IgM Ab [Units/volume] in Serum",
+      "reasoning": "Coxsackievirus B IgM Ab bcs cobuabm in TEST_NAME ; [Units/volume] bcs no -O suffix and standard Finnish EIA reporting with no unit/values in row ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868501",
+          "reason": "May be reported qualitatively as [Presence], though no Coxsackievirus B-specific [Presence] candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 1770,
+      "omop_concept_id": "3007647",
+      "omop_concept_name": "Enterovirus Ab [Units/volume] in Serum",
+      "reasoning": "Enterovirus Ab bcs evirab in TEST_NAME ; [Units/volume] bcs no CF/titer stated and Finnish EIA serology uses units/volume ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033086",
+          "reason": "Without unit or values, Enterovirus Ab could be reported as [Titer]."
         }
       ]
     },
     {
       "row_id": 1771,
-      "omop_concept_id": "3029713",
-      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.8-23.2 ; in Serum or Plasma bcs no specimen stated in code but g/l values fit serum ; by Electrophoresis bcs M-protein band quantification is electrophoretic",
+      "omop_concept_id": "42868498",
+      "omop_concept_name": "Enterovirus IgM Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "Enterovirus IgM Ab bcs evirabm in TEST_NAME ; [Presence] bcs pos_neg_p is NEG 88% ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
       "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1772,
-      "omop_concept_id": "3029713",
-      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 in TEST_NAME ; [Mass/volume] bcs M-protein bands are reported as mass/volume ; in Serum or Plasma bcs no specimen stated in code and serum is most common ; by Electrophoresis bcs M-protein quantification is electrophoretic",
-      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3039818",
-          "reason": "Protein.monoclonal [Mass/volume] in Urine by Electrophoresis if mkomp-1 without prefix came from urine electrophoresis"
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-evirabm."
         }
       ]
     },
     {
+      "row_id": 1772,
+      "omop_concept_id": "3021070",
+      "omop_concept_name": "Enterovirus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Enterovirus Ab bcs evir in s-evircf ; [Titer] bcs UNIT is titre and values are 8-32 ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix in s-evircf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 1773,
-      "omop_concept_id": "3035797",
-      "omop_concept_name": "Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 2 bcs mkomp-2 in TEST_NAME ; [Mass/volume] bcs M-protein bands are reported as mass/volume ; in Serum or Plasma bcs no specimen stated in code and serum is standard for numbered M-protein bands ; by Electrophoresis bcs electrophoretic band measurement",
-      "certainty": "low",
+      "omop_concept_id": "3021070",
+      "omop_concept_name": "Enterovirus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Enterovirus Ab bcs evir in s-evircf ; [Titer] bcs pos_neg_p is BELOW 91% confirming quantitative censored titers ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix in s-evircf",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 1774,
-      "omop_concept_id": "3029338",
-      "omop_concept_name": "Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 3 bcs mkomp-3 in TEST_NAME ; [Mass/volume] bcs M-protein bands are reported as mass/volume ; in Serum or Plasma bcs no specimen stated in code and serum is standard for numbered M-protein bands ; by Electrophoresis bcs electrophoretic band measurement",
-      "certainty": "low",
-      "alternatives": []
+      "omop_concept_id": "36304617",
+      "omop_concept_name": "Golimumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Golimumab bcs s-golim and LongName S -Golimumabi ; [Mass/volume] bcs UNIT is mg/l and values are 0.5-4.2 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-golim."
+        }
+      ]
     },
     {
       "row_id": 1775,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes/Leukocytes bcs mon in TEST_NAME with UNIT % and deciles 3.7-6.9 ; in Blood bcs no specimen stated in code and values fit blood monocyte percentage",
+      "omop_concept_id": "36304617",
+      "omop_concept_name": "Golimumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Golimumab bcs s-golim and LongName S -Golimumabi ; [Mass/volume] bcs values 0.5-3.8 and BELOW 19% match mg/L TDM range ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
       "certainty": "medium",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-golim."
+        }
+      ]
     },
     {
       "row_id": 1776,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs mon in TEST_NAME ; [#/volume] bcs UNIT e9/l and deciles 0.2-0.5 ; in Blood bcs no specimen stated in code and values fit blood monocytes",
+      "omop_concept_id": "36304617",
+      "omop_concept_name": "Golimumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Golimumab bcs golimumabi in TEST_NAME ; [Mass/volume] bcs UNIT is mg/l and values are 0.4-4.9 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
       "certainty": "medium",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-golimumabi."
+        }
+      ]
     },
     {
       "row_id": 1777,
-      "omop_concept_id": "3019069",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood",
-      "reasoning": "Monocytes/Leukocytes bcs mono in TEST_NAME with UNIT % and ref range 1-11 ; in Blood bcs no specimen stated in code and values fit blood monocytes",
-      "certainty": "medium",
+      "omop_concept_id": "40759836",
+      "omop_concept_name": "Histone Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Histone Ab bcs hisab in s-hisabbl ; [Presence] bcs pos_neg_p is POS 5%, NEG 94% ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1778,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs mono in TEST_NAME ; [#/volume] bcs UNIT e9/l and ref range 0.2-0.8 ; in Blood bcs no specimen stated in code and values fit blood monocytes",
-      "certainty": "medium",
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs s-infli and LongName S -Infliksimabi ; [Mass/volume] bcs UNIT is mg/l and values are 2.4-20.6 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1779,
-      "omop_concept_id": "3034459",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs mononuk in TEST_NAME with UNIT % and deciles 23-98 ; in Pleural fluid bcs pf- prefix",
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs s-infli and LongName S -Infliksimabi ; [Mass/volume] bcs values 2-18 and ABOVE 17%, BELOW 11% match mg/L TDM range ; in Serum or Plasma bcs s- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1780,
-      "omop_concept_id": "3008905",
-      "omop_concept_name": "Diffusion capacity.carbon monoxide",
-      "reasoning": "Diffusion capacity.carbon monoxide bcs dco in pt-dcosb-x ; no unit or values in row and sb/-x qualifiers are not captured by an in-target LOINC candidate",
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs jo1ab in s-jo1abbl ; [Presence] bcs pos_neg_p is POS <1%, NEG 99% ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1781,
+      "omop_concept_id": "3005666",
+      "omop_concept_name": "Schistosoma sp Ab [Units/volume] in Serum",
+      "reasoning": "Schistosoma sp Ab bcs schiaab (adult worm Ab) in TEST_NAME ; [Units/volume] bcs numeric values with UNIT od (ELISA absorbance) mapped to closest arbitrary unit candidate ; in Serum bcs s- prefix",
       "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Single-breath qualifier sb and suffix -x in pt-dcosb-x are not represented in the in-target LOINC candidates"
+          "reason": "Code specifies adult worm antigen (schiaab) and UNIT is od (optical density), neither of which has an exact LOINC candidate."
+        },
+        {
+          "omop_concept_id": "3017897",
+          "reason": "ELISA OD is sometimes only interpreted qualitatively as [Presence]."
         }
       ]
     },
     {
-      "row_id": 1781,
-      "omop_concept_id": "3029713",
-      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and ref range 0-0 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs M-protein band 1 is measured by electrophoresis",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 1782,
-      "omop_concept_id": "3029713",
-      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 in TEST_NAME ; [Mass/volume] bcs Finnish S-Mkomp-1 is reported in g/L ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs M-protein band 1 is measured by electrophoresis",
-      "certainty": "medium",
-      "alternatives": []
+      "omop_concept_id": "3005666",
+      "omop_concept_name": "Schistosoma sp Ab [Units/volume] in Serum",
+      "reasoning": "Schistosoma sp Ab bcs schimab (egg Ab) in TEST_NAME ; [Units/volume] bcs numeric values with UNIT od (ELISA absorbance) mapped to closest arbitrary unit candidate ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies soluble egg antigen (schimab) and UNIT is od (optical density), neither of which has an exact LOINC candidate."
+        },
+        {
+          "omop_concept_id": "3017897",
+          "reason": "ELISA OD is sometimes only interpreted qualitatively as [Presence]."
+        }
+      ]
     },
     {
       "row_id": 1783,
-      "omop_concept_id": "3035797",
-      "omop_concept_name": "Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 2 bcs mkomp-2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and ref range 0-0 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs M-protein band 2 is measured by electrophoresis",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "36303722",
+      "omop_concept_name": "Certolizumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Certolizumab bcs s-serto and LongName S -Sertolitsumabipegoli ; [Mass/volume] bcs UNIT is mg/l and values are 9.5-53 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-serto or LongName."
+        }
+      ]
     },
     {
       "row_id": 1784,
-      "omop_concept_id": "3035797",
-      "omop_concept_name": "Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 2 bcs mkomp-2 in TEST_NAME ; [Mass/volume] bcs Finnish S-Mkomp-2 is reported in g/L ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs M-protein band 2 is measured by electrophoresis",
-      "certainty": "medium",
+      "omop_concept_id": "40759849",
+      "omop_concept_name": "Smith extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Smith extractable nuclear Ab bcs smab in s-smabbl ; [Presence] bcs pos_neg_p is POS 2%, NEG 97% ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1785,
-      "omop_concept_id": "3029338",
-      "omop_concept_name": "Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 3 bcs mkomp-3 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and ref range 0-0 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs M-protein band 3 is measured by electrophoresis",
+      "omop_concept_id": "40759843",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs ssaab in s-ssaabbl ; [Presence] bcs pos_neg_p is POS 9%, NEG 91% ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1786,
-      "omop_concept_id": "3029338",
-      "omop_concept_name": "Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 3 bcs mkomp-3 in TEST_NAME ; [Mass/volume] bcs Finnish S-Mkomp-3 is reported in g/L ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs M-protein band 3 is measured by electrophoresis",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1787,
-      "omop_concept_id": "3029379",
-      "omop_concept_name": "Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal band 4 bcs mkomp-4 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and ref range 0-0 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs M-protein band 4 is measured by electrophoresis",
+      "omop_concept_id": "40759844",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs ssbab in s-ssbabbl ; [Presence] bcs pos_neg_p is POS 3%, NEG 96% ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1788,
-      "omop_concept_id": "3032265",
-      "omop_concept_name": "Toxoplasma gondii Ab [Titer] in Serum",
-      "reasoning": "Toxoplasma gondii Ab bcs toxo in s-toxocf ; [Titer] bcs cf complement fixation and BELOW 97% in pos_neg_p ; in Serum bcs s- prefix ; methodless candidate bcs no Complement fixation candidate exists",
+      "row_id": 1787,
+      "omop_concept_id": "36305075",
+      "omop_concept_name": "Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Vedolizumab bcs s-vedol and LongName S -Vedolitsumabi ; [Mass/volume] bcs UNIT is mg/l and values are 11-44 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Complement fixation method (cf in s-toxocf) is not represented among the Toxoplasma gondii candidates"
+          "reason": "Immunoassay method is not explicitly stated in s-vedol or LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 1788,
+      "omop_concept_id": "36305075",
+      "omop_concept_name": "Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Vedolizumab bcs s-vedol and LongName S -Vedolitsumabi ; [Mass/volume] bcs values 5.8-39 and BELOW 4% match mg/L TDM range ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-vedol or LongName."
         }
       ]
     },
     {
       "row_id": 1789,
-      "omop_concept_id": "3012215",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs mononuk in TEST_NAME with UNIT % and deciles 6-89 ; in Synovial fluid bcs sy- prefix",
+      "omop_concept_id": "42869591",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 54.6-79.4 ; in Venous blood bcs vb- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1790,
-      "omop_concept_id": "3012215",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs mononuk in TEST_NAME with upper deciles 4-66 matching % ; in Synovial fluid bcs sy- prefix",
+      "omop_concept_id": "21492993",
+      "omop_concept_name": "HIV 1+2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "HIV 1+2 Ab bcs hivab in vt-phivab ; [Presence] bcs standard qualitative rapid HIV screen ; in Serum, Plasma or Blood bcs no specimen stated in code, covers standard POC blood/serum/plasma matrices ; by Rapid immunoassay bcs vt- (POC) and p- (pikatesti/rapid) in vt-phivab",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT is missing and lower deciles (0.18-0.75) appear to mix decimal fractions with percentages (4-66)"
-        }
-      ]
-    },
-    {
-      "row_id": 1791,
-      "omop_concept_id": "3035004",
-      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
-      "reasoning": "Microscopic observation [Identifier] bcs syto-1 is national code U-Syto-1 urine cytology ; in Urine bcs u- prefix ; by Cyto stain bcs syto in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1792,
-      "omop_concept_id": "40763791",
-      "omop_concept_name": "Oxygen content in Venous blood by calculation",
-      "reasoning": "Oxygen content bcs to2c in TEST_NAME ; volume fraction target_unit % bcs UNIT ml/dl and deciles 8.1-16.4 fit vol% ; in Venous blood bcs vb- prefix ; by calculation bcs only VFr candidate and blood gas ctO2 is calculated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011648",
-          "reason": "Methodless Oxygen content in Venous blood with 1,080,290 records, though its target_unit is mol/L rather than ml/dl (vol%)"
+          "omop_concept_id": "3032965",
+          "reason": "in Specimen is equally valid since vt-phivab does not specify blood/serum/plasma."
         }
       ]
     }
   ],
-  "reflection": "All 51 rows in group 38 could be mapped to in-target LOINC candidates. Several automated decoding and guessing issues stood out in this group: (1) `prefix_meaning` misread `m-komp-1` as `Muscle` instead of monoclonal M-protein band 1, and `suffix_meaning` misread `-m` in `l-eos-m` and `l-monos-m` as `Supine (lying down)` instead of microscopic/manual leukocyte differential; (2) for `s-mkomp-1` through `s-mkomp-4` and `mkomp-1..3`, the earlier pass guessed generic `M-protein` for `-1`, missing the exact `Protein.monoclonal band 1` concept (`3029713`) that was already in the pooled candidates via `band 2`/`3`/`4`; (3) for `ab-to2c`, `cb-to2c`, and `vb-to2c` reported in `ml/dl` or `%` (vol%), the methodless LOINC concepts have `target_unit` `mol/L` (substance concentration) while the volume-fraction (`%`) concepts all carry `by calculation`; and (4) `s-toxocf` lacked a Complement fixation LOINC candidate, so it fell back to the methodless `Toxoplasma gondii Ab [Titer] in Serum` (`3032265`)."
+  "reflection": "### Group 38 Reflection\n\n- **Mapped vs. unmapped:** 37 of 38 rows were mapped. Only row 1756 (`c-solubl`) could not be mapped because the abbreviated code is unidentifiable without a `LongName`, unit, or values, and no candidate in the table fits.\n- **Candidate list gaps:**\n  - **Methodless LOINC concepts:** For `golimumab` (`s-golim`, `s-golimumabi`), `certolizumab` (`s-serto`), `vedolizumab` (`s-vedol`), `Complement lectin pathway` (`s-ch100mbl`), and `Enterovirus IgM Ab [Presence]` (`li-evirabm`, `s-evirabm`), only `by Immunoassay` LOINC concepts were available, forcing a method qualifier not explicitly stated in the local code.\n  - **Schistosoma antigen specificity and OD unit:** Rows 1781 (`s-schiaab`, adult worm Ab) and 1782 (`s-schimab`, soluble egg Ab) both report optical density (`od`), while candidates only offer general `Schistosoma sp Ab` in `[Units/volume]`, `[Titer]`, or `[Presence]`.\n  - **Coxsackievirus B IgM qualitative option:** No `Coxsackievirus B IgM Ab [Presence]` candidate was present for row 1769 (`s-cobuabm`).\n  - **Enterovirus Ab in CSF:** For row 1762 (`li-evirab`), only `[Titer]` was offered for total `Enterovirus Ab` in CSF.\n- **Data/process notes:** `pos_neg_p` (`NEG %` vs `BELOW %`) was decisive in separating qualitative presence assays (`li-evirabm`, `s-evirabm`, `päivhivab`, immunoblot rows) from quantitative limit-censored assays (`s-cobuabg`, `s-evircf`)."
 }

@@ -1,365 +1,585 @@
 {
   "rows": [
     {
+      "row_id": 4021,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs alb in TEST_NAME ; [Presence] bcs -o suffix and POS 12%, NEG 88% ; in Urine bcs no specimen stated in code, inferred from qualitative albumin testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046055",
+          "reason": "no specimen prefix in alb-o, though qualitative albumin dipsticks are routinely performed on urine"
+        }
+      ]
+    },
+    {
+      "row_id": 4022,
+      "omop_concept_id": "3035472",
+      "omop_concept_name": "Albumin/Protein.total in Serum or Plasma",
+      "reasoning": "Albumin/Protein.total bcs albumiini with % values 13-63.8% ; ratio bcs UNIT % and deciles ; in Serum or Plasma bcs no specimen stated in code, standard protein fraction specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007424",
+          "reason": "protein fraction % is typically measured by electrophoresis, though no method is stated in code"
+        },
+        {
+          "omop_concept_id": "3005071",
+          "reason": "low albumin % deciles (13-63.8%) could reflect body fluid or urine electrophoresis rather than serum"
+        }
+      ]
+    },
+    {
+      "row_id": 4023,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 30-43 ; in Serum or Plasma bcs no specimen stated in code, confirmed by reference range 34-45 g/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4024,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 3-413 ; in Urine bcs no specimen stated in code, inferred from low mg/l deciles and reference range [0,]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024474",
+          "reason": "CSF albumin is also reported in mg/l, though median 23 mg/l and ref [0,] fit urine much better than CSF"
+        }
+      ]
+    },
+    {
+      "row_id": 4025,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs missing unit, inferred from reference range 39-46 g/l ; in Serum or Plasma bcs no specimen stated in code, confirmed by reference range 39-46",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4026,
+      "omop_concept_id": "3026692",
+      "omop_concept_name": "Albumin [Mass/volume] in Peritoneal fluid",
+      "reasoning": "Albumin bcs -alb and LongName As-Albumiini ; [Mass/volume] bcs UNIT g/l and deciles 4-23.8 ; in Peritoneal fluid bcs as- prefix (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4027,
+      "omop_concept_id": "3026692",
+      "omop_concept_name": "Albumin [Mass/volume] in Peritoneal fluid",
+      "reasoning": "Albumin bcs -alb and LongName As-Albumiini ; [Mass/volume] bcs missing unit, BELOW 66% shows quantitative assay, g/l standard for ascitic fluid ; in Peritoneal fluid bcs as- prefix (Ascitic fluid)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4028,
+      "omop_concept_id": "3052615",
+      "omop_concept_name": "Alpha-1-Microglobulin [Mass/time] in 24 hour Urine",
+      "reasoning": "Alpha-1-Microglobulin bcs -a1miglo and LongName cU-Alfa-1-mikroglobuliini ; [Mass/time] bcs UNIT ug/min and ref [0,7] ; in 24 hour Urine bcs cu- prefix (collected/timed urine), nearest timed-urine concept available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "cu- denotes timed urine of unspecified duration rather than strictly 24 hour Urine, but no unspecified-duration [Mass/time] concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4029,
+      "omop_concept_id": "3052615",
+      "omop_concept_name": "Alpha-1-Microglobulin [Mass/time] in 24 hour Urine",
+      "reasoning": "Alpha-1-Microglobulin bcs -a1miglo and LongName cU-Alfa-1-mikroglobuliini ; [Mass/time] bcs missing unit, BELOW 11% indicates quantitative timed excretion ; in 24 hour Urine bcs cu- prefix (collected/timed urine), nearest timed-urine concept available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "cu- denotes timed urine of unspecified duration rather than strictly 24 hour Urine, and no unit is present"
+        }
+      ]
+    },
+    {
+      "row_id": 4030,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs -alb and LongName cU-Albumiini ; [Mass/time] bcs UNIT ug/min and ref [0,20] ; in Urine collected for unspecified duration bcs cu- prefix (Collected urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4031,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs -alb and LongName cU-Albumiini ; [Mass/time] bcs missing unit, confirmed by ref [0,20] ug/min ; in Urine collected for unspecified duration bcs cu- prefix (Collected urine)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4032,
+      "omop_concept_id": "3027035",
+      "omop_concept_name": "Albumin [Mass/time] in 24 hour Urine",
+      "reasoning": "Albumin bcs -alb and LongName dU-Albumiini ; [Mass/time] bcs UNIT mg/24h and deciles 7-1311 ; in 24 hour Urine bcs du- prefix (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4033,
+      "omop_concept_id": "3027035",
+      "omop_concept_name": "Albumin [Mass/time] in 24 hour Urine",
+      "reasoning": "Albumin bcs -alb and LongName dU-Albumiini ; [Mass/time] bcs UNIT mg/24h and BELOW 52% ; in 24 hour Urine bcs du- prefix (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4034,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no Globulin/Protein.total percentage fraction concept matching UNIT % and deciles 43-87%",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4035,
+      "omop_concept_id": "3022011",
+      "omop_concept_name": "Globulin [Mass/volume] in Urine",
+      "reasoning": "Globulin bcs globuliini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 18-943 ; in Urine bcs no specimen stated in code, inferred from mg/l concentration range (too low for serum/plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019781",
+          "reason": "no specimen stated in code; low mg/l globulin could alternatively be CSF or another body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 4036,
+      "omop_concept_id": "3021886",
+      "omop_concept_name": "Globulin [Mass/volume] in Serum",
+      "reasoning": "Globulin bcs globuliini in TEST_NAME ; [Mass/volume] bcs missing unit, standard mass concentration for globulin ; in Serum bcs no specimen stated in code, most common plain globulin concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010568",
+          "reason": "specimen not stated in code; could equally be Plasma"
+        },
+        {
+          "omop_concept_id": "3022011",
+          "reason": "specimen not stated in code; globuliini also appears with mg/l urine-range values in other extracts"
+        }
+      ]
+    },
+    {
+      "row_id": 4037,
+      "omop_concept_id": "3024474",
+      "omop_concept_name": "Albumin [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Albumin bcs -alb and LongName Li-Albumiini ; [Mass/volume] bcs UNIT mg/l and deciles 118-439 ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4038,
+      "omop_concept_id": "3024474",
+      "omop_concept_name": "Albumin [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Albumin bcs -alb and LongName Li-Albumiini ; [Mass/volume] bcs missing unit, deciles 0.142-0.433 (g/l) and 125-238 (mg/l) with ref 90-290 mg/l ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4039,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs -alb and analyte_meaning Albumiini ; [Mass/time] bcs UNIT ug/min and ref [0,20] ; in Urine collected for unspecified duration bcs nu- prefix (night/overnight timed urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4040,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs -alb and analyte_meaning Albumiini ; [Mass/time] bcs missing unit, confirmed by ref [0,20] ug/min ; in Urine collected for unspecified duration bcs nu- prefix (night/overnight timed urine)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4041,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs -alb and LongName P -Albumiini ; [Mass/volume] bcs UNIT g/l and deciles 25-41 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4042,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs -alb and LongName P -Albumiini ; [Mass/volume] bcs missing unit, confirmed by ref 36-45 g/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4043,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs -albumiini in p-albumiini ; [Mass/volume] bcs UNIT g/l and deciles 27-41 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4044,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs -albumiini in p-albumiini ; [Mass/volume] bcs missing unit, confirmed by ref 34-45 g/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4045,
+      "omop_concept_id": "3023091",
+      "omop_concept_name": "Interleukin 6 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 6 bcs -il6 and LongName P -Interleukiini 6 ; [Mass/volume] bcs UNIT ng/l and deciles 3.1-197 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4046,
+      "omop_concept_id": "3023091",
+      "omop_concept_name": "Interleukin 6 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 6 bcs -il6 and LongName P -Interleukiini 6 ; [Mass/volume] bcs missing unit, deciles 6.83-70.9 and BELOW 63% match ng/l mass concentration ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009104",
+          "reason": "unit is missing and [Units/volume] is another candidate property for IL-6"
+        }
+      ]
+    },
+    {
+      "row_id": 4047,
+      "omop_concept_id": "3024193",
+      "omop_concept_name": "Cryoglobulin [Presence] in Serum or Plasma",
+      "reasoning": "Cryoglobulin bcs -kryog- and LongName P -Kryoglobuliini (kval) ; [Presence] bcs -o suffix and POS 7%, NEG 91% ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4048,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealb and LongName P -Prealbumiini ; [Mass/volume] bcs UNIT g/l and deciles 0.09-0.3 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4049,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealb and LongName P -Prealbumiini ; [Mass/volume] bcs UNIT mg/l and deciles 76-284 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4050,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealb and LongName P -Prealbumiini ; [Mass/volume] bcs missing unit, confirmed by ref 0.23-0.37 g/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4051,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealbumiini in p-prealbumiini ; [Mass/volume] bcs UNIT g/l and deciles 0.1-0.26 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4052,
+      "omop_concept_id": "3011544",
+      "omop_concept_name": "Albumin [Mass/volume] in Pleural fluid",
+      "reasoning": "Albumin bcs -alb and LongName Pf-Albumiini ; [Mass/volume] bcs UNIT g/l and deciles 8.1-27 ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4053,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealb and analyte_meaning Prealbumiini ; [Mass/volume] bcs UNIT g/l and deciles 0.11-0.31 ; in Serum or Plasma bcs no specimen stated in code, confirmed by ref 0.1-0.4 g/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4054,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealbumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 0.12-0.3 ; in Serum or Plasma bcs no specimen stated in code, confirmed by ref 0.18-0.39 g/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4055,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs -alb and LongName S -Albumiini ; [Mass/volume] bcs UNIT g/l and deciles 34-45 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4056,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs -alb and LongName S -Albumiini ; [Mass/volume] bcs missing unit, Finnish labs report S-Alb in g/l [Mass/volume] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757478",
+          "reason": "unit is missing and [Moles/volume] also exists, though g/l is standard in Finland"
+        }
+      ]
+    },
+    {
+      "row_id": 4057,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs -albumiini in s-albumiini ; [Mass/volume] bcs UNIT g/l and deciles 38-46 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 4058,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs b-inr-vt and value_deciles [1.6..3.4] ; in Blood bcs b- prefix and B -Tromboplastiiniaika in LongName ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3013201",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Beta-2-Microglobulin bcs -b2miglo and LongName S -Beeta-2-mikroglobuliini ; [Mass/volume] bcs UNIT mg/l and deciles 1.6-6.5 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4059,
-      "omop_concept_id": "3051593",
-      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
-      "reasoning": "INR bcs -inr in cb-tt-inr and UNIT=inr ; in Capillary blood bcs cb- prefix and ihopistosnäytteestä in LongName ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3013201",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Beta-2-Microglobulin bcs -b2miglo and LongName S -Beeta-2-mikroglobuliini ; [Mass/volume] bcs missing unit, deciles 1.5-6 and ref 0.8-2.2 match mg/l ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4060,
-      "omop_concept_id": "3018677",
-      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT bcs p-aptt, LongName, UNIT=s, value_deciles [24.6..45], and reference_ranges [25,37] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard aPTT assay",
+      "omop_concept_id": "3013201",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Beta-2-Microglobulin bcs -beeta-2-mikroglobuliini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 1.7-6.7 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4061,
-      "omop_concept_id": "3018677",
-      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT bcs p-aptt and LongName ; [Time in s] bcs reference_ranges [25,31]/[28,37] and ABOVE/BELOW limit flags ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard aPTT assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name (no numeric values or UNIT reported), though reference_ranges [25,31]/[28,37] confirm seconds"
-        }
-      ]
+      "omop_concept_id": "3004254",
+      "omop_concept_name": "Isoleucine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Isoleucine bcs -isoleusiini in s-isoleusiini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.039-0.081 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4062,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs -inr- in p-inr-vt, UNIT=inr, value_deciles [1..2.9], and reference_ranges [2,3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "21491868",
+      "omop_concept_name": "Cryoglobulin [Mass/volume] in Serum",
+      "reasoning": "Cryoglobulin bcs -kryog and LongName S -Kryoglobuliini ; [Mass/volume] bcs UNIT g/l and deciles 0.03-2.9 ; in Serum bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4063,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs -inr- in p-inr-vt, value_deciles [1.3..3.3], and reference_ranges [2,3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3021322",
+      "omop_concept_name": "Cryoglobulin [Presence] in Serum",
+      "reasoning": "Cryoglobulin bcs -kryog and LongName S -Kryoglobuliini ; [Presence] bcs pos_neg_p NEG 95% ; in Serum bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4064,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned only qualified Thrombin time variants (Control Platelet poor plasma, high dose, post-heparinase, factor substitution) and omitted plain Thrombin time in Platelet poor plasma by Coagulation assay required by p-trombai (P -Trombiiniaika, UNIT=s, deciles [17..28])",
-      "certainty": "",
+      "omop_concept_id": "3021322",
+      "omop_concept_name": "Cryoglobulin [Presence] in Serum",
+      "reasoning": "Cryoglobulin bcs -kryog- and LongName S -Kryoglobuliini (kval) ; [Presence] bcs -o suffix and POS 2%, NEG 93% ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4065,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned only qualified Thrombin time variants (Control Platelet poor plasma, high dose, post-heparinase, factor substitution) and omitted plain Thrombin time in Platelet poor plasma by Coagulation assay required by p-trombai (P -Trombiiniaika, deciles [16..24], ref [17,25])",
-      "certainty": "",
+      "omop_concept_id": "3006889",
+      "omop_concept_name": "Leucine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Leucine bcs -leusiini in s-leusiini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.095-0.167 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4066,
-      "omop_concept_id": "3023542",
-      "omop_concept_name": "Prothrombin index in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin index bcs p-tromboblastiiniaika (PT relative %), UNIT=%, value_deciles [49..122], and reference_ranges [70,130] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard PT assay",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Finnish P-TT (%) is Owren thromboplastin time in %; Prothrombin time (PT) actual/normal (or PIVKA insensitive actual/normal) in Platelet poor plasma was not in the candidate list, and 3023542 has empty target_unit"
-        }
-      ]
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealb and LongName S -Prealbumiini ; [Mass/volume] bcs UNIT g/l and deciles 0.09-0.29 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4067,
-      "omop_concept_id": "3023542",
-      "omop_concept_name": "Prothrombin index in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin index bcs p-tromboplastiiniaika, UNIT=%, value_deciles [55..119], and reference_ranges [70,130] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard PT assay",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Finnish P-TT (%) is Owren thromboplastin time in %; Prothrombin time (PT) actual/normal in Platelet poor plasma was not in the candidate list, and 3023542 has empty target_unit"
-        }
-      ]
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealb and LongName S -Prealbumiini ; [Mass/volume] bcs UNIT mg/l and deciles 120-310 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4068,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs value_deciles [1.2..3.3] despite p-tromboplastiiniaika name and [70,130] ref range ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealb and LongName S -Prealbumiini ; [Mass/volume] bcs missing unit, BELOW 84% and ref 170-350 / 0.23-0.37 confirm mass concentration ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023542",
-          "reason": "reference_ranges AF[70,130] AM[70,130] belong to PT % (P-TT), which conflicts with the observed INR value_deciles [1.2..3.3]"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 4069,
-      "omop_concept_id": "3018677",
-      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT bcs aktivoitu,partiaalinen in TEST_NAME, UNIT=s, value_deciles [24..36], and reference_ranges [23,33] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard aPTT assay",
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealbumiini in s-prealbumiini ; [Mass/volume] bcs UNIT g/l and deciles 0.12-0.29 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4070,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs ,inr, in TEST_NAME, value_deciles [1.1..3.3], and reference_ranges [2,3.5] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs -prealbumiini in s-prealbumiini ; [Mass/volume] bcs UNIT mg/l and deciles 116-295 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4071,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulos in TEST_NAME, UNIT=1, value_deciles [1.8..3.4], and reference_ranges [2,3.5] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3036535",
+      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin bcs -tygl and LongName S -Tyreoglobuliini ; [Mass/volume] bcs UNIT ug/l and deciles 0.3-75.7 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4072,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulos in TEST_NAME, UNIT=inr, value_deciles [1..3], and reference_ranges [0.9,1.2] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3036535",
+      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin bcs -tygl and LongName S -Tyreoglobuliini ; [Mass/volume] bcs missing unit, deciles 0.2-45.4 and ref 0-55 confirm ug/l ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4073,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulos in TEST_NAME, reference_ranges [0.9,1.2], and ABOVE/BELOW flags ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name (no numeric values or UNIT reported), though reference_ranges [0.9,1.2] confirm INR"
-        }
-      ]
-    },
-    {
-      "row_id": 4074,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT=inr, value_deciles [1.1..3.3], and reference_ranges [2,3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3036535",
+      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin bcs -tyreoglobuliini in s-tyreoglobuliini ; [Mass/volume] bcs UNIT ug/l and deciles 0.1-48.7 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
+      "row_id": 4074,
+      "omop_concept_id": "3036535",
+      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin bcs -tyreoglobuliini in s-tyreoglobuliini ; [Mass/volume] bcs missing unit, BELOW 63% and ref [,111] confirm ug/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
       "row_id": 4075,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, reference_ranges [2,3.5], and ABOVE/BELOW flags ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3036535",
+      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin bcs tyreoglobuliini in TEST_NAME ; [Mass/volume] bcs UNIT ug/l ; in Serum or Plasma bcs no specimen stated in code, routine specimen for thyroglobulin",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name (no numeric values or UNIT reported), though reference_ranges [2,3.5] confirm INR"
+          "omop_concept_id": "3038887",
+          "reason": "no specimen stated in code; FNA washout thyroglobulin is also measured in ug/l"
+        },
+        {
+          "omop_concept_id": "1761631",
+          "reason": "no specimen stated in code; body fluid thyroglobulin is also measured in ug/l"
         }
       ]
     },
     {
       "row_id": 4076,
-      "omop_concept_id": "3023542",
-      "omop_concept_name": "Prothrombin index in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin index bcs p-tt (P -Tromboplastiiniaika), UNIT=%, value_deciles [51..122], and reference_ranges [70,130] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard PT assay",
+      "omop_concept_id": "3036535",
+      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin bcs tyreoglobuliini in TEST_NAME ; [Mass/volume] bcs missing unit, BELOW 83% confirms quantitative, standard ug/l ; in Serum or Plasma bcs no specimen stated in code, routine specimen for thyroglobulin",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Finnish P-TT (%) is Owren thromboplastin time in %; Prothrombin time (PT) actual/normal in Platelet poor plasma was not in the candidate list, and 3023542 has empty target_unit"
+          "omop_concept_id": "3007446",
+          "reason": "unit is missing; [Moles/volume] also exists"
+        },
+        {
+          "omop_concept_id": "3038887",
+          "reason": "no specimen stated in code; could be FNA washout"
         }
       ]
     },
     {
       "row_id": 4077,
-      "omop_concept_id": "3023542",
-      "omop_concept_name": "Prothrombin index in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin index bcs p-tt (P -Tromboplastiiniaika), reference_ranges [70,130], and ABOVE 62% censored values ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard PT assay",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name and Finnish P-TT (%) is Owren thromboplastin time in %; Prothrombin time (PT) actual/normal in Platelet poor plasma was not in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 4078,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs -inr in p-tt-inr, LongName, UNIT=inr, value_deciles [1..3.1], and reference_ranges [0.9,1.2]/[2,3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3052318",
+      "omop_concept_name": "Alpha-1-Microglobulin [Mass/volume] in Urine",
+      "reasoning": "Alpha-1-Microglobulin bcs -a1miglo and LongName U -Alfa-1-mikroglobuliini, kertavirtsa ; [Mass/volume] bcs UNIT mg/l and deciles 6.9-69.8 ; in Urine bcs u- prefix (Urine)",
       "certainty": "high",
       "alternatives": []
     },
     {
+      "row_id": 4078,
+      "omop_concept_id": "3052318",
+      "omop_concept_name": "Alpha-1-Microglobulin [Mass/volume] in Urine",
+      "reasoning": "Alpha-1-Microglobulin bcs -a1miglo and LongName U -Alfa-1-mikroglobuliini, kertavirtsa ; [Mass/volume] bcs missing unit, BELOW 72% indicates quantitative mg/l spot urine ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46237005",
+          "reason": "unit is missing; [Moles/volume] in Urine also exists"
+        }
+      ]
+    },
+    {
       "row_id": 4079,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs -inr in p-tt-inr, LongName, UNIT=inr, value_deciles [1.8..3.2], and reference_ranges [2,3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs -alb and LongName U -Albumiini ; [Mass/volume] bcs UNIT mg/l and deciles 3.4-276 ; in Urine bcs u- prefix (Urine)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4080,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs -inr in p-tt-inr, LongName, reference_ranges [0.9,1.2]/[2,3], and ABOVE/BELOW flags ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs -alb and LongName U -Albumiini ; [Mass/volume] bcs missing unit, BELOW 97% and ref 0-25 confirm mg/l ; in Urine bcs u- prefix (Urine)",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name (no numeric values or UNIT reported), though LongName and reference_ranges confirm INR"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 4081,
-      "omop_concept_id": "3018677",
-      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT bcs aktivoitu,partiaalinen in TEST_NAME, UNIT=s, and value_deciles [28..44] ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard aPTT assay",
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs -albumiini in u-albumiini ; [Mass/volume] bcs UNIT mg/l and deciles 4-199.5 ; in Urine bcs u- prefix (Urine)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4082,
-      "omop_concept_id": "3018677",
-      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT bcs aktivoitu,partiaalinen in TEST_NAME, UNIT=s, and value_deciles [27..39] ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard aPTT assay",
-      "certainty": "high",
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs -albumiini in u-albumiini ; [Mass/volume] bcs missing unit, BELOW 98% and ref 0-25 confirm mg/l ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4083,
-      "omop_concept_id": "3042605",
-      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
-      "reasoning": "INR bcs inr-tulos in TEST_NAME, UNIT=inr, value_deciles [1.1..3.3], and reference_ranges [0.9,1.2] ; in Platelet poor plasma or blood bcs no specimen stated in the code ; by Coagulation assay bcs standard INR assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022217",
-          "reason": "no specimen is stated in TEST_NAME, though Finnish clinical lab INR is typically Platelet poor plasma"
-        }
-      ]
-    },
-    {
-      "row_id": 4084,
-      "omop_concept_id": "3042605",
-      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostu in TEST_NAME, UNIT=inr, and reference_ranges [0.9,1.2] ; in Platelet poor plasma or blood bcs no specimen stated in the code ; by Coagulation assay bcs standard INR assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022217",
-          "reason": "no specimen is stated in TEST_NAME, though Finnish clinical lab INR is typically Platelet poor plasma"
-        }
-      ]
-    },
-    {
-      "row_id": 4085,
-      "omop_concept_id": "3042605",
-      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT=1, value_deciles [1.8..3.4], and reference_ranges [2,3] ; in Platelet poor plasma or blood bcs no specimen stated in the code ; by Coagulation assay bcs standard INR assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022217",
-          "reason": "no specimen is stated in TEST_NAME, though Finnish clinical lab INR is typically Platelet poor plasma"
-        }
-      ]
-    },
-    {
-      "row_id": 4086,
-      "omop_concept_id": "3042605",
-      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT=inr, value_deciles [1..3.2], and reference_ranges [0.9,1.2] ; in Platelet poor plasma or blood bcs no specimen stated in the code ; by Coagulation assay bcs standard INR assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022217",
-          "reason": "no specimen is stated in TEST_NAME, though Finnish clinical lab INR is typically Platelet poor plasma"
-        }
-      ]
-    },
-    {
-      "row_id": 4087,
-      "omop_concept_id": "3042605",
-      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, reference_ranges [0.9,1.2], and ABOVE/BELOW flags ; in Platelet poor plasma or blood bcs no specimen stated in the code ; by Coagulation assay bcs standard INR assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022217",
-          "reason": "no specimen is stated in TEST_NAME, though Finnish clinical lab INR is typically Platelet poor plasma"
-        }
-      ]
-    },
-    {
-      "row_id": 4088,
-      "omop_concept_id": "3051593",
-      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME and value_deciles [1.8..3.5] ; in Capillary blood bcs kapillaariverestä in TEST_NAME ; by Coagulation assay bcs standard INR assay",
+      "omop_concept_id": "3018081",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Urine",
+      "reasoning": "Beta-2-Microglobulin bcs -b2miglo and LongName U -Beeta-2-mikroglobuliini ; [Mass/volume] bcs UNIT mg/l and deciles 0.04-53.72 ; in Urine bcs u- prefix (Urine)",
       "certainty": "high",
       "alternatives": []
-    },
-    {
-      "row_id": 4089,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT=inr, value_deciles [1..3], and reference_ranges [0.9,1.2] ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard INR assay",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4090,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT=inr, value_deciles [1..3.2], and reference_ranges [2,3] ; in Platelet poor plasma bcs plasmasta in TEST_NAME ; by Coagulation assay bcs standard INR assay",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4091,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr-tulostus in TEST_NAME, reference_ranges [2,3], and ABOVE 2% flag ; in Platelet poor plasma bcs plasmasta in TEST_NAME ; by Coagulation assay bcs standard INR assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name (no numeric values or UNIT reported), though reference_ranges [2,3] confirm INR"
-        }
-      ]
-    },
-    {
-      "row_id": 4092,
-      "omop_concept_id": "3023542",
-      "omop_concept_name": "Prothrombin index in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin index bcs tromboplastiiniaika, UNIT=%, value_deciles [59..127], and reference_ranges [75,123] ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard PT assay",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Finnish P-TT (%) is Owren thromboplastin time in %; Prothrombin time (PT) actual/normal in Platelet poor plasma was not in the candidate list, and 3023542 has empty target_unit"
-        }
-      ]
     }
   ],
-  "reflection": "In group 89 (coagulation tests: INR, aPTT, PT %, and thrombin time), 33 of 35 rows were mapped and 2 rows (`p-trombai`, rows 4064 and 4065) could not be mapped. Two clear candidate gaps appeared: (1) plain `Thrombin time in Platelet poor plasma by Coagulation assay` was absent from the candidate list even though `loinc_name_guess` was exact—the search only returned qualified variants (`Control Platelet poor plasma`, `.high dose`, `--after addition of heparinase`, and `.factor substitution`); (2) for Finnish `P-TT` in `%` (Owren thromboplastin time, rows 4066, 4067, 4076, 4077, 4092), `loinc_name_guess` used the non-LOINC phrasing `[Relative time]`, so the candidate list lacked `Prothrombin time (PT) actual/normal in Platelet poor plasma by Coagulation assay` (or a PPP `PIVKA insensitive actual/normal` equivalent with `target_unit = %`) and those rows were mapped with `low` certainty to `3023542` (`Prothrombin index in Platelet poor plasma by Coagulation assay`). Additionally, row 4068 (`p-tromboplastiiniaika` with no unit) had INR value deciles `[1.2..3.3]` despite carrying a `%` reference range `[70,130]`, and rows 4083–4087 lacked any specimen qualifier in `TEST_NAME` and were mapped to `3042605` (`INR in Platelet poor plasma or blood by Coagulation assay`) rather than inventing `Platelet poor plasma` as the guess did."
+  "reflection": "Mapped 62 of 63 rows in group 89 covering albumin, prealbumin, alpha-1-microglobulin, beta-2-microglobulin, cryoglobulin, interleukin 6, thyroglobulin, leucine, isoleucine, and globulin across serum/plasma, urine, timed urine, CSF, ascitic fluid, and pleural fluid. Row 4034 (`globuliini`, `%`, deciles 43-87%) was left unmapped because the candidate list lacked any `Globulin/Protein.total` percentage concept (only individual sub-fractions or mass/volume concepts were returned, and the earlier pass's guess `Globulin/Protein.total in Serum or Plasma` had no matching standard concept in the pool). For rows 4028-4029 (`cu-a1miglo`, `ug/min`), no `Alpha-1-Microglobulin [Mass/time] in Urine collected for unspecified duration` concept was available in the candidates, so they were mapped with low certainty to the closest `[Mass/time]` concept (`24 hour Urine`). Notably, `s-kryog` row 4063 demonstrated the value of `pos_neg_p` (`NEG 95%`), cleanly distinguishing the qualitative `[Presence]` row from the quantitative `g/l` row 4062."
 }

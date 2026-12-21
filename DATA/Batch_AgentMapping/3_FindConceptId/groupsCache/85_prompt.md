@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -140,79 +143,190 @@ Here is group 85.
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
 | 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 1.000 | 164,060 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 1.000 | 6,953,000 |
+| 3006093 | Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,446,550 |
+| 3024950 | Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 1.000 | 730,630 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
+| 3011371 | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 565,760 |
+| 3003510 | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,186,050 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 38,655,570 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 11,465,700 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 3052931 | Troponin T.cardiac [Presence] in Blood | LOINC | TRUE |  | 1.000 | 0 |
+| 37019810 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 36031325 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 3050361 | Neisseria gonorrhoeae DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 50,650 |
+| 40758897 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.972 | 19,000 |
+| 1092096 | Chlamydia trachomatis L1 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 0 |
+| 3024421 | Chlamydia trachomatis DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.967 | 70,120 |
 | 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
-| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.931 | 2,422,920 |
-| 46234771 | C reactive protein [Moles/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | nmol/L | 0.921 | 1,340 |
+| 46236265 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.965 | 0 |
+| 3000866 | Neisseria gonorrhoeae DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.959 | 42,370 |
+| 1091948 | Chlamydia trachomatis L3 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
+| 3020115 | Chlamydia trachomatis DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.957 | 28,050 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
+| 3051893 | Chlamydia trachomatis L2 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
+| 3030560 | Chlamydia sp DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.953 | 367,850 |
+| 42868635 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
+| 3034878 | Chlamydia sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.946 | 14,480 |
+| 37021472 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
+| 40758895 | Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.945 | 2,280 |
+| 3004275 | Chlamydia trachomatis DNA [Presence] in Conjunctival specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.942 | 562,590 |
+| 3042837 | Troponin T.cardiac [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.937 | 218,840 |
+| 3045281 | Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.937 | 48,860 |
+| 40763311 | Neisseria gonorrhoeae rRNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.936 | 418,720 |
+| 40766734 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 354,370 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 3020200 | Chlamydia trachomatis DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.931 | 206,130 |
+| 40760299 | Neisseria gonorrhoeae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
+| 3049703 | Chlamydia trachomatis DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 2,700 |
+| 40762049 | Direct antiglobulin test.complement C3b+C4d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.927 | 6,500 |
+| 3031356 | Chlamydia trachomatis rRNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.927 | 304,060 |
+| 3036736 | Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 32,420 |
+| 3033270 | Neisseria gonorrhoeae DNA [Presence] in Specimen from Donor by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3036119 | Neisseria gonorrhoeae DNA [Presence] in Conjunctival specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 36032175 | Neisseria gonorrhoeae DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.924 | 165,820 |
+| 3042761 | Neisseria gonorrhoeae DNA [Presence] in Specimen by Probe with signal amplification | LOINC | TRUE |  | 0.923 | 44,690 |
+| 40759592 | Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.922 | 0 |
+| 3045028 | Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 3,986,310 |
+| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 0.921 | 993,040 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
 | 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 3965719 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis rRNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
+| 42868636 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 40758898 | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.914 | 0 |
+| 40757541 | Direct antiglobulin test.complement C3 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.914 | 18,900 |
+| 40758896 | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.913 | 2,180 |
+| 3033989 | Chlamydia sp DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.911 | 0 |
+| 3021888 | Direct antiglobulin test.IgG specific reagent [Interpretation] on Red Blood Cells | LOINC | TRUE |  | 0.910 | 87,420 |
+| 3050388 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.910 | 1,001,130 |
+| 3043533 | Chlamydia trachomatis DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.905 | 148,510 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
+| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.903 | 0 |
+| 1469653 | Neisseria gonorrhoeae DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
+| 43055688 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen | LOINC | TRUE |  | 0.902 | 109,370 |
+| 3046574 | Neisseria gonorrhoeae DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.902 | 166,990 |
+| 3040985 | Direct antiglobulin test.IgG specific reagent [presence] on Cord red blood cells | LOINC | TRUE |  | 0.902 | 62,350 |
+| 1175791 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.901 | 0 |
 | 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
+| 1091777 | Neisseria gonorrhoeae DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
+| 40757540 | Direct antiglobulin test.complement C3+C4 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.896 | 0 |
+| 42868637 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Cervix by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 42528656 | Mycobacterium bovis tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.894 | 0 |
+| 42529524 | Mycobacterium avium tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.894 | 0 |
+| 42868638 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
+| 36304997 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 66,300 |
+| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.892 | 0 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
 | 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3048446 | Mycobacterium tuberculosis tuberculin stimulated gamma interferon/Mitogen stimulated gamma interferon [Units/volume] in Control Blood | LOINC | TRUE | 10*3.[iU]/L | 0.887 | 686,690 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
 | 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
+| 3023542 | Prothrombin index in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.875 | 2,580 |
+| 1617039 | Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.873 | 0 |
+| 3010475 | Direct antiglobulin test.complement specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.871 | 21,140 |
 | 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
-| 3034254 | C reactive protein [Quintile] in Serum or Plasma by High sensitivity method | LOINC | TRUE |  | 0.840 | 5,440 |
-| 40762274 | C reactive protein [Mass/volume] in Cerebral spinal fluid by High sensitivity method | LOINC | TRUE | mg/L | 0.837 | 0 |
-| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
-| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 3022907 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.869 | 88,920 |
+| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.869 | 3,361,380 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.863 | 3,020 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 40766800 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.861 | 1,258,310 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.858 | 359,320 |
+| 3038351 | Mycobacterium bovis tuberculin stimulated gamma interferon-control stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.857 | 0 |
+| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.857 | 0 |
+| 42869528 | Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative | LOINC | TRUE |  | 0.856 | 754,360 |
+| 3042274 | Mycobacterium bovis tuberculin stimulated gamma interferon-Mycobacterium avium tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.855 | 0 |
+| 36305335 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.855 | 935,450 |
+| 3030960 | Fetal nuchal translucency measured by US | LOINC | TRUE |  | 0.854 | 0 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 1092202 | Streptococcus pyogenes [Presence] in Specimen | LOINC | TRUE |  | 0.852 | 0 |
+| 3033658 | Prothrombin time (PT) actual/Normal | LOINC | TRUE | % | 0.851 | 8,572,880 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 46235895 | Troponin I.cardiac [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.841 | 0 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.840 | 795,060 |
+| 3002681 | Prothrombin Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.837 | 0 |
+| 3041133 | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.831 | 0 |
+| 1091858 | Prothrombin time (PT) factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.830 | 0 |
+| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.828 | 4,300 |
+| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.817 | 174,950 |
+| 40771489 | Streptococcus pyogenes rRNA [Presence] in Throat by Probe | LOINC | TRUE |  | 0.811 | 6,310 |
+| 645624 | Troponin T.cardiac [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.811 | 0 |
+| 3013176 | aPTT normal/actual in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.810 | 1,148,610 |
+| 3005033 | Fetal Nuchal fold Thickness US | LOINC | TRUE |  | 0.809 | 160,580 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
+| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.802 | 4,280 |
+| 3964796 | Streptococcus pyogenes DNA [Presence] in Throat by NAA with non-probe detection | LOINC | TRUE |  | 0.793 | 0 |
+| 40763543 | Streptococcus pyogenes DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.791 | 1,129,550 |
+| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.789 | 0 |
+| 3048559 | Fetal Nuchal fold [Multiple of the median] Thickness US | LOINC | TRUE |  | 0.785 | 145,370 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
+| 36304662 | Troponin T.cardiac [Interpretation] in Serum or Plasma Qualitative by High sensitivity method | LOINC | TRUE |  | 0.768 | 303,020 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
+| 3015370 | Fetal Nuchal fold Study observation US | LOINC | TRUE |  | 0.749 | 0 |
+| 3001951 | Fetal Crown Rump length US | LOINC | TRUE |  | 0.725 | 160,500 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
+| 3008803 | Fetal Nuchal fold Narrative Study observation US | LOINC | TRUE |  | 0.716 | 0 |
+| 3046005 | Fetal Spine Length from T6 to L3 US | LOINC | TRUE |  | 0.716 | 0 |
+| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
+| 3002155 | Fetal Femur diaphysis [Length] US | LOINC | TRUE |  | 0.706 | 0 |
+| 3010441 | Fetal Femur length/Abdominal circumference derived by US | LOINC | TRUE |  | 0.703 | 0 |
+| 3040332 | Fetal Nasal bone diaphysis [Length] US | LOINC | TRUE |  | 0.702 | 5,940 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3902 | b-c-resktiivinenproteiini | mg/l | mg/l | 1201 | 715 | 60% | name+unit+values | 0 | [6, 8, 11, 15, 20, 26, 39, 58, 91] |  | N[787] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 3903 | b-c-resktiivinenproteiini |  |  | 802 | 548 | 40% | name | 92.39 |  |  | N[498] | ABOVE 2%, BELOW 90% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 3904 | b-crp | mg/l | mg/l | 5771 | 2963 | 54% | name+unit+values | 0 | [5, 7, 9, 13, 17, 24, 35, 54, 89] | AF[0,10] AM[0,10] | N[705];A[2020] |  |  | C-reaktiivinen proteiini | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 3905 | b-crp |  |  | 4882 | 3242 | 46% | name | 100 |  | AF[0,10] AM[0,10] | N[1071];A[50] | ABOVE 2%, BELOW 96% |  | C-reaktiivinen proteiini | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 3906 | b-crp-o | mg/l | mg/l | 4645 | 1856 | 63% | name+unit+values | 0 | [7, 10, 13, 18, 24, 33, 45, 64, 96] | AF[0,10] AM[0,10] MF[0,10] | A[1043] |  |  | C-reaktiivinen proteiini (kval) | Blood | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Blood |
-| 3907 | b-crp-o |  |  | 2696 | 1482 | 37% | name | 100 |  | AF[0,10] AM[0,10] |  | ABOVE 2%, BELOW 96% |  | C-reaktiivinen proteiini (kval) | Blood | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Blood |
-| 3908 | b-crp-vt | mg/l | mg/l | 33067 | 20283 | 57% | name+unit+values | 0 | [6, 8, 10, 13, 18, 26, 36, 53, 88] | AF[0,5] AM[0,5] MF[0,10] MM[0,5] | N[1094];A[4938];H[19782] |  | B -C-reaktiivinen proteiini, vieritutkimus |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 3909 | b-crp-vt |  |  | 25174 | 18076 | 43% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[2671];A[35];H[68] | ABOVE 1%, BELOW 98% | B -C-reaktiivinen proteiini, vieritutkimus |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 3910 | c-reaktiivinenproteiini | 1 | 1 | 2440 | 1496 | 8% | name+unit+values | 0 | [6, 9, 12, 17, 24, 35, 50, 71, 109] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3911 | c-reaktiivinenproteiini | mg/l | mg/l | 14056 | 5355 | 49% | name+unit+values | 0 | [4, 6, 9, 15, 23, 35, 51, 77, 125] | AF[0,3] AM[0,3] | N[868];A[34];H[13154] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3912 | c-reaktiivinenproteiini |  |  | 12438 | 7414 | 43% | name+values | 94.44 | [6, 9, 11, 17, 24, 37, 52, 72, 106] | AF[0,3] AM[0,3] | N[8698];H[52] | ABOVE <1%, BELOW 86% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3913 | c-reaktiivinenproteiini,herkkä,seerumista | mg/l | mg/l | 11085 | 8342 | 97% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.8, 1, 1.3, 1.8, 2.7, 4.5] | AF[,5] AM[,5] | N[10084];A[9];H[943] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 3914 | c-reaktiivinenproteiini,pika,tehdäänitse | mg/l | mg/l | 997 | 633 | 55% | name+unit+values | 0 | [5, 5, 6, 8, 11, 15, 21, 34, 52] |  | N[26] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3915 | c-reaktiivinenproteiini,pika,tehdäänitse |  |  | 820 | 558 | 45% | name | 99.27 |  |  | N[26] | BELOW 97% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3916 | c-reaktiivinenproteiini,pikatesti,veri |  |  | 1673 | 845 | 91% | name+values | 42.74 | [6.4, 9, 13, 19, 28, 38, 52, 73, 108] |  | N[301] | ABOVE 1%, BELOW 41% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 3917 | c-reaktiivinenproteiini,pikatesti,veri(23318b-crp-pt) | mg/l | mg/l | 944 | 551 | 77% | name+unit+values | 0.11 | [5, 5, 7, 9, 14, 19, 29, 45, 75] | AF[0,10] AM[0,10] | N[513];A[397] |  |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 3918 | c-reaktiivinenproteiini,plasmasta,vieritesti | mg/l | mg/l | 978 | 605 | 70% | name+unit+values | 0.41 | [5, 8, 10, 15, 22, 30, 43, 62, 100] | AF[0,10] | A[674] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3919 | c-reaktiivinenproteiini,tk:ntekemä |  |  | 1606 | 886 | 100% | name+values | 13.45 | [1.8, 3.1, 5, 8.1, 14, 22, 37, 58, 92] |  | N[364] | ABOVE 1%, BELOW 12% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3920 | c-reaktiivinenproteiini,vieritesti |  |  | 1249 | 656 | 96% | name+values | 25.06 | [2.1, 5, 7, 9, 13, 18, 28, 45, 78] |  |  | ABOVE <1%, BELOW 24% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3921 | c-reaktiivinenproteiini,vieritutkimus | mg/l | mg/l | 528 | 311 | 46% | name+unit+values | 0 | [5, 6, 8, 12, 15, 21, 33, 57, 85] | AF[0,10] AM[0,10] | N[137];H[281] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3922 | c-reaktiivinenproteiini,vieritutkimus |  |  | 631 | 406 | 54% | name+values | 58.8 | [6, 9, 15, 21, 32, 47, 62, 78, 112] | AF[0,10] AM[0,10] | N[286];A[13] | ABOVE 2%, BELOW 56% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3923 | c-reaktiivinenproteiini,vieritutkimus,plasmasta | mg/l | mg/l | 1778 | 1267 | 81% | name+unit+values | 0 | [3.1, 6, 9, 14, 20, 29, 42, 63, 97] |  | A[25] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3924 | c-reaktiivinenproteiini-pika(crp-pika) | mg/l | mg/l | 1488 | 865 | 75% | name+unit+values | 0 | [5, 7, 7, 7, 10, 14, 21, 32, 53] | AF[0,10] AM[0,10] | N[775];A[696] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3925 | c-reaktiivinenproteiini-pika(crp-pika) |  |  | 505 | 365 | 25% | name | 100 |  | AF[0,10] AM[0,10] |  | BELOW 96% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3926 | cb-crp |  | mg/l | 5408 | 1445 | 100% | name+unit+values | 37.59 | [6, 9, 12, 16, 23, 32, 44, 65, 95] |  |  | ABOVE <1%, BELOW 37% |  | C-reaktiivinen proteiini | Capillary blood |  | C reactive protein [Mass/volume] in Capillary blood |
-| 3927 | cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä | mg/l | mg/l | 2552 | 1390 | 78% | name+unit+values | 0 | [1.7, 3.1, 5.7, 9.6, 14, 23, 34, 57, 89] | AF[,5] AM[,5] MF[,5] MM[,5] | A[1516];H[317] |  |  |  |  |  | C reactive protein [Mass/volume] in Capillary blood |
-| 3928 | cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä |  |  | 699 | 559 | 22% | name+values | 44.78 | [1.2, 1.6, 2.2, 2.8, 3.9, 4.7, 5.8, 7.3, 9] | AF[,5] AM[,5] | A[140] | ABOVE 6%, BELOW 38% |  |  |  |  | C reactive protein [Mass/volume] in Capillary blood |
-| 3929 | crp | mg/l | mg/l | 7275 | 3247 | 62% | name+unit+values | 0 | [6, 9, 12, 16, 22, 30, 42, 58, 90] | AF[0,10] AM[0,10] | N[18];A[53] |  |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3930 | crp |  |  | 4451 | 2523 | 38% | name | 100 |  | AF[0,10] AM[0,10] | N[34] | NEG <1%, ABOVE 2%, BELOW 96% |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3931 | fp-crp | mg/l | mg/l | 518 | 173 | 29% | name+unit+values | 0 | [14, 18, 26, 35, 46, 56, 74, 109, 154] | AF[,10] AM[,10] | A[431] |  |  | C-reaktiivinen proteiini | Fasting plasma |  | C reactive protein [Mass/volume] in Serum or Plasma --fasting |
-| 3932 | fp-crp |  |  | 1249 | 571 | 71% | name | 100 |  | AF[,10] AM[,10] |  | BELOW 100% |  | C-reaktiivinen proteiini | Fasting plasma |  | C reactive protein [Mass/volume] in Serum or Plasma --fasting |
-| 3933 | p-c-reaktiivinenproteiini | mg/l | mg/l | 71911 | 13056 | 65% | name+unit+values | 0 | [3, 6, 10, 16, 25, 38, 56, 85, 138] | AF[,4] AM[,4] MF[,4] MM[,4] | N[387];A[63383];H[482];HH[81] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3934 | p-c-reaktiivinenproteiini |  |  | 39160 | 13289 | 35% | name | 99.82 |  | AF[,4] AM[,4] MF[,4] MM[,4] | N[1811];A[16911] | BELOW 98% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3935 | p-c-reaktiivinenproteiini,pikatesti |  |  | 3090 | 1783 | 94% | name+values | 41.23 | [6, 9, 12, 16, 21, 29, 42, 63, 97] |  | N[1958] | ABOVE 1%, BELOW 36% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3936 | p-c-reaktiivinenproteiini.pika |  |  | 529 | 349 | 98% | name+values | 17.01 | [2.1, 4.6, 7.9, 13, 19, 28, 48, 72, 105] |  | A[271] | BELOW 16% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3937 | p-c-reaktiivinenproteiinipikahoitoyksiköt | mg/l | mg/l | 5707 | 2709 | 71% | name+unit+values | 0 | [5, 8, 12, 17, 25, 37, 54, 77, 114] | AF[,8] AM[,8] MF[,8] MM[,8] | A[80];H[4370] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3938 | p-c-reaktiivinenproteiinipikahoitoyksiköt |  |  | 2314 | 1649 | 29% | name+values | 77.01 | [1.2, 1.4, 1.8, 2.3, 2.9, 3.9, 5.2, 6.5, 8.3] | AF[,8] AM[,8] MM[,8] | A[55] | ABOVE 4%, BELOW 72% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3939 | p-crp | mg/l | mg/l | 4564989 | 340924 | 70% | name+unit+values | 0.62 | [3, 5, 8, 13, 21, 33, 51, 79, 131] | AF[0,4] AM[0,4] MF[0,4] MM[,4] | N[181939];A[2208705];AA[94];H[1157718];HH[117780] |  | P -C-reaktiivinen proteiini |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3940 | p-crp |  |  | 1964379 | 318518 | 30% | name | 100 |  | AF[0,4] AM[0,4] MF[0,4] MM[,4] | N[645362];A[21452];H[1684];HH[15] | NEG <1%, ABOVE <1%, BELOW 97% | P -C-reaktiivinen proteiini |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3941 | p-crp-o | mg/l | mg/l | 42193 | 22443 | 54% | name+unit+values | 0 | [6, 8, 11, 15, 21, 29, 41, 60, 93] | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[4802];A[3353];L[457];H[24215] |  |  | C-reaktiivinen proteiini (kval) | Plasma | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3942 | p-crp-o |  |  | 35794 | 21484 | 46% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[8647];A[169];L[1182];H[475] | ABOVE 2%, BELOW 94% |  | C-reaktiivinen proteiini (kval) | Plasma | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3943 | p-crp-vt | mg/l | mg/l | 10035 | 5126 | 67% | name+unit+values | 0.01 | [5, 7, 10, 14, 20, 28, 40, 60, 93] | AF[0,10] AM[0,10] MF[0,10] | N[143];A[4207] |  |  | C-reaktiivinen proteiini, vieritutkimus | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3944 | p-crp-vt |  |  | 5023 | 3375 | 33% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] | N[265];A[75] | ABOVE 3%, BELOW 94% |  | C-reaktiivinen proteiini, vieritutkimus | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3945 | p-hscrp | mg/l | mg/l | 3290 | 2997 | 78% | name+unit+values | 0 | [0.5, 0.6, 0.8, 1, 1.2, 1.6, 2.1, 3, 4.9] | AF[,3] AM[,3] | N[2490] |  | P -C-reaktiivinen proteiini, herkkä menetelmä |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 3946 | p-hscrp |  |  | 914 | 856 | 22% | name | 100 |  |  | N[906] | BELOW 99% | P -C-reaktiivinen proteiini, herkkä menetelmä |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 3947 | plasmanc-reaktiivinenproteiiniosoitus | mg/l | mg/l | 3282 | 2035 | 55% | name+unit+values | 0 | [6, 9, 13, 18, 26, 36, 51, 70, 106] | AF[0,10] AM[0,10] | N[593];A[251];H[2206] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3948 | plasmanc-reaktiivinenproteiiniosoitus |  |  | 2620 | 2094 | 44% | name | 98.44 |  | AF[0,10] AM[0,10] | N[1864];A[6];H[65] | ABOVE 3%, BELOW 92% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3949 | ps-crp |  |  | 674 | 124 | 100% | name+values | 27.45 | [2.8, 5.3, 7, 10, 14, 20, 31, 45, 71] |  |  | BELOW 26% |  | C-reaktiivinen proteiini | Pharyngeal secretion |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3950 | s-c-reaktiivinenproteiini | mg/l | mg/l | 806 | 628 | 86% | name+unit+values | 0.12 | [0.4, 0.8, 1.1, 1.4, 2, 2.9, 4.9, 7.2, 17.1] | AF[0,3] AM[0,3] | N[598] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3951 | s-c-reaktiivinenproteiini,herkkä | mg/l | mg/l | 1389 | 1169 | 95% | name+unit+values | 0 | [0.4, 0.6, 0.8, 1.1, 1.6, 2.2, 3.2, 4.9, 8.3] | AF[0,3] AM[0,5] | N[947];A[365];H[59] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 3952 | s-crp | mg/l | mg/l | 165840 | 81134 | 54% | name+unit+values | 0 | [1, 2, 4.42, 7, 10, 14, 20, 32, 57] | AF[0,10] AM[0,10] MF[0,10] MM[,10] | N[22169];A[2832];H[88820];HH[7] |  | S -C-reaktiivinen proteiini |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3953 | s-crp |  |  | 138902 | 72551 | 46% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[24228];A[13];L[42];H[61] | NEG <1%, ABOVE <1%, BELOW 99% | S -C-reaktiivinen proteiini |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3954 | s-crp-o | mg/l | mg/l | 4416 | 2387 | 55% | name+unit+values | 0 | [5, 5, 7, 10, 13, 19, 28, 44, 76] | AF[0,10] AM[0,10] | N[1006];A[696];H[804] |  | S -C-reaktiivinen proteiini (kval) |  | Serum | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3955 | s-crp-o |  |  | 3326 | 2207 | 41% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] | N[700];A[6];L[266] | ABOVE 1%, BELOW 91% | S -C-reaktiivinen proteiini (kval) |  | Serum | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Serum or Plasma |
-| 3956 | s-hscrp | mg/l | mg/l | 1048 | 892 | 95% | name+unit+values | 0 | [0.3, 0.5, 0.7, 0.9, 1.2, 1.58, 2.2, 3.34, 5.9] | AF[0,3] AM[0,2.5] | N[562];A[16];H[148] |  | S -C-reaktiivinen proteiini, herkkä menetelmä |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3791 | -ctgcnh,tk |  |  | 154 | 86 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection |
+| 3792 | -ctnh,tk |  |  | 154 | 86 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  |  |  | Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection |
+| 3793 | -gcnh,tk |  |  | 154 | 86 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
+| 3794 | b-hb,tk |  |  | 1021 | 734 | 100% | name+values | 0.59 | [99, 108, 115, 120, 126, 131, 136, 140, 150] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 3795 | b-tnipika | ug/l | ug/l | 187 | 179 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.01, 0.01, 0.02] |  | A[9] |  |  |  | Blood |  | Troponin I.cardiac [Mass/volume] in Blood |
+| 3796 | b-tnt,tk |  |  | 365 | 286 | 100% | name | 94.52 |  |  |  | BELOW 89% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3797 | b-tnt- |  |  | 791 | 412 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3798 | b-tnt-hy |  |  | 351 | 282 | 87% | name | 100 |  |  |  | NEG 2%, BELOW 92% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3799 | b-tnt-o-p |  |  | 203 | 159 | 100% | name | 97.04 |  | AF[0,2000] AM[0,2000] |  | NEG 12%, BELOW 70% |  |  | Blood | Upright (standing) | Troponin T.cardiac [Mass/volume] in Blood |
+| 3800 | b-tnt-o-pika |  |  | 506 | 352 | 100% | name | 95.45 |  | AF[0,2000] AM[0,2000] |  | POS 1%, NEG 52%, BELOW 32% |  |  | Blood |  | Troponin T.cardiac [Presence] in Blood |
+| 3801 | b-tnt-oho |  |  | 212 | 148 | 100% | name | 84.91 |  |  |  | BELOW 69% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3802 | b-tnt-os |  |  | 141 | 86 | 100% | name | 86.52 |  |  |  | BELOW 79% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3803 | b-tnt-ospkl |  |  | 139 | 96 | 100% | name | 84.17 |  |  |  | BELOW 80% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3804 | b-tnt-pika |  |  | 257 | 138 | 100% | name | 86.77 |  |  |  | NEG 18%, BELOW 65% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3805 | b-tnt-pt | ng/l | ng/l | 110 | 75 | 7% | name+unit+values | 0 | [42, 44, 45, 51, 58, 70, 86, 114, 239] | AF[0,50] AM[0,50] | N[17];A[69] |  |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3806 | b-tnt-pt |  |  | 1523 | 1196 | 93% | name | 95.4 |  | AF[0,50] AM[0,50] | N[465];A[33];H[8] | BELOW 92% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3807 | b-tnt/pik |  |  | 181 | 146 | 100% | name | 100 |  |  |  | POS 5%, NEG 69%, BELOW 12% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3808 | b-tnt/pika |  |  | 606 | 454 | 100% | name | 91.91 |  |  |  | POS 2%, NEG 17%, BELOW 67% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3809 | b-tntp |  |  | 1273 | 1133 | 96% | name | 100 |  | AF[,50] AM[,50] |  | NEG 4%, BELOW 96% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 3810 | crp,tk |  | mg/l | 13305 | 4161 | 100% | name+unit+values | 33.01 | [2, 5, 7, 11, 15, 22, 30, 46, 73] | AF[,10] AM[,10] MF[,10] MM[,10] | N[7830];H[5428] | ABOVE <1%, BELOW 32% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 3811 | e-anti-c3d |  |  | 186 | 160 | 100% | name | 100 |  |  |  | POS 14%, NEG 3% |  |  | Erythrocyte |  | Direct antiglobulin test.C3d specific [Presence] on Red Blood Cells |
+| 3812 | e-anti-igg |  |  | 186 | 160 | 100% | name | 100 |  |  |  | POS 90% |  |  | Erythrocyte |  | Direct antiglobulin test.IgG specific [Presence] on Red Blood Cells |
+| 3813 | inr,tk |  |  | 2984 | 167 | 100% | name+values | 1.34 | [1.8, 2, 2.2, 2.3, 2.4, 2.6, 2.8, 3, 3.4] | AF[2,3] AM[2,3] | N[1875];L[500];H[569] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 3814 | nt- |  |  | 3324 | 2553 | 100% | name+values | 4.36 | [0.8, 1, 1.01, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  |  |  |  |  |  |  | Nuchal translucency [Length] in Fetus by US |
+| 3815 | p-tnt-hy |  |  | 699 | 517 | 93% | name | 93.85 |  | AF[0,40] AM[0,40] |  | BELOW 91% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3816 | p-tnt-lb | ng/l | ng/l | 160 | 85 | 14% | name+unit+values | 0 | [44, 47, 52, 55, 65, 81, 115, 179, 425] | AF[,50] AM[,50] | A[115] |  |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3817 | p-tnt-lb |  |  | 991 | 635 | 86% | name | 100 |  | AF[,50] AM[,50] | A[69] | BELOW 93% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3818 | p-tnt-pt | ng/l | ng/l | 191 | 113 | 11% | name+unit+values | 0 | [42, 44, 47, 49, 58, 73, 92, 162, 327] | AF[,50] AM[,50] | A[109] |  |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3819 | p-tnt-pt |  |  | 1476 | 1102 | 89% | name | 100 |  | AF[,50] AM[,50] |  | BELOW 97% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3820 | p-tnt/pik |  |  | 150 | 109 | 100% | name | 100 |  |  |  | BELOW 89% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3821 | p-tnt/pika |  |  | 464 | 302 | 100% | name | 97.63 |  |  |  | BELOW 90% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3822 | p-tntpika |  |  | 998 | 732 | 95% | name | 98.7 |  |  | N[173];A[15] | BELOW 97% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3823 | p-tt- | % | % | 1432 | 250 | 98% | name+unit+values | 0 | [60.1, 72, 78, 83, 89, 95, 102, 112, 122] | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | A[320] |  |  |  | Plasma |  | Prothrombin time (PT) actual/normal [Relative time] in Platelet poor plasma by Coagulation assay |
+| 3824 | ps-srtep,tk |  |  | 258 | 222 | 100% | name | 100 |  |  |  | NEG 83% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes [Presence] in Throat |
+| 3825 | tb1antigen-putki |  |  | 944 | 895 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  | Mycobacterium tuberculosis TB1 antigen stimulated gamma interferon [Units/volume] in Blood |
+| 3826 | tb2antigen-putki |  |  | 947 | 898 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  | Mycobacterium tuberculosis TB2 antigen stimulated gamma interferon [Units/volume] in Blood |
+| 3827 | u-ctgcnh,tk |  |  | 172 | 89 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection |
+| 3828 | u-ctnho,tk |  |  | 131 | 94 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  | Urine |  | Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection |
+| 3829 | u-gcnho,tk |  |  | 131 | 94 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection |
 

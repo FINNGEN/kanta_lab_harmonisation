@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,38 +158,43 @@ Here is group 35 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1596 | -srp |  |  | 819 | 714 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 98% |  |  |  |  |
-| 1597 | p-k+na |  |  | 69170 | 16951 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 1598 | p-k,na |  |  | 2517 | 601 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 1599 | p-k-na | mmol/l | mmol/l | 594 | 240 | 76% | name+unit | 100 |  |  |  |  |  |  | Plasma | Native preparation |
-| 1600 | p-na. | mmol/l | mmol/l | 1467 | 727 | 100% | name+unit+values | 0 | [135, 137, 138, 140, 141, 141, 142, 143, 144] | AF[137,145] | A[295] |  |  |  | Plasma |  |
-| 1601 | p-na: | mmol/l | mmol/l | 621 | 280 | 100% | name+unit+values | 0 | [132, 134, 135, 136, 138, 139, 140, 141, 142] |  | A[266] |  |  |  | Plasma |  |
-| 1602 | p-nak |  |  | 261989 | 31393 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 1603 | s-anaab | titre | titre | 703 | 642 | 13% | name+unit+values | 0 | [80, 80, 80, 320, 320, 320, 320, 640, 1280] | AF[,320] AM[,320] | N[7];A[65];H[79] |  |  |  | Serum |  |
-| 1604 | s-anaab |  |  | 4512 | 4035 | 87% | name+values | 88.72 | [80, 80, 80, 80, 320, 320, 320, 1280, 1280] | AF[,320] AM[,320] MF[,320] | N[92];A[60];H[99] | ABOVE 1%, BELOW 84% |  |  | Serum |  |
-| 1605 | s-anaab-a |  |  | 1886 | 1743 | 100% | name | 100 |  |  | N[869] |  |  |  | Serum |  |
-| 1606 | s-anaabbl |  |  | 2609 | 2218 | 100% | name | 100 |  |  | N[967] | POS 2%, NEG 10% |  |  | Serum |  |
-| 1607 | s-ancaab |  |  | 935 | 620 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1608 | s-dnaab | iu/ml | iu/ml | 1338 | 347 | 17% | name+unit+values | 0 | [11, 14, 18, 23, 29, 38, 50, 66, 93] | AF[,10] AM[,10] | N[21];A[674];H[589] |  |  |  | Serum |  |
-| 1609 | s-dnaab |  |  | 6421 | 4632 | 83% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[3216];H[11] | ABOVE <1%, BELOW 99% |  |  | Serum |  |
-| 1610 | s-dnan-ab |  |  | 612 | 489 | 78% | name | 100 |  |  | A[9] | BELOW 49% |  |  | Serum | Antibodies |
-| 1611 | s-dnanab. | kiu/l | kiu/l | 3598 | 2057 | 89% | name+unit+values | 0 | [0.6, 0.8, 1, 1.3, 1.8, 2.6, 4.5, 11, 32] | AF[0,10] AM[0,10] | A[754] |  |  |  | Serum |  |
-| 1612 | s-ena |  |  | 1476 | 1345 | 100% | name+values | 62.4 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.5, 1.2] |  | N[56];A[49];H[66] | POS 8%, NEG 53%, BELOW <1% |  |  | Serum |  |
-| 1613 | s-enaabj |  |  | 1078 | 652 | 100% | name | 100 |  |  | N[12] |  |  |  | Serum |  |
-| 1614 | s-enaabla |  |  | 3357 | 3031 | 100% | name | 99.79 |  |  | N[1634] | POS 14%, NEG 80% |  |  | Serum |  |
-| 1615 | s-enaabse |  |  | 627 | 566 | 100% | name | 100 |  |  | N[27] | POS 13%, NEG 82% |  |  | Serum |  |
-| 1616 | s-enal |  |  | 841 | 730 | 100% | name | 100 |  |  | N[117];A[121] | POS 16%, NEG 80% |  |  | Serum |  |
-| 1617 | s-hisabbl |  |  | 4581 | 3899 | 100% | name | 100 |  |  | N[1999] | POS 5%, NEG 94% |  |  | Serum |  |
-| 1618 | s-jo1abbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001] | POS <1%, NEG 99% |  |  | Serum |  |
-| 1619 | s-rnpabbl |  |  | 4640 | 3956 | 100% | name | 100 |  |  | N[2001];A[6] | POS 2%, NEG 97% |  |  | Serum |  |
-| 1620 | s-rrnpabb |  |  | 4600 | 3917 | 100% | name | 100 |  |  | N[1999] | POS <1%, NEG 100% |  |  | Serum |  |
-| 1621 | s-sentabb |  |  | 4619 | 3935 | 100% | name | 100 |  |  | N[2000] | POS 4%, NEG 96% |  |  | Serum |  |
-| 1622 | s-smabbl |  |  | 4587 | 3905 | 100% | name | 100 |  |  | N[2001];A[7] | POS 2%, NEG 97% |  |  | Serum |  |
-| 1623 | s-srpab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 1624 | s-ssaabbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001];A[14] | POS 9%, NEG 91% |  |  | Serum |  |
-| 1625 | s-ssbabbl |  |  | 4644 | 3959 | 100% | name | 99.85 |  |  | N[2001];A[12] | POS 3%, NEG 96% |  |  | Serum |  |
-| 1626 | snabb-crp |  |  | 2149 | 653 | 100% | name+values | 40.07 | [3.7, 7, 10, 15, 22, 30, 41, 57, 84] | AF[0,8] AM[0,8] | N[1159];A[990] | ABOVE <1%, BELOW 34% |  |  |  |  |
-| 1627 | snabb-inr |  |  | 6286 | 104 | 100% | name+values | 0.37 | [1.8, 2, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.2] |  |  |  |  |  |  |  |
-| 1628 | srp |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 91% |  |  |  |  |
-| 1629 | u-fenta-o |  |  | 4023 | 1802 | 100% | name | 100 |  |  | N[1545];A[15] | POS 3%, NEG 96% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 1608 | -bokaag |  |  | 274 | 263 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1609 | -koroag |  |  | 538 | 478 | 100% | name | 100 |  |  | N[52] | NEG 96% |  |  |  |  |
+| 1610 | -nor90(ib) |  |  | 126 | 123 | 100% | name | 100 |  |  | N[30] |  |  |  |  |  |
+| 1611 | -norfloksasiini |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1612 | bm-morflkl |  |  | 278 | 73 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 1613 | corona229e |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1614 | coronahku1 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 1615 | coronanl63 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1616 | coronaoc43 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1617 | f-noroag |  |  | 1048 | 800 | 100% | name | 100 |  |  |  | POS 6%, NEG 84% |  |  | Feces |  |
+| 1618 | f-norogi |  |  | 261 | 219 | 100% | name | 100 |  |  | N[37] |  |  |  | Feces |  |
+| 1619 | f-norogii |  |  | 261 | 219 | 100% | name | 100 |  |  | N[24];A[27] | NEG 86% |  |  | Feces |  |
+| 1620 | li-borrabl |  |  | 560 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 1621 | mor/opi300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1622 | nor90 |  |  | 466 | 436 | 100% | name | 100 |  |  |  | NEG 96% |  |  |  |  |
+| 1623 | norfloksas |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1624 | norfloxaci |  |  | 511 | 213 | 100% | name | 100 |  |  | N[511] |  |  |  |  |  |
+| 1625 | norogi |  |  | 139 | 113 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1626 | norogii |  |  | 139 | 113 | 100% | name | 100 |  |  |  | NEG 85% |  |  |  |  |
+| 1627 | s-bor-abg |  |  | 262 | 232 | 87% | name | 100 |  | AF[0,10] | N[41] | NEG 73%, BELOW 21% |  |  | Serum | IgG antibodies |
+| 1628 | s-bor-abm |  |  | 258 | 225 | 84% | name | 100 |  |  | N[41];A[18] | POS 7%, NEG 82%, BELOW 6% |  |  | Serum | IgM antibodies |
+| 1629 | s-borabgjt |  |  | 752 | 635 | 100% | name | 100 |  |  | N[7];A[10] | POS 32%, NEG 57% |  |  | Serum |  |
+| 1630 | s-borabgv | au/ml | au/ml | 321 | 261 | 30% | name+unit+values | 0 | [8, 12, 22, 32, 48, 66, 91, 121, 155] |  | A[180];H[65] |  |  |  | Serum |  |
+| 1631 | s-borabgv |  |  | 754 | 643 | 70% | name+values | 74.54 | [9, 15, 24, 35, 47, 60, 95, 133, 190] | AF[,10] AM[,10] | N[9];A[255] | ABOVE 13%, BELOW 59% |  |  | Serum |  |
+| 1632 | s-borabjt |  |  | 2551 | 2269 | 100% | name | 100 |  |  | N[295];A[10] | POS 7%, NEG 12% |  |  | Serum |  |
+| 1633 | s-borabmjt |  |  | 768 | 647 | 100% | name | 100 |  |  | N[7];A[8] | POS 20%, NEG 74% |  |  | Serum |  |
+| 1634 | s-borabmv | au/ml | au/ml | 622 | 514 | 58% | name+unit+values | 0 | [3, 5, 7, 9, 12, 15, 18, 29, 50] |  | A[116];H[52] |  |  |  | Serum |  |
+| 1635 | s-borabmv |  |  | 459 | 393 | 42% | name+values | 37.25 | [3, 5, 6, 8, 12, 16, 21, 30, 60] | AF[,18] AM[,18] | A[152] | ABOVE 15%, BELOW 18% |  |  | Serum |  |
+| 1636 | s-borc6ab |  |  | 1957 | 1778 | 100% | name | 100 |  |  | N[238];A[239] | POS 13%, NEG 7% |  |  | Serum |  |
+| 1637 | s-borrab-l |  |  | 404 | 352 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 1638 | s-cora14e | u/ml | u/ml | 832 | 746 | 85% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.01, 0.02, 0.06, 0.62] |  | N[265];A[47];H[50] |  |  |  | Serum |  |
+| 1639 | s-cora14e |  |  | 143 | 141 | 15% | name+values | 17.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0.01] |  |  | BELOW 14% |  |  | Serum |  |
+| 1640 | s-cora9e | u/ml | u/ml | 503 | 477 | 80% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.16, 1.19] |  | N[32];A[67];H[19] |  |  |  | Serum |  |
+| 1641 | s-cora9e |  |  | 124 | 123 | 20% | name+values | 13.71 | [0, 0, 0, 0, 0, 0, 0, 0, 0.01] |  |  | BELOW 12% |  |  | Serum |  |
+| 1642 | s-norklot | nmol/l | nmol/l | 27127 | 1140 | 98% | name+unit+values | 0 | [345, 488, 609, 731, 858, 997, 1160, 1380, 1709] |  | N[8927] |  |  |  | Serum |  |
+| 1643 | s-norklot |  |  | 665 | 276 | 2% | name | 100 |  |  | N[180] | BELOW 78% |  |  | Serum |  |
+| 1644 | s-norklots |  |  | 161 | 41 | 75% | name | 2.48 |  |  | A[13] |  |  |  | Serum |  |
+| 1645 | s-tox-abg |  |  | 114 | 72 | 94% | name | 100 |  |  |  | NEG 94% |  |  | Serum | IgG antibodies |
+| 1646 | u-morf-o |  |  | 561 | 62 | 100% | name | 100 |  |  | N[477] | NEG 98% |  |  | Urine | Qualitative test (also semi-quantitative) |
 

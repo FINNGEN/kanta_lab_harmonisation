@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,67 +158,34 @@ Here is group 33 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1494 | ab-het-oks |  |  | 583 | 395 | 100% | name | 100 |  |  | N[248] |  |  |  | Arterial blood |  |
-| 1495 | ab-hetiogl |  |  | 3335 | 1276 | 100% | name | 100 |  |  | N[15] |  |  |  | Arterial blood |  |
-| 1496 | b-edta-blo |  |  | 764 | 745 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1497 | b-edta-näy |  |  | 2102 | 1403 | 100% | name | 100 |  |  | N[266] |  |  |  | Blood |  |
-| 1498 | b-edta10ml |  |  | 2369 | 1391 | 100% | name | 100 |  |  | N[303] |  |  |  | Blood |  |
-| 1499 | b-edta20ml |  |  | 787 | 446 | 100% | name | 100 |  |  | N[97] |  |  |  | Blood |  |
-| 1500 | b-edta5/4 |  |  | 568 | 408 | 100% | name | 100 |  |  | N[320] |  |  |  | Blood |  |
-| 1501 | b-edtanäy |  |  | 3177 | 1960 | 100% | name | 100 |  |  | N[974] |  |  |  | Blood |  |
-| 1502 | b-edtaproj |  |  | 580 | 407 | 100% | name | 100 |  |  | N[257] |  |  |  | Blood |  |
-| 1503 | b-edtatutk |  |  | 702 | 554 | 100% | name | 100 |  |  | N[298] |  |  |  | Blood |  |
-| 1504 | b-intoks |  |  | 1528 | 1112 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1505 | b-peth | umol/l | mg/l | 22834 | 12098 | 53% | name+unit+values | 1.37 | [0.06, 0.1, 0.14, 0.21, 0.29, 0.41, 0.59, 0.88, 1.4] | AF[0,0.3] AM[0,0.3] | N[5013];A[4964];H[5655] |  |  |  | Blood |  |
-| 1506 | b-peth |  |  | 20184 | 14029 | 47% | name | 100 |  | AF[0,0.3] AM[0,0.3] MF[,0.3] MM[,0.3] | N[9912];A[90];H[111] | ABOVE 1%, BELOW 93% |  |  | Blood |  |
-| 1507 | b-rethe | pg | pg | 3994 | 1501 | 95% | name+unit+values | 0 | [26, 29, 31, 32, 33, 34, 35, 36, 37] | AF[28,35] AM[28,35] | N[162];A[1401] |  |  |  | Blood |  |
-| 1508 | beeta-1 | g/l | g/l | 1630 | 746 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.8, 3.9, 4.1, 4.2, 4.4, 4.7, 5] |  | A[133] |  |  |  |  |  |
-| 1509 | beeta-2 | g/l | g/l | 1631 | 745 | 100% | name+unit+values | 0 | [2, 2.3, 2.6, 2.9, 3.2, 3.6, 4, 4.5, 5.5] |  | A[62] |  |  |  |  |  |
-| 1510 | cb-hetiong |  |  | 1030 | 398 | 100% | name | 100 |  |  | N[603] |  |  |  | Capillary blood |  |
-| 1511 | cu-kesto | min | min | 2609 | 1064 | 72% | name+unit+values | 0 | [417, 447, 473, 491, 510, 532, 548, 575, 619] |  | N[14] |  |  |  | Collected urine |  |
-| 1512 | cu-kesto |  |  | 1037 | 716 | 28% | name+values | 24.3 | [399, 435, 460, 479, 498, 517, 540, 567, 614] |  |  |  |  |  | Collected urine |  |
-| 1513 | e-rethe | pg | pg | 12794 | 6012 | 98% | name+unit+values | 0.53 | [28, 30, 32, 33, 34, 35, 35, 36, 38] | AF[32,39] AM[32,39] MF[32,39] MM[32,39] | N[1091];A[2490];L[1202];H[118] |  |  |  | Erythrocyte |  |
-| 1514 | fentanyyli |  |  | 710 | 88 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 1515 | fs-metabol |  |  | 9480 | 6841 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 1516 | hevonen |  |  | 645 | 613 | 84% | name+values | 86.98 | [0, 0.35, 0.48, 0.72, 1, 1.9, 3.1, 5.6, 7.7] | AF[,0.35] AM[,0.35] | N[11];A[66] | BELOW 87% |  |  |  |  |
-| 1517 | igehevonen |  |  | 514 | 511 | 80% | name | 100 |  |  |  |  |  |  |  |  |
-| 1518 | l-meta | % | % | 6157 | 1882 | 86% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 2, 2.5, 4] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[127];A[2340];H[622] |  |  |  | Leukocyte |  |
-| 1519 | l-meta |  |  | 962 | 498 | 14% | name+values | 51.46 | [0, 0, 0, 0, 1, 1, 2, 3, 5] |  | N[611];A[207] |  |  |  | Leukocyte |  |
-| 1520 | l-meta-m | % | % | 2522 | 908 | 78% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 2, 2.5, 4] | AF[,0] AM[,0] MF[,0] | N[21];A[1350] |  |  |  | Leukocyte | Supine (lying down) |
-| 1521 | l-meta-m |  |  | 716 | 326 | 22% | name+values | 48.74 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] MF[,0] | N[76];A[136] |  |  |  | Leukocyte | Supine (lying down) |
-| 1522 | l-metam | % | % | 8994 | 2905 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 3] | AF[,0] AM[,0] MF[,0] | A[4311] |  |  |  | Leukocyte |  |
-| 1523 | l-metamye | % | % | 19420 | 5216 | 13% | name+unit+values | 1.54 | [0, 0, 0, 0, 0, 1, 1, 2, 3] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[180];A[6514];H[1401] |  |  |  | Leukocyte |  |
-| 1524 | l-metamye |  |  | 135660 | 32538 | 87% | name+values | 99.64 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2187];A[26];H[87] |  |  |  | Leukocyte |  |
-| 1525 | l-metamyel | % | % | 2522 | 753 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[,0] AM[,0] MF[,0] | A[678] |  |  |  | Leukocyte |  |
-| 1526 | l-metmye | % | % | 992 | 411 | 7% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 2] | AF[0,0] AM[0,0] | A[285] |  |  |  | Leukocyte |  |
-| 1527 | l-metmye |  |  | 13287 | 3085 | 93% | name | 100 |  | AF[0,0] AM[0,0] | N[142] |  |  |  | Leukocyte |  |
-| 1528 | meta | % | % | 1219 | 376 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  | A[309] |  |  |  |  |  |
-| 1529 | metam | % | % | 4666 | 1698 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 3] | AF[,0] AM[,0] MF[,0] | N[6];A[1728] |  |  |  |  |  |
-| 1530 | p-edtapak |  |  | 761 | 293 | 100% | name | 100 |  |  | N[26] |  |  |  | Plasma |  |
-| 1531 | p-etoh | mmol/l | mmol/l | 1073 | 821 | 10% | name+unit+values | 25.82 | [18.8, 31, 39.7, 47.3, 52, 58.4, 65, 74.8, 88.7] |  | A[153] |  | P -Etanoli |  | Plasma |  |
-| 1532 | p-etoh | promille | promille | 4635 | 2768 | 45% | name+unit+values | 0.45 | [0, 0, 0, 0.63, 1.57, 2.1, 2.6, 3, 3.7] |  | N[559];A[651];H[105] |  | P -Etanoli |  | Plasma |  |
-| 1533 | p-etoh |  |  | 4309 | 3508 | 42% | name | 99.61 |  | AM[,0.11] | N[477];A[97];H[97] | BELOW 87% | P -Etanoli |  | Plasma |  |
-| 1534 | p-keto-o |  |  | 569 | 466 | 100% | name | 100 |  |  | N[164];A[21] | POS 37%, NEG 61% |  | Asetoniaineet (kval) | Plasma | Qualitative test (also semi-quantitative) |
-| 1535 | s-beta-1 | g/l | g/l | 32472 | 14041 | 100% | name+unit+values | 0 | [3.3, 3.6, 3.7, 3.9, 4, 4.2, 4.4, 4.6, 5] | AF[3.3,5.7] AM[3.3,5.7] MF[3.3,5.7] | N[13502];A[1905];L[1652];H[558] |  |  |  | Serum |  |
-| 1536 | s-beta-2 | g/l | g/l | 32421 | 14013 | 100% | name+unit+values | 0 | [2.2, 2.6, 2.8, 3.1, 3.3, 3.6, 4, 4.5, 5.4] | AF[2.1,5.2] AM[2.1,5.2] MF[2.1,5.2] | N[12785];A[2272];L[648];H[2408] |  |  |  | Serum |  |
-| 1537 | s-beta1 | g/l | g/l | 1836 | 1021 | 95% | name+unit+values | 0 | [3.6, 3.8, 4.1, 4.2, 4.5, 4.6, 4.9, 5.1, 5.5] | AF[2,8] AM[2,8] | N[362];A[190] |  |  |  | Serum |  |
-| 1538 | s-beta2 | g/l | g/l | 1843 | 1029 | 95% | name+unit+values | 0 | [2, 2.2, 2.5, 2.8, 3, 3.4, 3.8, 4.3, 5.3] | AF[2,8] AM[2,8] | N[347];A[219] |  |  |  | Serum |  |
-| 1539 | s-e2 | nmol/l | nmol/l | 11047 | 7538 | 80% | name+unit+values | 2.52 | [0.07, 0.1, 0.13, 0.155, 0.2, 0.26, 0.37, 0.54, 0.97] | AM[,0.16] | N[2740];A[111];H[386] |  | S -Estradioli |  | Serum |  |
-| 1540 | s-e2 |  |  | 2738 | 2197 | 20% | name+values | 85.35 | [0.068, 0.095, 0.114, 0.14, 0.17, 0.2, 0.264, 0.37, 0.6] | AM[,0.13] | N[362];A[32] | BELOW 74% | S -Estradioli |  | Serum |  |
-| 1541 | s-estdiol | nmol/l | nmol/l | 720 | 375 | 71% | name+unit+values | 0.97 | [0.013, 0.021, 0.04, 0.07, 0.09, 0.116, 0.15, 0.2, 0.37] |  | N[358] |  |  |  | Serum |  |
-| 1542 | s-etoh | promille | promille | 1634 | 1239 | 50% | name+unit+values | 0 | [0, 0, 0.1, 0.5, 1.3, 1.9, 2.3, 2.8, 3.6] |  | N[212] |  | S -Etanoli |  | Serum |  |
-| 1543 | s-etoh |  |  | 1454 | 1208 | 45% | name+values | 50.89 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[113] | NEG 5%, BELOW 45% | S -Etanoli |  | Serum |  |
-| 1544 | s-hevonee | u/ml | u/ml | 1779 | 1701 | 60% | name+unit+values | 0 | [0, 0.01, 0.01, 0.02, 0.04, 0.1, 0.3, 1.03, 4.09] | AF[0,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[224];A[332];H[180] |  |  |  | Serum |  |
-| 1545 | s-hevonee |  |  | 1169 | 1083 | 40% | name+values | 86.4 | [0.01, 0.01, 0.02, 0.04, 0.12, 0.38, 0.76, 2.02, 6.42] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[77];A[32];H[50] | ABOVE 1%, BELOW 51% |  |  | Serum |  |
-| 1546 | s-kem |  |  | 1500 | 467 | 100% | name | 100 |  |  | N[347] |  |  |  | Serum |  |
-| 1547 | s-meoh |  |  | 690 | 534 | 93% | name | 100 |  |  | N[153] | NEG 21%, BELOW 77% | S -Metanoli |  | Serum |  |
-| 1548 | u-kems-hy |  |  | 1450 | 960 | 100% | name | 100 |  |  |  | POS 21%, NEG 13% |  |  | Urine |  |
-| 1549 | u-ket |  |  | 821 | 466 | 100% | name | 94.4 |  |  |  | POS 8%, NEG 90% |  |  | Urine |  |
-| 1550 | u-keto |  |  | 3886 | 2166 | 100% | name | 98.58 |  |  | N[120] | POS 9%, NEG 63% |  |  | Urine |  |
-| 1551 | u-keto-0 |  |  | 2647 | 875 | 100% | name | 97.73 |  |  | N[1478];A[115] | POS 7%, NEG 44% |  |  | Urine |  |
-| 1552 | u-keto-hy |  |  | 2642 | 1400 | 100% | name | 100 |  |  | A[298] | NEG 89% |  |  | Urine |  |
-| 1553 | u-keto-o. |  |  | 25732 | 11462 | 100% | name | 99.96 |  |  | N[6956] | POS 2%, NEG 97% |  |  | Urine |  |
-| 1554 | u-keto-ov |  |  | 813 | 547 | 100% | name | 99.02 |  |  |  | POS 12%, NEG 88% |  |  | Urine |  |
-| 1555 | vb-hetiogl |  |  | 1993 | 1194 | 100% | name | 100 |  |  | N[114] |  |  |  | Venous blood |  |
-| 1556 | vb-hetiong |  |  | 680 | 379 | 100% | name | 100 |  |  | N[347] |  |  |  | Venous blood |  |
+| 1528 | -crp-pika | mg/l | mg/l | 226 | 144 | 42% | name+unit+values | 0 | [8, 11, 16, 23, 31, 43, 60, 86, 125] |  | A[186] |  |  |  |  |  |
+| 1529 | -crp-pika |  |  | 308 | 213 | 58% | name | 100 |  |  | A[11] | ABOVE 4%, BELOW 94% |  |  |  |  |
+| 1530 | -crppika | mg/l | mg/l | 239 | 88 | 49% | name+unit+values | 0 | [4.1, 6, 8, 12, 15, 22, 31, 48, 65] |  | A[167] |  |  |  |  |  |
+| 1531 | -crppika |  |  | 245 | 134 | 51% | name | 85.31 |  |  | A[31] | BELOW 84% |  |  |  |  |
+| 1532 | b-crp-pik | mg/l | mg/l | 1414 | 734 | 55% | name+unit+values | 0 | [7, 11, 14, 20, 26, 35, 48, 63, 100] | AF[0,10] AM[0,10] | N[33];H[298] |  |  |  | Blood |  |
+| 1533 | b-crp-pik |  |  | 1155 | 722 | 45% | name | 100 |  | AF[0,10] AM[0,10] | N[296];H[10] | ABOVE 2%, BELOW 96% |  |  | Blood |  |
+| 1534 | b-crp-pika | mg/l | mg/l | 2098 | 864 | 46% | name+unit+values | 0 | [6, 8, 11, 15, 21, 30, 44, 65, 102] | AF[0,10] AM[0,10] | N[425];H[988] |  |  |  | Blood |  |
+| 1535 | b-crp-pika |  |  | 2433 | 1260 | 54% | name+values | 67.57 | [6, 8, 10, 15, 21, 30, 43, 63, 94] | AF[0,10] AM[0,10] | N[681];H[47] | ABOVE 2%, BELOW 64% |  |  | Blood |  |
+| 1536 | ca-ionpika | mmol/l | mmol/l | 1162 | 873 | 100% | name+unit+values | 0 | [1.1, 1.14, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.27] | AF[1.16,1.3] AM[1.16,1.3] | A[396] |  |  |  |  |  |
+| 1537 | cb-tt-inrpika |  |  | 4859 | 181 | 100% | name+values | 0.06 | [1.8, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  |
+| 1538 | cbhco3pika | mmol/l | mmol/l | 4580 | 1489 | 100% | name+unit+values | 0 | [21, 23, 24, 25, 26, 28, 29, 32, 35] | AF[21,28] AM[21,28] | A[1965] |  |  |  |  |  |
+| 1539 | cbpco2pika | kpa | kpa | 3196 | 1193 | 100% | name+unit+values | 0 | [4.4, 4.7, 5, 5.2, 5.4, 5.7, 6.1, 6.6, 7.4] | AF[4.5,6] AM[4.5,6] | A[1343] |  |  |  |  |  |
+| 1540 | cbpo2pika | kpa | kpa | 1697 | 711 | 100% | name+unit+values | 0 | [6, 6, 7, 7, 8, 8, 9, 9, 10] | AF[9,14] AM[9,14] | A[1095] |  |  |  |  |  |
+| 1541 | crp-pika | mg/l | mg/l | 8497 | 3782 | 63% | name+unit+values | 0.06 | [6, 8, 12, 16, 24, 34, 47, 69, 104] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1304];A[2490];H[1651] |  |  |  |  |  |
+| 1542 | crp-pika |  |  | 4898 | 3097 | 37% | name | 100 |  | AF[0,10] AM[0,10] MF[0,20] | N[1356];A[62];H[56] | ABOVE 3%, BELOW 89% |  |  |  |  |
+| 1543 | crphbpika |  |  | 118 | 113 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1544 | crppika | mg/l | mg/l | 1294 | 840 | 39% | name+unit+values | 0 | [6, 7, 10, 13, 19, 27, 39, 57, 89] | AF[0,10] AM[0,10] | A[594] |  |  |  |  |  |
+| 1545 | crppika |  |  | 1976 | 1008 | 60% | name+values | 64.73 | [5, 10, 16, 23, 31, 43, 59, 88, 121] | AF[0,10] AM[0,10] | A[22] | ABOVE 2%, BELOW 55% |  |  |  |  |
+| 1546 | krea-pika | umol/l | umol/l | 1294 | 623 | 99% | name+unit+values | 0 | [56, 63, 70, 75, 81, 87, 95, 107, 129] |  | A[446] |  |  |  |  |  |
+| 1547 | kreapika | umol/l | umol/l | 1572 | 1152 | 99% | name+unit+values | 0 | [54, 62, 67, 73, 79, 85, 92, 104, 135] | AF[,90] AM[,100] | A[420] |  |  |  |  |  |
+| 1548 | p-crp/pik | mg/l | mg/l | 3427 | 2089 | 62% | name+unit+values | 0 | [6, 8, 10, 14, 20, 28, 39, 55, 88] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1097];H[2330] |  |  |  | Plasma |  |
+| 1549 | p-crp/pik |  |  | 2100 | 1469 | 38% | name | 96.86 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1934];H[107] | ABOVE 3%, BELOW 91% |  |  | Plasma |  |
+| 1550 | p-crp/pika | mg/l | mg/l | 6095 | 2656 | 60% | name+unit+values | 0 | [6, 8, 10, 14, 20, 28, 40, 58, 91] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1885];H[4210] |  |  |  | Plasma |  |
+| 1551 | p-crp/pika |  |  | 4132 | 2020 | 40% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3947];H[74] | ABOVE 2%, BELOW 95% |  |  | Plasma |  |
+| 1552 | p-crppika | mg/l | mg/l | 947 | 656 | 32% | name+unit+values | 0 | [7, 9, 12, 18, 24, 33, 45, 60, 90] | AF[,8] AM[,8] MF[,8] | N[42];A[767] |  |  |  | Plasma |  |
+| 1553 | p-crppika |  |  | 2000 | 1242 | 68% | name+values | 60.8 | [6, 8, 12, 17, 25, 36, 51, 76, 118] | AF[0,10] AM[0,10] MF[,8] | N[241];A[583] | ABOVE <1%, BELOW 59% |  |  | Plasma |  |
+| 1554 | p-kreapik | umol/l | umol/l | 311 | 238 | 100% | name+unit+values | 0 | [56, 64, 71, 75, 80, 90, 95, 108, 128] |  | A[91] |  |  |  | Plasma |  |
+| 1555 | tropopika |  |  | 166 | 89 | 93% | name | 100 |  |  |  | BELOW 73% |  |  |  |  |
+| 1556 | ureapika | mmol/l | mmol/l | 894 | 721 | 100% | name+unit+values | 0 | [3, 3.8, 4.6, 5.1, 5.7, 6.4, 7, 7.8, 9.5] |  | A[264] |  |  |  |  |  |
+| 1557 | vbpco2pika | kpa | kpa | 926 | 712 | 100% | name+unit+values | 0 | [4.4, 4.8, 5.1, 5.4, 5.6, 5.8, 6.1, 6.4, 7] |  | A[502] |  |  |  |  |  |
 

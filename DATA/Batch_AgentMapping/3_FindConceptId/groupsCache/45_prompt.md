@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,186 +142,106 @@ Here is group 45.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3025159 | Blasts/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
-| 3032057 | Clostridioides difficile [Presence] in Stool | LOINC | TRUE |  | 1.000 | 64,100 |
-| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 667,050 |
-| 3013293 | Extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 76,040 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 3047671 | Spermatozoa [#/volume] in Semen --post washing | LOINC | TRUE | 10*9/L | 0.986 | 0 |
-| 3009220 | Epithelial cells.squamous [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.974 | 4,177,890 |
-| 3039557 | Volume of Semen--post washing | LOINC | TRUE | mL | 0.969 | 0 |
-| 40766122 | Extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.959 | 47,090 |
-| 3048015 | Spermatozoa [#/volume] in Semen --pre washing | LOINC | TRUE | 10*9/L | 0.959 | 0 |
-| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.940 | 0 |
-| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.939 | 0 |
-| 1092089 | Epithelial cells.squamous [Presence] in Urine | LOINC | TRUE |  | 0.932 | 0 |
-| 3042721 | Spermatozoa Motile [#/volume] in Semen --post washing | LOINC | TRUE | 10*9/L | 0.932 | 0 |
-| 1092007 | Epithelial cells.non-squamous [Presence] in Urine | LOINC | TRUE |  | 0.925 | 0 |
-| 3043496 | Extractable nuclear Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.925 | 0 |
-| 3030306 | Epithelial cells.non-squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.921 | 33,740 |
-| 3026596 | Blasts/Leukocytes in Body fluid | LOINC | TRUE | % | 0.919 | 1,060 |
-| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.919 | 211,150 |
-| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 117,310 |
-| 646451 | Extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.916 | 0 |
-| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.915 | 139,050 |
-| 3029879 | Epithelial cells.squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.915 | 208,750 |
-| 3023643 | Blasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.912 | 903,970 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.911 | 71,900 |
-| 1091537 | Epithelial cells.squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.909 | 0 |
-| 3041348 | Volume of Semen--pre washing | LOINC | TRUE | mL | 0.909 | 0 |
-| 1091041 | Epithelial cells.non-squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.907 | 0 |
-| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
-| 1092204 | Epithelial cells.squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.905 | 0 |
-| 1092420 | Epithelial cells.non-squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.905 | 0 |
-| 3005135 | Extractable nuclear Ab identified in Serum | LOINC | TRUE |  | 0.904 | 2,440 |
-| 40766121 | Extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.902 | 0 |
-| 3047166 | Epithelial cells [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.900 | 162,840 |
-| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.899 | 83,690 |
-| 3025698 | Blasts/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.897 | 1,010 |
-| 3043366 | Epithelial cells [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.897 | 463,900 |
-| 3001775 | Smith extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.896 | 1,116,270 |
-| 40759849 | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.891 | 0 |
-| 3010189 | Epithelial cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.890 | 71,435,870 |
-| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.890 | 11,507,800 |
-| 3023270 | Clostridioides difficile toxin B [Presence] in Stool | LOINC | TRUE |  | 0.890 | 264,680 |
-| 3032068 | Clostridioides difficile toxin A+B [Presence] in Stool | LOINC | TRUE |  | 0.888 | 4,120,010 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
-| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
-| 3040432 | Spermatozoa [#/volume] in Semen --post concentration | LOINC | TRUE | 10*9/L | 0.884 | 0 |
-| 3013754 | Clostridioides difficile [Presence] in Stool by Agglutination | LOINC | TRUE |  | 0.881 | 27,050 |
-| 3008325 | Epithelial cells.squamous [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.878 | 3,252,920 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
-| 3032352 | Blasts [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.877 | 4,740 |
-| 3040549 | Epithelial cells.squamous [Presence] in Urine by Automated | LOINC | TRUE |  | 0.875 | 833,830 |
-| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.875 | 13,290 |
-| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
-| 3032238 | Epithelial cells.non-squamous [Presence] in Urine by Automated | LOINC | TRUE |  | 0.871 | 41,670 |
-| 3020297 | Epithelial cells.renal [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.870 | 71,820 |
-| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.868 | 1,687,850 |
-| 3040311 | Epithelial cells.non-squamous [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.867 | 7,580 |
-| 3023155 | Clostridioides difficile [Presence] in Stool by Aerobe culture | LOINC | TRUE |  | 0.866 | 29,070 |
-| 3013566 | Clostridioides difficile [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.865 | 60,350 |
-| 3046825 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.863 | 0 |
-| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
-| 1091888 | Epithelial cells.renal [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.861 | 0 |
-| 3029162 | Epithelial cells.squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.859 | 6,848,910 |
-| 3015023 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.859 | 3,211,370 |
-| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
-| 3041412 | Epithelial cells.non-squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.856 | 186,910 |
-| 3009992 | Blasts/cells in Bone marrow | LOINC | TRUE | % | 0.855 | 79,400 |
-| 3007708 | Blasts/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.854 | 25,430 |
-| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.853 | 295,160 |
-| 646051 | Clostridioides difficile [Measurement] in Stool | LOINC | FALSE |  | 0.851 | 0 |
-| 3000606 | Spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.850 | 52,490 |
-| 40760554 | Volume of Semen--post concentration | LOINC | TRUE | mL | 0.847 | 0 |
-| 3038990 | Spermatozoa Motile [#/volume] in Semen --post concentration | LOINC | TRUE | 10*9/L | 0.844 | 0 |
-| 1091171 | Clostridioides difficile toxin A+B tcdA+tcdB genes [Presence] in Stool | LOINC | TRUE |  | 0.844 | 0 |
-| 3042062 | Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.843 | 4,094,730 |
-| 44787098 | Blasts/Leukocytes in Cord blood | LOINC | TRUE | % | 0.842 | 0 |
-| 3009004 | Clostridioides difficile toxin A [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.841 | 54,420 |
-| 3044936 | Clostridioides difficile toxin A+B [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.841 | 449,910 |
-| 44787103 | Blasts/Leukocytes in Blood from Fetus | LOINC | TRUE | % | 0.839 | 0 |
-| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.838 | 0 |
-| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.835 | 0 |
-| 647537 | Epithelial cells [Measurement] in Urine sediment | LOINC | FALSE |  | 0.833 | 0 |
-| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.833 | 0 |
-| 3049318 | Spermatozoa Motile/Spermatozoa in Semen --post washing | LOINC | TRUE | % | 0.831 | 0 |
-| 3028880 | Blasts/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.827 | 0 |
-| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.824 | 0 |
-| 4232336 | Drug of abuse screen | SNOMED | TRUE |  | 0.822 | 0 |
-| 3041553 | Spermatozoa [#/volume] in Semen --post vasectomy | LOINC | TRUE | 10*6/L | 0.821 | 4,410 |
-| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.815 | 0 |
-| 3026400 | Ethanol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.813 | 50,870 |
-| 36303790 | Epithelial cells [Presence] in Urine | LOINC | TRUE |  | 0.811 | 34,860 |
-| 1092033 | Epithelial cells [Presence] in Urine sediment | LOINC | TRUE |  | 0.805 | 0 |
-| 3036203 | Isopropanol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.804 | 6,080 |
-| 1450894 | Mini-Addenbrooke's Cognitive Examination total score | SNOMED | TRUE |  | 0.803 | 0 |
-| 645949 | Ethanol [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.802 | 0 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
-| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.798 | 44,370 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
-| 40759591 | Blasts [#] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 1 | 0.790 | 0 |
-| 4169175 | Mini-mental state examination | SNOMED | TRUE |  | 0.789 | 1,615,960 |
-| 645164 | Isopropanol [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.783 | 0 |
-| 3050129 | First trimester maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.783 | 7,160 |
-| 3008833 | Blasts/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.783 | 53,160 |
-| 3001894 | Volume of Semen | LOINC | TRUE | mL | 0.782 | 73,370 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 3049518 | Second trimester penta maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.779 | 1,300 |
-| 3012920 | Ethanol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.777 | 8,811,250 |
-| 3032628 | Second trimester triple maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.773 | 4,420 |
-| 3005668 | Ethanol [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.772 | 1,020 |
-| 3031290 | Ethanol+Methanol+Isopropyl alcohol+Acetone [Presence] in Serum, Plasma or Blood | LOINC | TRUE |  | 0.769 | 0 |
-| 3025571 | Allyl alcohol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.767 | 0 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
-| 3017633 | Methanol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.762 | 8,430 |
-| 3020191 | Ethanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.762 | 167,900 |
-| 3019448 | Volume of Seminal plasma | LOINC | TRUE | mL | 0.760 | 0 |
-| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.760 | 0 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
-| 3053322 | Second trimester quad maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.752 | 4,920 |
-| 3036234 | Promyelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.745 | 0 |
-| 37173667 | Blast cells percent in CSF | SNOMED | TRUE |  | 0.744 | 0 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 4165125 | Modified mini-mental state examination | SNOMED | TRUE |  | 0.734 | 0 |
-| 3009788 | Metamyelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.732 | 0 |
-| 3049557 | Second trimester penta maternal screen [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.732 | 7,280 |
-| 1450896 | Mini-Addenbrooke's Cognitive Examination memory score | SNOMED | TRUE |  | 0.726 | 0 |
-| 3048596 | Maternal screen clinical predictors panel | LOINC | TRUE |  | 0.726 | 0 |
-| 43055349 | Blasts/Leukocytes [Pure number fraction] in Cerebral spinal fluid by Manual count | LOINC | TRUE |  | 0.725 | 0 |
-| 3051560 | Endocrine newborn screening panel | LOINC | TRUE |  | 0.720 | 0 |
-| 4216324 | Serum neural tube defect screening test | SNOMED | TRUE |  | 0.720 | 0 |
-| 1450888 | Addenbrooke's Cognitive Examination-III total score | SNOMED | TRUE |  | 0.692 | 0 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
-| 1450895 | Mini-Addenbrooke's Cognitive Examination attention score | SNOMED | TRUE |  | 0.674 | 0 |
-| 1448074 | Mini-Addenbrooke's Cognitive Examination | SNOMED | TRUE |  | 0.661 | 0 |
-| 1450890 | Addenbrooke's Cognitive Examination-III memory score | SNOMED | TRUE |  | 0.657 | 0 |
-| 1450898 | Mini-Addenbrooke's Cognitive Examination visuospatial score | SNOMED | TRUE |  | 0.646 | 0 |
-| 1450897 | Mini-Addenbrooke's Cognitive Examination fluency score | SNOMED | TRUE |  | 0.640 | 0 |
+| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.944 | 6,530 |
+| 3011173 | Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.918 | 49,040 |
+| 3036910 | Microscopic observation [Identifier] in Tissue by Trichrome stain | LOINC | TRUE |  | 0.902 | 0 |
+| 3006864 | Microscopic observation [Identifier] in Tissue by Tetrachrome stain | LOINC | TRUE |  | 0.899 | 0 |
+| 3014979 | Microscopic observation [Identifier] in Tissue by Wet preparation | LOINC | TRUE |  | 0.896 | 0 |
+| 3032321 | Pathology report addendum in Specimen Narrative | LOINC | TRUE |  | 0.896 | 4,460 |
+| 3021269 | Microscopic observation [Identifier] in Tissue by Other stain | LOINC | TRUE |  | 0.896 | 0 |
+| 3001977 | Microscopic observation [Identifier] in Tissue by Hematoxylin-eosin-Mayers progressive stain | LOINC | TRUE |  | 0.895 | 0 |
+| 3024198 | Microscopic observation [Identifier] in Tissue by Giemsa stain | LOINC | TRUE |  | 0.891 | 0 |
+| 3017281 | Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion | LOINC | TRUE |  | 0.887 | 0 |
+| 1091136 | Microscopic observation [Identifier] in Specimen | LOINC | TRUE |  | 0.887 | 0 |
+| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.887 | 0 |
+| 21491244 | Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.884 | 0 |
+| 3021339 | Microscopic observation [Identifier] in Tissue by Wright Giemsa stain | LOINC | TRUE |  | 0.881 | 0 |
+| 3019634 | Microscopic observation [Identifier] in Tissue by Wright stain | LOINC | TRUE |  | 0.870 | 0 |
+| 3004240 | Microscopic observation [Identifier] in Tissue by Supravital stain | LOINC | TRUE |  | 0.870 | 0 |
+| 3048603 | Platelet aggregation ADP induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.869 | 33,770 |
+| 3039998 | Platelet aggregation arachidonate induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.868 | 28,290 |
+| 3016717 | Microscopic observation [Identifier] in Tissue by Steiner stain | LOINC | TRUE |  | 0.864 | 0 |
+| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.851 | 0 |
+| 3024587 | Microscopic observation [Identifier] in Tissue by Acridine orange stain | LOINC | TRUE |  | 0.830 | 0 |
+| 3027805 | Pathology report supplemental reports Narrative | LOINC | TRUE |  | 0.825 | 8,910,280 |
+| 3028494 | Microscopic observation [Identifier] in Tissue by Dry mount | LOINC | TRUE |  | 0.825 | 0 |
+| 40759126 | Platelet aggregation ADP induced in Blood --5 umol/L | LOINC | TRUE |  | 0.821 | 0 |
+| 3019865 | Microscopic observation [Identifier] in Tissue by Macchiavello stain | LOINC | TRUE |  | 0.820 | 0 |
+| 40759127 | Platelet aggregation ADP induced in Blood --10 umol/L | LOINC | TRUE |  | 0.813 | 3,830 |
+| 3037998 | Microscopic observation [Identifier] in Specimen by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.811 | 0 |
+| 3020314 | Microscopic observation [Identifier] in Tissue by Fite-Faraco stain | LOINC | TRUE |  | 0.810 | 0 |
+| 3011798 | Microscopic observation [Identifier] in Tissue by Mucicarmine stain | LOINC | TRUE |  | 0.808 | 0 |
+| 3017672 | Microscopic observation [Identifier] in Gastric fluid by Cyto stain | LOINC | TRUE |  | 0.808 | 0 |
+| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.807 | 247,690 |
+| 3050758 | Platelet aggregation arachidonate induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.807 | 32,370 |
+| 3025056 | Microscopic observation [Identifier] in Gastric fluid by Acid fast stain | LOINC | TRUE |  | 0.803 | 0 |
+| 3036801 | Microscopic observation [Identifier] in Tissue by Periodic acid-Schiff stain with diatase digestion | LOINC | TRUE |  | 0.801 | 0 |
+| 3018559 | Microscopic observation [Identifier] in Buccal smear by Cyto stain | LOINC | TRUE |  | 0.801 | 0 |
+| 21491243 | Platelet aggregation thrombin receptor activating peptide-6 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.801 | 0 |
+| 21491344 | Platelet aggregation ristocetin induced [Units/volume] in Blood --Low dose | LOINC | TRUE | 10*3.[arb'U]/L | 0.800 | 0 |
+| 42529483 | Pathology report intraoperative observation in Specimen Document | LOINC | TRUE |  | 0.797 | 0 |
+| 3020068 | Microscopic observation [Identifier] in Duodenal fluid by Trichrome stain | LOINC | TRUE |  | 0.796 | 0 |
+| 3020521 | Microscopic observation [Identifier] in Tissue by Periodic acid-Schiff stain | LOINC | TRUE |  | 0.794 | 0 |
+| 3023360 | Microscopic observation [Identifier] in Stool by Trichrome stain | LOINC | TRUE |  | 0.785 | 81,430 |
+| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.785 | 57,870 |
+| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.778 | 17,650 |
+| 42869893 | Pathology report.section heading | LOINC | TRUE |  | 0.773 | 0 |
+| 3965407 | Pathology report additional specified observation in Specimen Narrative | LOINC | TRUE |  | 0.773 | 0 |
+| 3009726 | Microscopic observation [Identifier] in Tissue by KOH preparation | LOINC | TRUE |  | 0.771 | 0 |
+| 3007597 | Pathology report gross observation Narrative | LOINC | TRUE |  | 0.769 | 2,926,940 |
+| 36305634 | Microscopic observation [Identifier] in Saliva (oral fluid) by Gram stain | LOINC | TRUE |  | 0.768 | 0 |
+| 44817111 | Microscopic observation [Identifier] in Throat by Alberts stain | LOINC | TRUE |  | 0.767 | 0 |
+| 3025891 | Pathology report final diagnosis Narrative | LOINC | TRUE |  | 0.766 | 16,562,420 |
+| 40768793 | Breast Pathology biopsy report | LOINC | TRUE |  | 0.764 | 0 |
+| 3005983 | Pathology report Cancer Narrative | LOINC | TRUE |  | 0.749 | 16,470 |
+| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.747 | 0 |
+| 3005941 | Pathology report relevant history Narrative | LOINC | TRUE |  | 0.740 | 11,390,660 |
+| 3027275 | Pathology report comments [Interpretation] Narrative | LOINC | TRUE |  | 0.738 | 10,175,810 |
+| 2213280 | Level I - Surgical pathology, gross examination only | CPT4 | TRUE |  | 0.658 | 5,702,030 |
+| 4098214 | Histopathology test | SNOMED | TRUE |  | 0.631 | 2,719,960 |
+| 3028879 | Pathologic findings | LOINC | TRUE |  | 0.628 | 0 |
+| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.621 | 0 |
+| 2213281 | Level II - Surgical pathology, gross and microscopic examination Appendix, incidental Fallopian tube, sterilization Fingers/toes, amputation, traumatic Foreskin, newborn Hernia sac, any location Hydrocele sac Nerve Skin, plastic repair Sympathetic gang... | CPT4 | TRUE |  | 0.614 | 4,487,300 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2031 | -pes.jäl | e6/ml | e6/ml | 1487 | 716 | 91% | name+unit+values | 0 | [0.9, 1.8, 2.5, 3.1, 3.9, 4.6, 6.5, 14, 26] |  | N[754] |  |  |  |  |  | Spermatozoa [#/volume] in Semen --post wash |
-| 2032 | -pes.til | ml | ml | 1411 | 688 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2, 2.5, 3, 3, 3.5, 4.5] |  | N[796] |  |  |  |  |  | Volume of Semen --post wash |
-| 2033 | blastit | % | % | 2042 | 779 | 7% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] | N[1595];A[37];H[370] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  | Blasts/100 leukocytes in Blood |
-| 2034 | blastit |  |  | 26508 | 9314 | 93% | name | 99.92 |  | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1281] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  | Blasts/100 leukocytes in Blood |
-| 2035 | epiteelit | e6/l | e6/l | 8173 | 4592 | 96% | name+unit+values | 0.06 | [0.3, 0.6, 1, 1.5, 2.2, 3.2, 5, 8.9, 18.9] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[6487];A[890];H[572] |  |  |  |  |  | Epithelial cells [#/volume] in Urine |
-| 2036 | f-cldiseul |  |  | 1079 | 831 | 100% | name | 100 |  |  |  | POS 10%, NEG 85% |  |  | Feces |  | Clostridioides difficile [Presence] in Stool |
-| 2037 | hoikemseul |  |  | 526 | 384 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
-| 2038 | l-blastit | % | % | 28141 | 7760 | 15% | name+unit+values | 1.06 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[4263];A[3466];H[488] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  | Blasts/100 leukocytes in Blood |
-| 2039 | l-blastit |  |  | 165520 | 35492 | 85% | name+values | 99.68 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1770];A[13];H[12] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  | Blasts/100 leukocytes in Blood |
-| 2040 | levyepiteelit |  |  | 728 | 639 | 61% | name | 100 |  |  | N[369] |  |  |  |  |  | Epithelial cells.squamous in Urine |
-| 2041 | li-blastit |  |  | 1401 | 548 | 100% | name | 100 |  |  | N[367] | NEG 3% | Li-Blastisolut |  | Cerebrospinal fluid |  | Blasts in Cerebral spinal fluid |
-| 2042 | mmse |  |  | 524 | 255 | 100% | name | 94.66 |  |  |  |  |  |  |  |  | Mini-Mental State Examination total score [MMSE] |
-| 2043 | p-alko |  |  | 611 | 456 | 100% | name | 100 |  |  | A[66] |  |  | Alkoholit | Plasma |  | Alcohols in Serum or Plasma |
-| 2044 | pienetepiteelisolut |  |  | 1545 | 1201 | 81% | name | 99.48 |  |  | N[603] | POS 42%, BELOW 56% |  |  |  |  | Epithelial cells.non-squamous [#/volume] in Urine |
-| 2045 | pt-miesl |  |  | 890 | 682 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 2046 | s-10mlgeel |  |  | 544 | 296 | 100% | name | 100 |  |  | N[21] |  |  |  | Serum |  |  |
-| 2047 | s-alko |  |  | 530 | 406 | 100% | name | 100 |  |  | N[89] |  | S -Alkoholit |  | Serum |  | Alcohols in Serum or Plasma |
-| 2048 | s-enaseul |  |  | 1444 | 1367 | 100% | name | 100 |  |  | N[853] | POS 10%, NEG 89% |  |  | Serum |  | Extractable nuclear Ab [Presence] in Serum |
-| 2049 | s-neulanpisto,altistunut |  |  | 598 | 379 | 100% | name | 100 |  |  | N[432] |  |  |  | Serum |  |  |
-| 2050 | s-äit-seul |  |  | 7994 | 4516 | 100% | name | 100 |  |  | N[130] |  |  |  | Serum |  | Prenatal screening panel - Serum |
-| 2051 | s-äitseul |  |  | 25593 | 16497 | 100% | name | 100 |  |  | N[5523] |  |  |  | Serum |  | Prenatal screening panel - Serum |
-| 2052 | u-epilevy | e6/l | e6/l | 15950 | 8480 | 98% | name+unit+values | 0 | [0, 0.1, 0.3, 0.6, 1, 1.4, 2.5, 4.8, 11.6] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[771];H[1052] |  |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
-| 2053 | u-epipien | e6/l | e6/l | 17739 | 9134 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.4, 0.6, 0.9, 1.1, 1.7, 2.7, 5.2] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | A[3247];H[3945] |  |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
-| 2054 | u-epiteelisolu | e6/l | e6/l | 4732 | 2483 | 99% | name+unit+values | 0 | [0.3, 0.7, 1.2, 1.7, 2.5, 3.6, 5.6, 9.5, 18.8] | AF[0,10] AM[0,10] | A[774] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
-| 2055 | u-epiteelisolut | e6/l | e6/l | 35320 | 13964 | 99% | name+unit+values | 0 | [0.3, 0.6, 1, 1.4, 2, 3, 4.7, 7.9, 16.1] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[17282];A[2542];H[2552] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
-| 2056 | u-epiteelit | e6/l | e6/l | 4206 | 2401 | 99% | name+unit+values | 0.02 | [0.2, 0.4, 0.8, 1.2, 1.7, 2.5, 3.7, 6, 12.9] | AF[0,10] AM[0,10] | N[771];A[462] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
-| 2057 | u-epitel |  | u/field | 1994 | 844 | 59% | name+unit+values | 43.78 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[0,4] AM[0,4] | N[1937];A[57] | ABOVE <1% |  |  | Urine |  | Epithelial cells [#/area] in Urine sediment by Microscopy light |
-| 2058 | u-epitel | u/field | u/field | 1382 | 506 | 41% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  | N[1382] |  |  |  | Urine |  | Epithelial cells [#/area] in Urine sediment by Microscopy light |
-| 2059 | u-epitla | e6/l | e6/l | 2612 | 1465 | 98% | name+unit+values | 0.04 | [0, 1, 1, 2, 3, 3, 5, 8, 14] | AF[,10] AM[,10] | A[393] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
-| 2060 | u-huseula |  |  | 2599 | 1450 | 100% | name | 100 |  |  | N[993] |  |  |  | Urine |  | Drugs of abuse screen panel - Urine |
-| 2061 | u-kemse-o |  |  | 535 | 289 | 100% | name | 100 |  |  |  | POS 14%, NEG 9% |  |  | Urine | Qualitative test (also semi-quantitative) | Urinalysis macro (dipstick) panel - Urine |
-| 2062 | u-kemseu |  |  | 15299 | 4663 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 2063 | u-kemseup |  |  | 5481 | 4170 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 2064 | u-levyepiteelisolut | e6/l | e6/l | 13133 | 6844 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[612];A[1292];H[34] |  |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
-| 2065 | u-levyepiteelisolut |  |  | 502 | 383 | 4% | name | 97.01 |  | AF[,10] | N[168];A[41] | ABOVE 8%, BELOW 7% |  |  | Urine |  | Epithelial cells.squamous in Urine |
-| 2066 | u-menetel |  |  | 15742 | 4928 | 100% | name | 100 |  |  | N[894] |  |  |  | Urine |  |  |
-| 2067 | u-pienetepiteelisolut | e6/l | e6/l | 13016 | 6734 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 2, 4] | AF[,10] AM[,10] MF[,10] MM[,10] | N[489];A[381];H[8] |  |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
-| 2068 | u-pienetepiteelisolut |  |  | 509 | 395 | 4% | name | 98.04 |  |  | N[201] | POS 2%, BELOW 3% |  |  | Urine |  | Epithelial cells.non-squamous in Urine |
-| 2069 | verenvalkosolut | e9/l | e9/l | 3682 | 868 | 100% | name+unit+values | 0 | [4.7, 5.5, 6.2, 6.7, 7.3, 7.9, 8.6, 9.7, 11.2] | AF[3.4,8.2] AM[3.4,8.2] | N[2321];L[53];H[1308] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
+| 2045 | -patlis2 |  |  | 135 | 70 | 100% | name | 100 |  |  |  |  |  |  |  |  | Pathology report addendum |
+| 2046 | b-mpadp | u | u | 874 | 675 | 97% | name+unit+values | 0.46 | [15, 20, 25, 30, 37, 43, 52, 65, 80] |  | A[653] |  |  |  | Blood |  | Platelet aggregation.ADP induced [Units/volume] in Blood |
+| 2047 | pad1 |  |  | 2804 | 1540 | 100% | name | 100 |  |  |  |  |  |  |  |  | Surgical pathology study |
+| 2048 | patlislaus |  |  | 454 | 447 | 100% | name | 100 |  |  |  |  |  |  |  |  | Pathology report addendum |
+| 2049 | ts-pad-0 |  |  | 1205 | 1119 | 100% | name | 100 |  |  | N[245];AA[287] |  |  |  | Tissue |  | Surgical pathology study |
+| 2050 | ts-pad-0-u |  |  | 194 | 170 | 100% | name | 100 |  |  | N[9] |  |  |  | Tissue |  | Surgical pathology study |
+| 2051 | ts-pad-1co |  |  | 3927 | 2861 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2052 | ts-pad-1tk |  |  | 525 | 453 | 100% | name | 100 |  |  | N[145];A[40] |  |  |  | Tissue |  | Surgical pathology study |
+| 2053 | ts-pad-1tu |  |  | 1838 | 1645 | 100% | name | 100 |  |  | N[83];AA[41] |  |  |  | Tissue |  | Surgical pathology study |
+| 2054 | ts-pad-1x2 |  |  | 118 | 112 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2055 | ts-pad-1x3 |  |  | 272 | 258 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2056 | ts-pad-2tu |  |  | 299 | 285 | 100% | name | 100 |  |  | N[8];AA[24] |  |  |  | Tissue |  | Surgical pathology study |
+| 2057 | ts-pad-3co |  |  | 176 | 165 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2058 | ts-pad-3tu |  |  | 1602 | 1477 | 100% | name | 100 |  |  | N[238];AA[114] |  |  |  | Tissue |  | Surgical pathology study |
+| 2059 | ts-pad-4tu |  |  | 4674 | 4229 | 100% | name | 100 |  |  | N[1005];AA[434] |  |  |  | Tissue |  | Surgical pathology study |
+| 2060 | ts-pad-5tu |  |  | 11308 | 10089 | 100% | name | 100 |  |  | N[890];A[35];AA[2669] |  |  |  | Tissue |  | Surgical pathology study |
+| 2061 | ts-pad-bio |  |  | 7108 | 6810 | 100% | name | 100 |  |  | N[2342] |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by Histology |
+| 2062 | ts-pad-ev |  |  | 9104 | 7233 | 100% | name | 100 |  |  | N[524];AA[99] |  |  |  | Tissue |  | Surgical pathology study |
+| 2063 | ts-pad-ih2 |  |  | 308 | 276 | 100% | name | 100 |  |  | N[16];A[34] |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by Immune stain |
+| 2064 | ts-pad-ihu |  |  | 170 | 128 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by Immune stain |
+| 2065 | ts-pad-lau |  |  | 536 | 383 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology report |
+| 2066 | ts-pad-pol |  |  | 275 | 256 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2067 | ts-pad-tk |  |  | 20920 | 15674 | 100% | name | 100 |  |  | N[660];A[533];AA[132] |  |  |  | Tissue |  | Surgical pathology study |
+| 2068 | ts-pad-y |  |  | 16029 | 10519 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2069 | ts-pad1 |  |  | 831 | 577 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2070 | ts-pad2 |  |  | 137 | 128 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2071 | ts-padfish |  |  | 294 | 279 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by FISH |
+| 2072 | ts-padgas |  |  | 139 | 133 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Stomach by Histology |
+| 2073 | ts-padgas2 |  |  | 1497 | 1388 | 100% | name | 100 |  |  | N[283];AA[25] |  |  |  | Tissue |  | Microscopic observation [Identifier] in Stomach by Histology |
+| 2074 | ts-padgyn |  |  | 290 | 152 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2075 | ts-padlis1 |  |  | 594 | 574 | 100% | name | 100 |  |  | N[23] |  |  |  | Tissue |  | Pathology report addendum |
+| 2076 | ts-padmakr |  |  | 2840 | 2639 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Macroscopic observation [Identifier] in Tissue |
+| 2077 | ts-padpak2 |  |  | 1435 | 1342 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2078 | ts-padpak3 |  |  | 473 | 448 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2079 | ts-padsuu |  |  | 348 | 320 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Mouth by Histology |
+| 2080 | ts-padtuor |  |  | 102 | 81 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 2081 | ts-patlask |  |  | 281 | 244 | 100% | name | 100 |  |  | N[99] |  |  |  | Tissue |  | Surgical pathology study |
 

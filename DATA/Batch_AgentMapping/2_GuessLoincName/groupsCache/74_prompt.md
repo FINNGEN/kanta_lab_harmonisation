@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,45 +158,20 @@ Here is group 74 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3443 | -hsvag |  |  | 1971 | 1299 | 100% | name | 100 |  |  | N[27];A[48] | POS 12%, NEG 80% | -Herpes simplex -virus, antigeeni |  |  |  |
-| 3444 | -hsvpvi |  |  | 1154 | 1039 | 100% | name | 100 |  |  | N[19];A[155] | POS 11%, NEG 22% | -Herpes simplex -virus, pikaviljely |  |  |  |
-| 3445 | -hsvvi |  |  | 1453 | 1333 | 100% | name | 100 |  |  | N[132];A[126] | NEG 2% | -Herpes simplex -virus, viljely |  |  |  |
-| 3446 | hepatiittib-virus,s-antigeeni |  |  | 992 | 664 | 100% | name | 100 |  |  | N[36] | NEG 6% |  |  |  |  |
-| 3447 | hepatiittic-virus,antigeeni |  |  | 1059 | 918 | 100% | name | 100 |  |  |  | POS 3%, NEG 95% |  |  |  |  |
-| 3448 | hepatiittic-virus,nh,jatkotutkimus,plasmasta |  |  | 512 | 387 | 100% | name | 100 |  |  |  | NEG 23% |  |  |  |  |
-| 3449 | li-hsv1abg |  |  | 518 | 483 | 98% | name | 100 |  |  | N[12] | NEG 51%, BELOW 41% | Li-Herpes simplex -virus tyyppi 1, IgG-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3450 | li-hsv2abg |  |  | 524 | 491 | 100% | name | 100 |  |  | N[12] | NEG 55%, BELOW 43% | Li-Herpes simplex -virus tyyppi 2, IgG-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3451 | li-hsvab |  |  | 709 | 617 | 100% | name | 100 |  |  | N[20] |  | Li-Herpes simplex -virus, vasta-aineet |  | Cerebrospinal fluid |  |
-| 3452 | li-hsvabg |  |  | 573 | 514 | 76% | name | 100 |  |  | N[9] | NEG 7%, BELOW 88% | Li-Herpes simplex -virus, IgG-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3453 | li-hsvabm |  |  | 1355 | 1217 | 100% | name | 100 |  |  | N[24] | NEG 97% | Li-Herpes simplex -virus, IgM-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3454 | s-havab |  |  | 9755 | 8800 | 100% | name | 100 |  |  | N[1694];A[377] | POS 11%, NEG 10% | S -Hepatiitti A -virus, vasta-aineet |  | Serum |  |
-| 3455 | s-havabg |  |  | 4273 | 3976 | 100% | name | 100 |  |  | N[198];A[879] | POS 49%, NEG 46% | S -Hepatiitti A -virus, IgG-vasta-aineet |  | Serum |  |
-| 3456 | s-havabm |  |  | 9690 | 8775 | 100% | name | 100 |  |  | N[1827] | POS <1%, NEG 89% | S -Hepatiitti A -virus, IgM-vasta-aineet |  | Serum |  |
-| 3457 | s-hbeag |  |  | 523 | 325 | 100% | name | 100 |  |  | N[72];A[35] | POS 17%, NEG 78% | S -Hepatiitti B -virus, e-antigeeni |  | Serum |  |
-| 3458 | s-hbsag |  |  | 153750 | 86844 | 100% | name | 100 |  |  | N[26942];A[266] | POS <1%, NEG 96% | S -Hepatiitti B -virus, s-antigeeni |  | Serum |  |
-| 3459 | s-hbsag-o |  |  | 1341 | 947 | 100% | name | 100 |  |  |  |  |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 3460 | s-hcvab |  |  | 106060 | 62407 | 100% | name | 100 |  |  | N[23477];A[1239] | POS 2%, NEG 91% | S -Hepatiitti C -virus, vasta-aineet |  | Serum |  |
-| 3461 | s-hcvab-o |  |  | 1405 | 999 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 3462 | s-hcvnhty |  |  | 723 | 605 | 100% | name+values | 87.83 | [1, 1, 2, 3, 3, 3, 3, 3, 4] |  | N[29];A[133] | NEG 2% | S -Hepatiitti C virus, genotyypin määritys |  | Serum |  |
-| 3463 | s-hepatiittib-virus,pinta-antigeeni |  |  | 1728 | 1200 | 100% | name | 100 |  |  | N[651] | NEG 98% |  |  | Serum |  |
-| 3464 | s-hepatiittib-virus,s-antigeeni |  |  | 2903 | 2486 | 100% | name | 100 |  |  | N[298] | NEG 82% |  |  | Serum |  |
-| 3465 | s-hepatiittibvirus,s-antigeeni |  |  | 1638 | 1509 | 100% | name | 100 |  |  | N[253] |  |  |  | Serum |  |
-| 3466 | s-hepatiittic-virus,iggvasta-aineet |  |  | 670 | 570 | 100% | name | 100 |  |  | N[135];A[14] | POS 3%, NEG 95% |  |  | Serum |  |
-| 3467 | s-hepatiittic-virus,vasta-aineet |  |  | 1696 | 1055 | 100% | name | 100 |  |  | N[848];A[24] | POS 1%, NEG 92% |  |  | Serum |  |
-| 3468 | s-hepatitisavirus,vasta-aineet |  |  | 544 | 504 | 100% | name | 100 |  |  |  | POS 6%, NEG 6% |  |  | Serum |  |
-| 3469 | s-hepatitisbvirus,pinta-antigeeni |  |  | 549 | 457 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Serum |  |
-| 3470 | s-hepatitisbvirus,s-antigeeni |  |  | 2954 | 2297 | 100% | name | 100 |  |  | N[109] | NEG 28% |  |  | Serum |  |
-| 3471 | s-hepatitiscvirus,vasta-aineet |  |  | 1484 | 1086 | 100% | name | 100 |  |  | N[50];A[28] | POS 2%, NEG 86% |  |  | Serum |  |
-| 3472 | s-hevab |  |  | 4652 | 4222 | 100% | name | 100 |  |  | N[898];A[8] | NEG <1% | S -Hepatiitti E -virus, vasta-aineet |  | Serum |  |
-| 3473 | s-hsv1abg | eiu | eiu | 599 | 529 | 20% | name+unit+values | 0 | [38, 65, 89, 108, 120, 130, 135, 142, 154] |  | N[114] |  | S -Herpes simplex -virus tyyppi 1, IgG-vasta-aineet |  | Serum |  |
-| 3474 | s-hsv1abg |  |  | 2069 | 1779 | 69% | name+values | 86.56 | [0.1, 0.12, 0.18, 0.29, 0.86, 6.79, 24.1, 35.4, 54] |  | N[305];A[15];H[120] | POS 12%, NEG 29%, ABOVE 8%, BELOW 36% | S -Herpes simplex -virus tyyppi 1, IgG-vasta-aineet |  | Serum |  |
-| 3475 | s-hsv2abg |  |  | 2574 | 2206 | 86% | name+values | 97.2 | [0.84, 1.15, 1.67, 2.35, 3.03, 5.07, 6.91, 11.3, 84] |  | N[437];A[8];H[51] | POS 4%, NEG 36%, ABOVE 2%, BELOW 54% | S -Herpes simplex -virus tyyppi 2, IgG-vasta-aineet |  | Serum |  |
-| 3476 | s-hsvab |  |  | 3704 | 3135 | 100% | name | 100 |  |  | N[535] | NEG <1% | S -Herpes simplex -virus, vasta-aineet |  | Serum |  |
-| 3477 | s-hsvabg | eiu | eiu | 514 | 456 | 39% | name+unit+values | 0 | [23, 43, 58, 70, 80, 85, 90, 94, 98] |  | N[15] |  | S -Herpes simplex -virus, IgG-vasta-aineet |  | Serum |  |
-| 3478 | s-hsvabg |  |  | 808 | 742 | 61% | name | 96.04 |  |  | N[33] | POS 20%, NEG 16%, ABOVE 17%, BELOW 30% | S -Herpes simplex -virus, IgG-vasta-aineet |  | Serum |  |
-| 3479 | s-hsvabm |  |  | 4002 | 3477 | 98% | name+values | 97.78 | [0.585, 0.671, 0.765, 0.84, 1.02, 1.17, 1.32, 1.58, 2.15] |  | N[514];A[48];H[50] | POS 6%, NEG 74%, ABOVE <1%, BELOW 8% | S -Herpes simplex -virus, IgM-vasta-aineet |  | Serum |  |
-| 3480 | tilaatämähepatiittib-virus,pinta-antigeeni,osoitusseerumista |  |  | 730 | 555 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3481 | tilaatämähepatiittic-virus,vasta-aineet,osoitus |  |  | 739 | 559 | 100% | name | 100 |  |  | A[10] | NEG 73% |  |  |  |  |
-| 3482 | vt-hbsag |  |  | 627 | 593 | 100% | name | 100 |  |  |  |  |  | Hepatiitti B -virus, s-antigeeni; Hepatiitti B -viruksen s-antigeeni | Point-of-care test |  |
-| 3483 | vt-hcvab |  |  | 764 | 690 | 100% | name | 100 |  |  | N[108];A[14] | NEG 97% |  | Hepatiitti C -virus, vasta-aineet | Point-of-care test |  |
+| 3297 | b-vasp | % | % | 173 | 165 | 71% | name+unit+values | 0.58 | [16, 23, 29, 35, 39, 50, 57, 62, 75] |  |  |  |  |  | Blood |  |
+| 3298 | b-vrab-ne |  |  | 374 | 273 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3299 | b-vrabtnä |  |  | 118 | 84 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3300 | b-vrabtsp |  |  | 1139 | 567 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3301 | b-vrabtu |  |  | 248 | 122 | 100% | name | 100 |  |  | N[64];A[64] |  |  |  | Blood |  |
+| 3302 | b-vrabtu4 |  |  | 314 | 218 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3303 | b-vrabtu5 |  |  | 3163 | 1621 | 100% | name | 100 |  |  | N[656] |  |  |  | Blood |  |
+| 3304 | b-vrabtua |  |  | 846 | 343 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3305 | b-vrabtus |  |  | 327 | 205 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3306 | p-vrab-0 |  |  | 892 | 453 | 100% | name | 100 |  |  | N[848];A[8] | POS 5%, NEG 91% |  |  | Plasma |  |
+| 3307 | p-vrabne |  |  | 374 | 273 | 100% | name | 100 |  |  |  | NEG 94% |  |  | Plasma |  |
+| 3308 | p-vrabo |  |  | 646 | 466 | 100% | name | 100 |  |  |  | NEG 92% |  |  | Plasma |  |
+| 3309 | p-vrabosp |  |  | 14196 | 6479 | 100% | name | 100 |  |  | N[553] | POS 7%, NEG 93% |  |  | Plasma |  |
+| 3310 | pt-vartspq |  |  | 144 | 141 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3311 | s-vrabtu |  |  | 571 | 318 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3312 | u-varabak |  |  | 206 | 133 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -140,256 +143,323 @@ Here is group 81.
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
 | 3026008 | Bacteria identified in Urine by Culture | LOINC | TRUE |  | 1.000 | 49,285,820 |
-| 1175680 | Candida auris [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 1.000 | 0 |
-| 3034171 | Yeast [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 1.000 | 2,560,900 |
-| 3002951 | Fungus identified in Skin by Culture | LOINC | TRUE |  | 1.000 | 159,350 |
-| 3000494 | Fungus identified in Specimen by Culture | LOINC | TRUE |  | 1.000 | 543,550 |
-| 3001355 | Fungus identified in Sputum by Culture | LOINC | TRUE |  | 1.000 | 82,020 |
-| 3020321 | Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 1.000 | 216,800 |
-| 3007625 | Streptococcus pneumoniae Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 7,690 |
-| 3011363 | Streptococcus pneumoniae Ag [Presence] in Urine | LOINC | TRUE |  | 1.000 | 153,240 |
-| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 33,370 |
-| 3032699 | Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 3,640 |
-| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 993,040 |
-| 3024740 | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 1.000 | 1,086,600 |
-| 3024135 | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 1.000 | 60,470 |
-| 3028433 | Virus identified in Specimen by Culture | LOINC | TRUE |  | 1.000 | 57,060 |
-| 3039355 | Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture | LOINC | TRUE |  | 0.980 | 44,330 |
-| 3019902 | Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.965 | 5,977,360 |
-| 37020998 | Streptococcus pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 1470022 | Streptococcus pneumoniae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 36659904 | Streptococcus pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.951 | 0 |
-| 3051608 | Shigella sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.944 | 0 |
-| 42529406 | Shigella sp [Presence] in Stool by Culture | LOINC | TRUE |  | 0.937 | 0 |
-| 46235760 | Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture | LOINC | TRUE |  | 0.935 | 0 |
-| 1091086 | Streptococcus pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 3038874 | Streptococcus pneumoniae DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.934 | 17,690 |
-| 3017906 | Streptococcus pyogenes Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.932 | 5,070 |
-| 3003930 | Fungus identified in Sputum tracheal aspirate by Culture | LOINC | TRUE |  | 0.929 | 0 |
-| 3013607 | Fungus # 2 identified in Specimen by Culture | LOINC | TRUE |  | 0.929 | 152,390 |
-| 3014765 | Yersinia sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.928 | 11,640 |
-| 3027190 | Salmonella enteritidis [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.927 | 0 |
-| 42529407 | Salmonella sp [Presence] in Stool by Culture | LOINC | TRUE |  | 0.926 | 11,640 |
-| 3046983 | Nocardia sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.920 | 33,290 |
-| 3004484 | Streptococcus pneumoniae Ag [Presence] in Sputum | LOINC | TRUE |  | 0.920 | 0 |
-| 1092209 | Streptococcus sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 1092202 | Streptococcus pyogenes [Presence] in Specimen | LOINC | TRUE |  | 0.919 | 0 |
-| 3004716 | Salmonella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.919 | 0 |
-| 3014948 | Fungus # 4 identified in Specimen by Culture | LOINC | TRUE |  | 0.918 | 151,960 |
-| 3009873 | Streptococcus pneumoniae Ag [Presence] in Specimen by Latex agglutination | LOINC | TRUE |  | 0.917 | 4,590 |
+| 3030703 | Everolimus [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 30,850 |
+| 3021374 | Sirolimus [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 80,270 |
+| 3026250 | Tacrolimus [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 1,049,950 |
+| 44786754 | Tacrolimus [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 1.000 | 328,140 |
+| 3000185 | Iron saturation [Mass Fraction] in Serum or Plasma | LOINC | TRUE | % | 1.000 | 9,230,980 |
+| 3003633 | Ovomucoid IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 23,010 |
+| 3007461 | Platelets [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 67,064,170 |
+| 3021440 | Promyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
+| 3011587 | Promyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 888,630 |
+| 3047204 | Trichomonas vaginalis [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 1.000 | 81,010 |
+| 3035363 | Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 1.000 | 61,170 |
+| 3048773 | Triglyceride [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3001076 | Trimethoprim [Susceptibility] | LOINC | TRUE |  | 1.000 | 84,950 |
+| 3021253 | Trimethoprim+Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 1.000 | 1,579,940 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 3019420 | Tryptase [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 267,340 |
+| 3014506 | Trichomonas vaginalis [Presence] in Genital specimen by Wet preparation | LOINC | TRUE |  | 0.968 | 5,610 |
+| 3040897 | Promyelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.966 | 62,580 |
+| 3006320 | Francisella tularensis Ab [Presence] in Serum by Latex agglutination | LOINC | TRUE |  | 0.965 | 0 |
+| 3045254 | Francisella tularensis Ab [Presence] in Serum by Microagglutination | LOINC | TRUE |  | 0.957 | 0 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
+| 3014913 | Francisella tularensis Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.951 | 0 |
+| 3023581 | Promyelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.951 | 11,410 |
+| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.949 | 2,326,960 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
+| 46236054 | Everolimus [Mass/volume] in Blood by LC/MS/MS --trough | LOINC | TRUE | ug/L | 0.948 | 1,750 |
+| 46236053 | Tacrolimus [Mass/volume] in Blood --trough | LOINC | TRUE | ug/L | 0.947 | 210,520 |
+| 40763593 | Tryptase.beta [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.945 | 0 |
+| 3017903 | Francisella tularensis Ab [Presence] in Serum | LOINC | TRUE |  | 0.944 | 0 |
+| 3023316 | Promyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.943 | 7,400 |
+| 3009814 | Iron saturation [Molar fraction] in Serum or Plasma | LOINC | TRUE | % | 0.941 | 308,110 |
+| 3019055 | Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.938 | 0 |
+| 3019038 | Triglyceride [Moles/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mmol/L | 0.937 | 0 |
+| 44786753 | Tacrolimus [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ug/L | 0.937 | 130,800 |
+| 3035595 | Trichomonas vaginalis [Presence] in Urethra by Wet preparation | LOINC | TRUE |  | 0.936 | 0 |
+| 3034835 | Trichomonas vaginalis [Presence] in Cervix by Wet preparation | LOINC | TRUE |  | 0.935 | 25,230 |
+| 3028497 | Francisella tularensis Ag [Presence] in Serum | LOINC | TRUE |  | 0.934 | 0 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 3042084 | Tryptase [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.933 | 0 |
+| 3015433 | Francisella tularensis Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.932 | 3,230 |
+| 3032246 | Trichomonas vaginalis Ag [Presence] in Vaginal fluid | LOINC | TRUE |  | 0.932 | 11,020 |
+| 3046918 | Francisella tularensis Ab [Presence] in Specimen by Slide agglutination | LOINC | TRUE |  | 0.930 | 0 |
+| 3046310 | Tacrolimus [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.929 | 245,740 |
+| 3009536 | Francisella tularensis Ag [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.927 | 0 |
+| 3025839 | Triglyceride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.925 | 3,225,460 |
+| 3006297 | Platelets [#/volume] in Plasma | LOINC | TRUE | 10*9/L | 0.925 | 55,200 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3027502 | Tryptase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.922 | 0 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 1616397 | Ovomucoid IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.920 | 0 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
+| 37020504 | Tacrolimus [Mass/volume] in Blood --2 hours post dose | LOINC | TRUE | ug/L | 0.917 | 0 |
+| 37020499 | Tacrolimus [Mass/volume] in Blood --1 hour post dose | LOINC | TRUE | ug/L | 0.917 | 0 |
 | 3009451 | Bacteria identified in 24 hour Urine by Culture | LOINC | TRUE |  | 0.916 | 46,470 |
-| 3028371 | Actinomyces sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.916 | 13,720 |
-| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.916 | 0 |
-| 3007023 | Streptococcus pneumoniae Ag [Presence] in Serum | LOINC | TRUE |  | 0.915 | 17,890 |
-| 3027244 | Fungus identified in Specimen by Environmental culture | LOINC | TRUE |  | 0.914 | 7,540 |
-| 3034456 | Yeast [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.914 | 14,660 |
-| 3046138 | Fungus # 5 identified in Specimen by Culture | LOINC | TRUE |  | 0.914 | 0 |
-| 3037692 | Legionella sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.914 | 85,800 |
-| 46236341 | Streptococcus pneumoniae Ag [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.913 | 4,040 |
-| 3052845 | Fungus # 6 identified in Specimen by Culture | LOINC | TRUE |  | 0.912 | 0 |
-| 37020488 | Streptococcus pneumoniae DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.912 | 2,590 |
-| 3011033 | Fungus # 3 identified in Specimen by Culture | LOINC | TRUE |  | 0.911 | 151,950 |
-| 3018201 | Streptococcus pyogenes Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.910 | 73,410 |
-| 3029977 | Fungus # 8 identified in Specimen by Culture | LOINC | TRUE |  | 0.910 | 0 |
-| 1092348 | Streptococcus pneumoniae DNA [Presence] in Bronchoalveolar lavage by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 3029140 | Streptococcus pneumoniae 23 serotypes IgG panel [Mass/volume] - Serum | LOINC | TRUE |  | 0.909 | 0 |
-| 3049736 | Fungus # 7 identified in Specimen by Culture | LOINC | TRUE |  | 0.908 | 0 |
-| 36305818 | Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.908 | 0 |
-| 3031128 | Streptococcus pneumoniae 12 serotypes IgG panel [Mass/volume] - Serum | LOINC | TRUE |  | 0.907 | 0 |
-| 3020635 | Virus # 2 identified in Specimen by Culture | LOINC | TRUE |  | 0.906 | 0 |
-| 3033427 | Fungus identified in Specimen | LOINC | TRUE |  | 0.906 | 3,560 |
-| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.904 | 174,950 |
-| 1469485 | Fungus identified in Pus by Culture | LOINC | TRUE |  | 0.904 | 0 |
-| 1988899 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 3003736 | Streptococcus agalactiae [Presence] in Cervix by Organism specific culture | LOINC | TRUE |  | 0.902 | 0 |
-| 3015683 | Streptococcus pneumoniae Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.901 | 0 |
-| 3024212 | Fungus identified in Bronchial specimen by Culture | LOINC | TRUE |  | 0.899 | 14,760 |
-| 1091594 | Streptococcus.beta-hemolytic [Presence] in Specimen | LOINC | TRUE |  | 0.899 | 0 |
-| 3031974 | Streptococcus pneumoniae 14 serotypes IgG panel B [Mass/volume] - Serum | LOINC | TRUE |  | 0.899 | 0 |
-| 1761890 | Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.898 | 0 |
-| 3036000 | Streptococcus agalactiae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.898 | 196,250 |
-| 3037634 | Streptococcus pneumoniae 6 serotypes IgG panel [Mass/volume] - Serum | LOINC | TRUE |  | 0.897 | 0 |
-| 3005214 | Streptococcus.beta-hemolytic [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.897 | 5,460 |
-| 3031278 | Streptococcus pneumoniae 14 serotypes IgG panel A [Mass/volume] - Serum | LOINC | TRUE |  | 0.897 | 0 |
-| 3031967 | Streptococcus pneumoniae 4 serotypes IgG panel [Mass/volume] - Serum | LOINC | TRUE |  | 0.897 | 0 |
-| 3019439 | Fungus identified in Tissue by Culture | LOINC | TRUE |  | 0.896 | 8,120 |
+| 3037089 | Francisella tularensis IgG Ab [Presence] in Serum by Latex agglutination | LOINC | TRUE |  | 0.915 | 0 |
+| 37020008 | Tacrolimus [Mass/volume] in Blood --4 hours post dose | LOINC | TRUE | ug/L | 0.915 | 0 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
+| 3022070 | Francisella tularensis Ab [Titer] in Serum by Latex agglutination | LOINC | TRUE | 1 | 0.912 | 0 |
+| 3042837 | Troponin T.cardiac [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.912 | 218,840 |
+| 3000998 | Ovalbumin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.911 | 21,300 |
+| 1091847 | Trichomonas vaginalis [Presence] in Specimen | LOINC | TRUE |  | 0.911 | 0 |
+| 1176102 | Trichomonas vaginalis [Presence] in Vaginal fluid by Light microscopy | LOINC | TRUE |  | 0.908 | 0 |
+| 3018229 | Myelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.904 | 1,870,090 |
+| 43533618 | Ormetroprim+Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.902 | 0 |
+| 3000666 | Metamyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.902 | 2,192,280 |
+| 43055505 | Everolimus [Mass/volume] in Plasma --trough | LOINC | TRUE | ug/L | 0.901 | 0 |
+| 3014599 | Egg white IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 414,710 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
+| 3042655 | Tryptase [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.900 | 0 |
+| 43055510 | Sirolimus [Mass/volume] in Plasma --trough | LOINC | TRUE | mg/L | 0.899 | 0 |
+| 3045665 | Trichomonas vaginalis [#/area] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.897 | 0 |
 | 3019479 | Bacteria # 2 identified in Urine by Culture | LOINC | TRUE |  | 0.896 | 9,020 |
-| 3002638 | Streptococcus agalactiae [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.896 | 182,970 |
-| 1176112 | Fungus identified in Lower respiratory specimen by Culture | LOINC | TRUE |  | 0.894 | 0 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
 | 3014320 | Bacteria identified in Urethra by Culture | LOINC | TRUE |  | 0.893 | 45,780 |
-| 1091581 | Methicillin resistant Staphylococcus aureus [Presence] in Skin by Organism specific culture | LOINC | TRUE |  | 0.892 | 0 |
-| 3038154 | Virus identified in Tissue by Culture | LOINC | TRUE |  | 0.890 | 0 |
-| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.890 | 4,300 |
-| 3002949 | Streptococcus pyogenes Ag [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.889 | 0 |
-| 3032806 | Streptococcus pneumoniae 7 serotypes IgG panel A [Mass/volume] - Serum | LOINC | TRUE |  | 0.889 | 0 |
-| 3036675 | Virus # 3 identified in Specimen by Culture | LOINC | TRUE |  | 0.888 | 0 |
-| 3028851 | Streptococcus pneumoniae 7 serotypes IgG panel B [Mass/volume] - Serum | LOINC | TRUE |  | 0.888 | 0 |
-| 3001098 | Virus identified in Isolate by Culture | LOINC | TRUE |  | 0.887 | 0 |
-| 43055441 | Streptococcus agalactiae [Presence] in Vag+Rectum by Organism specific culture | LOINC | TRUE |  | 0.886 | 195,930 |
-| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.886 | 4,280 |
+| 3013267 | Promyelocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.892 | 0 |
+| 44816780 | Sterols panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.892 | 0 |
+| 3018352 | Whole Egg IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.891 | 112,440 |
+| 3015123 | Egg yolk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.890 | 46,600 |
+| 3020874 | Milk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.890 | 229,430 |
+| 3046878 | Tacrolimus [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.890 | 293,630 |
+| 3016834 | Myeloblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.888 | 64,240 |
+| 37020440 | Trichomonas vaginalis [Presence] in Genital specimen by Light microscopy | LOINC | TRUE |  | 0.887 | 0 |
+| 46235671 | Sterols panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.886 | 0 |
+| 3018001 | Oat IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 64,180 |
+| 3050129 | First trimester maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.886 | 7,160 |
+| 3024929 | Platelets [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.886 | 220,887,590 |
+| 46235279 | Trichomonas vaginalis [Presence] in Specimen by Gram stain | LOINC | TRUE |  | 0.886 | 0 |
 | 3003392 | Bacteria # 4 identified in Urine by Culture | LOINC | TRUE |  | 0.885 | 8,980 |
-| 37021217 | Fungus identified in Upper respiratory specimen by Culture | LOINC | TRUE |  | 0.885 | 1,840 |
-| 36304527 | Legionella sp identified in Water by Organism specific culture | LOINC | TRUE |  | 0.882 | 0 |
-| 3050898 | Methicillin resistant Staphylococcus aureus [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.880 | 0 |
+| 36032083 | Sirolimus [Moles/volume] in Blood by Immunoassay | LOINC | TRUE | nmol/L | 0.883 | 0 |
+| 646602 | Tryptase [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.883 | 0 |
+| 3002538 | Oyster IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.883 | 36,660 |
+| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.883 | 7,261,480 |
+| 37209008 | Tacrolimus mass concentration in whole blood | SNOMED | TRUE |  | 0.883 | 0 |
+| 3035654 | Conalbumin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.882 | 0 |
+| 37208678 | Sirolimus mass concentration in whole blood | SNOMED | TRUE |  | 0.880 | 0 |
 | 3046484 | Bacteria # 8 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
+| 3013678 | Triglyceride [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mg/L | 0.879 | 4,620 |
 | 3045335 | Bacteria # 7 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 3044537 | Virus identified in Genital specimen by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.878 | 0 |
+| 37172731 | Everolimus mass concentration in whole blood | SNOMED | TRUE |  | 0.879 | 0 |
+| 3031086 | Tryptase.mature [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.878 | 0 |
 | 3003113 | Bacteria # 5 identified in Urine by Culture | LOINC | TRUE |  | 0.878 | 0 |
 | 3005024 | Bacteria # 3 identified in Urine by Culture | LOINC | TRUE |  | 0.877 | 8,980 |
-| 1091027 | Streptococcus pyogenes DNA [Presence] in Specimen | LOINC | TRUE |  | 0.877 | 0 |
-| 36305181 | Actinomyces sp identified in Tissue by Organism specific culture | LOINC | TRUE |  | 0.876 | 0 |
-| 36305217 | Fungus identified in Pleural fluid by Culture | LOINC | TRUE |  | 0.876 | 12,100 |
+| 645222 | Tacrolimus [Measurement] in Blood | LOINC | FALSE |  | 0.877 | 0 |
 | 3002013 | Bacteria # 6 identified in Urine by Culture | LOINC | TRUE |  | 0.876 | 0 |
-| 3005074 | Virus identified in Blood by Culture | LOINC | TRUE |  | 0.875 | 1,320 |
-| 3005433 | Fungus identified in Nail by Culture | LOINC | TRUE |  | 0.874 | 5,760 |
-| 3042645 | Salmonella and Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.874 | 547,870 |
-| 3030526 | Mycobacterium sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.874 | 162,980 |
-| 3035133 | Fungus identified in Wound by Culture | LOINC | TRUE |  | 0.871 | 11,950 |
-| 3042206 | Streptococcus agalactiae Ag [Presence] in Vaginal fluid | LOINC | TRUE |  | 0.871 | 0 |
-| 36303914 | Fungus identified in Bronchoalveolar lavage by Culture | LOINC | TRUE |  | 0.870 | 23,380 |
-| 3010385 | Legionella sp Ag [Presence] in Specimen | LOINC | TRUE |  | 0.868 | 6,800 |
-| 1761492 | Campylobacter sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.867 | 0 |
-| 3015409 | Nocardia sp identified in Isolate by Organism specific culture | LOINC | TRUE |  | 0.867 | 0 |
-| 3038738 | Fungus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.867 | 27,900 |
-| 1091932 | Fungus identified in Throat by Culture | LOINC | TRUE |  | 0.867 | 0 |
-| 3013807 | Legionella sp identified in Bronchial specimen by Organism specific culture | LOINC | TRUE |  | 0.866 | 0 |
-| 3047726 | Legionella sp identified in Urine by Organism specific culture | LOINC | TRUE |  | 0.865 | 0 |
-| 1469789 | Legionella sp identified in Aspirate by Organism specific culture | LOINC | TRUE |  | 0.865 | 0 |
-| 36304786 | Virus identified in Lower respiratory specimen by Culture | LOINC | TRUE |  | 0.865 | 0 |
-| 3028793 | Virus identified in Specimen | LOINC | TRUE |  | 0.864 | 2,360 |
-| 3014286 | Streptococcus pneumoniae Ag [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.864 | 5,680 |
-| 3009171 | Fungus identified in Blood by Culture | LOINC | TRUE |  | 0.863 | 8,250 |
-| 3000186 | Fungus identified in Aspirate by Culture | LOINC | TRUE |  | 0.862 | 17,260 |
-| 1176155 | Actinomyces sp identified in Aspirate by Organism specific culture | LOINC | TRUE |  | 0.862 | 0 |
-| 3022008 | Streptococcus agalactiae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.861 | 46,680 |
-| 3025468 | Yersinia sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.861 | 9,020 |
-| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.861 | 3,361,380 |
-| 37020053 | Nocardia sp identified in Aspirate by Organism specific culture | LOINC | TRUE |  | 0.860 | 0 |
-| 3019359 | Fungus identified in Hair by Culture | LOINC | TRUE |  | 0.858 | 0 |
-| 36304774 | Legionella sp identified in Lower respiratory specimen by Organism specific culture | LOINC | TRUE |  | 0.857 | 0 |
-| 3000372 | Fungus identified in Isolate by Culture | LOINC | TRUE |  | 0.856 | 10,330 |
-| 3020672 | Legionella sp identified in Sputum by Organism specific culture | LOINC | TRUE |  | 0.856 | 0 |
-| 3032175 | Virus identified in Specimen by Shell vial culture | LOINC | TRUE |  | 0.855 | 960,700 |
-| 3012734 | Streptococcus pneumoniae Ag [Presence] in Sputum by Immunofluorescence | LOINC | TRUE |  | 0.854 | 0 |
-| 3032383 | Salmonella enteritidis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.853 | 0 |
-| 3040544 | Streptococcus agalactiae [Presence] in Anal by Organism specific culture | LOINC | TRUE |  | 0.853 | 0 |
-| 1091758 | Aeromonas sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.853 | 0 |
-| 1176136 | Gardnerella vaginalis [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.852 | 0 |
-| 43533710 | Streptococcus pneumoniae Ag [Presence] in Isolate by Latex agglutination | LOINC | TRUE |  | 0.851 | 0 |
-| 3047425 | Legionella sp identified in Pleural fluid by Organism specific culture | LOINC | TRUE |  | 0.849 | 0 |
-| 1176258 | Nocardia sp identified in Lower respiratory specimen by Organism specific culture | LOINC | TRUE |  | 0.849 | 0 |
-| 3014940 | Shigella sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.849 | 0 |
-| 42529404 | Yersinia enterocolitica [Presence] in Specimen by Culture | LOINC | TRUE |  | 0.847 | 0 |
-| 3001546 | Streptococcus agalactiae [Presence] in Genital lochia by Organism specific culture | LOINC | TRUE |  | 0.847 | 0 |
-| 3003733 | Legionella pneumophila Ag [Presence] in Specimen | LOINC | TRUE |  | 0.846 | 0 |
-| 3024522 | Salmonella sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.845 | 0 |
-| 1259757 | Campylobacter and Salmonella and Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.845 | 0 |
-| 3047455 | Cryptococcus neoformans [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.843 | 0 |
-| 1616908 | Candida auris DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.843 | 0 |
-| 1091253 | Methicillin resistant Staphylococcus aureus [Presence] in Axilla by Organism specific culture | LOINC | TRUE |  | 0.841 | 0 |
-| 42529410 | Plesiomonas shigelloides [Presence] in Stool by Culture | LOINC | TRUE |  | 0.840 | 0 |
-| 1176352 | Trichomonas vaginalis [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.839 | 0 |
-| 3050147 | Salmonella sp+Shigella sp+Escherichia coli enterotoxic identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.839 | 75,460 |
-| 3036007 | Streptococcus agalactiae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.837 | 41,320 |
-| 3023207 | Escherichia coli O157:H7 [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.836 | 29,610 |
-| 1176383 | Actinomyces sp identified in Lower respiratory specimen by Organism specific culture | LOINC | TRUE |  | 0.836 | 0 |
-| 1260070 | Yersinia enterocolitica biotype [Presence] in Stool | LOINC | TRUE |  | 0.835 | 0 |
-| 3013566 | Clostridioides difficile [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.835 | 60,350 |
-| 37020248 | Candida auris DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.835 | 6,150 |
-| 645405 | Fungus identified in Wound deep by Culture | LOINC | FALSE |  | 0.834 | 0 |
-| 3030343 | Yersinia pestis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.833 | 0 |
-| 647359 | Yeast [Presence] in Vaginal fluid by Gram stain | LOINC | FALSE |  | 0.832 | 0 |
-| 36304350 | Candida auris ITS2 gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.832 | 0 |
-| 3015969 | Actinobacillus sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.831 | 0 |
-| 40758442 | Yeast [Presence] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.830 | 7,100 |
-| 3001496 | Yeast [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.830 | 15,520 |
-| 3026389 | Candida sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.827 | 42,010 |
-| 1175708 | Actinomyces sp identified in Implanted device by Organism specific culture | LOINC | TRUE |  | 0.827 | 0 |
-| 36031871 | Candida auris DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.826 | 5,810 |
-| 1246792 | Detection of Streptococcus pneumoniae antigen in urine | SNOMED | TRUE |  | 0.826 | 0 |
-| 36031763 | Candida auris DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.825 | 0 |
-| 645112 | Stenotrophomonas maltophilia.multidrug resistant [Presence] in Specimen by Organism specific culture | LOINC | FALSE |  | 0.825 | 0 |
-| 3021697 | Fungus identified in Bone marrow by Culture | LOINC | TRUE |  | 0.825 | 0 |
-| 3042263 | Yeast identified in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.823 | 0 |
-| 3038101 | Streptococcus agalactiae Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.823 | 1,560 |
-| 3012927 | Fungus identified in Stool by Culture | LOINC | TRUE |  | 0.822 | 0 |
-| 36305005 | Neisseria meningitidis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.820 | 0 |
-| 3043075 | Burkholderia sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.819 | 0 |
-| 3006425 | Neisseria gonorrhoeae [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.818 | 0 |
-| 3023461 | Yersinia sp identified in Dairy product by Organism specific culture | LOINC | TRUE |  | 0.817 | 0 |
-| 648072 | Fungus identified in Wound shallow by Culture | LOINC | FALSE |  | 0.816 | 0 |
-| 43534061 | Staphylococcus aureus methicillin resistance SCCmec [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.814 | 51,210 |
-| 3051262 | Streptococcus pneumoniae 14 serotypes and Corynebacterium diphtheriae toxin and Clostridium tetani toxin Ab.IgG panel - Serum | LOINC | TRUE |  | 0.813 | 0 |
-| 745754 | Streptococcus pneumoniae antibody (IgG), serotypes, multiplex immunoassay, quantitative | CPT4 | TRUE |  | 0.812 | 0 |
-| 1176346 | Nocardia sp identified in Implanted device by Organism specific culture | LOINC | TRUE |  | 0.811 | 0 |
-| 3030926 | Yersinia pestis [Presence] in Isolate by Organism specific culture | LOINC | TRUE |  | 0.811 | 0 |
-| 1260126 | Yersinia enterocolitica O:5 Ab [Presence] in Stool | LOINC | TRUE |  | 0.810 | 0 |
-| 3028450 | Bacillus anthracis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.809 | 0 |
-| 3050757 | Neorickettsia sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.809 | 0 |
-| 3022562 | Streptococcus pyogenes [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.806 | 96,860 |
-| 645286 | Nocardia and actinomyces sp [Identifier] in Lower respiratory specimen by Organism specific culture | LOINC | FALSE |  | 0.805 | 0 |
-| 1761571 | Yeast and Candida sp identification panel - Specimen by Organism specific culture | LOINC | TRUE |  | 0.803 | 0 |
-| 37020517 | Yeast identified in Upper respiratory specimen by Organism specific culture | LOINC | TRUE |  | 0.803 | 0 |
-| 44816657 | Yeast [Presence] in Specimen by Gram stain | LOINC | TRUE |  | 0.801 | 46,540 |
-| 1175793 | Methicillin resistant Staphylococcus aureus (MRSA) DNA [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.799 | 28,090 |
-| 40766210 | Pseudomonas aeruginosa.multidrug resistant isolate [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.794 | 0 |
-| 3023601 | Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.793 | 68,020 |
-| 46236372 | Staphylococcus aureus methicillin resistance SCCmec+orfX junction [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.785 | 1,750 |
-| 40762244 | Vancomycin resistant enterococcus [Presence] in Urine by Organism specific culture | LOINC | TRUE |  | 0.777 | 0 |
-| 3011263 | Bordetella pertussis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.776 | 0 |
-| 4047151 | Beta-hemolytic Streptococcus culture | SNOMED | TRUE |  | 0.767 | 25,440 |
-| 3026966 | Neisseria gonorrhoeae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.764 | 4,500 |
-| 46236183 | Bacillus cereus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.751 | 0 |
-| 4046599 | Methicillin resistant Staphylococcus aureus culture | SNOMED | TRUE |  | 0.744 | 22,040 |
+| 3005829 | Sulfonamide [Susceptibility] | LOINC | TRUE |  | 0.876 | 0 |
+| 3013635 | Trimethoprim+Sulfamethoxazole [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.875 | 336,720 |
+| 3010834 | Platelets [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.874 | 296,530 |
+| 1092070 | Trichomonas vaginalis [Presence] in Urine sediment | LOINC | TRUE |  | 0.873 | 0 |
+| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.872 | 16,730,830 |
+| 3022192 | Triglyceride [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.870 | 122,062,100 |
+| 3005080 | Thrombin time in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.870 | 1,570 |
+| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.869 | 8,706,620 |
+| 3033315 | Trimethoprim [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.868 | 0 |
+| 3014695 | Myeloblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.867 | 0 |
+| 3036234 | Promyelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.866 | 0 |
+| 3031586 | Platelets [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.863 | 9,187,420 |
+| 36303309 | Sulfathiazole [Susceptibility] | LOINC | TRUE |  | 0.860 | 0 |
+| 3018522 | Trimethoprim+Sulfamethoxazole [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.857 | 0 |
+| 3018037 | Trimethoprim [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.857 | 0 |
+| 1176352 | Trichomonas vaginalis [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.853 | 0 |
+| 21493227 | Everolimus [Mass/volume] in DBS | LOINC | TRUE | ug/L | 0.853 | 0 |
+| 21493246 | Sirolimus [Mass/volume] in DBS | LOINC | TRUE | ug/L | 0.853 | 0 |
+| 3038920 | Triglyceride in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.852 | 1,410 |
+| 3034406 | Trimethoprim [Susceptibility] by Serum bactericidal titer | LOINC | TRUE | 1 | 0.851 | 0 |
+| 42868409 | Thrombin time.high dose in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.848 | 0 |
+| 46235895 | Troponin I.cardiac [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.847 | 0 |
+| 3014391 | Thrombin time [Interpretation] in Blood | LOINC | TRUE |  | 0.846 | 2,290 |
+| 36304622 | Ormetoprim+Sulfadimethoxine [Susceptibility] | LOINC | TRUE |  | 0.845 | 0 |
+| 36303396 | Sulfadimethoxine [Susceptibility] | LOINC | TRUE |  | 0.845 | 0 |
+| 3023245 | Trypsinogen [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.844 | 0 |
+| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.842 | 1,470 |
+| 37208683 | Iron saturation in serum | SNOMED | TRUE |  | 0.840 | 0 |
+| 3016682 | Platelets [#/volume] in Plasma by Automated count | LOINC | TRUE | 10*9/L | 0.840 | 368,958,620 |
+| 1616298 | Platelets [#/volume] in Blood by Automated count.optical | LOINC | TRUE | 10*9/L | 0.840 | 0 |
+| 3052931 | Troponin T.cardiac [Presence] in Blood | LOINC | TRUE |  | 0.839 | 0 |
+| 3012789 | Triglyceride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.838 | 7,410 |
+| 3032628 | Second trimester triple maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.837 | 4,420 |
+| 42868692 | Triglyceride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.835 | 54,410 |
+| 3048233 | Platelet aggregation panel - Platelet rich plasma | LOINC | TRUE |  | 0.831 | 6,960 |
+| 3031312 | Sirolimus [Mass] of Dose | LOINC | TRUE | mg | 0.830 | 0 |
+| 3050630 | Triglyceride in HDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.829 | 0 |
+| 37208684 | Iron saturation in plasma | SNOMED | TRUE |  | 0.827 | 0 |
+| 646144 | Platelets [Measurement] in Blood | LOINC | FALSE |  | 0.826 | 0 |
+| 3039827 | Platelets [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.826 | 11,552,610 |
+| 44810004 | International normalized ratio time in therapeutic range expressed as percentage | SNOMED | TRUE |  | 0.825 | 0 |
+| 3051319 | Platelets [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.823 | 0 |
+| 3032491 | Iron [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ug/L | 0.821 | 0 |
+| 3030073 | Trypsin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.821 | 3,520 |
+| 3039998 | Platelet aggregation arachidonate induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.820 | 28,290 |
+| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.819 | 44,370 |
+| 3023017 | Iron/Transferrin [Mass Ratio] in Serum or Plasma | LOINC | TRUE | /10*6 | 0.815 | 166,840 |
+| 3022948 | Iron [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.814 | 324,020 |
+| 3050402 | First trimester maternal screen with nuchal translucency panel | LOINC | TRUE |  | 0.811 | 0 |
+| 645624 | Troponin T.cardiac [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.810 | 0 |
+| 647353 | Troponin I.cardiac [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.805 | 0 |
+| 3031053 | Iron [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ug/L | 0.805 | 0 |
+| 44814172 | Whole blood sirolimus concentration measurement | SNOMED | TRUE |  | 0.803 | 0 |
+| 3048886 | First and Second trimester integrated maternal screen panel | LOINC | TRUE |  | 0.802 | 0 |
+| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.802 | 17,170,840 |
+| 40758926 | cycloSPORINE [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 0.802 | 18,700 |
+| 4197648 | Platelet function test | SNOMED | TRUE |  | 0.802 | 0 |
+| 40759126 | Platelet aggregation ADP induced in Blood --5 umol/L | LOINC | TRUE |  | 0.801 | 0 |
+| 3048415 | Thrombin time in Platelet poor plasma by Coagulation assay --after addition of heparinase | LOINC | TRUE | s | 0.800 | 1,250 |
+| 37172644 | Tryptase enzyme activity in serum | SNOMED | TRUE |  | 0.799 | 0 |
+| 3032794 | Iron [Mass/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | ug/L | 0.799 | 0 |
+| 3049518 | Second trimester penta maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.798 | 1,300 |
+| 3028938 | Iron [Mass/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | ug/L | 0.797 | 0 |
+| 36303967 | Iron saturation goal Serum or Plasma | LOINC | TRUE |  | 0.796 | 105,460 |
+| 3023763 | Trypsinogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.796 | 0 |
+| 3053322 | Second trimester quad maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.795 | 4,920 |
+| 44812101 | Whole blood everolimus concentration measurement | SNOMED | TRUE |  | 0.794 | 0 |
+| 3043980 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of normal plasma | LOINC | TRUE | s | 0.793 | 4,260 |
+| 3036489 | Thrombin time | LOINC | TRUE | s | 0.791 | 528,230 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.791 | 3,020 |
+| 3017055 | Platelet aggregation ADP induced in Platelet rich plasma | LOINC | TRUE | % | 0.790 | 8,060 |
+| 43055222 | Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood | LOINC | TRUE |  | 0.790 | 2,340 |
+| 3049710 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of bovine thrombin | LOINC | TRUE | s | 0.790 | 2,030 |
+| 4040636 | Platelet aggregation with ADP test | SNOMED | TRUE |  | 0.790 | 0 |
+| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.789 | 6,530 |
+| 40759127 | Platelet aggregation ADP induced in Blood --10 umol/L | LOINC | TRUE |  | 0.789 | 3,830 |
+| 3009549 | Trypsin [Presence] in Stool | LOINC | TRUE |  | 0.789 | 2,850 |
+| 4212897 | Thrombin time reference | SNOMED | TRUE |  | 0.788 | 0 |
+| 3046008 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of protamine sulfate | LOINC | TRUE | s | 0.788 | 1,010 |
+| 1175102 | Platelet function with adenosine diphosphate induction panel - Blood by Resonance TEG | LOINC | TRUE |  | 0.788 | 0 |
+| 36660282 | Platelet aggregation ADP induced in Platelet rich plasma --0.6 umol/L | LOINC | TRUE | % | 0.785 | 0 |
+| 40759128 | Platelet aggregation arachidonate induced in Blood --500 umol/L | LOINC | TRUE |  | 0.785 | 0 |
+| 3039382 | Trypsinogen I Free [Presence] in DBS | LOINC | TRUE |  | 0.784 | 0 |
+| 36660109 | Platelet aggregation ADP induced in Platelet rich plasma --1.2 umol/L | LOINC | TRUE | % | 0.782 | 0 |
+| 40761507 | Platelet morphology panel - Blood | LOINC | TRUE |  | 0.777 | 1,420 |
+| 21491003 | Platelet aggregation ADP induced in Platelet rich plasma --2.5 umol/L | LOINC | TRUE | % | 0.776 | 0 |
+| 648876 | Platelet mapping (function) panel - Blood by Resonance TEG | LOINC | FALSE |  | 0.776 | 0 |
+| 3039182 | Platelet aggregation ADP induced in Platelet rich plasma --50 umol/mL | LOINC | TRUE | % | 0.776 | 0 |
+| 21491005 | Platelet aggregation ADP induced in Platelet rich plasma --5 umol/L | LOINC | TRUE | % | 0.775 | 0 |
+| 3032802 | Second trimester triple maternal screen [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.773 | 9,020 |
+| 40765098 | Chromosome analysis overall interpretation Qualitative | LOINC | TRUE |  | 0.773 | 5,030 |
+| 4055338 | Platelet aggregation test | SNOMED | TRUE |  | 0.771 | 3,211,880 |
+| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.770 | 1,440 |
+| 37020281 | 7-Alpha,12-alpha dihydroxycholest-4-en-3-one and 7-Alpha hydroxy-4-cholesten-3-one panel - Serum or Plasma | LOINC | TRUE |  | 0.770 | 0 |
+| 46236024 | Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics | LOINC | TRUE |  | 0.770 | 0 |
+| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.768 | 9,850 |
+| 21492562 | Sterols pattern [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.768 | 0 |
+| 3050758 | Platelet aggregation arachidonate induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.765 | 32,370 |
+| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.764 | 4,080 |
+| 40766806 | Chromosome analysis overall interpretation in Specimen Qualitative by Molecular genetics method | LOINC | TRUE |  | 0.763 | 3,700 |
+| 40759134 | Platelet aggregation arachidonate induced ATP secretion in Blood --500 umol/L | LOINC | TRUE |  | 0.760 | 0 |
+| 21491244 | Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.758 | 0 |
+| 40762143 | Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative | LOINC | TRUE |  | 0.758 | 8,070 |
+| 40759140 | Platelet aggregation thrombin induced ATP secretion in Blood --1 U/mL | LOINC | TRUE |  | 0.757 | 0 |
+| 3049557 | Second trimester penta maternal screen [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.756 | 7,280 |
+| 3050583 | Platelets panel - Blood by Automated count | LOINC | TRUE |  | 0.756 | 0 |
+| 3966559 | Platelet function profile in plasma | LOINC | TRUE |  | 0.756 | 0 |
+| 36304114 | Troponin I.cardiac [Interpretation] in Serum or Plasma Qualitative by High sensitivity method | LOINC | TRUE |  | 0.756 | 794,630 |
+| 4015594 | Platelet aggregation with arachidonate test | SNOMED | TRUE |  | 0.755 | 0 |
+| 1092039 | Platelet aggregation arachidonate induced in Plasma --1 umol/L | LOINC | TRUE | % | 0.754 | 0 |
+| 1002418 | Chromosome analysis in Blood or Tissue by Microarray | LOINC | TRUE |  | 0.754 | 0 |
+| 36304662 | Troponin T.cardiac [Interpretation] in Serum or Plasma Qualitative by High sensitivity method | LOINC | TRUE |  | 0.754 | 303,020 |
+| 645991 | Trypsinogen [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.753 | 0 |
+| 40759141 | Platelet aggregation thrombin induced ATP secretion in Blood --5 U/mL | LOINC | TRUE |  | 0.753 | 0 |
+| 40758321 | Chromosome analysis.interphase [Interpretation] in Amniotic fluid by FISH Narrative | LOINC | TRUE |  | 0.751 | 0 |
+| 44792519 | International normalised ratio within target range | SNOMED | TRUE |  | 0.750 | 0 |
+| 3966492 | External Steroid panel Serum or Plasma | LOINC | TRUE |  | 0.749 | 0 |
+| 37020072 | 7-Alpha,12-alpha dihydroxycholest-4-en-3-one and 7-Alpha hydroxy-4-cholesten-3-one panel - Blood | LOINC | TRUE |  | 0.749 | 0 |
+| 3049229 | Second trimester quad maternal screen [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.745 | 162,700 |
+| 40758322 | Chromosome analysis.interphase [Interpretation] in Chorionic villus sample by FISH Narrative | LOINC | TRUE |  | 0.745 | 0 |
+| 43533875 | 7-Dehydrocholesterol and 8-Dehydrocholesterol panel - Serum or Plasma | LOINC | TRUE |  | 0.742 | 0 |
+| 21491008 | Platelet aggregation arachidonate induced in Platelet rich plasma --1.6 mmol/L | LOINC | TRUE | % | 0.742 | 0 |
+| 3038629 | Platelet aggregation arachidonate induced in Platelet rich plasma --500 ug/mL | LOINC | TRUE | % | 0.741 | 3,300 |
+| 4274014 | Platelet aggregation with drug test | SNOMED | TRUE |  | 0.738 | 0 |
+| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.738 | 0 |
+| 37019497 | Cholestane-3-beta, 5-alpha, 6-beta triol and Lyso-sphingomyelin panel - Blood | LOINC | TRUE |  | 0.735 | 0 |
+| 40770392 | Thromboelastography panel - Blood | LOINC | TRUE |  | 0.735 | 82,760 |
+| 40759132 | Platelet aggregation ADP induced ATP secretion in Blood --10 umol/L | LOINC | TRUE |  | 0.734 | 0 |
+| 4020120 | Trypsinogen measurement | SNOMED | TRUE |  | 0.734 | 0 |
+| 4017359 | Trypsinogen I, free measurement | SNOMED | TRUE |  | 0.734 | 0 |
+| 3002815 | Trypsinogen [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.728 | 0 |
+| 1001555 | Platelet surface glycoprotein disorders panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.728 | 0 |
+| 3000275 | Trypsinogen I Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.727 | 0 |
+| 43055246 | Days in therapeutic INR range/Days INR result determined [Ratio] | LOINC | TRUE | % | 0.722 | 0 |
+| 1001553 | PT mixing study panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.722 | 0 |
+| 42710021 | Prothrombin time within target range | SNOMED | TRUE |  | 0.721 | 0 |
+| 43533909 | Steroid fractions panel - Urine | LOINC | TRUE |  | 0.717 | 0 |
+| 4094433 | Platelet aggregation ratio measurement | SNOMED | TRUE |  | 0.715 | 0 |
+| 645145 | Trypsin [Measurement] in Stool | LOINC | FALSE |  | 0.714 | 0 |
+| 4306576 | International normalized ratio within reference range | SNOMED | TRUE |  | 0.699 | 34,900 |
+| 4306446 | Thrombin time within reference range | SNOMED | TRUE |  | 0.666 | 0 |
+| 44813798 | International normalised ratio above target range | SNOMED | TRUE |  | 0.648 | 0 |
+| 4196718 | International normalized ratio above reference range | SNOMED | TRUE |  | 0.643 | 4,030 |
+| 607832 | Serum phenytoin within therapeutic range | SNOMED | TRUE |  | 0.628 | 0 |
+| 4306577 | International normalized ratio outside reference range | SNOMED | TRUE |  | 0.624 | 12,160 |
+| 43533840 | Percent heparin inhibition [Ratio] in Serum | LOINC | TRUE | % | 0.604 | 2,760 |
+| 37172998 | Antithrombin III percent activity in plasma | SNOMED | TRUE |  | 0.597 | 0 |
+| 40769417 | Clot lysis estimate [Percentile] by Thromboelastography | LOINC | TRUE | % | 0.583 | 75,600 |
+| 4236438 | Thrombin time ratio | SNOMED | TRUE |  | 0.581 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3721 | -activi |  |  | 531 | 474 | 100% | name | 100 |  |  | A[61] | NEG 8% | -Actinomyces, viljely |  |  |  | Actinomyces sp [Presence] in Specimen by Organism specific culture |
-| 3722 | -caauvi |  |  | 583 | 178 | 100% | name | 100 |  |  | N[257] | NEG 4% | -Candida auris, viljely |  |  |  | Candida auris [Presence] in Specimen by Organism specific culture |
-| 3723 | -candvi |  |  | 10027 | 7455 | 100% | name | 100 |  |  | N[1074];A[1177] | POS <1%, NEG 14% | -Hiiva, viljely |  |  |  | Yeast [Presence] in Specimen by Organism specific culture |
-| 3724 | -hiiva,viljely |  |  | 547 | 471 | 100% | name | 100 |  |  | N[43] | NEG 2% |  |  |  |  | Yeast [Presence] in Specimen by Organism specific culture |
-| 3725 | -legivi |  |  | 2162 | 1504 | 100% | name | 100 |  |  | N[16] | NEG 7% | -Legionella, viljely |  |  |  | Legionella sp [Presence] in Specimen by Organism specific culture |
-| 3726 | -mrsavi |  |  | 153003 | 44058 | 100% | name | 100 |  |  | N[7808];A[188] | NEG 65% | -Staphylococcus aureus, metisilliiniresistenssi viljely |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
-| 3727 | -nocavi |  |  | 2379 | 1594 | 100% | name | 100 |  |  | N[158];A[9] | NEG 3% | -Nokardia, viljely |  |  |  | Nocardia sp [Presence] in Specimen by Organism specific culture |
-| 3728 | -sienvi |  |  | 11565 | 7571 | 100% | name | 100 |  |  | N[1572];A[129] | NEG <1% | -Sieni, viljely |  |  |  | Fungus identified in Specimen by Culture |
-| 3729 | -staphylococcusaureus,metilliiniresist.viljely |  |  | 582 | 176 | 100% | name | 100 |  |  |  | NEG 9% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
-| 3730 | -staphylococcusaureus,metisilliiniresistentti,v |  |  | 715 | 277 | 100% | name | 100 |  |  | N[48] | NEG 27% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
-| 3731 | -stpnag |  |  | 4316 | 3720 | 100% | name | 100 |  |  | N[116];A[124] | POS 4%, NEG 81% | -Streptococcus pneumoniae, antigeeni |  |  |  | Streptococcus pneumoniae Ag [Presence] in Specimen |
-| 3732 | -strvi |  |  | 1012 | 643 | 100% | name | 100 |  |  | A[117] | NEG 6% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture |
-| 3733 | -virvi |  |  | 1654 | 1412 | 100% | name | 100 |  |  | N[32];A[9] |  | -Virus, viljely |  |  |  | Virus identified in Specimen by Culture |
-| 3734 | candvi |  |  | 507 | 433 | 100% | name | 100 |  |  | A[30] |  |  | -Hiiva, viljely |  |  | Yeast [Presence] in Specimen by Organism specific culture |
-| 3735 | ex-sienvi |  |  | 1427 | 632 | 100% | name | 100 |  |  | A[27] |  |  | Sieni, viljely; -Sieni, viljely | Expectorate (sputum) |  | Fungus identified in Sputum by Culture |
-| 3736 | f-salmonella,viljely |  |  | 588 | 440 | 100% | name | 100 |  |  | N[397] | NEG 19% |  |  | Feces |  | Salmonella sp [Presence] in Stool by Organism specific culture |
-| 3737 | f-salmvi |  |  | 33830 | 24009 | 100% | name | 99.95 |  | AF[0,0] AM[0,0] | N[3852];A[357] | NEG 11% | F -Salmonella, viljely |  | Feces |  | Salmonella sp [Presence] in Stool by Organism specific culture |
-| 3738 | f-shigvi |  |  | 14878 | 12667 | 100% | name | 100 |  |  | N[465];A[17] | NEG 5% | F -Shigella, viljely |  | Feces |  | Shigella sp [Presence] in Stool by Organism specific culture |
-| 3739 | f-yersvi |  |  | 14747 | 12636 | 100% | name | 100 |  |  | N[464];A[110] | NEG 5% | F -Yersinia, viljely |  | Feces |  | Yersinia sp [Presence] in Stool by Organism specific culture |
-| 3740 | fl-candvi |  |  | 787 | 633 | 100% | name | 100 |  |  | A[232] |  |  | -Hiiva, viljely | Vaginal discharge |  | Yeast [Presence] in Vaginal fluid by Organism specific culture |
-| 3741 | fl-hiiva,viljely |  |  | 534 | 365 | 100% | name | 100 |  |  | A[119] | NEG 6% |  |  | Vaginal discharge |  | Yeast [Presence] in Vaginal fluid by Organism specific culture |
-| 3742 | fl-strbvi |  |  | 23255 | 14058 | 100% | name | 100 |  |  | N[184];A[543] | NEG 32% | Fl-Streptococcus agalactiae (B), viljely |  | Vaginal discharge |  | Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture |
-| 3743 | fl-streptococcusagalactiae(b),viljely |  |  | 556 | 518 | 100% | name | 100 |  |  | N[35];A[10] | NEG 31% |  |  | Vaginal discharge |  | Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture |
-| 3744 | mrsavi |  |  | 880 | 448 | 100% | name | 100 |  |  | N[27] | NEG 34% |  | -Staphylococcus aureus, metisilliiniresistenssi viljely |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
-| 3745 | ns-mrsavi |  |  | 697 | 419 | 100% | name | 100 |  |  |  |  |  | -Staphylococcus aureus, metisilliiniresistenssi viljely | Nasal secretion |  | Staphylococcus aureus.methicillin resistant [Presence] in Nose by Organism specific culture |
-| 3746 | ps-mrsavi |  |  | 694 | 419 | 100% | name | 100 |  |  |  |  |  | -Staphylococcus aureus, metisilliiniresistenssi viljely | Pharyngeal secretion |  | Staphylococcus aureus.methicillin resistant [Presence] in Throat by Organism specific culture |
-| 3747 | ps-straag |  |  | 92279 | 60227 | 100% | name | 99.96 |  |  | N[5167];A[1814];POS[11];NEG[30] | POS 11%, NEG 87%, BELOW <1% | Ps-Streptococcus pyogenes (A), antigeeni |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
-| 3748 | ps-streptococcus,viljely |  |  | 807 | 687 | 100% | name | 100 |  |  |  | NEG 77% |  |  | Pharyngeal secretion |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
-| 3749 | ps-streptococcus,viljely(hemolyytt.streptokokitnielusta) |  |  | 625 | 553 | 100% | name | 100 |  |  |  | NEG 25% |  |  | Pharyngeal secretion |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
-| 3750 | ps-streptococcuspyogenes(a),antigeeni |  |  | 958 | 845 | 100% | name | 100 |  |  | N[84];A[106] | POS 12%, NEG 86% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
-| 3751 | ps-strvi |  |  | 165979 | 98863 | 100% | name | 100 |  |  | N[28358];A[3551] | POS 2%, NEG 46% | Ps-Streptococcus, viljely (hemolyyttiset streptokokit) |  | Pharyngeal secretion |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
-| 3752 | pu-sienvi |  |  | 21673 | 11801 | 100% | name | 100 |  |  | N[2715];A[2171] | NEG 10% | Pu-Sieni, viljely |  | Pus |  | Fungus identified in Abscess by Culture |
-| 3753 | s-spnabvt |  |  | 1146 | 670 | 100% | name | 100 |  |  | N[175] |  | S -Streptococcus pneumoniae, (1, 4, 5, 6B, 7F, 9V, 14, 18C, 19F ja 23F) IgG vasta-aineet |  | Serum |  | Streptococcus pneumoniae serotype IgG panel - Serum |
-| 3754 | sienvi |  |  | 5591 | 4454 | 100% | name | 100 |  |  | A[391] |  |  | Sieni, viljely; -Sieni, viljely |  |  | Fungus identified in Specimen by Culture |
-| 3755 | sk-sieni,viljely |  |  | 1734 | 1481 | 100% | name | 100 |  |  | N[13];A[377] | NEG 2% |  |  | Skin |  | Fungus identified in Skin by Culture |
-| 3756 | sk-sienvi |  |  | 49674 | 37814 | 100% | name | 100 |  |  | N[6760];A[9729] | POS <1%, NEG 8% | Sk-Sieni, viljely |  | Skin |  | Fungus identified in Skin by Culture |
-| 3757 | staphylococcusaureus,metisilliiniresistentti(mrsa),viljely |  |  | 747 | 200 | 100% | name | 100 |  |  |  | NEG 6% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
-| 3758 | straag |  |  | 524 | 358 | 100% | name | 100 |  |  |  | NEG 87% |  | Streptococcus pyogenes (A), antigeeni |  |  | Streptococcus pyogenes Ag [Presence] in Specimen |
-| 3759 | straag-o |  |  | 628 | 579 | 100% | name | 100 |  |  | A[57] | POS 9%, NEG 89% |  |  |  | Qualitative test (also semi-quantitative) | Streptococcus pyogenes Ag [Presence] in Specimen |
-| 3760 | streptococcuspneumoniaenukle |  |  | 515 | 416 | 100% | name | 100 |  |  |  | POS 3%, NEG 91% |  |  |  |  | Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3761 | streptokokki,viljely,nielueritteestä |  |  | 705 | 586 | 100% | name | 100 |  |  | A[66] | NEG 4% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
-| 3762 | streptokokkiviljelynielusta |  |  | 827 | 720 | 100% | name | 100 |  |  |  |  |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
-| 3763 | u-jatkoviljely |  |  | 2048 | 1686 | 100% | name | 100 |  |  | A[826] |  |  |  | Urine |  | Bacteria identified in Urine by Culture |
-| 3764 | u-mrsavi |  |  | 3765 | 2170 | 100% | name | 100 |  |  |  | NEG 74% |  | -Staphylococcus aureus, metisilliiniresistenssi viljely | Urine |  | Staphylococcus aureus.methicillin resistant [Presence] in Urine by Organism specific culture |
-| 3765 | u-stpnag |  |  | 2746 | 2562 | 100% | name | 100 |  |  | N[848];A[86] | POS 4%, NEG 88% | U -Streptococcus pneumoniae, antigeeni |  | Urine |  | Streptococcus pneumoniae Ag [Presence] in Urine |
+| 3590 | -sulfa-trimetopriimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trimethoprim+Sulfamethoxazole [Susceptibility] |
+| 3591 | -trfe-sa | % | % | 262 | 147 | 100% | name+unit+values | 0 | [7, 11, 14, 17, 19, 22, 27, 32, 41] | AF[15,50] AM[15,50] | N[32];A[93] |  |  |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
+| 3592 | -trimethopriimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trimethoprim [Susceptibility] |
+| 3593 | b-everoli | ug/l | ug/l | 275 | 18 | 92% | name+unit | 0 |  |  | A[65] |  | B -Everolimuusi |  | Blood |  | Everolimus [Mass/volume] in Blood |
+| 3594 | b-everolimuusi | ug/l | ug/l | 101 | 10 | 100% | name+unit | 0 |  |  |  |  |  |  | Blood |  | Everolimus [Mass/volume] in Blood |
+| 3595 | b-everoms | ug/l | ug/l | 1357 | 87 | 86% | name+unit+values | 0 | [2.7, 3.2, 3.7, 4.1, 4.6, 5.2, 5.9, 6.9, 8.3] |  | N[384] |  |  |  | Blood |  | Everolimus [Mass/volume] in Blood by LC/MS/MS |
+| 3596 | b-everoms |  |  | 218 | 55 | 14% | name | 84.86 |  |  | N[36] | BELOW 65% |  |  | Blood |  | Everolimus [Mass/volume] in Blood by LC/MS/MS |
+| 3597 | b-sirolim | ug/l | ug/l | 463 | 48 | 90% | name+unit | 0.86 |  |  |  |  | B -Sirolimuusi |  | Blood |  | Sirolimus [Mass/volume] in Blood |
+| 3598 | b-siroms | ug/l | ug/l | 1469 | 78 | 96% | name+unit+values | 0 | [3.4, 4.1, 5, 5.8, 6.6, 7.7, 8.8, 10.4, 12.6] |  | N[848] |  |  |  | Blood |  | Sirolimus [Mass/volume] in Blood by LC/MS/MS |
+| 3599 | b-tacro | ug/l | ug/l | 50082 | 1385 | 98% | name+unit+values | 0.1 | [4.5, 5.3, 5.9, 6.5, 7.2, 7.9, 8.7, 9.9, 11.6] | AF[5,15] AM[5,15] MF[5,15] MM[5,15] | N[2504];A[3396];L[296];H[40] |  | B -Tacrolimus |  | Blood |  | Tacrolimus [Mass/volume] in Blood |
+| 3600 | b-tacro |  |  | 1167 | 454 | 2% | name | 100 |  | AF[5,15] AM[5,15] | N[15];A[282] | BELOW 42% | B -Tacrolimus |  | Blood |  | Tacrolimus [Mass/volume] in Blood |
+| 3601 | b-tacrolimus | ug/l | ug/l | 755 | 94 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.7, 6.1, 6.6, 7.1, 7.7, 8.5, 9.6] | AM[5,15] | N[50];L[18] |  |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood |
+| 3602 | b-tacroms | ug/l | ug/l | 54151 | 1760 | 98% | name+unit+values | 0 | [4.5, 5.4, 6.1, 6.8, 7.4, 8.2, 9, 10.2, 12] |  | N[27596] |  |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood by LC/MS/MS |
+| 3603 | b-tacroms |  |  | 1085 | 558 | 2% | name | 87.65 |  |  | N[486] | BELOW 67% |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood by LC/MS/MS |
+| 3604 | b-trfupfa |  |  | 855 | 640 | 100% | name | 100 |  |  | N[181] |  |  |  | Blood |  | Platelet function panel - Blood by PFA |
+| 3605 | b-trimatp |  |  | 1179 | 1165 | 100% | name | 100 |  |  | N[1037];A[10] |  |  |  | Blood |  | Platelet aggregation and ATP release panel - Blood |
+| 3606 | b-trmulti |  |  | 396 | 104 | 100% | name | 100 |  |  | N[301] |  |  |  | Blood |  | Platelet aggregation panel - Blood by Multiple electrode aggregometry |
+| 3607 | b-trom-s | e9/l | e9/l | 587 | 233 | 83% | name+unit+values | 0 | [23, 47, 63, 77, 96, 123, 153, 204, 256] |  | A[29] |  |  |  | Blood | Stimulation, stimulated | Platelets [#/volume] in Blood |
+| 3608 | b-trom-s |  |  | 121 | 61 | 17% | name | 92.56 |  |  | N[10] |  |  |  | Blood | Stimulation, stimulated | Platelets [#/volume] in Blood |
+| 3609 | b-tromb | e9/l | e9/l | 398588 | 41214 | 99% | name+unit+values | 0 | [164, 191, 210, 228, 245, 263, 285, 313, 360] | AF[150,360] AM[150,360] MF[150,360] MM[150,360] | N[12788];A[14047];L[17685];LL[1718];H[31398];HH[290] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
+| 3610 | b-tromb |  |  | 3206 | 2623 | 1% | name | 100 |  | AF[150,360] AM[150,360] | N[254];H[12] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
+| 3611 | b-trombos | e9/l | e9/l | 2826 | 641 | 100% | name+unit+values | 0 | [169, 192, 212, 230, 246, 262, 283, 305, 345] | AF[150,360] AM[150,360] | N[1387];A[153];L[82];H[129] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
+| 3612 | b-tromp | e9/l | e9/l | 1290 | 194 | 99% | name+unit+values | 0 | [173, 196, 218, 237, 250, 267, 284, 306, 341] | AF[150,360] AM[150,360] | N[1133];L[58];H[99] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
+| 3613 | b-tromto |  |  | 140 | 125 | 96% | name | 100 |  |  |  |  |  |  | Blood |  | Platelet function panel - Blood |
+| 3614 | b-trveadp | pru | pru | 767 | 577 | 97% | name+unit+values | 0 | [20, 50, 75, 98, 121, 142, 166, 188, 216] |  | N[319];A[39];H[13] |  |  |  | Blood |  | Platelet aggregation.ADP induced [PRU] in Blood by VerifyNow |
+| 3615 | b-trveasa | au | au | 340 | 277 | 98% | name+unit+values | 0 | [374, 383, 394, 419, 452, 477, 500, 526, 567] |  | N[130];A[36];H[17] |  |  |  | Blood |  | Platelet aggregation.arachidonic acid induced [Units] in Blood by VerifyNow |
+| 3616 | fl-tric |  |  | 329 | 105 | 100% | name | 100 |  |  |  | NEG 8% |  |  | Vaginal discharge |  | Trichomonas vaginalis [Presence] in Vaginal fluid |
+| 3617 | fl-tric-na |  |  | 273 | 197 | 100% | name | 100 |  |  | A[22] | NEG 90% |  |  | Vaginal discharge | Native preparation | Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation |
+| 3618 | fp-trfe-sa | % | % | 1262 | 658 | 84% | name+unit+values | 0 | [11, 14, 17, 20, 22, 25, 28, 32, 38] | AF[17,50] AM[17,50] | A[396] |  |  |  | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
+| 3619 | fp-trfe-sa |  |  | 234 | 97 | 16% | name+values | 51.28 | [5, 8, 11, 12, 13, 15, 17, 21, 40] |  | A[88] |  |  |  | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
+| 3620 | fp-trigl | mmol/l | mmol/l | 8568 | 1590 | 99% | name+unit+values | 0 | [0.76, 0.92, 1.06, 1.21, 1.36, 1.53, 1.75, 2.06, 2.55] | AF[0,2] AM[0,2] | N[6594];A[1974] |  |  |  | Fasting plasma |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
+| 3621 | l-prom-m | % | % | 1463 | 538 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 1] |  | N[20];A[196] |  |  |  | Leukocyte | Supine (lying down) | Promyelocytes/100 leukocytes in Blood by Manual count |
+| 3622 | l-prom-m |  |  | 700 | 320 | 32% | name+values | 49.29 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[73];A[15] |  |  |  | Leukocyte | Supine (lying down) | Promyelocytes/100 leukocytes in Blood by Manual count |
+| 3623 | l-promye | % | % | 331 | 147 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Leukocyte |  | Promyelocytes/100 leukocytes in Blood |
+| 3624 | l-promyel | % | % | 23969 | 6547 | 14% | name+unit+values | 1.25 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[348];A[2876];H[602] |  |  |  | Leukocyte |  | Promyelocytes/100 leukocytes in Blood |
+| 3625 | l-promyel |  |  | 149440 | 33897 | 86% | name+values | 99.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2935];A[23];H[24] |  |  |  | Leukocyte |  | Promyelocytes/100 leukocytes in Blood |
+| 3626 | p-traispr | s | s | 110 | 103 | 20% | name+unit | 100 |  |  |  |  |  |  | Plasma |  | Thrombin time in Plasma by Coagulation assay |
+| 3627 | p-traispr |  |  | 447 | 408 | 80% | name | 100 |  |  | N[6] |  |  |  | Plasma |  | Thrombin time in Plasma by Coagulation assay |
+| 3628 | p-troptkon |  |  | 282 | 172 | 95% | name | 100 |  |  | A[206] | BELOW 26% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3629 | pt-ttr+inr | % | % | 1974 | 196 | 76% | name+unit+values | 0 | [36, 52, 60, 68, 73, 78, 83, 91, 99] |  |  |  |  |  | Patient |  | INR time in therapeutic range [Percent] |
+| 3630 | pt-ttr+inr |  |  | 609 | 202 | 24% | name | 100 |  |  |  |  |  |  | Patient |  | INR time in therapeutic range |
+| 3631 | s-frtuaba |  |  | 149 | 127 | 100% | name | 100 |  |  |  | NEG 89% |  |  | Serum |  | Francisella tularensis Ab [Presence] in Serum by Agglutination |
+| 3632 | s-ovomuke | u/ml | u/ml | 467 | 309 | 86% | name+unit+values | 0.21 | [0, 0.01, 0.05, 0.18, 0.48, 1.41, 3.39, 8.4, 34.5] |  | N[70];A[128];H[116] |  |  |  | Serum |  | Ovomucoid IgE Ab [Units/volume] in Serum |
+| 3633 | s-sterols |  |  | 238 | 135 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Sterols panel - Serum |
+| 3634 | s-tr1horm |  |  | 10502 | 6190 | 100% | name | 100 |  |  | N[54] |  |  |  | Serum |  | 1st trimester maternal screen panel - Serum |
+| 3635 | s-tr1kem |  |  | 157 | 77 | 100% | name | 100 |  |  | N[56] |  |  |  | Serum |  | 1st trimester maternal screen panel - Serum |
+| 3636 | s-trypt | ug/l | ug/l | 3752 | 2416 | 91% | name+unit+values | 0.08 | [2.7, 3.5, 4.2, 4.9, 5.9, 7.6, 12, 18.5, 44.4] | AF[,13.5] AM[,13.5] MF[,13.5] MM[,13.5] | N[675];A[718];H[328] |  |  |  | Serum |  | Tryptase [Mass/volume] in Serum or Plasma |
+| 3637 | s-trypt |  |  | 369 | 327 | 9% | name+values | 18.7 | [2.9, 3.4, 4, 4.6, 5.2, 6.1, 7.2, 9.7, 16.4] | AF[,13.5] AM[,13.5] | A[48] | BELOW 7% |  |  | Serum |  | Tryptase [Mass/volume] in Serum or Plasma |
+| 3638 | s-tryptaasi | ug/l | ug/l | 534 | 421 | 100% | name+unit+values | 0 | [3, 3.8, 4.5, 5.2, 6, 6.8, 8.3, 12.5, 21.2] | AF[,11] AM[,11] | N[330];A[79];H[24] |  |  |  | Serum |  | Tryptase [Mass/volume] in Serum or Plasma |
+| 3639 | trhicl-na |  |  | 202 | 147 | 100% | name | 100 |  |  |  |  |  |  |  | Native preparation | Trichomonas vaginalis [Presence] in Specimen by Wet preparation |
+| 3640 | trich.nat. |  |  | 286 | 139 | 100% | name | 100 |  |  | N[286] |  |  |  |  |  | Trichomonas vaginalis [Presence] in Specimen by Wet preparation |
+| 3641 | trim |  |  | 179 | 104 | 100% | name | 100 |  |  | A[17] |  |  |  |  |  | Trimethoprim [Susceptibility] |
+| 3642 | trimethop |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trimethoprim [Susceptibility] |
+| 3643 | trimetop |  |  | 109 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trimethoprim [Susceptibility] |
+| 3644 | trimetopri |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  | Trimethoprim [Susceptibility] |
+| 3645 | trop-t |  |  | 393 | 264 | 88% | name | 100 |  | AF[0,40] AM[0,40] | N[372] | NEG 5%, BELOW 93% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 3646 | tropo |  |  | 243 | 210 | 100% | name | 100 |  |  |  | POS 3%, NEG 93% |  |  |  |  | Troponin [Presence] in Serum or Plasma |
+| 3647 | tryptaasi | ug/l | ug/l | 187 | 132 | 100% | name+unit+values | 0 | [2.9, 3.5, 4.4, 5.4, 6.2, 7.6, 14.7, 26.9, 95.1] | AF[0,13.5] AM[0,13.5] | N[69];A[49];H[11] |  |  |  |  |  | Tryptase [Mass/volume] in Serum or Plasma |
+| 3648 | tu-kromos |  |  | 126 | 115 | 100% | name | 100 |  |  |  |  |  | Kromosomitutkimus |  |  | Chromosome analysis [Interpretation] in Tissue |
+| 3649 | u-tryp2-o |  |  | 148 | 88 | 100% | name | 100 |  |  | N[12] | NEG 76% |  |  | Urine | Qualitative test (also semi-quantitative) | Trypsinogen-2 [Presence] in Urine |
+| 3650 | u-uricult |  |  | 650 | 237 | 100% | name | 100 |  |  | N[650] |  |  |  | Urine |  | Bacteria identified in Urine by Culture |
 

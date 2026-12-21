@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,58 +158,56 @@ Here is group 48 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2174 | -amyl | u/l | u/l | 4453 | 805 | 92% | name+unit+values | 0.02 | [41, 91, 165, 271, 442, 758, 1320, 2643, 7634] |  | N[1649] |  |  |  |  |  |
-| 2175 | ab-artkaas |  |  | 698 | 421 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 2176 | afosmaksa1 | u/l | u/l | 673 | 589 | 75% | name+unit+values | 0 | [31, 42, 53, 61, 69, 78, 93, 112, 156] | AF[0,68] | N[27] |  |  |  |  |  |
-| 2177 | afosmaksa2 | u/l | u/l | 604 | 532 | 74% | name+unit+values | 0.17 | [4, 5, 7, 8, 10, 13, 21, 32, 65] | AF[0,12] | N[28] |  |  |  |  |  |
-| 2178 | alfa-1 | g/l | g/l | 1630 | 744 | 100% | name+unit+values | 0 | [1.5, 2, 2.3, 2.5, 2.7, 2.8, 3, 3.3, 3.8] |  | A[59] |  |  |  |  |  |
-| 2179 | alfa-2 | g/l | g/l | 1634 | 745 | 100% | name+unit+values | 0 | [5.2, 5.8, 6.2, 6.5, 6.8, 7.1, 7.5, 8, 8.8] |  | A[177] |  |  |  |  |  |
-| 2180 | amylaasi | u/l | u/l | 2491 | 2032 | 99% | name+unit+values | 0 | [30, 38, 43, 49, 56, 62, 70, 80, 97] | AF[25,120] AM[25,120] | N[2259];L[118] |  |  |  |  |  |
-| 2181 | b-gal | mmol/l | mmol/l | 1067 | 126 | 99% | name+unit+values | 2.16 | [0.48, 0.87, 1.32, 1.91, 2.55, 3.13, 3.7, 4.44, 5.25] |  |  |  | B -Galaktoosi |  | Blood |  |
-| 2182 | cu-aika(s) | s | s | 1457 | 669 | 93% | name+unit+values | 0 | [25080, 27060, 28320, 29460, 30420, 31440, 32490, 33780, 36000] |  |  |  |  |  | Collected urine |  |
-| 2183 | f-elast1 | ug/g | ug/g | 13968 | 9810 | 67% | name+unit+values | 1.45 | [48, 96, 145, 197, 248, 304, 359, 415, 474] | AF[200,] AM[200,] MF[200,] MM[200,] | N[1625];A[3689];L[1389];H[282] |  | F -Elastaasi 1 |  | Feces |  |
-| 2184 | f-elast1 |  |  | 6995 | 5851 | 33% | name | 100 |  | AF[200,] AM[200,] MF[200,] MM[200,] | N[1223];A[1389];L[395] | ABOVE 69%, BELOW 22% | F -Elastaasi 1 |  | Feces |  |
-| 2185 | li-alzheim |  |  | 552 | 538 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 2186 | nu-albkrea | mg/mmol | mg/mmol | 20992 | 10617 | 44% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.8, 1.2, 1.9, 3.3, 7.2, 23] | AF[,3.5] AM[,2.5] MF[,3.5] MM[,2.5] | N[3565];A[967];H[5751] |  |  |  | Night (morning) urine |  |
-| 2187 | nu-albkrea |  |  | 26250 | 10809 | 56% | name | 100 |  | AF[,3.5] AM[,2.5] MM[,3] | N[4701];A[12];H[55] | BELOW 50% |  |  | Night (morning) urine |  |
-| 2188 | p-amyl | u/l | u/l | 393532 | 142269 | 98% | name+unit+values | 0.02 | [26, 34, 41, 47, 53, 59, 68, 80, 104] | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[59270];A[48781];L[4841];H[6469] |  | P -Amylaasi |  | Plasma |  |
-| 2189 | p-amyl |  |  | 6138 | 4243 | 2% | name | 100 |  | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[108];A[826];L[792] | ABOVE <1%, BELOW 17% | P -Amylaasi |  | Plasma |  |
-| 2190 | p-amylaasi | u/l | u/l | 3263 | 1952 | 98% | name+unit+values | 0.09 | [25, 34, 40, 46, 52, 59, 67, 79, 103] | AF[25,120] AM[25,120] | N[498];A[528] |  |  |  | Plasma |  |
-| 2191 | p-fs |  |  | 1596 | 1324 | 83% | name | 100 |  |  | N[32] |  |  |  | Plasma |  |
-| 2192 | p-fsl | s | s | 1808 | 1477 | 95% | name+unit+values | 0 | [24, 25, 26, 26, 27, 28, 29, 31, 34] |  | N[9] |  |  |  | Plasma |  |
-| 2193 | p-fsl/fs |  |  | 1900 | 1514 | 100% | name+values | 83.42 | [0.93, 0.98, 1.01, 1.03, 1.06, 1.1, 1.14, 1.19, 1.27] |  | N[33] |  |  |  | Plasma |  |
-| 2194 | p-lh/fsh |  |  | 906 | 761 | 100% | name+values | 0.55 | [0.5, 0.7, 0.9, 1, 1.2, 1.4, 1.7, 2.1, 2.8] |  | N[51] |  |  |  | Plasma |  |
-| 2195 | pf-amyl | u/l | u/l | 557 | 446 | 69% | name+unit+values | 0 | [12, 16, 20, 24, 28, 33, 39, 48, 64] |  |  |  | Pf-Amylaasi |  | Pleural fluid |  |
-| 2196 | s-afmakro | u/l | u/l | 2960 | 2368 | 83% | name+unit+values | 0 | [4, 5, 6, 8, 10, 14, 22, 34, 65] | AF[,13] AM[,13] | N[634];A[504];H[754] |  |  |  | Serum |  |
-| 2197 | s-afmakro |  |  | 588 | 551 | 17% | name+values | 64.12 | [4, 5, 6, 8, 10, 15, 22, 31, 48] | AF[,13] AM[,13] | N[138];A[32];H[58] |  |  |  | Serum |  |
-| 2198 | s-afmaksa | u/l | u/l | 3077 | 2464 | 83% | name+unit+values | 0 | [25, 38, 47, 57, 68, 81, 96, 128, 204] | AF[,71] AM[,71] | N[608];A[621];H[841] |  |  |  | Serum |  |
-| 2199 | s-afmaksa |  |  | 553 | 522 | 15% | name+values | 69.44 | [33, 46, 58, 72, 80, 84, 95, 123, 240] | AF[,71] AM[,71] | N[130];A[41];H[63] |  |  |  | Serum |  |
-| 2200 | s-afsuol1 | u/l | u/l | 1064 | 914 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 11] | AF[,13] AM[,13] | N[12];A[78];H[19] |  |  |  | Serum |  |
-| 2201 | s-afsuol2 | u/l | u/l | 1070 | 918 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 4, 9] | AF[,13] AM[,13] | N[12];A[44];H[12] |  |  |  | Serum |  |
-| 2202 | s-afsuol3 | u/l | u/l | 1075 | 923 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[,13] AM[,13] | N[12];A[9] |  |  |  | Serum |  |
-| 2203 | s-albu | g/l | g/l | 617 | 171 | 98% | name+unit+values | 0 | [35, 36.9, 38.5, 39.9, 40.8, 41.9, 43.2, 44.8, 46.8] | AF[39,46] AM[39,46] | N[26];A[312] |  |  |  | Serum |  |
-| 2204 | s-album | g/l | g/l | 30234 | 13147 | 100% | name+unit+values | 0 | [31.1, 34.4, 36.3, 37.7, 38.9, 40, 41.1, 42.3, 44] | AF[31,46.5] AM[31,46.5] MF[31,46.5] | N[13715];A[2052];L[1701];H[307] |  |  |  | Serum |  |
-| 2205 | s-aldol | u/l | u/l | 3521 | 2409 | 85% | name+unit+values | 0.09 | [3, 3.9, 4, 4.9, 5, 6, 6.1, 7, 10] | AF[1.5,7.5] AM[1.5,7.6] | N[752];A[697];H[194] |  | S -Aldolaasi |  | Serum |  |
-| 2206 | s-aldol |  |  | 618 | 526 | 15% | name+values | 76.21 | [2.9, 3.6, 4.1, 4.4, 5.3, 5.7, 6.1, 7.2, 9.7] | AF[,6] AM[,8] | N[22];A[101] | BELOW 57% | S -Aldolaasi |  | Serum |  |
-| 2207 | s-alfa-1 | g/l | g/l | 32809 | 14291 | 100% | name+unit+values | 0 | [2.1, 2.4, 2.6, 2.7, 2.9, 3, 3.2, 3.5, 4.1] | AF[2.1,5] AM[2.1,5] MF[2.1,5] | N[14715];A[1297];L[404];H[629] |  |  |  | Serum |  |
-| 2208 | s-alfa-2 | g/l | g/l | 32747 | 14235 | 100% | name+unit+values | 0 | [5.5, 6, 6.3, 6.7, 7, 7.4, 7.8, 8.4, 9.3] | AF[4.7,10.5] AM[4.7,10.5] MF[4.7,10.5] | N[14567];A[1348];L[381];H[730] |  |  |  | Serum |  |
-| 2209 | s-alfa1 | g/l | g/l | 1779 | 978 | 95% | name+unit+values | 0 | [1.5, 1.6, 1.7, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1,3] AM[1,3] | N[291];A[168] |  |  |  | Serum |  |
-| 2210 | s-alfa2 | g/l | g/l | 1839 | 1023 | 95% | name+unit+values | 0 | [5.7, 6.3, 6.7, 7, 7.3, 7.6, 8.1, 8.6, 9.4] | AF[2,8] AM[2,8] | N[216];A[644] |  |  |  | Serum |  |
-| 2211 | s-alfgale | u/ml | u/ml | 583 | 557 | 68% | name+unit+values | 11.49 | [0, 0, 0, 0, 0, 0, 0.01, 0.01, 0.07] |  | N[249];A[14];H[16] |  |  |  | Serum |  |
-| 2212 | s-amyl | u/l | u/l | 11796 | 10044 | 99% | name+unit+values | 0.03 | [33, 40, 45, 50, 54, 60, 66, 75, 91] | AF[25,120] AM[25,120] MF[25,120] | N[4376];A[160];L[252];H[313] |  | S -Amylaasi |  | Serum |  |
-| 2213 | s-apob/a1 |  | ratio | 2607 | 2051 | 100% | name+unit+values | 0.08 | [0.39, 0.44, 0.5, 0.55, 0.6, 0.65, 0.71, 0.79, 0.92] | AF[,0.6] | H[957] |  |  |  | Serum |  |
-| 2214 | s-apob/a1-suhde |  |  | 841 | 729 | 100% | name+values | 0 | [0.38, 0.43, 0.49, 0.53, 0.58, 0.63, 0.69, 0.77, 0.89] |  | N[180];H[61] |  |  |  | Serum |  |
-| 2215 | s-apob/apoa1-suhde |  | ratio | 23390 | 21072 | 100% | name+unit+values | 0.58 | [0.38, 0.43, 0.48, 0.52, 0.57, 0.61, 0.67, 0.74, 0.84] |  | H[2853] |  |  |  | Serum |  |
-| 2216 | se-amyl | u/l | u/l | 1785 | 667 | 87% | name+unit+values | 0.78 | [8, 15, 24, 42, 80, 197, 551, 1620, 8901] |  | N[23] |  | Se-Amylaasi |  | Secretion |  |
-| 2217 | u-alb-0 |  |  | 992 | 423 | 100% | name | 100 |  |  | A[100] | POS 10%, NEG 90% |  |  | Urine |  |
-| 2218 | u-alb/kre | mg/mmol | mg/mmol | 2590 | 1380 | 50% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.8, 1.2, 2, 4, 8.9, 29.1] | AF[0,3] AM[,3] | N[261];A[906];L[10] |  |  |  | Urine |  |
-| 2219 | u-alb/kre |  |  | 2487 | 1352 | 48% | name | 96.82 |  | AF[,3] AM[,3] | N[131];A[29] | BELOW 78% |  |  | Urine |  |
-| 2220 | u-alb/krea | mg/mmol | mg/mmol | 879 | 488 | 51% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.7, 1.1, 1.9, 2.8, 5.6, 14.8] | AM[0,2.5] | N[16];A[265] |  |  |  | Urine |  |
-| 2221 | u-alb/krea |  |  | 812 | 522 | 47% | name | 100 |  | AF[0,3.5] AM[0,2.5] | N[21] | BELOW 27% |  |  | Urine |  |
-| 2222 | u-albkrea | mg/mmol | mg/mmol | 10666 | 5842 | 41% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.7, 1, 1.3, 1.8, 3, 9.1] | AF[,3.5] AM[,2.5] MF[,3.5] MM[,2.5] | N[89];A[1759];H[349] |  |  |  | Urine |  |
-| 2223 | u-albkrea |  |  | 15520 | 7699 | 59% | name+values | 73.85 | [0.4, 0.7, 1.1, 2, 3.5, 5, 7.9, 14.5, 37.6] | AF[,3.5] AM[,2.5] | N[290];A[1698];H[628] | BELOW 55% |  |  | Urine |  |
-| 2224 | u-alvhu4a |  |  | 760 | 672 | 100% | name | 100 |  |  |  | NEG 74% |  |  | Urine |  |
-| 2225 | u-alvhu5b |  |  | 912 | 833 | 100% | name | 100 |  |  |  | NEG 58% |  |  | Urine |  |
-| 2226 | u-alvhu6a |  |  | 1275 | 1199 | 100% | name | 100 |  |  | N[7] | POS <1%, NEG 45% |  |  | Urine |  |
-| 2227 | u-amyl | u/l | u/l | 2813 | 2261 | 94% | name+unit+values | 0.04 | [40, 61, 85, 111, 143, 184, 245, 330, 543] | AF[17,580] AM[17,580] | N[121];A[105];L[40];H[128];HH[34] |  | U -Amylaasi |  | Urine |  |
+| 2177 | (pikacrp) |  |  | 853 | 521 | 98% | name+values | 54.04 | [13, 17, 22, 26, 31, 38, 47, 64, 88] |  |  | ABOVE <1%, BELOW 51% |  |  |  |  |
+| 2178 | (pikahb) |  |  | 112 | 95 | 91% | name+values | 0.89 | [99, 115, 120, 126, 128, 132, 135, 141, 148] |  |  |  |  |  |  |  |
+| 2179 | b-pikacrp | mg/l | mg/l | 2727 | 1102 | 69% | name+unit+values | 0 | [6, 8, 11, 16, 22, 30, 43, 61, 94] | AF[0,8] AM[0,8] MF[0,8] | N[584];H[2143] |  |  |  | Blood |  |
+| 2180 | b-pikacrp |  |  | 1239 | 737 | 31% | name | 100 |  | AF[0,8] AM[0,8] | N[1207] | BELOW 97% |  |  | Blood |  |
+| 2181 | pika-crp | mg/l | mg/l | 4919 | 2231 | 64% | name+unit+values | 0 | [6, 8, 11, 16, 22, 31, 44, 63, 95] | AF[0,10] AM[0,10] MF[0,10] | N[378];A[145];H[1038] |  |  |  |  |  |
+| 2182 | pika-crp |  |  | 2772 | 1618 | 36% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] | N[610];H[15] | ABOVE 2%, BELOW 95% |  |  |  |  |
+| 2183 | pika-crp-o | mg/l | mg/l | 1103 | 473 | 61% | name+unit+values | 0 | [6, 8, 11, 16, 23, 31, 49, 72, 107] | AF[,8] AM[,8] | H[857] |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2184 | pika-crp-o |  |  | 709 | 466 | 39% | name+values | 86.18 | [5, 8.7, 12, 17, 24, 28, 42, 59, 103] | AF[,8] AM[,8] | N[557];A[23];H[21] | ABOVE 2%, BELOW 84% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2185 | pika-ekg |  |  | 954 | 652 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2186 | pika-ghb-a,pika-ghb-a1c | % | % | 216 | 64 | 100% | name+unit+values | 0 | [5.7, 6, 6.3, 6.6, 6.9, 7.2, 7.7, 8.5, 9.8] | AF[4,6] AM[4,6] | N[46];H[170] |  |  |  |  |  |
+| 2187 | pika-ghb-a,pika-hba1c | mmol/mol | mmol/mol | 216 | 64 | 100% | name+unit+values | 0 | [39, 42, 46, 49, 52, 55, 61, 69, 84] | AF[20,42] AM[20,42] | H[171] |  |  |  |  |  |
+| 2188 | pika-ghb-a1c,pika-ghb-a1c | % | % | 309 | 79 | 100% | name+unit+values | 0 | [5.9, 6.2, 6.4, 6.7, 7, 7.3, 7.7, 8.3, 9.3] | AF[4,6] AM[4,6] | N[41];H[268] |  |  |  |  |  |
+| 2189 | pika-ghb-a1c,pika-hba1c | mmol/mol | mmol/mol | 305 | 79 | 100% | name+unit+values | 0 | [41, 44, 46, 49, 53, 56, 61, 67, 78] | AF[20,42] AM[20,42] | H[264] |  |  |  |  |  |
+| 2190 | pika-gluk | mmol/l | mmol/l | 1899 | 740 | 97% | name+unit+values | 0 | [5.3, 5.8, 6.2, 6.7, 7.3, 8.2, 9.2, 10.8, 13.8] |  | N[26] |  |  |  |  |  |
+| 2191 | pika-hb | g/l | g/l | 1101 | 710 | 88% | name+unit+values | 0 | [99, 112, 119, 126, 130, 134, 139, 144, 152] |  |  |  |  |  |  |  |
+| 2192 | pika-hb |  |  | 150 | 91 | 12% | name+values | 2.67 | [91, 101, 112, 115, 121, 129, 133, 139, 147] |  | A[20] |  |  |  |  |  |
+| 2193 | pika-hba1c | % | % | 125 | 72 | 25% | name+unit+values | 0 | [5.9, 6.2, 6.6, 7.1, 7.5, 7.8, 8.1, 8.5, 9.3] |  |  |  |  |  |  |  |
+| 2194 | pika-hba1c |  |  | 335 | 177 | 67% | name+values | 67.16 | [38, 43, 49, 53, 56, 59, 65, 69, 77] |  |  |  |  |  |  |  |
+| 2195 | pika-inr |  |  | 4491 | 162 | 100% | name+values | 0.38 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.3] | AF[2,3] AM[1.4,3] | N[196];L[23];H[16] |  |  |  |  |  |
+| 2196 | pika-k | mmol/l | mmol/l | 147 | 91 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.8, 3.9, 4, 4.1, 4.3, 4.4, 4.8] |  |  |  |  |  |  |  |
+| 2197 | pika-krea | umol/l | umol/l | 144 | 91 | 100% | name+unit+values | 0 | [49, 61, 67, 76, 85, 93, 111, 128, 183] |  |  |  |  |  |  |  |
+| 2198 | pika-leuk |  |  | 109 | 72 | 100% | name+values | 0 | [4.2, 5.2, 6, 6.6, 7, 8.6, 9.8, 11.6, 14.8] |  |  |  |  |  |  |  |
+| 2199 | pika-na | mmol/l | mmol/l | 145 | 90 | 100% | name+unit+values | 0 | [131, 135, 137, 138, 139, 140, 141, 142, 144] |  |  |  |  |  |  | Native preparation |
+| 2200 | pika-tnt |  |  | 190 | 129 | 100% | name | 84.21 |  | AF[0,0.03] AM[0,0.03] |  | NEG 4%, BELOW 78% |  |  |  |  |
+| 2201 | pika-tropt |  |  | 1014 | 644 | 100% | name | 92.6 |  |  |  | BELOW 88% |  |  |  |  |
+| 2202 | pika-virtsaliuska,u-gluk-o |  |  | 169 | 109 | 100% | name | 100 |  |  |  | POS 4%, NEG 51% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2203 | pika-virtsaliuska,u-hb-o |  |  | 169 | 109 | 100% | name | 68.64 |  |  |  | POS 36%, NEG 25% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2204 | pika-virtsaliuska,u-keto-o |  |  | 169 | 109 | 100% | name | 91.12 |  |  |  | POS 11%, NEG 48% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2205 | pika-virtsaliuska,u-leuk-o |  |  | 167 | 109 | 100% | name | 67.66 |  |  |  | POS 40%, NEG 34% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2206 | pika-virtsaliuska,u-nitr-o |  |  | 167 | 109 | 100% | name | 100 |  |  |  | POS 10%, NEG 48% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2207 | pika-virtsaliuska,u-ph |  |  | 168 | 109 | 100% | name+values | 0 | [5, 5.5, 6, 6, 6, 6.5, 6.5, 7, 7.5] |  |  |  |  |  |  |  |
+| 2208 | pika-virtsaliuska,u-prot-o |  |  | 167 | 109 | 100% | name | 77.84 |  |  |  | POS 29%, NEG 27% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2209 | pika-virtsaliuska,u-suhti-o |  |  | 169 | 109 | 100% | name+values | 1.18 | [1.005, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2210 | pikacrp | mg/l | mg/l | 574 | 198 | 95% | name+unit+values | 0 | [8, 8, 8, 8, 8, 8, 8, 14, 28] | AF[0,9] AM[0,9] | N[480];A[94] |  |  |  |  |  |
+| 2211 | pikagluk |  |  | 503 | 289 | 100% | name+values | 0.2 | [5.1, 5.4, 5.8, 6, 6.4, 6.9, 7.6, 8.4, 10.7] |  |  |  |  |  |  |  |
+| 2212 | pikahb |  |  | 1111 | 621 | 100% | name+values | 0.09 | [111, 119, 124, 128, 133, 137, 141, 147, 154] |  |  |  |  |  |  |  |
+| 2213 | pikainr |  |  | 1043 | 166 | 100% | name+values | 2.01 | [1.5, 1.8, 1.9, 2.1, 2.2, 2.4, 2.7, 2.9, 3.4] | AF[3.5,5.5] | L[21] |  |  |  |  |  |
+| 2214 | pikatnt |  |  | 300 | 236 | 100% | name | 94.67 |  |  |  | BELOW 91% |  |  |  |  |
+| 2215 | pikau-sti,u-eryt-o |  |  | 447 | 329 | 100% | name+values | 1.12 | [0, 0, 0, 0, 0, 1, 1, 2, 3] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2216 | pikau-sti,u-gluk-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2217 | pikau-sti,u-keto-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2218 | pikau-sti,u-leuk-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2219 | pikau-sti,u-nitr-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2220 | pikau-sti,u-ph |  |  | 448 | 330 | 100% | name+values | 1.34 | [5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7, 7] |  |  |  |  |  |  |  |
+| 2221 | pikau-sti,u-prot-o |  |  | 447 | 329 | 100% | name+values | 0.89 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2222 | pikau-stix,u-eryt-o |  |  | 1496 | 948 | 100% | name+values | 0.53 | [0, 0, 0, 0, 1, 1, 1, 2, 3] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2223 | pikau-stix,u-gluk-o |  |  | 1503 | 952 | 100% | name+values | 0.53 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2224 | pikau-stix,u-keto-o |  |  | 1500 | 949 | 100% | name+values | 0.6 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2225 | pikau-stix,u-leuk-o |  |  | 1482 | 940 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2226 | pikau-stix,u-nitr-o |  |  | 1486 | 942 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2227 | pikau-stix,u-ph |  |  | 1494 | 946 | 100% | name+values | 0.74 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  |  |  |
+| 2228 | pikau-stix,u-prot-o |  |  | 1490 | 945 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
 

@@ -1,307 +1,428 @@
 {
   "rows": [
     {
-      "row_id": 3165,
-      "omop_concept_id": "3011166",
-      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid",
-      "reasoning": "Borrelia burgdorferi Ab bcs LongName 'Li-Borrelia, vasta-aineet' and TEST_NAME 'li-borrab' ; [Presence] bcs value_missing_p 100 and test_outcome N[703];A[9] with no quantitative CSF Ab concept in candidates ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "645824",
-          "reason": "Generic [Measurement] concept (in_target FALSE) if li-borrab represents an order or unspecified quantitative/qualitative assay"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "No [Units/volume] in Cerebral spinal fluid candidate exists in the table if quantitative units were omitted in this extract"
-        }
-      ]
-    },
-    {
-      "row_id": 3166,
-      "omop_concept_id": "3012952",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Presence] in Cerebral spinal fluid",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'Li-Borrelia, IgG-vasta-aineet' and TEST_NAME 'li-borrabg' ; [Presence] bcs pos_neg_p shows 50% POS/NEG and no [Units/volume] in CSF candidate is available ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "648561",
-          "reason": "Generic [Measurement] concept (in_target FALSE) given mixed qualitative (NEG 49%) and quantitative cutoff (BELOW 45%, reference_ranges [,3]) reporting"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Reference range [,3] and BELOW 45% suggest quantitative [Units/volume] in CSF, which is absent from the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 3167,
-      "omop_concept_id": "3011050",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'Li-Borrelia, IgM-vasta-aineet' and TEST_NAME 'li-borrabm' ; [Presence] bcs pos_neg_p shows 58% NEG and no [Units/volume] in CSF candidate is available ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "645509",
-          "reason": "Generic [Measurement] concept (in_target FALSE) given mixed qualitative (NEG 58%) and quantitative cutoff (BELOW 37%, reference_ranges [,3]) reporting"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Reference range [,3] and BELOW 37% suggest quantitative [Units/volume] in CSF, which is absent from the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 3168,
-      "omop_concept_id": "3020616",
-      "omop_concept_name": "Bordetella pertussis Ab [Units/volume] in Serum",
-      "reasoning": "Bordetella pertussis Ab bcs LongName 'S -Bordetella pertussis, vasta-aineet' and TEST_NAME 's-bopeab' ; [Units/volume] bcs no qualitative suffix or POS/NEG dominance (pos_neg_p <1%) so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023593",
-          "reason": "Qualitative [Presence] if s-bopeab is reported qualitatively or as a text summary"
-        },
-        {
-          "omop_concept_id": "646044",
-          "reason": "Generic [Measurement] concept (in_target FALSE) if s-bopeab is an order/umbrella code with 100% missing numeric values"
-        }
-      ]
-    },
-    {
-      "row_id": 3169,
-      "omop_concept_id": "3025149",
-      "omop_concept_name": "Bordetella pertussis IgA Ab [Units/volume] in Serum",
-      "reasoning": "Bordetella pertussis IgA Ab bcs LongName 'S -Bordetella pertussis, IgA-vasta-aineet' and TEST_NAME 's-bopeaba' ; [Units/volume] bcs UNIT 'iu/ml', value_deciles [1.3..23], and reference_ranges [,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3075,
+      "omop_concept_id": "3965193",
+      "omop_concept_name": "Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum audouinii DNA bcs maud and nh in -maudnho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -maudnho ; by NAA with probe detection bcs nh in -maudnho",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3170,
-      "omop_concept_id": "3025149",
-      "omop_concept_name": "Bordetella pertussis IgA Ab [Units/volume] in Serum",
-      "reasoning": "Bordetella pertussis IgA Ab bcs LongName 'S -Bordetella pertussis, IgA-vasta-aineet' and TEST_NAME 's-bopeaba' ; [Units/volume] bcs ABOVE+BELOW 57% (>=50%), value_deciles [3..44], and reference_ranges [0,12] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3076,
+      "omop_concept_id": "3964758",
+      "omop_concept_name": "Microsporum canis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum canis DNA bcs mcan and nh in -mcannho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -mcannho ; by NAA with probe detection bcs nh in -mcannho",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3171,
-      "omop_concept_id": "3026048",
-      "omop_concept_name": "Bordetella pertussis IgG Ab [Units/volume] in Serum",
-      "reasoning": "Bordetella pertussis IgG Ab bcs LongName 'S -Bordetella pertussis, IgG-vasta-aineet' and TEST_NAME 's-bopeabg' ; [Units/volume] bcs UNIT 'iu/ml', value_deciles [1.3..91], and reference_ranges [,40] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3172,
-      "omop_concept_id": "3026048",
-      "omop_concept_name": "Bordetella pertussis IgG Ab [Units/volume] in Serum",
-      "reasoning": "Bordetella pertussis IgG Ab bcs LongName 'S -Bordetella pertussis, IgG-vasta-aineet' and TEST_NAME 's-bopeabg' ; [Units/volume] bcs ABOVE+BELOW 79% (>=50%), value_deciles [10..5900], and reference_ranges [0,40] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3173,
-      "omop_concept_id": "3026883",
-      "omop_concept_name": "Bordetella pertussis IgM Ab [Units/volume] in Serum",
-      "reasoning": "Bordetella pertussis IgM Ab bcs LongName 'S -Bordetella pertussis, IgM-vasta-aineet' and TEST_NAME 's-bopeabm' ; [Units/volume] bcs BELOW 62% (>=50%), value_deciles [1..1900], and reference_ranges [,1.1] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3077,
+      "omop_concept_id": "3964758",
+      "omop_concept_name": "Microsporum canis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum canis DNA bcs mican and nh in -micanho ; [Presence] bcs o suffix in -micanho ; in Specimen bcs no specimen prefix in -micanho ; by NAA with probe detection bcs nh in -micanho",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Missing unit with mixed value magnitudes (1..1900) vs reference range [,1.1] suggests heterogeneous arbitrary/index units"
+          "reason": "mican is a non-standard abbreviation for Microsporum canis and lacks pos_neg_p confirmation"
         }
       ]
     },
     {
-      "row_id": 3174,
-      "omop_concept_id": "3025090",
-      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi Ab bcs LongName 'S -Borrelia, vasta-aineet' and TEST_NAME 's-borrab' ; [Units/volume] bcs quantitative reference_ranges [0,2.1] and minimal POS/NEG (<1%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004072",
-          "reason": "Most commonly used [Presence] concept (2.3M records) if s-borrab is reported qualitatively in text"
-        },
-        {
-          "omop_concept_id": "3044883",
-          "reason": "Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum if the total Ab assay specifically measures combined IgG+IgM"
-        },
-        {
-          "omop_concept_id": "646918",
-          "reason": "Generic [Measurement] concept (in_target FALSE) if s-borrab acts as an order/parent code with 99.92% missing values"
-        }
-      ]
-    },
-    {
-      "row_id": 3175,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs UNIT 'au/ml', value_deciles [8.4..140], and reference_ranges [0,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3078,
+      "omop_concept_id": "42870504",
+      "omop_concept_name": "Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma hominis DNA bcs myho and nh in -myhonho ; [Presence] bcs o suffix and POS 11%, NEG 76% in pos_neg_p ; in Specimen bcs no specimen prefix in -myhonho ; by NAA with probe detection bcs nh in -myhonho",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3176,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs UNIT 'responseequivalent/ml', value_deciles [10..39], and reference_ranges [,9] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3177,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs UNIT 'ru/ml', value_deciles [6..118.3], and reference_ranges [,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3178,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs ABOVE+BELOW 51% (>=50%), value_deciles [10..47], and reference_ranges [0,9]/[0,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3079,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs ncov and nh in -ncovnhj ; [Presence] bcs N[148] in test_outcome ; in Specimen bcs no specimen prefix in -ncovnhj ; by NAA with probe detection bcs nh in -ncovnhj",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020518",
-          "reason": "Qualitative [Presence] if the 44% POS/NEG records represent the primary reporting mode in labs without numeric units"
+          "omop_concept_id": "",
+          "reason": "The trailing j suffix in -ncovnhj is non-standard (possibly jatkotutkimus/follow-up) and its exact meaning is unconfirmed"
         }
       ]
     },
     {
-      "row_id": 3179,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs UNIT 'au/ml', value_deciles [3.2..57.2], and reference_ranges [0,18] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3080,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs ncov and nh in -ncovnho ; [Presence] bcs o suffix and POS 4%, NEG 44% in pos_neg_p ; in Specimen bcs no specimen prefix in -ncovnho ; by NAA with probe detection bcs nh in -ncovnho",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3180,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs UNIT 'responseequivalent/ml', value_deciles [10..24], and reference_ranges [,9] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "high",
+      "row_id": 3081,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "nive in -nivenho likely refers to nivel (synovial/joint) rather than an identifiable analyte, and candidates lack both a generic Bacteria DNA in Synovial fluid concept and a Synovial fluid pathogens panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3181,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs UNIT 'ru/ml', value_deciles [3.3..34.8], and reference_ranges [,18] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3182,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs value_deciles [10..31], reference_ranges [0,9], H[423] flags, and POS+NEG 60% (<80%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3082,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs pico (Picornavirus in respiratory PCR) and nh in -piconh0 ; [Presence] bcs 0 (typo for o) and POS 13%, NEG 86% in pos_neg_p ; in Specimen bcs no specimen prefix in -piconh0 ; by NAA with probe detection bcs nh in -piconh0",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3021623",
-          "reason": "Qualitative [Presence] given POS+NEG 60% and 97.95% missing numeric values"
+          "omop_concept_id": "",
+          "reason": "pico denotes Picornavirus, which in clinical respiratory PCR represents Rhinovirus+Enterovirus, though no broader Picornavirus concept exists in candidates"
         }
       ]
     },
     {
-      "row_id": 3183,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME 's-borrelia,iggvasta-aineet' ; [Units/volume] bcs quantitative reference_ranges [0,4], BELOW 40% / ABOVE 3%, and POS+NEG 17% (<80%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020518",
-          "reason": "Qualitative [Presence] if results without units are treated primarily as qualitative"
-        }
-      ]
-    },
-    {
-      "row_id": 3184,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME 's-borrelia,igmvasta-aineet' ; [Units/volume] bcs quantitative reference_ranges [0,18], BELOW 15% / ABOVE 1%, and POS+NEG 39% (<80%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3021623",
-          "reason": "Qualitative [Presence] given 39% POS/NEG and 100% missing numeric values"
-        }
-      ]
-    },
-    {
-      "row_id": 3185,
-      "omop_concept_id": "3025090",
-      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME 's-borrelia,vasta-aineet' ; [Units/volume] bcs no qualitative suffix or POS/NEG evidence so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3083,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs rcom (respiratory combo) and no values/pos_neg_p indicating an order panel ; in Respiratory system specimen bcs r in rcom (no explicit specimen prefix) ; by NAA with probe detection bcs nh in -rcomnho",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3004072",
-          "reason": "Qualitative [Presence] (2.3M records) if reported qualitatively in text"
+          "omop_concept_id": "706162",
+          "reason": "rcom often denotes a respiratory viral combo panel (e.g. Flu/RSV/SARS-CoV-2) and 706162 has 15,350 records"
         },
         {
-          "omop_concept_id": "646918",
-          "reason": "Generic [Measurement] concept (in_target FALSE) if this is an order/parent code"
+          "omop_concept_id": "3029826",
+          "reason": "Alternative Specimen-level respiratory panel if rcom represents a 12-pathogen multiplex panel"
         }
       ]
     },
     {
-      "row_id": 3186,
-      "omop_concept_id": "3031270",
-      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi C6 Ab bcs TEST_NAME 's-borreliaburgdorferi,c6vasta-aineet' ; [Units/volume] bcs no qualitative suffix and POS+NEG 20% (<80%) so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40761025",
-          "reason": "Qualitative [Presence] (21,440 records) given 100% missing numeric values, A[78] flags, and POS 12% / NEG 8%"
-        }
-      ]
+      "row_id": 3084,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rien (ri + en) and nh in -riennho ; [Presence] bcs o suffix and NEG 92% in pos_neg_p ; in Specimen bcs no specimen prefix in -riennho ; by NAA with probe detection bcs nh in -riennho",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 3187,
-      "omop_concept_id": "3004072",
-      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
-      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME 's-borreliaburgdorferi,jatkotutkimus' ; [Presence] bcs 'jatkotutkimus' (confirmatory follow-up test) with 100% missing numeric values and POS 2% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
-      "certainty": "low",
+      "row_id": 3085,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs riev (ri + ev) and nh in -rievnho ; [Presence] bcs o suffix and POS 8%, NEG 90% in pos_neg_p ; in Specimen bcs no specimen prefix in -rievnho ; by NAA with probe detection bcs nh in -rievnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3086,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs rmik (respiraatiomikrobit) in -rmiknho ; in Respiratory system specimen bcs r in rmik (no explicit specimen prefix) ; by NAA with probe detection bcs nh in -rmiknho",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3024784",
-          "reason": "Borrelia burgdorferi Ab [Interpretation] in Serum if the confirmatory test outputs an interpretive summary"
+          "omop_concept_id": "3029826",
+          "reason": "Has Specimen rather than Respiratory system specimen and 40,080 records, though specifies 12a panel"
         },
         {
-          "omop_concept_id": "646918",
-          "reason": "Generic [Measurement] concept (in_target FALSE) if jatkotutkimus is a confirmatory panel/order code"
+          "omop_concept_id": "647875",
+          "reason": "Matches Specimen without panel number, though non-probe and in_target is FALSE"
+        }
+      ]
+    },
+    {
+      "row_id": 3087,
+      "omop_concept_id": "706162",
+      "omop_concept_name": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection",
+      "reasoning": "Respiratory viral pathogens DNA and RNA panel bcs rvir (respiraatiovirukset) in -rvirnho ; Qualitative bcs o suffix ; in Respiratory system specimen bcs r in rvir (no explicit specimen prefix) ; by NAA with probe detection bcs nh in -rvirnho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021212",
+          "reason": "Broader respiratory pathogens panel without Qualitative qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 3088,
+      "omop_concept_id": "3965812",
+      "omop_concept_name": "Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton benhamiae (yellow) DNA bcs tben and nh in -tbennho (yellow clade is the predominant European/Finnish variant) ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -tbennho ; by NAA with probe detection bcs nh in -tbennho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966285",
+          "reason": "Code -tbennho does not distinguish Trichophyton benhamiae (yellow) from Trichophyton benhamiae (Afr.)"
+        }
+      ]
+    },
+    {
+      "row_id": 3089,
+      "omop_concept_id": "3965321",
+      "omop_concept_name": "Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton mentagrophytes DNA bcs tmen and nh in -tmennho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -tmennho ; by NAA with probe detection bcs nh in -tmennho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3090,
+      "omop_concept_id": "3965648",
+      "omop_concept_name": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton tonsurans DNA bcs tton and nh in -ttonnho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -ttonnho ; by NAA with probe detection bcs nh in -ttonnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3091,
+      "omop_concept_id": "3966760",
+      "omop_concept_name": "Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton verrucosum DNA bcs tver and nh in -tvernho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -tvernho ; by NAA with probe detection bcs nh in -tvernho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3092,
+      "omop_concept_id": "3964786",
+      "omop_concept_name": "Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton violaceum DNA bcs tvio and nh in -tvionho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -tvionho ; by NAA with probe detection bcs nh in -tvionho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3093,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "zoon in -zoonnho indicates zoonotic pathogens nucleic acid detection, but the candidate list contains no zoonotic pathogen or zoonotic panel concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3094,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dien and ho (truncated nho) in f-dienho ; [Presence] bcs o suffix and NEG 85% in pos_neg_p ; in Stool bcs f- prefix ; by NAA with probe detection bcs ho (truncated nho) in f-dienho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ho is truncated from nho so nucleic acid method is inferred rather than fully spelled out"
+        }
+      ]
+    },
+    {
+      "row_id": 3095,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dien and nh in f-diennho ; [Presence] bcs o suffix and POS 10%, NEG 82% in pos_neg_p ; in Stool bcs f- prefix ; by NAA with probe detection bcs nh in f-diennho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3096,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs difr (di + fr) and nh in f-difrnho ; [Presence] bcs o suffix and POS 12%, NEG 85% in pos_neg_p ; in Stool bcs f- prefix ; by NAA with probe detection bcs nh in f-difrnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3097,
+      "omop_concept_id": "21493476",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giar and nh in f-giarnho ; [Presence] bcs o suffix and NEG 95% in pos_neg_p ; in Stool bcs f- prefix ; by NAA with non-probe detection bcs nh in f-giarnho and highest record_count (69,620) among matching NAA methods",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020937",
+          "reason": "Probe detection variant if the local GI PCR uses TaqMan probes rather than melt-curve/non-probe detection"
+        },
+        {
+          "omop_concept_id": "1175392",
+          "reason": "Code giar names Giardia without explicitly specifying species lamblia"
+        }
+      ]
+    },
+    {
+      "row_id": 3098,
+      "omop_concept_id": "21492659",
+      "omop_concept_name": "Gastrointestinal pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal pathogens panel bcs mikr (mikrobit) with f- prefix and nearly absent results ; in Stool bcs f- prefix ; by NAA with probe detection bcs nh in f-mikrnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3099,
+      "omop_concept_id": "21493468",
+      "omop_concept_name": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Vibrio cholerae+parahaemolyticus+vulnificus DNA bcs vibr in f-vibrnho (the three clinical GI Vibrio targets) ; [Presence] bcs o suffix and NEG 97% in pos_neg_p ; in Stool bcs f- prefix ; by NAA with non-probe detection bcs nh in f-vibrnho and record_count 69,620",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021202",
+          "reason": "Probe-detection equivalent of the 3-species Vibrio [Presence] test"
+        },
+        {
+          "omop_concept_id": "645848",
+          "reason": "Matches genus-level Vibrio sp in Stool, but is [Identifier] rather than [Presence] and in_target is FALSE"
+        }
+      ]
+    },
+    {
+      "row_id": 3100,
+      "omop_concept_id": "37021229",
+      "omop_concept_name": "Gastrointestinal viral pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal viral pathogens panel bcs vir (virukset) with f- prefix in f-virnho ; in Stool bcs f- prefix ; by NAA with probe detection bcs nh in f-virnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3101,
+      "omop_concept_id": "21493348",
+      "omop_concept_name": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Escherichia coli K1 DNA bcs eck1 and nh in li-eck1nho ; [Presence] bcs o suffix and NEG 95% in pos_neg_p ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nh in li-eck1nho and record_count 8,850",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988643",
+          "reason": "Probe-detection equivalent if local CSF PCR uses probe detection rather than BioFire non-probe NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 3102,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ecol with li- prefix indicates Escherichia coli DNA [Presence] in Cerebral spinal fluid, but candidates only offer Escherichia coli K1 in CSF or Escherichia coli in Synovial fluid",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3103,
+      "omop_concept_id": "1989339",
+      "omop_concept_name": "Meningitis+Encephalitis pathogens panel - Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Meningitis+Encephalitis pathogens panel bcs men (meningitis) in li-mennho and empty values/pos_neg_p ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in li-mennho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493346",
+          "reason": "Non-probe detection equivalent if the CSF panel is a melt-curve assay such as FilmArray ME"
+        }
+      ]
+    },
+    {
+      "row_id": 3104,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs mib (mikrobi/bakteeri) and nh in li-mibnho ; [Presence] bcs o suffix ; in Specimen bcs no CSF-specific Bacteria DNA concept in candidates (li- prefix indicates CSF) ; by NAA with probe detection bcs nh in li-mibnho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989339",
+          "reason": "If mib denotes a general CSF microbial/meningitis panel rather than broad-range bacterial DNA"
         },
         {
           "omop_concept_id": "",
-          "reason": "Candidate list lacks an Immunoblot total Ab concept (Borrelia burgdorferi Ab [Presence] in Serum by Immunoblot) which jatkotutkimus typically represents"
+          "reason": "Candidates lack Bacteria DNA [Presence] in Cerebral spinal fluid and mib abbreviation is ambiguous"
         }
       ]
     },
     {
-      "row_id": 3188,
-      "omop_concept_id": "3025090",
-      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME 's-borreliaburgdorferi,vasta-aineet' ; [Units/volume] bcs no qualitative suffix or POS/NEG evidence so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "row_id": 3105,
+      "omop_concept_id": "1989339",
+      "omop_concept_name": "Meningitis+Encephalitis pathogens panel - Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Meningitis+Encephalitis pathogens panel bcs mikr (mikrobit) in li-mikrnho and empty values/pos_neg_p ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in li-mikrnho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493346",
+          "reason": "Non-probe detection equivalent if the local CSF panel is a non-probe multiplex NAA assay"
+        }
+      ]
+    },
+    {
+      "row_id": 3106,
+      "omop_concept_id": "1989339",
+      "omop_concept_name": "Meningitis+Encephalitis pathogens panel - Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Meningitis+Encephalitis pathogens panel bcs mikrobi in li-mikrobinho and empty values/pos_neg_p ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in li-mikrobinho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493346",
+          "reason": "Non-probe detection equivalent if the local CSF panel is a non-probe multiplex NAA assay"
+        }
+      ]
+    },
+    {
+      "row_id": 3107,
+      "omop_concept_id": "21493351",
+      "omop_concept_name": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Neisseria meningitidis DNA bcs nmen and nh in li-nmennho ; [Presence] bcs o suffix ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nh in li-nmennho and record_count 14,420",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988730",
+          "reason": "Probe-detection equivalent if local CSF PCR uses probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 3108,
+      "omop_concept_id": "42870504",
+      "omop_concept_name": "Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma hominis DNA bcs myho and nh in myhonho ; [Presence] bcs o suffix and NEG 91% in pos_neg_p ; in Specimen bcs no specimen prefix in myhonho ; by NAA with probe detection bcs nh in myhonho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3109,
+      "omop_concept_id": "706162",
+      "omop_concept_name": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection",
+      "reasoning": "Respiratory viral pathogens DNA and RNA panel bcs resvir in resvirnho ; Qualitative bcs o suffix ; in Respiratory system specimen bcs res in resvir (no explicit specimen prefix) ; by NAA with probe detection bcs nh in resvirnho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021212",
+          "reason": "Broader respiratory pathogens panel without Qualitative qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 3110,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rin/ent and nh in rin/entnho ; [Presence] bcs o suffix and NEG 90% in pos_neg_p ; in Specimen bcs no specimen prefix in rin/entnho ; by NAA with probe detection bcs nh in rin/entnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3111,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rinoentero ; [Presence] bcs POS 6%, NEG 94% in pos_neg_p ; in Specimen bcs no specimen prefix in rinoentero ; by NAA with probe detection bcs no non-method candidate and combined Rhino/Entero detection is routinely NAA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "rinoentero omits the -nho suffix so NAA method is inferred rather than stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3112,
+      "omop_concept_id": "3029521",
+      "omop_concept_name": "Vibrio sp DNA [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Vibrio sp DNA bcs vibr and nh in vibrnho ; [Identifier] bcs only Vibrio sp in Specimen concept in candidates (though POS <1%, NEG 99% indicates [Presence]) ; in Specimen bcs no specimen prefix in vibrnho ; by NAA with probe detection bcs nh in vibrnho",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3004072",
-          "reason": "Qualitative [Presence] (2.3M records) if reported qualitatively in text"
+          "omop_concept_id": "21493468",
+          "reason": "Matches [Presence] scale (POS/NEG), though specific to Stool and 3 Vibrio species"
         },
         {
-          "omop_concept_id": "646918",
-          "reason": "Generic [Measurement] concept (in_target FALSE) if this is an order/parent code"
+          "omop_concept_id": "",
+          "reason": "Candidates lack Vibrio sp DNA [Presence] in Specimen"
         }
       ]
     }
   ],
-  "reflection": "All 24 rows in group 68 (*Borrelia burgdorferi* and *Bordetella pertussis* serology) were mapped. Rows with explicit units (`iu/ml`, `au/ml`, `responseequivalent/ml`, `ru/ml`) or clear censored numeric distributions (`s-bopeaba`, `s-bopeabg`, `s-bopeabm`, `s-borrabg`, `s-borrabm`, `s-borrelia,iggvasta-aineet`, `s-borrelia,igmvasta-aineet`) mapped cleanly to serum `[Units/volume]` concepts without adding unstated methods. Several gaps in the candidate list and ambiguities remain: (1) for CSF *Borrelia* IgG and IgM (`3166`, `3167`), `reference_ranges` (`[,3]`) and `BELOW` percentages (45%, 37%) show quantitative reporting alongside `NEG`, yet no `[Units/volume] in Cerebral spinal fluid` candidate was retrieved, forcing fallback to `[Presence]` (`3012952`, `3011050`) with low certainty; (2) `s-borreliaburgdorferi,jatkotutkimus` (`3187`) denotes a confirmatory/follow-up assay (typically immunoblot), which the earlier guess missed (`Borrelia burgdorferi Ab in Serum`), and no total-Ab immunoblot concept was in the candidate pool; (3) umbrella/total antibody codes (`3165`, `3168`, `3174`, `3185`, `3188`) frequently have ~100% missing values in Kanta because they often act as order/panel headers or carry free-text comments."
+  "reflection": "Most of the 38 nucleic acid detection (`-NhO`) codes in group 68 mapped cleanly to LOINC NAA `[Presence]` or multiplex panel concepts (including dermatophyte species, *Dientamoeba fragilis*, *Mycoplasma hominis*, SARS-CoV-2, Rhinovirus+Enterovirus, and GI/CSF/respiratory panels). Three codes could not be mapped (`-nivenho`, `-zoonnho`, and `li-ecolnho`): `-zoonnho` had no zoonotic pathogen concepts retrieved, `-nivenho` (`nivel` = joint) lacked an explicit analyte and had no CSF/synovial broad-range bacterial or synovial panel candidate, and `li-ecolnho` lacked a plain CSF *E. coli* DNA `[Presence]` candidate (only *E. coli* K1 was retrieved). Notable candidate gaps also caused lower certainty on `li-mibnho` (no CSF-specific `Bacteria DNA [Presence]`), `vibrnho` and `f-vibrnho` (no `Vibrio sp DNA [Presence]` in Specimen or Stool, forcing fallback to `[Identifier]` or the 3-species *Vibrio* `[Presence]` concept), and `-tbennho` (only `(yellow)` and `(Afr.)` variants of *T. benhamiae*). Finally, because Finnish `-NhO` codes do not distinguish probe vs. non-probe NAA, both LOINC method variants appear among candidates and tie-breaking via `record_count` frequently favored `non-probe detection` concepts used by BioFire panels."
 }

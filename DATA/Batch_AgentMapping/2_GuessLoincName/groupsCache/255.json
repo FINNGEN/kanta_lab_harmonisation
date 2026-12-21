@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 10987,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 10988,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 10989,
+      "loinc_name_guess": "Glucose [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 10990,
+      "loinc_name_guess": "Glucose [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 10991,
+      "loinc_name_guess": "Glucose [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 10992,
+      "loinc_name_guess": "Glucose [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 10993,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10994,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10995,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10996,
+      "loinc_name_guess": "Lactate [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 10997,
+      "loinc_name_guess": "Lactate [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 10998,
+      "loinc_name_guess": "Lactate [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 10999,
+      "loinc_name_guess": "Lactate [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 11000,
+      "loinc_name_guess": "Lactate [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 11001,
+      "loinc_name_guess": "Lactate [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 11002,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by aPTT confirm"
+    },
+    {
+      "row_id": 11003,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma"
+    },
+    {
+      "row_id": 11004,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11005,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11006,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11007,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by aPTT confirm"
+    },
+    {
+      "row_id": 11008,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by dRVVT confirm"
+    },
+    {
+      "row_id": 11009,
+      "loinc_name_guess": "aPTT.lupus anticoagulant [Ratio] in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 11010,
+      "loinc_name_guess": "aPTT.lupus anticoagulant [Ratio] in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 11011,
+      "loinc_name_guess": "Dilute Russell viper venom time screen/confirm [Ratio] in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 11012,
+      "loinc_name_guess": "Dilute Russell viper venom time screen/confirm [Ratio] in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 11013,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma"
+    },
+    {
+      "row_id": 11014,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma"
+    },
+    {
+      "row_id": 11015,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by aPTT confirm"
+    },
+    {
+      "row_id": 11016,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by aPTT confirm"
+    },
+    {
+      "row_id": 11017,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by dRVVT confirm"
+    },
+    {
+      "row_id": 11018,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by dRVVT confirm"
+    },
+    {
+      "row_id": 11019,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma"
+    }
+  ],
+  "reflection": "This group splits cleanly into two families: blood gas analyzer (verikaasulaite) chemistry and lupus anticoagulant testing. For the blood gas rows, several codes are truncated (`kap`, `ka`, `val`, `va`, `plasm`, `plas`) where the sibling full spellings confirm the specimen, and a few rows lack units/values (4-6% of records) while still carrying molar reference ranges. A minor ambiguity is whether `kalium(verikaasulaite),plasma` and `natrium(verikaasulaite),plasma` should map to `Serum or Plasma` (standard LOINC chemistry) or `Blood` (since blood gas analyzers measure whole blood and report plasma-equivalent values); naming `Serum or Plasma` matches the explicit specimen word in the Finnish code. For the lupus anticoagulant rows, `p-laaptct` and `p-larvvct` (and their long-text equivalents `varmistus`/`varm.`) have `value_missing_p=100` with low `POS`/`NEG` percentages and mostly `N` flags, suggesting text statements or qualitative interpretations in Finnish, whereas `p-luakptt` and `p-luakrvv` carry `ratio` values around 1.0 representing the screen/confirm or patient/normal coagulation ratios; having sample text values for qualitative rows where `pos_neg_p` is low would clarify whether `varmistus` is reported as a `[Presence]` or an `[Interpretation]`/`[Ratio]`."
+}

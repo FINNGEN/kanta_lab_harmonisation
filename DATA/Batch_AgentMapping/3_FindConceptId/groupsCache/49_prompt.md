@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,404 +142,173 @@ Here is group 49.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 10,020 |
-| 3000144 | Amphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 3,980,010 |
-| 3011402 | Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 246,110 |
-| 3007682 | Benzodiazepines [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 22,087,550 |
-| 3003785 | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,311,620 |
-| 3016481 | Chlamydia sp Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 0 |
-| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 394,272,380 |
-| 3005136 | Cladosporium herbarum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 508,870 |
-| 3018060 | Cocaine [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 5,203,540 |
-| 3010375 | cycloSPORINE [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 293,940 |
-| 40762735 | fentaNYL [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 405,930 |
-| 1092199 | Hyaline casts [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 0 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 267,765,170 |
-| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 280,827,340 |
-| 3037511 | Lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 184,384,600 |
-| 3038058 | Lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 5,701,050 |
-| 3003329 | Lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 50,660 |
-| 3028707 | Methadone [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 6,580,830 |
-| 3028432 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 0 |
-| 3021082 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 20,860 |
-| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
-| 3018229 | Myelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 1,870,090 |
-| 3021016 | oxyCODONE [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 3,753,820 |
-| 3013542 | traMADol [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 223,770 |
-| 3023596 | Amphetamines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.972 | 8,191,070 |
-| 3046684 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.968 | 6,540 |
-| 40759848 | Cladosporium cladosporioides IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.964 | 0 |
-| 3042514 | Cladosporium sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.963 | 63,620 |
-| 44786773 | Adalimumab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.962 | 7,420 |
-| 3006832 | Cladosporium herbarum IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 5,000 |
-| 3034662 | Methadone+Metabolite [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.958 | 7,670 |
-| 3014792 | Clue cells [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.957 | 12,060 |
-| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.955 | 1,125,480 |
-| 3042053 | Myelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.955 | 235,110 |
-| 647478 | Clue cells [Presence] in Vaginal fluid by Gram stain | LOINC | FALSE |  | 0.955 | 0 |
-| 3019084 | Cladosporium sphaerospermum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.955 | 13,560 |
-| 3018950 | cycloSPORINE [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.954 | 31,440 |
-| 40761480 | fentaNYL+Norfentanyl [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.953 | 82,920 |
-| 647567 | Cladosporium herbarum IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.952 | 0 |
-| 3010521 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.951 | 102,470 |
-| 46234777 | Amphetamine+Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.950 | 0 |
-| 3035420 | Mycoplasma pneumoniae Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 5,340 |
-| 3016357 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 0 |
-| 40761531 | oxyCODONE+oxyMORphone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.948 | 354,240 |
-| 3042505 | cycloSPORINE [Mass/volume] in Blood --trough | LOINC | TRUE | ug/L | 0.946 | 157,500 |
-| 3038057 | Cladosporium herbarum IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 0 |
-| 42529202 | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.945 | 516,400 |
-| 3022545 | Myelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.945 | 12,600 |
-| 3010612 | cycloSPORINE [Mass/volume] in Serum | LOINC | TRUE |  | 0.944 | 7,920 |
-| 36303365 | Adalimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.944 | 0 |
-| 3024394 | Myelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.943 | 754,790 |
-| 3020219 | cycloSPORINE+Metabolites [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.942 | 8,390 |
-| 3023355 | Cladosporium herbarum IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.942 | 0 |
-| 40761802 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.939 | 0 |
-| 3039869 | Mycoplasma pneumoniae Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.939 | 0 |
-| 3007786 | Chlamydia trachomatis Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.939 | 0 |
-| 3003540 | Lymphocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.939 | 88,370 |
-| 21491449 | Amphetamine [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.938 | 0 |
-| 21492216 | traMADol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.938 | 21,860 |
-| 43533958 | fentaNYL [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.937 | 22,720 |
-| 3016901 | Lambda lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.936 | 0 |
-| 3028841 | Benzodiazepine metabolites [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.933 | 317,090 |
-| 3040003 | cycloSPORINE [Mass/volume] in Blood --post dose | LOINC | TRUE | ug/L | 0.932 | 0 |
-| 3019462 | cycloSPORINE [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.932 | 0 |
-| 3020927 | Lymphocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.931 | 113,720 |
-| 3009272 | traMADol [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.930 | 728,920 |
-| 3045284 | traMADol [Presence] in Urine | LOINC | TRUE |  | 0.930 | 23,580 |
-| 1001641 | Benzodiazepines panel [Presence] - Urine by Screen method | LOINC | TRUE |  | 0.928 | 0 |
-| 21492418 | Benzodiazepines [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.928 | 0 |
-| 46235544 | Chlamydia sp Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.928 | 0 |
-| 36304805 | Adalimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 43055033 | oxyCODONE [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.924 | 1,710 |
-| 3013942 | Lymphocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.924 | 11,050 |
-| 3013480 | cycloSPORINE [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ug/L | 0.924 | 57,870 |
-| 40758926 | cycloSPORINE [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 0.923 | 18,700 |
-| 3042448 | fentaNYL [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.923 | 716,980 |
-| 3045068 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.923 | 4,630 |
-| 3003568 | Cladosporium cladosporioides IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.923 | 0 |
-| 1175868 | Methamphetamine+Methylenedioxymethamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.922 | 0 |
-| 3004176 | fentaNYL [Presence] in Urine | LOINC | TRUE |  | 0.922 | 357,830 |
-| 40764010 | Cladosporium herbarum IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.922 | 0 |
-| 43055031 | Methadone [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.920 | 31,380 |
-| 3033622 | Lymphocytes/Leukocytes in Specimen by Automated count | LOINC | TRUE | % | 0.920 | 353,140 |
-| 3013735 | Carcinoembryonic Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.918 | 88,120 |
-| 3000068 | oxyCODONE [Presence] in Urine | LOINC | TRUE |  | 0.918 | 4,962,540 |
-| 40758279 | BCR-ABL1 e1a2 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.917 | 1,210 |
-| 1469831 | Hyaline casts [#/volume] in Urine sediment by Automated count | LOINC | TRUE | 10*6/L | 0.917 | 0 |
-| 46237011 | cycloSPORINE [Mass/volume] in Blood --1 hour post dose | LOINC | TRUE | ug/L | 0.917 | 0 |
-| 3013319 | Chlamydia sp Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.916 | 0 |
-| 3027665 | Carcinoembryonic Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.915 | 0 |
-| 1001608 | traMADol [Presence] in Meconium by Screen method | LOINC | TRUE |  | 0.915 | 2,330 |
-| 36304052 | Adalimumab Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 0 |
-| 44786767 | traMADol [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.915 | 44,600 |
-| 3017558 | Chlamydophila pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.913 | 1,100 |
-| 43533390 | Methadone [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.913 | 45,780 |
-| 3031317 | BCR-ABL1 b2a2 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.913 | 0 |
-| 3051596 | Benzodiazepines [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.912 | 80,740 |
-| 3035048 | Amphetamines [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.911 | 0 |
-| 3013437 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.910 | 0 |
-| 3032498 | BCR-ABL1 b3a2 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.910 | 1,760 |
-| 3039691 | Amphetamines [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.910 | 24,500 |
-| 44787068 | Myelocytes.neutrophilic/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.910 | 0 |
-| 3033006 | BCR-ABL1 e1a1 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.909 | 0 |
-| 3003017 | Amphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.909 | 159,220 |
-| 3000666 | Metamyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.909 | 2,192,280 |
-| 3011587 | Promyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.907 | 888,630 |
-| 3013444 | Carcinoembryonic Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.907 | 37,600 |
-| 3032259 | Cocaine+Benzoylecgonine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.906 | 317,120 |
-| 3026395 | Mycoplasma pneumoniae Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.906 | 18,210 |
-| 3046317 | Variant lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.905 | 3,660 |
-| 37020636 | Mycoplasma pneumoniae Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.905 | 0 |
-| 36304487 | fentaNYL [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.905 | 48,770 |
-| 3030981 | Hyaline casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.905 | 813,770 |
-| 3028956 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.904 | 74,400 |
-| 3016304 | Abnormal lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.904 | 0 |
-| 3009486 | Mycoplasma pneumoniae Ab [Titer] in Cerebral spinal fluid by Complement fixation | LOINC | TRUE | 1 | 0.904 | 0 |
-| 1091049 | Amphetamine [Presence] in Urine | LOINC | TRUE |  | 0.904 | 0 |
-| 42868622 | Benzodiazepines [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.904 | 53,360 |
-| 3005011 | Chlamydia sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.904 | 0 |
-| 3014814 | Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.904 | 252,300 |
-| 40762766 | Methadone [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.903 | 19,450 |
-| 3005639 | oxyCODONE [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.903 | 817,620 |
-| 3020175 | Myelocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.903 | 0 |
-| 1617227 | Adalimumab [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.903 | 0 |
-| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.903 | 158,057,640 |
-| 36306016 | Hyaline casts [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.903 | 78,630 |
-| 3036480 | Mycoplasma pneumoniae Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.902 | 0 |
-| 21492212 | Methcathinone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.902 | 2,060 |
-| 3047152 | Clue cells [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.901 | 85,900 |
-| 3017310 | Chlamydia sp Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.901 | 0 |
-| 3035732 | Benzodiazepines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.901 | 645,360 |
-| 3004603 | Methylenedioxyamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.900 | 13,250 |
-| 1989156 | Adalimumab and Adalimumab Ab panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.900 | 0 |
-| 42868623 | Benzodiazepines [Presence] in Urine by Screen method >200 ng/mL | LOINC | TRUE |  | 0.899 | 170,000 |
-| 3014028 | Methamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.898 | 155,360 |
-| 3000764 | Benzodiazepines [Presence] in Urine | LOINC | TRUE |  | 0.898 | 3,467,410 |
-| 3027545 | Mycoplasma pneumoniae Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.898 | 0 |
-| 647668 | Carcinoembryonic Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.897 | 0 |
-| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.897 | 0 |
-| 3005730 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation --1st specimen | LOINC | TRUE | 1 | 0.897 | 0 |
-| 3026225 | Cocaine [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.896 | 21,210 |
-| 3002824 | MethylePHEDrine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.895 | 0 |
-| 42868624 | Benzodiazepines [Presence] in Urine by Screen method >300 ng/mL | LOINC | TRUE |  | 0.895 | 223,320 |
-| 3033644 | Dextroamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.895 | 0 |
-| 3027019 | Chlamydia sp Ab [Titer] in Cerebral spinal fluid by Complement fixation | LOINC | TRUE | 1 | 0.893 | 0 |
-| 3021753 | Lymphocytes clefted/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.893 | 0 |
-| 3009804 | Carcinoembryonic Ag [Mass/volume] in Pleural fluid | LOINC | TRUE | ug/L | 0.893 | 33,930 |
-| 3013321 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.892 | 59,550 |
-| 42868627 | Methadone [Presence] in Urine by Screen method >300 ng/mL | LOINC | TRUE |  | 0.892 | 214,870 |
-| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.892 | 8,706,620 |
-| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 2,008,570 |
-| 1175705 | oxyCODONE+oxyMORphone [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.891 | 0 |
-| 3011095 | HYDROcodone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.891 | 24,260 |
-| 3013830 | Methadone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.891 | 770,660 |
-| 3028079 | Lymphocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.890 | 1,809,660 |
-| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,990,990 |
-| 3016879 | Cocaine [Presence] in Urine | LOINC | TRUE |  | 0.889 | 14,571,980 |
-| 3000518 | Abnormal lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.888 | 49,270 |
-| 43533391 | Methadone [Presence] in Urine by Screen method >150 ng/mL | LOINC | TRUE |  | 0.888 | 0 |
-| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.888 | 6,720,790 |
-| 3036180 | Methadone [Presence] in Urine | LOINC | TRUE |  | 0.887 | 9,729,720 |
-| 21492215 | traMADol [Presence] in Blood by Confirmatory method | LOINC | TRUE |  | 0.887 | 2,480 |
-| 3021876 | Lymphocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.887 | 45,070 |
-| 3028895 | Lymphoblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.886 | 1,750 |
-| 3015208 | Opiates [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.886 | 25,430,930 |
-| 3035722 | Cocaine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.885 | 617,240 |
-| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.885 | 412,020 |
-| 1091665 | Lymphocytes [#/volume] in Specimen | LOINC | TRUE | 10*9/L | 0.885 | 0 |
-| 40763806 | fentaNYL [Presence] in Specimen | LOINC | TRUE |  | 0.884 | 27,440 |
-| 3031759 | Lymphoblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.883 | 0 |
-| 3027379 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation --2nd specimen | LOINC | TRUE | 1 | 0.882 | 0 |
-| 3021440 | Promyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.882 | 7,261,480 |
-| 648227 | cycloSPORINE [Moles/volume] in Blood by LC/MS/MS | LOINC | FALSE |  | 0.882 | 0 |
-| 3010648 | Cocaethylene [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.882 | 0 |
-| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.882 | 1,178,870 |
-| 1616377 | Carcinoembryonic Ag [Mass/volume] in Aspirate | LOINC | TRUE | ug/L | 0.881 | 0 |
-| 3053152 | oxyCODONE Free [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.881 | 0 |
-| 46236474 | oxyCODONE+oxyMORphone [Presence] in Serum, Plasma or Blood by Screen method | LOINC | TRUE |  | 0.881 | 50,420 |
-| 44816909 | t(9;22)(q34.1;q11)(ABL1,BCR) e19a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.881 | 1,170 |
-| 3021345 | Myelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.881 | 0 |
-| 3032946 | Lymphoblasts [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3003129 | Base excess in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.880 | 420,320 |
-| 3031729 | Lymphocytes Immunoblastic [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 3042676 | Chlamydia trachomatis Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.879 | 0 |
-| 40763587 | Mycoplasma pneumoniae Ab [Titer] in Serum by Latex agglutination | LOINC | TRUE | 1 | 0.878 | 0 |
-| 3042038 | Carcinoembryonic Ag [Mass/volume] in Peritoneal fluid | LOINC | TRUE | ug/L | 0.878 | 6,280 |
-| 44816906 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.877 | 0 |
-| 44816740 | Lymphocytes/cells in Lymph node by Manual count | LOINC | TRUE | % | 0.877 | 0 |
-| 3021778 | Mycoplasma pneumoniae IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.876 | 1,950 |
-| 3033239 | t(9;22)(q34.1;q11)(ABL1,BCR) e1a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.876 | 19,440 |
-| 3016640 | Chlamydophila psittaci Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.876 | 0 |
-| 3005532 | Lymphocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.875 | 80,160 |
-| 40768812 | fentaNYL+Norfentanyl [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.875 | 44,810 |
-| 1260020 | traMADol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.874 | 0 |
-| 3034974 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2+b3a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.874 | 44,060 |
-| 3034226 | Lambda lymphocytes/Lymphocytes in Blood | LOINC | TRUE | % | 0.874 | 11,540 |
-| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.873 | 34,820 |
-| 3016751 | Abnormal lymphocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.871 | 0 |
-| 3000531 | Carcinoembryonic Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.871 | 0 |
-| 37166968 | Adalimumab mass concentration in serum | SNOMED | TRUE |  | 0.869 | 0 |
-| 3020512 | Cocaine [Presence] in Unknown substance by Screen method | LOINC | TRUE |  | 0.869 | 0 |
-| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.869 | 24,690 |
-| 3008477 | fentaNYL [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.868 | 11,300 |
-| 1616432 | traMADol [Presence] in Cord tissue by Screen method | LOINC | TRUE |  | 0.867 | 2,130 |
-| 3003396 | Base excess in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.866 | 25,185,360 |
-| 43055554 | Base excess.100% oxygenated [Moles/volume] standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.866 | 0 |
-| 3032064 | Lymphocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.865 | 4,660 |
-| 3003810 | PM-SCL extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.865 | 2,040 |
-| 3014798 | Benzoylecgonine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.865 | 5,713,170 |
-| 43055555 | Base excess.100% oxygenated [Moles/volume] standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.865 | 0 |
-| 43055557 | Base excess.100% oxygenated [Moles/volume] standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.864 | 0 |
-| 645740 | traMADol [Measurement] in Urine | LOINC | FALSE |  | 0.864 | 0 |
-| 3042303 | Cocaine [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.864 | 62,700 |
-| 3003606 | Chlamydia sp IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.862 | 0 |
-| 3031368 | Variant lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.862 | 287,160 |
-| 1761806 | Plasma cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.861 | 0 |
-| 3014695 | Myeloblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.860 | 0 |
-| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.860 | 1,470 |
-| 3026613 | Base excess standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.859 | 34,070 |
-| 1989047 | Myeloproliferative neoplasm multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.858 | 0 |
-| 3015233 | Abnormal lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.855 | 5,924,150 |
-| 1988296 | Hyaline-granular casts [#/volume] in Urine sediment by Computer assisted method | LOINC | TRUE | 10*6/L | 0.854 | 0 |
-| 3032091 | Cocaine [Presence] in Hair by Screen method | LOINC | TRUE |  | 0.854 | 0 |
-| 645697 | fentaNYL [Measurement] in Urine | LOINC | FALSE |  | 0.853 | 0 |
-| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.853 | 232,970 |
-| 3007357 | Lymphoma cells/Leukocytes in Blood | LOINC | TRUE | % | 0.852 | 0 |
-| 3021421 | Base excess standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.851 | 142,410 |
-| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.849 | 4,788,950 |
-| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3043722 | Hyaline casts [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.845 | 6,848,910 |
-| 649422 | Adalimumab Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.845 | 0 |
-| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.845 | 78,560 |
-| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.844 | 0 |
-| 37208598 | Cyclosporin mass concentration in whole blood | SNOMED | TRUE |  | 0.843 | 0 |
-| 40759893 | Lymphocytes/Leukocytes in Tissue | LOINC | TRUE | % | 0.841 | 0 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.841 | 534,400 |
-| 3017057 | Lymphocytes+Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.840 | 3,530 |
-| 3026462 | Lymphocytes clefted/Leukocytes in Blood | LOINC | TRUE | % | 0.840 | 0 |
-| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.838 | 350,670 |
-| 1175645 | Adalimumab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.836 | 2,360 |
-| 3041679 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.835 | 0 |
-| 40759840 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.834 | 0 |
-| 3048544 | cycloSPORINE [Mass/volume] in Blood by Immunoassay --trough | LOINC | TRUE | ug/L | 0.834 | 0 |
-| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.834 | 1,267,800 |
-| 1091481 | Hyaline casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.834 | 0 |
-| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.832 | 14,130 |
-| 37174432 | Clue cells in high vaginal swab microscopy qualitative result | SNOMED | TRUE |  | 0.831 | 0 |
-| 3019199 | Base deficit in Capillary blood | LOINC | TRUE | mmol/L | 0.830 | 216,190 |
-| 3017651 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.830 | 8,090 |
-| 1091097 | Acute myeloid Leukemia multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.829 | 0 |
-| 3046561 | Hyaline casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.825 | 1,335,990 |
-| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.825 | 0 |
-| 3023548 | Base deficit in Arterial blood | LOINC | TRUE | mmol/L | 0.825 | 3,191,980 |
-| 1091227 | Hyaline casts [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.823 | 0 |
-| 647683 | Hyaline casts [Measurement] in Urine sediment | LOINC | FALSE |  | 0.822 | 0 |
-| 40757500 | Chloride [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.821 | 6,590 |
-| 3031745 | Lymphocytes Plasmacytoid/Leukocytes in Blood | LOINC | TRUE | % | 0.820 | 20,370 |
-| 3014568 | SCL-70 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.820 | 109,190 |
-| 3013498 | Variant lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.818 | 7,261,480 |
-| 40757578 | FLT3 gene targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.815 | 1,840 |
-| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.814 | 275,340 |
-| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.811 | 114,250 |
-| 3049135 | FLT3 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.809 | 1,200 |
-| 3030537 | Base excess in Capillary blood from Fetus by calculation | LOINC | TRUE | mmol/L | 0.806 | 0 |
-| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 0.806 | 2,510,070 |
-| 1260009 | Histiocytic neoplasm multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.803 | 0 |
-| 3025726 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.801 | 0 |
-| 646665 | PM-SCL extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.798 | 0 |
-| 42529059 | PM-SCL-100 IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.796 | 0 |
-| 43055558 | PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.796 | 0 |
-| 21494286 | MPI gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.796 | 0 |
-| 4030916 | Base excess | SNOMED | TRUE |  | 0.796 | 0 |
-| 3004959 | Base excess in Arterial cord blood by calculation | LOINC | TRUE | mmol/L | 0.794 | 378,200 |
-| 1259853 | Infliximab and Infliximab Ab Panel - Serum or Plasma | LOINC | TRUE |  | 0.793 | 0 |
-| 36660194 | Myeloid neoplasm chromosome analysis in Blood or Marrow by Mate pair sequencing | LOINC | TRUE |  | 0.787 | 0 |
-| 3000049 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.787 | 27,120 |
-| 3044197 | NEB gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.786 | 3,990 |
-| 646344 | Bone marrow failure multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.786 | 0 |
-| 1091715 | MYH9 gene full mutation analysis in Blood by Molecular genetics method | LOINC | TRUE |  | 0.785 | 0 |
-| 3011795 | Coliform bacteria [Presence] in Water | LOINC | TRUE |  | 0.784 | 0 |
-| 3045918 | Clue cells [#/area] in Vaginal fluid by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.784 | 18,510 |
-| 4264419 | Parity | SNOMED | TRUE |  | 0.782 | 0 |
-| 3046567 | Escherichia coli O157:H7 Ag [Presence] in Stool | LOINC | TRUE |  | 0.776 | 0 |
-| 3047320 | Escherichia coli O157 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.776 | 0 |
-| 3038330 | Escherichia coli enteroinvasive [Presence] in Isolate | LOINC | TRUE |  | 0.774 | 6,570 |
-| 3007577 | Escherichia coli [Presence] in Specimen by Culture FDA method | LOINC | TRUE |  | 0.772 | 0 |
-| 44816924 | MPL gene mutations tested for in Bone marrow by Molecular genetics method Nominal | LOINC | TRUE |  | 0.771 | 0 |
-| 3012394 | Escherichia coli verotoxin [Presence] in Specimen | LOINC | TRUE |  | 0.770 | 0 |
-| 1259483 | Plasma cell myeloma multigene analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.768 | 0 |
-| 3965476 | Ustekinumab and Ustekinumab Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.764 | 0 |
-| 21494669 | JAK2 gene exon 12 targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.761 | 18,000 |
-| 3049683 | HLA Ab panel - Serum | LOINC | TRUE |  | 0.757 | 18,220 |
-| 3006574 | Escherichia coli verotoxin 1 [Presence] in Stool | LOINC | TRUE |  | 0.753 | 0 |
-| 37398307 | Sample microscopy - clue cells | SNOMED | TRUE |  | 0.747 | 13,860 |
-| 42529409 | Escherichia coli O157 [Presence] in Stool by Culture | LOINC | TRUE |  | 0.747 | 0 |
-| 3025564 | Escherichia coli verotoxin 2 [Presence] in Stool | LOINC | TRUE |  | 0.745 | 0 |
-| 3011241 | Epithelial cells [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.742 | 3,590 |
-| 3045855 | Escherichia coli O157:H7 [Presence] in Isolate by Organism specific culture | LOINC | TRUE |  | 0.740 | 0 |
-| 1091638 | Risankizumab Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.734 | 0 |
-| 3029735 | Chlamydia sp Ag [Presence] in Vaginal fluid | LOINC | TRUE |  | 0.699 | 0 |
-| 3001496 | Yeast [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.693 | 15,520 |
-| 3047074 | Bacteria [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.693 | 14,770 |
-| 1469676 | Birth plurality Pregnancy | LOINC | TRUE |  | 0.665 | 0 |
-| 4078008 | Number of previous pregnancies | SNOMED | TRUE |  | 0.660 | 0 |
-| 4091279 | Number of lost pregnancies | SNOMED | TRUE |  | 0.644 | 0 |
-| 40760833 | Birth plurality of Pregnancy | LOINC | TRUE |  | 0.638 | 0 |
-| 4077859 | Number of fetuses | SNOMED | TRUE |  | 0.601 | 0 |
-| 4095945 | Number of miscarriages | SNOMED | TRUE |  | 0.592 | 0 |
-| 21492335 | Maternal pregnancy information Narrative | LOINC | TRUE |  | 0.592 | 0 |
-| 4086147 | Number of fetuses started with | SNOMED | TRUE |  | 0.589 | 0 |
-| 36203529 | Number of children under the age of 18 living in mother's household during the pregnancy | LOINC | TRUE |  | 0.558 | 0 |
-| 4090055 | Number of miscarriages or induced terminations of pregnancy | SNOMED | TRUE |  | 0.554 | 0 |
+| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 9,677,810 |
+| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 5,502,240 |
+| 3013290 | Carbon dioxide [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 1.000 | 14,704,950 |
+| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 6,720,790 |
+| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 192,550 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 2,402,890 |
+| 3027315 | Oxygen [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 1.000 | 2,596,140 |
+| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 1.000 | 3,403,090 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
+| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 0.979 | 394,980,000 |
+| 3044331 | Calcium.ionized [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.937 | 2,055,570 |
+| 3048816 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood | LOINC | TRUE | mmol/L | 0.937 | 10,440 |
+| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.931 | 1,125,480 |
+| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.930 | 40,030 |
+| 3036426 | Calcium.ionized [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.927 | 24,992,550 |
+| 3023024 | Carbon dioxide [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.922 | 1,363,370 |
+| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.922 | 544,330 |
+| 3033705 | Calcium.ionized [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.921 | 349,580 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.920 | 35,200 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.919 | 3,040,140 |
+| 3027946 | Carbon dioxide [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.918 | 30,284,470 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.912 | 0 |
+| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.911 | 1,440,160 |
+| 3029431 | Calcium.ionized [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.911 | 0 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
+| 3964702 | Creatinine [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.910 | 0 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
+| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.907 | 102,780 |
+| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.907 | 880,220 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
+| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.906 | 30,240,600 |
+| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.905 | 534,400 |
+| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.904 | 24,831,800 |
+| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 4,788,950 |
+| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 836,870 |
+| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.902 | 4,651,140 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.901 | 0 |
+| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.898 | 682,270 |
+| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.896 | 9,094,230 |
+| 3027480 | Carbon dioxide [Partial pressure] in Body fluid | LOINC | TRUE | mm[Hg] | 0.895 | 1,440 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
+| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.894 | 7,220 |
+| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.894 | 98,080 |
+| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.894 | 6,797,280 |
+| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.894 | 14,910 |
+| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
+| 40762125 | Lactate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.893 | 489,350 |
+| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.893 | 1,900 |
+| 3041671 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood | LOINC | TRUE | mmol/L | 0.892 | 0 |
+| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.892 | 953,280 |
+| 40757498 | Calcium.ionized [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.891 | 0 |
+| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.891 | 78,560 |
+| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.890 | 28,332,170 |
+| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.889 | 350,670 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.888 | 394,272,380 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3021447 | Carbon dioxide [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.885 | 1,584,440 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.885 | 421,865,550 |
+| 3051825 | Creatinine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.884 | 5,017,720 |
+| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
+| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.878 | 1,240,060 |
+| 3024655 | Bicarbonate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.878 | 110,840 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.878 | 410,617,930 |
+| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
+| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 0.877 | 197,850 |
+| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.876 | 17,660 |
+| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 3010251 | Oxygen [Partial pressure] in Body fluid | LOINC | TRUE | mm[Hg] | 0.874 | 0 |
+| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.874 | 3,170,000 |
+| 3016293 | Bicarbonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 32,866,510 |
+| 3002142 | Oxygen [Partial pressure] in Gas | LOINC | TRUE | mm[Hg] | 0.874 | 0 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 1,504,690 |
+| 3027389 | Bicarbonate [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.872 | 0 |
+| 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
+| 3013932 | Carbon dioxide [Partial pressure] in Blood Postductal | LOINC | TRUE |  | 0.870 | 0 |
+| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
+| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.868 | 144,830 |
+| 3018086 | Chloride [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.865 | 28,740 |
+| 3014218 | Bicarbonate [Moles/volume] standard in Arterial blood | LOINC | TRUE | mmol/L | 0.864 | 3,062,860 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.861 | 64,470 |
+| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
+| 42868453 | Bicarbonate [Moles/volume] standard in Plasma | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 3034758 | Carbon dioxide [Partial pressure] in Blood Preductal | LOINC | TRUE |  | 0.859 | 0 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 36305033 | Bicarbonate goal [Moles/volume] Blood | LOINC | TRUE |  | 0.859 | 0 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.858 | 544,310 |
+| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.857 | 3,880,820 |
+| 3011972 | Carbon dioxide [Partial pressure] in Cord blood | LOINC | TRUE | mm[Hg] | 0.855 | 86,160 |
+| 1616989 | Carbon dioxide [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.854 | 0 |
+| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.854 | 0 |
+| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
+| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.852 | 0 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.852 | 232,970 |
+| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
+| 3021513 | Carbon dioxide [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.851 | 278,560 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.846 | 487,640 |
+| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.845 | 34,820 |
+| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
+| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 1,267,800 |
+| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.843 | 34,440 |
+| 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
+| 4048220 | Blood oxygen pressure | SNOMED | TRUE |  | 0.837 | 0 |
+| 3028646 | Oxygen [Partial pressure] in Cord blood | LOINC | TRUE | mm[Hg] | 0.834 | 111,720 |
+| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.834 | 6,710 |
+| 3021002 | Oxygen [Partial pressure] in Inhaled gas | LOINC | TRUE | mm[Hg] | 0.834 | 0 |
+| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.813 | 0 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.806 | 1,537,530 |
+| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.801 | 0 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.799 | 682,320 |
+| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.788 | 3,876,790 |
+| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.779 | 28,990,570 |
+| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.759 | 0 |
+| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 0.754 | 2,714,570 |
+| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.754 | 409,190 |
+| 3030091 | pH of Blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.749 | 2,047,740 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2228 | -lymph | % | % | 1159 | 333 | 100% | name+unit+values | 0 | [0.167, 0.216, 0.245, 0.272, 0.298, 0.322, 0.352, 0.383, 0.424] |  | A[251] |  |  |  |  |  | Lymphocytes/Leukocytes in Blood |
-| 2229 | -myhecp |  |  | 528 | 347 | 100% | name | 100 |  |  | N[100] |  |  |  |  |  |  |
-| 2230 | ab-be | mmol/l | mmol/l | 412646 | 49343 | 98% | name+unit+values | 0 | [-5.1, -2.9, -1.6, -0.6, 0.4, 1.3, 2.4, 3.7, 5.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[135778];A[76456];L[52005];LL[8];H[78847];HH[137] |  | aBE-emäsylimäärä |  | Arterial blood |  | Base excess [Moles/volume] in Arterial blood |
-| 2231 | ab-be |  |  | 6985 | 2241 | 2% | name | 100 |  | AF[-2.5,2.5] AM[-2.5,2.5] | N[49];A[3389] |  | aBE-emäsylimäärä |  | Arterial blood |  | Base excess [Moles/volume] in Arterial blood |
-| 2232 | ab-emäsylimäärä | mmol/l | mmol/l | 19174 | 6270 | 100% | name+unit+values | 0 | [-5.9, -3.3, -1.9, -0.8, 0.3, 1.3, 2.4, 4, 6.6] | AF[-2.5,2.5] AM[-2.5,2.5] | N[3429];A[7360];L[1462];H[1701] |  |  |  | Arterial blood |  | Base excess [Moles/volume] in Arterial blood |
-| 2233 | amp300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Amphetamine [Presence] in Urine by Screen method |
-| 2234 | b-cmlpcr |  |  | 568 | 73 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | BCR-ABL1 fusion transcript in Blood by Molecular genetics method |
-| 2235 | b-cya-mit | ug/l | ug/l | 765 | 163 | 99% | name+unit+values | 0 | [88, 119, 146, 170, 202, 228, 259, 291, 337] |  |  |  |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood |
-| 2236 | b-cya-ms | ug/l | ug/l | 34823 | 1175 | 97% | name+unit+values | 0.01 | [59, 73, 84, 96, 112, 137, 170, 212, 270] |  | N[10400] |  |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry |
-| 2237 | b-cya-ms |  |  | 992 | 545 | 3% | name | 94.66 |  |  | N[336] | BELOW 85% |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry |
-| 2238 | b-lym | % | % | 2560 | 1108 | 51% | name+unit+values | 0 | [16, 20, 23, 26, 29, 32, 36, 40, 46] | AF[20,45] AM[20,45] MF[20,45] | A[807] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood |
-| 2239 | b-lym | e9/l | e9/l | 2469 | 1034 | 49% | name+unit+values | 0 | [0.98, 1.21, 1.42, 1.61, 1.82, 2.05, 2.32, 2.66, 3.24] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[767] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
-| 2240 | b-lymf | % | % | 4435 | 971 | 1% | name+unit+values | 0 | [15.6, 20.1, 23.6, 26.6, 29.1, 32, 35, 38.4, 43] | AF[20,45] AM[20,45] | A[596] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood |
-| 2241 | b-lymf | e9/l | e9/l | 293224 | 54598 | 98% | name+unit+values | 0.1 | [0.87, 1.14, 1.36, 1.56, 1.75, 1.95, 2.2, 2.5, 3] | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[15363];A[56351];L[15855];H[4091] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
-| 2242 | b-lymf |  |  | 2934 | 1772 | 1% | name | 100 |  | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[29];A[58];L[11] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
-| 2243 | b-lymfos | e9/l | e9/l | 25991 | 10225 | 99% | name+unit+values | 0 | [0.92, 1.15, 1.34, 1.51, 1.68, 1.87, 2.09, 2.38, 2.88] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[8139] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
-| 2244 | b-lymfosy | e9/l | e9/l | 7752 | 6035 | 100% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.77, 1.9, 2.1, 2.3, 2.5, 2.9] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | L[965];H[221] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
-| 2245 | b-myelmut |  |  | 510 | 424 | 100% | name | 100 |  |  | N[269] |  |  |  | Blood |  | Myeloid neoplasm mutation analysis in Blood by Molecular genetics method |
-| 2246 | bm-myelmut |  |  | 603 | 517 | 100% | name | 100 |  |  | N[332] |  |  |  | Bone marrow |  | Myeloid neoplasm mutation analysis in Bone marrow by Molecular genetics method |
-| 2247 | bzd300 |  |  | 506 | 22 | 100% | name | 100 |  |  |  | POS 10%, NEG 90% |  |  |  |  | Benzodiazepines [Presence] in Urine by Screen method |
-| 2248 | cb-be | mmol/l | mmol/l | 101016 | 25864 | 99% | name+unit+values | 0 | [-4.8, -2.7, -1.3, -0.3, 0.6, 1.5, 2.6, 4, 6.5] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[3342];A[45865];L[1783];H[2997] |  | cBE-emäsylimäärä |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
-| 2249 | cb-be |  |  | 1262 | 1032 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MF[-2.5,2.5] MM[-2.5,2.5] | N[12];A[74] |  | cBE-emäsylimäärä |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
-| 2250 | cb-emäsylimäärä | mmol/l | mmol/l | 15666 | 6549 | 95% | name+unit+values | 0 | [-5, -2.4, -1, 0, 0.8, 1.6, 2.7, 4.2, 6.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] | N[7482];A[7760];H[152] |  |  |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
-| 2251 | cb-emäsylimäärä |  |  | 749 | 436 | 5% | name+values | 12.82 | [-7.3, -5.4, -3.8, -3, -2.3, -1.7, -1.2, -0.7, -0.2] | AF[-2.5,2.5] AM[-2.5,2.5] | N[91];A[325] |  |  |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
-| 2252 | coc300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cocaine [Presence] in Urine by Screen method |
-| 2253 | e-coli. |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  | Erythrocyte |  | Escherichia coli [Presence] |
-| 2254 | emäsylimäärä,kapillaariveri | mmol/l | mmol/l | 7701 | 2922 | 97% | name+unit+values | 0 | [-6.4, -4, -2.2, -0.9, 0.2, 1.5, 2.9, 4.8, 7.8] | AF[3,3] AM[3,3] MF[-3,3] MM[-3,3] | N[2076];A[1660];L[1106];H[1684] |  |  |  |  |  | Base excess [Moles/volume] in Capillary blood |
-| 2255 | emäsylimäärä,laskimoveri | mmol/l | mmol/l | 5321 | 3216 | 63% | name+unit+values | 0 | [0.5, 1.2, 1.7, 2.3, 2.9, 3.5, 4.2, 5.3, 6.9] | AF[-3,3] AM[-3,3] MM[3,3] | N[121];A[2600];L[21];H[45] |  |  |  |  |  | Base excess [Moles/volume] in Venous blood |
-| 2256 | emäsylimäärä,laskimoveri |  |  | 3118 | 1613 | 37% | name+values | 13.44 | [-8, -5.5, -4.1, -3.2, -2.5, -1.8, -1.2, -0.8, -0.4] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[1130] |  |  |  |  |  | Base excess [Moles/volume] in Venous blood |
-| 2257 | emäsylimäärä,valtimoveri | mmol/l | mmol/l | 1740 | 766 | 74% | name+unit+values | 0 | [-1.9, 0, 0.9, 1.7, 2.4, 3.4, 4.4, 6, 8.2] | AF[3,3] AM[3,3] | N[232];A[854];L[38];H[308] |  |  |  |  |  | Base excess [Moles/volume] in Arterial blood |
-| 2258 | emäsylimäärä,valtimoveri |  |  | 606 | 408 | 26% | name+values | 29.54 | [-10.5, -6.5, -4.6, -3.6, -2.8, -2.2, -1.7, -1.1, -0.6] | AF[-3,3] AM[-3,3] | A[194] |  |  |  |  |  | Base excess [Moles/volume] in Arterial blood |
-| 2259 | fl-clue |  |  | 556 | 301 | 100% | name | 100 |  |  | A[26] | POS 25%, NEG 40% |  |  | Vaginal discharge |  | Clue cells [Presence] in Vaginal fluid |
-| 2260 | fyl10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Fentanyl [Presence] in Urine by Screen method |
-| 2261 | l-lymf | % | % | 312096 | 57895 | 99% | name+unit+values | 0.09 | [12, 18, 21, 25, 28, 31, 34, 38, 44] | AF[23,53] AM[23,53] MF[25,45] MM[25,45] | N[18595];A[83799];L[21243];H[2247] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
-| 2262 | l-lymf | e9/l | e9/l | 2327 | 847 | 1% | name+unit+values | 0 | [1.05, 1.39, 1.62, 1.82, 2.03, 2.23, 2.46, 2.77, 3.31] | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[94];A[513] |  |  |  | Leukocyte |  | Lymphocytes [#/volume] in Blood |
-| 2263 | l-lymf |  |  | 2024 | 1462 | 1% | name | 100 |  | AF[23,53] AM[23,53] MF[25,45] | N[72];A[57];L[6] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
-| 2264 | l-lymf(a) | % | % | 681212 | 85653 | 99% | name+unit+values | 0 | [12, 17, 21, 24, 27, 30, 34, 38, 44] | AF[20,45] AM[20,45] MF[13,48] MM[13,48] | N[206402];A[96570];L[107655];H[31236] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood by Automated count |
-| 2265 | l-lymf(a) |  |  | 3488 | 1313 | 1% | name | 100 |  | AF[20,45] AM[20,45] MM[13,48] | N[1062];A[44];L[11] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood by Automated count |
-| 2266 | l-lymf-m | % | % | 6722 | 2040 | 90% | name+unit+values | 0 | [8, 13, 20, 27, 34, 40, 47, 56, 69] | AF[18,52] AM[18,52] | N[15];A[3337] |  |  |  | Leukocyte | Supine (lying down) | Lymphocytes/100 leukocytes in Blood by Manual count |
-| 2267 | l-lymf-m |  |  | 767 | 353 | 10% | name+values | 47.98 | [12, 21, 31, 42, 51, 61.5, 70, 75, 84] | AF[18,52] AM[18,52] | N[46];A[481] |  |  |  | Leukocyte | Supine (lying down) | Lymphocytes/100 leukocytes in Blood by Manual count |
-| 2268 | l-lymfos | % | % | 105186 | 22513 | 100% | name+unit+values | 0 | [13, 18, 21, 24, 27, 30, 33, 36, 42] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | A[32488] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
-| 2269 | l-myel | % | % | 15503 | 4964 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[,0] | N[288];A[6710];H[702] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
-| 2270 | l-myel |  |  | 516 | 292 | 3% | name | 100 |  |  | N[460] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
-| 2271 | l-myel-m | % | % | 2822 | 1038 | 80% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 2, 3, 5] | AF[,0] AM[,0] MF[,0] | N[20];A[1689] |  |  |  | Leukocyte | Supine (lying down) | Myelocytes/100 leukocytes in Blood by Manual count |
-| 2272 | l-myel-m |  |  | 720 | 328 | 20% | name+values | 49.03 | [0, 0, 0, 0, 0, 0, 0, 0, 2] | AF[,0] AM[,0] MF[,0] | N[75];A[200] |  |  |  | Leukocyte | Supine (lying down) | Myelocytes/100 leukocytes in Blood by Manual count |
-| 2273 | l-myelos | % | % | 23040 | 6213 | 13% | name+unit+values | 1.3 | [0, 0, 0, 0, 0, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[164];A[8829];H[1655] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
-| 2274 | l-myelos |  |  | 149001 | 33828 | 87% | name+values | 99.64 | [0, 0, 0, 0, 0, 0, 1, 1, 2] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2274];A[82];H[128] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
-| 2275 | lym | % | % | 687 | 115 | 50% | name+unit+values | 0 | [18.9, 22.4, 27.2, 29.8, 32.6, 36.2, 39.7, 43.8, 48.2] |  | A[93] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
-| 2276 | lym | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.4, 2.9, 3.2, 3.7] |  |  |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
-| 2277 | lymf | % | % | 60722 | 17633 | 74% | name+unit+values | 0 | [13, 18, 22, 25, 28, 31, 34, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | N[7642];A[17179];L[1907];H[642] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
-| 2278 | lymf | e9/l | e9/l | 20585 | 8761 | 25% | name+unit+values | 0 | [0.99, 1.22, 1.42, 1.6, 1.79, 1.98, 2.21, 2.5, 3] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | N[173];A[5839];L[13] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
-| 2279 | lymfo | % | % | 7686 | 5975 | 100% | name+unit+values | 0 | [17, 21, 25, 27, 30, 33, 35, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | L[1178];H[456] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
-| 2280 | lymfos | % | % | 18429 | 13252 | 99% | name+unit+values | 0 | [21, 24.8, 27.6, 29.9, 32.1, 34.3, 36.6, 39.5, 43.6] | AF[20,45] AM[20,45] MF[20,45] | L[1475];H[1414] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
-| 2281 | lymph | % | % | 7960 | 1526 | 64% | name+unit+values | 0 | [16.5, 21.7, 25, 28, 30.7, 33, 36, 39.5, 44.4] | AF[20,45] AM[20,45] MF[20,45] | A[2008] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
-| 2282 | lymph | e9/l | e9/l | 4350 | 591 | 35% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1.2,3.5] AM[1.2,3.5] | A[758] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
-| 2283 | met300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Methamphetamine [Presence] in Urine by Screen method |
-| 2284 | mtd300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Methadone [Presence] in Urine by Screen method |
-| 2285 | myel | % | % | 5977 | 2105 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 3] | AF[,0] AM[,0] MF[,0] | N[39];A[2101] |  |  |  |  |  | Myelocytes/100 leukocytes in Blood |
-| 2286 | oxy100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Oxycodone [Presence] in Urine by Screen method |
-| 2287 | p-cl: | mmol/l | mmol/l | 616 | 280 | 100% | name+unit+values | 0 | [99, 102, 104, 105, 106, 107, 108, 109, 111] |  | A[100] |  |  |  | Plasma |  | Chloride [Moles/volume] in Serum or Plasma |
-| 2288 | p-nkäs10 |  |  | 804 | 490 | 100% | name | 100 |  |  | N[205] |  |  |  | Plasma |  |  |
-| 2289 | raskauksienmäärä,g |  |  | 8015 | 4395 | 100% | name+values | 0.05 | [1, 1, 1, 2, 2, 2, 3, 3, 4] |  |  |  |  |  |  |  | [#] Pregnancies |
-| 2290 | s-adalimu | mg/l | mg/l | 2062 | 983 | 88% | name+unit+values | 0 | [3.5, 5.36, 6.88, 8.1, 9.3, 10.64, 12.08, 14, 16.96] |  | N[474];A[316] |  |  |  | Serum |  | Adalimumab [Mass/volume] in Serum or Plasma |
-| 2291 | s-adalipa |  |  | 1304 | 760 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Adalimumab and Adalimumab Ab panel - Serum |
-| 2292 | s-ceaver | ug/l | ug/l | 790 | 743 | 98% | name+unit+values | 0 | [1.3, 1.5, 1.8, 2.2, 2.5, 3.1, 4.1, 6.2, 17.9] | AF[,5] AM[,5] | N[21];A[182];H[8] |  |  |  | Serum |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 2293 | s-chlacf |  |  | 1093 | 943 | 98% | name | 100 |  |  | N[30] | BELOW 74% |  |  | Serum |  | Chlamydia sp Ab [Titer] in Serum by Complement fixation |
-| 2294 | s-cladhee | u/ml | u/ml | 2272 | 2170 | 54% | name+unit+values | 6.03 | [0, 0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.07, 0.35] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[335];A[153];H[44] |  |  |  | Serum |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
-| 2295 | s-cladhee |  |  | 1943 | 1822 | 46% | name+values | 91.04 | [0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.06, 0.14, 0.55] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[206];A[9];H[12] | BELOW 64% |  |  | Serum |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
-| 2296 | s-kid10 |  |  | 729 | 413 | 100% | name | 100 |  |  | N[8] |  |  |  | Serum |  |  |
-| 2297 | s-liv2x10 |  |  | 1269 | 580 | 100% | name | 100 |  |  | N[20] |  |  |  | Serum |  |  |
-| 2298 | s-mypabm-o |  |  | 1355 | 1272 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) | Mycoplasma pneumoniae IgM Ab [Presence] in Serum |
-| 2299 | s-myplcf |  |  | 978 | 845 | 90% | name | 100 |  |  | N[36] | BELOW 98% |  |  | Serum |  | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation |
-| 2300 | s-pm100-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | NEG 97% |  |  | Serum | Qualitative test (also semi-quantitative) | PM-Scl 100kD Ab [Presence] in Serum |
-| 2301 | sy-lymf | % | % | 525 | 353 | 50% | name+unit+values | 2.48 | [4, 6, 8, 10, 16, 22, 30, 53, 81] |  |  |  |  |  | Synovial fluid |  | Lymphocytes/100 leukocytes in Synovial fluid |
-| 2302 | sy-lymf |  |  | 521 | 439 | 50% | name+values | 77.35 | [4, 7, 10, 13, 17, 24, 34, 60, 76] |  |  |  |  |  | Synovial fluid |  | Lymphocytes/100 leukocytes in Synovial fluid |
-| 2303 | synnytystenmäärä,p |  |  | 6910 | 4104 | 100% | name+values | 0.06 | [0, 0, 0, 0, 1, 1, 1, 1, 2] |  |  |  |  |  |  |  | [#] Parity |
-| 2304 | tml100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  | Tramadol [Presence] in Urine by Screen method |
-| 2305 | u-hyalie | e6/l | e6/l | 15275 | 4893 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,1] AM[,1] MF[,1] | N[828];A[1403] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
-| 2306 | u-hyalier | e6/l | e6/l | 11470 | 4233 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.1, 0.3, 0.6] | AF[,1] AM[,1] | N[1124];A[1014] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
-| 2307 | u-hyalier |  |  | 816 | 595 | 7% | name+values | 30.88 | [0, 0, 0, 0, 0, 0, 0, 0, 0.3] | AF[,1] AM[,1] | N[487];A[65] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
-| 2308 | vb-be | mmol/l | mmol/l | 181353 | 41795 | 99% | name+unit+values | 0 | [-5.1, -2.9, -1.5, -0.4, 0.5, 1.4, 2.3, 3.4, 5.2] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[33676];A[48058];L[16113];LL[58];H[24022];HH[153] |  | vBE-emäsylimäärä |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
-| 2309 | vb-be |  |  | 1969 | 1417 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] | N[123];A[292] |  | vBE-emäsylimäärä |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
-| 2310 | vb-emäsylimäärä | mmol/l | mmol/l | 23825 | 8817 | 99% | name+unit+values | 0 | [-4.8, -2.3, -0.8, 0.3, 1.2, 2.1, 3, 4.1, 6] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] MM[-2.5,2.5] | N[5911];A[8611];L[1169];H[2404] |  |  |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
+| 2229 | oma-ca++(kalsiumioni)epoc | 1 | 1 | 395 | 282 | 79% | name+unit+values | 0 | [1.14, 1.18, 1.2, 1.22, 1.24, 1.25, 1.28, 1.3, 1.33] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
+| 2230 | oma-ca++(kalsiumioni)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [1.13, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.29, 1.32] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
+| 2231 | oma-ca++epoc |  |  | 165 | 124 | 100% | name+values | 6.06 | [1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.31] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
+| 2232 | oma-chco3-(karbonaatti)epoc | 1 | 1 | 348 | 252 | 79% | name+unit+values | 0 | [21.4, 23.3, 24.6, 25.5, 26.5, 27.4, 28.3, 29.5, 31.8] |  |  |  |  |  |  |  | Bicarbonate [Moles/volume] in Blood |
+| 2233 | oma-chco3-epoc |  |  | 154 | 118 | 100% | name+values | 18.18 | [21.2, 23.1, 23.9, 24.9, 25.6, 26.7, 27.3, 28, 29.6] |  |  |  |  |  |  |  | Bicarbonate [Moles/volume] in Blood |
+| 2234 | oma-chgb(hemoglobiini)epoc | 1 | 1 | 373 | 269 | 78% | name+unit+values | 0 | [112, 121, 129, 135, 139, 145, 149, 155, 167] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2235 | oma-chgb(hemoglobiini)epoc |  |  | 104 | 82 | 22% | name+values | 1.92 | [104, 116, 129, 135, 140, 146, 149, 157, 165] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2236 | oma-chgbepoc |  |  | 161 | 121 | 100% | name+values | 7.45 | [118, 126, 134, 140, 142, 147, 150, 156, 164] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2237 | oma-cl-(kloridi)epoc | 1 | 1 | 380 | 272 | 79% | name+unit+values | 0 | [95, 99, 101, 103, 104, 105, 106, 107, 108] |  |  |  |  |  |  |  | Chloride [Moles/volume] in Blood |
+| 2238 | oma-cl-(kloridi)epoc |  |  | 104 | 81 | 21% | name+values | 0 | [94, 98, 100, 103, 104, 105, 106, 107, 108] |  |  |  |  |  |  |  | Chloride [Moles/volume] in Blood |
+| 2239 | oma-cl-epoc |  |  | 161 | 121 | 100% | name+values | 7.45 | [96, 99, 101, 103, 104, 105, 106, 107, 109] |  |  |  |  |  |  |  | Chloride [Moles/volume] in Blood |
+| 2240 | oma-glu(glukoosi)epoc | 1 | 1 | 390 | 279 | 79% | name+unit+values | 0 | [5, 5.3, 5.5, 5.8, 6.2, 6.6, 7.2, 8.1, 10.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
+| 2241 | oma-glu(glukoosi)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [4.8, 5.4, 5.7, 6, 6.4, 6.7, 7.2, 9, 12] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
+| 2242 | oma-gluepoc |  |  | 163 | 122 | 100% | name+values | 5.52 | [4.9, 5.2, 5.5, 5.7, 6.1, 6.5, 6.9, 7.7, 8.9] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
+| 2243 | oma-hct(hematokriitti)epoc | 1 | 1 | 376 | 272 | 79% | name+unit+values | 0 | [33, 36, 38, 40, 41, 43, 44, 46, 49] |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] in Blood |
+| 2244 | oma-hct(hematokriitti)epoc |  |  | 102 | 80 | 21% | name+values | 0 | [31, 34, 38, 40, 41, 43, 44, 46, 50] |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] in Blood |
+| 2245 | oma-hctepoc |  |  | 161 | 121 | 100% | name+values | 8.07 | [35, 38, 39, 41, 42, 43, 44, 46, 48] |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] in Blood |
+| 2246 | oma-k+(kalium)epoc | 1 | 1 | 396 | 283 | 79% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.6] |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
+| 2247 | oma-k+(kalium)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [3.2, 3.5, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.6] |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
+| 2248 | oma-k+epoc |  |  | 166 | 124 | 100% | name+values | 6.02 | [3.4, 3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.5] |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
+| 2249 | oma-kreaepoc | 1 | 1 | 372 | 269 | 58% | name+unit+values | 0 | [55, 62, 68, 73, 79, 86, 100, 114, 138] |  |  |  |  |  |  |  | Creatinine [Moles/volume] in Blood |
+| 2250 | oma-kreaepoc |  |  | 271 | 187 | 42% | name+values | 8.86 | [42, 51, 58, 64, 73, 79, 90, 102, 139] |  |  | BELOW 4% |  |  |  |  | Creatinine [Moles/volume] in Blood |
+| 2251 | oma-lac(laktaatti)epoc | 1 | 1 | 388 | 277 | 79% | name+unit+values | 0 | [0.77, 0.98, 1.12, 1.23, 1.36, 1.52, 1.82, 2.12, 2.7] |  |  |  |  |  |  |  | Lactate [Moles/volume] in Blood |
+| 2252 | oma-lac(laktaatti)epoc |  |  | 104 | 81 | 21% | name+values | 0 | [0.81, 0.94, 1.06, 1.27, 1.42, 1.63, 1.91, 2.36, 3.04] |  |  |  |  |  |  |  | Lactate [Moles/volume] in Blood |
+| 2253 | oma-lacepoc |  |  | 160 | 119 | 100% | name+values | 6.88 | [0.67, 0.79, 0.91, 1.08, 1.28, 1.4, 1.73, 2.12, 3] |  |  |  |  |  |  |  | Lactate [Moles/volume] in Blood |
+| 2254 | oma-na+(natrium)epoc | 1 | 1 | 400 | 284 | 79% | name+unit+values | 0 | [131, 135, 137, 139, 140, 141, 142, 143, 145] |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
+| 2255 | oma-na+(natrium)epoc |  |  | 106 | 83 | 21% | name+values | 0 | [129, 135, 137, 139, 140, 141, 142, 143, 143] |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
+| 2256 | oma-na+epoc |  |  | 166 | 124 | 100% | name+values | 5.42 | [133, 135, 137, 138, 140, 140, 141, 142, 144] |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
+| 2257 | oma-pco2(hiilidioksidiosapaine)epoc | 1 | 1 | 403 | 285 | 79% | name+unit+values | 0 | [4.54, 4.96, 5.23, 5.5, 5.77, 6.04, 6.33, 6.65, 7.15] |  |  |  |  |  |  |  | Carbon dioxide [Partial pressure] in Blood |
+| 2258 | oma-pco2(hiilidioksidiosapaine)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [4.55, 4.85, 5.19, 5.41, 5.55, 5.88, 6.15, 6.68, 7.05] |  |  |  |  |  |  |  | Carbon dioxide [Partial pressure] in Blood |
+| 2259 | oma-pco2epoc |  |  | 163 | 121 | 100% | name+values | 6.13 | [4.41, 4.82, 5.07, 5.29, 5.48, 5.73, 6.09, 6.32, 6.75] |  |  |  |  |  |  |  | Carbon dioxide [Partial pressure] in Blood |
+| 2260 | oma-phepoc | 1 | 1 | 402 | 284 | 60% | name+unit+values | 0 | [7.331, 7.352, 7.367, 7.377, 7.386, 7.399, 7.41, 7.43, 7.462] |  |  |  |  |  |  |  | pH of Blood |
+| 2261 | oma-phepoc |  |  | 268 | 183 | 40% | name+values | 4.1 | [7.346, 7.362, 7.375, 7.385, 7.394, 7.407, 7.415, 7.429, 7.452] |  |  |  |  |  |  |  | pH of Blood |
+| 2262 | oma-po2(happiosapaine)epoc | 1 | 1 | 399 | 282 | 79% | name+unit+values | 0 | [2.34, 2.86, 3.27, 3.58, 4.09, 4.56, 5.03, 5.7, 6.58] |  |  |  |  |  |  |  | Oxygen [Partial pressure] in Blood |
+| 2263 | oma-po2(happiosapaine)epoc |  |  | 105 | 82 | 21% | name+values | 0.95 | [2.54, 2.77, 3.33, 3.75, 4.03, 4.64, 5.05, 5.63, 6.27] |  |  |  |  |  |  |  | Oxygen [Partial pressure] in Blood |
+| 2264 | oma-po2epoc |  |  | 163 | 121 | 100% | name+values | 6.13 | [2.35, 2.92, 3.14, 3.56, 4.43, 4.85, 5.79, 6.29, 6.98] |  |  |  |  |  |  |  | Oxygen [Partial pressure] in Blood |
 

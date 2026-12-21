@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,64 +158,32 @@ Here is group 66 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3057 | -bocavirus,nukleenihappo |  |  | 1143 | 837 | 100% | name | 100 |  |  | N[14] | NEG 99% |  |  |  |  |
-| 3058 | -bopenho |  |  | 13165 | 9384 | 100% | name | 100 |  |  | N[194];A[36] | POS <1%, NEG 80% | -Bordetella pertussis, nukleiinihappo (kval) |  |  |  |
-| 3059 | -bordetellaparapertussis,nukleiinihappo |  |  | 785 | 596 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 3060 | -hepynho |  |  | 2762 | 2537 | 100% | name | 100 |  |  | N[1262];A[114] | POS <1%, NEG 8% | -Helicobacter pylori, nukleiinihappo (kval) |  |  |  |
-| 3061 | -koronavirus229e,nukleiinihappo |  |  | 812 | 614 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 3062 | -koronavirushku1,nukleiinihappo |  |  | 921 | 737 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 3063 | -koronavirusnl63,nukleiinihappo |  |  | 812 | 614 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 3064 | -koronavirusoc43,nukleiinihappo |  |  | 812 | 614 | 100% | name | 100 |  |  | A[14] | NEG 98% |  |  |  |  |
-| 3065 | -mycoplasmapneumoniae,nukleiinihappo(kval) |  |  | 519 | 444 | 100% | name | 100 |  |  | N[9];A[12] | POS 2%, NEG 95% |  |  |  |  |
-| 3066 | -mygenho |  |  | 1878 | 1533 | 100% | name | 100 |  |  | N[363];A[59] | POS 6%, NEG 87% | -Mycoplasma genitalium, nukleiinihappo (kval) |  |  |  |
-| 3067 | -mypnnho |  |  | 16479 | 11451 | 100% | name | 100 |  |  | N[855];A[142] | POS 2%, NEG 89% | -Mycoplasma pneumoniae, nukleiinihappo (kval) |  |  |  |
-| 3068 | -pnjinho |  |  | 4510 | 2719 | 100% | name | 100 |  |  | N[783];A[370] | POS 6%, NEG 22% | -Pneumocystis jirovecii, nukleiinihappo (kval) |  |  |  |
-| 3069 | -rino/enterovirus,nukleiinihappo |  |  | 919 | 735 | 100% | name | 100 |  |  | A[53] | NEG 94% |  |  |  |  |
-| 3070 | -stpnnho |  |  | 3971 | 2737 | 100% | name | 100 |  |  | N[25] | POS 4%, NEG 67% |  |  |  |  |
-| 3071 | -strbnho |  |  | 667 | 598 | 100% | name | 100 |  |  |  | POS 22%, NEG 78% |  |  |  |  |
-| 3072 | -tbnho |  |  | 14239 | 9290 | 100% | name | 100 |  |  | N[2571];A[58] | POS <1%, NEG 56% | -Mycobacterium tuberculosis, nukleiinihappo (kval) |  |  |  |
-| 3073 | -ururnho |  |  | 602 | 478 | 100% | name | 100 |  |  | N[52];A[32] | POS 11%, NEG 74% | -Ureaplasma urealyticum, nukleiinihappo (kval) |  |  |  |
-| 3074 | blastocystishominis,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[241];A[63] | POS 11%, NEG 78% |  |  |  |  |
-| 3075 | bopenho |  |  | 608 | 495 | 100% | name | 100 |  |  |  |  |  | -Bordetella pertussis, nukleiinihappo (kval) |  |  |
-| 3076 | bordetellaparapertussis,nukleiinihappo(kval) |  |  | 549 | 462 | 100% | name | 100 |  |  | N[42] | NEG 98% |  |  |  |  |
-| 3077 | bordetellaparapertussis,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3078 | bordetellaparapertussisnukle |  |  | 652 | 519 | 100% | name | 100 |  |  |  | NEG 74% |  |  |  |  |
-| 3079 | bordetellaparapertussisnukleiinihappo(kval) |  |  | 617 | 481 | 100% | name | 100 |  |  |  | NEG 35% |  |  |  |  |
-| 3080 | bordetellapertussis,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3081 | campnho |  |  | 8483 | 5994 | 100% | name | 100 |  |  | N[233];A[104] | POS 4%, NEG 96% |  | Campylobacter, nukleiinihappo (kval) |  |  |
-| 3082 | covid-19,nukleiinihappo |  |  | 2865 | 2181 | 100% | name | 100 |  |  |  | POS 8%, NEG 81% |  |  |  |  |
-| 3083 | cryptosporidiumspp.nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[299] | NEG 98% |  |  |  |  |
-| 3084 | cyclosporacayetanensis,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[304] |  |  |  |  |  |
-| 3085 | dientamoebafragilis,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[264];A[40] | POS 7%, NEG 85% |  |  |  |  |
-| 3086 | ehecnho |  |  | 8367 | 5896 | 100% | name | 100 |  |  | N[202];A[36] | POS <1%, NEG 99% |  | Escherichia coli, enterohemorrhaginen, nukleiinihappo (kval) |  |  |
-| 3087 | entamoebahistolytica,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[304] |  |  |  |  |  |
-| 3088 | etecnho |  |  | 8400 | 5927 | 100% | name | 100 |  |  | N[243];A[15] | POS <1%, NEG 99% |  | Escherichia coli, enterotoksigeeninen, nukleiinihappo (kval) |  |  |
-| 3089 | f-campnho |  |  | 4121 | 3237 | 100% | name | 100 |  |  | N[138];A[63] | POS 3%, NEG 95% | F -Campylobacter, nukleiinihappo (kval) |  | Feces |  |
-| 3090 | f-clostridioidesdifficile,nukleiinihappo(kval) |  |  | 868 | 649 | 100% | name | 100 |  |  | A[121] | POS 3%, NEG 85% |  |  | Feces |  |
-| 3091 | f-cryptosporidiumspp.,nukleiinihappo(kval) |  |  | 1042 | 742 | 100% | name | 100 |  |  | N[23];A[14] | POS 1%, NEG 97% |  |  | Feces |  |
-| 3092 | f-cyclosporacayetanensis,nukleiinihappo(kval) |  |  | 1187 | 852 | 100% | name | 100 |  |  | N[45] | NEG 98% |  |  | Feces |  |
-| 3093 | f-ehecnho |  |  | 4162 | 3255 | 100% | name | 100 |  |  | N[219];A[19] | POS <1%, NEG 98% | F -Escherichia coli, enterohemorrhaginen, nukleiinihappo (kval) |  | Feces |  |
-| 3094 | f-entamoebahistolytica,nukleiinihappo(kval) |  |  | 1027 | 732 | 100% | name | 100 |  |  | N[20] | NEG 99% |  |  | Feces |  |
-| 3095 | f-etecnho |  |  | 4370 | 3399 | 100% | name | 100 |  |  | N[183];A[28] | POS <1%, NEG 97% | F -Escherichia coli, enterotoksigeeninen, nukleiinihappo (kval) |  | Feces |  |
-| 3096 | f-giardialamblia,nukleiinihappo(kval) |  |  | 1069 | 765 | 100% | name | 100 |  |  | N[64] | NEG 99% |  |  | Feces |  |
-| 3097 | f-rotavirus,nukleiinihappo |  |  | 859 | 687 | 100% | name | 100 |  |  | N[267] | NEG 99% |  |  | Feces |  |
-| 3098 | f-vibrioparahaemolyticus,nukleiinihappo(kval) |  |  | 1056 | 751 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Feces |  |
-| 3099 | f-vibriovulnificus,nukleiinihappo(kval) |  |  | 1056 | 751 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Feces |  |
-| 3100 | f-vichnho |  |  | 1722 | 1235 | 100% | name | 100 |  |  | N[65] | NEG 99% | F -Vibrio cholerae, nukleiinihappo (kval) |  | Feces |  |
-| 3101 | f-viruspatogeenit,nukleiinihappo(kval) |  |  | 805 | 592 | 100% | name | 100 |  |  | N[6];A[125] | POS 15%, NEG 3% |  |  | Feces |  |
-| 3102 | fl-strbnho |  |  | 11655 | 9101 | 100% | name | 100 |  |  | N[5609];A[776] | POS 17%, NEG 80% | Fl-Streptococcus agalactiae (B), nukleiinihappo (kval) |  | Vaginal discharge |  |
-| 3103 | giardialamblia,nukleiinihappo |  |  | 507 | 447 | 100% | name | 100 |  |  | N[299] | NEG 99% |  |  |  |  |
-| 3104 | haemophilusinfluenzae,nukleiinihappo(kval) |  |  | 534 | 467 | 100% | name | 100 |  |  | N[30];A[40] | NEG 90% |  |  |  |  |
-| 3105 | haemophilusinfluenzaenukleii |  |  | 516 | 416 | 100% | name | 100 |  |  |  | POS 11%, NEG 83% |  |  |  |  |
-| 3106 | li-strbnho |  |  | 923 | 809 | 100% | name | 100 |  |  |  | NEG 98% | Li-Streptococcus agalactiae (B), nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 3107 | mycoplasmapneumoniae,nukleiinihappo(kval) |  |  | 753 | 636 | 100% | name | 100 |  |  | A[8] | POS <1%, NEG 70% |  |  |  |  |
-| 3108 | mypnnho |  |  | 651 | 538 | 100% | name | 100 |  |  |  | NEG 98% |  | -Mycoplasma pneumoniae, nukleiinihappo (kval) |  |  |
-| 3109 | ps-stranho |  |  | 676 | 593 | 100% | name | 100 |  |  | N[30];A[52] | POS 12%, NEG 83% | Ps-Streptococcus pyogenes (A), nukleiinihappo (kval) |  | Pharyngeal secretion |  |
-| 3110 | ps-strnho |  |  | 1018 | 812 | 100% | name | 100 |  |  | N[136];A[178] | POS <1%, NEG 4% | Ps-Streptococcus, nukleiinihappo (kval) |  | Pharyngeal secretion |  |
-| 3111 | rs-virus,nukleiinihappo |  |  | 2846 | 2175 | 100% | name | 100 |  |  |  | POS <1%, NEG 2% |  |  |  |  |
-| 3112 | stpnnho |  |  | 752 | 647 | 100% | name | 100 |  |  | A[6] | NEG 97% |  | Streptococcus pneumoniae, nukleiinihappo (kval) |  |  |
-| 3113 | streptococcuspneumoniae,nukleiinihappo(kval) |  |  | 569 | 481 | 100% | name | 100 |  |  | N[64];A[18] | POS 4%, NEG 96% |  |  |  |  |
-| 3114 | ulosteenadenovirus,nukleiinihappo |  |  | 924 | 741 | 100% | name | 100 |  |  | N[291] |  |  |  |  |  |
-| 3115 | ulosteenastrovirus,nukleiinihappo |  |  | 924 | 741 | 100% | name | 100 |  |  | N[290] | NEG 98% |  |  |  |  |
-| 3116 | ulosteensapovirus,nukleiinihappo |  |  | 911 | 730 | 100% | name | 100 |  |  | N[279] | NEG 98% |  |  |  |  |
+| 3032 | -hr16nho |  |  | 259 | 170 | 100% | name | 100 |  |  | N[11];A[7] | NEG 92% |  |  |  |  |
+| 3033 | -hr18nho |  |  | 260 | 171 | 100% | name | 100 |  |  | N[11] |  |  |  |  |  |
+| 3034 | -hr45nho |  |  | 242 | 206 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  |  |  |
+| 3035 | -hranho |  |  | 242 | 206 | 100% | name | 100 |  |  |  | POS 19%, NEG 81% |  |  |  |  |
+| 3036 | -hrbnho |  |  | 242 | 206 | 100% | name | 100 |  |  |  | POS 15%, NEG 85% |  |  |  |  |
+| 3037 | -hrnho |  |  | 191 | 130 | 100% | name | 100 |  |  | N[9];A[11] | NEG 77% |  |  |  |  |
+| 3038 | -inabrsnho |  |  | 432 | 348 | 100% | name | 100 |  |  | A[7] |  |  |  |  |  |
+| 3039 | -infrsvnho |  |  | 173 | 159 | 100% | name | 100 |  |  | N[7];A[47] |  |  |  |  |  |
+| 3040 | -inrscvnho |  |  | 893 | 653 | 100% | name | 100 |  |  |  | POS 36%, NEG 62% |  |  |  |  |
+| 3041 | -rbaktnho |  |  | 4663 | 3206 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3042 | -resnho |  |  | 1493 | 898 | 100% | name | 100 |  |  |  | POS 11%, NEG 30% |  |  |  |  |
+| 3043 | -respnho |  |  | 3056 | 2416 | 100% | name | 100 |  |  | N[391];A[12] |  |  |  |  |  |
+| 3044 | -rsnho |  |  | 304 | 275 | 100% | name | 100 |  |  |  | NEG 29% |  |  |  |  |
+| 3045 | -rsvanho |  |  | 1761 | 1320 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |
+| 3046 | -rsvbnho |  |  | 1760 | 1320 | 100% | name | 100 |  |  | A[9] | POS <1%, NEG 99% |  |  |  |  |
+| 3047 | -trrunho |  |  | 501 | 485 | 100% | name | 100 |  |  | N[7] | NEG 62% |  |  |  |  |
+| 3048 | -trubnho |  |  | 595 | 515 | 100% | name | 100 |  |  | N[91];A[26] | POS 38%, NEG 59% |  |  |  |  |
+| 3049 | enrirsvnho |  |  | 835 | 586 | 100% | name | 100 |  |  | A[65] |  |  |  |  |  |
+| 3050 | f-yersnh |  |  | 151 | 124 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Feces |  |
+| 3051 | infrsvnho |  |  | 1501 | 1122 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3052 | mersnho |  |  | 537 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3053 | resbaktnho |  |  | 771 | 660 | 100% | name | 100 |  |  | A[11] |  |  |  |  |  |
+| 3054 | respnho |  |  | 538 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3055 | rsnho |  |  | 7093 | 5030 | 100% | name | 100 |  |  |  | POS <1%, NEG 2% |  |  |  |  |
+| 3056 | rsvanho |  |  | 3215 | 1620 | 100% | name | 100 |  |  | A[22] | POS <1%, NEG 99% |  |  |  |  |
+| 3057 | rsvbnho |  |  | 3214 | 1619 | 100% | name | 100 |  |  | A[49] | POS 2%, NEG 98% |  |  |  |  |
+| 3058 | rsvnhho |  |  | 969 | 567 | 100% | name | 100 |  |  |  | POS 2%, NEG 96% |  |  |  |  |
+| 3059 | tricnho |  |  | 192 | 175 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

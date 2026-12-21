@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "row_id": 8602,
+      "loinc_name_guess": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8603,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8604,
+      "loinc_name_guess": "Direct antiglobulin test.poly specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8605,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8606,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8607,
+      "loinc_name_guess": "Direct antiglobulin test.monospecific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8608,
+      "loinc_name_guess": "Direct antiglobulin test.poly specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8609,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8610,
+      "loinc_name_guess": "Direct antiglobulin test.poly specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8611,
+      "loinc_name_guess": "Direct antiglobulin test.poly specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8612,
+      "loinc_name_guess": "Direct antiglobulin test.poly specific reagent [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 8613,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 8614,
+      "loinc_name_guess": "Human epididymis protein 4 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8615,
+      "loinc_name_guess": "Immunofixation [Interpretation] in Serum or Plasma"
+    },
+    {
+      "row_id": 8616,
+      "loinc_name_guess": "Clozapine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8617,
+      "loinc_name_guess": "Clozapine in Serum or Plasma"
+    },
+    {
+      "row_id": 8618,
+      "loinc_name_guess": "M-protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8619,
+      "loinc_name_guess": "Normetanephrine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8620,
+      "loinc_name_guess": "Prealbumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8621,
+      "loinc_name_guess": "Prolactin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8622,
+      "loinc_name_guess": "Protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8623,
+      "loinc_name_guess": "Kappa light chains/Lambda light chains [Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 8624,
+      "loinc_name_guess": "3-Methoxytyramine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8625,
+      "loinc_name_guess": "3-Methoxytyramine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8626,
+      "loinc_name_guess": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8627,
+      "loinc_name_guess": "Thyroglobulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8628,
+      "loinc_name_guess": "Thyrotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8629,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "This group highlights several typical quirks of Finnish Kanta lab data:- **False prefix matching:** In `m-komponentti-1,seerumista` (row 8618), the `prefix_meaning` rule decoded `m-` as `Muscle` when it actually refers to the monoclonal (M-) protein component measured in serum.- **Ambiguous local abbreviations and typos:** `proteiini,ty,seerumista` (row 8622) has an opaque `,ty,` token, which could easily be misread without the observed deciles (`57–78 g/l`) confirming it is total serum protein. Similarly, `s-immunoglobuliiti,kappa/lamdasuhdeseerumista` (row 8623) contains multiple typos and omits whether free or total light chains are meant, and `value_missing_p` is only 2.07% despite `evidence_level` being `name` (missing unit and deciles).- **Censored quantitative results and administrative codes:** Rows 8625 (`s-mta`) and 8627 (`tyreoglobuliini,seerumista`) have no units and 100% or near-100% missing numeric values, yet `pos_neg_p` (`BELOW 99%` and `BELOW 100%`) plus reference ranges (`AF[0,0.1]` for 8625) clearly establish they are quantitative assays below the detection limit. Conversely, `e-coombp` (row 8608) has numeric deciles `[1, 1, ..., 2, 3]` (likely semi-quantitative agglutination grades) alongside `POS 18%, NEG 77%`, confirming `[Presence]`. Finally, `varaputki,seerumi` (row 8629) is a purely administrative spare-tube order with no analyte."
+}

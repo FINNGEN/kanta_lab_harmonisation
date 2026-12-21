@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,57 @@ Here is group 16 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 616 | -dpyd |  |  | 3129 | 3024 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 617 | -gcnho/kau |  |  | 1193 | 776 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 618 | 4043ts-padgast |  |  | 1256 | 992 | 100% | name | 100 |  |  | A[30] |  |  |  |  |  |
-| 619 | 4044pt-papa-1 |  |  | 1552 | 920 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 620 | 4054ts-pad-1 |  |  | 4581 | 2862 | 100% | name | 100 |  |  | A[663] |  |  |  |  |  |
-| 621 | 4056ts-pad-3 |  |  | 1831 | 1269 | 100% | name | 100 |  |  | A[413] |  |  |  |  |  |
-| 622 | 4191ts-pad-ih |  |  | 1212 | 851 | 100% | name | 100 |  |  | A[626] |  |  |  |  | Immunohistochemical |
-| 623 | 4764ts-padcolo |  |  | 1519 | 1161 | 100% | name | 100 |  |  | A[49] |  |  |  |  |  |
-| 624 | ab-chb | g/l | g/l | 1200 | 536 | 98% | name+unit+values | 0 | [109, 118, 121, 127, 130, 136, 140, 146, 152] |  |  |  |  |  | Arterial blood |  |
-| 625 | ab-o2hb | % | % | 1876 | 624 | 96% | name+unit+values | 3.36 | [88.5, 90.9, 92.3, 93.3, 94, 94.7, 95.5, 96.1, 96.8] | AM[95,100] | A[1151] |  |  |  | Arterial blood |  |
-| 626 | ab-thb | g/l | g/l | 48639 | 10234 | 100% | name+unit+values | 0 | [87, 95, 101, 108, 114, 121, 127, 136, 147] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | A[25922];L[6534];H[343] |  |  |  | Arterial blood |  |
-| 627 | b-6-me-mp |  |  | 880 | 594 | 66% | name+values | 12.73 | [109, 227, 358, 566, 868, 1410, 2258, 3820, 7307] |  | N[317] | BELOW 11% |  |  | Blood |  |
-| 628 | b-6-tgn |  |  | 967 | 554 | 67% | name+values | 23.68 | [79, 110, 130, 157, 182, 211, 242, 289, 386] |  | N[317] | BELOW 6% |  |  | Blood |  |
-| 629 | b-bo3-d |  |  | 1117 | 1109 | 100% | name | 100 |  |  | N[723] |  |  |  | Blood | DNA test |
-| 630 | b-brcay-d |  |  | 562 | 554 | 100% | name | 100 |  |  | N[97] |  |  |  | Blood | DNA test |
-| 631 | b-dpyd-d |  |  | 3117 | 3029 | 94% | name | 100 |  |  | N[804] |  |  |  | Blood | DNA test |
-| 632 | b-farma-d |  |  | 594 | 584 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test |
-| 633 | b-pgx-d |  |  | 3310 | 3203 | 100% | name | 100 |  |  | N[1448] |  |  |  | Blood | DNA test |
-| 634 | b-pnh-la |  |  | 566 | 412 | 100% | name | 100 |  |  | N[153] |  |  |  | Blood |  |
-| 635 | b-sekvy-d |  |  | 1398 | 1383 | 96% | name | 100 |  |  | N[416] |  |  |  | Blood | DNA test |
-| 636 | b-thb | g/l | g/l | 11963 | 5390 | 98% | name+unit+values | 2.4 | [93, 104, 112, 120, 127, 133, 140, 146, 156] | AF[117,155] AM[134,167] | A[5797] |  |  |  | Blood |  |
-| 637 | bm-aso2-qd |  |  | 522 | 85 | 100% | name | 100 |  |  | N[89] |  |  |  | Bone marrow |  |
-| 638 | cand-odl. |  |  | 542 | 236 | 100% | name+values | 78.04 | [0, 0, 0, 0, 1, 1, 2, 2, 3] |  | N[542] | POS 22%, NEG 43% |  |  |  |  |
-| 639 | cb-o2hb | % | % | 8903 | 4951 | 99% | name+unit+values | 2.22 | [82.6, 86.5, 88.6, 90.1, 91.1, 92.1, 93.1, 94, 95.1] |  |  |  |  |  | Capillary blood |  |
-| 640 | cenp-b-ib |  |  | 575 | 529 | 100% | name | 100 |  |  |  | NEG 93% |  |  |  |  |
-| 641 | fl-gyn-hoi |  |  | 722 | 625 | 100% | name | 100 |  |  | N[54] |  |  |  | Vaginal discharge |  |
-| 642 | p-non-hdl. |  |  | 9467 | 8794 | 100% | name+values | 0.41 | [1.6, 1.8, 2.1, 2.3, 2.6, 2.8, 3.2, 3.5, 4.1] |  |  |  |  |  | Plasma |  |
-| 643 | p-pbnp-lb | ng/l | ng/l | 1243 | 583 | 88% | name+unit+values | 0 | [112, 182, 286, 449, 697, 1048, 1454, 2139, 3782] | AF[,125] AM[,125] | A[1103] |  |  |  | Plasma |  |
-| 644 | s-c-pep-a | nmol/l | nmol/l | 3004 | 2351 | 84% | name+unit+values | 0.03 | [0.3, 0.49, 0.68, 0.85, 1.03, 1.295, 1.58, 1.96, 2.5] | AF[0.7,1.6] AM[0.7,1.6] MM[0.7,1.6] | N[415];A[415];L[698];H[645] |  |  |  | Serum |  |
-| 645 | s-c-pep-a |  |  | 558 | 429 | 16% | name+values | 39.96 | [0.3, 0.52, 0.704, 0.88, 1.05, 1.304, 1.51, 1.88, 2.37] | AF[0.7,1.6] AM[0.7,1.6] | N[95];A[66];L[99];H[73] | BELOW 9% |  |  | Serum |  |
-| 646 | s-cenp-ab |  |  | 3703 | 3075 | 95% | name | 100 |  | AF[,7] | A[78] | ABOVE 2%, BELOW 28% |  |  | Serum | Antibodies |
-| 647 | s-d-25-32 | nmol/l | nmol/l | 1987 | 1223 | 95% | name+unit+values | 0 | [43, 53, 60, 66, 72, 79, 85, 94, 108] | AF[50,] AM[50,] MF[50,] MM[50,] | N[246];A[241];L[24];H[14] |  |  |  | Serum |  |
-| 648 | s-o4.5.12 |  |  | 1135 | 1070 | 95% | name | 99.38 |  | AF[,160] AM[,160] | N[191] | BELOW 83% |  |  | Serum |  |
-| 649 | s-papp-a | mu/l | mu/l | 533 | 410 | 61% | name+unit+values | 0 | [221, 356, 456, 566, 707, 898, 1150, 1394, 2162] |  |  |  |  |  | Serum |  |
-| 650 | s-rnp70-ab |  |  | 3626 | 3029 | 93% | name | 100 |  | AF[,7] |  | BELOW 28% |  |  | Serum | Antibodies |
-| 651 | s-w-h:a |  |  | 1091 | 1021 | 99% | name | 100 |  | AF[,320] AM[,320] | N[207] | BELOW 98% |  |  | Serum |  |
-| 652 | s-w-h:b |  |  | 761 | 726 | 69% | name | 95.8 |  | AF[,320] AM[,320] | N[179];H[14] | BELOW 92% |  |  | Serum |  |
-| 653 | s-w-h:d |  |  | 938 | 891 | 85% | name | 97.76 |  | AF[,320] AM[,320] | N[197];A[6] | BELOW 95% |  |  | Serum |  |
-| 654 | s-w-h:g.m |  |  | 978 | 920 | 89% | name | 98.16 |  | AF[,320] AM[,320] | N[192] | BELOW 96% |  |  | Serum |  |
-| 655 | s-w-h:i |  |  | 856 | 811 | 78% | name | 97.78 |  | AF[,320] AM[,320] | N[177] | BELOW 95% |  |  | Serum |  |
-| 656 | s-w-o6.7 |  |  | 981 | 921 | 93% | name | 98.47 |  | AF[,160] AM[,160] | N[195] | BELOW 97% |  |  | Serum |  |
-| 657 | s-w-o9.12 |  |  | 886 | 843 | 84% | name | 97.18 |  | AF[,160] AM[,160] | N[178] | BELOW 96% |  |  | Serum |  |
-| 658 | u-om.p. |  |  | 864 | 435 | 100% | name+values | 9.72 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 2%, BELOW <1% |  |  | Urine |  |
-| 659 | u-om.p.-o |  |  | 4377 | 3367 | 100% | name+values | 95.8 | [1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  | N[60] |  |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 660 | u-ph-0 |  |  | 1802 | 446 | 100% | name+values | 4.94 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] | AF[5,7] AM[5,7] | N[1719];A[74] |  |  |  | Urine |  |
-| 661 | u-ph-huu |  |  | 13759 | 5238 | 100% | name+values | 3.15 | [5, 5.5, 6, 6, 6.5, 6.5, 7, 7, 7.5] |  | N[4021] | ABOVE <1% |  |  | Urine |  |
-| 662 | u-ph-hy |  |  | 2442 | 1331 | 100% | name+values | 0.25 | [5.5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
-| 663 | u-ph. |  |  | 25786 | 11483 | 100% | name+values | 1.59 | [5, 5.5, 5.5, 6, 6, 6.5, 6.5, 7, 7] |  | N[6983] | ABOVE <1% |  |  | Urine |  |
-| 664 | u-phv |  |  | 737 | 515 | 100% | name+values | 0.27 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
-| 665 | vb-o2hb | % | % | 802 | 114 | 97% | name+unit+values | 2.99 | [54.6, 58.8, 61.4, 64.4, 67.3, 69.6, 71.5, 74.9, 79.4] |  | A[395] |  |  |  | Venous blood |  |
-| 666 | vb-thb | g/l | g/l | 31094 | 11283 | 99% | name+unit+values | 0 | [96, 106, 114, 121, 128, 134, 141, 147, 156] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | A[7234];L[3267];H[369] |  |  |  | Venous blood |  |
+| 708 | as-muutsol | % | % | 258 | 160 | 41% | name+unit+values | 17.83 | [0, 2, 3, 6, 8, 12, 16, 25, 42] |  |  |  |  |  | Ascitic fluid |  |
+| 709 | as-muutsol |  |  | 366 | 159 | 59% | name | 97.54 |  |  |  |  |  |  | Ascitic fluid |  |
+| 710 | b-fuus-mr |  |  | 188 | 177 | 88% | name | 100 |  |  | N[24] |  |  |  | Blood |  |
+| 711 | b-muubat | % | % | 134 | 73 | 67% | name+unit+values | 0 | [1.4, 1.7, 1.9, 2.1, 2.3, 2.5, 2.9, 3.7, 4.6] |  | N[60] |  |  |  | Blood |  |
+| 712 | b-muut | e9/l | e9/l | 3089 | 2107 | 100% | name+unit+values | 0 | [0.3, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.7, 0.8] |  | N[3089] |  |  |  | Blood |  |
+| 713 | bm-fuus-mr |  |  | 274 | 255 | 95% | name | 100 |  |  | N[53] |  |  |  | Bone marrow |  |
+| 714 | e-luov-vr |  |  | 538 | 416 | 100% | name | 100 |  |  | N[197] |  |  |  | Erythrocyte | Staining |
+| 715 | f-mm-touk |  |  | 6835 | 3676 | 100% | name | 100 |  |  | N[373] | NEG <1% |  |  | Feces |  |
+| 716 | fl-fluor |  |  | 2060 | 1445 | 100% | name | 100 |  |  |  |  |  |  | Vaginal discharge |  |
+| 717 | fl-fluor,candna |  |  | 392 | 201 | 100% | name | 100 |  |  |  | POS 8%, NEG 92% |  |  | Vaginal discharge |  |
+| 718 | fl-fluor,candvi |  |  | 392 | 201 | 100% | name | 100 |  |  |  | POS 12%, NEG 85% |  |  | Vaginal discharge |  |
+| 719 | fl-fluor,muuta |  |  | 392 | 201 | 100% | name | 100 |  |  |  |  |  |  | Vaginal discharge |  |
+| 720 | fl-fluor,nsv |  |  | 324 | 176 | 100% | name | 100 |  |  |  | POS 19%, NEG 81% |  |  | Vaginal discharge |  |
+| 721 | fl-fluor,tricna |  |  | 392 | 201 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Vaginal discharge |  |
+| 722 | fluor,nat,fl-clue |  |  | 124 | 70 | 100% | name+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 1] |  |  |  |  |  |  |  |
+| 723 | fluor,nat,fl-hiiva |  |  | 124 | 70 | 100% | name+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |
+| 724 | fluor,nat,fl-leuk |  |  | 125 | 71 | 100% | name+values | 2.4 | [0, 1, 1, 2, 2, 3, 5, 6, 10] |  |  |  |  |  |  |  |
+| 725 | fluor,nat,muuta |  |  | 123 | 70 | 100% | name+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  |
+| 726 | l-muut | % | % | 3178 | 2175 | 100% | name+unit+values | 0 | [4, 6, 7, 7, 8, 9, 10, 11, 13] | AF[1,15] AM[1,15] | N[3006];A[110] |  |  |  | Leukocyte |  |
+| 727 | l-muuta |  |  | 106 | 64 | 100% | name | 92.45 |  |  |  |  |  |  | Leukocyte |  |
+| 728 | li-muut |  |  | 172 | 159 | 80% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 729 | li-muutsol | % | % | 405 | 344 | 30% | name+unit | 98.52 |  | AF[0,1] AM[0,1] |  |  |  |  | Cerebrospinal fluid |  |
+| 730 | li-muutsol |  |  | 944 | 819 | 70% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Cerebrospinal fluid |  |
+| 731 | li-muutsolut |  |  | 393 | 342 | 95% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 732 | luusto-is | u/l | u/l | 1056 | 929 | 94% | name+unit+values | 0 | [25, 31, 37, 43, 49, 57, 66, 79, 105] | AF[,66] AM[,77] | A[294] |  |  |  |  | Isoenzymes |
+| 733 | muut | % | % | 8056 | 6246 | 99% | name+unit+values | 0 | [4, 4, 5, 5, 5, 6, 7, 8, 12] | AF[2,17] AM[2,17] MF[2,17] MM[2,17] | L[8];H[121] |  |  |  |  |  |
+| 734 | muut |  |  | 111 | 91 | 1% | name | 90.09 |  | AF[2,17] |  |  |  |  |  |  |
+| 735 | muut,3-osa | % | % | 3042 | 2440 | 100% | name+unit+values | 0 | [3.4, 3.8, 4.2, 4.5, 4.8, 5.2, 5.6, 6.1, 7.1] | AF[2,17] AM[2,17] MF[2,17] | N[2976];L[6];H[21] |  |  |  |  |  |
+| 736 | muuthav. |  |  | 410 | 121 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 737 | muuttutk |  |  | 467 | 404 | 100% | name | 100 |  |  | N[52] |  |  |  |  |  |
+| 738 | p-lupusak. |  |  | 6637 | 5093 | 100% | name | 100 |  |  | N[2639];A[27] | POS 8%, NEG 75% |  |  | Plasma |  |
+| 739 | pd-muutsol |  |  | 258 | 56 | 74% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 740 | pf-muutsol | % | % | 380 | 307 | 48% | name+unit+values | 12.63 | [0, 1, 2, 3, 5, 8, 15, 23, 40] |  |  |  |  |  | Pleural fluid |  |
+| 741 | pf-muutsol |  |  | 405 | 309 | 52% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 742 | pf-muutsolut |  |  | 107 | 85 | 55% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 743 | pt-luuspeg |  |  | 113 | 109 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 744 | pt-luustog |  |  | 1368 | 902 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 745 | pt-luutih2 |  |  | 1701 | 1419 | 100% | name | 100 |  |  | N[201] |  |  |  | Patient |  |
+| 746 | pt-luutih3 |  |  | 167 | 160 | 100% | name | 100 |  |  | N[51] |  |  |  | Patient |  |
+| 747 | pt-luutil2 |  |  | 1790 | 1495 | 100% | name | 100 |  |  | N[97] |  |  |  | Patient |  |
+| 748 | pt-luutil3 |  |  | 301 | 274 | 100% | name | 100 |  |  | N[40] |  |  |  | Patient |  |
+| 749 | s-luust | u/l | u/l | 101 | 92 | 100% | name+unit+values | 0 | [20, 24, 26.8, 32.9, 38.4, 41.8, 48.2, 52.9, 63.7] |  | H[8] |  |  |  | Serum |  |
+| 750 | s-luusto |  |  | 181 | 169 | 100% | name+values | 4.97 | [26, 32, 37, 41, 48, 55, 66, 81, 94] |  | A[46] |  |  |  | Serum |  |
+| 751 | s-puuer | u/ml | u/ml | 125 | 124 | 74% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.03, 0.04, 0.04, 0.06, 0.34, 2.95] | AF[,0.35] AM[,0.35] MF[,0.35] | N[17];A[17];H[8] |  |  |  | Serum |  |
+| 752 | sy-muut |  |  | 126 | 107 | 88% | name | 100 |  |  |  |  |  |  | Synovial fluid |  |
+| 753 | sy-muutsol | % | % | 994 | 701 | 31% | name+unit+values | 33.4 | [0, 0, 0, 1, 2, 3, 4, 7, 12] |  |  |  |  |  | Synovial fluid |  |
+| 754 | sy-muutsol |  |  | 2247 | 1629 | 69% | name+values | 94.26 | [0, 0, 1, 1, 2, 3, 4, 7, 11] |  | N[10] |  |  |  | Synovial fluid |  |
+| 755 | sy-muutsolut | % | % | 275 | 235 | 56% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[11] |  |  |  | Synovial fluid |  |
+| 756 | sy-muutsolut |  |  | 215 | 190 | 44% | name | 100 |  |  |  |  |  |  | Synovial fluid |  |
+| 757 | u-muulier | e6/l | e6/l | 11538 | 4271 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.13, 0.14, 0.41] | AF[,1] AM[,1] | N[1277];A[850] |  |  |  | Urine |  |
+| 758 | u-muulier |  |  | 846 | 607 | 7% | name+values | 36.52 | [0, 0, 0, 0, 0, 0, 0, 0, 0.13] | AF[,1] AM[,1] | N[477];A[78] |  |  |  | Urine |  |
+| 759 | u-muuta | u/field | u/field | 120 | 89 | 46% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  |
+| 760 | u-muuta |  |  | 140 | 119 | 54% | name | 100 |  |  |  |  |  |  | Urine |  |
 

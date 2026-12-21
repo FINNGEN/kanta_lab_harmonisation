@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "row_id": 11111,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11112,
+      "loinc_name_guess": "MCH [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 11113,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11114,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11115,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11116,
+      "loinc_name_guess": "MCH [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 11117,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11118,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11119,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11120,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11121,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 11122,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 11123,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 11124,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 11125,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 11126,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 11127,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 11128,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 11129,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 11130,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 11131,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 11132,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 11133,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11134,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 11135,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    }
+  ],
+  "reflection": "This group consists of red blood cell indices (MCH and MCHC) and total hemoglobin measurements across specific blood specimens (capillary, venous, arterial, and machine blood). Key data issues observed include: (1) row 11117 (`e-mchc`) carrying an erroneous `e9/l` unit with 0% share while its numeric deciles (186–340) match `g/l`; (2) truncated local specimen suffixes like `,kapill`, `,laskim`, and `,valtim` that rely on Finnish root recognition; (3) `hemoglobiini(totaali),koneveri` (row 11125), which refers to blood from an extracorporeal/heart-lung machine and lacks a direct standard LOINC system equivalent, so it was mapped to `Blood`; and (4) POC/vieritutkimus qualifiers (`-vt`, `poc-tutkimus`) on MCH/MCHC, where omitting a POC method in the search query avoids missing the standard RBC index concepts unless a specific POC method term exists in the next step."
+}

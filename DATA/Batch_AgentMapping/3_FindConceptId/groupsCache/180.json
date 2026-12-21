@@ -1,0 +1,325 @@
+{
+  "rows": [
+    {
+      "row_id": 7786,
+      "omop_concept_id": "3965193",
+      "omop_concept_name": "Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum audouinii DNA bcs microsporumaudouinii,nukleiinihappo ; [Presence] bcs NEG 100% and N[21] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7787,
+      "omop_concept_id": "3965193",
+      "omop_concept_name": "Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum audouinii DNA bcs microsporumaudouiniinho ; [Presence] bcs nho (nukleiinihappo-osoitus) and N[70] with no numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho states NAA",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7788,
+      "omop_concept_id": "3964758",
+      "omop_concept_name": "Microsporum canis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum canis DNA bcs microsporumcanis (only M. canis candidate available, though DNA is not stated) ; [Presence] bcs qualitative organism test with no numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs no method stated in code, only M. canis candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states neither DNA nor NAA method; could be culture or microscopy, for which no Microsporum canis candidate is present in the list."
+        }
+      ]
+    },
+    {
+      "row_id": 7789,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code tests for both Microsporum canis and Microsporum ferrugineum DNA simultaneously; candidate list only offers single-species concepts (3964758 and 3965981) or the broader Dermatophytes DNA (3965975), with no combined M. canis+M. ferrugineum DNA concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7790,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code tests for both Microsporum canis and Microsporum ferrugineum DNA simultaneously (nho); candidate list only offers single-species concepts (3964758 and 3965981) or the broader Dermatophytes DNA (3965975), with no combined M. canis+M. ferrugineum DNA concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7791,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs NEG 56% and N[16];A[91] ; in Stool bcs no specimen stated in code (only Stool candidate available and standard clinical specimen) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in the code; Stool is inferred from clinical convention and available candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 7792,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs (kval), POS 10%, NEG 38%, and N[25];A[80] ; in Stool bcs no specimen stated in code (only Stool candidate available and standard clinical specimen) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in the code; Stool is inferred from clinical convention and available candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 7793,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs (kval), NEG 78%, and A[13] ; in Stool bcs ulosteesta (from stool) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7794,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs (kval), POS 10%, NEG 89%, and A[65] ; in Stool bcs ulosteesta (from stool) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7795,
+      "omop_concept_id": "40763599",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryptosporidiumspp.,nukleiinihappo ; [Presence] bcs osoitus (qualitative detection) with no numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo-osoitus states NAA",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7796,
+      "omop_concept_id": "40763599",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryptosporidiumspp.nukleiinihappo ; [Presence] bcs NEG 98% and N[299] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7797,
+      "omop_concept_id": "40763599",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryptosporidiumspp.nukleiinihappo ; [Presence] bcs (kval), NEG 82%, and N[19] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7798,
+      "omop_concept_id": "4039363",
+      "omop_concept_name": "Clostridium difficile antigen assay",
+      "reasoning": "Clostridium difficile antigen assay bcs f-cldiag and LongName F -Clostridium difficile, antigeeni ; qualitative presence bcs NEG 85% ; in Stool bcs prefix f- (Feces), though chosen SNOMED concept omits specimen ; no LOINC Clostridioides difficile Ag [Presence] in Stool candidate was present in the candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44806940",
+          "reason": "SNOMED Clostridium difficile antigen detection also matches the analyte, though with 0 record_count vs 52,980."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC Clostridioides difficile Ag [Presence] in Stool is missing from the candidate list, and the chosen SNOMED concept omits the stool specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 7799,
+      "omop_concept_id": "3032068",
+      "omop_concept_name": "Clostridioides difficile toxin A+B [Presence] in Stool",
+      "reasoning": "Clostridioides difficile toxin A+B bcs f-clditox and LongName F -Clostridium difficile -toksiini (toxin type not specified) ; [Presence] bcs N[9];A[29] and NEG 7% with no numeric values ; in Stool bcs prefix f- (Feces) ; no method bcs no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023270",
+          "reason": "Could be toxin B alone if performed by cytotoxin assay, though A+B is standard."
+        },
+        {
+          "omop_concept_id": "4133765",
+          "reason": "SNOMED Clostridium difficile toxin detection does not assume A+B vs B, though it omits Stool."
+        }
+      ]
+    },
+    {
+      "row_id": 7800,
+      "omop_concept_id": "3013566",
+      "omop_concept_name": "Clostridioides difficile [Presence] in Stool by Organism specific culture",
+      "reasoning": "Clostridioides difficile bcs f-cldivi and LongName F -Clostridium difficile, viljely ; [Presence] bcs N[19];A[71] and NEG 9% with no numeric values ; in Stool bcs prefix f- (Feces) ; by Organism specific culture bcs vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7801,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code orders a combined test for both C. difficile culture and toxin detection in stool (LongName: F -Clostridium difficile, viljely ja toksiinin osoittaminen); no candidate panel covers culture and toxin together.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7802,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs f-cldtnho (t = toksiinigeeni) and LongName toksiinigeeni ; [Presence] bcs (kval), POS 10%, NEG 78%, and N[8027];A[3482] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nho and LongName nukleiinihappo",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966351",
+          "reason": "LongName also lists F -Clostridioides difficile, nukleiinihappo (kval) as an alias without specifying toxin genes, though f-cldtnho retains t for toxin gene."
+        }
+      ]
+    },
+    {
+      "row_id": 7803,
+      "omop_concept_id": "3966351",
+      "omop_concept_name": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile DNA bcs clostridioidesdifficile,nukleiinihappo (toxin genes not stated in TEST_NAME) ; [Presence] bcs (kval), POS 3%, NEG 85%, and A[121] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051552",
+          "reason": "Clinical C. difficile NAA in stool almost always targets toxin genes (5.5M records, and F-CldtNhO uses this wording as an alias), though toxin gene is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7804,
+      "omop_concept_id": "3966351",
+      "omop_concept_name": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile DNA bcs clostridiumdifficile,nukleiinihappo (toxin genes not stated in TEST_NAME) ; [Presence] bcs (kval), NEG 84%, and A[16] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051552",
+          "reason": "Clinical C. difficile NAA in stool almost always targets toxin genes (5.5M records), though toxin gene is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7805,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs (kval, POS 3%, NEG 84%, and A[38] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nu.h states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7806,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs (kval), POS 10%, NEG 77%, and N[116];A[63] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7807,
+      "omop_concept_id": "3006433",
+      "omop_concept_name": "Cryptosporidium sp Ag [Presence] in Stool",
+      "reasoning": "Cryptosporidium sp Ag bcs f-crypag and LongName F -Cryptosporidium, antigeeni ; [Presence] bcs NEG 95% and N[8] ; in Stool bcs prefix f- (Feces) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7808,
+      "omop_concept_id": "37020278",
+      "omop_concept_name": "Cryptosporidium parvum+hominis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium parvum+hominis DNA bcs c.parvumjac.hominis,nukleiinihappo ; [Presence] bcs osoitus and N[52] with no numeric values ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukleiinihappo-osoitus states NAA",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7809,
+      "omop_concept_id": "37020278",
+      "omop_concept_name": "Cryptosporidium parvum+hominis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium parvum+hominis DNA bcs cryptosporidiumparvum/c.hominis,nukl.happo ; [Presence] bcs NEG 97% ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukl.happo states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7810,
+      "omop_concept_id": "37020278",
+      "omop_concept_name": "Cryptosporidium parvum+hominis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium parvum+hominis DNA bcs (c.parvum/c.hominis)nukl.hapososoitus ; [Presence] bcs POS 3%, NEG 95%, and A[10] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukl.hapososoitus states NAA",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7811,
+      "omop_concept_id": "36305771",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryptosporidiumspp.,nukleiinihappo ; [Presence] bcs (kval), POS 1%, NEG 97%, and N[23];A[14] ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493473",
+          "reason": "NAA with non-probe detection (69,620 records) is also possible depending on the assay platform, as probe vs non-probe is not stated."
+        },
+        {
+          "omop_concept_id": "1091403",
+          "reason": "Methodless DNA [Presence] in Stool avoids choosing probe vs non-probe, though it has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 7812,
+      "omop_concept_id": "36305771",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryptosporidiumspp.nukleiinihappo ; [Presence] bcs (kval) and NEG 97% ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukleiinihappo states NAA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493473",
+          "reason": "NAA with non-probe detection (69,620 records) is also possible depending on the assay platform, as probe vs non-probe is not stated."
+        },
+        {
+          "omop_concept_id": "1091403",
+          "reason": "Methodless DNA [Presence] in Stool avoids choosing probe vs non-probe, though it has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 7813,
+      "omop_concept_id": "3001178",
+      "omop_concept_name": "Cryptosporidium sp [Presence] in Stool by Acid fast stain",
+      "reasoning": "Cryptosporidium sp bcs f-crypvr and LongName F -Cryptosporidium, värjäys ; [Presence] bcs N[17];A[18] and NEG 4% with no numeric values ; in Stool bcs prefix f- (Feces) ; by Acid fast stain bcs vr and LongName värjäys",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7814,
+      "omop_concept_id": "3001178",
+      "omop_concept_name": "Cryptosporidium sp [Presence] in Stool by Acid fast stain",
+      "reasoning": "Cryptosporidium sp bcs f-gryptosporidium (typo for Cryptosporidium) ; [Presence] bcs N[130] and NEG 95% ; in Stool bcs prefix f- (Feces) ; by Acid fast stain bcs no method stated in code, and no methodless Cryptosporidium sp in Stool concept is in the candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305771",
+          "reason": "Could be Cryptosporidium sp DNA by NAA if reported as a sub-result of a multiplex stool parasite PCR."
+        },
+        {
+          "omop_concept_id": "3006433",
+          "reason": "Could be Cryptosporidium sp Ag [Presence] in Stool if antigen-based."
+        }
+      ]
+    },
+    {
+      "row_id": 7815,
+      "omop_concept_id": "37171787",
+      "omop_concept_name": "Microsporum species culture qualitative result",
+      "reasoning": "Microsporum species bcs microsporumspp. ; qualitative result bcs N[425] with no numeric values ; no specimen stated in code ; by culture bcs no method stated in code, and no methodless Microsporum sp LOINC concept is in the candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not specify culture vs microscopy vs PCR; chosen SNOMED concept adds culture because no methodless Microsporum sp concept is available in the candidates."
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 27 of 30 rows in group 180, mostly qualitative microbiology tests for *Clostridioides difficile*, *Cryptosporidium* spp., and *Microsporum* spp. Three rows were left unmapped because the candidate list lacked a matching combined concept: rows 7789 and 7790 (`-microsporumcanis/ferrugineum` NAA, which detects both *M. canis* and *M. ferrugineum* without a combined candidate) and row 7801 (`f-cldivit`, a combined *C. difficile* culture and toxin panel). Notable candidate gaps included LOINC `Clostridioides difficile Ag [Presence] in Stool` for row 7798 (`f-cldiag`, mapped with low certainty to SNOMED `4039363`), LOINC `Clostridioides difficile toxin genes [Presence] in Specimen by NAA with probe detection` for rows 7791–7792 (which omit specimen), and methodless `Microsporum sp` / `Cryptosporidium sp` concepts for rows 7788, 7814, and 7815. Additionally, rows 7803–7804 use the newer Finnish phrasing without `toksiinigeeni`, matching `3966351` literally even though `3051552` is the high-volume clinical assay."
+}

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,166 +142,327 @@ Here is group 134.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3045142 | Bone marrow Pathology biopsy report | LOINC | TRUE |  | 0.761 | 10,470 |
-| 40768795 | Lymph node Pathology biopsy report | LOINC | TRUE |  | 0.755 | 0 |
-| 40768442 | Cervix Pathology biopsy report | LOINC | TRUE |  | 0.745 | 2,180 |
-| 3043090 | Cervical AndOr vaginal cytology study | LOINC | TRUE |  | 0.743 | 140,080 |
-| 40768797 | Stomach Pathology biopsy report | LOINC | TRUE |  | 0.739 | 0 |
-| 40768800 | Prostate Pathology biopsy report | LOINC | TRUE |  | 0.735 | 0 |
-| 40768440 | Muscle Pathology biopsy report | LOINC | TRUE |  | 0.730 | 0 |
-| 40768796 | Uterus Pathology biopsy report | LOINC | TRUE |  | 0.725 | 0 |
-| 648335 | Histopathological diagnosis Stomach Endoscopy | LOINC | FALSE |  | 0.725 | 0 |
-| 40768802 | Bone marrow Pathology biopsy report Narrative | LOINC | TRUE |  | 0.722 | 0 |
-| 646837 | Histopathological diagnosis Colon Endoscopy | LOINC | FALSE |  | 0.721 | 0 |
-| 40768446 | Kidney Pathology biopsy report | LOINC | TRUE |  | 0.718 | 7,260 |
-| 40768441 | Liver Pathology biopsy report | LOINC | TRUE |  | 0.715 | 0 |
-| 40768791 | Bone Pathology biopsy report | LOINC | TRUE |  | 0.714 | 0 |
-| 1617408 | Cancer pathology panel - Endometrial cancer specimen | LOINC | TRUE |  | 0.711 | 0 |
-| 3025438 | Cervix Study observation US | LOINC | TRUE |  | 0.708 | 0 |
-| 40768793 | Breast Pathology biopsy report | LOINC | TRUE |  | 0.706 | 0 |
-| 3028736 | Colposcopy study | LOINC | TRUE |  | 0.706 | 0 |
-| 36304070 | Diagnosis of Placenta | LOINC | TRUE |  | 0.699 | 0 |
-| 3028257 | Colonoscopy study | LOINC | TRUE |  | 0.699 | 219,480 |
-| 42527794 | Cancer pathology panel - Prostate cancer | LOINC | TRUE |  | 0.687 | 0 |
-| 40768443 | Skin Pathology biopsy report | LOINC | TRUE |  | 0.683 | 0 |
-| 4043761 | Bone marrow examination | SNOMED | TRUE |  | 0.683 | 803,960 |
-| 4192429 | Bone marrow trephine examination | SNOMED | TRUE |  | 0.677 | 0 |
-| 3024863 | Cervix Study observation palpation | LOINC | TRUE |  | 0.676 | 0 |
-| 40760874 | Microscopic exam [Interpretation] of Bone marrow by Cytology | LOINC | TRUE |  | 0.675 | 2,770 |
-| 1616452 | Colonoscopy+US Study | LOINC | TRUE |  | 0.669 | 0 |
-| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.669 | 17,650 |
-| 36305536 | Placenta examination findings Document | LOINC | TRUE |  | 0.667 | 0 |
-| 3022145 | Colonoscopy Study observation | LOINC | TRUE |  | 0.667 | 0 |
-| 1617632 | Background endometrium findings in Endometrial cancer specimen | LOINC | TRUE |  | 0.666 | 0 |
-| 3021747 | Cervix Study observation Inspection | LOINC | TRUE |  | 0.662 | 0 |
-| 36769752 | Vascular disease in Non-neoplastic Kidney | Cancer Modifier | TRUE |  | 0.660 | 0 |
-| 3001180 | Physical findings of Lymph node | LOINC | TRUE |  | 0.660 | 0 |
-| 43530791 | Microscopic cytologic examination of specimen from prostate | SNOMED | TRUE |  | 0.659 | 0 |
-| 3048879 | Bone marrow aspiration report | LOINC | TRUE |  | 0.655 | 6,490 |
-| 43531208 | Microscopic examination of bacterial smear of specimen from lymph node | SNOMED | TRUE |  | 0.654 | 0 |
-| 43531402 | Microscopic examination of cell block of specimen from lymph node | SNOMED | TRUE |  | 0.652 | 0 |
-| 3011386 | Physical findings of Cervix | LOINC | TRUE |  | 0.652 | 0 |
-| 4094377 | Bone marrow laboratory procedure | SNOMED | TRUE |  | 0.651 | 0 |
-| 3018856 | Colonoscopy.thru stoma Study observation | LOINC | TRUE |  | 0.650 | 0 |
-| 42527793 | Cancer pathology panel - Colorectal cancer specimen | LOINC | TRUE |  | 0.649 | 0 |
-| 3042111 | Morphology [Interpretation] in Bone marrow Narrative | LOINC | TRUE |  | 0.648 | 1,820 |
-| 44786882 | Other observations in Bone marrow Narrative | LOINC | TRUE |  | 0.647 | 0 |
-| 3026279 | Fetal Colon Study observation US | LOINC | TRUE |  | 0.645 | 0 |
-| 40758733 | Microscopic observation [Identifier] in Endometrium by Cyto stain | LOINC | TRUE |  | 0.643 | 0 |
-| 4098214 | Histopathology test | SNOMED | TRUE |  | 0.643 | 2,719,960 |
-| 3027343 | Pathologist who read Cyto stain of Cervical or vaginal smear or scraping | LOINC | TRUE |  | 0.642 | 7,902,070 |
-| 3019701 | Microscopic observation [Identifier] in Lymph node fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.642 | 0 |
-| 36203795 | Cancer pathology panel - Breast cancer specimen by CAP cancer protocols | LOINC | TRUE |  | 0.641 | 0 |
-| 648434 | Endoscopic findings Stomach Endoscopy | LOINC | FALSE |  | 0.637 | 0 |
-| 1259461 | Diagnostic peripheral vascular disease study Heart | LOINC | TRUE |  | 0.636 | 0 |
-| 36304944 | Microscopic observation [Identifier] in Placenta by Gram stain | LOINC | TRUE |  | 0.635 | 0 |
-| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.634 | 2,280,550 |
-| 3015115 | Human papilloma virus identified in Cervix | LOINC | TRUE |  | 0.632 | 16,740 |
-| 3042720 | Histologic type in Prostate tumor | LOINC | TRUE |  | 0.630 | 0 |
-| 646375 | Histopathological diagnosis Esophagus Endoscopy | LOINC | FALSE |  | 0.629 | 0 |
-| 3034079 | Colonoscopy Study observation Narrative | LOINC | TRUE |  | 0.629 | 1,260 |
-| 40768799 | Ovary Pathology biopsy report | LOINC | TRUE |  | 0.628 | 0 |
-| 44787054 | Consistency of Lymph node | LOINC | TRUE |  | 0.627 | 0 |
-| 4156558 | Cytologic examination of breast | SNOMED | TRUE |  | 0.627 | 0 |
-| 645928 | Diagnosis and macroscopic findings Colon Endoscopy | LOINC | FALSE |  | 0.626 | 0 |
-| 649534 | Histopathological diagnosis Duodenum Endoscopy | LOINC | FALSE |  | 0.626 | 0 |
-| 3012808 | Fetal Colon Narrative Study observation US | LOINC | TRUE |  | 0.624 | 0 |
-| 3028879 | Pathologic findings | LOINC | TRUE |  | 0.618 | 0 |
-| 3017719 | Fetal Kidney Study observation US | LOINC | TRUE |  | 0.618 | 0 |
-| 43531321 | Microscopic cytologic examination of smear of specimen from lymph node prepared using Papanicolaou technique | SNOMED | TRUE |  | 0.617 | 0 |
-| 3014902 | Physical findings of Prostate | LOINC | TRUE |  | 0.617 | 0 |
-| 36769074 | Endometrium | Cancer Modifier | TRUE |  | 0.615 | 0 |
-| 3018259 | Fetal Kidney Narrative Study observation US | LOINC | TRUE |  | 0.615 | 0 |
-| 3036515 | Lymph node involvement Cancer | LOINC | TRUE |  | 0.614 | 0 |
-| 35226132 | Metastasis to endometrium | Cancer Modifier | TRUE |  | 0.614 | 0 |
-| 40768801 | Spleen Pathology biopsy report | LOINC | TRUE |  | 0.612 | 0 |
-| 21492978 | Gastric cancer pathology panel | LOINC | TRUE |  | 0.612 | 0 |
-| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.611 | 0 |
-| 43531400 | Microscopic examination of cell block of specimen from kidney | SNOMED | TRUE |  | 0.611 | 0 |
-| 44791521 | Diagnostic tests on skin | SNOMED | TRUE |  | 0.609 | 0 |
-| 43531397 | Microscopic examination of cell block of specimen from liver | SNOMED | TRUE |  | 0.608 | 0 |
-| 21492137 | Cardiovascular system.central US Study diagnosis | LOINC | TRUE |  | 0.608 | 0 |
-| 3032885 | Biopsy [Interpretation] in Muscle Narrative | LOINC | TRUE |  | 0.607 | 0 |
-| 3035453 | Microscopic observation [Identifier] in Kidney fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.607 | 0 |
-| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.606 | 0 |
-| 647384 | Histopathological diagnosis Small bowel Endoscopy | LOINC | FALSE |  | 0.605 | 0 |
-| 43531319 | Microscopic cytologic examination of smear of specimen from kidney prepared using Papanicolaou technique | SNOMED | TRUE |  | 0.604 | 0 |
-| 40762603 | Grade pathology system Cancer | LOINC | TRUE |  | 0.604 | 0 |
-| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.603 | 247,690 |
-| 3034130 | Physical findings of Liver | LOINC | TRUE |  | 0.603 | 0 |
-| 43531214 | Microscopic examination of bacterial smear of specimen from prostate | SNOMED | TRUE |  | 0.602 | 0 |
-| 42869893 | Pathology report.section heading | LOINC | TRUE |  | 0.601 | 0 |
-| 648133 | Diagnosis characterization Stomach Endoscopy | LOINC | FALSE |  | 0.601 | 0 |
-| 3045035 | Histologic type in Breast tumor | LOINC | TRUE |  | 0.601 | 0 |
-| 36770185 | Kidney | Cancer Modifier | TRUE |  | 0.600 | 0 |
-| 3002208 | Microscopic observation [Identifier] in Prostate fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.599 | 0 |
-| 4183347 | Prostate, apical surgical margin, involved by tumor | SNOMED | TRUE |  | 0.599 | 0 |
-| 3022054 | Fetal Umbilical cord Study observation US | LOINC | TRUE |  | 0.599 | 0 |
-| 37160268 | Presence of primary malignant neoplasm of endometrium at ectocervical surgical margin in hysterectomy specimen | SNOMED | TRUE |  | 0.598 | 0 |
-| 3001095 | Microscopic observation [Identifier] in Liver fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.597 | 0 |
-| 3037048 | Herpes simplex virus identified in Placenta by Organism specific culture | LOINC | TRUE |  | 0.596 | 0 |
-| 37160337 | Presence of primary malignant neoplasm of endometrium at paracervical surgical margin in hysterectomy specimen | SNOMED | TRUE |  | 0.596 | 0 |
-| 648237 | Diagnosis Stomach Narrative Endoscopy | LOINC | FALSE |  | 0.596 | 0 |
-| 44790252 | Diagnostic application tests on skin | SNOMED | TRUE |  | 0.595 | 0 |
-| 3014845 | Stager.pathology Cancer | LOINC | TRUE |  | 0.594 | 0 |
-| 43531320 | Microscopic cytologic examination of smear of specimen from liver prepared using Papanicolaou technique | SNOMED | TRUE |  | 0.593 | 0 |
-| 36769510 | Tubulointerstitial disease in Non-neoplastic Kidney | Cancer Modifier | TRUE |  | 0.592 | 0 |
-| 43531206 | Microscopic examination of bacterial smear of specimen from liver | SNOMED | TRUE |  | 0.591 | 0 |
-| 3009897 | Heart valves Study observation by US | LOINC | TRUE |  | 0.590 | 0 |
-| 36770421 | Glomerular disease in Non-neoplastic Kidney | Cancer Modifier | TRUE |  | 0.589 | 0 |
-| 3027771 | Heart chambers Study observation by US | LOINC | TRUE |  | 0.588 | 0 |
-| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.584 | 57,870 |
-| 759437 | Liver disease, analysis of 3 biomarkers (hyaluronic acid [HA], procollagen III amino terminal peptide [PIIINP], tissue inhibitor of metalloproteinase 1 [TIMP-1]), using immunoassays, utilizing serum, prognostic algorithm reported as a risk... (Deprecated) | CPT4 | TRUE |  | 0.579 | 1,660 |
-| 4041369 | Placental function test | SNOMED | TRUE |  | 0.579 | 0 |
-| 46257430 | Liver disease, ten biochemical assays (ALT, A2-macroglobulin, apolipoprotein A-1, total bilirubin, GGT, haptoglobin, AST, glucose, total cholesterol and triglycerides) utilizing serum, prognostic algorithm reported as quantitative scores for fibrosis,... | CPT4 | TRUE |  | 0.579 | 0 |
-| 3028585 | Heart valves Study observation Narrative by US | LOINC | TRUE |  | 0.579 | 0 |
-| 46257721 | Infectious disease, HCV, six biochemical assays (ALT, A2-macroglobulin, apolipoprotein A-1, total bilirubin, GGT, and haptoglobin) utilizing serum, prognostic algorithm reported as scores for fibrosis and necroinflammatory activity in liver (Deprecated) | CPT4 | TRUE |  | 0.579 | 42,120 |
-| 3011466 | Physical findings of Breast | LOINC | TRUE |  | 0.579 | 0 |
-| 37398966 | Histology laboratory test | SNOMED | TRUE |  | 0.575 | 65,290 |
-| 4107184 | Cytopathology interpretation | SNOMED | TRUE |  | 0.574 | 0 |
-| 3003825 | Coxiella burnetii [Presence] in Placenta by Light microscopy | LOINC | TRUE |  | 0.574 | 0 |
-| 3010322 | Cardiac catheterization study | LOINC | TRUE |  | 0.570 | 0 |
-| 3021725 | Central cardiovascular Study observation by US | LOINC | TRUE |  | 0.567 | 0 |
-| 3013135 | Physical findings of Skin | LOINC | TRUE |  | 0.562 | 0 |
-| 3022960 | Microscopic observation [Identifier] in Bone by Acid phosphatase stain | LOINC | TRUE |  | 0.559 | 0 |
-| 3010344 | Heart chambers Study observation Narrative by US | LOINC | TRUE |  | 0.556 | 0 |
-| 35226189 | Metastasis to muscle | Cancer Modifier | TRUE |  | 0.553 | 0 |
-| 3044468 | Intracardiac ablation study | LOINC | TRUE |  | 0.550 | 0 |
-| 3015588 | Electromyogram study | LOINC | TRUE |  | 0.548 | 0 |
+| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 1,240,060 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
+| 3021447 | Carbon dioxide [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 1,584,440 |
+| 3010483 | D Ag [Presence] in Blood | LOINC | TRUE |  | 1.000 | 367,420 |
+| 3013293 | Extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 76,040 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
+| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 1.000 | 622,250 |
+| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
+| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 1.000 | 1,537,530 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 4,832,210 |
+| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 118,510 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 1.000 | 1,136,100 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 4239582 | Visual acuity | SNOMED | TRUE |  | 1.000 | 2,381,570 |
+| 3040926 | Yersinia pseudotuberculosis 1 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.982 | 0 |
+| 3011736 | Yersinia pseudotuberculosis Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.968 | 0 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
+| 40766122 | Extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.959 | 47,090 |
+| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
+| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
+| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
+| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.940 | 0 |
+| 3007628 | Bicarbonate [Moles/volume] standard in Venous blood | LOINC | TRUE | mmol/L | 0.938 | 1,034,110 |
+| 3040617 | Yersinia pseudotuberculosis 2 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.937 | 0 |
+| 3040944 | Yersinia pseudotuberculosis 3 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.929 | 0 |
+| 3038714 | Yersinia pseudotuberculosis Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.927 | 0 |
+| 3043496 | Extractable nuclear Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.925 | 0 |
+| 3021513 | Carbon dioxide [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.921 | 278,560 |
+| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
+| 1616989 | Carbon dioxide [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.918 | 0 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 117,310 |
+| 646451 | Extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.916 | 0 |
+| 3031579 | Sodium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.914 | 229,070 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.912 | 0 |
+| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
+| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.911 | 71,900 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.911 | 15,852,820 |
+| 3023849 | Yersinia enterocolitica Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.910 | 0 |
+| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
+| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.906 | 7,525,580 |
+| 3031219 | Potassium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.905 | 228,640 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
+| 3005135 | Extractable nuclear Ab identified in Serum | LOINC | TRUE |  | 0.904 | 2,440 |
+| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
+| 1091321 | Hemoglobin [Mass/volume] in Venous blood by calculation | LOINC | TRUE | g/L | 0.903 | 0 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.902 | 4,817,960 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.902 | 2,453,870 |
+| 1616794 | Bicarbonate [Moles/volume] in Central venous blood | LOINC | TRUE | mmol/L | 0.902 | 0 |
+| 40766121 | Extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.902 | 0 |
+| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.901 | 0 |
+| 3040606 | Yersinia sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.901 | 0 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.899 | 83,690 |
+| 1002216 | Hemoglobin [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
+| 3001775 | Smith extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.896 | 1,116,270 |
+| 3018650 | Bicarbonate [Moles/volume] in Venous cord blood | LOINC | TRUE | mmol/L | 0.895 | 105,290 |
+| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.894 | 98,080 |
+| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.894 | 14,910 |
+| 3007696 | Carbon dioxide [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.893 | 149,390 |
+| 3025817 | Bicarbonate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.892 | 275,350 |
+| 40759849 | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.891 | 0 |
+| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.889 | 10,082,680 |
+| 3028504 | Yersinia enterocolitica O:9 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.889 | 0 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
+| 3023024 | Carbon dioxide [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.889 | 1,363,370 |
+| 46235392 | Hemoglobin [Mass/volume] in Venous blood by Oximetry | LOINC | TRUE | g/L | 0.889 | 97,550 |
+| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.888 | 0 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3050129 | First trimester maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.887 | 7,160 |
+| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.886 | 4,275,810 |
+| 3013290 | Carbon dioxide [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 0.885 | 14,704,950 |
+| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
+| 3005709 | Yersinia enterocolitica O:5 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.885 | 0 |
+| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
+| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
+| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.883 | 409,190 |
+| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.883 | 73,560,830 |
+| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.882 | 544,310 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
+| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.882 | 544,340 |
+| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.882 | 1,178,870 |
+| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 0.881 | 156,950 |
+| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
+| 3024614 | Yersinia enterocolitica O:3 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.880 | 0 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
+| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 9,677,810 |
+| 1617100 | Bicarbonate [Moles/volume] standard in Central venous blood | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.875 | 13,290 |
+| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
+| 3045519 | Venlafaxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.874 | 0 |
+| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.874 | 21,201,480 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 1,504,690 |
+| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.873 | 35,200 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.871 | 3,040,140 |
+| 3027946 | Carbon dioxide [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.871 | 30,284,470 |
+| 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
+| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
+| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.870 | 0 |
+| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
+| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
+| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.869 | 24,690 |
+| 649284 | Hemoglobin [Measurement] in Venous blood | LOINC | FALSE |  | 0.868 | 0 |
+| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
+| 3048480 | O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.868 | 0 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.867 | 421,865,550 |
+| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 21490592 | Base excess in Extracellular fluid by calculation | LOINC | TRUE | mmol/L | 0.865 | 44,500 |
+| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
+| 43055557 | Base excess.100% oxygenated [Moles/volume] standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.864 | 0 |
+| 3017645 | D Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.863 | 11,870 |
+| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.858 | 410,617,930 |
+| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.857 | 3,715,640 |
+| 3030814 | Protein [Interpretation] in Urine | LOINC | TRUE |  | 0.856 | 7,230 |
+| 3006538 | Bicarbonate [Moles/volume] standard in Mixed venous blood | LOINC | TRUE | mmol/L | 0.855 | 0 |
+| 3052891 | Venlafaxine+O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.855 | 0 |
+| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
+| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.853 | 232,970 |
+| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.853 | 295,160 |
+| 3026820 | Hemoglobin [Mass/volume] in Venous cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.852 | 404,041,080 |
+| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
+| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
+| 647761 | Protein [Measurement] in Urine | LOINC | FALSE |  | 0.851 | 0 |
+| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.851 | 953,280 |
+| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.850 | 1,226,520 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
+| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
+| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
+| 3032628 | Second trimester triple maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.848 | 4,420 |
+| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
+| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.847 | 3,715,660 |
+| 3040637 | Bicarbonate [Moles/volume] standard in Venous cord blood | LOINC | TRUE | mmol/L | 0.847 | 0 |
+| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.847 | 39,235,080 |
+| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.845 | 3,880,820 |
+| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.844 | 0 |
+| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
+| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 3009666 | O-desmethylvenlafaxine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.841 | 0 |
+| 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
+| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.841 | 114,270 |
+| 3008399 | D Ag [Presence] on Red Blood Cells from Blood product unit | LOINC | TRUE |  | 0.840 | 1,890 |
+| 21490848 | Carbon dioxide [Partial pressure] in Pulmonary artery | LOINC | TRUE |  | 0.839 | 0 |
+| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.839 | 404,140 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.838 | 0 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.838 | 10,283,980 |
+| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.837 | 94,940 |
+| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
+| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.835 | 827,210 |
+| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.835 | 0 |
+| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.835 | 9,793,470 |
+| 3020071 | Venlafaxine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.833 | 1,100 |
+| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.833 | 1,410 |
+| 3017100 | D Ag [Presence] on Red Blood Cells from Donor | LOINC | TRUE |  | 0.833 | 0 |
+| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
+| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.833 | 0 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.833 | 545,330 |
+| 3017756 | Protein [Units/volume] in Urine | LOINC | TRUE | 10*3.[arb'U]/L | 0.830 | 999,130 |
+| 40761178 | Urinalysis complete W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.829 | 1,649,240 |
+| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.829 | 44,370 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.828 | 33,200 |
+| 40765581 | Venlafaxine+O-desmethylvenlafaxine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.828 | 0 |
+| 3050402 | First trimester maternal screen with nuchal translucency panel | LOINC | TRUE |  | 0.827 | 0 |
+| 3037121 | Protein [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.826 | 18,259,490 |
+| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.825 | 0 |
+| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.824 | 0 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.822 | 34,440 |
+| 4232336 | Drug of abuse screen | SNOMED | TRUE |  | 0.822 | 0 |
+| 1002068 | D Ag [Presence] in Cord red blood cells | LOINC | TRUE |  | 0.820 | 0 |
+| 4056269 | Visual acuity testing | SNOMED | TRUE |  | 0.819 | 2,297,480 |
+| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 3015483 | Nefazodone [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.818 | 0 |
+| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.816 | 1,355,120 |
+| 4125411 | Visual acuity finding | SNOMED | TRUE |  | 0.815 | 0 |
+| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.815 | 0 |
+| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.815 | 589,080 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
+| 3038906 | Protein [Presence] in Urine by SSA method | LOINC | TRUE |  | 0.815 | 899,490 |
+| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.814 | 275,340 |
+| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.813 | 211,150 |
+| 3048886 | First and Second trimester integrated maternal screen panel | LOINC | TRUE |  | 0.813 | 0 |
+| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.811 | 0 |
+| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.811 | 114,250 |
+| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.806 | 3,403,090 |
+| 3008668 | Desipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.804 | 0 |
+| 3049518 | Second trimester penta maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.803 | 1,300 |
+| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.802 | 3,768,370 |
+| 1001629 | D Ag [Presence] on Red Blood Cells --during infancy | LOINC | TRUE |  | 0.802 | 0 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.801 | 989,750 |
+| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
+| 3053322 | Second trimester quad maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.800 | 4,920 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
+| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.797 | 754,820 |
+| 3032802 | Second trimester triple maternal screen [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.796 | 9,020 |
+| 3003573 | C Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.792 | 4,960 |
+| 3028215 | Doxepin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.791 | 0 |
+| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.791 | 28,990,570 |
+| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
+| 40763392 | Venlafaxine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.788 | 0 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.786 | 682,320 |
+| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
+| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.785 | 0 |
+| 3015654 | D Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.784 | 2,610 |
+| 3041415 | Base excess in Nonbiological fluid by calculation | LOINC | TRUE | mmol/L | 0.784 | 0 |
+| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 3050957 | Infectious diseases newborn screening panel | LOINC | TRUE |  | 0.779 | 0 |
+| 3000934 | C Ag [Presence] on Red Blood Cells from Donor | LOINC | TRUE |  | 0.779 | 0 |
+| 3037905 | V Ag [Presence] on Red Blood Cells from Donor | LOINC | TRUE |  | 0.777 | 0 |
+| 4030916 | Base excess | SNOMED | TRUE |  | 0.774 | 0 |
+| 3049557 | Second trimester penta maternal screen [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.772 | 7,280 |
+| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
+| 1989068 | Visual acuity panel | LOINC | TRUE |  | 0.771 | 0 |
+| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.770 | 15,200 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.766 | 225,450 |
+| 3003129 | Base excess in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.762 | 420,320 |
+| 3049229 | Second trimester quad maternal screen [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.762 | 162,700 |
+| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 0.760 | 2,510,070 |
+| 3050392 | Hearing loss newborn screening interpretation | LOINC | TRUE |  | 0.758 | 0 |
+| 43055555 | Base excess.100% oxygenated [Moles/volume] standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.758 | 0 |
+| 4299713 | Visual acuity - left eye | SNOMED | TRUE |  | 0.757 | 739,690 |
+| 43055554 | Base excess.100% oxygenated [Moles/volume] standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.756 | 0 |
+| 606776 | Finding of venous blood pH | SNOMED | TRUE |  | 0.756 | 0 |
+| 646145 | Sexually transmitted blood borne infections panel - Serum by Immunoassay | LOINC | FALSE |  | 0.750 | 0 |
+| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
+| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.748 | 0 |
+| 4302660 | Visual acuity - right eye | SNOMED | TRUE |  | 0.747 | 532,560 |
+| 4089822 | Near visual acuity | SNOMED | TRUE |  | 0.745 | 0 |
+| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.743 | 404,160 |
+| 1988148 | Visual acuity.binocular uncorrected Eye | LOINC | TRUE |  | 0.741 | 0 |
+| 4090514 | Distance visual acuity | SNOMED | TRUE |  | 0.737 | 0 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.736 | 83,500 |
+| 4311837 | Snellen visual acuity | SNOMED | TRUE |  | 0.735 | 0 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 3040541 | Urinalysis other formed elements panel - Urine by Computer assisted method | LOINC | TRUE |  | 0.733 | 0 |
+| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.729 | 0 |
+| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.721 | 0 |
+| 36660300 | Hepatitis D virus RNA panel - Serum or Plasma | LOINC | TRUE |  | 0.710 | 0 |
+| 36659896 | Hepatitis C virus Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.709 | 0 |
+| 42529218 | HIV 1+2 Ab and HIV1 p24 Ag panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.709 | 0 |
+| 4085922 | Infection screening | SNOMED | TRUE |  | 0.708 | 703,680 |
+| 40760813 | Infectious diseases newborn screen interpretation | LOINC | TRUE |  | 0.708 | 0 |
+| 3030572 | Parvovirus B19 IgG and IgM panel - Serum | LOINC | TRUE |  | 0.704 | 2,090 |
+| 1092048 | Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.702 | 0 |
+| 3006773 | TORCH 1996 panel - Serum | LOINC | TRUE |  | 0.702 | 0 |
+| 1002106 | Toxoplasma gondii IgG panel - Serum from Donor | LOINC | TRUE |  | 0.699 | 0 |
+| 3046636 | HIV 1 p24 Ag [Presence] in Serum or Plasma from Donor by Immunoassay | LOINC | TRUE |  | 0.698 | 0 |
+| 43534079 | Neutrophil Ab and HLA Ab screen panel - Serum or Plasma | LOINC | TRUE |  | 0.697 | 0 |
+| 3030893 | Treponema pallidum IgG and IgM panel - Serum | LOINC | TRUE |  | 0.694 | 0 |
+| 46235952 | HTLV I and II panel - Serum or Plasma by Immunoblot | LOINC | TRUE |  | 0.693 | 0 |
+| 1259690 | Tick-borne Ab panel - Serum | LOINC | TRUE |  | 0.688 | 0 |
+| 3043277 | Bacterial Ag panel - Serum | LOINC | TRUE |  | 0.687 | 0 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 3016782 | Immunoelectrophoresis panel - Serum | LOINC | TRUE |  | 0.682 | 76,720 |
+| 40758292 | HTLV I+II Ab panel - Serum | LOINC | TRUE |  | 0.679 | 0 |
+| 3051564 | Newborn hearing screen of Ear - left | LOINC | TRUE |  | 0.653 | 0 |
+| 3051582 | Newborn hearing screen of Ear - right | LOINC | TRUE |  | 0.647 | 0 |
+| 43533768 | Newborn hearing screen panel of Ear - right | LOINC | TRUE |  | 0.644 | 0 |
+| 46271821 | Screening for hearing loss | SNOMED | TRUE |  | 0.640 | 1,656,670 |
+| 2721979 | Speech screening | HCPCS | TRUE |  | 0.633 | 275,210 |
+| 43533765 | Newborn hearing screen panel of Ear - left | LOINC | TRUE |  | 0.633 | 0 |
+| 4091136 | Performance test of hearing | SNOMED | TRUE |  | 0.629 | 0 |
+| 44789541 | Children's hearing screening | SNOMED | TRUE |  | 0.625 | 0 |
+| 1617160 | Diagnostic audiology results panel | LOINC | TRUE |  | 0.616 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5823 | bm-pad |  |  | 6783 | 5012 | 100% | name | 100 |  |  | N[953];A[63];AA[801] |  | Bm-Luuytimen histologinen tutkimus |  | Bone marrow |  | Pathology study in Bone marrow |
-| 5824 | bo-pad |  |  | 1237 | 1106 | 100% | name | 100 |  |  | N[47];AA[27] |  | Bo-Luun tai kovakudoksen histologinen tutkimus |  | Bone |  | Pathology study in Bone |
-| 5825 | gastroskopianäytteidenhistologinentutkimus |  |  | 1088 | 856 | 100% | name | 100 |  |  | A[13] |  |  |  |  |  | Pathology study in Stomach |
-| 5826 | he-pad |  |  | 2081 | 444 | 100% | name | 100 |  |  | N[515] |  | He-Endomyocardiumin histologinen tutkimus |  | Heart |  | Pathology study in Heart |
-| 5827 | ihottumanäytteenhistologinentutkimus |  |  | 797 | 684 | 100% | name | 100 |  |  | N[93];A[19] |  |  |  |  |  | Pathology study in Skin |
-| 5828 | ki-pad |  |  | 3598 | 2044 | 100% | name | 100 |  |  | N[1143] |  | Ki-Munuaisen histologinen tutkimus |  | Kidney |  | Pathology study in Kidney |
-| 5829 | kolonoskopianäytteenhistologinentutkimus |  |  | 710 | 547 | 100% | name | 100 |  |  |  |  |  |  |  |  | Pathology study in Colon |
-| 5830 | kolonoskopianäytteidenhistologinentutkimus |  |  | 1765 | 1357 | 100% | name | 100 |  |  | A[86] |  |  |  |  |  | Pathology study in Colon |
-| 5831 | kolposkopianäytteidenhistologinentutkimus |  |  | 2147 | 1354 | 100% | name | 100 |  |  | A[95] |  |  |  |  |  | Pathology study in Cervix |
-| 5832 | ln-pad |  |  | 4329 | 3219 | 100% | name | 100 |  |  | N[460];A[76];AA[838] |  | Ln-Imusolmukkeen histologinen tutkimus |  | Lymph node |  | Pathology study in Lymph node |
-| 5833 | lr-pad |  |  | 5026 | 3491 | 100% | name | 100 |  |  | N[994];A[57];AA[379] |  | Lr-Maksan histologinen tutkimus |  | Liver |  | Pathology study in Liver |
-| 5834 | m-pad |  |  | 816 | 747 | 100% | name | 100 |  |  | N[82] |  | M -Lihaksen histologinen tutkimus |  | Muscle |  | Pathology study in Muscle |
-| 5835 | pl-pad |  |  | 1275 | 1199 | 100% | name | 100 |  |  | N[258] |  | Pl-Istukan histologinen tutkimus |  | Placenta |  | Pathology study in Placenta |
-| 5836 | rinnanpaksuneulabiopsianhistologinentutkimus |  |  | 732 | 558 | 100% | name | 100 |  |  | N[76];A[52] |  |  |  |  |  | Pathology study in Breast |
-| 5837 | sk-ihottumanäytteenhistologinentutkimus |  |  | 1149 | 862 | 100% | name | 100 |  |  | A[34] |  |  |  | Skin |  | Pathology study in Skin |
-| 5838 | sk-padihot |  |  | 26373 | 21421 | 100% | name | 100 |  |  | N[2775];A[78];AA[242] |  | Sk-Ihottumanäytteen histologinen tutkimus |  | Skin |  | Pathology study in Skin |
-| 5839 | ts-colonoskopianäytteidenhistologinentutkimus |  |  | 770 | 535 | 100% | name | 100 |  |  | A[49] |  |  |  | Tissue |  | Pathology study in Colon |
-| 5840 | ts-gastroskopianäytteidenhistologinentutkimus |  |  | 2970 | 2364 | 100% | name | 100 |  |  | N[8];A[40] |  |  |  | Tissue |  | Pathology study in Stomach |
-| 5841 | ts-kolonoskopianäytteidenhistologinentutkimus |  |  | 1810 | 1401 | 100% | name | 100 |  |  | N[7];A[84] |  |  |  | Tissue |  | Pathology study in Colon |
-| 5842 | ts-kolposkopianäytteidenhistologinentutkimus |  |  | 513 | 313 | 100% | name | 100 |  |  | A[115] |  |  |  | Tissue |  | Pathology study in Cervix |
-| 5843 | ts-pad |  |  | 7322 | 3974 | 100% | name | 100 |  |  |  |  |  | Endomyocardiumin histologinen tutkimus; Hermon histologinen tutkimus; Imusolmukkeen histologinen tutkimus; Lihaksen histologinen tutkimus; Luun tai kovakudoksen histologinen tutkimus; Luuytimen histologinen tutkimus; Maksan histologinen tutkimus; Munuaisen histologinen tutkimus; Aivolisäkkeen histologinen tutkimus; Keskushermoston erillinen neuropatologinen tutkimus, obduktionäyte; Keuhkon histologinen tutkimus, parenkyymitaudin selvittely; Istukan histologinen tutkimus; Keuhkon parenkyymitaudin selvittely, biopsianäyte | Tissue |  | Pathology study in Tissue |
-| 5844 | ts-pad-pnb |  |  | 7449 | 6628 | 100% | name | 100 |  |  | N[1012];A[100];AA[1019] |  | Ts-Paksuneulabiopsian histologinen tutkimus |  | Tissue |  | Pathology study in Tissue |
-| 5845 | ts-padbrea |  |  | 13445 | 10610 | 100% | name | 100 |  |  | N[1561];A[126];AA[1272] |  | Ts-Rinnan paksuneulabiopsian histologinen tutkimus |  | Tissue |  | Pathology study in Breast |
-| 5846 | ts-padcolo |  |  | 77083 | 54443 | 100% | name | 100 |  |  | N[11731];A[249];AA[1827] |  | Ts-Kolonoskopianäytteiden histologinen tutkimus |  | Tissue |  | Pathology study in Colon |
-| 5847 | ts-padendo | form | form | 1320 | 1064 | 9% | name+unit | 100 |  |  |  |  | Ts-Kohdun limakalvon histologisen materiaalin tutkimus |  | Tissue |  | Pathology study in Endometrium |
-| 5848 | ts-padendo |  |  | 12727 | 10353 | 91% | name | 100 |  |  | N[2139];A[21];AA[143] |  | Ts-Kohdun limakalvon histologisen materiaalin tutkimus |  | Tissue |  | Pathology study in Endometrium |
-| 5849 | ts-padgast |  |  | 80718 | 63769 | 100% | name | 100 |  |  | N[10308];A[89];AA[601] |  | Ts-Gastroskopianäytteiden histologinen tutkimus |  | Tissue |  | Pathology study in Stomach |
-| 5850 | ts-padkolp | form | form | 769 | 628 | 7% | name+unit | 100 |  |  |  |  | Ts-Kolposkopianäytteiden histologinen tutkimus |  | Tissue |  | Pathology study in Cervix |
-| 5851 | ts-padkolp |  |  | 10357 | 7250 | 93% | name | 100 |  |  | N[1081];A[80];AA[1524] |  | Ts-Kolposkopianäytteiden histologinen tutkimus |  | Tissue |  | Pathology study in Cervix |
-| 5852 | ts-padpros |  |  | 9866 | 8041 | 100% | name | 100 |  |  | N[340];A[362];AA[1839] |  | Ts-Prostatabiopsian histologinen tutkimus |  | Tissue |  | Pathology study in Prostate |
-| 5853 | ts-paksuneulabiopsianhistologinentutkimus |  |  | 784 | 574 | 100% | name | 100 |  |  | N[8];A[40] |  |  |  | Tissue |  | Pathology study in Tissue |
+| 6125 | hoikemseul |  |  | 526 | 384 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 6126 | hoitajiencrp | mg/l | mg/l | 394 | 318 | 49% | name+unit+values | 0.76 | [5, 6, 8, 12, 17, 27, 43, 69, 103] |  | A[258] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 6127 | hoitajiencrp |  |  | 410 | 347 | 51% | name+values | 67.32 | [1.3, 2.5, 3.6, 5.2, 7, 12, 25, 55, 92] |  |  | ABOVE 3%, BELOW 63% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 6128 | hoitajienglukoosi |  |  | 173 | 153 | 100% | name+values | 0.58 | [5.3, 5.8, 6.2, 6.4, 6.9, 7.7, 8.6, 9.9, 12.8] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
+| 6129 | hoitajienu-eryt-o,kemseul |  |  | 230 | 195 | 100% | name | 100 |  |  | A[103] | POS 45%, NEG 55% |  |  |  |  | Erythrocytes [Presence] in Urine by Test strip |
+| 6130 | hoitajienu-gluk-o,kemseul |  |  | 234 | 197 | 100% | name | 100 |  |  | A[21] | POS 9%, NEG 91% |  |  |  |  | Glucose [Presence] in Urine by Test strip |
+| 6131 | hoitajienu-kemseul |  |  | 188 | 161 | 100% | name | 100 |  |  |  |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 6132 | hoitajienu-keto-o,kemseul |  |  | 232 | 195 | 100% | name | 100 |  |  | A[25] | POS 11%, NEG 89% |  |  |  |  | Ketones [Presence] in Urine by Test strip |
+| 6133 | hoitajienu-leuk-o,kemseul |  |  | 232 | 196 | 100% | name | 100 |  |  | A[95] | POS 41%, NEG 59% |  |  |  |  | Leukocytes [Presence] in Urine by Test strip |
+| 6134 | hoitajienu-nitr-o,kemseul |  |  | 234 | 197 | 100% | name | 100 |  |  | A[24] | POS 10%, NEG 90% |  |  |  |  | Nitrite [Presence] in Urine by Test strip |
+| 6135 | hoitajienu-ph,kemseul |  |  | 220 | 187 | 100% | name+values | 0 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  |  |  | pH of Urine by Test strip |
+| 6136 | hoitajienu-prot(kval) |  |  | 229 | 193 | 100% | name | 100 |  |  | A[89] | POS 39%, NEG 61% |  |  |  |  | Protein [Presence] in Urine |
+| 6137 | hoitajienu-suhti,kemseul |  |  | 219 | 185 | 100% | name+values | 3.65 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  |  |  | Specific gravity of Urine by Test strip |
+| 6138 | hörsel |  |  | 112 | 104 | 100% | name | 100 |  |  | N[112] |  |  |  |  |  | Hearing screen [Interpretation] |
+| 6139 | luov.seul. |  |  | 121 | 66 | 100% | name | 100 |  |  | N[62] |  |  |  |  |  | Donor infectious disease screening panel - Serum or Plasma |
+| 6140 | näköseula |  |  | 207 | 183 | 100% | name+values | 3.86 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  | Visual acuity |
+| 6141 | rhdnegseul |  |  | 160 | 140 | 100% | name | 100 |  |  |  |  |  |  |  |  | D Ag [Presence] in Blood |
+| 6142 | s-desvenl | nmol/l | nmol/l | 301 | 180 | 89% | name+unit+values | 0 | [391, 513, 673, 787, 946, 1083, 1224, 1440, 1759] |  | N[194] |  |  |  | Serum |  | Desvenlafaxine [Moles/volume] in Serum or Plasma |
+| 6143 | s-enaseul |  |  | 1444 | 1367 | 100% | name | 100 |  |  | N[853] | POS 10%, NEG 89% |  |  | Serum |  | Extractable nuclear Ab [Presence] in Serum |
+| 6144 | s-ivfseul |  |  | 168 | 117 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Infectious disease screening panel - Serum |
+| 6145 | s-trseul |  |  | 125 | 117 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | First trimester maternal screen panel - Serum |
+| 6146 | s-ypstu1a |  |  | 116 | 111 | 100% | name | 100 |  |  | N[17] | NEG 9%, BELOW 77% |  |  | Serum |  | Yersinia pseudotuberculosis 1a Ab [Titer] in Serum |
+| 6147 | s-äit-seul |  |  | 7994 | 4516 | 100% | name | 100 |  |  | N[130] |  |  |  | Serum |  | Prenatal infectious disease screening panel - Serum |
+| 6148 | s-äit-seula |  |  | 117 | 112 | 100% | name | 100 |  |  | N[55] |  |  |  | Serum |  | Prenatal infectious disease screening panel - Serum |
+| 6149 | s-äitseul |  |  | 25593 | 16497 | 100% | name | 100 |  |  | N[5523] |  |  |  | Serum |  | Prenatal infectious disease screening panel - Serum |
+| 6150 | u-huseula |  |  | 2599 | 1450 | 100% | name | 100 |  |  | N[993] |  |  |  | Urine |  | Drugs of abuse screen panel - Urine |
+| 6151 | u-solutsiskem.seul |  |  | 362 | 184 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis complete panel - Urine |
+| 6152 | vb-he-tase,vb-be.b |  |  | 133 | 108 | 100% | name+values | 6.77 | [-4, -2, 0, 1, 2, 3, 3, 5, 6] |  |  |  |  |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
+| 6153 | vb-he-tase,vb-beecf | mmol/l | mmol/l | 202 | 152 | 100% | name+unit+values | 0 | [-3, -2, 0, 1, 2, 2, 3, 4, 6] | AF[-2.5,2.5] AM[-2.5,2.5] | N[96];L[27];H[79] |  |  |  | Venous blood |  | Base excess [Moles/volume] in Extracellular fluid |
+| 6154 | vb-he-tase,vb-hb |  |  | 327 | 239 | 100% | name+values | 0 | [116, 122, 129, 136, 139, 143, 150, 153, 160] |  |  |  |  |  | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
+| 6155 | vb-he-tase,vb-hco3 | mmol/l | mmol/l | 330 | 240 | 100% | name+unit+values | 0 | [21.7, 23.2, 24.3, 25.4, 26.2, 26.9, 27.5, 28.6, 30.2] | AF[24,28] AM[24,28] | N[162];L[87];H[81] |  |  |  | Venous blood |  | Bicarbonate [Moles/volume] in Venous blood |
+| 6156 | vb-he-tase,vb-k | mmol/l | mmol/l | 328 | 240 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.5] | AF[3.5,4.8] AM[3.5,4.8] | N[279];L[35];H[14] |  |  |  | Venous blood |  | Potassium [Moles/volume] in Venous blood |
+| 6157 | vb-he-tase,vb-na | mmol/l | mmol/l | 330 | 241 | 100% | name+unit+values | 0 | [129, 133, 135, 138, 139, 140, 140, 141, 142] | AF[137,144] AM[137,144] | N[210] |  |  |  | Venous blood | Native preparation | Sodium [Moles/volume] in Venous blood |
+| 6158 | vb-he-tase,vb-pco2 |  |  | 337 | 244 | 88% | name+values | 0 | [4.2, 4.73, 5.05, 5.35, 5.61, 5.78, 5.99, 6.34, 6.9] |  |  |  |  |  | Venous blood |  | Carbon dioxide [Partial pressure] in Venous blood |
+| 6159 | vb-he-tase,vb-ph |  |  | 385 | 279 | 100% | name+values | 0.52 | [7.34, 7.36, 7.38, 7.39, 7.4, 7.41, 7.43, 7.44, 7.48] | AF[7.32,7.42] AM[7.32,7.42] | N[234];L[19];H[120] |  |  |  | Venous blood |  | pH of Venous blood |
+| 6160 | äit-seula |  |  | 210 | 159 | 100% | name | 100 |  |  | N[52] |  |  |  |  |  | Prenatal infectious disease screening panel - Serum |
 

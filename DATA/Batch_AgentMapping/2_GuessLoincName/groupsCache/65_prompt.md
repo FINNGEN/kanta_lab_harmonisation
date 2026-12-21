@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,61 +158,25 @@ Here is group 65 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3000 | -adennho |  |  | 20754 | 12765 | 100% | name | 100 |  |  | N[1272];A[118] | POS <1%, NEG 91% | -Adenovirus, nukleiinihappo (kval) |  |  |  |
-| 3001 | -aspenho |  |  | 699 | 594 | 100% | name | 100 |  |  | N[18];A[9] | POS 4%, NEG 71% | -Aspergillus, nukleiinihappo (kval) |  |  |  |
-| 3002 | -baktnho |  |  | 16157 | 9729 | 100% | name | 100 |  |  | N[3939];A[2355];AA[24] | POS 8%, NEG 18% | -Bakteeri, nukleiinihappo (kval) |  |  |  |
-| 3003 | -bkvnh |  |  | 868 | 211 | 100% | name | 100 |  |  | N[58];A[134] | POS 20%, NEG 75% | -BK-virus, nukleiinihappo (kvant) |  |  |  |
-| 3004 | -bokanho |  |  | 13458 | 8002 | 100% | name | 100 |  |  | N[796];A[36] | POS <1%, NEG 88% | -Bokavirus, nukleiinihappo (kval) |  |  |  |
-| 3005 | -borrnho |  |  | 1871 | 1732 | 100% | name | 100 |  |  | N[207];A[39];AA[7] | POS 3%, NEG 64% | -Borrelia, nukleiinihappo (kval) |  |  |  |
-| 3006 | -dermnho |  |  | 4346 | 3363 | 100% | name | 100 |  |  | N[664];A[306] | POS 8%, NEG 11% | -Dermatofyytit, nukleiinihappo, kval |  |  |  |
-| 3007 | -evirnho |  |  | 8177 | 4846 | 100% | name | 100 |  |  | N[824];A[29] | POS <1%, NEG 97% | -Enterovirus, nukleiinihappo (kval) |  |  |  |
-| 3008 | -piconho |  |  | 5740 | 3838 | 100% | name | 100 |  |  | N[24];A[26] | POS 6%, NEG 68% | -Pikornavirus, nukleiinihappo (kval) |  |  |  |
-| 3009 | -rinonho |  |  | 7670 | 4441 | 100% | name | 100 |  |  | N[792];A[573] | POS 9%, NEG 90% | -Rinovirus, nukleiinihappo (kval) |  |  |  |
-| 3010 | -rs-virus,nukeliinihapon(kval) |  |  | 827 | 587 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
-| 3011 | -rs-virus,nukleiinihappo(kav) |  |  | 505 | 306 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 3012 | -rs-virus,nukleiinihappo(kva) |  |  | 633 | 414 | 100% | name | 100 |  |  | A[12] | NEG 98% |  |  |  |  |
-| 3013 | -rs-virus,nukleiinihappo(kval) |  |  | 4953 | 3071 | 100% | name | 100 |  |  | N[20];A[89] | POS 2%, NEG 98% |  |  |  |  |
-| 3014 | -rsvnho |  |  | 108524 | 58232 | 100% | name | 100 |  |  | N[30459];A[1737] | POS 2%, NEG 94% | -RS-virus, nukleiinihappo (kval) |  |  |  |
-| 3015 | -siennho |  |  | 2465 | 1725 | 100% | name | 100 |  |  | N[535];A[115] | NEG <1% | -Sieni, nukleiinihappo (kval) |  |  |  |
-| 3016 | -toxonho |  |  | 1275 | 659 | 100% | name | 100 |  |  | N[136] | NEG 94% | -Toxoplasma, nukleiinihappo (kval) |  |  |  |
-| 3017 | -vzvnho |  |  | 3293 | 2768 | 100% | name | 100 |  |  | N[656];A[260] | POS 12%, NEG 74% | -Vesirokkovirus, nukleiinihappo (kval) |  |  |  |
-| 3018 | adennho |  |  | 772 | 643 | 100% | name | 100 |  |  |  | NEG 98% |  | -Adenovirus, nukleiinihappo (kval); Adenovirus, nukleiinihappo (kval) |  |  |
-| 3019 | adenovirus,nukleiinihappo(kv |  |  | 632 | 509 | 100% | name | 100 |  |  |  | POS 1%, NEG 93% |  |  |  |  |
-| 3020 | adenovirus,nukleiinihappo(kval) |  |  | 644 | 546 | 100% | name | 100 |  |  | N[7] | POS 1%, NEG 84% |  |  |  |  |
-| 3021 | am-trinho |  |  | 535 | 494 | 95% | name | 100 |  |  | N[139] |  | Am-Trisomia, nukleiinihappo (kval) |  | Amniotic fluid |  |
-| 3022 | bakteerit,nukleiinihappo(kva |  |  | 687 | 506 | 100% | name | 100 |  |  |  | POS 3%, NEG 77% |  |  |  |  |
-| 3023 | bakteerit,nukleiinihappo(kval),uloste |  |  | 2539 | 1869 | 100% | name | 100 |  |  | N[18] | POS 2%, NEG 61% |  |  |  |  |
-| 3024 | bkvnh |  |  | 725 | 170 | 100% | name | 100 |  |  | A[117] | POS 31%, NEG 68% |  | BK-virus, nukleiinihappo (kvant); -BK-virus, nukleiinihappo (kvant) |  |  |
-| 3025 | f-adennho |  |  | 2795 | 2106 | 100% | name | 100 |  |  | N[30];A[6] | POS <1%, NEG 97% | F -Adenovirus, nukleiinihappo (kval) |  | Feces |  |
-| 3026 | f-adenovirus,nukleiinihappo(kval) |  |  | 1258 | 958 | 100% | name | 100 |  |  | N[20] | NEG 98% |  |  | Feces |  |
-| 3027 | f-astrnho |  |  | 5450 | 3624 | 100% | name | 100 |  |  | N[98];A[19] | POS <1%, NEG 98% | F -Astrovirus, nukleiinihappo (kval) |  | Feces |  |
-| 3028 | f-baktnho |  |  | 19535 | 15006 | 100% | name | 100 |  |  | N[1161];A[367] | POS <1%, NEG 15% |  | -Bakteeri, nukleiinihappo (kval); Bakteeri, nukleiinihappo (kval) | Feces |  |
-| 3029 | f-mikrobit,nukleiinihaponosoitus(kval)ulosteesta |  |  | 1197 | 815 | 100% | name | 100 |  |  | N[15];A[20] |  |  |  | Feces |  |
-| 3030 | f-noronho |  |  | 18665 | 14272 | 100% | name | 100 |  |  | N[2265];A[1350] | POS 12%, NEG 75% | F -Norovirus, nukleiinihappo (kval) |  | Feces |  |
-| 3031 | f-norovirus,nukleiinihappo(kval) |  |  | 3050 | 2298 | 100% | name | 100 |  |  | N[72];A[351] | POS 8%, NEG 75% |  |  | Feces |  |
-| 3032 | f-paranho |  |  | 15618 | 11872 | 100% | name | 100 |  |  | N[3482];A[668] | POS <1%, NEG 10% | F -Parasiitit, nukleiinihappo (kval) |  | Feces |  |
-| 3033 | f-rotanho |  |  | 5610 | 4069 | 100% | name | 100 |  |  | N[68];A[48] | POS 1%, NEG 97% | F -Rotavirus, nukleiinihappo (kval) |  | Feces |  |
-| 3034 | f-rotavirus,nukleiinihappo(kval) |  |  | 1258 | 955 | 100% | name | 100 |  |  | N[15];A[11] | POS <1%, NEG 97% |  |  | Feces |  |
-| 3035 | f-salmnho |  |  | 4247 | 3320 | 100% | name | 100 |  |  | N[231];A[8] | POS <1%, NEG 96% | F -Salmonella, nukleiinihappo (kval) |  | Feces |  |
-| 3036 | f-saponho |  |  | 5558 | 4026 | 100% | name | 100 |  |  | N[67];A[43] | POS <1%, NEG 97% | F -Sapovirus, nukleiinihappo (kval) |  | Feces |  |
-| 3037 | f-sapovirus,nukleiinihappo(kval) |  |  | 1256 | 955 | 100% | name | 100 |  |  | N[16] | NEG 98% |  |  | Feces |  |
-| 3038 | f-shignho |  |  | 3191 | 2380 | 100% | name | 100 |  |  | N[177];A[6] | NEG 98% | F -Shigella, nukleiinihappo (kval) |  | Feces |  |
-| 3039 | f-yersnho |  |  | 3959 | 3106 | 100% | name | 100 |  |  | N[128];A[37] | POS <1%, NEG 97% | F -Yersinia, nukleiinihappo (kval) |  | Feces |  |
-| 3040 | jcvnh |  |  | 725 | 170 | 100% | name | 100 |  |  |  | NEG 98% |  | JC-virus, nukleiinihappo (kvant); -JC-virus, nukleiinihappo (kvant) |  |  |
-| 3041 | li-evirnho |  |  | 1369 | 1211 | 100% | name | 100 |  |  | N[59] | POS <1%, NEG 98% | Li-Enterovirus, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 3042 | li-parenho |  |  | 1191 | 1038 | 100% | name | 100 |  |  | N[6] | NEG 99% | Li-Parechovirus, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 3043 | li-vzvnho |  |  | 3055 | 2700 | 100% | name | 100 |  |  | N[536];A[33] | POS 2%, NEG 97% | Li-Vesirokkovirus, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 3044 | p-bkvnh | iu/ml | iu/ml | 1022 | 137 | 17% | name+unit+values | 0 | [35, 62, 130, 280, 530, 1200, 3100, 11000, 49000] |  | A[804] |  | P -BK-virus, nukleiinihappo (kvant) |  | Plasma |  |
-| 3045 | p-bkvnh |  |  | 4953 | 884 | 81% | name | 100 |  |  | N[1470] | BELOW 97% | P -BK-virus, nukleiinihappo (kvant) |  | Plasma |  |
-| 3046 | p-hiv1nh | u/ml | u/ml | 2619 | 517 | 16% | name+unit+values | 4.28 | [22, 26, 31, 36, 45, 57, 80, 133, 690] |  | N[7];A[1023] |  | P -HI-virus 1, nukleiinihappo (kvant) |  | Plasma |  |
-| 3047 | p-hiv1nh |  |  | 13330 | 2349 | 84% | name | 100 |  |  | N[3486] | NEG <1%, BELOW 99% | P -HI-virus 1, nukleiinihappo (kvant) |  | Plasma |  |
-| 3048 | p-jcvnh |  |  | 943 | 140 | 96% | name | 100 |  |  | N[317] | BELOW 97% | P -JC-virus, nukleiinihappo (kvant) |  | Plasma |  |
-| 3049 | pikornavirus,nukleiinihappo(kval) |  |  | 502 | 422 | 100% | name | 100 |  |  | A[26] | POS 6%, NEG 75% |  |  |  |  |
-| 3050 | rs-virus,nukleiinihappo(kval) |  |  | 3611 | 2436 | 100% | name | 100 |  |  | N[91];A[33] | POS 1%, NEG 55% |  |  |  |  |
-| 3051 | rsvnho |  |  | 30325 | 16002 | 100% | name | 100 |  |  | A[367] | POS 2%, NEG 98% |  | -RS-virus, nukleiinihappo (kval) |  |  |
-| 3052 | rsvnukleiinihappo(kval) |  |  | 542 | 424 | 100% | name | 100 |  |  | A[12] | NEG 97% |  |  |  |  |
-| 3053 | salmnho |  |  | 8334 | 5876 | 100% | name | 100 |  |  | N[245];A[27] | POS <1%, NEG 99% |  | Salmonella, nukleiinihappo (kval) |  |  |
-| 3054 | u-bkvnh |  |  | 797 | 207 | 80% | name | 100 |  |  | N[256];A[15] | BELOW 89% | U -BK-virus, nukleiinihappo (kvant) |  | Urine |  |
-| 3055 | u-jcvnh |  |  | 898 | 213 | 90% | name | 100 |  |  | N[292] | BELOW 94% | U -JC-virus, nukleiinihappo (kvant) |  | Urine |  |
-| 3056 | yersnho |  |  | 7803 | 5508 | 100% | name | 100 |  |  | N[248];A[38] | POS <1%, NEG 99% |  | Yersinia, nukleiinihappo (kval) |  |  |
+| 3011 | -calbnho |  |  | 592 | 515 | 100% | name | 100 |  |  | N[91] | POS 4%, NEG 94% |  |  |  |  |
+| 3012 | -canho |  |  | 202 | 190 | 100% | name | 100 |  |  |  | NEG 73% |  |  |  |  |
+| 3013 | -chpnnh |  |  | 162 | 108 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 3014 | -ctjtnho |  |  | 337 | 194 | 100% | name | 100 |  |  | N[115] |  |  |  |  |  |
+| 3015 | -ctngnho |  |  | 13455 | 6721 | 100% | name | 100 |  |  | N[129] |  |  |  |  |  |
+| 3016 | -ctnho |  |  | 128 | 124 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3017 | -staunho |  |  | 183 | 176 | 100% | name | 100 |  |  | A[33] |  |  |  |  |  |
+| 3018 | -stinho |  |  | 348 | 279 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3019 | cldinho |  |  | 111 | 87 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3020 | f-adenonho |  |  | 2772 | 1978 | 100% | name | 100 |  |  | N[37];A[7] | POS <1%, NEG 99% |  |  | Feces |  |
+| 3021 | f-astronho |  |  | 2770 | 1977 | 100% | name | 100 |  |  | N[37];A[11] | POS <1%, NEG 99% |  |  | Feces |  |
+| 3022 | f-cdltnho |  |  | 434 | 295 | 100% | name | 100 |  |  | N[423] | NEG 5% |  |  | Feces |  |
+| 3023 | f-cidtnho |  |  | 122 | 87 | 100% | name | 100 |  |  |  | POS 10%, NEG 90% |  |  | Feces |  |
+| 3024 | f-cldnhok |  |  | 207 | 157 | 100% | name | 100 |  |  |  | NEG 85% |  |  | Feces |  |
+| 3025 | f-crypnho |  |  | 4358 | 3530 | 100% | name | 100 |  |  | N[109];A[39] | POS 3%, NEG 93% |  |  | Feces |  |
+| 3026 | f-cyclnho |  |  | 561 | 452 | 100% | name | 100 |  |  | N[16] | NEG 98% |  |  | Feces |  |
+| 3027 | li-crypnho |  |  | 358 | 327 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3028 | u-chtrnh |  |  | 113 | 63 | 100% | name | 100 |  |  |  | NEG 92% |  |  | Urine |  |
+| 3029 | u-chtrnh-o |  |  | 101 | 64 | 100% | name | 100 |  |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 3030 | u-ctngnh0 |  |  | 259 | 185 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3031 | u-ctngnho |  |  | 27134 | 12270 | 100% | name | 100 |  |  | N[206] |  |  |  | Urine |  |
 

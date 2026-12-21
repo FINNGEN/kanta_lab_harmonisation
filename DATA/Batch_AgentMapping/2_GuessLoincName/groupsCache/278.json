@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 11976,
+      "loinc_name_guess": "APOE gene genotype in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11977,
+      "loinc_name_guess": "SERPINA1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11978,
+      "loinc_name_guess": "CNBP gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11979,
+      "loinc_name_guess": "F2 gene c.*97G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11980,
+      "loinc_name_guess": "F2 gene c.*97G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11981,
+      "loinc_name_guess": "FMR1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11982,
+      "loinc_name_guess": "HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11983,
+      "loinc_name_guess": "Heparin-platelet factor 4 Ab [Units/volume] in Serum or Plasma by Immunoassay"
+    },
+    {
+      "row_id": 11984,
+      "loinc_name_guess": "Heparin-platelet factor 4 Ab [Presence] in Serum or Plasma by Immunoassay"
+    },
+    {
+      "row_id": 11985,
+      "loinc_name_guess": "HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11986,
+      "loinc_name_guess": "HLA-B*57:01 [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11987,
+      "loinc_name_guess": "HLA-DQ2 and HLA-DQ8 panel - Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11988,
+      "loinc_name_guess": "MLH1+MSH2+MSH6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11989,
+      "loinc_name_guess": "MCM6 gene c.-13910C>T [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11990,
+      "loinc_name_guess": "MCM6 gene c.-13910C>T [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11991,
+      "loinc_name_guess": "NPHS1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11992,
+      "loinc_name_guess": "F2 gene c.*97G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 11993,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immune stain"
+    },
+    {
+      "row_id": 11994,
+      "loinc_name_guess": "Vitamin K1 and Vitamin K2 panel - Serum or Plasma"
+    },
+    {
+      "row_id": 11995,
+      "loinc_name_guess": "Vitamin K1 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11996,
+      "loinc_name_guess": "Menaquinone-4 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11997,
+      "loinc_name_guess": "Menaquinone-7 [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11998,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Kidney by Immunofluorescence"
+    },
+    {
+      "row_id": 11999,
+      "loinc_name_guess": "HLA-B27 [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 12000,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immune stain"
+    },
+    {
+      "row_id": 12001,
+      "loinc_name_guess": "MCM6 gene c.-13910C>T [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 12002,
+      "loinc_name_guess": "MCM6 gene c.-13910C>T [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 12003,
+      "loinc_name_guess": "F2 gene c.*97G>A [Presence] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 12004,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Skin by Immunofluorescence"
+    },
+    {
+      "row_id": 12005,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Skin by Immunofluorescence"
+    },
+    {
+      "row_id": 12006,
+      "loinc_name_guess": "ERBB2 gene amplification [Presence] in Tissue by ISH"
+    },
+    {
+      "row_id": 12007,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immune stain"
+    },
+    {
+      "row_id": 12008,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immunofluorescence"
+    },
+    {
+      "row_id": 12009,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immune stain"
+    }
+  ],
+  "reflection": "This group consists largely of molecular genetics (`-D`) tests, pathology/immunohistochemistry/immunofluorescence (`PAD-IH`, `PAD-IF`, `ISH`) orders, heparin-induced thrombocytopenia (`b-hepartp`), and vitamin K subtests. Key ambiguities: (1) Many pathology orders (`ts-pad-ih`, `ts-pad-if`, `sk-pad-if`, `ki-pad-if`) are generic tissue/organ stain orders without specifying the target antigen or antibody, so they map only to broad LOINC microscopic observation concepts rather than specific biomarkers. (2) `b-hepartp` appears both quantitatively in `u/ml` (consistent with an automated PF4-heparin IgG immunoassay) and qualitatively without a unit (`POS`/`NEG` results), and uses a `B-` blood prefix even though HIT antibodies are assayed in serum or plasma. (3) `b-fii-d` has a spurious `form` unit in 2% of records (row 11979), which is an administrative artifact rather than a distinct laboratory measurement. (4) Vitamin K codes (`k-vitamiinitk1jak2,pakettitutkimus` and its `osatutkimus` subtests) lack specimen prefixes in `TEST_NAME`, requiring serum/plasma to be inferred from the `ug/l` concentrations."
+}

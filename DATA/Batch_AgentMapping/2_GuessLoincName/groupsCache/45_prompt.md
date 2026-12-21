@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,43 +158,41 @@ Here is group 45 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2031 | -pes.jäl | e6/ml | e6/ml | 1487 | 716 | 91% | name+unit+values | 0 | [0.9, 1.8, 2.5, 3.1, 3.9, 4.6, 6.5, 14, 26] |  | N[754] |  |  |  |  |  |
-| 2032 | -pes.til | ml | ml | 1411 | 688 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2, 2.5, 3, 3, 3.5, 4.5] |  | N[796] |  |  |  |  |  |
-| 2033 | blastit | % | % | 2042 | 779 | 7% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] | N[1595];A[37];H[370] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  |
-| 2034 | blastit |  |  | 26508 | 9314 | 93% | name | 99.92 |  | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1281] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  |
-| 2035 | epiteelit | e6/l | e6/l | 8173 | 4592 | 96% | name+unit+values | 0.06 | [0.3, 0.6, 1, 1.5, 2.2, 3.2, 5, 8.9, 18.9] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[6487];A[890];H[572] |  |  |  |  |  |
-| 2036 | f-cldiseul |  |  | 1079 | 831 | 100% | name | 100 |  |  |  | POS 10%, NEG 85% |  |  | Feces |  |
-| 2037 | hoikemseul |  |  | 526 | 384 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
-| 2038 | l-blastit | % | % | 28141 | 7760 | 15% | name+unit+values | 1.06 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[4263];A[3466];H[488] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  |
-| 2039 | l-blastit |  |  | 165520 | 35492 | 85% | name+values | 99.68 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1770];A[13];H[12] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  |
-| 2040 | levyepiteelit |  |  | 728 | 639 | 61% | name | 100 |  |  | N[369] |  |  |  |  |  |
-| 2041 | li-blastit |  |  | 1401 | 548 | 100% | name | 100 |  |  | N[367] | NEG 3% | Li-Blastisolut |  | Cerebrospinal fluid |  |
-| 2042 | mmse |  |  | 524 | 255 | 100% | name | 94.66 |  |  |  |  |  |  |  |  |
-| 2043 | p-alko |  |  | 611 | 456 | 100% | name | 100 |  |  | A[66] |  |  | Alkoholit | Plasma |  |
-| 2044 | pienetepiteelisolut |  |  | 1545 | 1201 | 81% | name | 99.48 |  |  | N[603] | POS 42%, BELOW 56% |  |  |  |  |
-| 2045 | pt-miesl |  |  | 890 | 682 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2046 | s-10mlgeel |  |  | 544 | 296 | 100% | name | 100 |  |  | N[21] |  |  |  | Serum |  |
-| 2047 | s-alko |  |  | 530 | 406 | 100% | name | 100 |  |  | N[89] |  | S -Alkoholit |  | Serum |  |
-| 2048 | s-enaseul |  |  | 1444 | 1367 | 100% | name | 100 |  |  | N[853] | POS 10%, NEG 89% |  |  | Serum |  |
-| 2049 | s-neulanpisto,altistunut |  |  | 598 | 379 | 100% | name | 100 |  |  | N[432] |  |  |  | Serum |  |
-| 2050 | s-äit-seul |  |  | 7994 | 4516 | 100% | name | 100 |  |  | N[130] |  |  |  | Serum |  |
-| 2051 | s-äitseul |  |  | 25593 | 16497 | 100% | name | 100 |  |  | N[5523] |  |  |  | Serum |  |
-| 2052 | u-epilevy | e6/l | e6/l | 15950 | 8480 | 98% | name+unit+values | 0 | [0, 0.1, 0.3, 0.6, 1, 1.4, 2.5, 4.8, 11.6] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[771];H[1052] |  |  |  | Urine |  |
-| 2053 | u-epipien | e6/l | e6/l | 17739 | 9134 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.4, 0.6, 0.9, 1.1, 1.7, 2.7, 5.2] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | A[3247];H[3945] |  |  |  | Urine |  |
-| 2054 | u-epiteelisolu | e6/l | e6/l | 4732 | 2483 | 99% | name+unit+values | 0 | [0.3, 0.7, 1.2, 1.7, 2.5, 3.6, 5.6, 9.5, 18.8] | AF[0,10] AM[0,10] | A[774] |  |  |  | Urine |  |
-| 2055 | u-epiteelisolut | e6/l | e6/l | 35320 | 13964 | 99% | name+unit+values | 0 | [0.3, 0.6, 1, 1.4, 2, 3, 4.7, 7.9, 16.1] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[17282];A[2542];H[2552] |  |  |  | Urine |  |
-| 2056 | u-epiteelit | e6/l | e6/l | 4206 | 2401 | 99% | name+unit+values | 0.02 | [0.2, 0.4, 0.8, 1.2, 1.7, 2.5, 3.7, 6, 12.9] | AF[0,10] AM[0,10] | N[771];A[462] |  |  |  | Urine |  |
-| 2057 | u-epitel |  | u/field | 1994 | 844 | 59% | name+unit+values | 43.78 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[0,4] AM[0,4] | N[1937];A[57] | ABOVE <1% |  |  | Urine |  |
-| 2058 | u-epitel | u/field | u/field | 1382 | 506 | 41% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  | N[1382] |  |  |  | Urine |  |
-| 2059 | u-epitla | e6/l | e6/l | 2612 | 1465 | 98% | name+unit+values | 0.04 | [0, 1, 1, 2, 3, 3, 5, 8, 14] | AF[,10] AM[,10] | A[393] |  |  |  | Urine |  |
-| 2060 | u-huseula |  |  | 2599 | 1450 | 100% | name | 100 |  |  | N[993] |  |  |  | Urine |  |
-| 2061 | u-kemse-o |  |  | 535 | 289 | 100% | name | 100 |  |  |  | POS 14%, NEG 9% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 2062 | u-kemseu |  |  | 15299 | 4663 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 2063 | u-kemseup |  |  | 5481 | 4170 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 2064 | u-levyepiteelisolut | e6/l | e6/l | 13133 | 6844 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[612];A[1292];H[34] |  |  |  | Urine |  |
-| 2065 | u-levyepiteelisolut |  |  | 502 | 383 | 4% | name | 97.01 |  | AF[,10] | N[168];A[41] | ABOVE 8%, BELOW 7% |  |  | Urine |  |
-| 2066 | u-menetel |  |  | 15742 | 4928 | 100% | name | 100 |  |  | N[894] |  |  |  | Urine |  |
-| 2067 | u-pienetepiteelisolut | e6/l | e6/l | 13016 | 6734 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 2, 4] | AF[,10] AM[,10] MF[,10] MM[,10] | N[489];A[381];H[8] |  |  |  | Urine |  |
-| 2068 | u-pienetepiteelisolut |  |  | 509 | 395 | 4% | name | 98.04 |  |  | N[201] | POS 2%, BELOW 3% |  |  | Urine |  |
-| 2069 | verenvalkosolut | e9/l | e9/l | 3682 | 868 | 100% | name+unit+values | 0 | [4.7, 5.5, 6.2, 6.7, 7.3, 7.9, 8.6, 9.7, 11.2] | AF[3.4,8.2] AM[3.4,8.2] | N[2321];L[53];H[1308] |  |  |  |  |  |
+| 2045 | -patlis2 |  |  | 135 | 70 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2046 | b-mpadp | u | u | 874 | 675 | 97% | name+unit+values | 0.46 | [15, 20, 25, 30, 37, 43, 52, 65, 80] |  | A[653] |  |  |  | Blood |  |
+| 2047 | pad1 |  |  | 2804 | 1540 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2048 | patlislaus |  |  | 454 | 447 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2049 | ts-pad-0 |  |  | 1205 | 1119 | 100% | name | 100 |  |  | N[245];AA[287] |  |  |  | Tissue |  |
+| 2050 | ts-pad-0-u |  |  | 194 | 170 | 100% | name | 100 |  |  | N[9] |  |  |  | Tissue |  |
+| 2051 | ts-pad-1co |  |  | 3927 | 2861 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2052 | ts-pad-1tk |  |  | 525 | 453 | 100% | name | 100 |  |  | N[145];A[40] |  |  |  | Tissue |  |
+| 2053 | ts-pad-1tu |  |  | 1838 | 1645 | 100% | name | 100 |  |  | N[83];AA[41] |  |  |  | Tissue |  |
+| 2054 | ts-pad-1x2 |  |  | 118 | 112 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2055 | ts-pad-1x3 |  |  | 272 | 258 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2056 | ts-pad-2tu |  |  | 299 | 285 | 100% | name | 100 |  |  | N[8];AA[24] |  |  |  | Tissue |  |
+| 2057 | ts-pad-3co |  |  | 176 | 165 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2058 | ts-pad-3tu |  |  | 1602 | 1477 | 100% | name | 100 |  |  | N[238];AA[114] |  |  |  | Tissue |  |
+| 2059 | ts-pad-4tu |  |  | 4674 | 4229 | 100% | name | 100 |  |  | N[1005];AA[434] |  |  |  | Tissue |  |
+| 2060 | ts-pad-5tu |  |  | 11308 | 10089 | 100% | name | 100 |  |  | N[890];A[35];AA[2669] |  |  |  | Tissue |  |
+| 2061 | ts-pad-bio |  |  | 7108 | 6810 | 100% | name | 100 |  |  | N[2342] |  |  |  | Tissue |  |
+| 2062 | ts-pad-ev |  |  | 9104 | 7233 | 100% | name | 100 |  |  | N[524];AA[99] |  |  |  | Tissue |  |
+| 2063 | ts-pad-ih2 |  |  | 308 | 276 | 100% | name | 100 |  |  | N[16];A[34] |  |  |  | Tissue |  |
+| 2064 | ts-pad-ihu |  |  | 170 | 128 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2065 | ts-pad-lau |  |  | 536 | 383 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2066 | ts-pad-pol |  |  | 275 | 256 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2067 | ts-pad-tk |  |  | 20920 | 15674 | 100% | name | 100 |  |  | N[660];A[533];AA[132] |  |  |  | Tissue |  |
+| 2068 | ts-pad-y |  |  | 16029 | 10519 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2069 | ts-pad1 |  |  | 831 | 577 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2070 | ts-pad2 |  |  | 137 | 128 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2071 | ts-padfish |  |  | 294 | 279 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2072 | ts-padgas |  |  | 139 | 133 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2073 | ts-padgas2 |  |  | 1497 | 1388 | 100% | name | 100 |  |  | N[283];AA[25] |  |  |  | Tissue |  |
+| 2074 | ts-padgyn |  |  | 290 | 152 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2075 | ts-padlis1 |  |  | 594 | 574 | 100% | name | 100 |  |  | N[23] |  |  |  | Tissue |  |
+| 2076 | ts-padmakr |  |  | 2840 | 2639 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2077 | ts-padpak2 |  |  | 1435 | 1342 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2078 | ts-padpak3 |  |  | 473 | 448 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2079 | ts-padsuu |  |  | 348 | 320 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2080 | ts-padtuor |  |  | 102 | 81 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2081 | ts-patlask |  |  | 281 | 244 | 100% | name | 100 |  |  | N[99] |  |  |  | Tissue |  |
 

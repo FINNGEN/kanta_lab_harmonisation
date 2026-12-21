@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,37 +158,51 @@ Here is group 4 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 119 | -bakt-lm |  |  | 545 | 265 | 100% | name | 100 |  |  |  |  |  |  |  | Species identification |
-| 120 | b-bakt-vi |  |  | 1756 | 907 | 100% | name | 100 |  |  |  | NEG 20% |  |  | Blood | Culture |
-| 121 | b-baktsvi |  |  | 6515 | 2453 | 100% | name | 100 |  |  |  | POS 2%, NEG 92% |  |  | Blood |  |
-| 122 | b-baktvi. |  |  | 2240 | 934 | 100% | name | 100 |  |  |  | NEG 3% |  |  | Blood |  |
-| 123 | b-baktvij |  |  | 1818 | 537 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 124 | b-lakt-vt | mmol/l | mmol/l | 25937 | 3575 | 100% | name+unit+values | 0 | [0.5, 0.6, 0.8, 0.9, 1, 1.2, 1.4, 1.7, 2.4] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[21660];L[1308];H[2969] |  |  |  | Blood |  |
-| 125 | b-laktevt |  |  | 572 | 370 | 58% | name+values | 1.57 | [0.72, 0.87, 1, 1.15, 1.33, 1.54, 1.74, 2.12, 2.85] |  | A[172] |  |  |  | Blood |  |
-| 126 | b-laktteh | mmol/l | mmol/l | 60136 | 10083 | 86% | name+unit+values | 0 | [0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.6, 1.9, 2.5] | AF[0.5,1.7] AM[0.5,1.7] MF[0.5,1.7] MM[0.5,1.7] | A[14905] |  |  |  | Blood |  |
-| 127 | b-laktteh |  |  | 9391 | 1948 | 14% | name | 100 |  | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[2389] | ABOVE <1% |  |  | Blood |  |
-| 128 | bakteerit |  |  | 9313 | 5285 | 100% | name | 100 |  |  | N[1217] | POS <1%, NEG 65% |  |  |  |  |
-| 129 | f-baktvip |  |  | 17335 | 13603 | 100% | name | 100 |  |  | N[6527];A[1010] | NEG <1% |  |  | Feces |  |
-| 130 | s-aitneu |  |  | 1009 | 875 | 100% | name | 100 |  |  | N[481];A[33] | POS 9%, NEG 85% |  |  | Serum |  |
-| 131 | u-bact |  |  | 4569 | 3399 | 100% | name+values | 19.15 | [0.9, 2.9, 4.9, 9.2, 17.8, 36.4, 89, 322.4, 1910] |  | N[31] |  |  |  | Urine |  |
-| 132 | u-bakt | e6/l | e6/l | 12886 | 3692 | 3% | name+unit+values | 0 | [1, 2, 4, 6, 13, 30, 94, 551, 5242] | AF[0,70] AM[0,70] MF[0,70] MM[0,70] | A[4145];H[10] |  |  |  | Urine |  |
-| 133 | u-bakt | estimate | estimate | 14086 | 7463 | 3% | name+unit | 99.67 |  |  |  |  |  |  | Urine |  |
-| 134 | u-bakt |  |  | 398476 | 120981 | 94% | name+values | 99.75 | [0, 0, 0, 0, 0, 0, 0, 1, 3] | AF[0,70] AM[0,70] | N[110163];A[5074] | POS 27%, NEG 55%, ABOVE <1% |  |  | Urine |  |
-| 135 | u-bakt-vi |  |  | 14927 | 4992 | 100% | name | 100 |  |  | A[868] | POS <1%, NEG 27%, ABOVE 12%, BELOW <1% |  |  | Urine | Culture |
-| 136 | u-bakt. | u/field | u/field | 554 | 314 | 25% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[554] |  |  |  | Urine |  |
-| 137 | u-bakt. |  |  | 1622 | 514 | 75% | name | 100 |  |  | N[1622] | POS 1% |  |  | Urine |  |
-| 138 | u-baktbv | e6/l | e6/l | 3962 | 1595 | 98% | name+unit+values | 0 | [1, 2, 4, 7, 16, 44, 169, 1231, 12900] |  |  |  |  |  | Urine |  |
-| 139 | u-bakteeri |  |  | 3074 | 2144 | 100% | name | 100 |  |  |  | POS 36%, NEG 44% |  |  | Urine |  |
-| 140 | u-bakteerit | e6/l | e6/l | 2619 | 1164 | 9% | name+unit+values | 0 | [1, 4, 7, 16, 45, 173, 950, 7155, 27360] | AF[0,70] AM[0,70] | N[23];A[12];H[1202] |  |  |  | Urine |  |
-| 141 | u-bakteerit |  |  | 28089 | 14366 | 91% | name | 99.97 |  | AF[0,70] AM[0,70] | N[1514];A[130] | POS 15%, NEG 54% |  |  | Urine |  |
-| 142 | u-baktjvi. |  |  | 11571 | 3971 | 100% | name | 100 |  |  | N[20];A[1815] |  |  |  | Urine |  |
-| 143 | u-baktla |  |  | 4577 | 2146 | 100% | name | 100 |  |  |  | POS 15%, NEG 77% |  |  | Urine |  |
-| 144 | u-bakts |  |  | 1045 | 571 | 100% | name | 100 |  |  | N[1045] | NEG 24% |  |  | Urine |  |
-| 145 | u-baktseu |  |  | 39889 | 9826 | 100% | name | 100 |  |  | N[15801] | NEG 28% |  |  | Urine |  |
-| 146 | u-baktsjvi |  |  | 560 | 478 | 100% | name | 100 |  |  | A[32] |  |  |  | Urine |  |
-| 147 | u-bakttun |  |  | 653 | 297 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 148 | u-baktv |  |  | 1155 | 311 | 100% | name | 100 |  |  |  | NEG 39%, ABOVE 29%, BELOW 7% |  |  | Urine |  |
-| 149 | u-baktvi/ |  |  | 563 | 245 | 100% | name | 100 |  |  |  | NEG 44%, ABOVE 16%, BELOW 7% |  |  | Urine |  |
-| 150 | u-baktvi/oma |  |  | 629 | 262 | 100% | name | 100 |  |  |  | POS 3%, NEG 43%, ABOVE 7%, BELOW 2% |  |  | Urine |  |
-| 151 | u-baktvtk |  |  | 1638 | 697 | 100% | name | 100 |  |  |  | NEG 41%, ABOVE 9%, BELOW 3% |  |  | Urine |  |
+| 156 | 13157 |  |  | 122 | 119 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 157 | 13185 | % | % | 145 | 95 | 88% | name+unit+values | 0 | [43, 59, 72, 76, 82, 86, 90, 92, 96] |  |  |  |  |  |  |  |
+| 158 | 13187 | % | % | 1165 | 761 | 84% | name+unit+values | 0 | [8, 12, 19, 27, 38, 51, 67, 81, 92] |  |  |  |  |  |  |  |
+| 159 | 13187 |  |  | 218 | 197 | 16% | name | 100 |  |  |  |  |  |  |  |  |
+| 160 | 13189 | % | % | 558 | 397 | 96% | name+unit+values | 0 | [36, 61, 75, 84, 89, 92, 95, 97, 98] |  |  |  |  |  |  |  |
+| 161 | 13192 | % | % | 211 | 139 | 26% | name+unit+values | 0 | [0, 1, 3, 8, 22, 41, 58, 74, 84] |  |  |  |  |  |  |  |
+| 162 | 13192 |  |  | 600 | 528 | 74% | name | 100 |  |  |  |  |  |  |  |  |
+| 163 | 13193 | % | % | 211 | 139 | 26% | name+unit+values | 0 | [18, 28, 42, 59, 79, 93, 97, 99, 100] |  |  |  |  |  |  |  |
+| 164 | 13193 |  |  | 604 | 530 | 74% | name | 100 |  |  |  |  |  |  |  |  |
+| 165 | 13982 | ug/l | ug/l | 936 | 294 | 50% | name+unit+values | 0 | [0.007, 0.009, 0.011, 0.014, 0.018, 0.024, 0.032, 0.054, 0.092] |  |  |  |  |  |  |  |
+| 166 | 13982 |  |  | 950 | 304 | 50% | name | 100 |  |  |  |  |  |  |  |  |
+| 167 | 13983 | ug/l | ug/l | 860 | 325 | 78% | name+unit+values | 0 | [0.014, 0.03, 0.052, 0.087, 0.124, 0.175, 0.271, 0.406, 0.749] |  |  |  |  |  |  |  |
+| 168 | 13983 |  |  | 238 | 132 | 22% | name | 100 |  |  |  | BELOW 100% |  |  |  |  |
+| 169 | 13984 | ug/l | ug/l | 985 | 300 | 79% | name+unit+values | 0 | [0.018, 0.056, 0.135, 0.302, 0.848, 2.5, 5.13, 6.87, 8.98] |  |  |  |  |  |  |  |
+| 170 | 13984 |  |  | 260 | 102 | 21% | name | 92.31 |  |  |  | BELOW 92% |  |  |  |  |
+| 171 | 22057 |  |  | 109 | 109 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 172 | 22058 |  |  | 214 | 169 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 173 | 22059 |  |  | 576 | 574 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 174 | 22080 |  |  | 103 | 101 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 175 | 22083 |  |  | 4338 | 2291 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 176 | 22089 |  |  | 320 | 307 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 177 | 22102 | nmol/l | nmol/l | 218 | 165 | 97% | name+unit+values | 0 | [49, 66, 79, 89, 99, 111, 127, 175, 291] |  | A[95] |  |  |  |  |  |
+| 178 | 22108 | s | s | 750 | 646 | 96% | name+unit+values | 0 | [31, 33, 34, 35, 37, 38, 41, 45, 57] |  |  |  |  |  |  |  |
+| 179 | 23266 |  |  | 132 | 82 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 180 | 23267 |  |  | 132 | 82 | 100% | name | 100 |  |  |  | NEG 78% |  |  |  |  |
+| 181 | 23268 |  |  | 132 | 82 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 182 | 23269 |  |  | 132 | 82 | 100% | name | 100 |  |  |  | NEG 92% |  |  |  |  |
+| 183 | 23270 |  |  | 132 | 82 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 184 | 23271 |  |  | 132 | 82 | 100% | name | 100 |  |  |  | NEG 94% |  |  |  |  |
+| 185 | 23272 |  |  | 133 | 83 | 100% | name | 100 |  |  |  | NEG 91% |  |  |  |  |
+| 186 | 50073 |  |  | 454 | 291 | 100% | name | 97.14 |  |  |  |  |  |  |  |  |
+| 187 | 5381 | mmol/l | mmol/l | 853 | 560 | 93% | name+unit+values | 0 | [18.3, 21, 22.6, 23.7, 24.7, 25.6, 26.6, 28.6, 31.5] |  | A[445] |  |  |  |  |  |
+| 188 | 5382 | mmol/l | mmol/l | 814 | 550 | 89% | name+unit+values | 0 | [-7.3, -4, -1.9, -0.7, 0.4, 1.5, 2.7, 4.2, 6.9] |  | A[411] |  |  |  |  |  |
+| 189 | 5382 |  |  | 102 | 83 | 11% | name | 60.78 |  |  |  |  |  |  |  |  |
+| 190 | 5383 | °c | °c | 854 | 563 | 93% | name+unit+values | 0 | [35.9, 36.3, 36.7, 36.9, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  |  |  |
+| 191 | 5384 | g/l | g/l | 851 | 559 | 93% | name+unit+values | 0 | [102, 114, 122, 128, 133, 139, 146, 153, 160] |  | A[380] |  |  |  |  |  |
+| 192 | 5385 | mmol/l | mmol/l | 569 | 436 | 94% | name+unit+values | 0 | [20.3, 22.7, 24, 25.3, 26.5, 27.5, 28.6, 29.6, 31.4] |  | A[238] |  |  |  |  |  |
+| 193 | 5386 | mmol/l | mmol/l | 500 | 396 | 83% | name+unit+values | 0 | [-5.7, -1.9, 0.1, 1.2, 2.1, 3, 4, 5.2, 6.8] |  | A[283] |  |  |  |  |  |
+| 194 | 5386 |  |  | 103 | 86 | 17% | name+values | 33.01 | [-6.8, -4.7, -3.9, -3.1, -2.7, -1.7, -1.4, -0.8, -0.6] |  | A[29] |  |  |  |  |  |
+| 195 | 5387 | °c | °c | 568 | 436 | 94% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  |
+| 196 | 5388 | g/l | g/l | 568 | 436 | 94% | name+unit+values | 0 | [94, 109, 118, 127, 134, 141, 147, 153, 160] |  | A[251] |  |  |  |  |  |
+| 197 | 5389 | mmol/l | mmol/l | 503 | 191 | 95% | name+unit+values | 0 | [17.9, 19.4, 20.4, 21.3, 22.1, 23, 23.8, 25, 27] |  | A[293] |  |  |  |  |  |
+| 198 | 5400 | mmol/l | mmol/l | 129 | 89 | 24% | name+unit+values | 0 | [0.1, 0.4, 0.9, 1.4, 2.1, 2.9, 3.3, 4.3, 5.7] |  | A[47] |  |  |  |  |  |
+| 199 | 5400 |  |  | 399 | 140 | 76% | name+values | 6.52 | [-8.5, -6.4, -5.5, -4.6, -3.7, -3.1, -2.3, -1.6, -0.9] |  | A[224] |  |  |  |  |  |
+| 200 | 5401 | g/l | g/l | 503 | 191 | 95% | name+unit+values | 0 | [104, 110, 116, 122, 127, 133, 140, 147, 159] |  |  |  |  |  |  |  |
+| 201 | 54070 |  |  | 748 | 545 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 202 | 5408 | mmol/l | mmol/l | 561 | 431 | 93% | name+unit+values | 0 | [4.8, 5.3, 5.6, 6.1, 6.5, 7.1, 8.2, 10, 14.5] |  | A[346] |  |  |  |  |  |
 

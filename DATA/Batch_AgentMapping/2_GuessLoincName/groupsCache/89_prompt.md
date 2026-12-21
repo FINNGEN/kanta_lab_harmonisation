@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,39 +158,67 @@ Here is group 89 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4058 | b-inr-vt |  |  | 689 | 119 | 100% | name+values | 2.76 | [1.6, 2, 2.1, 2.3, 2.4, 2.6, 2.7, 2.9, 3.4] |  | A[575];H[14] |  | B -Tromboplastiiniaika, vieritutkimus |  | Blood |  |
-| 4059 | cb-tt-inr | inr | inr | 1073 | 55 | 89% | name+unit | 0.28 |  |  | A[429] |  | cB-Tromboplastiiniaika ihopistosnäytteestä |  | Capillary blood |  |
-| 4060 | p-aptt | s | s | 152220 | 69071 | 98% | name+unit+values | 0.05 | [24.6, 26, 27, 28, 30, 31, 33, 36, 45] | AF[25,37] AM[25,37] MF[28,37] MM[28,37] | N[29753];A[35081];L[7881];H[10291] |  | P -Tromboplastiiniaika, aktivoitu, partiaalinen |  | Plasma |  |
-| 4061 | p-aptt |  |  | 3262 | 2381 | 2% | name | 100 |  | AF[25,31] AM[25,31] MF[28,37] MM[28,37] | N[155];A[1251];L[24];H[169] | ABOVE 15%, BELOW 10% | P -Tromboplastiiniaika, aktivoitu, partiaalinen |  | Plasma |  |
-| 4062 | p-inr-vt | inr | inr | 1439 | 970 | 14% | name+unit+values | 0 | [1, 1, 1, 1, 1.1, 1.3, 1.9, 2.4, 2.9] | AF[2,3] AM[2,3] | N[42];A[953] |  |  | Tromboplastiiniaika, vieritutkimus | Plasma |  |
-| 4063 | p-inr-vt |  |  | 8921 | 1688 | 86% | name+values | 4.63 | [1.3, 1.7, 2, 2.1, 2.3, 2.4, 2.6, 2.9, 3.3] | AF[2,3] AM[2,3] | N[2384];A[1627] | ABOVE <1% |  | Tromboplastiiniaika, vieritutkimus | Plasma |  |
-| 4064 | p-trombai | s | s | 32404 | 13827 | 90% | name+unit+values | 0.01 | [17, 18, 19, 20, 21, 22, 23, 25, 28] | AF[17,25] AM[17,25] MF[17,25] MM[17,25] | N[12128];A[4232];L[471];H[3651] |  | P -Trombiiniaika |  | Plasma |  |
-| 4065 | p-trombai |  |  | 3542 | 2175 | 10% | name+values | 94.44 | [16, 17, 18, 18, 19, 20, 21, 21, 24] | AF[17,25] AM[17,25] MF[17,25] MM[17,25] | N[250];A[747];L[20];H[686] | ABOVE 40%, BELOW 1% | P -Trombiiniaika |  | Plasma |  |
-| 4066 | p-tromboblastiiniaika | % | % | 1006 | 656 | 99% | name+unit+values | 0 | [49, 63, 70, 77, 85, 93, 101, 110, 122] | AF[70,130] | A[362] |  |  |  | Plasma |  |
-| 4067 | p-tromboplastiiniaika | % | % | 3875 | 2411 | 85% | name+unit+values | 0 | [55, 67, 75, 82, 88, 94, 101, 108, 119] | AF[70,130] AM[70,130] | N[133];A[991];L[17] |  |  |  | Plasma |  |
-| 4068 | p-tromboplastiiniaika |  |  | 685 | 286 | 15% | name+values | 46.86 | [1.2, 1.8, 2, 2.2, 2.3, 2.5, 2.7, 2.9, 3.3] | AF[70,130] AM[70,130] | N[232];A[47] | ABOVE 6% |  |  | Plasma |  |
-| 4069 | p-tromboplastiiniaika,aktivoitu,partiaalinen | s | s | 2586 | 1910 | 95% | name+unit+values | 0 | [24, 25, 26, 26, 27, 29, 30, 32, 36] | AF[23,33] AM[23,33] | N[52];A[395] |  |  |  | Plasma |  |
-| 4070 | p-tromboplastiiniaika,inr,tt |  |  | 12438 | 1450 | 100% | name+values | 0.88 | [1.1, 1.5, 2, 2.2, 2.4, 2.5, 2.7, 2.9, 3.3] | AF[2,3.5] AM[2,3.5] | L[3642];H[781];HH[16] | BELOW <1% |  |  | Plasma |  |
-| 4071 | p-tromboplastiiniaika,inr-tulos | 1 | 1 | 21875 | 1245 | 63% | name+unit+values | 0.01 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] | AF[2,3.5] AM[2,3.5] | N[14280];A[919];L[2752];H[1344];HH[29] |  |  |  | Plasma |  |
-| 4072 | p-tromboplastiiniaika,inr-tulos | inr | inr | 11781 | 2987 | 34% | name+unit+values | 0 | [1, 1.1, 1.1, 1.4, 1.9, 2.2, 2.4, 2.7, 3] | AF[0.9,1.2] AM[0.9,1.2] | A[7127] |  |  |  | Plasma |  |
-| 4073 | p-tromboplastiiniaika,inr-tulos |  |  | 826 | 404 | 2% | name | 100 |  | AF[0.9,1.2] AM[0.9,1.2] | A[28];L[26];HH[6] | ABOVE 3%, BELOW 7% |  |  | Plasma |  |
-| 4074 | p-tromboplastiiniaika,inr-tulostus | inr | inr | 52589 | 7834 | 98% | name+unit+values | 0 | [1.1, 1.3, 1.9, 2.1, 2.3, 2.5, 2.7, 2.9, 3.3] | AF[2,3] AM[2,3] | N[6601];A[20849];L[209];H[158] |  |  |  | Plasma |  |
-| 4075 | p-tromboplastiiniaika,inr-tulostus |  |  | 1134 | 612 | 2% | name | 100 |  | AF[2,3.5] AM[2,3.5] | N[20];A[117] | ABOVE 1%, BELOW 9% |  |  | Plasma |  |
-| 4076 | p-tt | % | % | 505490 | 115981 | 99% | name+unit+values | 0.01 | [51, 65, 74, 82, 88, 95, 102, 110, 122] | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | N[188017];A[65803];L[71086];H[13937] |  | P -Tromboplastiiniaika |  | Plasma |  |
-| 4077 | p-tt |  |  | 4857 | 3727 | 1% | name | 100 |  | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | N[263];A[1250];L[162];H[735] | ABOVE 62%, BELOW 5% | P -Tromboplastiiniaika |  | Plasma |  |
-| 4078 | p-tt-inr | inr | inr | 1436496 | 169184 | 95% | name+unit+values | 0.05 | [1, 1.1, 1.2, 1.5, 1.9, 2.2, 2.4, 2.7, 3.1] | AF[0.9,1.2] AM[0.9,1.2] MF[2,3] MM[2,3] | N[180131];A[640849];AA[29];L[105212];H[103117];HH[360] |  | P -Tromboplastiiniaika, INR-tulostus |  | Plasma |  |
-| 4079 | p-tt-inr | form | inr | 24200 | 752 | 2% | name+unit+values | 0.01 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] | AF[2,3] AM[2,3] | N[21822];A[1734];L[214];H[84] |  | P -Tromboplastiiniaika, INR-tulostus |  | Plasma |  |
-| 4080 | p-tt-inr |  |  | 52410 | 19762 | 3% | name | 100 |  | AF[2,3] AM[0.9,1.2] MF[2,3] | N[2721];A[26105];AA[6];L[123];H[179];HH[158] | ABOVE 2%, BELOW 6% | P -Tromboplastiiniaika, INR-tulostus |  | Plasma |  |
-| 4081 | tromboplastiiniaika,aktivoitu,partiaalinen,plasma | s | s | 635 | 478 | 87% | name+unit+values | 0 | [28, 30, 31, 32, 33, 35, 36, 39, 44] |  | A[125] |  |  |  |  |  |
-| 4082 | tromboplastiiniaika,aktivoitu,partiaalinen.plasma | s | s | 887 | 612 | 98% | name+unit+values | 0 | [27, 28, 29, 30, 31, 32, 33, 35, 39] |  | N[13];A[66];H[57] |  |  |  |  |  |
-| 4083 | tromboplastiiniaika,inr-tulos | inr | inr | 2730 | 383 | 94% | name+unit+values | 0 | [1.1, 1.7, 2, 2.2, 2.4, 2.5, 2.7, 3, 3.3] | AM[0.9,1.2] | N[61];A[2368] |  |  |  |  |  |
-| 4084 | tromboplastiiniaika,inr-tulostu | inr | inr | 509 | 42 | 100% | name+unit | 0 |  | AF[0.9,1.2] AM[0.9,1.2] | N[9];A[500] |  |  |  |  |  |
-| 4085 | tromboplastiiniaika,inr-tulostus | 1 | 1 | 723 | 128 | 4% | name+unit+values | 0 | [1.8, 2, 2.2, 2.4, 2.5, 2.7, 2.8, 3.1, 3.4] | AF[2,3] AM[2,3] | N[431];L[132] |  |  |  |  |  |
-| 4086 | tromboplastiiniaika,inr-tulostus | inr | inr | 14781 | 3196 | 84% | name+unit+values | 0 | [1, 1.1, 1.2, 1.7, 2.1, 2.3, 2.5, 2.8, 3.2] | AF[0.9,1.2] AM[0.9,1.2] | N[24];A[8952] |  |  |  |  |  |
-| 4087 | tromboplastiiniaika,inr-tulostus |  |  | 2187 | 787 | 12% | name | 100 |  | AF[0.9,1.2] AM[0.9,1.2] | A[14] | ABOVE <1%, BELOW 3% |  |  |  |  |
-| 4088 | tromboplastiiniaika,inr-tulostus,kapillaariverestä |  |  | 877 | 100 | 100% | name+values | 0.68 | [1.8, 2, 2.2, 2.3, 2.5, 2.7, 2.9, 3.1, 3.5] |  |  |  |  |  |  |  |
-| 4089 | tromboplastiiniaika,inr-tulostus,plasma | inr | inr | 14065 | 3217 | 98% | name+unit+values | 0 | [1, 1, 1.1, 1.1, 1.3, 1.7, 2.2, 2.6, 3] | AF[0.9,1.2] AM[0.9,1.2] MF[0.9,1.2] | N[49];A[4167];L[31];H[3069] |  |  |  |  |  |
-| 4090 | tromboplastiiniaika,inr-tulostus,plasmasta | inr | inr | 22193 | 4580 | 91% | name+unit+values | 0 | [1, 1, 1.1, 1.5, 2, 2.2, 2.5, 2.7, 3.2] | AF[2,3] AM[2,3] | A[13488];L[239];H[78] |  |  |  |  |  |
-| 4091 | tromboplastiiniaika,inr-tulostus,plasmasta |  |  | 2323 | 765 | 9% | name | 100 |  | AF[2,3] AM[2,3] | A[39] | ABOVE 2% |  |  |  |  |
-| 4092 | tromboplastiiniaika,plasma | % | % | 881 | 613 | 92% | name+unit+values | 0 | [59, 72, 81, 88, 94, 102, 108, 115, 127] | AF[75,123] AM[75,123] | N[19];A[205];L[13];H[17] |  |  |  |  |  |
+| 4021 | alb-o |  |  | 8369 | 2076 | 100% | name | 100 |  |  | A[1004] | POS 12%, NEG 88% |  |  |  | Qualitative test (also semi-quantitative) |
+| 4022 | albumiini | % | % | 178 | 170 | 2% | name+unit+values | 0 | [13, 17, 19, 22, 26, 30, 42, 58, 63.8] |  |  |  |  |  |  |  |
+| 4023 | albumiini | g/l | g/l | 9082 | 4675 | 86% | name+unit+values | 0 | [30, 33, 35, 36, 37, 38, 39.4, 41, 43] | AF[34,45] AM[34,45] | N[4335];A[1625];L[1817];H[20] |  |  |  |  |  |
+| 4024 | albumiini | mg/l | mg/l | 539 | 203 | 5% | name+unit+values | 0 | [3, 6, 9, 13, 23, 38, 58, 110, 413] | AF[0,] AM[0,] | N[40];A[7] |  |  |  |  |  |
+| 4025 | albumiini |  |  | 757 | 374 | 7% | name | 100 |  | AF[39,46] AM[39,46] | N[27];A[139] | BELOW 2% |  |  |  |  |
+| 4026 | as-alb | g/l | g/l | 1254 | 910 | 74% | name+unit+values | 1.2 | [4, 5.8, 7.2, 9.5, 13, 16, 18, 21, 23.8] |  | N[105] |  | As-Albumiini |  | Ascitic fluid |  |
+| 4027 | as-alb |  |  | 414 | 359 | 24% | name | 90.34 |  |  | N[48] | BELOW 66% | As-Albumiini |  | Ascitic fluid |  |
+| 4028 | cu-a1miglo | ug/min | ug/min | 1437 | 498 | 38% | name+unit+values | 0 | [9, 13, 17, 22, 28, 35, 45, 62, 90] | AF[0,7] AM[0,7] | N[12];A[1187];H[170] |  | cU-Alfa-1-mikroglobuliini |  | Collected urine |  |
+| 4029 | cu-a1miglo |  |  | 2310 | 666 | 62% | name | 100 |  |  | N[12];A[231];H[28] | BELOW 11% | cU-Alfa-1-mikroglobuliini |  | Collected urine |  |
+| 4030 | cu-alb | ug/min | ug/min | 7306 | 3815 | 52% | name+unit+values | 0 | [4, 6, 10, 17, 28, 48, 83, 161, 425] | AF[0,20] AM[0,20] | N[181];A[2522];H[1743] |  | cU-Albumiini |  | Collected urine |  |
+| 4031 | cu-alb |  |  | 6833 | 3459 | 48% | name | 100 |  | AF[0,20] AM[0,20] | N[215];A[7] | BELOW 16% | cU-Albumiini |  | Collected urine |  |
+| 4032 | du-alb | mg | mg/24h | 1272 | 650 | 70% | name+unit+values | 0 | [7, 10, 17, 35, 59, 108, 185, 416, 1311] | AF[0,29] AM[0,29] | N[62];A[686];H[43];HH[18] |  | dU-Albumiini |  | 24-hour urine |  |
+| 4033 | du-alb |  | mg/24h | 493 | 363 | 27% | name+unit+values | 84.18 | [9, 17, 44, 87, 133, 248, 369, 652, 1303] | AF[,30] AM[0,30] | N[40];A[45];H[16] | BELOW 52% | dU-Albumiini |  | 24-hour urine |  |
+| 4034 | globuliini | % | % | 151 | 148 | 19% | name+unit+values | 0 | [43, 60, 70, 74, 77, 80, 82, 84, 87] |  |  |  |  |  |  |  |
+| 4035 | globuliini | mg/l | mg/l | 488 | 155 | 62% | name+unit+values | 0 | [18, 31, 49, 69, 96, 148, 223, 482, 943] |  |  |  |  |  |  |  |
+| 4036 | globuliini |  |  | 143 | 59 | 18% | name | 100 |  |  |  |  |  |  |  |  |
+| 4037 | li-alb | mg/l | mg/l | 3942 | 3628 | 88% | name+unit+values | 0 | [118, 145, 166, 188, 211, 241, 275, 330, 439] | AF[85,302] | N[636];A[693];L[16];H[109] |  | Li-Albumiini |  | Cerebrospinal fluid |  |
+| 4038 | li-alb |  |  | 522 | 486 | 12% | name+values | 34.1 | [0.142, 0.171, 0.203, 0.23, 0.267, 0.328, 0.433, 125, 238] | AF[90,290] AM[90,390] | A[98] | ABOVE 1% | Li-Albumiini |  | Cerebrospinal fluid |  |
+| 4039 | nu-alb | ug/min | ug/min | 1957 | 1277 | 52% | name+unit+values | 0 | [2, 3, 6, 10, 17, 28, 51, 96, 217] | AF[,20] AM[0,20] | N[41];A[735];H[168] |  |  | Albumiini | Night (morning) urine |  |
+| 4040 | nu-alb |  |  | 1810 | 1224 | 48% | name | 100 |  | AF[0,20] AM[0,20] | N[57] | BELOW 21% |  | Albumiini | Night (morning) urine |  |
+| 4041 | p-alb | g/l | g/l | 978643 | 190356 | 97% | name+unit+values | 0.01 | [25, 29, 32, 34, 36, 37, 38, 39.7, 41] | AF[36,45] AM[36,45] MF[37,51] MM[37,51] | N[155134];A[336626];L[114110];LL[17];H[3886] |  | P -Albumiini |  | Plasma |  |
+| 4042 | p-alb |  |  | 27050 | 11631 | 3% | name | 100 |  | AF[36,45] AM[36,45] MM[36,48] | N[87];A[11048];L[10] |  | P -Albumiini |  | Plasma |  |
+| 4043 | p-albumiini | g/l | g/l | 12207 | 5745 | 99% | name+unit+values | 0.01 | [27, 32, 34, 35, 37, 38, 39, 40, 41] | AF[36,45] AM[34,45] | N[781];A[4452];L[27] |  |  |  | Plasma |  |
+| 4044 | p-albumiini |  |  | 114 | 100 | 1% | name | 92.98 |  | AF[34,45] AM[34,45] |  |  |  |  | Plasma |  |
+| 4045 | p-il6 | ng/l | ng/l | 652 | 467 | 65% | name+unit+values | 0.31 | [3.1, 4.9, 7.9, 13, 19.8, 28.6, 48.6, 84.5, 197] |  | N[31];A[131];H[69] |  | P -Interleukiini 6 |  | Plasma |  |
+| 4046 | p-il6 |  |  | 354 | 322 | 35% | name+values | 67.51 | [6.83, 9.64, 13.6, 18.8, 22.9, 28.9, 38, 51, 70.9] |  | N[32] | BELOW 63% | P -Interleukiini 6 |  | Plasma |  |
+| 4047 | p-kryog-o |  |  | 421 | 371 | 100% | name | 100 |  |  | N[24] | POS 7%, NEG 91% | P -Kryoglobuliini (kval) |  | Plasma | Qualitative test (also semi-quantitative) |
+| 4048 | p-prealb | g/l | g/l | 20603 | 11517 | 97% | name+unit+values | 0.22 | [0.09, 0.13, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.3] | AF[0.23,0.37] AM[0.24,0.42] MF[0.18,0.39] | N[1057];A[8832];L[3182];LL[44];H[30] |  | P -Prealbumiini |  | Plasma |  |
+| 4049 | p-prealb | mg/l | mg/l | 181 | 157 | 1% | name+unit+values | 0 | [76, 127, 170, 186, 200, 220, 231, 252, 284] | AF[170,350] AM[200,390] | A[29];L[34] |  | P -Prealbumiini |  | Plasma |  |
+| 4050 | p-prealb |  |  | 456 | 381 | 2% | name | 100 |  | AF[0.23,0.37] AM[0.24,0.42] | A[86];L[25] | BELOW 27% | P -Prealbumiini |  | Plasma |  |
+| 4051 | p-prealbumiini | g/l | g/l | 1856 | 1306 | 98% | name+unit+values | 0 | [0.1, 0.13, 0.16, 0.17, 0.19, 0.21, 0.22, 0.24, 0.26] | AF[0.23,0.37] | N[7];A[1343] |  |  |  | Plasma |  |
+| 4052 | pf-alb | g/l | g/l | 449 | 392 | 89% | name+unit+values | 0.89 | [8.1, 10.6, 12.8, 14.8, 17.6, 20.1, 22.3, 24.1, 27] |  |  |  | Pf-Albumiini |  | Pleural fluid |  |
+| 4053 | prealb | g/l | g/l | 2003 | 1727 | 97% | name+unit+values | 0 | [0.11, 0.15, 0.18, 0.2, 0.22, 0.24, 0.26, 0.28, 0.31] | AF[0.1,0.4] AM[0.1,0.4] MF[0.1,0.4] MM[0.1,0.4] | N[1121];A[84];L[103];H[11] |  |  | Prealbumiini |  |  |
+| 4054 | prealbumiini | g/l | g/l | 160 | 130 | 100% | name+unit+values | 0 | [0.12, 0.15, 0.18, 0.19, 0.21, 0.23, 0.25, 0.26, 0.3] | AF[0.18,0.39] | N[101] |  |  |  |  |  |
+| 4055 | s-alb | g/l | g/l | 27699 | 19421 | 99% | name+unit+values | 0 | [34, 37, 38, 39, 40, 41, 42, 43, 45] | AF[36,45] AM[36,45] MF[36,48] | N[9358];A[1899];L[1954];H[597] |  | S -Albumiini |  | Serum |  |
+| 4056 | s-alb |  |  | 185 | 169 | 1% | name | 100 |  |  | N[7];A[19] |  | S -Albumiini |  | Serum |  |
+| 4057 | s-albumiini | g/l | g/l | 817 | 749 | 99% | name+unit+values | 0 | [38, 40, 41, 41, 42, 43, 44, 45, 46] | AF[36,47.6] AM[36,48] | N[673];A[81];L[16] |  |  |  | Serum |  |
+| 4058 | s-b2miglo | mg/l | mg/l | 6171 | 3523 | 94% | name+unit+values | 0.02 | [1.6, 1.8, 2.1, 2.3, 2.6, 3, 3.5, 4.4, 6.5] | AF[0.8,2.2] AM[0.8,2.2] | N[528];A[2617];H[1005] |  | S -Beeta-2-mikroglobuliini |  | Serum |  |
+| 4059 | s-b2miglo |  |  | 425 | 264 | 6% | name+values | 48 | [1.5, 1.8, 2, 2.1, 2.3, 2.8, 3.1, 4.1, 6] | AF[0.8,2.2] AM[0.8,2.2] | A[165];H[17] |  | S -Beeta-2-mikroglobuliini |  | Serum |  |
+| 4060 | s-beeta-2-mikroglobuliini | mg/l | mg/l | 132 | 120 | 100% | name+unit+values | 0 | [1.7, 2, 2.2, 2.4, 2.6, 3, 3.5, 4.2, 6.7] |  | A[71] |  |  |  | Serum |  |
+| 4061 | s-isoleusiini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.039, 0.045, 0.048, 0.051, 0.055, 0.059, 0.064, 0.07, 0.081] | AF[0.03,0.1] AM[0.03,0.1] | N[249];L[8];H[10] |  |  |  | Serum |  |
+| 4062 | s-kryog | g/l | g/l | 284 | 190 | 14% | name+unit+values | 38.03 | [0.03, 0.07, 0.1, 0.14, 0.25, 0.42, 0.75, 1.1, 2.9] |  | N[49] |  | S -Kryoglobuliini |  | Serum |  |
+| 4063 | s-kryog |  |  | 1797 | 1593 | 86% | name | 100 |  |  | N[438] | NEG 95% | S -Kryoglobuliini |  | Serum |  |
+| 4064 | s-kryog-o |  |  | 1690 | 1550 | 100% | name | 100 |  | AF[0,0] | N[114];A[17] | POS 2%, NEG 93% | S -Kryoglobuliini (kval) |  | Serum | Qualitative test (also semi-quantitative) |
+| 4065 | s-leusiini | mmol/l | mmol/l | 266 | 244 | 100% | name+unit+values | 0 | [0.095, 0.104, 0.109, 0.114, 0.12, 0.128, 0.136, 0.145, 0.167] | AF[0.07,0.18] AM[0.07,0.18] | N[255] |  |  |  | Serum |  |
+| 4066 | s-prealb | g/l | g/l | 38178 | 14810 | 46% | name+unit+values | 0 | [0.09, 0.12, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.29] | AF[0.2,0.4] AM[0.2,0.4] MF[0.23,0.37] MM[0.24,0.42] | N[3999];A[18369];L[356];H[6] |  | S -Prealbumiini |  | Serum |  |
+| 4067 | s-prealb | mg/l | mg/l | 41223 | 17176 | 50% | name+unit+values | 0 | [120, 155, 182, 203, 222, 239, 258, 279, 310] | AF[170,350] AM[200,390] MF[170,350] MM[200,390] | N[11483];A[6615];L[5698];H[448] |  | S -Prealbumiini |  | Serum |  |
+| 4068 | s-prealb |  |  | 3819 | 2209 | 5% | name | 100 |  | AF[170,350] AM[200,390] MF[0.23,0.37] | N[106];A[1196];L[2136] | BELOW 84% | S -Prealbumiini |  | Serum |  |
+| 4069 | s-prealbumiini | g/l | g/l | 597 | 463 | 48% | name+unit+values | 0 | [0.12, 0.15, 0.17, 0.19, 0.21, 0.23, 0.24, 0.26, 0.29] |  | N[67];A[258];L[23] |  |  |  | Serum |  |
+| 4070 | s-prealbumiini | mg/l | mg/l | 593 | 314 | 48% | name+unit+values | 0 | [116, 143, 162, 184, 200, 216, 234, 253, 295] |  | A[240] |  |  |  | Serum |  |
+| 4071 | s-tygl | ug/l | ug/l | 9453 | 1812 | 48% | name+unit+values | 2.59 | [0.3, 0.4, 0.7, 1.1, 1.9, 3.4, 7.2, 18, 75.7] | AF[0,55] AM[0,55] MF[,55] | N[2373];A[793];L[82];H[348] |  | S -Tyreoglobuliini |  | Serum |  |
+| 4072 | s-tygl |  |  | 10238 | 1923 | 52% | name+values | 97.53 | [0.2, 0.3, 0.4, 0.6, 1.4, 2.3, 4.6, 13.4, 45.4] | AF[0,55] AM[0,55] | N[3069];A[140];L[19];H[13] | ABOVE <1%, BELOW 92% | S -Tyreoglobuliini |  | Serum |  |
+| 4073 | s-tyreoglobuliini | ug/l | ug/l | 341 | 161 | 45% | name+unit+values | 0.59 | [0.1, 0.2, 0.4, 0.7, 1.1, 2, 6, 14, 48.7] | AF[,111] | N[12];A[53] |  |  |  | Serum |  |
+| 4074 | s-tyreoglobuliini |  |  | 418 | 177 | 55% | name | 100 |  | AF[,111] | N[38];A[28] | BELOW 63% |  |  | Serum |  |
+| 4075 | tyreoglobuliini | ug/l | ug/l | 101 | 28 | 40% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 4076 | tyreoglobuliini |  |  | 150 | 49 | 60% | name | 100 |  |  |  | BELOW 83% |  |  |  |  |
+| 4077 | u-a1miglo | mg/l | mg/l | 1822 | 688 | 76% | name+unit+values | 0.49 | [6.9, 9.1, 11.4, 14.7, 18.9, 25.2, 33.6, 45.5, 69.8] | AF[0,8] AM[0,8] | N[57];A[114];H[270] |  | U -Alfa-1-mikroglobuliini, kertavirtsa |  | Urine |  |
+| 4078 | u-a1miglo |  |  | 587 | 314 | 24% | name | 100 |  |  | N[69] | BELOW 72% | U -Alfa-1-mikroglobuliini, kertavirtsa |  | Urine |  |
+| 4079 | u-alb | mg/l | mg/l | 333366 | 104603 | 65% | name+unit+values | 0.23 | [3.4, 5, 6, 8, 12, 19.7, 36.6, 84, 276] | AF[0,25] AM[0,25] MF[0,25] MM[0,25] | N[46372];A[50064];H[38978] |  | U -Albumiini |  | Urine |  |
+| 4080 | u-alb |  |  | 178361 | 80898 | 35% | name | 100 |  | AF[0,25] AM[0,25] MF[0,25] MM[0,25] | N[41951];A[572];AA[11];H[25] | NEG <1%, ABOVE <1%, BELOW 97% | U -Albumiini |  | Urine |  |
+| 4081 | u-albumiini | mg/l | mg/l | 28827 | 17423 | 64% | name+unit+values | 0 | [4, 5, 6, 9, 12, 19, 32, 67, 199.5] | AF[0,25] AM[0,25] | N[8092];A[2713];H[1627] |  |  |  | Urine |  |
+| 4082 | u-albumiini |  |  | 16275 | 12214 | 36% | name | 100 |  | AF[0,25] AM[0,25] | N[5091] | ABOVE <1%, BELOW 98% |  |  | Urine |  |
+| 4083 | u-b2miglo | mg/l | mg/l | 158 | 105 | 90% | name+unit+values | 0 | [0.04, 0.08, 0.13, 0.27, 0.49, 1.46, 6.9, 26.36, 53.72] |  | N[13];A[89] |  | U -Beeta-2-mikroglobuliini |  | Urine |  |
 

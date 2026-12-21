@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,231 +142,265 @@ Here is group 35.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40760849 | Centromere Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
-| 3013293 | Extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 76,040 |
-| 40759849 | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
-| 3015171 | Extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 12,570 |
-| 3029075 | Extractable nuclear Ab panel - Serum | LOINC | TRUE |  | 1.000 | 0 |
-| 3004176 | fentaNYL [Presence] in Urine | LOINC | TRUE |  | 1.000 | 357,830 |
-| 40759836 | Histone Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
-| 3037522 | Nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 280,910 |
-| 40759843 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
-| 40759844 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
-| 40762107 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.975 | 0 |
-| 3033818 | Extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.972 | 3,440 |
-| 40766175 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.969 | 0 |
-| 40759851 | Ribosomal P Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.966 | 0 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
-| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.963 | 117,310 |
-| 3023452 | Smith extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.962 | 0 |
-| 3001775 | Smith extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.962 | 1,116,270 |
-| 40766122 | Extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.959 | 47,090 |
-| 3008914 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.954 | 138,580 |
-| 3019633 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.952 | 1,523,910 |
-| 3000925 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.952 | 4,490 |
-| 3014825 | Centromere Ab [Presence] in Serum | LOINC | TRUE |  | 0.952 | 96,340 |
-| 3015154 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.950 | 166,710 |
-| 3019371 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.949 | 2,570 |
-| 3005307 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.948 | 1,454,760 |
-| 3040662 | Nuclear Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.947 | 3,200 |
-| 3003379 | Centromere Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.946 | 30,750 |
-| 3000636 | Histone Ab [Presence] in Serum | LOINC | TRUE |  | 0.946 | 20,000 |
-| 3021180 | Histone Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.943 | 2,920 |
-| 40761859 | Histone Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.940 | 0 |
-| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.940 | 0 |
-| 3009628 | Neutrophil cytoplasmic Ab [Presence] in Serum | LOINC | TRUE |  | 0.938 | 121,560 |
-| 40763806 | fentaNYL [Presence] in Specimen | LOINC | TRUE |  | 0.938 | 27,440 |
-| 3001219 | Smith extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.937 | 3,270 |
-| 3023420 | DNA double strand Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.936 | 1,651,460 |
-| 40766142 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.933 | 9,600 |
-| 3005228 | Sjogrens syndrome-A extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.933 | 16,270 |
-| 3002398 | Sjogrens syndrome-B extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.932 | 16,210 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
-| 3004616 | Nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.931 | 7,356,980 |
-| 3021871 | Sjogrens syndrome-A extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.931 | 20,970 |
-| 3022594 | Sjogrens syndrome-B extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.931 | 20,770 |
-| 3029103 | Nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.930 | 1,077,500 |
-| 3002971 | Nuclear Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.928 | 1,058,290 |
-| 3043496 | Extractable nuclear Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.925 | 0 |
-| 646451 | Extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.925 | 0 |
-| 40762735 | fentaNYL [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.922 | 405,930 |
-| 3050002 | Nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.921 | 242,680 |
-| 40766119 | Extractable nuclear Ab [Units/volume] in Body fluid by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.921 | 0 |
-| 3016921 | Smith extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.918 | 559,850 |
-| 3008477 | fentaNYL [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.916 | 11,300 |
-| 40759850 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.916 | 8,580 |
-| 3018358 | Nuclear Ab [Titer] in Body fluid | LOINC | TRUE | 1 | 0.914 | 0 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
-| 3051553 | Smith extractable nuclear B Ab [Presence] in Serum | LOINC | TRUE |  | 0.913 | 0 |
-| 3042448 | fentaNYL [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.912 | 716,980 |
-| 3051565 | Smith extractable nuclear D Ab [Presence] in Serum | LOINC | TRUE |  | 0.910 | 0 |
-| 3003055 | Smith extractable nuclear Ab [Presence] in Serum by Counterimmunoelectrophoresis (CIE) | LOINC | TRUE |  | 0.909 | 0 |
-| 3030590 | Histone IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.908 | 0 |
-| 649009 | Nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.907 | 0 |
-| 3030077 | Nuclear Ab [Titer] in Serum by Hep2 substrate | LOINC | TRUE | 1 | 0.907 | 211,240 |
-| 40759853 | Centromere protein B Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.907 | 0 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
-| 36303881 | Smith extractable nuclear D Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.905 | 0 |
-| 3005135 | Extractable nuclear Ab identified in Serum | LOINC | TRUE |  | 0.904 | 2,440 |
-| 3031774 | Centromere IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.904 | 1,860 |
-| 3010463 | Neutrophil cytoplasmic Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.903 | 0 |
-| 3026712 | Neutrophil cytoplasmic Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.902 | 28,420 |
-| 40766121 | Extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.902 | 0 |
-| 40759842 | Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.901 | 0 |
-| 3031798 | Histone IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.901 | 0 |
-| 3032077 | Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.900 | 21,080 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
-| 3003927 | Nuclear Ab [Titer] in Synovial fluid | LOINC | TRUE | 1 | 0.898 | 0 |
-| 3018333 | Ribosomal P Ab [Presence] in Serum | LOINC | TRUE |  | 0.898 | 98,550 |
-| 645697 | fentaNYL [Measurement] in Urine | LOINC | FALSE |  | 0.896 | 0 |
-| 3029483 | DNA double strand Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.895 | 72,970 |
-| 3045792 | Smith extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.894 | 192,760 |
-| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
-| 3034740 | Histone H2a+H2b Ab [Presence] in Serum | LOINC | TRUE |  | 0.886 | 0 |
-| 40759269 | Smith extractable nuclear Ab and Ribonucleoprotein extractable nuclear Ab panel - Serum | LOINC | TRUE |  | 0.885 | 0 |
-| 3047184 | DNA double strand IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.885 | 114,160 |
-| 645609 | Neutrophil cytoplasmic Ab [Measurement] in Serum | LOINC | FALSE |  | 0.884 | 0 |
-| 3018904 | Nuclear Ab [Titer] in Pleural fluid | LOINC | TRUE | 1 | 0.883 | 0 |
-| 3022600 | Neutrophil cytoplasmic IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.883 | 186,780 |
-| 1176189 | Extractable nuclear antigen Ab.IgG panel - Serum | LOINC | TRUE |  | 0.883 | 0 |
-| 3009475 | Histone H2a+H2b Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.882 | 1,180 |
-| 3033099 | Centromere Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.882 | 3,300 |
-| 3043270 | Ribosomal P IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.882 | 1,990 |
-| 3012718 | DNA double strand Ab [Presence] in Serum | LOINC | TRUE |  | 0.881 | 106,310 |
-| 3007785 | fentaNYL [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.881 | 1,089,430 |
-| 21493991 | Centromere protein A Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.880 | 0 |
-| 3003717 | DNA single strand Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.880 | 33,100 |
-| 3036073 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum | LOINC | TRUE |  | 0.880 | 20,170 |
-| 3000502 | Smith extractable nuclear Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.878 | 0 |
-| 40766252 | Centromere Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.878 | 0 |
-| 3036588 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum | LOINC | TRUE |  | 0.878 | 15,340 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
-| 3001334 | Neutrophil cytoplasmic Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.876 | 123,400 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
-| 40758040 | DNA double strand Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[iU]/L | 0.874 | 0 |
-| 3015818 | Centromere Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.874 | 40,400 |
-| 3005878 | Neutrophil cytoplasmic IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.872 | 0 |
-| 42529048 | Centromere protein B IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.872 | 2,660 |
-| 42529053 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.871 | 0 |
-| 3045238 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.868 | 1,540 |
-| 3014734 | DNA double strand Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.868 | 0 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
-| 3032250 | DNA double strand Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE | 10*3.[iU]/L | 0.867 | 59,620 |
-| 3013023 | Jo-1 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.866 | 100,380 |
-| 40761480 | fentaNYL+Norfentanyl [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.866 | 82,920 |
-| 3033229 | Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.865 | 14,980 |
-| 40762162 | Nuclear Ab [Presence] in Serum by Hep2 substrate | LOINC | TRUE |  | 0.865 | 76,260 |
-| 43533958 | fentaNYL [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.864 | 22,720 |
-| 645823 | DNA double strand Ab [Measurement] in Serum | LOINC | FALSE |  | 0.862 | 0 |
-| 40768812 | fentaNYL+Norfentanyl [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.859 | 44,810 |
-| 3040829 | Ribosomal Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.858 | 0 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
-| 3002118 | Nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.856 | 20,650 |
-| 36303483 | Ribosomal Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.855 | 0 |
-| 3018576 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.854 | 14,630 |
-| 648568 | Histone Ab [Measurement] in Serum | LOINC | FALSE |  | 0.853 | 0 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
-| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
-| 3032065 | Neuronal nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.852 | 2,420 |
-| 3006250 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.851 | 0 |
-| 40765995 | Histone Ab [Presence] in Body fluid by Immunoassay | LOINC | TRUE |  | 0.850 | 0 |
-| 3012528 | Ribosomal Ab [Presence] in Serum | LOINC | TRUE |  | 0.850 | 190,160 |
-| 3007916 | DNA double strand Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.850 | 99,720 |
-| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
-| 40769147 | DNA single strand Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.846 | 0 |
-| 3000336 | Ribosomal Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.845 | 0 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
-| 3000458 | DNA double strand Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.840 | 71,410 |
-| 3021587 | Nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 471,230 |
-| 3014505 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.838 | 1,220 |
-| 3045783 | Sodium and Potassium panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.837 | 0 |
-| 3041381 | Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.837 | 0 |
-| 40759872 | PML Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.837 | 0 |
-| 40766058 | Ribosomal P Ab [Presence] in Body fluid by Immunoassay | LOINC | TRUE |  | 0.836 | 0 |
-| 40766110 | DNA double strand IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.835 | 6,650 |
-| 21493993 | DNA double strand Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.835 | 0 |
-| 3019942 | Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.830 | 996,760 |
-| 40766285 | Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma by Immunoblot | LOINC | TRUE |  | 0.830 | 8,410 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
-| 3013159 | Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.829 | 0 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
-| 42528596 | U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.826 | 0 |
-| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
-| 40759873 | sp100 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.822 | 0 |
-| 42870557 | Ma1 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.818 | 0 |
-| 648514 | Signal Recognition Particle (SRP) Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.817 | 0 |
-| 3041080 | DNA double strand Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.815 | 0 |
-| 40759835 | Nuclear pore protein gp210 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.815 | 0 |
-| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
-| 3008025 | Ribonucleoprotein extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.814 | 103,210 |
-| 42529067 | Signal Recognition Particle (SRP) IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.810 | 0 |
-| 1616762 | Signal Recognition Particle (SRP) IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.809 | 0 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
-| 1092447 | Signal Recognition Particle (SRP) Ab [Units/volume] in Serum Qualitative | LOINC | TRUE |  | 0.806 | 0 |
-| 3027995 | Electrolytes 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.804 | 23,910 |
-| 648643 | Jo-1 extractable nuclear IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.803 | 0 |
-| 3017916 | Jo-1 extractable nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.799 | 27,120 |
-| 3012466 | DNA double strand Ab [Presence] in Serum by Farr method | LOINC | TRUE |  | 0.797 | 2,910 |
-| 40761566 | DNA double strand IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.797 | 8,510 |
-| 3040824 | Signal Recognition Particle (SRP) Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.790 | 0 |
-| 44805829 | Signal recognition particle IgG antibody measurement | SNOMED | TRUE |  | 0.786 | 0 |
-| 3050937 | sp100 Ab [Presence] in Serum | LOINC | TRUE |  | 0.781 | 0 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
-| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
-| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.762 | 655,680 |
-| 3000288 | Sodium/Potassium [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.756 | 0 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
-| 3039047 | Heavy metals panel - Serum or Plasma | LOINC | TRUE |  | 0.748 | 0 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.745 | 0 |
-| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.744 | 0 |
-| 646557 | Potassium [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.741 | 0 |
-| 3032166 | Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.740 | 0 |
-| 3015620 | Creatine kinase panel - Serum or Plasma | LOINC | TRUE |  | 0.739 | 136,230 |
-| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
-| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
-| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
+| 3004072 | Borrelia burgdorferi Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,297,670 |
+| 3020518 | Borrelia burgdorferi IgG Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 163,120 |
+| 3021623 | Borrelia burgdorferi IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 315,360 |
+| 3016888 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 1.000 | 5,430 |
+| 3008230 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 5,430 |
+| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 1.000 | 3,040 |
+| 3021043 | Morphine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 183,730 |
+| 3008832 | Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3006899 | Norfloxacin [Susceptibility] | LOINC | TRUE |  | 1.000 | 76,070 |
+| 3052592 | Norovirus Ag [Presence] in Stool | LOINC | TRUE |  | 1.000 | 7,250 |
+| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,972,810 |
+| 3024995 | Toxoplasma gondii IgG Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 27,570 |
+| 21494261 | Hazelnut recombinant (rCor a) 14 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.989 | 13,680 |
+| 40761847 | Hazelnut recombinant (rCor a) 8 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.983 | 13,890 |
+| 42870531 | Hazelnut recombinant (rCor a) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.982 | 13,920 |
+| 3012749 | Borrelia burgdorferi IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.977 | 1,980 |
+| 3044883 | Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.974 | 362,220 |
+| 3013859 | Borrelia burgdorferi IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.973 | 68,920 |
+| 40767664 | Hazelnut recombinant (rCor a) 1.0401 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.968 | 0 |
+| 40767668 | Hazelnut recombinant (rCor a) 1.0101 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.966 | 0 |
+| 1091444 | Human coronavirus 229E RNA [Presence] in Specimen | LOINC | TRUE |  | 0.966 | 0 |
+| 3001463 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.966 | 6,430 |
+| 3015707 | Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.965 | 1,720 |
+| 3025090 | Borrelia burgdorferi Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.964 | 2,360 |
+| 3032511 | Borrelia burgdorferi 37kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.963 | 0 |
+| 3035695 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.962 | 250,920 |
+| 3024900 | Borrelia burgdorferi 28kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.959 | 0 |
+| 3016924 | Borrelia burgdorferi 29kD Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.959 | 0 |
+| 3032709 | Borrelia burgdorferi 31kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.958 | 0 |
+| 3027883 | Borrelia burgdorferi 30kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.958 | 0 |
+| 3028721 | Borrelia burgdorferi 93kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.957 | 3,870 |
+| 3016388 | Borrelia burgdorferi 25kD Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.957 | 0 |
+| 3031883 | Borrelia burgdorferi 35kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.956 | 0 |
+| 3027672 | Toxoplasma gondii IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.956 | 0 |
+| 1091408 | Human coronavirus OC43 RNA [Presence] in Specimen | LOINC | TRUE |  | 0.955 | 0 |
+| 3011392 | Toxoplasma gondii Ab [Presence] in Serum | LOINC | TRUE |  | 0.954 | 4,840 |
+| 3038536 | Toxoplasma gondii IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.952 | 35,450 |
+| 3034844 | Toxoplasma gondii IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.951 | 34,720 |
+| 40761025 | Borrelia burgdorferi C6 Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 21,440 |
+| 3041972 | Borrelia burgdorferi 49736 IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 0 |
+| 3039868 | Borrelia burgdorferi 49736 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
+| 3045020 | Borrelia burgdorferi IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
+| 1259564 | Norovirus genogroup II Ag [Presence] in Stool | LOINC | TRUE |  | 0.946 | 0 |
+| 3026758 | Borrelia burgdorferi IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.945 | 0 |
+| 3021877 | Borrelia burgdorferi Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.944 | 138,650 |
+| 3000145 | Toxoplasma gondii IgE Ab [Presence] in Serum | LOINC | TRUE |  | 0.942 | 0 |
+| 36031725 | Borrelia burgdorferi IgM Ab [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 0 |
+| 3037131 | Borrelia burgdorferi IgG Ab [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 0 |
+| 3030642 | Toxoplasma gondii IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.938 | 0 |
+| 3042198 | Norovirus genogroup I Ag [Presence] in Stool | LOINC | TRUE |  | 0.937 | 0 |
+| 3037859 | Borrelia burgdorferi IgM Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.936 | 555,580 |
+| 3005265 | Borrelia burgdorferi IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.936 | 0 |
+| 42529198 | Borrelia burgdorferi IgG+IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.934 | 79,990 |
+| 3003645 | Borrelia burgdorferi Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.933 | 249,450 |
+| 3049806 | Human bocavirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.933 | 0 |
+| 3033181 | Toxoplasma gondii IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.931 | 0 |
+| 3000535 | Borrelia burgdorferi IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.931 | 547,830 |
+| 42529122 | Norovirus Ag [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.931 | 0 |
+| 3011327 | Borrelia burgdorferi IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.931 | 44,690 |
+| 1259627 | Norovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.929 | 0 |
+| 3039288 | Borrelia burgdorferi IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.928 | 4,940 |
+| 3019417 | Norclozapine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.928 | 1,420 |
+| 646159 | Norclozapine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.926 | 0 |
+| 3032587 | Borrelia burgdorferi Ab [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
+| 3021103 | Borrelia burgdorferi IgM Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
+| 3012984 | Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.921 | 35,440 |
+| 21491428 | Borrelia burgdorferi IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.920 | 0 |
+| 40758036 | Norovirus genogroup II RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.919 | 10,430 |
+| 3050423 | Human bocavirus IgG Ab [Presence] in Specimen | LOINC | TRUE |  | 0.919 | 0 |
+| 1617117 | Hazelnut recombinant (rCor a) 9 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.918 | 0 |
+| 40758035 | Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.917 | 10,430 |
+| 3025932 | Borrelia burgdorferi Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.917 | 0 |
+| 3011207 | Borrelia burgdorferi Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.916 | 3,320 |
+| 3044286 | Opiates [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 59,780 |
+| 1091339 | Norovirus genogroup I+II RNA [Presence] in Specimen | LOINC | TRUE |  | 0.915 | 0 |
+| 3011745 | Borrelia burgdorferi Ab [Presence] in Serum by Hemagglutination | LOINC | TRUE |  | 0.915 | 0 |
+| 1616436 | Hazelnut recombinant (rCor a) 14 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.913 | 0 |
+| 44816739 | Toxoplasma gondii IgE Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.912 | 0 |
+| 44816722 | Toxoplasma gondii IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.911 | 0 |
+| 40768453 | Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.910 | 13,850 |
+| 3003917 | Morphine [Presence] in Specimen | LOINC | TRUE |  | 0.908 | 14,920 |
+| 37019702 | Norovirus genogroup I+II RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.907 | 0 |
+| 3030802 | Norclozapine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.905 | 0 |
+| 3041642 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.905 | 714,800 |
+| 3002960 | cloZAPine+Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.904 | 0 |
+| 3012932 | Hazelnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.904 | 174,410 |
+| 21493479 | Norovirus genogroup I+II RNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.903 | 69,620 |
+| 646918 | Borrelia burgdorferi Ab [Measurement] in Serum | LOINC | FALSE |  | 0.900 | 0 |
+| 37020098 | Human bocavirus Ag [Presence] in Upper respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.898 | 0 |
+| 3015454 | Morphine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.897 | 80,900 |
+| 646724 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.896 | 0 |
+| 3036246 | Morphine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.894 | 172,140 |
+| 3024784 | Borrelia burgdorferi Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.893 | 16,930 |
+| 3015208 | Opiates [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.892 | 25,430,930 |
+| 3001681 | Morphine Free [Presence] in Urine | LOINC | TRUE |  | 0.891 | 0 |
+| 3000081 | cloZAPine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.889 | 0 |
+| 3049750 | Human bocavirus IgG Ab [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.887 | 0 |
+| 3038546 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.886 | 714,730 |
+| 3019121 | Opiates [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.885 | 0 |
+| 1092072 | Human coronavirus NL63 RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.884 | 0 |
+| 1091978 | Human coronavirus HKU1 RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.883 | 0 |
+| 37021256 | Human bocavirus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.883 | 0 |
+| 3023562 | Opiates [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.883 | 1,023,680 |
+| 645449 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.882 | 0 |
+| 3023921 | Ofloxacin [Susceptibility] | LOINC | TRUE |  | 0.882 | 66,940 |
+| 1616915 | Norovirus genogroup II RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
+| 3012479 | Opiates [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.881 | 62,320 |
+| 3040359 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.880 | 720,260 |
+| 3026895 | Opiates [Presence] in Stool | LOINC | TRUE |  | 0.879 | 0 |
+| 1616677 | Norovirus genogroup I RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.879 | 0 |
+| 3027961 | Borrelia burgdorferi IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.877 | 0 |
+| 36304601 | Human coronavirus 229E RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.877 | 21,030 |
+| 46235167 | Norovirus genogroup I and II RNA [Identifier] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.875 | 43,150 |
+| 40765160 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.875 | 720,310 |
+| 3000378 | Morphine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.875 | 25,750 |
+| 3965970 | Human coronavirus 229E RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.874 | 0 |
+| 3964683 | Hazelnut recombinant (rCor a) 14 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.873 | 0 |
+| 646729 | Morphine [Measurement] in Urine | LOINC | FALSE |  | 0.873 | 0 |
+| 3965440 | Hazelnut recombinant (rCor a) 1 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.873 | 0 |
+| 36660491 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.872 | 0 |
+| 1175308 | Norovirus genogroup II RNA [Presence] in Vomitus by NAA with probe detection | LOINC | TRUE |  | 0.872 | 0 |
+| 3006770 | Pefloxacin [Susceptibility] | LOINC | TRUE |  | 0.871 | 0 |
+| 3015406 | Norfloxacin [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.871 | 162,790 |
+| 645895 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.871 | 0 |
+| 3005167 | Morphine [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.870 | 1,132,900 |
+| 646769 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.869 | 0 |
+| 647067 | Opiates [Measurement] in Urine | LOINC | FALSE |  | 0.869 | 0 |
+| 36304330 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.869 | 2,720 |
+| 3013482 | Morphine [Presence] in Urine by SAMHSA confirm method | LOINC | TRUE |  | 0.867 | 1,280 |
+| 1176399 | Norovirus genogroup I RNA [Presence] in Vomitus by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
+| 36304464 | Human coronavirus OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.865 | 343,340 |
+| 36305676 | Human coronavirus HKU1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.863 | 308,090 |
+| 40765161 | Human bocavirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.863 | 59,790 |
+| 36305656 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.862 | 0 |
+| 36304548 | Human coronavirus NL63 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.862 | 316,240 |
+| 1092421 | Human coronavirus OC43 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.862 | 0 |
+| 3023143 | Ciprofloxacin [Susceptibility] | LOINC | TRUE |  | 0.862 | 1,740,340 |
+| 3964787 | Human coronavirus HKU1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.862 | 0 |
+| 44786740 | Norolanzapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.861 | 0 |
+| 3036919 | Norfloxacin [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.860 | 0 |
+| 1091709 | Human coronavirus NL63 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.859 | 0 |
+| 36660329 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.859 | 0 |
+| 3001858 | Opiates [Presence] in Meconium | LOINC | TRUE |  | 0.859 | 5,960 |
+| 3966673 | Human coronavirus OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.858 | 0 |
+| 3017821 | Norclomipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.857 | 0 |
+| 36660364 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.856 | 3,100 |
+| 3016480 | Norfloxacin [Susceptibility] by Serum bactericidal titer | LOINC | TRUE | 1 | 0.856 | 0 |
+| 37168991 | Norclozapine mass concentration in plasma | SNOMED | TRUE |  | 0.855 | 0 |
+| 37020776 | Human coronavirus 229E+NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.855 | 0 |
+| 40758658 | Clopenthixol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.855 | 0 |
+| 3965395 | Human coronavirus NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.854 | 0 |
+| 36305349 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.852 | 2,720 |
+| 3001272 | Opiates [Presence] in Urine by SAMHSA confirm method | LOINC | TRUE |  | 0.852 | 0 |
+| 36304961 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.851 | 2,720 |
+| 3000310 | cloZAPine+Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.851 | 9,400 |
+| 3008909 | Norovirus RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.851 | 87,530 |
+| 36659667 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.850 | 0 |
+| 1450284 | Morphine in urine qualitative result | SNOMED | TRUE |  | 0.850 | 0 |
+| 36303607 | Human coronavirus 229E RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.850 | 0 |
+| 3016443 | Nalidixate [Susceptibility] | LOINC | TRUE |  | 0.849 | 58,180 |
+| 21493147 | Human coronavirus 229E RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.849 | 388,100 |
+| 3001624 | Enoxacin [Susceptibility] | LOINC | TRUE |  | 0.847 | 0 |
+| 1091933 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.845 | 0 |
+| 40768324 | cloZAPine and Norclozapine panel - Serum or Plasma | LOINC | TRUE |  | 0.845 | 0 |
+| 4005840 | Norclozapine measurement | SNOMED | TRUE |  | 0.845 | 0 |
+| 21493148 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.844 | 110,260 |
+| 3005635 | Borrelia burgdorferi IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.844 | 6,810 |
+| 3019095 | Fleroxacin [Susceptibility] | LOINC | TRUE |  | 0.840 | 0 |
+| 1091342 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.839 | 0 |
+| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.839 | 0 |
+| 1091866 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.838 | 0 |
+| 44812093 | Serum norclozapine measurement | SNOMED | TRUE |  | 0.836 | 0 |
+| 21493330 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.834 | 110,260 |
+| 37019802 | Human coronavirus HKU1+OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.833 | 0 |
+| 3015162 | Norovirus [Presence] in Stool by Electron microscopy | LOINC | TRUE |  | 0.832 | 0 |
+| 36305655 | Human bocavirus DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.832 | 19,790 |
+| 40759873 | sp100 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.831 | 0 |
+| 3034661 | Human coronavirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.825 | 0 |
+| 1259587 | Human bocavirus DNA [Presence] in Upper respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.825 | 0 |
+| 3008284 | Rotavirus Ag [Presence] in Stool | LOINC | TRUE |  | 0.823 | 42,410 |
+| 36204249 | Human bocavirus DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.822 | 0 |
+| 36303776 | Human bocavirus DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.820 | 0 |
+| 3036235 | Cytomegalovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.819 | 0 |
+| 40759863 | PL-7 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.811 | 8,540 |
+| 40757371 | Influenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.801 | 0 |
+| 40759872 | PML Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.800 | 0 |
+| 44787056 | Differential panel - Cord blood | LOINC | TRUE |  | 0.800 | 0 |
+| 3003330 | Adenovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.798 | 0 |
+| 3021215 | N Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.797 | 2,210 |
+| 3033385 | SARS coronavirus [Presence] in Specimen | LOINC | TRUE |  | 0.795 | 15,930 |
+| 3002523 | Influenza virus A Ag [Presence] in Specimen | LOINC | TRUE |  | 0.795 | 48,790 |
+| 40759864 | PL-12 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.794 | 8,540 |
+| 42870557 | Ma1 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.793 | 0 |
+| 40766171 | PCA-Tr Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.793 | 1,320 |
+| 3002707 | Influenza virus C Ag [Presence] in Specimen | LOINC | TRUE |  | 0.790 | 0 |
+| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.789 | 0 |
+| 40759862 | Mi-2 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.786 | 0 |
+| 3039547 | Neutrophil Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.785 | 0 |
+| 40759851 | Ribosomal P Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.785 | 0 |
+| 3966430 | Hro Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.784 | 0 |
+| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 0.783 | 17,080 |
+| 3050937 | sp100 Ab [Presence] in Serum | LOINC | TRUE |  | 0.780 | 0 |
+| 40759835 | Nuclear pore protein gp210 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.779 | 0 |
+| 40768031 | Sc1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.779 | 0 |
+| 3005256 | PM-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.777 | 1,610 |
+| 3016598 | A1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.775 | 0 |
+| 648992 | SAE-1 Ab [Presence] in Serum or Plasma | LOINC | FALSE |  | 0.775 | 0 |
+| 3001307 | Neutrophil Ab [Presence] in Serum | LOINC | TRUE |  | 0.772 | 7,470 |
+| 40762159 | sp100 Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.768 | 0 |
+| 3037799 | Differential panel - Body fluid | LOINC | TRUE |  | 0.762 | 33,030 |
+| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.739 | 684,850 |
+| 3012441 | Differential panel - Pleural fluid | LOINC | TRUE |  | 0.726 | 0 |
+| 3021788 | Differential panel - Synovial fluid | LOINC | TRUE |  | 0.719 | 7,630 |
+| 3016018 | Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.719 | 15,140 |
+| 3025662 | Manual Differential panel - Blood | LOINC | TRUE |  | 0.712 | 3,594,510 |
+| 3033799 | Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.711 | 0 |
+| 21493850 | Differential panel - Bronchial specimen | LOINC | TRUE |  | 0.709 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1596 | -srp |  |  | 819 | 714 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 98% |  |  |  |  | Signal recognition particle Ab [Presence] in Serum |
-| 1597 | p-k+na |  |  | 69170 | 16951 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Sodium and Potassium panel - Serum or Plasma |
-| 1598 | p-k,na |  |  | 2517 | 601 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Sodium and Potassium panel - Serum or Plasma |
-| 1599 | p-k-na | mmol/l | mmol/l | 594 | 240 | 76% | name+unit | 100 |  |  |  |  |  |  | Plasma | Native preparation | Sodium and Potassium panel - Serum or Plasma |
-| 1600 | p-na. | mmol/l | mmol/l | 1467 | 727 | 100% | name+unit+values | 0 | [135, 137, 138, 140, 141, 141, 142, 143, 144] | AF[137,145] | A[295] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 1601 | p-na: | mmol/l | mmol/l | 621 | 280 | 100% | name+unit+values | 0 | [132, 134, 135, 136, 138, 139, 140, 141, 142] |  | A[266] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 1602 | p-nak |  |  | 261989 | 31393 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Sodium and Potassium panel - Serum or Plasma |
-| 1603 | s-anaab | titre | titre | 703 | 642 | 13% | name+unit+values | 0 | [80, 80, 80, 320, 320, 320, 320, 640, 1280] | AF[,320] AM[,320] | N[7];A[65];H[79] |  |  |  | Serum |  | Nuclear Ab [Titer] in Serum |
-| 1604 | s-anaab |  |  | 4512 | 4035 | 87% | name+values | 88.72 | [80, 80, 80, 80, 320, 320, 320, 1280, 1280] | AF[,320] AM[,320] MF[,320] | N[92];A[60];H[99] | ABOVE 1%, BELOW 84% |  |  | Serum |  | Nuclear Ab [Titer] in Serum |
-| 1605 | s-anaab-a |  |  | 1886 | 1743 | 100% | name | 100 |  |  | N[869] |  |  |  | Serum |  | Nuclear Ab in Serum |
-| 1606 | s-anaabbl |  |  | 2609 | 2218 | 100% | name | 100 |  |  | N[967] | POS 2%, NEG 10% |  |  | Serum |  | Nuclear Ab [Presence] in Serum by Immunoblot |
-| 1607 | s-ancaab |  |  | 935 | 620 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Neutrophil cytoplasmic Ab in Serum |
-| 1608 | s-dnaab | iu/ml | iu/ml | 1338 | 347 | 17% | name+unit+values | 0 | [11, 14, 18, 23, 29, 38, 50, 66, 93] | AF[,10] AM[,10] | N[21];A[674];H[589] |  |  |  | Serum |  | DNA.double stranded Ab [Units/volume] in Serum |
-| 1609 | s-dnaab |  |  | 6421 | 4632 | 83% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[3216];H[11] | ABOVE <1%, BELOW 99% |  |  | Serum |  | DNA.double stranded Ab [Units/volume] in Serum |
-| 1610 | s-dnan-ab |  |  | 612 | 489 | 78% | name | 100 |  |  | A[9] | BELOW 49% |  |  | Serum | Antibodies | DNA.double stranded Ab in Serum |
-| 1611 | s-dnanab. | kiu/l | kiu/l | 3598 | 2057 | 89% | name+unit+values | 0 | [0.6, 0.8, 1, 1.3, 1.8, 2.6, 4.5, 11, 32] | AF[0,10] AM[0,10] | A[754] |  |  |  | Serum |  | DNA.double stranded Ab [Units/volume] in Serum |
-| 1612 | s-ena |  |  | 1476 | 1345 | 100% | name+values | 62.4 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.5, 1.2] |  | N[56];A[49];H[66] | POS 8%, NEG 53%, BELOW <1% |  |  | Serum |  | Extractable nuclear Ab [Units/volume] in Serum |
-| 1613 | s-enaabj |  |  | 1078 | 652 | 100% | name | 100 |  |  | N[12] |  |  |  | Serum |  | Extractable nuclear Ab panel - Serum |
-| 1614 | s-enaabla |  |  | 3357 | 3031 | 100% | name | 99.79 |  |  | N[1634] | POS 14%, NEG 80% |  |  | Serum |  | Extractable nuclear Ab [Presence] in Serum |
-| 1615 | s-enaabse |  |  | 627 | 566 | 100% | name | 100 |  |  | N[27] | POS 13%, NEG 82% |  |  | Serum |  | Extractable nuclear Ab [Presence] in Serum |
-| 1616 | s-enal |  |  | 841 | 730 | 100% | name | 100 |  |  | N[117];A[121] | POS 16%, NEG 80% |  |  | Serum |  | Extractable nuclear Ab [Presence] in Serum |
-| 1617 | s-hisabbl |  |  | 4581 | 3899 | 100% | name | 100 |  |  | N[1999] | POS 5%, NEG 94% |  |  | Serum |  | Histone Ab [Presence] in Serum by Immunoblot |
-| 1618 | s-jo1abbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001] | POS <1%, NEG 99% |  |  | Serum |  | Jo-1 Ab [Presence] in Serum by Immunoblot |
-| 1619 | s-rnpabbl |  |  | 4640 | 3956 | 100% | name | 100 |  |  | N[2001];A[6] | POS 2%, NEG 97% |  |  | Serum |  | RNP Ab [Presence] in Serum by Immunoblot |
-| 1620 | s-rrnpabb |  |  | 4600 | 3917 | 100% | name | 100 |  |  | N[1999] | POS <1%, NEG 100% |  |  | Serum |  | Ribosomal P protein Ab [Presence] in Serum by Immunoblot |
-| 1621 | s-sentabb |  |  | 4619 | 3935 | 100% | name | 100 |  |  | N[2000] | POS 4%, NEG 96% |  |  | Serum |  | Centromere Ab [Presence] in Serum by Immunoblot |
-| 1622 | s-smabbl |  |  | 4587 | 3905 | 100% | name | 100 |  |  | N[2001];A[7] | POS 2%, NEG 97% |  |  | Serum |  | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot |
-| 1623 | s-srpab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | Signal recognition particle Ab [Presence] in Serum |
-| 1624 | s-ssaabbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001];A[14] | POS 9%, NEG 91% |  |  | Serum |  | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot |
-| 1625 | s-ssbabbl |  |  | 4644 | 3959 | 100% | name | 99.85 |  |  | N[2001];A[12] | POS 3%, NEG 96% |  |  | Serum |  | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot |
-| 1626 | snabb-crp |  |  | 2149 | 653 | 100% | name+values | 40.07 | [3.7, 7, 10, 15, 22, 30, 41, 57, 84] | AF[0,8] AM[0,8] | N[1159];A[990] | ABOVE <1%, BELOW 34% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 1627 | snabb-inr |  |  | 6286 | 104 | 100% | name+values | 0.37 | [1.8, 2, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.2] |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
-| 1628 | srp |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 91% |  |  |  |  | Signal recognition particle Ab [Presence] in Serum |
-| 1629 | u-fenta-o |  |  | 4023 | 1802 | 100% | name | 100 |  |  | N[1545];A[15] | POS 3%, NEG 96% |  |  | Urine | Qualitative test (also semi-quantitative) | Fentanyl [Presence] in Urine |
+| 1608 | -bokaag |  |  | 274 | 263 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human bocavirus Ag [Presence] in Specimen |
+| 1609 | -koroag |  |  | 538 | 478 | 100% | name | 100 |  |  | N[52] | NEG 96% |  |  |  |  | Coronavirus Ag [Presence] in Specimen |
+| 1610 | -nor90(ib) |  |  | 126 | 123 | 100% | name | 100 |  |  | N[30] |  |  |  |  |  | NOR-90 Ab [Presence] in Serum by Immunoblot |
+| 1611 | -norfloksasiini |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  | Norfloxacin [Susceptibility] |
+| 1612 | bm-morflkl |  |  | 278 | 73 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Differential panel - Bone marrow |
+| 1613 | corona229e |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus 229E RNA [Presence] in Specimen |
+| 1614 | coronahku1 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Coronavirus HKU1 RNA [Presence] in Specimen |
+| 1615 | coronanl63 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus NL63 RNA [Presence] in Specimen |
+| 1616 | coronaoc43 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus OC43 RNA [Presence] in Specimen |
+| 1617 | f-noroag |  |  | 1048 | 800 | 100% | name | 100 |  |  |  | POS 6%, NEG 84% |  |  | Feces |  | Norovirus Ag [Presence] in Stool |
+| 1618 | f-norogi |  |  | 261 | 219 | 100% | name | 100 |  |  | N[37] |  |  |  | Feces |  | Norovirus genogroup I RNA [Presence] in Stool |
+| 1619 | f-norogii |  |  | 261 | 219 | 100% | name | 100 |  |  | N[24];A[27] | NEG 86% |  |  | Feces |  | Norovirus genogroup II RNA [Presence] in Stool |
+| 1620 | li-borrabl |  |  | 560 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid by Immunoblot |
+| 1621 | mor/opi300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Opiates [Presence] in Urine |
+| 1622 | nor90 |  |  | 466 | 436 | 100% | name | 100 |  |  |  | NEG 96% |  |  |  |  | NOR-90 Ab [Presence] in Serum |
+| 1623 | norfloksas |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  | Norfloxacin [Susceptibility] |
+| 1624 | norfloxaci |  |  | 511 | 213 | 100% | name | 100 |  |  | N[511] |  |  |  |  |  | Norfloxacin [Susceptibility] |
+| 1625 | norogi |  |  | 139 | 113 | 100% | name | 100 |  |  |  |  |  |  |  |  | Norovirus genogroup I RNA [Presence] in Stool |
+| 1626 | norogii |  |  | 139 | 113 | 100% | name | 100 |  |  |  | NEG 85% |  |  |  |  | Norovirus genogroup II RNA [Presence] in Stool |
+| 1627 | s-bor-abg |  |  | 262 | 232 | 87% | name | 100 |  | AF[0,10] | N[41] | NEG 73%, BELOW 21% |  |  | Serum | IgG antibodies | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
+| 1628 | s-bor-abm |  |  | 258 | 225 | 84% | name | 100 |  |  | N[41];A[18] | POS 7%, NEG 82%, BELOW 6% |  |  | Serum | IgM antibodies | Borrelia burgdorferi IgM Ab [Presence] in Serum |
+| 1629 | s-borabgjt |  |  | 752 | 635 | 100% | name | 100 |  |  | N[7];A[10] | POS 32%, NEG 57% |  |  | Serum |  | Borrelia burgdorferi IgG Ab [Presence] in Serum |
+| 1630 | s-borabgv | au/ml | au/ml | 321 | 261 | 30% | name+unit+values | 0 | [8, 12, 22, 32, 48, 66, 91, 121, 155] |  | A[180];H[65] |  |  |  | Serum |  | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
+| 1631 | s-borabgv |  |  | 754 | 643 | 70% | name+values | 74.54 | [9, 15, 24, 35, 47, 60, 95, 133, 190] | AF[,10] AM[,10] | N[9];A[255] | ABOVE 13%, BELOW 59% |  |  | Serum |  | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
+| 1632 | s-borabjt |  |  | 2551 | 2269 | 100% | name | 100 |  |  | N[295];A[10] | POS 7%, NEG 12% |  |  | Serum |  | Borrelia burgdorferi Ab [Presence] in Serum |
+| 1633 | s-borabmjt |  |  | 768 | 647 | 100% | name | 100 |  |  | N[7];A[8] | POS 20%, NEG 74% |  |  | Serum |  | Borrelia burgdorferi IgM Ab [Presence] in Serum |
+| 1634 | s-borabmv | au/ml | au/ml | 622 | 514 | 58% | name+unit+values | 0 | [3, 5, 7, 9, 12, 15, 18, 29, 50] |  | A[116];H[52] |  |  |  | Serum |  | Borrelia burgdorferi IgM Ab [Units/volume] in Serum |
+| 1635 | s-borabmv |  |  | 459 | 393 | 42% | name+values | 37.25 | [3, 5, 6, 8, 12, 16, 21, 30, 60] | AF[,18] AM[,18] | A[152] | ABOVE 15%, BELOW 18% |  |  | Serum |  | Borrelia burgdorferi IgM Ab [Units/volume] in Serum |
+| 1636 | s-borc6ab |  |  | 1957 | 1778 | 100% | name | 100 |  |  | N[238];A[239] | POS 13%, NEG 7% |  |  | Serum |  | Borrelia burgdorferi C6 peptide Ab [Presence] in Serum |
+| 1637 | s-borrab-l |  |  | 404 | 352 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Borrelia burgdorferi Ab in Serum |
+| 1638 | s-cora14e | u/ml | u/ml | 832 | 746 | 85% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.01, 0.02, 0.06, 0.62] |  | N[265];A[47];H[50] |  |  |  | Serum |  | Hazelnut recombinant (rCor a 14) IgE Ab [Units/volume] in Serum |
+| 1639 | s-cora14e |  |  | 143 | 141 | 15% | name+values | 17.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0.01] |  |  | BELOW 14% |  |  | Serum |  | Hazelnut recombinant (rCor a 14) IgE Ab [Units/volume] in Serum |
+| 1640 | s-cora9e | u/ml | u/ml | 503 | 477 | 80% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.16, 1.19] |  | N[32];A[67];H[19] |  |  |  | Serum |  | Hazelnut recombinant (rCor a 9) IgE Ab [Units/volume] in Serum |
+| 1641 | s-cora9e |  |  | 124 | 123 | 20% | name+values | 13.71 | [0, 0, 0, 0, 0, 0, 0, 0, 0.01] |  |  | BELOW 12% |  |  | Serum |  | Hazelnut recombinant (rCor a 9) IgE Ab [Units/volume] in Serum |
+| 1642 | s-norklot | nmol/l | nmol/l | 27127 | 1140 | 98% | name+unit+values | 0 | [345, 488, 609, 731, 858, 997, 1160, 1380, 1709] |  | N[8927] |  |  |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 1643 | s-norklot |  |  | 665 | 276 | 2% | name | 100 |  |  | N[180] | BELOW 78% |  |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 1644 | s-norklots |  |  | 161 | 41 | 75% | name | 2.48 |  |  | A[13] |  |  |  | Serum |  | Norclozapine in Serum or Plasma |
+| 1645 | s-tox-abg |  |  | 114 | 72 | 94% | name | 100 |  |  |  | NEG 94% |  |  | Serum | IgG antibodies | Toxoplasma gondii IgG Ab [Presence] in Serum |
+| 1646 | u-morf-o |  |  | 561 | 62 | 100% | name | 100 |  |  | N[477] | NEG 98% |  |  | Urine | Qualitative test (also semi-quantitative) | Morphine [Presence] in Urine |
 

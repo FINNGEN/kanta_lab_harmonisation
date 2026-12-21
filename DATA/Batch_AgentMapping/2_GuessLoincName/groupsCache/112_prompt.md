@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,23 +158,55 @@ Here is group 112 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5050 | -diffi |  |  | 787 | 674 | 100% | name | 100 |  |  | N[361] |  |  |  |  |  |
-| 5051 | mononukleaariset |  |  | 5578 | 3796 | 100% | name+values | 3.64 | [9, 17, 30, 46, 65, 79, 88, 94, 97] |  |  |  |  |  |  |  |
-| 5052 | mononukleaarisetsolut,nivelneste | % | % | 694 | 466 | 56% | name+unit+values | 0 | [6, 10, 14, 21, 28, 40, 56, 77, 89] |  |  |  |  |  |  |  |
-| 5053 | mononukleaarisetsolut,nivelneste |  |  | 536 | 398 | 44% | name | 100 |  |  |  |  |  |  |  |  |
-| 5054 | muutsolut,nivelneste |  |  | 1223 | 851 | 98% | name | 100 |  |  |  |  |  |  |  |  |
-| 5055 | muutsolut,selkäydinneste |  |  | 721 | 562 | 100% | name | 100 |  |  | N[12] |  |  |  |  |  |
-| 5056 | nk-solujenosuus(määritettynäcd3-/cd16+/cd56+-soluina) | % | % | 947 | 431 | 100% | name+unit+values | 0 | [4, 8, 10, 13, 15, 17, 21, 27, 37] |  | N[686];A[261] |  |  |  |  |  |
-| 5057 | punasolujenerittelylaskenta |  |  | 563 | 381 | 90% | name+values | 6.22 | [12, 12, 12, 13, 13, 13, 13, 14, 14] |  | A[59] |  |  |  |  |  |
-| 5058 | punasolujenesiasteet(erytroblastit) | e9/l | e9/l | 1221 | 838 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1206] |  |  |  |  |  |
-| 5059 | s-monab-o |  |  | 9042 | 8180 | 100% | name | 100 |  |  | N[941];A[227] | POS 9%, NEG 86% | S -Mononukleoosi, vasta-aineet (kval) |  | Serum | Qualitative test (also semi-quantitative) |
-| 5060 | solut,nivelneste | e6/l | e6/l | 891 | 596 | 82% | name+unit+values | 0 | [120, 251, 508, 1215, 3074, 5952, 10180, 19260, 40100] |  | A[566] |  |  |  |  |  |
-| 5061 | solut,virtsasta |  |  | 6919 | 2383 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5062 | sy-mononukleaarisetvalkosolut | % | % | 565 | 386 | 83% | name+unit+values | 0 | [6, 12, 16, 24, 34, 51, 66, 78, 92] |  | N[113] |  |  |  | Synovial fluid |  |
-| 5063 | sy-polymorfonukleaarisetvalkosolut | % | % | 568 | 388 | 83% | name+unit+values | 0 | [8, 22, 34, 50, 66, 77, 84, 88, 94] |  | N[116] |  |  |  | Synovial fluid |  |
-| 5064 | t-auttajasolujenosuus(määritettynäcd3+cd4+soluina) | % | % | 947 | 431 | 100% | name+unit+values | 0 | [14, 18, 21, 25, 30, 36, 44, 50, 59] |  | N[405];A[542] |  |  |  | Thrombocyte |  |
-| 5065 | t-estäjäsolujenosuus(määritettynäcd3+cd8+soluina) | % | % | 947 | 431 | 100% | name+unit+values | 0 | [14, 20, 24, 28, 33, 38, 45, 52, 65] |  | N[533];A[414] |  |  |  | Thrombocyte |  |
-| 5066 | u-diffi |  |  | 1269 | 1049 | 98% | name | 100 |  |  | N[46] | POS <1% | U -Solut, erittelylaskenta |  | Urine |  |
-| 5067 | u-solut,peruslaskenta |  |  | 3078 | 1394 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 5068 | verenvalkosolujenerittelylaskennanmikrosk.tarkistus |  |  | 4601 | 1496 | 100% | name | 100 |  |  | N[840] |  |  |  |  |  |
+| 5027 | -mrsavine |  |  | 825 | 413 | 100% | name | 100 |  |  | N[102] |  |  |  |  |  |
+| 5028 | -mrsavini |  |  | 835 | 413 | 100% | name | 100 |  |  | N[103] |  |  |  |  |  |
+| 5029 | -mrsrivi |  |  | 262 | 98 | 100% | name | 100 |  |  |  | NEG 54% |  |  |  |  |
+| 5030 | -psa-v/t | % | % | 217 | 105 | 33% | name+unit+values | 0 | [11, 14, 16, 18, 20, 23, 25, 28, 34] |  | A[48] |  |  |  |  |  |
+| 5031 | -psa-v/t |  |  | 435 | 208 | 67% | name | 100 |  |  |  |  |  |  |  |  |
+| 5032 | -sae1 |  |  | 874 | 765 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
+| 5033 | i-stat-8 |  |  | 171 | 98 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5034 | i-statcl |  |  | 574 | 347 | 93% | name+values | 0 | [96, 99, 100, 101, 102, 103, 104, 105, 107] |  |  |  |  |  |  |  |
+| 5035 | i-statcrea | umol/l | umol/l | 1603 | 781 | 100% | name+unit+values | 0 | [55, 64, 71, 78, 87, 96, 109, 126, 162] |  | N[208] |  |  |  |  |  |
+| 5036 | i-statglu |  |  | 575 | 347 | 93% | name+values | 0.35 | [5.3, 5.6, 5.9, 6.3, 6.6, 6.9, 7.5, 8.4, 10] |  |  |  |  |  |  |  |
+| 5037 | i-stathb | g/l | g/l | 105 | 92 | 19% | name+unit+values | 0 | [119, 126, 129, 136, 139, 143, 150, 156, 160] |  |  |  |  |  |  |  |
+| 5038 | i-stathb |  |  | 439 | 289 | 81% | name+values | 0.46 | [112, 122, 129, 136, 139, 143, 150, 156, 160] |  |  |  |  |  |  |  |
+| 5039 | i-stathct |  |  | 1243 | 619 | 89% | name+values | 0.16 | [0.34, 0.37, 0.4, 0.41, 0.43, 0.45, 0.47, 0.52, 40] |  |  |  |  |  |  |  |
+| 5040 | i-statk | mmol/l | mmol/l | 1405 | 668 | 100% | name+unit+values | 0 | [3.3, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] |  |  |  |  |  |  |  |
+| 5041 | i-statna | mmol/l | mmol/l | 1409 | 667 | 100% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 141, 142, 143] |  |  |  |  |  |  |  |
+| 5042 | i-staturea |  |  | 525 | 329 | 93% | name+values | 0.38 | [3.7, 4.5, 5.2, 6.1, 6.9, 7.8, 8.8, 10.5, 13.5] |  |  |  |  |  |  |  |
+| 5043 | mrsa-nenä |  |  | 1763 | 909 | 100% | name | 100 |  |  | N[15] | NEG 85% |  |  |  |  |
+| 5044 | mrsa-nielu |  |  | 1692 | 838 | 100% | name | 100 |  |  | N[12] | NEG 88% |  |  |  |  |
+| 5045 | mrsa-perin |  |  | 1643 | 813 | 100% | name | 100 |  |  |  | NEG 90% |  |  |  |  |
+| 5046 | mrsa-sevi |  |  | 3135 | 1408 | 100% | name | 100 |  |  | N[18] |  |  |  |  |  |
+| 5047 | mrsaneni |  |  | 3116 | 1362 | 100% | name | 100 |  |  | N[25] | NEG 31% |  |  |  |  |
+| 5048 | mrsaperin |  |  | 3199 | 1385 | 100% | name | 100 |  |  | N[23] | NEG 30% |  |  |  |  |
+| 5049 | mrsasevi |  |  | 518 | 242 | 100% | name | 100 |  |  |  | NEG 14% |  |  |  |  |
+| 5050 | ngspanel |  |  | 771 | 750 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5051 | p-psa-i | % | % | 188 | 101 | 28% | name+unit+values | 0 | [8.7, 11.5, 14, 15.5, 18.2, 19.6, 22.2, 24.4, 28.4] | AM[10,100] | A[25] |  |  |  | Plasma |  |
+| 5052 | p-psa-i |  |  | 486 | 275 | 72% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 5053 | p-psa-t | ug/l | ug/l | 11085 | 2276 | 100% | name+unit+values | 0 | [0.1, 0.5, 0.8, 1.1, 1.6, 2.3, 3.4, 5.2, 8.7] | AM[,6.5] | A[2086] |  |  |  | Plasma |  |
+| 5054 | p-psa-v/t | % | % | 891 | 611 | 9% | name+unit+values | 0 | [11, 14, 16, 18, 20, 22, 25, 29, 35] | AM[26,100] | N[159];L[570] |  |  |  | Plasma |  |
+| 5055 | p-psa-v/t |  |  | 8602 | 2048 | 91% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 5056 | p-psagen | ug/l | ug/l | 1121 | 368 | 72% | name+unit+values | 0 | [0.013, 0.03, 0.053, 0.088, 0.15, 0.25, 0.425, 1, 4.1] |  | N[35];A[9] |  |  |  | Plasma |  |
+| 5057 | p-psagen |  |  | 443 | 143 | 28% | name | 100 |  |  | N[15] | BELOW 100% |  |  | Plasma |  |
+| 5058 | p-psamob | ug/l | ug/l | 575 | 171 | 67% | name+unit+values | 0 | [0.05, 0.08, 0.12, 0.19, 0.27, 0.42, 0.86, 2.1, 5.84] |  | A[57] |  |  |  | Plasma |  |
+| 5059 | p-psamob |  |  | 287 | 81 | 33% | name | 100 |  |  |  | BELOW 100% |  |  | Plasma |  |
+| 5060 | pt-psmapet |  |  | 509 | 411 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5061 | s-psa-t | ug/l | ug/l | 36282 | 8832 | 86% | name+unit+values | 0 | [0.3, 0.6, 0.8, 1.1, 1.5, 2, 2.9, 4.2, 6.8] | AM[,6.5] | N[297];A[5159] |  |  |  | Serum |  |
+| 5062 | s-psa-t |  |  | 5798 | 1585 | 14% | name+values | 97.96 | [0.4, 0.7, 0.9, 1.4, 1.8, 2.7, 4.6, 6.3, 9.1] | AM[,6.5] | A[489] | BELOW 72% |  |  | Serum |  |
+| 5063 | s-psa-v/t | % | % | 13487 | 4351 | 83% | name+unit+values | 0 | [10, 13, 15, 18, 20, 23, 26, 30, 36.66] | AM[15,] | N[349];A[3358];L[114] |  |  |  | Serum |  |
+| 5064 | s-psa-v/t |  |  | 2783 | 1833 | 17% | name+values | 77.54 | [9.4, 12.8, 15, 17, 20, 23, 26, 29.4, 36] | AM[15,] | N[648];A[390];L[103] | ABOVE 3% |  |  | Serum |  |
+| 5065 | s-psa/oma | ug/l | ug/l | 183 | 100 | 100% | name+unit+values | 0 | [0.2, 0.5, 0.7, 1.2, 1.6, 2.1, 2.8, 4.7, 8.5] | AM[0,6.5] | N[148];H[35] |  |  |  | Serum |  |
+| 5066 | s-psatot+v |  |  | 11471 | 7144 | 100% | name | 99.93 |  |  |  |  |  |  | Serum |  |
+| 5067 | s-psav/t | % | % | 1118 | 373 | 90% | name+unit+values | 0.09 | [9, 12, 14, 16, 19, 22, 25, 29, 36] | AM[15,] | N[13];A[322];L[10] |  |  |  | Serum |  |
+| 5068 | s-psav/t |  |  | 129 | 99 | 10% | name | 100 |  | AM[15,] | N[42];A[22] |  |  |  | Serum |  |
+| 5069 | s-sae1-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 5070 | s-ssa-52 | u/ml | u/ml | 332 | 239 | 8% | name+unit+values | 0 | [1.3, 3, 4, 7, 14, 26, 62, 96, 150] |  | A[199] |  |  |  | Serum |  |
+| 5071 | s-ssa-52 |  |  | 3785 | 3160 | 92% | name | 99.71 |  | AF[0,7] AM[0,7] | A[195] | ABOVE 5%, BELOW 21% |  |  | Serum |  |
+| 5072 | s-ssa-60 | u/ml | u/ml | 201 | 145 | 5% | name+unit+values | 0 | [2, 6, 12, 25, 48, 85, 103, 138, 173] |  | A[153] |  |  |  | Serum |  |
+| 5073 | s-ssa-60 |  |  | 3897 | 3240 | 95% | name | 99.74 |  | AF[0,7] AM[0,7] | A[237] | ABOVE 6%, BELOW 23% |  |  | Serum |  |
+| 5074 | s-ssa52-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 10%, NEG 89% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 5075 | sae1 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  |
+| 5076 | sao2 | % | % | 159 | 150 | 6% | name+unit+values | 0 | [94, 96, 96, 97, 97, 98, 98, 99, 99] |  |  |  |  |  |  |  |
+| 5077 | sao2 |  |  | 2620 | 1574 | 94% | name+values | 22.82 | [94, 95, 96, 97, 98, 98, 98, 98, 99] |  |  |  |  |  |  |  |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,82 +142,61 @@ Here is group 5.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 1.000 | 2,280,550 |
-| 3014064 | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 77,850 |
-| 46235831 | Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.977 | 35,050 |
-| 3018006 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep | LOINC | TRUE |  | 0.966 | 2,172,990 |
-| 3025156 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain | LOINC | TRUE |  | 0.952 | 17,230 |
-| 3049840 | Microscopic observation [Identifier] in Endocervical brush by Cyto stain | LOINC | TRUE |  | 0.937 | 0 |
-| 3035330 | Microscopic observation [Identifier] in Cervix by Other stain | LOINC | TRUE |  | 0.936 | 17,760 |
-| 44807245 | Pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.925 | 0 |
-| 3043524 | Pregnancy associated plasma protein A multiple of the median [Percentile] | LOINC | TRUE |  | 0.923 | 0 |
-| 1091494 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep.computer assisted | LOINC | TRUE |  | 0.922 | 0 |
-| 3025991 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative | LOINC | TRUE |  | 0.920 | 47,800 |
-| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.919 | 57,870 |
-| 3001529 | Microscopic observation [Identifier] in Cervix by Gram stain | LOINC | TRUE |  | 0.917 | 179,440 |
-| 3022667 | Microscopic observation [Identifier] in Cervix by Wet preparation | LOINC | TRUE |  | 0.909 | 0 |
-| 44807246 | Plasma pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.908 | 0 |
-| 36305844 | Microscopic observation [Identifier] in Cervix by Acid fast stain | LOINC | TRUE |  | 0.908 | 0 |
-| 44807247 | Serum pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.898 | 0 |
-| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.893 | 6,530 |
-| 21491244 | Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.880 | 0 |
-| 3007597 | Pathology report gross observation Narrative | LOINC | TRUE |  | 0.859 | 2,926,940 |
-| 37173297 | Pregnancy associated plasma protein A molar concentration in serum | SNOMED | TRUE |  | 0.850 | 0 |
-| 37172794 | PAPP-A (pregnancy-associated plasma protein A) multiple of median in plasma | SNOMED | TRUE |  | 0.845 | 0 |
-| 3021584 | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.844 | 14,170 |
-| 3051741 | Pregnancy associated plasma protein A [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.843 | 77,660 |
-| 3039998 | Platelet aggregation arachidonate induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.837 | 28,290 |
-| 3048603 | Platelet aggregation ADP induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.827 | 33,770 |
-| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.815 | 0 |
-| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.813 | 0 |
-| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.804 | 17,650 |
-| 40759126 | Platelet aggregation ADP induced in Blood --5 umol/L | LOINC | TRUE |  | 0.802 | 0 |
-| 40759127 | Platelet aggregation ADP induced in Blood --10 umol/L | LOINC | TRUE |  | 0.791 | 3,830 |
-| 21491243 | Platelet aggregation thrombin receptor activating peptide-6 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.781 | 0 |
-| 3050758 | Platelet aggregation arachidonate induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.779 | 32,370 |
-| 42529483 | Pathology report intraoperative observation in Specimen Document | LOINC | TRUE |  | 0.776 | 0 |
-| 21491344 | Platelet aggregation ristocetin induced [Units/volume] in Blood --Low dose | LOINC | TRUE | 10*3.[arb'U]/L | 0.772 | 0 |
-| 42869893 | Pathology report.section heading | LOINC | TRUE |  | 0.750 | 0 |
-| 3965407 | Pathology report additional specified observation in Specimen Narrative | LOINC | TRUE |  | 0.735 | 0 |
-| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.732 | 0 |
-| 43533728 | Pathology report preliminary diagnosis [Interpretation] in Specimen | LOINC | TRUE |  | 0.728 | 716,020 |
-| 3007033 | Pathology report microscopic observation Narrative Other stain | LOINC | TRUE |  | 0.714 | 2,074,280 |
-| 40768807 | Testis Pathology biopsy report | LOINC | TRUE |  | 0.703 | 0 |
-| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.703 | 247,690 |
-| 3039150 | Biopsy [Interpretation] in Specimen Narrative | LOINC | TRUE |  | 0.692 | 76,070 |
-| 3025763 | Microscopic exam [Interpretation] of Tissue fine needle aspirate by Cytology | LOINC | TRUE |  | 0.684 | 2,660 |
-| 4107184 | Cytopathology interpretation | SNOMED | TRUE |  | 0.672 | 0 |
-| 3027275 | Pathology report comments [Interpretation] Narrative | LOINC | TRUE |  | 0.667 | 10,175,810 |
+| 3015024 | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 14,270 |
+| 3016701 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 13,640 |
+| 3008799 | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 1.000 | 30,130 |
+| 3019047 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.971 | 0 |
+| 3034101 | Glucose [Moles/volume] in Serum or Plasma --2.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.970 | 0 |
+| 3036895 | Glucose [Moles/volume] in Serum or Plasma --1.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.969 | 0 |
+| 3006520 | Glucose [Moles/volume] in Serum or Plasma --2.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.965 | 0 |
+| 3007619 | Glucose [Moles/volume] in Serum or Plasma --1.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 3003912 | Glucose [Moles/volume] in Serum or Plasma --1.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.962 | 0 |
+| 3014194 | Glucose [Moles/volume] in Serum or Plasma --40 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.958 | 0 |
+| 3012413 | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mmol/L | 0.955 | 0 |
+| 3018582 | Glucose [Moles/volume] in Serum or Plasma --20 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.954 | 0 |
+| 3023228 | Glucose [Moles/volume] in Serum or Plasma --45 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.952 | 0 |
+| 3028247 | Glucose [Mass/volume] in Serum or Plasma --30 minutes post dose glucose | LOINC | TRUE | mg/L | 0.951 | 26,230 |
+| 3040659 | Glucose [Moles/volume] in Serum or Plasma --1 hour post meal | LOINC | TRUE | mmol/L | 0.951 | 0 |
+| 3009877 | Glucose [Moles/volume] in Serum or Plasma --15 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.950 | 0 |
+| 3037432 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.950 | 0 |
+| 40757389 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
+| 40757394 | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
+| 3039422 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
+| 3009154 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
+| 3026300 | Glucose [Mass/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mg/L | 0.947 | 435,380 |
+| 3010300 | Glucose [Mass/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mg/L | 0.947 | 2,348,200 |
+| 3017538 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 17,160 |
+| 3020869 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 50 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 0 |
+| 3001022 | Glucose [Moles/volume] in Serum or Plasma --10 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.946 | 0 |
+| 3049428 | Glucose [Moles/volume] in Serum or Plasma --5 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.943 | 0 |
+| 3002666 | Glucose [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | mg/L | 0.936 | 29,890 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.903 | 1,504,690 |
+| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.889 | 0 |
+| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.869 | 0 |
+| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.865 | 0 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.862 | 0 |
+| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 3048522 | Glucose [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 3042469 | Glucose [Moles/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | mmol/L | 0.857 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 152 | b-mpadp | u | u | 874 | 675 | 97% | name+unit+values | 0.46 | [15, 20, 25, 30, 37, 43, 52, 65, 80] |  | A[653] |  |  |  | Blood |  | Platelet aggregation.adenosine diphosphate induced [Units] in Blood |
-| 153 | fs-pak-1 |  |  | 1304 | 1064 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 154 | fs-pak-3 |  |  | 754 | 568 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 155 | fs-pak-4 |  |  | 1224 | 1084 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 156 | pad1 |  |  | 2804 | 1540 | 100% | name | 100 |  |  |  |  |  |  |  |  | Surgical pathology study [Interpretation] in Tissue |
-| 157 | papa |  |  | 1138 | 625 | 100% | name | 100 |  |  | N[1120] |  |  |  |  |  | Microscopic observation [Identifier] in Cervix by Cyto stain |
-| 158 | pappakmom |  | ratio | 22332 | 14901 | 100% | name+unit+values | 5.31 | [0.5, 0.65, 0.79, 0.92, 1.07, 1.24, 1.45, 1.74, 2.22] |  | N[4344] |  |  |  |  |  | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma |
-| 159 | pt-papa |  |  | 6414 | 4827 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Microscopic observation [Identifier] in Cervix by Cyto stain |
-| 160 | pt-papa-tk |  |  | 15247 | 12296 | 100% | name | 100 |  |  | N[724];A[116];AA[9] |  |  |  | Patient |  | Microscopic observation [Identifier] in Cervix by Cyto stain |
-| 161 | pt-papa1 |  |  | 4531 | 3409 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Microscopic observation [Identifier] in Cervix by Cyto stain |
-| 162 | s-pakast5 |  |  | 915 | 228 | 100% | name | 100 |  |  | N[240] |  |  |  | Serum |  |  |
-| 163 | ts-pad-0 |  |  | 1205 | 1119 | 100% | name | 100 |  |  | N[245];AA[287] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 164 | ts-pad-1co |  |  | 3927 | 2861 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 165 | ts-pad-1tk |  |  | 525 | 453 | 100% | name | 100 |  |  | N[145];A[40] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 166 | ts-pad-1tu |  |  | 1838 | 1645 | 100% | name | 100 |  |  | N[83];AA[41] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 167 | ts-pad-3tu |  |  | 1602 | 1477 | 100% | name | 100 |  |  | N[238];AA[114] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 168 | ts-pad-4tu |  |  | 4674 | 4229 | 100% | name | 100 |  |  | N[1005];AA[434] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 169 | ts-pad-5tu |  |  | 11308 | 10089 | 100% | name | 100 |  |  | N[890];A[35];AA[2669] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 170 | ts-pad-bio |  |  | 7108 | 6810 | 100% | name | 100 |  |  | N[2342] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 171 | ts-pad-ev |  |  | 9104 | 7233 | 100% | name | 100 |  |  | N[524];AA[99] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 172 | ts-pad-lau |  |  | 536 | 383 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 173 | ts-pad-tk |  |  | 20920 | 15674 | 100% | name | 100 |  |  | N[660];A[533];AA[132] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 174 | ts-pad-y |  |  | 16029 | 10519 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 175 | ts-pad1 |  |  | 831 | 577 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 176 | ts-padgas2 |  |  | 1497 | 1388 | 100% | name | 100 |  |  | N[283];AA[25] |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
-| 177 | ts-padmakr |  |  | 2840 | 2639 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Pathology report.gross observation in Tissue |
-| 178 | ts-padpak2 |  |  | 1435 | 1342 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study [Interpretation] in Tissue |
+| 203 | gluk0min |  |  | 368 | 352 | 100% | name+values | 0 | [4.9, 5.3, 5.6, 5.8, 5.9, 6, 6.2, 6.6, 7.2] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 204 | gluk120min |  |  | 349 | 334 | 100% | name+values | 0 | [4.2, 5.1, 5.9, 6.5, 7.1, 7.6, 8.6, 10.6, 13.3] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 205 | gluk30min |  |  | 362 | 348 | 100% | name+values | 0 | [7, 7.8, 8.5, 8.9, 9.4, 9.7, 10.3, 11.2, 12.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose |
+| 206 | gluk60min |  |  | 359 | 345 | 100% | name+values | 0 | [5.9, 6.9, 7.6, 8.5, 9.3, 10.2, 11.2, 12.5, 14.7] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 207 | glukoosi-0min |  |  | 290 | 260 | 100% | name+values | 0 | [4.6, 4.8, 4.9, 5.1, 5.3, 5.5, 5.9, 6.2, 6.7] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 208 | glukoosi-120min |  |  | 290 | 260 | 100% | name+values | 0 | [4.6, 5.2, 5.7, 6.1, 6.4, 6.7, 7.4, 8.1, 9.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 209 | glukoosi-60min |  |  | 158 | 135 | 100% | name+values | 0 | [5.8, 6.3, 6.9, 7.2, 7.6, 7.9, 8.4, 9.4, 10.3] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 210 | glukoosi120min | mmol/l | mmol/l | 119 | 113 | 100% | name+unit+values | 0 | [4.6, 5.1, 5.5, 5.8, 6.6, 7.3, 8.2, 9.8, 12.5] |  | N[88] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 211 | p-gluk-0min |  |  | 17457 | 11482 | 100% | name+values | 0 | [4.5, 4.7, 4.9, 5.1, 5.4, 5.7, 6, 6.3, 6.7] |  | N[199];A[66] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 212 | p-gluk-120min |  |  | 19838 | 13038 | 100% | name+values | 0 | [4.7, 5.3, 5.7, 6.1, 6.5, 7, 7.7, 8.6, 10.3] |  | N[198];A[44] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 213 | p-gluk-60min |  |  | 9049 | 5697 | 100% | name+values | 0 | [5.4, 6.1, 6.6, 7.1, 7.6, 8.1, 8.6, 9.3, 10.3] |  | N[126] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 214 | p-gluk-vt-0min |  |  | 2452 | 1489 | 100% | name+values | 0 | [4.3, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.2, 5.3] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 215 | p-gluk.-0min |  |  | 413 | 374 | 100% | name+values | 0 | [4.5, 4.8, 4.9, 5.1, 5.3, 5.5, 5.8, 6.1, 6.7] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 216 | p-gluk.-120min |  |  | 412 | 373 | 100% | name+values | 0 | [4.6, 5.1, 5.5, 5.8, 6.3, 6.6, 7.1, 7.9, 9.5] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 217 | p-gluk.-60min |  |  | 218 | 186 | 100% | name+values | 0 | [5.2, 5.9, 6.4, 7, 7.4, 7.9, 8.4, 8.8, 9.6] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
 

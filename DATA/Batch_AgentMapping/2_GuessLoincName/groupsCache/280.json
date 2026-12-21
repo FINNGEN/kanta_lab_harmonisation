@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "row_id": 12026,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 12027,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 12028,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 12029,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 12030,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 12031,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 12032,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 12033,
+      "loinc_name_guess": "Platelets [#/volume] in Blood"
+    },
+    {
+      "row_id": 12034,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood --fasting"
+    },
+    {
+      "row_id": 12035,
+      "loinc_name_guess": "Lymphocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 12036,
+      "loinc_name_guess": "Monocytes+Eosinophils+Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 12037,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 12038,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine"
+    }
+  ],
+  "reflection": "This group consists mostly of point-of-care (`vt`, `vieritutkimus`, `poc-tutkimus`) hematology and urine sub-tests (`osatutkimus`). Notable issues and ambiguities: (1) `b-leuk-vt` (row 12029) shows a classic unit-entry error (`ng/l` at 2% share with values 4.8-12.3 matching `e9/l`), resolved by the value distribution; (2) `l-mxd-osuus,vieritutkimus` (row 12036) uses the 3-part differential hematology abbreviation `MXD` (mid-range/mixed cells: monocytes + eosinophils + basophils), which lacks a `LongName` or `analyte_meaning` entry and could be missed without analyzer context; (3) `fb-leukosyytitpvk:nosatutkimus` (row 12034) has an ambiguous `prefix_meaning` (`Fasting blood; Foreign body / implant`) and carries `--fasting` from the `fB` prefix even though LOINC rarely distinguishes fasting for leukocyte counts; (4) `u-erytrosyytit(kval),osatutkimus` (row 12037) is cleanly disambiguated as qualitative by both `(kval)` and 100% `POS`/`NEG` results despite ~21% numeric records."
+}

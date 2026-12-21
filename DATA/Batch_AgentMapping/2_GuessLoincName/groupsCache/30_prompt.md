@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,65 +158,49 @@ Here is group 30 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1329 | albumiini(kval) | estimate | estimate | 1812 | 1151 | 89% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[551] |  |  |  |  |  |
-| 1330 | amfetamiini(kval) |  |  | 965 | 442 | 100% | name | 100 |  |  |  | POS 7%, NEG 87% |  |  |  |  |
-| 1331 | asetoniaineet(kval) | estimate | estimate | 1990 | 1215 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[594] |  |  |  |  |  |
-| 1332 | b-plas-o |  |  | 1417 | 588 | 95% | name | 100 |  |  | N[132] | NEG 6% | B -Plasmodium (kval) |  | Blood | Qualitative test (also semi-quantitative) |
-| 1333 | bentsodiatsepiinit(kval) |  |  | 975 | 442 | 100% | name | 100 |  |  |  | POS 22%, NEG 71% |  |  |  |  |
-| 1334 | buprenorfiini(kval) |  |  | 1063 | 510 | 100% | name | 100 |  |  | N[45] | POS 14%, NEG 78% |  |  |  |  |
-| 1335 | e-plas-o |  |  | 815 | 413 | 100% | name | 100 |  |  | N[37] | NEG 78% | E -Plasmodium (kval) |  | Erythrocyte | Qualitative test (also semi-quantitative) |
-| 1336 | f-enve-o |  |  | 1227 | 792 | 100% | name | 100 |  |  | N[188];A[14] | NEG 24% | F -Enterobius vermicularis (kval) |  | Feces | Qualitative test (also semi-quantitative) |
-| 1337 | f-para-o |  |  | 17041 | 9382 | 100% | name | 100 |  |  | N[2300];A[415] | POS <1%, NEG 5% | F -Parasiitit (kval) |  | Feces | Qualitative test (also semi-quantitative) |
-| 1338 | kokaiini(kval) |  |  | 993 | 478 | 100% | name | 100 |  |  | N[45] | POS <1%, NEG 94% |  |  |  |  |
-| 1339 | metadoni(kval) |  |  | 998 | 480 | 100% | name | 100 |  |  | N[47] | POS 4%, NEG 91% |  |  |  |  |
-| 1340 | nitriitti(kval) | estimate | estimate | 2489 | 1697 | 78% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1325] |  |  |  |  |  |
-| 1341 | nitriitti(kval) |  |  | 692 | 444 | 22% | name | 96.1 |  |  | N[262] | POS 58%, NEG 27% |  |  |  |  |
-| 1342 | opiaatit(kval) |  |  | 1373 | 544 | 100% | name | 100 |  |  | N[35] | POS 3%, NEG 92% |  |  |  |  |
-| 1343 | s-keto-o |  |  | 840 | 557 | 100% | name | 97.86 |  |  | N[27];A[37] | POS 6%, NEG 66% | S -Asetoniaineet (kval) |  | Serum | Qualitative test (also semi-quantitative) |
-| 1344 | s-mycoplasmapnigm,kval |  |  | 1615 | 1507 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum |  |
-| 1345 | sy-kide-o | estimate | estimate | 549 | 407 | 3% | name+unit | 100 |  |  |  |  | Sy-Kiteet (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) |
-| 1346 | sy-kide-o |  |  | 18233 | 12428 | 97% | name | 100 |  |  | N[2193];A[521] | POS 8%, NEG 57% | Sy-Kiteet (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) |
-| 1347 | sy-kiteet(kval) |  |  | 1158 | 842 | 100% | name | 100 |  |  | N[61];A[24] | POS 12%, NEG 55% |  |  | Synovial fluid |  |
-| 1348 | u-alb-o | estimate | estimate | 185667 | 53392 | 38% | name+unit+values | 2.57 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[8181];A[204] | POS 9% | U -Albumiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1349 | u-alb-o |  |  | 304328 | 75586 | 62% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[24247];A[39393] | POS 17%, NEG 80%, BELOW <1% | U -Albumiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1350 | u-albumiini(kval) | estimate | estimate | 18984 | 9709 | 23% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[188] |  |  |  | Urine |  |
-| 1351 | u-albumiini(kval) |  |  | 62383 | 25980 | 77% | name+values | 93.83 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  | N[10272];A[2473] | POS 23%, NEG 75% |  |  | Urine |  |
-| 1352 | u-albumiini,kval |  |  | 1481 | 771 | 100% | name | 100 |  |  | A[185] | POS 13%, NEG 86% |  |  | Urine |  |
-| 1353 | u-amfet-o |  |  | 52734 | 25828 | 100% | name | 100 |  |  | N[7901];A[616] | POS 4%, NEG 93% | U -Amfetamiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1354 | u-amfetamiini(kval) |  |  | 2193 | 1730 | 100% | name | 100 |  |  | N[1359];A[11] | POS 2%, NEG 92% |  |  | Urine |  |
-| 1355 | u-asetoniaineet(kval) | estimate | estimate | 27972 | 13250 | 28% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[132] |  |  |  | Urine |  |
-| 1356 | u-asetoniaineet(kval) |  |  | 70937 | 31449 | 72% | name+values | 98.94 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  | N[11519];A[1318] | POS 10%, NEG 89% |  |  | Urine |  |
-| 1357 | u-asetoniaineet,kval |  |  | 1479 | 771 | 100% | name | 100 |  |  | A[41] | POS 3%, NEG 96% |  |  | Urine |  |
-| 1358 | u-barb-o |  |  | 1817 | 1012 | 100% | name | 100 |  |  | N[78] | NEG 91% | U -Barbituraatit (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1359 | u-bendi-o |  |  | 55702 | 26034 | 100% | name | 100 |  |  | N[7986];A[2747] | POS 16%, NEG 80% | U -Bentsodiatsepiinit (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1360 | u-bendict |  |  | 2141 | 740 | 99% | name | 100 |  |  | N[78];A[129] | POS 16%, NEG 9% | U -Bentsodiatsepiinit, varmistus |  | Urine |  |
-| 1361 | u-bentsodiatsepiinit(kval) |  |  | 2209 | 1716 | 100% | name | 100 |  |  | N[1299];A[59] | POS 7%, NEG 85% |  |  | Urine |  |
-| 1362 | u-bupre-o |  |  | 46676 | 20725 | 100% | name | 100 |  |  | N[6922];A[2949] | POS 16%, NEG 80% | U -Buprenorfiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1363 | u-buprect |  |  | 1905 | 250 | 100% | name | 100 |  |  | N[100];A[82] | POS 15%, NEG 2% | U -Buprenorfiini, varmistus |  | Urine |  |
-| 1364 | u-buprenorfiini(kval) |  |  | 1940 | 1574 | 100% | name | 100 |  |  | N[1401];A[51] | POS 3%, NEG 92% |  |  | Urine |  |
-| 1365 | u-keto-o | estimate | estimate | 201062 | 57975 | 22% | name+unit+values | 0.67 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[12047];A[3617] | POS 4% | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1366 | u-keto-o | l | estimate | 6642 | 1502 | 1% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[6642] |  | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1367 | u-keto-o | form | form | 971 | 613 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AM[0,0] | N[915] |  | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1368 | u-keto-o |  |  | 700383 | 196386 | 77% | name | 100 |  |  | N[154077];A[16556] | POS 4%, NEG 93% | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1369 | u-ketoniaineetstix |  |  | 1521 | 1016 | 100% | name | 97.63 |  |  | N[1060] | POS 11%, NEG 54% |  |  | Urine |  |
-| 1370 | u-koka-o |  |  | 52986 | 24404 | 100% | name | 100 |  |  | N[7867];A[21] | POS <1%, NEG 97% | U -Kokaiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1371 | u-kokaiini(kval) |  |  | 2232 | 1771 | 100% | name | 100 |  |  | N[1360] | NEG 94% |  |  | Urine |  |
-| 1372 | u-metadoni(kval) |  |  | 746 | 560 | 100% | name | 100 |  |  | N[45] | POS 1%, NEG 94% |  |  | Urine |  |
-| 1373 | u-metam-o |  |  | 6558 | 2640 | 100% | name | 100 |  |  | N[1682];A[46] | POS 2%, NEG 94% | U -Metamfetamiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1374 | u-nitr-o | estimate | estimate | 187610 | 53396 | 21% | name+unit+values | 0.99 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[14855];A[588] | POS 3% | U -Nitriitti (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1375 | u-nitr-o | form | form | 835 | 576 | 0% | name+unit+values | 0.12 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AM[0,0] | N[790] |  | U -Nitriitti (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1376 | u-nitr-o |  |  | 711532 | 200465 | 79% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[162606];A[40642] | POS 12%, NEG 86% | U -Nitriitti (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1377 | u-nitriitti(kval) | estimate | estimate | 24624 | 12556 | 27% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[229] |  |  |  | Urine |  |
-| 1378 | u-nitriitti(kval) |  |  | 66827 | 28646 | 73% | name+values | 99.72 | [0, 0, 1, 1, 1, 1, 1, 1, 1] |  | N[11305];A[2783] | POS 16%, NEG 83% |  |  | Urine |  |
-| 1379 | u-nitriitti,kval |  |  | 1478 | 771 | 100% | name | 100 |  |  | A[208] | POS 14%, NEG 85% |  |  | Urine |  |
-| 1380 | u-oksik-o |  |  | 4127 | 1817 | 100% | name | 100 |  |  | N[1407];A[19] | POS 2%, NEG 95% | U -Oksikodoni (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1381 | u-opiaatit(kval) |  |  | 2225 | 1756 | 100% | name | 100 |  |  | N[1354];A[13] | POS <1%, NEG 93% |  |  | Urine |  |
-| 1382 | u-prot-o | form | form | 936 | 575 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AM[0,0] | N[878] |  | U -Proteiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1383 | u-prot-o |  |  | 409494 | 139744 | 100% | name+values | 91.69 | [0, 0, 1, 1, 1, 1, 1, 2, 2] |  | N[147130];A[21776] | POS 18%, NEG 77% | U -Proteiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1384 | u-proteiini(kval) |  |  | 11145 | 6595 | 100% | name+values | 90.47 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  | N[976];A[1103] | POS 10%, NEG 89% |  |  | Urine |  |
-| 1385 | u-trama-o |  |  | 5275 | 2257 | 100% | name | 100 |  |  | N[1475];A[113] | POS 6%, NEG 91% | U -Tramadoli (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1386 | u-veri(kval) | estimate | estimate | 6926 | 3741 | 63% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  |
-| 1387 | u-veri(kval) |  |  | 4051 | 2153 | 37% | name+values | 7.28 | [1, 1, 1, 1, 2, 2, 3, 3, 3] |  | N[119];A[58] | POS 94%, NEG 3% |  |  | Urine |  |
-| 1388 | u-veri-o | form | estimate | 4609 | 1397 | 11% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 3] |  | N[3856];A[495] | POS 45% | U -Veri (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1389 | u-veri-o |  |  | 36612 | 10993 | 89% | name | 100 |  |  | N[8429];A[7586] | POS 23%, NEG 67% | U -Veri (kval) |  | Urine | Qualitative test (also semi-quantitative) |
+| 1399 | -hhpvgt |  |  | 2797 | 1716 | 100% | name | 100 |  |  | N[424] |  |  |  |  |  |
+| 1400 | -hhpvty |  |  | 2794 | 1716 | 100% | name | 100 |  |  | N[423] |  |  |  |  |  |
+| 1401 | -hpv16 |  |  | 1010 | 990 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  |
+| 1402 | -hpv18 |  |  | 1010 | 990 | 100% | name | 100 |  |  |  | POS <1%, NEG 99% |  |  |  |  |
+| 1403 | -hpvnh |  |  | 345 | 202 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1404 | -hpvohr |  |  | 1008 | 988 | 100% | name | 100 |  |  |  | POS 12%, NEG 88% |  |  |  |  |
+| 1405 | -hpvrf |  |  | 313 | 307 | 100% | name | 100 |  |  |  | POS 13%, NEG 79% |  |  |  |  |
+| 1406 | b-heparin |  |  | 110 | 30 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1407 | b-hspeth |  |  | 392 | 387 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1408 | b-peth | umol/l | mg/l | 22834 | 12098 | 53% | name+unit+values | 1.37 | [0.06, 0.1, 0.14, 0.21, 0.29, 0.41, 0.59, 0.88, 1.4] | AF[0,0.3] AM[0,0.3] | N[5013];A[4964];H[5655] |  |  |  | Blood |  |
+| 1409 | b-peth |  |  | 20184 | 14029 | 47% | name | 100 |  | AF[0,0.3] AM[0,0.3] MF[,0.3] MM[,0.3] | N[9912];A[90];H[111] | ABOVE 1%, BELOW 93% |  |  | Blood |  |
+| 1410 | eo |  |  | 117 | 63 | 100% | name+values | 0 | [1.1, 1.4, 1.9, 2.3, 2.8, 3.4, 3.9, 5.3, 7.3] |  |  |  |  |  |  |  |
+| 1411 | hb-o |  |  | 3796 | 1377 | 100% | name | 100 |  |  | A[1475] | NEG 61% |  |  | Hemoglobin | Qualitative test (also semi-quantitative) |
+| 1412 | hevonee | u/ml | u/ml | 192 | 177 | 61% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.04, 0.12, 0.21, 0.33, 1.39] | AF[,0.35] | N[6];A[37] |  |  |  |  |  |
+| 1413 | hevonee |  |  | 121 | 113 | 39% | name | 85.95 |  |  | A[9] | BELOW 84% |  |  |  |  |
+| 1414 | hevonen |  |  | 645 | 613 | 84% | name+values | 86.98 | [0, 0.35, 0.48, 0.72, 1, 1.9, 3.1, 5.6, 7.7] | AF[,0.35] AM[,0.35] | N[11];A[66] | BELOW 87% |  |  |  |  |
+| 1415 | hoi-crp-pi |  |  | 3689 | 1511 | 100% | name+values | 39.12 | [7, 9, 13, 17, 24, 33, 46, 63, 99] |  |  | ABOVE <1%, BELOW 38% |  |  |  |  |
+| 1416 | hoicrp | mg/l | mg/l | 235 | 215 | 6% | name+unit+values | 0 | [7, 10, 13, 18, 24, 32, 40, 49, 84] |  |  |  |  |  |  |  |
+| 1417 | hoicrp |  |  | 3458 | 2394 | 94% | name+values | 45.26 | [7, 9, 12, 17, 23, 32, 43, 61, 95] |  |  | ABOVE <1%, BELOW 41% |  |  |  |  |
+| 1418 | hoiekg |  |  | 747 | 626 | 100% | name | 100 |  |  |  | POS 3% |  |  |  |  |
+| 1419 | hoiinr |  |  | 436 | 55 | 100% | name | 0 |  |  |  |  |  |  |  |  |
+| 1420 | igehevonen | u/ml | u/ml | 129 | 122 | 20% | name+unit+values | 0 | [0.14, 0.18, 0.3, 0.42, 0.57, 0.95, 1.8, 2.7, 6.7] |  | H[72] |  |  |  |  |  |
+| 1421 | igehevonen |  |  | 514 | 511 | 80% | name | 100 |  |  |  |  |  |  |  |  |
+| 1422 | ihopisto | mmol/l | mmol/l | 4295 | 2058 | 49% | name+unit+values | 0 | [5.7, 6.2, 6.7, 7, 7.4, 7.8, 8.3, 9.1, 10.4] |  |  |  |  |  |  |  |
+| 1423 | ihopisto |  |  | 4472 | 3002 | 51% | name+values | 94.92 | [5.4, 6, 6.4, 6.8, 7.1, 7.8, 8.5, 9.5, 11.5] |  |  |  |  |  |  |  |
+| 1424 | li-hhvnh1 |  |  | 492 | 457 | 100% | name | 100 |  |  | N[116] |  |  |  | Cerebrospinal fluid |  |
+| 1425 | li-hhvnh2 |  |  | 845 | 798 | 100% | name | 100 |  |  | N[161] |  |  |  | Cerebrospinal fluid |  |
+| 1426 | li-hhvnho |  |  | 181 | 163 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 1427 | p-hepar10 |  |  | 200 | 93 | 100% | name | 100 |  |  | N[24] |  |  |  | Plasma |  |
+| 1428 | p-hepar5 |  |  | 151 | 98 | 100% | name | 100 |  |  | N[63] |  |  |  | Plasma |  |
+| 1429 | p-heparm |  |  | 342 | 169 | 100% | name | 100 |  |  | N[82] |  |  |  | Plasma |  |
+| 1430 | p-hepg |  |  | 107 | 43 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 1431 | p-hivnhre |  |  | 215 | 132 | 100% | name | 100 |  |  | N[62] |  |  |  | Plasma |  |
+| 1432 | p-hok |  |  | 409 | 171 | 100% | name | 100 |  |  | N[152] |  |  |  | Plasma |  |
+| 1433 | s-hepabc |  |  | 361 | 327 | 100% | name | 100 |  |  | N[83] |  |  |  | Serum |  |
+| 1434 | s-hepbc |  |  | 329 | 298 | 100% | name | 100 |  |  | N[40] |  |  |  | Serum |  |
+| 1435 | s-hephiv |  |  | 965 | 635 | 100% | name | 100 |  |  | N[181];A[26] |  |  |  | Serum |  |
+| 1436 | s-hevonee | u/ml | u/ml | 1779 | 1701 | 60% | name+unit+values | 0 | [0, 0.01, 0.01, 0.02, 0.04, 0.1, 0.3, 1.03, 4.09] | AF[0,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[224];A[332];H[180] |  |  |  | Serum |  |
+| 1437 | s-hevonee |  |  | 1169 | 1083 | 40% | name+values | 86.4 | [0.01, 0.01, 0.02, 0.04, 0.12, 0.38, 0.76, 2.02, 6.42] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[77];A[32];H[50] | ABOVE 1%, BELOW 51% |  |  | Serum |  |
+| 1438 | s-hevonhie | u/ml | u/ml | 128 | 127 | 57% | name+unit+values | 0 | [0, 0, 0.01, 0.02, 0.03, 0.07, 0.16, 0.33, 1.07] |  | A[25] |  |  |  | Serum |  |
+| 1439 | s-homeer | u/ml | u/ml | 283 | 281 | 70% | name+unit+values | 0 | [0.03, 0.04, 0.04, 0.04, 0.05, 0.06, 0.06, 0.07, 0.13] | AF[,0.35] AM[,0.35] | N[95];A[6] |  |  |  | Serum |  |
+| 1440 | s-homeer |  |  | 122 | 105 | 30% | name | 54.1 |  | AF[0,0.35] AM[,0.35] | N[50] | BELOW 32% |  |  | Serum |  |
+| 1441 | s-homeryh | u/ml | u/ml | 103 | 100 | 78% | name+unit+values | 0 | [0.03, 0.04, 0.05, 0.05, 0.05, 0.06, 0.07, 0.08, 0.12] | AF[,0.35] AM[,0.35] |  |  |  |  | Serum |  |
+| 1442 | s-hstesto | nmol/l | nmol/l | 613 | 418 | 96% | name+unit+values | 0 | [0.4, 1.5, 6.1, 8.2, 10.6, 12.2, 14.6, 16.8, 22.7] |  | A[96];L[115];H[13] |  |  |  | Serum |  |
+| 1443 | ts-host |  |  | 251 | 246 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
 

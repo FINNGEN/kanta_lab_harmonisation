@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,29 +158,40 @@ Here is group 22 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 894 | d-vitamiini-25-oh | nmol/l | nmol/l | 3477 | 2710 | 98% | name+unit+values | 0 | [49, 58, 65, 72, 79, 85, 93, 103, 119] | AF[50,] AM[50,] | N[467];A[394] |  |  |  |  |  |
-| 895 | fb-b1-vit | nmol/l | nmol/l | 3260 | 2578 | 72% | name+unit+values | 0.06 | [94, 106, 115, 125, 132, 141, 150, 165, 186] | AF[60,230] AM[60,230] MF[60,230] MM[60,230] | N[764];A[118];L[9];H[26] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin |
-| 896 | fb-b1-vit | ug/l | ug/l | 862 | 721 | 19% | name+unit+values | 0 | [44, 50, 54, 57, 59, 63, 67, 74, 82] | AF[28,85] AM[28,85] | N[221];A[52];H[10] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin |
-| 897 | fb-b6-vit | nmol/l | nmol/l | 832 | 640 | 76% | name+unit+values | 0 | [66, 80, 91, 101, 112, 126, 144, 170, 233] | AF[35,110] AM[35,110] | N[9];A[258];H[76] |  |  | B6-vitamiini | Fasting blood; Foreign body / implant | Vitamin |
-| 898 | fp-a-vit | umol/l | umol/l | 548 | 272 | 91% | name+unit+values | 0 | [0.9, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.6] |  | N[23];A[92] |  | fP-A-vitamiini |  | Fasting plasma | Vitamin |
-| 899 | fp-b6-vit | nmol/l | nmol/l | 829 | 684 | 61% | name+unit+values | 0.72 | [28, 39, 50, 60, 77, 96, 130, 178, 347] | AF[20,120] AM[20,120] | N[223];A[135];L[13];H[117] |  | fP-B6-vitamiini |  | Fasting plasma | Vitamin |
-| 900 | fp-b6-vit |  |  | 539 | 416 | 39% | name+values | 16.51 | [53, 73, 89, 100, 111, 128, 149, 195, 342] | AF[20,120] | N[281];A[91];L[27];H[64] | ABOVE 2%, BELOW 4% | fP-B6-vitamiini |  | Fasting plasma | Vitamin |
-| 901 | fs-a-vit | umol/l | umol/l | 4959 | 2424 | 96% | name+unit+values | 0.06 | [1, 1.2, 1.4, 1.6, 1.76, 1.9, 2.17, 2.4, 2.9] | AF[0.7,4.2] AM[0.7,4.2] | N[2142];A[342];L[49];H[112] |  | fS-A-vitamiini |  | Fasting serum | Vitamin |
-| 902 | fs-e-vit | umol/l | umol/l | 4694 | 2299 | 98% | name+unit+values | 0.06 | [15, 19, 22, 24, 26, 28.79, 31, 34, 40] | AF[12,37] AM[12,37] | N[1561];A[884];L[39];H[367] |  | fS-E-Vitamiini |  | Fasting serum | Vitamin |
-| 903 | p-b-12-vitamiini | pmol/l | pmol/l | 594 | 561 | 100% | name+unit+values | 0 | [230, 277, 339, 381, 445, 516, 587, 697, 968] | AF[145,570] AM[145,570] | N[389];L[10];H[195] |  |  |  | Plasma |  |
-| 904 | p-b12-vit | pmol/l | pmol/l | 46783 | 30755 | 98% | name+unit+values | 0 | [205, 256, 296, 337, 379, 428, 490, 577, 744] | AF[145,570] AM[145,570] MF[145,570] MM[145,570] | N[7319];A[8604];L[179];H[2197];HH[450] |  | P -B-12-Vitamiini |  | Plasma | Vitamin |
-| 905 | p-b12-vit |  |  | 1135 | 1012 | 2% | name | 100 |  | AF[145,570] AM[145,570] | N[23];A[619];L[8];H[12];HH[25] | ABOVE 53%, BELOW 5% | P -B-12-Vitamiini |  | Plasma | Vitamin |
-| 906 | p-d-25 | nmol/l | nmol/l | 110291 | 59484 | 99% | name+unit+values | 0 | [48, 58, 65, 72, 79, 86, 94, 105, 122] | AF[50,] AM[50,] MF[50,] MM[50,] | N[18855];A[9963];L[1018];H[1889] |  | P -D-vitamiini-25-OH |  | Plasma |  |
-| 907 | p-d-25 |  |  | 1219 | 1140 | 1% | name | 100 |  | AF[50,12] AM[50,12] | N[24];A[85];H[8] | BELOW 9% | P -D-vitamiini-25-OH |  | Plasma |  |
-| 908 | p-d-vitamiini-25-oh | nmol/l | nmol/l | 1647 | 1524 | 100% | name+unit+values | 0.06 | [51, 59, 66, 71, 77, 84, 91, 100, 114] | AF[50,] AM[50,] | N[1177];A[150] |  |  |  | Plasma |  |
-| 909 | s-b12-vit | pmol/l | pmol/l | 101930 | 59920 | 97% | name+unit+values | 0.07 | [231, 281, 322, 362, 406, 456, 520, 611, 782] | AF[145,570] AM[145,570] MF[140,652] MM[138,652] | N[19733];A[16489];AA[30];L[353];H[6530] |  | S -B12-vitamiini |  | Serum | Vitamin |
-| 910 | s-b12-vit |  |  | 3375 | 2962 | 3% | name | 100 |  | AF[145,652] AM[145,652] | N[61];A[772];L[169];H[92] | ABOVE 23%, BELOW 8% | S -B12-vitamiini |  | Serum | Vitamin |
-| 911 | s-b12-vitamiini | pmol/l | pmol/l | 1030 | 946 | 96% | name+unit+values | 0.39 | [231, 289, 329, 371, 424, 490, 565, 681, 862] | AF[180,700] AM[145,570] | N[115];A[291];H[20] |  |  |  | Serum |  |
-| 912 | s-b6-vit | nmol/l | nmol/l | 623 | 550 | 95% | name+unit+values | 0 | [39, 61, 76, 88, 102, 119, 148, 202, 338] | AF[51,183] AM[51,183] | N[86];A[190];H[39] |  | S -B6-vitamiini |  | Serum | Vitamin |
-| 913 | s-d-1,25 | pmol/l | pmol/l | 5788 | 4851 | 87% | name+unit+values | 0.03 | [55, 72, 86, 96, 107, 118, 130, 146, 170] | AF[48,190] AM[48,190] MF[48,190] MM[48,190] | N[1703];A[500];L[93];H[75] |  | S -D-vitamiini-1,25-OH |  | Serum |  |
-| 914 | s-d-1,25 |  |  | 846 | 751 | 13% | name+values | 14.3 | [54, 70, 82, 94, 103, 114, 125, 142, 168] | AF[48,190] AM[48,190] | N[46];A[106];L[15] | BELOW 3% | S -D-vitamiini-1,25-OH |  | Serum |  |
-| 915 | s-d-25 | nmol/l | nmol/l | 441144 | 183517 | 99% | name+unit+values | 0.01 | [47, 56, 63, 70, 76, 83, 90, 101, 117] | AF[50,] AM[50,] MF[50,] MM[50,] | N[156653];A[27932];L[32700];H[906] |  | S -D-vitamiini-25-OH |  | Serum |  |
-| 916 | s-d-25 |  |  | 5601 | 4920 | 1% | name | 100 |  | AF[50,] AM[50,] MF[50,] MM[50,] | N[98];A[408];L[105] | ABOVE <1%, BELOW 4% | S -D-vitamiini-25-OH |  | Serum |  |
-| 917 | s-d-vitamiini-25-oh | nmol/l | nmol/l | 10069 | 6741 | 99% | name+unit+values | 0.02 | [49, 59, 67, 73, 79, 85, 93, 103, 120] | AF[50,] AM[50,] MF[50,] MM[50,] | N[2204];A[897];L[159] |  |  |  | Serum |  |
-| 918 | s-d3-25 | nmol/l | nmol/l | 2314 | 1510 | 93% | name+unit+values | 0 | [41, 52, 59, 66, 72, 78, 85, 93, 108] |  | N[494] |  | S -D3-vitamiini-25-OH |  | Serum |  |
+| 1039 | -c19agvt |  |  | 298 | 214 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
+| 1040 | -cv19agj |  |  | 1370 | 1294 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1041 | -cv19agl |  |  | 391 | 364 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1042 | -cv19pika |  |  | 8361 | 5431 | 100% | name | 100 |  |  | A[816] | POS 8%, NEG 52% |  |  |  |  |
+| 1043 | -cv19vt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[166] | POS 5%, NEG 94% |  |  |  |  |
+| 1044 | ab-ca++ | mmol/l | mmol/l | 1087 | 613 | 97% | name+unit+values | 0 | [1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.21, 1.24] |  |  |  |  |  | Arterial blood |  |
+| 1045 | b-sively |  |  | 356 | 292 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1046 | ca++ | mmol/l | mmol/l | 16710 | 4218 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.3] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[756];A[3796] |  |  |  |  |  |
+| 1047 | ca++ |  |  | 154 | 111 | 1% | name | 95.45 |  | AF[1.15,1.3] AM[1.15,1.3] | N[8];A[7] |  |  |  |  |  |
+| 1048 | cefalexin |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
+| 1049 | cladhee | u/ml | u/ml | 177 | 166 | 57% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.1, 0.33] | AF[,0.35] | N[6];A[14] |  |  |  |  |  |
+| 1050 | cladhee |  |  | 136 | 128 | 43% | name | 89.71 |  |  |  | BELOW 90% |  |  |  |  |
+| 1051 | clue-celle |  |  | 286 | 139 | 100% | name | 100 |  |  | N[286] | POS 13%, NEG 85% |  |  |  |  |
+| 1052 | cv19nhopth |  |  | 159 | 148 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1053 | cv19sekv |  |  | 120 | 120 | 100% | name | 100 |  |  | A[65] | POS 94% |  |  |  |  |
+| 1054 | f-cldiseul |  |  | 1079 | 831 | 100% | name | 100 |  |  |  | POS 10%, NEG 85% |  |  | Feces |  |
+| 1055 | f-cldivtx |  |  | 377 | 285 | 100% | name | 100 |  |  | N[31] |  |  |  | Feces |  |
+| 1056 | fl-clue |  |  | 556 | 301 | 100% | name | 100 |  |  | A[26] | POS 25%, NEG 40% |  |  | Vaginal discharge |  |
+| 1057 | fl-clue-na |  |  | 104 | 88 | 100% | name | 100 |  |  |  | POS 35%, NEG 65% |  |  | Vaginal discharge | Native preparation |
+| 1058 | p-ca++hoi |  |  | 157 | 122 | 93% | name+values | 1.27 | [1.1, 1.13, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.26] |  | A[50] |  |  |  | Plasma |  |
+| 1059 | p-cl: | mmol/l | mmol/l | 616 | 280 | 100% | name+unit+values | 0 | [99, 102, 104, 105, 106, 107, 108, 109, 111] |  | A[100] |  |  |  | Plasma |  |
+| 1060 | pipelle |  |  | 428 | 397 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1061 | s-ca(akt) | mmol/l | mmol/l | 98737 | 23109 | 99% | name+unit+values | 0.52 | [1.11, 1.16, 1.18, 1.2, 1.22, 1.24, 1.25, 1.27, 1.31] | AF[1.2,1.35] AM[1.2,1.35] MF[1.2,1.35] MM[1.2,1.35] | N[621];A[37144] |  |  |  | Serum |  |
+| 1062 | s-ca(akt) |  |  | 1035 | 762 | 1% | name | 100 |  | AF[1.2,1.35] AM[1.2,1.35] | A[22] |  |  |  | Serum |  |
+| 1063 | s-ca-akt | mmol/l | mmol/l | 5289 | 2755 | 100% | name+unit+values | 0 | [1.17, 1.2, 1.21, 1.23, 1.24, 1.25, 1.26, 1.28, 1.32] | AF[1,1.5] AM[1,1.5] | A[54] |  |  |  | Serum |  |
+| 1064 | s-ca153ver | u/ml | u/ml | 231 | 222 | 97% | name+unit+values | 0 | [8, 11, 13, 15, 18, 23, 29, 55, 146] |  | A[66] |  |  |  | Serum |  |
+| 1065 | s-ca199ver | u/ml | u/ml | 427 | 408 | 88% | name+unit+values | 0 | [3, 4, 5, 6, 9, 14, 21, 42, 194] | AF[,37] | N[15];A[86] |  |  |  | Serum |  |
+| 1066 | s-ceakym | ug/l | ug/l | 141 | 118 | 93% | name+unit+values | 0 | [1.4, 1.8, 2.2, 2.6, 3, 3.9, 4.8, 6.7, 12.8] |  | A[39] |  |  |  | Serum |  |
+| 1067 | s-ceaver | ug/l | ug/l | 790 | 743 | 98% | name+unit+values | 0 | [1.3, 1.5, 1.8, 2.2, 2.5, 3.1, 4.1, 6.2, 17.9] | AF[,5] AM[,5] | N[21];A[182];H[8] |  |  |  | Serum |  |
+| 1068 | s-cefacie | u/ml | u/ml | 177 | 174 | 94% | name+unit+values | 0 | [0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.04, 0.06] |  |  |  |  |  | Serum |  |
+| 1069 | s-ckmakr |  |  | 219 | 106 | 100% | name | 100 |  |  | N[73] | BELOW 94% |  |  | Serum |  |
+| 1070 | s-cladcle | u/ml | u/ml | 109 | 108 | 73% | name+unit+values | 0 | [0, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02] |  | N[7] |  |  |  | Serum |  |
+| 1071 | s-cladhee | u/ml | u/ml | 2272 | 2170 | 54% | name+unit+values | 6.03 | [0, 0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.07, 0.35] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[335];A[153];H[44] |  |  |  | Serum |  |
+| 1072 | s-cladhee |  |  | 1943 | 1822 | 46% | name+values | 91.04 | [0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.06, 0.14, 0.55] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[206];A[9];H[12] | BELOW 64% |  |  | Serum |  |
+| 1073 | s-cv19abp |  |  | 153 | 147 | 100% | name | 100 |  |  | N[34] |  |  |  | Serum |  |
+| 1074 | s-elf |  |  | 120 | 112 | 100% | name+values | 5 | [8.93, 9.32, 9.57, 9.79, 10.1, 10.4, 10.7, 11.1, 11.5] |  | H[69] |  |  |  | Serum |  |
 

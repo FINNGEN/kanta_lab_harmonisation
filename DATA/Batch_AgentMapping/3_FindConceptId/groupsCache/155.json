@@ -1,0 +1,442 @@
+{
+  "rows": [
+    {
+      "row_id": 6925,
+      "omop_concept_id": "3006257",
+      "omop_concept_name": "Acetylcholine receptor Ab [Moles/volume] in Serum",
+      "reasoning": "Acetylcholine receptor Ab bcs TEST_NAME asetyylikoliinireseptori,vasta-aineet ; [Moles/volume] bcs standard Finnish quantitative reporting in nmol/l with no unit or values in row ; in Serum bcs no specimen stated in the code, Serum is standard",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001102",
+          "reason": "Same analyte and specimen in [Units/volume] if the missing unit was arbitrary units rather than nmol/l"
+        },
+        {
+          "omop_concept_id": "3010454",
+          "reason": "Binding Ab is the most common AChR assay (higher record_count), though binding is not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6926,
+      "omop_concept_id": "3015302",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs TEST_NAME histidyyli-trna-syntetaasi,vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 22% indicates numeric detection-limit reporting and Finnish labs report U/ml ; in Serum bcs TEST_NAME seerumista",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013023",
+          "reason": "Qualitative [Presence] is possible since the row has no unit or numeric deciles"
+        }
+      ]
+    },
+    {
+      "row_id": 6927,
+      "omop_concept_id": "42528889",
+      "omop_concept_name": "AMPAR1+AMPAR2 IgG Ab [Presence] in Cerebral spinal fluid by Immunofluorescence",
+      "reasoning": "AMPAR1+AMPAR2 IgG Ab bcs LongName specifies (GluR1, GluR2) though IgG is not stated ; [Presence] bcs pos_neg_p NEG 95% ; in Cerebral spinal fluid bcs prefix li- ; by Immunofluorescence bcs no methodless AMPAR1+AMPAR2 CSF candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG isotype and Immunofluorescence method are not explicitly stated in TEST_NAME or LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 6928,
+      "omop_concept_id": "1176485",
+      "omop_concept_name": "GABABR Ab [Presence] in Cerebral spinal fluid by Cell binding immunofluorescent assay",
+      "reasoning": "GABABR Ab bcs TEST_NAME li-gabarab and LongName GABA-b-reseptori, vasta-aineet ; [Presence] bcs pos_neg_p NEG 95% ; in Cerebral spinal fluid bcs prefix li- ; by Cell binding immunofluorescent assay bcs no methodless CSF candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529115",
+          "reason": "Uses broader Immunofluorescence method, though it adds unstated IgG"
+        }
+      ]
+    },
+    {
+      "row_id": 6929,
+      "omop_concept_id": "1175969",
+      "omop_concept_name": "NMDAR subunit 1 Ab [Presence] in Cerebral spinal fluid by Cell binding immunofluorescent assay",
+      "reasoning": "NMDAR subunit 1 Ab bcs LongName specifies (NR1) ; [Presence] bcs pos_neg_p NEG 92% ; in Cerebral spinal fluid bcs prefix li- ; by Cell binding immunofluorescent assay bcs no methodless NMDAR subunit 1 CSF candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965120",
+          "reason": "Simpler Immunofluorescence method, but omits subunit 1 (NR1) stated in LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 6930,
+      "omop_concept_id": "3009731",
+      "omop_concept_name": "Liver kidney microsomal Ab [Presence] in Serum",
+      "reasoning": "Liver kidney microsomal Ab bcs TEST_NAME maksa-jamunuaismikrosomi,vasta-aineet ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs TEST_NAME seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6931,
+      "omop_concept_id": "3006257",
+      "omop_concept_name": "Acetylcholine receptor Ab [Moles/volume] in Serum",
+      "reasoning": "Acetylcholine receptor Ab bcs TEST_NAME s-achr-ab and LongName S -Asetyylikoliinireseptori, vasta-aineet ; [Moles/volume] bcs UNIT nmol/l, deciles 0.07-13.84 and reference_ranges [,0.25] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6932,
+      "omop_concept_id": "3006257",
+      "omop_concept_name": "Acetylcholine receptor Ab [Moles/volume] in Serum",
+      "reasoning": "Acetylcholine receptor Ab bcs TEST_NAME s-achr-ab and LongName ; [Moles/volume] bcs deciles 0.07-14.2, reference_ranges [,0.25] and pos_neg_p BELOW 93% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6933,
+      "omop_concept_id": "42528890",
+      "omop_concept_name": "AMPAR1+AMPAR2 IgG Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "AMPAR1+AMPAR2 IgG Ab bcs LongName specifies (GluR1, GluR2) though IgG is not stated ; [Presence] bcs pos_neg_p NEG 71% ; in Serum or Plasma bcs prefix s- ; by Immunofluorescence bcs only AMPAR1+AMPAR2 serum candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "BELOW 22% could reflect screening titer reporting, and IgG and Immunofluorescence are not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6934,
+      "omop_concept_id": "3006257",
+      "omop_concept_name": "Acetylcholine receptor Ab [Moles/volume] in Serum",
+      "reasoning": "Acetylcholine receptor Ab bcs TEST_NAME s-asetyylikoliinireseptori,vasta-aineet ; [Moles/volume] bcs pos_neg_p BELOW 41% and standard Finnish nmol/l reporting ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001102",
+          "reason": "Same analyte and specimen in [Units/volume] if the absent unit was U/ml"
+        }
+      ]
+    },
+    {
+      "row_id": 6935,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-ccpab and LongName S -Sitrulliinipeptidi, vasta-aineet ; [Units/volume] bcs UNIT eliau/ml, deciles 0.6-2.3 and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6936,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-ccpab and LongName S -Sitrulliinipeptidi, vasta-aineet ; [Units/volume] bcs deciles 0.6-2.2 and reference_ranges [0,6.9] contradicting erroneous UNIT form ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6937,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-ccpab and LongName S -Sitrulliinipeptidi, vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.6-16 and reference_ranges [0.4,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6938,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-ccpab and LongName S -Sitrulliinipeptidi, vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p ABOVE 4%, BELOW 92% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6939,
+      "omop_concept_id": "43533761",
+      "omop_concept_name": "Phospholipase A2 receptor IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "Phospholipase A2 receptor IgG Ab bcs TEST_NAME s-fosfolipaasi-a2-reseptori,vasta-aineet (IgG not stated) ; [Units/volume] bcs pos_neg_p BELOW 88% indicating quantitative detection limit ; in Serum bcs prefix s- ; by Immunoassay bcs only LOINC PLA2R [Units/volume] candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494860",
+          "reason": "BELOW 88% could equally represent a titer cutoff like <1:10 by Immunofluorescence"
+        }
+      ]
+    },
+    {
+      "row_id": 6940,
+      "omop_concept_id": "42527814",
+      "omop_concept_name": "GABABR Ab [Presence] in Serum by Immunofluorescence",
+      "reasoning": "GABABR Ab bcs TEST_NAME s-gabarab and LongName S -GABA-b-reseptori, vasta-aineet ; [Presence] bcs pos_neg_p NEG 72% ; in Serum bcs prefix s- ; by Immunofluorescence bcs simplest method among Serum GABABR [Presence] candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1002197",
+          "reason": "Cell binding immunofluorescent assay is standard for neuronal surface Abs and has record_count 1,980"
+        },
+        {
+          "omop_concept_id": "1002201",
+          "reason": "BELOW 20% suggests some records may report screening titers rather than simple presence"
+        }
+      ]
+    },
+    {
+      "row_id": 6941,
+      "omop_concept_id": "36031870",
+      "omop_concept_name": "Glycine receptor Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Glycine receptor Ab bcs TEST_NAME s-glyrab and LongName S -Glysiinireseptori, vasta-aineet ; [Presence] bcs pos_neg_p NEG 77% ; in Serum or Plasma bcs prefix s- ; by Immunofluorescence bcs no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031528",
+          "reason": "Same analyte and specimen by Immunoassay if method was non-IIF"
+        }
+      ]
+    },
+    {
+      "row_id": 6942,
+      "omop_concept_id": "3015302",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs TEST_NAME s-histidyyli-trna-syntetaasi,vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 11% and Finnish quantitative U/ml reporting ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013023",
+          "reason": "Qualitative [Presence] is possible since the row lacks units and numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 6943,
+      "omop_concept_id": "3015302",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs TEST_NAME s-jo1ab and LongName S -Histidyyli-tRNA -syntetaasi, vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.3-92 and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6944,
+      "omop_concept_id": "3015302",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs TEST_NAME s-jo1ab and LongName ; [Units/volume] bcs deciles 0.3-8.7, reference_ranges [,7] and pos_neg_p BELOW 39% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6945,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs TEST_NAME s-jo1ab-o ; [Presence] bcs suffix -o and pos_neg_p POS 2%, NEG 98% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6946,
+      "omop_concept_id": "3003265",
+      "omop_concept_name": "Liver kidney microsomal Ab [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Liver kidney microsomal Ab bcs TEST_NAME s-lkmab and LongName S -Maksa- ja munuaismikrosomi, vasta-aineet ; [Titer] bcs reference_ranges [,10], pos_neg_p NEG 35%, BELOW 62% and value_missing_p 100 ; in Serum bcs prefix s- ; by Immunofluorescence bcs only methodless-IgG LKM [Titer] candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019307",
+          "reason": "Reference [,10] and BELOW 62% could instead be [Units/volume] (<10 U/ml) if assayed quantitatively by immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 6947,
+      "omop_concept_id": "3009731",
+      "omop_concept_name": "Liver kidney microsomal Ab [Presence] in Serum",
+      "reasoning": "Liver kidney microsomal Ab bcs TEST_NAME s-lkmab-o ; [Presence] bcs suffix -o and value_missing_p 100 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003265",
+          "reason": "Suffix -o includes semi-quantitative tests and pos_neg_p is empty"
+        }
+      ]
+    },
+    {
+      "row_id": 6948,
+      "omop_concept_id": "3003265",
+      "omop_concept_name": "Liver kidney microsomal Ab [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Liver kidney microsomal Ab bcs TEST_NAME s-maksa-jamunuaismikrosomi,vasta-aineet ; [Titer] bcs reference_ranges AF[,40] and value_missing_p 100 ; in Serum bcs prefix s- ; by Immunofluorescence bcs standard IIF titer cutoff 1:40",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009731",
+          "reason": "pos_neg_p NEG 53% with only BELOW 6% could indicate qualitative reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 6949,
+      "omop_concept_id": "42527811",
+      "omop_concept_name": "NMDAR subunit 1 Ab [Presence] in Serum by Immunofluorescence",
+      "reasoning": "NMDAR subunit 1 Ab bcs LongName S -NMDA-reseptori (NR1), vasta-aineet ; [Presence] bcs pos_neg_p NEG 72% ; in Serum bcs prefix s- ; by Immunofluorescence bcs simpler method than cell binding assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1002090",
+          "reason": "Cell binding immunofluorescent assay is standard for NMDAR subunit 1 and has higher record_count (1,860)"
+        },
+        {
+          "omop_concept_id": "21494813",
+          "reason": "reference_ranges AF[,10] and BELOW 18% suggest titer reporting (<1:10) at some labs"
+        }
+      ]
+    },
+    {
+      "row_id": 6950,
+      "omop_concept_id": "21494860",
+      "omop_concept_name": "Phospholipase A2 receptor IgG Ab [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Phospholipase A2 receptor IgG Ab bcs TEST_NAME s-pla2rab and LongName (IgG not stated) ; [Titer] bcs UNIT titre and reference_ranges [,10] ; in Serum bcs prefix s- ; by Immunofluorescence bcs only LOINC PLA2R [Titer] candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG isotype and Immunofluorescence method are not explicitly stated in TEST_NAME or LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 6951,
+      "omop_concept_id": "43533761",
+      "omop_concept_name": "Phospholipase A2 receptor IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "Phospholipase A2 receptor IgG Ab bcs TEST_NAME s-pla2rab and LongName (IgG not stated) ; [Units/volume] bcs reference_ranges [,10] and pos_neg_p BELOW 99% (highest record_count) ; in Serum bcs prefix s- ; by Immunoassay bcs only LOINC [Units/volume] candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494860",
+          "reason": "reference_ranges [,10], BELOW 99% and value_missing_p 100 fit <1:10 [Titer] equally well"
+        }
+      ]
+    },
+    {
+      "row_id": 6952,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-sitrulliinipeptidi,vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.7-19 and reference_ranges [0,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6953,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-sitrulliinipeptidi,vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p ABOVE 5%, BELOW 57% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6954,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-syklinensitrullinoitupeptidi,vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 99% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6955,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME s-tsh-reseptori,vasta-aineet ; [Units/volume] bcs UNIT iu/l, deciles 1.8-11 and reference_ranges AF[,2.9] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6956,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME s-tsh-reseptori,vasta-aineet ; [Units/volume] bcs reference_ranges [,2.9] and pos_neg_p BELOW 66% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6957,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME s-tshrab and LongName S -TSH-reseptori, vasta-aineet ; [Units/volume] bcs UNIT iu/l, deciles 1.7-14 and reference_ranges [0,2.9] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6958,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME s-tshrab and LongName S -TSH-reseptori, vasta-aineet ; [Units/volume] bcs UNIT u/l, deciles 0.5-10 and reference_ranges [,0.4] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6959,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME s-tshrab and LongName S -TSH-reseptori, vasta-aineet ; [Units/volume] bcs reference_ranges [0,2.9] and pos_neg_p ABOVE 2%, BELOW 95% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6960,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME sitruliinipeptidi,vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.6-1.7 and reference_ranges [,7] ; in Serum bcs no specimen stated in the code, Serum is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in TEST_NAME, though Serum is standard for CCP Ab"
+        }
+      ]
+    },
+    {
+      "row_id": 6961,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME sitrulliinipeptidi,vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.7-2.1 and reference_ranges [0.4,] ; in Serum bcs no specimen stated in the code, Serum is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in TEST_NAME, though Serum is standard for CCP Ab"
+        }
+      ]
+    },
+    {
+      "row_id": 6962,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME sitrulliinipeptidi,vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 13%, BELOW 57% indicating quantitative limit reporting ; in Serum bcs no specimen stated in the code, Serum is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Neither unit nor specimen is stated in the row"
+        }
+      ]
+    },
+    {
+      "row_id": 6963,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME sitrulliinipeptidi,vasta-aineet,seerumista ; [Units/volume] bcs UNIT u/ml and deciles 0.6-2.3 ; in Serum bcs TEST_NAME seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6964,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME tsh-reseptori,vasta-aineet ; [Units/volume] bcs UNIT iu/l and deciles 1.6-4.7 ; in Serum bcs no specimen stated in the code, Serum is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in TEST_NAME, though Serum is standard for TRAb"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 40 rows in group 155 could be mapped to in-target LOINC concepts covering autoantibodies (AChR, Jo-1, AMPAR1+2, GABABR, NMDAR subunit 1, LKM, CCP, PLA2R, GlyR, and TSH receptor). For `s-ccpab` with bogus unit `form` (`6936`), the deciles and `[0,6.9]` reference range cleanly established `[Units/volume]`. Notable candidate-list gaps were the lack of methodless and isotype-neutral LOINC concepts for neuronal receptor antibodies (`AMPAR1+AMPAR2`, `GABABR`, `NMDAR subunit 1`, `GlyR`) and `PLA2R`, forcing selection of `IgG` and/or `by Immunofluorescence`/`by Cell binding immunofluorescent assay`/`by Immunoassay` variants, as well as the absence of an `NMDAR subunit 1 Ab [Titer]` concept for `6949`. For rows without units or numeric deciles such as `6939` and `6951` (`PLA2R`, `BELOW 88-99%`) and `6946`/`6948` (`LKM`, `[,10]` and `[,40]` cutoffs), `[Titer]` vs `[Units/volume]` remains ambiguous."
+}

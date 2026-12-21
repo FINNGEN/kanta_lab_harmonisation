@@ -1,391 +1,381 @@
 {
   "rows": [
     {
-      "row_id": 119,
-      "omop_concept_id": "3027247",
-      "omop_concept_name": "Bacteria identified in Specimen",
-      "reasoning": "Bacteria identified bcs bakt and suffix -lm (species identification) ; in Specimen bcs leading hyphen with no specimen prefix ; no method bcs code states -lm rather than -vi culture",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3002619",
-          "reason": "Bacterial species identification is usually performed on cultured isolates and this concept has 12.7M records vs 85k for the unmethoded concept, though the code omits -vi."
-        }
-      ]
-    },
-    {
-      "row_id": 120,
-      "omop_concept_id": "3023368",
-      "omop_concept_name": "Bacteria identified in Blood by Culture",
-      "reasoning": "Bacteria identified bcs bakt and culture reporting with 20% NEG ; in Blood bcs b- prefix ; by Culture bcs -vi suffix",
-      "certainty": "high",
+      "row_id": 156,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13157' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 121,
-      "omop_concept_id": "3023368",
-      "omop_concept_name": "Bacteria identified in Blood by Culture",
-      "reasoning": "Bacteria identified bcs bakt (no Blood [Presence] concept in candidates despite 94% POS+NEG) ; in Blood bcs b- prefix ; by Culture bcs vi in baktsvi",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "pos_neg_p is POS 2% and NEG 92% (94% total), suggesting a Bacteria [Presence] in Blood by Culture concept if available, which is missing from the candidate list."
-        }
-      ]
-    },
-    {
-      "row_id": 122,
-      "omop_concept_id": "3023368",
-      "omop_concept_name": "Bacteria identified in Blood by Culture",
-      "reasoning": "Bacteria identified bcs bakt ; in Blood bcs b- prefix ; by Culture bcs vi in baktvi.",
-      "certainty": "high",
+      "row_id": 157,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13185' is a bare numeric code with empty LongName and analyte_meaning, and unit '%' with deciles 43-96 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 123,
-      "omop_concept_id": "3023368",
-      "omop_concept_name": "Bacteria identified in Blood by Culture",
-      "reasoning": "Bacteria identified bcs bakt ; in Blood bcs b- prefix ; by Culture bcs vi in baktvij (j likely follow-up culture jatkoviljely)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Trailing j suffix in b-baktvij is not decoded in the national table and likely denotes a follow-up subculture."
-        }
-      ]
-    },
-    {
-      "row_id": 124,
-      "omop_concept_id": "3047181",
-      "omop_concept_name": "Lactate [Moles/volume] in Blood",
-      "reasoning": "Lactate bcs lakt ; [Moles/volume] bcs UNIT mmol/l, deciles 0.5-2.4, and ref range 0.5-2.2 ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "row_id": 158,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13187' is a bare numeric code with empty LongName and analyte_meaning, and unit '%' with deciles 8-92 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 125,
-      "omop_concept_id": "3047181",
-      "omop_concept_name": "Lactate [Moles/volume] in Blood",
-      "reasoning": "Lactate bcs lakt ; [Moles/volume] bcs value_deciles 0.72-2.85 fitting mmol/l ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "row_id": 159,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13187' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 126,
-      "omop_concept_id": "3047181",
-      "omop_concept_name": "Lactate [Moles/volume] in Blood",
-      "reasoning": "Lactate bcs lakt ; [Moles/volume] bcs UNIT mmol/l and deciles 0.7-2.5 ; in Blood bcs b- prefix (teh denotes ICU, not arterial)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3018405",
-          "reason": "Reference range [0.5, 1.7] matches arterial blood lactate, though the code uses plain b- rather than ab-."
-        }
-      ]
-    },
-    {
-      "row_id": 127,
-      "omop_concept_id": "3047181",
-      "omop_concept_name": "Lactate [Moles/volume] in Blood",
-      "reasoning": "Lactate bcs lakt ; [Moles/volume] bcs reference_ranges [0.5, 1.6] fitting mmol/l ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3018405",
-          "reason": "Reference range [0.5, 1.6] fits arterial blood lactate, though the code prefix is plain b- and no unit is recorded."
-        }
-      ]
-    },
-    {
-      "row_id": 128,
-      "omop_concept_id": "3042736",
-      "omop_concept_name": "Bacteria [Presence] in Specimen",
-      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs POS <1%, NEG 65%, N flags, and no culture/species suffix ; in Specimen bcs no specimen prefix in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3027247",
-          "reason": "About 34% of records are neither POS nor NEG and this concept has 85k records vs 0 for Bacteria [Presence] in Specimen."
-        }
-      ]
-    },
-    {
-      "row_id": 129,
-      "omop_concept_id": "3025941",
-      "omop_concept_name": "Bacteria identified in Stool by Culture",
-      "reasoning": "Bacteria identified bcs bakt and N/A flags ; in Stool bcs f- prefix (Feces) ; by Culture bcs vi in f-baktvip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The trailing p (likely patogeenit / perus) could represent an enteric pathogens panel, though no more specific stool bacteria candidate exists."
-        }
-      ]
-    },
-    {
-      "row_id": 130,
-      "omop_concept_id": "3024869",
-      "omop_concept_name": "Neuronal Ab [Presence] in Serum",
-      "reasoning": "Neuronal Ab bcs neu in s-aitneu ; [Presence] bcs POS 9%, NEG 85% (94% total) ; in Serum bcs s- prefix ; no method bcs code states no immunofluorescence or immunoblot",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025879",
-          "reason": "Has 9,620 records if s-aitneu targets neuronal nuclear (antineuronal nuclear) antibodies."
-        },
-        {
-          "omop_concept_id": "3026240",
-          "reason": "Immunofluorescence is a common screening method for neuronal antibodies, though not stated in s-aitneu."
-        }
-      ]
-    },
-    {
-      "row_id": 131,
-      "omop_concept_id": "1091200",
-      "omop_concept_name": "Bacteria [#/volume] in Urine",
-      "reasoning": "Bacteria bcs bact ; [#/volume] bcs numeric deciles 0.9-1910 (80.85% non-missing) fitting 10*6/L ; in Urine bcs u- prefix ; no method bcs code states no automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3031040",
-          "reason": "Decimal values (0.9, 2.9, 4.9) are characteristic of automated flow cytometry and this concept has 2.36M records vs 0 for the unmethoded concept."
-        }
-      ]
-    },
-    {
-      "row_id": 132,
-      "omop_concept_id": "1091200",
-      "omop_concept_name": "Bacteria [#/volume] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [#/volume] bcs UNIT e6/l, deciles 1-5242, and ref range 0-70 ; in Urine bcs u- prefix ; no method bcs code states no automated count",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3031040",
-          "reason": "Widely used OHDSI target concept (2.36M records) when e6/l urine bacteria are measured by automated flow cytometry."
-        }
-      ]
-    },
-    {
-      "row_id": 133,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [Presence] bcs UNIT estimate and 99.67% missing numeric values ; in Urine bcs u- prefix",
-      "certainty": "medium",
+      "row_id": 160,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13189' is a bare numeric code with empty LongName and analyte_meaning, and unit '%' with deciles 36-98 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 134,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [Presence] bcs POS 27% + NEG 55% (82% >= 80%) and 99.75% missing numeric values ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091200",
-          "reason": "Reference range AF[0,70] AM[0,70] is configured on this row, though 99.75% of records lack numeric values and 82% are POS/NEG."
-        }
-      ]
-    },
-    {
-      "row_id": 135,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt ; in Urine bcs u- prefix ; by Culture bcs -vi suffix",
-      "certainty": "high",
+      "row_id": 161,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13192' is a bare numeric code with empty LongName and analyte_meaning, and unit '%' with deciles 0-84 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 136,
-      "omop_concept_id": "1092248",
-      "omop_concept_name": "Bacteria [#/area] in Urine sediment by Microscopy",
-      "reasoning": "Bacteria bcs bakt ; [#/area] bcs UNIT u/field ; in Urine sediment by Microscopy bcs u- prefix combined with per-field microscopy unit",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025255",
-          "reason": "Has 17M records and high power field is the usual microscopy magnification for u/field, though HPF is not explicitly stated."
-        },
-        {
-          "omop_concept_id": "3028923",
-          "reason": "Has 6.7M records if u/field comes from automated sediment imaging."
-        }
-      ]
-    },
-    {
-      "row_id": 137,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [Presence] bcs POS 1%, N[1622] flags, no numeric values or ref range, and high record count ; in Urine bcs u- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091200",
-          "reason": "No unit or values are present in this extract, so a quantitative [#/volume] test cannot be excluded."
-        },
-        {
-          "omop_concept_id": "1092248",
-          "reason": "u-bakt. could represent a urine sediment microscopy count if the numbers were dropped."
-        }
-      ]
-    },
-    {
-      "row_id": 138,
-      "omop_concept_id": "1091200",
-      "omop_concept_name": "Bacteria [#/volume] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [#/volume] bcs UNIT e6/l and deciles 1-12900 ; in Urine bcs u- prefix ; no method bcs code does not unambiguously state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3031040",
-          "reason": "If bv stands for virtaussytometria (flow cytometry) or automated urine screening, by Automated count (2.36M records) applies."
-        }
-      ]
-    },
-    {
-      "row_id": 139,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakteeri ; [Presence] bcs POS 36% + NEG 44% (80% >= 80%) ; in Urine bcs u- prefix",
-      "certainty": "high",
+      "row_id": 162,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13192' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 140,
-      "omop_concept_id": "1091200",
-      "omop_concept_name": "Bacteria [#/volume] in Urine",
-      "reasoning": "Bacteria bcs bakteerit ; [#/volume] bcs UNIT e6/l, deciles 1-27360, and ref range 0-70 ; in Urine bcs u- prefix ; no method bcs code states no automated count",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3031040",
-          "reason": "Commonly mapped concept (2.36M records) when urine e6/l counts are performed by automated flow cytometry."
-        }
-      ]
-    },
-    {
-      "row_id": 141,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs 99.97% missing numeric values, POS 15%, NEG 54%, and N/A flags ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091200",
-          "reason": "Reference range AF[0,70] AM[0,70] matches e6/l, though virtually all records lack numeric values and 69% are POS/NEG."
-        }
-      ]
-    },
-    {
-      "row_id": 142,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt and A[1815] abnormal flags ; in Urine bcs u- prefix ; by Culture bcs jvi (jatkoviljely, follow-up culture)",
-      "certainty": "medium",
+      "row_id": 163,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13193' is a bare numeric code with empty LongName and analyte_meaning, and unit '%' with deciles 18-100 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 143,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [Presence] bcs POS 15% + NEG 77% (92% >= 80%) ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The la suffix in u-baktla is not decoded in the national table."
-        }
-      ]
-    },
-    {
-      "row_id": 144,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [Presence] bcs NEG 24%, N[1045] flags, 100% missing values, and s (seulonta/screening) ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3032172",
-          "reason": "Urine bacterial screening is often automated, though the code u-bakts does not state an automated method."
-        }
-      ]
-    },
-    {
-      "row_id": 145,
-      "omop_concept_id": "36304419",
-      "omop_concept_name": "Bacteria [Presence] in Urine",
-      "reasoning": "Bacteria bcs bakt ; [Presence] bcs NEG 28%, N[15801] flags, 100% missing values, and seu (seulonta/screening) ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3032172",
-          "reason": "Urine bacterial screening is frequently performed by automated analyzer, though seu only states screening."
-        }
-      ]
-    },
-    {
-      "row_id": 146,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt and A[32] flags ; in Urine bcs u- prefix ; by Culture bcs jvi (follow-up culture of screen)",
-      "certainty": "medium",
+      "row_id": 164,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13193' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 147,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt and tun (tunnistus/identification) ; in Urine bcs u- prefix ; by Culture bcs only urine identification candidate in table and identification is performed on culture isolates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "u-bakttun states identification (tunnistus) without explicitly stating culture (-vi), and no unmethoded Bacteria identified in Urine concept is in the candidate list."
-        }
-      ]
-    },
-    {
-      "row_id": 148,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt and NEG 39% / ABOVE 29% / BELOW 7% culture pattern ; in Urine bcs u- prefix ; by Culture bcs v (abbreviated viljely)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1761482",
-          "reason": "ABOVE 29% and BELOW 7% indicate quantitative/semi-quantitative colony count limits if this code reports only CFU concentration rather than species."
-        }
-      ]
-    },
-    {
-      "row_id": 149,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt and NEG 44% / ABOVE 16% / BELOW 7% culture pattern ; in Urine bcs u- prefix ; by Culture bcs vi in u-baktvi/",
-      "certainty": "medium",
+      "row_id": 165,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13982' is a bare numeric code with empty LongName and analyte_meaning, and unit 'ug/l' with deciles 0.007-0.092 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 150,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt and NEG 43% / ABOVE 7% / BELOW 2% culture pattern ; in Urine bcs u- prefix ; by Culture bcs vi in u-baktvi/oma",
-      "certainty": "medium",
+      "row_id": 166,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13982' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 151,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs bakt and NEG 41% / ABOVE 9% / BELOW 3% culture pattern ; in Urine bcs u- prefix ; by Culture bcs v (viljely) in vtk (health center culture)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1761482",
-          "reason": "Health center dipslide cultures (vtk) may report only colony count range without organism identification."
-        }
-      ]
+      "row_id": 167,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13983' is a bare numeric code with empty LongName and analyte_meaning, and unit 'ug/l' with deciles 0.014-0.749 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 168,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13983' is a bare numeric code with empty LongName, analyte_meaning, unit, and values (only BELOW 100% censored text), so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 169,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13984' is a bare numeric code with empty LongName and analyte_meaning, and unit 'ug/l' with deciles 0.018-8.98 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 170,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '13984' is a bare numeric code with empty LongName, analyte_meaning, unit, and values (BELOW 92% censored text), so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 171,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22057' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 172,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22058' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 173,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22059' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 174,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22080' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 175,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22083' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 176,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22089' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 177,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22102' is a bare numeric code with empty LongName and analyte_meaning, and unit 'nmol/l' with deciles 49-291 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 178,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '22108' is a bare numeric code with empty LongName and analyte_meaning, and unit 's' with deciles 31-57 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 179,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '23266' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 180,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '23267' is a bare numeric code with empty LongName, analyte_meaning, unit, and values (only NEG 78% qualitative flag), so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 181,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '23268' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 182,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '23269' is a bare numeric code with empty LongName, analyte_meaning, unit, and values (only NEG 92% qualitative flag), so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 183,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '23270' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 184,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '23271' is a bare numeric code with empty LongName, analyte_meaning, unit, and values (only NEG 94% qualitative flag), so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 185,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '23272' is a bare numeric code with empty LongName, analyte_meaning, unit, and values (only NEG 91% qualitative flag), so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 186,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '50073' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 187,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5381' is a bare numeric code with empty LongName and analyte_meaning, and unit 'mmol/l' with deciles 18.3-31.5 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 188,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5382' is a bare numeric code with empty LongName and analyte_meaning, and unit 'mmol/l' with deciles -7.3 to 6.9 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 189,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5382' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 190,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5383' is a bare numeric code with empty LongName and analyte_meaning, and unit '°c' with deciles 35.9-37.7 cannot uniquely identify the exact specimen or temperature concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 191,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5384' is a bare numeric code with empty LongName and analyte_meaning, and unit 'g/l' with deciles 102-160 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 192,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5385' is a bare numeric code with empty LongName and analyte_meaning, and unit 'mmol/l' with deciles 20.3-31.4 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 193,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5386' is a bare numeric code with empty LongName and analyte_meaning, and unit 'mmol/l' with deciles -5.7 to 6.8 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 194,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5386' is a bare numeric code with empty LongName, analyte_meaning, and unit, and deciles -6.8 to -0.6 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 195,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5387' is a bare numeric code with empty LongName and analyte_meaning, and unit '°c' with deciles 36.8-37 cannot uniquely identify the exact specimen or temperature concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 196,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5388' is a bare numeric code with empty LongName and analyte_meaning, and unit 'g/l' with deciles 94-160 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 197,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5389' is a bare numeric code with empty LongName and analyte_meaning, and unit 'mmol/l' with deciles 17.9-27 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 198,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5400' is a bare numeric code with empty LongName and analyte_meaning, and unit 'mmol/l' with deciles 0.1-5.7 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 199,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5400' is a bare numeric code with empty LongName, analyte_meaning, and unit, and deciles -8.5 to -0.9 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 200,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5401' is a bare numeric code with empty LongName and analyte_meaning, and unit 'g/l' with deciles 104-159 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 201,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '54070' is a bare numeric code with empty LongName, analyte_meaning, unit, and values, so the analyte and specimen cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 202,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidates returned for this group ; TEST_NAME '5408' is a bare numeric code with empty LongName and analyte_meaning, and unit 'mmol/l' with deciles 4.8-14.5 cannot uniquely identify the analyte or specimen",
+      "certainty": "",
+      "alternatives": []
     }
   ],
-  "reflection": "All 33 rows in Group 4 were mapped, covering four main groups of tests: blood/urine/stool/specimen bacterial cultures (`b-bakt-vi`, `u-bakt-vi`, `f-baktvip`, etc.), urine bacteria counts and qualitative screening (`u-bakt`, `u-bakteerit`, `u-baktseu`), blood lactate (`b-lakt-vt`, `b-laktevt`, `b-laktteh`), and serum neuronal antibodies (`s-aitneu`). Candidate gaps affected three areas: (1) `b-baktsvi` had 94% POS+NEG results (`POS 2%, NEG 92%`) pointing to `Bacteria [Presence] in Blood by Culture`, which was absent from the candidate list, forcing fallback to `Bacteria identified in Blood by Culture`; (2) `u-bakttun` (identification without culture suffix) had no unmethoded `Bacteria identified in Urine` candidate; and (3) for `u-bakt` (`10*6/L`) and `u-bakt.` (`u/field`), the plain methodless LOINC concepts (`1091200`, `1092248`) have 0 `record_count` in OHDSI while the method-qualified ones (`by Automated count`, `by Microscopy high power field`) have millions of records, creating tension between avoiding unstated methods and matching real-world OHDSI usage. The earlier guess (`loinc_name_guess`) was notably misleading on `u-bakteerit` (row 141), where it guessed `Bacteria [#/volume] in Urine` due to the `[0,70]` reference range despite 99.97% missing numeric values and `POS 15%, NEG 54%` text results, and on `-bakt-lm` (row 119), where it added `by Culture` not present in the code."
+  "reflection": "None of the 47 rows (row_id 156-202) in group 4 could be mapped. Every row has a bare 4- or 5-digit numeric `TEST_NAME` (`5381`-`5408`, `13157`-`13984`, `22057`-`23272`, `50073`, `54070`) with no mnemonic abbreviation, `LongName`, `analyte_meaning`, `prefix_meaning`, `suffix_meaning`, or `loinc_name_guess`, and consequently the candidate table is empty. Although several rows carry informative units and value distributions (for instance `5381`-`5408` show ranges characteristic of blood gas parameters in `mmol/l`, `°c`, and `g/l`, `22108` is in seconds around 31-57 s, `13185`-`13193` are percentages, `13982`-`13984` are in `ug/l`, `22102` is in `nmol/l`, and `23267`/`23269`/`23271`/`23272` carry high `NEG` shares), the exact analyte and specimen (e.g., arterial vs venous vs capillary blood gas) cannot be determined from numbers alone. To map these codes, the preprocessing pipeline needs to resolve pure numeric Kanta/Kuntaliitto or local laboratory IDs against the national or regional code table to populate `LongName` and mnemonic codes before running candidate retrieval."
 }

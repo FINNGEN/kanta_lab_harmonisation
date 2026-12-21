@@ -1,704 +1,454 @@
 {
   "rows": [
     {
-      "row_id": 5154,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils/Leukocytes bcs -eos ; [fraction/%] bcs UNIT ratio and values 0.006-0.067 with MEASUREMENT_UNIT % ; in Blood bcs no specimen stated in code, inferred from typical 0.6-6.7% blood eosinophil fraction",
+      "row_id": 5408,
+      "omop_concept_id": "3012234",
+      "omop_concept_name": "Amdinocillin [Susceptibility]",
+      "reasoning": "Amdinocillin bcs TEST_NAME -mesillinaami (Finnish for mecillinam/amdinocillin) ; [Susceptibility] bcs leading hyphen and microbiology drug name without unit/values ; no specimen or method stated in the code",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3002272",
-          "reason": "Code -eos has no specimen prefix, so Specimen would avoid assuming Blood"
-        }
-      ]
-    },
-    {
-      "row_id": 5155,
-      "omop_concept_id": "3011371",
-      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Neisseria gonorrhoeae DNA bcs gonokokki/neisserea,nukl.haponos ; [Presence] bcs (kval) and pos_neg_p NEG 97% ; in Specimen bcs ..- prefix ; by NAA with probe detection bcs pcr",
-      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5156,
-      "omop_concept_id": "21490587",
-      "omop_concept_name": "Arterial blood temperature",
-      "reasoning": "temperature bcs lämpötila and UNIT °c with values 36.3-38.1 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5157,
-      "omop_concept_id": "3049056",
-      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method",
-      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript bcs b-bcr-qr and LongName t(9:22) BCR-ABL1 fuusio-RNA ; [# Ratio] bcs qr and (kvant) ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs RNA fusion genetics assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3028956",
-          "reason": "Generic fusion transcript concept if not strictly reported as a ratio to control transcript"
-        }
-      ]
-    },
-    {
-      "row_id": 5158,
-      "omop_concept_id": "3044643",
-      "omop_concept_name": "HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
-      "reasoning": "HFE gene targeted mutation analysis bcs b-hfe-d and LongName HFE-geenin valtamutaatioiden tutkimus ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs -d suffix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5159,
-      "omop_concept_id": "3015183",
-      "omop_concept_name": "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells",
-      "reasoning": "Erythrocyte sedimentation rate bcs b-lap (lasko) with UNIT mm/h, values 2-23, and reference_ranges [,20] contradicting analyte_meaning Leusiiniaminopeptidaasi ; [Velocity] bcs UNIT mm/h ; in Red Blood Cells bcs b- prefix and ESR measurement",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5160,
-      "omop_concept_id": "1469682",
-      "omop_concept_name": "Chromosome analysis in Blood by Microarray",
-      "reasoning": "Chromosome analysis bcs b-mksyn and LongName Molekyylikaryotyypitys ; in Blood bcs b- prefix ; by Microarray bcs (array) in LongName",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5161,
-      "omop_concept_id": "1761368",
-      "omop_concept_name": "RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus",
-      "reasoning": "RHD gene allele --fetus bcs sikiönrhd ; [Identifier] Nominal bcs pos_neg_p POS 51%, NEG 26% ; in Plasma cell-free DNA bcs b- prefix for maternal blood fetal cfDNA RhD prophylaxis test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034603",
-          "reason": "Whole Blood or Tissue RHD genotype, though it omits the fetal qualifier"
-        },
-        {
-          "omop_concept_id": "745526",
-          "reason": "CPT4 concept explicitly describing fetal RhD cfDNA from maternal blood reported as positive or negative, though it specifies NGS"
-        }
-      ]
-    },
-    {
-      "row_id": 5162,
-      "omop_concept_id": "40757581",
-      "omop_concept_name": "CYP2C9 and VKORC1 panel - Blood or Tissue by Molecular genetics method",
-      "reasoning": "CYP2C9 and VKORC1 panel bcs b-varfa-d and LongName VKORC1- ja CYP2C9-geenivariaatiot ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs -d suffix and DNA-tutkimus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40757582",
-          "reason": "Interpretation narrative concept if reported as a single interpretive text"
-        },
-        {
-          "omop_concept_id": "1002327",
-          "reason": "Warfarin response genotype panel matching b-varfa-d"
-        }
-      ]
-    },
-    {
-      "row_id": 5163,
-      "omop_concept_id": "3008905",
-      "omop_concept_name": "Diffusion capacity.carbon monoxide",
-      "reasoning": "Diffusion capacity.carbon monoxide bcs dcos-b1 and LongName Diffuusiokapasiteetti, single-breath-menetelmä ; no Helium or adjustment stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3027837",
-          "reason": "Includes Single breath method from LongName, though it adds Helium and body-condition adjustment"
-        },
-        {
-          "omop_concept_id": "4265529",
-          "reason": "SNOMED Carbon monoxide diffusing capacity measurement"
-        }
-      ]
-    },
-    {
-      "row_id": 5164,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils/Leukocytes bcs eos and analyte_meaning Eosinofiilit ; [fraction/%] bcs UNIT % and values 0-7 ; in Blood bcs no specimen stated in code, inferred from reference_ranges 1-5% and high volume",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3002272",
-          "reason": "Specimen is not stated in the bare code eos"
-        }
-      ]
-    },
-    {
-      "row_id": 5165,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eos and analyte_meaning Eosinofiilit ; [#/volume] bcs UNIT e9/l and values 0-0.41 ; in Blood bcs no specimen stated in code, inferred from reference_ranges 0.01-0.4 x10^9/L",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Specimen is not explicitly named in eos, though blood is strongly implied by reference range 0.01-0.4 e9/l"
-        }
-      ]
-    },
-    {
-      "row_id": 5166,
-      "omop_concept_id": "3030793",
-      "omop_concept_name": "Esophageal manometry study",
-      "reasoning": "Esophageal manometry study bcs eso-pai and LongName Esofaguksen ja kardian painemittaus",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5167,
-      "omop_concept_id": "37020818",
-      "omop_concept_name": "Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Yersinia enterocolitica DNA bcs yersiniaenterocoliticanukl.haponos ; [Presence] bcs pos_neg_p NEG 96% ; in Stool bcs f- prefix ; by NAA with probe detection bcs nukl.haponos",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21493470",
-          "reason": "Non-probe NAA detection cannot be ruled out from code alone"
-        }
-      ]
-    },
-    {
-      "row_id": 5168,
-      "omop_concept_id": "42870589",
-      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
-      "reasoning": "Drugs of abuse panel bcs huumeseulonta listing 6 drug classes ; in Urine bcs no specimen stated in code, inferred urine as standard for drug screen ; by Screen method bcs seulonta",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4232336",
-          "reason": "SNOMED Drug of abuse screen does not assume Urine specimen when omitted from code"
-        }
-      ]
-    },
-    {
-      "row_id": 5169,
-      "omop_concept_id": "3009508",
-      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
-      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs UNIT mmol/l and values 2.2-17.6 ; in Urine bcs virtsasta",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5170,
-      "omop_concept_id": "36305828",
-      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
-      "reasoning": "Drugs of abuse confirm panel bcs laajahuumeseulonta,varmistustasoinen ; in Urine bcs virtsasta ; no pure confirmatory panel in candidates",
+      "row_id": 5409,
+      "omop_concept_id": "3029161",
+      "omop_concept_name": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells",
+      "reasoning": "6-Methylmercaptopurine bcs TEST_NAME b-6-metyyli-merkaptopuriini ; [Entitic substance] bcs closest available LOINC property though UNIT pmol/02ml and values 85-6140 indicate substance per 0.2 ml volume ; in Red Blood Cells bcs closest available specimen though prefix b- states Blood",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "42870589",
-          "reason": "Screen-only panel, whereas the test is confirmatory-level (varmistustasoinen)"
+          "omop_concept_id": "37474014",
+          "reason": "SNOMED molar concentration in red blood cell (in_target=FALSE) matches molar/volume property better than [Entitic substance] for pmol/02ml"
         },
         {
           "omop_concept_id": "",
-          "reason": "Candidate list lacks a pure Drugs of abuse confirmation panel - Urine"
+          "reason": "TEST_NAME has prefix b- (Blood) and unit pmol/02ml ([Moles/volume]), for which no exact LOINC candidate exists in the table"
         }
       ]
     },
     {
-      "row_id": 5171,
-      "omop_concept_id": "44816808",
-      "omop_concept_name": "CXCL13 Ag [Mass/volume] in Cerebral spinal fluid",
-      "reasoning": "CXCL13 Ag bcs li-cxcl13 and LongName CXCL13 -kemokiinipitoisuus ; [Mass/volume] bcs UNIT ng/l and values 0-470 ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5172,
-      "omop_concept_id": "44816808",
-      "omop_concept_name": "CXCL13 Ag [Mass/volume] in Cerebral spinal fluid",
-      "reasoning": "CXCL13 Ag bcs li-cxcl13 and LongName CXCL13 -kemokiinipitoisuus ; [Mass/volume] bcs pos_neg_p BELOW 88% + ABOVE 3% (censored quantitative values) and reference_ranges [,7.8] ng/L ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5173,
-      "omop_concept_id": "4091113",
-      "omop_concept_name": "Methacholine challenge",
-      "reasoning": "Methacholine challenge bcs metak-p and LongName Metakoliinialtistuskoe, keuhkoputket ; no LOINC concept for methacholine challenge in candidates",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5174,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs n-terminaalinenpro-bnp(nt-probnp) ; [Mass/volume] bcs UNIT ng/l and values 68-5490 ; in Serum or Plasma bcs no specimen stated in code, standard routine specimen",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5175,
-      "omop_concept_id": "3006571",
-      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
-      "reasoning": "Granulocytes/Leukocytes bcs neutrofiilit+eosinofiilit (polymorphonuclear granulocytes) ; [fraction/%] bcs UNIT % and values 10-94 ; in Synovial fluid bcs nivelneste",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013166",
-          "reason": "Neutrophils/Leukocytes in Synovial fluid if eosinophils are negligible, though the code explicitly sums both"
-        }
-      ]
-    },
-    {
-      "row_id": 5176,
-      "omop_concept_id": "3006571",
-      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
-      "reasoning": "Granulocytes/Leukocytes bcs neutrofiilit+eosinofiilit ; [fraction/%] bcs no unit present, inferred % for synovial fluid differential ; in Synovial fluid bcs nivelneste",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013166",
-          "reason": "Neutrophils/Leukocytes in Synovial fluid if eosinophils are excluded"
-        }
-      ]
-    },
-    {
-      "row_id": 5177,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs normaaliekgrekisteröinti,osastollaotettava ; 12-lead not explicitly stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "Standard hospital ECG in Finland is a 12-lead EKG panel"
-        }
-      ]
-    },
-    {
-      "row_id": 5178,
-      "omop_concept_id": "3028754",
-      "omop_concept_name": "Eosinophils [Presence] in Nose by Wright stain",
-      "reasoning": "Eosinophils bcs ns-eos and LongName Eosinofiilit ; [Presence] bcs value_missing_p 92.01 and pos_neg_p POS 10%, NEG 47% ; in Nose bcs ns- prefix and LongName nenän limakalvolta ; by Wright stain bcs no unstained Eosinophils [Presence] in Nose candidate available",
+      "row_id": 5410,
+      "omop_concept_id": "3051833",
+      "omop_concept_name": "Acylcarnitine [Moles/volume] in DBS",
+      "reasoning": "Acylcarnitine bcs LongName B -Asyylikarnitiini ; [Moles/volume] bcs Finnish routine SI reporting (no unit or values in row) ; in DBS bcs prefix b- indicates blood rather than serum/plasma and acylcarnitine blood tests are commonly performed on dried blood spots",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3032183",
-          "reason": "Hansel stain is an alternative nasal smear stain when stain is unstated"
-        },
-        {
-          "omop_concept_id": "3048921",
-          "reason": "Does not assume Wright/Hansel stain, though it uses generic Specimen instead of Nose"
-        },
-        {
-          "omop_concept_id": "4001671",
-          "reason": "SNOMED Eosinophil count, nasal avoids inventing stain method"
+          "omop_concept_id": "3005050",
+          "reason": "Acylcarnitine [Moles/volume] in Serum or Plasma has 65,010 records if b-asyykar is mapped to plasma/serum acylcarnitines when no plain in Blood concept exists"
         }
       ]
     },
     {
-      "row_id": 5179,
-      "omop_concept_id": "3051698",
-      "omop_concept_name": "Osmolality of Urine by calculated by sum of electrolytes",
-      "reasoning": "Osmolality bcs osmolaliteetinestimaatti and UNIT mosm/kgh2o ; of Urine bcs values 197-656 and reference_ranges 50-1200 matching urine ; by calculated bcs estimaatti",
+      "row_id": 5411,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -5.1 to 7.1 and reference_ranges [-3,3] ; [Moles/volume] bcs UNIT mmol/l ; in Blood bcs prefix b- ; by calculation bcs only LOINC blood base excess candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5412,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be and reference_ranges [-3,3] ; [Moles/volume] bcs reference_ranges [-3,3] in mmol/l ; in Blood bcs prefix b- ; by calculation bcs only LOINC blood base excess candidate",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3026782",
-          "reason": "Plain Osmolality of Urine if estimate is derived from conductivity or specific gravity rather than sum of electrolytes"
-        }
-      ]
+      "alternatives": []
     },
     {
-      "row_id": 5180,
+      "row_id": 5413,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Not a clinical laboratory analyte: otettujenpurkkien/putkienlkm is a local administrative count of specimen jars/tubes collected, and no matching concept exists in candidates",
+      "reasoning": "TEST_NAME b-elinkim appears to be a local blood panel/bundle code (kimppu) likely related to organ transplant or donor workup; no matching panel candidate exists in the candidate list and the specific component cannot be identified",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5181,
-      "omop_concept_id": "44786869",
-      "omop_concept_name": "Apixaban [Mass/volume] in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Apixaban bcs p-afxaapi and LongName Apiksabaani ; [Mass/volume] bcs UNIT ug/l and values 28-252 ; in Platelet poor plasma bcs p- prefix and coagulation test ; by Chromogenic method bcs afxa and LongName estovaikutus hyytymistekijä Xa:han",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5182,
-      "omop_concept_id": "3025684",
-      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Heparin bcs p-antifxa and LongName hepariinin estovaikutus (neither UFH nor LMW specified) ; [Units/volume] bcs UNIT iu/ml and values 0.13-0.69 ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs antifxa",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3006792",
-          "reason": "P-AntiFXa is very frequently ordered for LMW heparin monitoring in Finland"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Candidate list lacks a generic Heparin [Units/volume] concept not restricted to UFH or LMWH"
-        }
-      ]
-    },
-    {
-      "row_id": 5183,
-      "omop_concept_id": "3025684",
-      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Heparin bcs p-antifxa and LongName hepariinin estovaikutus (neither UFH nor LMW specified) ; [Units/volume] bcs UNIT u/ml and values 0.14-0.9 ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs antifxa",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3006792",
-          "reason": "P-AntiFXa is very frequently ordered for LMW heparin monitoring in Finland"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Candidate list lacks a generic Heparin [Units/volume] concept not restricted to UFH or LMWH"
-        }
-      ]
-    },
-    {
-      "row_id": 5184,
-      "omop_concept_id": "3025684",
-      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Heparin bcs p-antifxa and LongName hepariinin estovaikutus (neither UFH nor LMW specified) ; [Units/volume] bcs pos_neg_p BELOW 93% + ABOVE 2% (censored quantitative values) ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs antifxa",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3006792",
-          "reason": "P-AntiFXa is very frequently ordered for LMW heparin monitoring in Finland"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Candidate list lacks a generic Heparin [Units/volume] concept not restricted to UFH or LMWH"
-        }
-      ]
-    },
-    {
-      "row_id": 5185,
-      "omop_concept_id": "3008295",
-      "omop_concept_name": "Osmolality of Serum or Plasma",
-      "reasoning": "Osmolality bcs p-osmol and LongName Osmolaliteetti with UNIT mosm/kgh2o and values 255-321 ; of Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5186,
-      "omop_concept_id": "3001893",
-      "omop_concept_name": "Eosinophils/Leukocytes in Pleural fluid",
-      "reasoning": "Eosinophils/Leukocytes bcs pf-eos ; [fraction/%] bcs UNIT % and values 0-7 ; in Pleural fluid bcs pf- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5187,
-      "omop_concept_id": "3008905",
-      "omop_concept_name": "Diffusion capacity.carbon monoxide",
-      "reasoning": "Diffusion capacity.carbon monoxide bcs pt-diffuusiokapasiteetti,single-breath-menetelmä,tavallinenperusmittaus ; no Helium or adjustment stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3027837",
-          "reason": "Includes Single breath method from code, though it adds Helium and body-condition adjustment"
-        },
-        {
-          "omop_concept_id": "4265529",
-          "reason": "SNOMED Carbon monoxide diffusing capacity measurement"
-        }
-      ]
-    },
-    {
-      "row_id": 5188,
-      "omop_concept_id": "3043238",
-      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
-      "reasoning": "Trisomy 21 risk [Likelihood] in Fetus bcs pt-down,trisomianmääritettyriskisuhde",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5189,
-      "omop_concept_id": "3049207",
-      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
-      "reasoning": "Fetal Trisomy 21 risk [Likelihood] bcs pt-down,äidiniänmukainenriskisuhde ; Based on maternal age bcs äidiniänmukainen",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "46235244",
-          "reason": "Prior risk variant based on maternal age"
-        }
-      ]
-    },
-    {
-      "row_id": 5190,
+      "row_id": 5414,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Not a laboratory test: pt-enmgbo2 (LongName Botuliinihoito elektromyografia (EMG) ohjauksessa, vaativa) is a therapeutic botulinum toxin injection procedure under EMG guidance, and no matching concept exists in candidates",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli measures Phosphatidylethanol in Blood with UNIT umol/l, values 0.06-1.48 and reference_ranges [0,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] with target_unit ug/L; no [Moles/volume] candidate was returned",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5191,
-      "omop_concept_id": "21493451",
-      "omop_concept_name": "Spirometry panel",
-      "reasoning": "Spirometry panel bcs pt-spirom and analyte_meaning Spirometria, tavallinen dynaaminen aikatilavuusmittaus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000492",
-          "reason": "Spirometry study if recorded as a single study observation rather than a panel"
-        }
-      ]
-    },
-    {
-      "row_id": 5192,
-      "omop_concept_id": "3023351",
-      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
-      "reasoning": "European house dust mite IgE Ab bcs allige,dermatophagoidespteronyssinus,pölypun ; [Units/volume] bcs pos_neg_p BELOW 78% (censored quantitative values) ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5193,
-      "omop_concept_id": "40764191",
-      "omop_concept_name": "Aquaporin 4 water channel Ab [Units/volume] in Serum or Plasma by Immunoassay",
-      "reasoning": "Aquaporin 4 water channel Ab bcs s-aqp4ab and LongName Akvaporiini 4, vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 69% (censored quantitative values) ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless [Units/volume] candidate",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40771131",
-          "reason": "IgG Ab by Immunoassay has higher usage (27k) and AQP4 NMO antibodies are IgG"
-        },
-        {
-          "omop_concept_id": "3046703",
-          "reason": "IgG Ab by Immunofluorescence if performed by cell-based IIF"
-        },
-        {
-          "omop_concept_id": "3046426",
-          "reason": "Qualitative [Presence] concept given 26% NEG results"
-        }
-      ]
-    },
-    {
-      "row_id": 5194,
-      "omop_concept_id": "3023351",
-      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
-      "reasoning": "European house dust mite IgE Ab bcs s-dpteroe and LongName Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml, values 0.03-2.36, and reference_ranges [,0.35] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5195,
-      "omop_concept_id": "3023351",
-      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
-      "reasoning": "European house dust mite IgE Ab bcs s-dpteroe and LongName Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet ; [Units/volume] bcs values 0.03-2.89, reference_ranges [,0.35], and pos_neg_p BELOW 79% ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5196,
-      "omop_concept_id": "3005791",
-      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
-      "reasoning": "Eosinophil cationic protein (ECP) bcs s-ecp and LongName Eosinofiilisten granulosyyttien kationinen proteiini ; [Mass/volume] bcs UNIT ug/l, values 6.8-43.2, and reference_ranges [,16] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5197,
-      "omop_concept_id": "3014326",
-      "omop_concept_name": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma",
-      "reasoning": "Insulin-like growth factor-I bcs s-igf1 and LongName Insuliinin kaltainen kasvutekijä 1 ; [Moles/volume] bcs UNIT nmol/l, values 9-41, and reference_ranges 6-33 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5198,
-      "omop_concept_id": "3048822",
-      "omop_concept_name": "levETIRAcetam [Moles/volume] in Serum or Plasma",
-      "reasoning": "levETIRAcetam bcs s-leveti and LongName Levetirasetaami ; [Moles/volume] bcs UNIT umol/l and values 22.05-220 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5199,
-      "omop_concept_id": "3028531",
-      "omop_concept_name": "Enolase.neuron specific [Mass/volume] in Serum or Plasma",
-      "reasoning": "Enolase.neuron specific bcs s-nse and LongName Neuronispesifinen enolaasi ; [Mass/volume] bcs UNIT ug/l, values 9.3-44.4, and reference_ranges 0-17 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5200,
-      "omop_concept_id": "3008295",
-      "omop_concept_name": "Osmolality of Serum or Plasma",
-      "reasoning": "Osmolality bcs s-osmol and LongName Osmolaliteetti with UNIT mosm/kgh2o, values 254-302, and reference_ranges 285-300 ; of Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5201,
-      "omop_concept_id": "3008295",
-      "omop_concept_name": "Osmolality of Serum or Plasma",
-      "reasoning": "Osmolality bcs s-osmol and LongName Osmolaliteetti with values 255-297 and reference_ranges 280-300 ; of Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5202,
+      "row_id": 5415,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Search returned no concept for analyte: s-tati (LongName Tuumoriin liittyvä trypsiini-inhibiittori, TATI / SPINK1); candidates only contain Trypsin, Inter alpha trypsin inhibitor, Alpha 1 antitrypsin, and Tryptase, which are distinct analytes",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli with values 0.08-1.86, BELOW 84% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5203,
-      "omop_concept_id": "3001784",
-      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
-      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs s-vapaanjakokonais-psa:nsuhde ; [%] bcs UNIT % and values 12-37 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5204,
-      "omop_concept_id": "3001784",
-      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
-      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs s-vapaanjakokonais-psa:nsuhde ; [%] bcs no unit present, inferred % for PSA free/total ratio ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5205,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs seeruminkokonais-iga-pitoisuusphadiaprimella ; [Mass/volume] bcs pitoisuus and standard mass concentration reporting for serum total IgA ; in Serum or Plasma bcs seerumin",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5206,
-      "omop_concept_id": "21493451",
-      "omop_concept_name": "Spirometry panel",
-      "reasoning": "Spirometry panel bcs spirom and LongName Spirometria, tavallinen dynaaminen aikatilavuusmittaus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000492",
-          "reason": "Spirometry study if recorded as a single study observation rather than a panel"
-        }
-      ]
-    },
-    {
-      "row_id": 5207,
-      "omop_concept_id": "43055246",
-      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
-      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs timeintherapeuticrange(sis.inr:n) ; [Ratio/%] bcs UNIT % and values 47-95",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "44810004",
-          "reason": "SNOMED INR time in therapeutic range expressed as percentage if not strictly days/days"
-        }
-      ]
-    },
-    {
-      "row_id": 5208,
-      "omop_concept_id": "43055246",
-      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
-      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs timeintherapeuticrange(sis.inr:n) ; [Ratio/%] bcs no unit present, inferred % for TTR",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "44810004",
-          "reason": "SNOMED INR time in therapeutic range expressed as percentage"
-        }
-      ]
-    },
-    {
-      "row_id": 5209,
+      "row_id": 5416,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Not identifiable as a standard lab test/panel: tth-pakettia(ilmanpaastoa) is a local occupational health test package whose constituent analytes are unspecified",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli,verestä measures Phosphatidylethanol in Blood with UNIT umol/l, values 0.07-1.42 and reference_ranges [,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5210,
+      "row_id": 5417,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Not a laboratory test: täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet is an administrative fee for out-of-round specimen collection",
+      "reasoning": "TEST_NAME b-fosfatidyylietanoli,verestä with BELOW 48% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5211,
-      "omop_concept_id": "42870592",
-      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
-      "reasoning": "CBC W Differential panel bcs täydellinenverenkuva,sis.perusverenkuvanjaleukosyyttienerittelylaskennan ; method unspecified bcs no automated/manual method stated in code ; in Blood bcs verenkuva",
-      "certainty": "high",
+      "row_id": 5418,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-fosfatidyylietanolivita with reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5212,
-      "omop_concept_id": "3006363",
-      "omop_concept_name": "Amphetamines [Presence] in Urine by Confirmatory method",
-      "reasoning": "Amphetamines bcs u-amfetct and LongName Amfetamiini ja sen johdannaiset ; [Presence] bcs pos_neg_p POS 14%, NEG 14% ; in Urine bcs u- prefix ; by Confirmatory method bcs ct and LongName varmistus",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5213,
-      "omop_concept_id": "42870589",
-      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
-      "reasoning": "Drugs of abuse panel bcs u-huumeseulonta listing 6 drug classes ; in Urine bcs u- prefix ; by Screen method bcs seulonta",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5214,
-      "omop_concept_id": "3026782",
-      "omop_concept_name": "Osmolality of Urine",
-      "reasoning": "Osmolality bcs u-osmol and LongName Osmolaliteetti with UNIT mosm/kgh2o, values 172-642, and reference_ranges 50-1200 ; of Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5215,
-      "omop_concept_id": "3026782",
-      "omop_concept_name": "Osmolality of Urine",
-      "reasoning": "Osmolality bcs u-osmolaliteetti with UNIT mosm/kgh2o, values 226-653, and reference_ranges 50-1200 ; of Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5216,
-      "omop_concept_id": "4101912",
-      "omop_concept_name": "Pulse volume recorder plethysmography",
-      "reasoning": "Pulse volume recorder plethysmography bcs vp-ple and LongName Valtimopaine ja verenvirtaus, pletysmografi ; no LOINC vascular plethysmography concept in candidates",
-      "certainty": "low",
+      "row_id": 5419,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs TEST_NAME desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and values 350-1692 ; in Serum or Plasma bcs therapeutic drug monitoring concentrations in nmol/l (no specimen stated in code)",
+      "certainty": "medium",
       "alternatives": [
-        {
-          "omop_concept_id": "4098042",
-          "reason": "Strain gauge plethysmography is another peripheral vascular plethysmography method"
-        },
         {
           "omop_concept_id": "",
-          "reason": "Candidate concepts do not jointly capture both arterial pressure and blood flow by plethysmography"
+          "reason": "No specimen prefix is stated in desmetyyliklotsapiini, so Serum or Plasma is inferred from the TDM concentration range"
         }
       ]
     },
     {
-      "row_id": 5217,
-      "omop_concept_id": "3050126",
-      "omop_concept_name": "Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection",
-      "reasoning": "Yersinia sp DNA bcs yersinia(lajitenterocolitica,pseudotuberculosis,pestis)nho ; [Identifier] bcs multiplex species test (no Yersinia sp DNA [Presence] in Stool candidate) ; in Specimen bcs ulosteesta (no Stool concept for Yersinia sp) ; by NAA with probe detection bcs nho",
+      "row_id": 5420,
+      "omop_concept_id": "1001526",
+      "omop_concept_name": "Blood group antigens panel - Red Blood Cells",
+      "reasoning": "Blood group antigens panel bcs LongName E -Fenotyypitys (erythrocyte phenotyping) ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "37020818",
-          "reason": "Has [Presence] and in Stool, but covers only Y. enterocolitica and misses Y. pseudotuberculosis and Y. pestis"
+          "omop_concept_id": "1001651",
+          "reason": "Rh antigens and K Ag panel - Blood if local E-fenotyypitys only covers Rh and Kell antigens"
+        }
+      ]
+    },
+    {
+      "row_id": 5421,
+      "omop_concept_id": "1001526",
+      "omop_concept_name": "Blood group antigens panel - Red Blood Cells",
+      "reasoning": "Blood group antigens panel bcs TEST_NAME -fenotyypitys (RBC phenotyping) ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001651",
+          "reason": "Rh antigens and K Ag panel - Blood if local e-fenotyypitys only covers Rh and Kell antigens"
+        }
+      ]
+    },
+    {
+      "row_id": 5422,
+      "omop_concept_id": "40763806",
+      "omop_concept_name": "fentaNYL [Presence] in Specimen",
+      "reasoning": "fentaNYL bcs TEST_NAME fentanyyli ; [Presence] bcs pos_neg_p NEG 97% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004176",
+          "reason": "fentaNYL [Presence] in Urine is much more common (357,830 records) if unprefixed drug screen results come from urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5423,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli measures Phosphatidylethanol with UNIT umol/l, values 0.05-1.53 and reference_ranges [0,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5424,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli with values 0.07-1.76, BELOW 85% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5425,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,verestä measures Phosphatidylethanol in Blood with UNIT umol/l, values 0.06-1.13 and reference_ranges [,0.3] ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5426,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,verestä with BELOW 23% and reference_ranges [0,0.3] indicates quantitative Phosphatidylethanol in umol/l ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5427,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,veri measures Phosphatidylethanol in Blood with UNIT umol/l and values 0.06-1.44 ([Moles/volume]), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5428,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fosfatidyylietanoli,veri with BELOW 90% indicates quantitative Phosphatidylethanol in Blood (reported in umol/l [Moles/volume] in Finnish labs), whereas the only quantitative candidate 44816559 is [Mass/volume] (target_unit ug/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5429,
+      "omop_concept_id": "3012234",
+      "omop_concept_name": "Amdinocillin [Susceptibility]",
+      "reasoning": "Amdinocillin bcs TEST_NAME mecillinam ; [Susceptibility] bcs antibiotic susceptibility test naming with test_outcome N[931] ; no specimen or method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5430,
+      "omop_concept_id": "3012234",
+      "omop_concept_name": "Amdinocillin [Susceptibility]",
+      "reasoning": "Amdinocillin bcs TEST_NAME mesillin (Finnish truncation of mesillinaami/mecillinam) ; [Susceptibility] bcs antibiotic susceptibility naming without unit/values ; no specimen or method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5431,
+      "omop_concept_id": "40763814",
+      "omop_concept_name": "Methylphenidate [Presence] in Specimen",
+      "reasoning": "Methylphenidate bcs TEST_NAME metyylifenidaatti ; [Presence] bcs pos_neg_p NEG 89% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011069",
+          "reason": "Methylphenidate [Presence] in Urine (9,700 records) if unprefixed drug screen results come from urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5432,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs TEST_NAME -desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and values 262-1594 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5433,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and values 356-1634 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5434,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs UNIT umol/l and values 0.3-1.5 matching target_unit nmol/L ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5435,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs BELOW 33% censoring and Finnish SI unit convention ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012984",
+          "reason": "Norclozapine [Mass/volume] in Serum or Plasma if reported in ug/L instead of molar units (no unit or values in row)"
+        }
+      ]
+    },
+    {
+      "row_id": 5436,
+      "omop_concept_id": "3009410",
+      "omop_concept_name": "PHENobarbital [Moles/volume] in Serum or Plasma",
+      "reasoning": "PHENobarbital bcs LongName S -Fenobarbitaali ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5437,
+      "omop_concept_id": "3019779",
+      "omop_concept_name": "Phenytoin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin bcs LongName S -Fenytoiini ; [Moles/volume] bcs UNIT umol/l, values 16-78 and reference_ranges [40,80] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5438,
+      "omop_concept_id": "3019779",
+      "omop_concept_name": "Phenytoin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin bcs LongName S -Fenytoiini ; [Moles/volume] bcs reference_ranges AF[40,80] (umol/L therapeutic range) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5439,
+      "omop_concept_id": "3009264",
+      "omop_concept_name": "Phenytoin Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin Free bcs LongName S -Fenytoiini, vapaa ; [Moles/volume] bcs UNIT umol/l and values 3.1-9.4 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5440,
+      "omop_concept_id": "3009264",
+      "omop_concept_name": "Phenytoin Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin Free bcs LongName S -Fenytoiini, vapaa ; [Moles/volume] bcs pos_neg_p BELOW 78% confirming quantitative and Finnish SI unit convention ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005893",
+          "reason": "Phenytoin Free [Mass/volume] in Serum or Plasma if reported in mg/L instead of umol/l (no unit or values in row)"
+        }
+      ]
+    },
+    {
+      "row_id": 5441,
+      "omop_concept_id": "3022813",
+      "omop_concept_name": "Phenylalanine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenylalanine bcs TEST_NAME -fenyylialaniini ; [Moles/volume] bcs UNIT mmol/l, values 0.054-0.088 and reference_ranges [0.04,0.09] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5442,
+      "omop_concept_id": "36031415",
+      "omop_concept_name": "Gliadin IgE Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin IgE Ab bcs TEST_NAME -gliadie ; [Units/volume] bcs UNIT u/ml and values 0-0.26 matching kU/L ImmunoCAP IgE ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5443,
+      "omop_concept_id": "36031415",
+      "omop_concept_name": "Gliadin IgE Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin IgE Ab bcs TEST_NAME -gliadie ; [Units/volume] bcs numeric values (value_missing_p 6.78, deciles all 0) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5444,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs TEST_NAME -keliakia without naming a single antibody ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870586",
+          "reason": "Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum if the local s-keliakia panel specifically bundles tTG IgA and DGP IgA/IgG"
+        },
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen (SNOMED, 83,730 records) if a generic celiac screen concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 5445,
+      "omop_concept_id": "3016426",
+      "omop_concept_name": "Methylmalonate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methylmalonate bcs LongName S -Metyylimalonaatti ; [Moles/volume] bcs UNIT nmol/l, values 129-608 and reference_ranges [50,300] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5446,
+      "omop_concept_id": "3017115",
+      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methotrexate bcs LongName S -Metotreksaatti ; [Moles/volume] bcs UNIT umol/l and values 0.09-6.8 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5447,
+      "omop_concept_id": "3017115",
+      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methotrexate bcs LongName S -Metotreksaatti ; [Moles/volume] bcs pos_neg_p BELOW 53% confirming quantitative and Finnish SI unit convention ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004187",
+          "reason": "Methotrexate [Mass/volume] in Serum or Plasma if reported in mg/L instead of umol/l (no unit or values in row)"
+        }
+      ]
+    },
+    {
+      "row_id": 5448,
+      "omop_concept_id": "3018851",
+      "omop_concept_name": "Theophylline [Moles/volume] in Serum or Plasma",
+      "reasoning": "Theophylline bcs LongName S -Teofylliini ; [Moles/volume] bcs UNIT umol/l, values 20-84 and reference_ranges [25,100] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5449,
+      "omop_concept_id": "3018851",
+      "omop_concept_name": "Theophylline [Moles/volume] in Serum or Plasma",
+      "reasoning": "Theophylline bcs LongName S -Teofylliini ; [Moles/volume] bcs values 12-87 and reference_ranges AF[50,100] AM[55,110] matching umol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5450,
+      "omop_concept_id": "3004959",
+      "omop_concept_name": "Base excess in Arterial cord blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with negative values -8.1 to -0.9 ; [Moles/volume] bcs UNIT mmol/l ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; by calculation bcs standard LOINC representation for arterial cord BE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5451,
+      "omop_concept_id": "3004959",
+      "omop_concept_name": "Base excess in Arterial cord blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -8.5 to 1.5 ; [Moles/volume] bcs UNIT mmol/l ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; by calculation bcs standard LOINC representation for arterial cord BE",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5452,
+      "omop_concept_id": "1092449",
+      "omop_concept_name": "Base excess in Venous cord blood",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -7.8 to -1 ; [Moles/volume] bcs magnitude -7.8 to -1 in mmol/l ; in Venous cord blood bcs prefix uv- (Umbilical venous blood) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007435",
+          "reason": "Base excess in Venous cord blood by calculation (114,250 records) as blood gas base excess is calculated and this is the commonly used LOINC concept"
+        }
+      ]
+    },
+    {
+      "row_id": 5453,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be with values -4.1 to 4.9 and reference_ranges [-2.5,2.5] ; [Moles/volume] bcs UNIT mmol/l ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri) ; by calculation bcs only LOINC central venous BE candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5454,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME -be ; [Moles/volume] bcs Finnish SI reporting in mmol/l ; in Central venous blood bcs Finnish prefix zb- (keskuslaskimoveri) ; by calculation bcs only LOINC central venous BE candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002032",
+          "reason": "Base excess in Venous blood by calculation if a broader venous concept is preferred over central venous"
         }
       ]
     }
   ],
-  "reflection": "Most rows in group 119 mapped cleanly (59 of 64 mapped, 5 unmapped). Three unmapped rows are non-laboratory or local administrative codes (`otettujenpurkkien/putkienlkm`, `pt-enmgbo2`, `tth-pakettia(ilmanpaastoa)`, `täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet` — 4 codes), and one (`s-tati`, tumor-associated trypsin inhibitor) could not be mapped because the candidate pool lacked a TATI/SPINK1 concept and only retrieved trypsin and other inhibitors. Notable candidate gaps included: no generic `Heparin [Units/volume]` concept for `p-antifxa` (forcing a low-certainty choice between UFH and LMW heparin), no pure `Drugs of abuse confirmation panel - Urine` for `laajahuumeseulonta,varmistustasoinen,virtsasta`, no unstained `Eosinophils [Presence] in Nose` for `ns-eos`, and no `Yersinia sp DNA [Presence] in Stool` for `yersinia(lajitenterocolitica,pseudotuberculosis,pestis)nho,ulosteesta`. A clear data/preprocessing trap occurred on `b-lap` (row 5159), where `analyte_meaning` erroneously matched `Leusiiniaminopeptidaasi` (S-LAP) while the unit `mm/h`, values `2-23`, and reference range `[,20]` proved it was erythrocyte sedimentation rate (`B-La`), and on `metak-p` (row 5173), where `-p` was misdecoded as `Upright (standing)` rather than bronchial provocation."
+  "reflection": "Of the 47 rows in group 119, 35 could be mapped (drugs, metabolites, gliadin IgE, celiac panel, RBC phenotyping, mecillinam susceptibility, and base excess variants) and 12 were left unmapped. All 11 phosphatidylethanol rows (5414-5418, 5423-5428) were left unmapped because Finnish labs measure PEth in umol/L ([Moles/volume], reference 0-0.3), whereas LOINC/OMOP only offered 44816559 (Phosphatidylethanol [Mass/volume] in Blood, target_unit ug/L); mapping molar values to a mass-concentration target would introduce a ~700x unit mismatch. Row 5413 (b-elinkim) could not be mapped because it appears to be an unidentifiable local blood panel ('kimppu') with no matching candidate. Gaps in the candidate list also affected 5409 (b-6-metyyli-merkaptopuriini in pmol/02ml, forced onto RBC [Entitic substance] 3029161 at low certainty) and 5410 (b-asyykar, no plain in Blood LOINC candidate, mapped to DBS 3051833 at low certainty). For 5453-5454 (zb-be), the earlier guess missed the Finnish zB- prefix (keskuslaskimoveri, Central venous blood) and guessed Venous blood, while the pooled candidate list still contained the exact concept 1616922."
 }

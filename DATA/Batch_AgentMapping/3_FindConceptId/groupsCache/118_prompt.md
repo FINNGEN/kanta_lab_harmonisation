@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,85 +142,339 @@ Here is group 118.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3031619 | Immune complex [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.957 | 0 |
-| 3041386 | Immune complex [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.896 | 0 |
-| 3045431 | Immune complex.IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.895 | 0 |
-| 3017905 | Immune complex [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.887 | 0 |
-| 3045714 | Immune complex.IgM [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.876 | 0 |
-| 3045741 | Immune complex IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.865 | 0 |
-| 647128 | Immune complex [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.853 | 0 |
-| 3008178 | Immune complex [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.850 | 0 |
-| 3023256 | CD34 cells/cells in Blood | LOINC | TRUE | % | 0.850 | 25,530 |
-| 1175938 | Lymphocyte subset and B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.846 | 0 |
-| 37174451 | Alternative (AP100) complement pathway haemolytic activity percent in serum | SNOMED | TRUE |  | 0.840 | 0 |
-| 3050998 | Immune Complex C3d [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.840 | 1,170 |
-| 44817196 | Complement lectin pathway actual/normal in Serum by Immunoassay | LOINC | TRUE | % | 0.829 | 0 |
-| 42870522 | Lymphocyte proliferation antigen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.829 | 0 |
-| 37173111 | CD34 positive count in blood | SNOMED | TRUE |  | 0.819 | 0 |
-| 40760533 | CD34 cells/cells in Body fluid | LOINC | TRUE | % | 0.819 | 15,050 |
-| 3052607 | Immune complex.IgG [Mass/volume] in Serum or Plasma by C1q binding assay | LOINC | TRUE | mg/L | 0.817 | 0 |
-| 3005533 | CD34+DR+ cells/cells in Blood | LOINC | TRUE | % | 0.817 | 0 |
-| 40768449 | Lymphocyte subset interpretation in Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.810 | 2,090 |
-| 21493690 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood | LOINC | TRUE |  | 0.807 | 0 |
-| 3030044 | CD34 cells/cells in Blood from Blood product unit | LOINC | TRUE | % | 0.806 | 0 |
-| 3026696 | CD34 cells/cells in Specimen | LOINC | TRUE | % | 0.802 | 18,560 |
-| 21493687 | Lymphocyte TCR gamma delta and alpha beta subsets panel - Blood | LOINC | TRUE |  | 0.801 | 0 |
-| 42870519 | Lymphocyte proliferation mitogen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.801 | 0 |
-| 37173177 | CH100 (100% haemolytic complement) alternative pathway in serum | SNOMED | TRUE |  | 0.800 | 0 |
-| 37174049 | CD34 positive percent count in blood | SNOMED | TRUE |  | 0.800 | 0 |
-| 3019724 | CD34 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.794 | 8,190 |
-| 40762156 | Lymphocyte proliferation panel - Blood | LOINC | TRUE |  | 0.794 | 0 |
-| 3966064 | B-cell CD19 and CD20 subsets panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.791 | 0 |
-| 3047764 | CD33+CD34+ cells/cells in Blood | LOINC | TRUE | % | 0.789 | 0 |
-| 1616714 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Lower respiratory specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.789 | 0 |
-| 44817193 | Complement activity panel - Serum or Plasma | LOINC | TRUE |  | 0.786 | 0 |
-| 44817194 | Complement alternate pathway AH50 actual/normal in Serum by Immunoassay | LOINC | TRUE | % | 0.782 | 4,230 |
-| 3044481 | Immunodeficiency panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.779 | 0 |
-| 44805837 | Complement alternative pathway AP100 measurement | SNOMED | TRUE |  | 0.779 | 0 |
-| 3015615 | Complement alternate pathway AH50 [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.778 | 0 |
-| 37165215 | CH100 (100% haemolytic complement) classical pathway in serum | SNOMED | TRUE |  | 0.767 | 0 |
-| 3013761 | Complement Activity Cell Surface Induced [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.762 | 0 |
-| 4214425 | Immunophenotyping | SNOMED | TRUE |  | 0.761 | 0 |
-| 40761563 | Complement functional activity [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.741 | 0 |
-| 40760874 | Microscopic exam [Interpretation] of Bone marrow by Cytology | LOINC | TRUE |  | 0.739 | 2,770 |
-| 645594 | Blasts assessment in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.734 | 0 |
-| 3030970 | Complement C1s actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.733 | 0 |
-| 40758359 | Immunophenotyping study | LOINC | TRUE |  | 0.729 | 31,640 |
-| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.707 | 9,850 |
-| 647524 | CD19-CD3-CD56+ (NK)/Cells in Bone marrow by Flow cytometry (FC) | LOINC | FALSE |  | 0.703 | 0 |
-| 40757355 | Lymphoma - T-cell markers [Interpretation] in Specimen Narrative | LOINC | TRUE |  | 0.702 | 0 |
-| 645119 | Cells.CD20+/Cells.CD19+ in Bone marrow by Flow cytometry (FC) | LOINC | FALSE |  | 0.699 | 0 |
-| 37019535 | Polyclonal plasma cells [#] in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | 1 | 0.699 | 0 |
-| 40769761 | Cellularity assessment [Interpretation] in Specimen by Flow cytometry (FC) Narrative | LOINC | TRUE |  | 0.699 | 21,120 |
-| 645411 | Complement C2 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.698 | 0 |
-| 2213250 | Flow cytometry, interpretation; 9 to 15 markers | CPT4 | TRUE |  | 0.698 | 487,020 |
-| 2213251 | Flow cytometry, interpretation; 16 or more markers | CPT4 | TRUE |  | 0.697 | 2,630,190 |
-| 43533831 | B cell+T cell crossmatch [Interpretation] Qualitative by Flow cytometry (FC) | LOINC | TRUE |  | 0.696 | 1,840 |
-| 37020063 | Plasma cells [#] in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | 1 | 0.695 | 0 |
-| 3049871 | Immunodeficiency markers [Interpretation] in Specimen | LOINC | TRUE |  | 0.693 | 0 |
-| 3012323 | Lymphocytes/Leukocytes in Blood by Flow cytometry (FC) | LOINC | TRUE | % | 0.689 | 8,090 |
-| 1091957 | CD3+ CD14+ CD19+CD20+ CD45+CD56+CD123+HLA-DR [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.687 | 0 |
-| 4249725 | Immune cell phenotyping | SNOMED | TRUE |  | 0.687 | 0 |
-| 4154961 | Immunology interpretation | SNOMED | TRUE |  | 0.686 | 0 |
-| 3036069 | Epidermis Ab [Interpretation] in Tissue by Immunofluorescence | LOINC | TRUE |  | 0.679 | 0 |
-| 3045307 | Immunodeficiency markers [Interpretation] in Specimen Narrative | LOINC | TRUE |  | 0.679 | 4,080 |
-| 3048223 | HER2 [Interpretation] in Tissue | LOINC | TRUE |  | 0.675 | 11,770 |
-| 3032473 | TCL-1A Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.673 | 0 |
-| 3032392 | CD235a Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.658 | 0 |
-| 42529560 | PD-L1 by clone 22C3 [Interpretation] in Tissue by Immune stain Narrative | LOINC | TRUE |  | 0.655 | 0 |
+| 3023530 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 3,310 |
+| 3009461 | 5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 1.000 | 0 |
+| 3030136 | 5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3044532 | 9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3038864 | risperiDONE [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 1.000 | 6,953,000 |
+| 3026470 | Cobalt [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 7,880 |
+| 3044336 | Cobalt [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3027880 | Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,830 |
+| 3016616 | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 8,290 |
+| 40758672 | Hydroxychloroquine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3001490 | Nucleated erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 33,315,770 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 1.000 | 1,614,860 |
+| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.988 | 0 |
+| 3024172 | Erythropoietin (EPO) [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.980 | 359,580 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.971 | 1,516,890 |
+| 3005148 | 5-Hydroxyindoleacetate [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.961 | 45,760 |
+| 3010801 | 5-Hydroxyindoleacetate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.959 | 0 |
+| 3022725 | Serotonin [Moles/volume] in Serum | LOINC | TRUE | nmol/L | 0.955 | 6,930 |
+| 3035085 | Serotonin [Moles/volume] in Plasma | LOINC | TRUE | umol/L | 0.953 | 0 |
+| 3021106 | 5-Hydroxyindoleacetate [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.951 | 2,670 |
+| 3010566 | Parathyrin.intact [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.949 | 116,490 |
+| 3000067 | Parathyrin.intact [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.945 | 4,824,320 |
+| 3044343 | Cobalt [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.943 | 0 |
+| 3024085 | Cobalt [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.939 | 2,320 |
+| 3018676 | Antithrombin [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[iU]/L | 0.938 | 34,400 |
+| 3003195 | risperiDONE [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.937 | 4,360 |
+| 3033973 | Parathyrin.intact [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.934 | 2,330 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.934 | 16,525,740 |
+| 3052240 | Parathyrin.intact [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | pmol/L | 0.934 | 0 |
+| 3025848 | Cobalt [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.932 | 0 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.931 | 2,422,920 |
+| 3023194 | 9-Hydroxyrisperidone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.930 | 3,560 |
+| 3015884 | Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.927 | 1,153,640 |
+| 3003985 | Beta hydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.927 | 208,010 |
+| 1092084 | Beta hydroxybutyrate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.926 | 0 |
+| 42868350 | 3-Hydroxyisobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.926 | 0 |
+| 3002170 | Hydroxychloroquine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.924 | 15,350 |
+| 3028129 | Nucleated erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.923 | 12,080 |
+| 3028718 | 17-Hydroxyprogesterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.922 | 174,990 |
+| 3008009 | Antithrombin Ag [Units/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.922 | 25,090 |
+| 46234771 | C reactive protein [Moles/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | nmol/L | 0.921 | 1,340 |
+| 3050084 | Parathyrin [Mass/volume] in Serum or Plasma --pre dose calcium | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 1616424 | Nucleated erythrocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.918 | 0 |
+| 3038267 | risperiDONE+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.917 | 0 |
+| 3022000 | Dehydroepiandrosterone (DHEA) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.917 | 155,610 |
+| 3023028 | 5-Hydroxyindoleacetate [Mass/volume] in 24 hour Urine | LOINC | TRUE | g/L | 0.913 | 19,900 |
+| 3007238 | Nucleated erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.913 | 20,005,040 |
+| 3036309 | 5-Hydroxyindoleacetate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.913 | 6,910 |
+| 3005757 | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.910 | 14,530 |
+| 3029044 | Parathyrin.intact [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ng/L | 0.910 | 0 |
+| 40763125 | Cobalt [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.910 | 0 |
+| 3020337 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.909 | 0 |
+| 3009695 | 17-Hydroxypregnenolone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.909 | 0 |
+| 1175563 | Parathyrin.1-84 [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.909 | 0 |
+| 40758603 | Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.908 | 0 |
+| 3006135 | Nucleated erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.908 | 9,040,580 |
+| 3002348 | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.907 | 6,310 |
+| 3019250 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.906 | 358,790 |
+| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.906 | 0 |
+| 3011525 | 17-Hydroxyprogesterone [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.905 | 0 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 19,578,100 |
+| 36031886 | Parathyrin.1-84 [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.904 | 0 |
+| 3036168 | 5-Hydroxyindoleacetate [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.904 | 2,130 |
+| 3053259 | Parathyrin [Mass/volume] in Serum or Plasma --2 hours post dose calcium | LOINC | TRUE | ng/L | 0.904 | 0 |
+| 3005551 | Serotonin [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.903 | 0 |
+| 3011547 | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.903 | 8,740 |
+| 3019815 | Chloroquine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.902 | 0 |
+| 3034708 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood | LOINC | TRUE | % | 0.902 | 9,465,980 |
+| 3028961 | Parathyrin.intact [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ng/L | 0.901 | 0 |
+| 3031604 | Parathyrin.intact [Mass/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | ng/L | 0.901 | 0 |
+| 3005080 | Thrombin time in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.900 | 1,570 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.900 | 2,507,330 |
+| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.898 | 7,810 |
+| 40761952 | Parathyrin.intact [Mass/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | ng/L | 0.898 | 0 |
+| 3015367 | Cobalt [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.897 | 0 |
+| 3031021 | Cobalt [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.897 | 0 |
+| 3028447 | Cobalt [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.896 | 8,780 |
+| 3036347 | Cobalt [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 0.896 | 0 |
+| 645657 | Cobalt [Measurement] in Urine | LOINC | FALSE |  | 0.894 | 0 |
+| 3052201 | Parathyrin.intact [Moles/volume] in Serum or Plasma --5 minutes post excision | LOINC | TRUE | pmol/L | 0.894 | 0 |
+| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.893 | 43,730 |
+| 21491052 | 3,4-Dihydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.893 | 0 |
+| 3052320 | Parathyrin.intact [Moles/volume] in Serum or Plasma --10 minutes post excision | LOINC | TRUE | pmol/L | 0.892 | 0 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.892 | 38,655,570 |
+| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.889 | 359,320 |
+| 3044334 | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.888 | 0 |
+| 3026136 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation.2 stage | LOINC | TRUE | % | 0.886 | 1,060 |
+| 1616938 | Parathyrin.intact [Moles/volume] in Body fluid | LOINC | TRUE | pmol/L | 0.886 | 0 |
+| 3001850 | Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.885 | 10,350 |
+| 3051403 | 5-Hydroxyindoleacetate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | nmol/L | 0.885 | 0 |
+| 645314 | Parathyrin.intact [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.881 | 0 |
+| 646647 | Antithrombin Ag [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.881 | 0 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.880 | 0 |
+| 3021385 | 5-Hydroxyindoleacetate [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.880 | 23,250 |
+| 3016005 | Antithrombin Ag [Mass/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | mg/L | 0.880 | 15,100 |
+| 648775 | risperiDONE [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.879 | 0 |
+| 43055490 | risperiDONE [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.879 | 0 |
+| 3006109 | Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.879 | 44,230 |
+| 42868348 | 3-Hydroxyglutarate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.876 | 0 |
+| 3033625 | Serotonin [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.876 | 31,650 |
+| 3051057 | 5-Hydroxyindoleacetate/Creatinine [Molar ratio] in 24 hour Urine | LOINC | TRUE | /10*3 | 0.876 | 0 |
+| 42868344 | 2-Hydroxyisobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.874 | 0 |
+| 37169561 | Cobalt molar concentration in urine | SNOMED | TRUE |  | 0.874 | 0 |
+| 646438 | 5-Hydroxyindoleacetate [Measurement] in Urine | LOINC | FALSE |  | 0.874 | 0 |
+| 3024025 | Serotonin [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.873 | 7,510 |
+| 3045218 | Dehydroepiandrosterone (DHEA) [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.873 | 0 |
+| 3014914 | Antithrombin [Moles/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE |  | 0.873 | 5,490 |
+| 3032768 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE |  | 0.872 | 0 |
+| 40765176 | Nucleated erythrocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.872 | 0 |
+| 3965153 | 2-Ketobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.871 | 0 |
+| 3032971 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by Detection limit <= 0.01 ng/mL | LOINC | TRUE | ug/L | 0.871 | 480,220 |
+| 42868340 | Alpha hydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.869 | 0 |
+| 3044096 | 5-Hydroxyindoleacetate panel - 24 hour Urine | LOINC | TRUE |  | 0.869 | 0 |
+| 44816877 | Hydroxychloroquine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.869 | 0 |
+| 44786993 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --20M post dose corticotropin | LOINC | TRUE | nmol/L | 0.868 | 0 |
+| 40763174 | 9-Hydroxyrisperidone [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.868 | 0 |
+| 40760658 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --pre dose dexamethasone | LOINC | TRUE | nmol/L | 0.868 | 0 |
+| 40758599 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --1 hour post dose corticotropin | LOINC | TRUE | nmol/L | 0.868 | 0 |
+| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.867 | 9,850 |
+| 40761514 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Automated count | LOINC | TRUE | % | 0.866 | 71,043,200 |
+| 3002082 | risperiDONE+9-Hydroxyrisperidone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.866 | 2,870 |
+| 44816667 | 5-Hydroxyindoleacetate [Moles/volume] in Platelet rich plasma | LOINC | TRUE | nmol/L | 0.866 | 0 |
+| 40759672 | Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.866 | 0 |
+| 42868409 | Thrombin time.high dose in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.866 | 0 |
+| 3042324 | Beta hydroxybutyrate + Gamma aminobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.866 | 0 |
+| 40765009 | Nucleated erythrocytes [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*9/L | 0.865 | 0 |
+| 646177 | 17-Hydroxyprogesterone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.865 | 0 |
+| 646756 | 9-Hydroxyrisperidone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.865 | 0 |
+| 3028955 | 5-Hydroxytryptophan [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.865 | 0 |
+| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.865 | 362,010,460 |
+| 37208545 | Cardiac troponin I mass concentration in serum by high sensitivity technique | SNOMED | TRUE |  | 0.864 | 0 |
+| 3003311 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count | LOINC | TRUE | % | 0.864 | 16,986,780 |
+| 3006944 | 17-Hydroxyprogesterone [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.864 | 7,000 |
+| 3006032 | Nucleated erythrocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.864 | 49,780 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.864 | 0 |
+| 647414 | Erythropoietin (EPO) [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.862 | 0 |
+| 3003419 | risperiDONE [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.862 | 0 |
+| 3053291 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid | LOINC | TRUE | % | 0.862 | 2,380,050 |
+| 3014670 | 5-Hydroxyindoleacetate [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | g/L | 0.861 | 0 |
+| 3018747 | Beta hydroxybutyrate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.860 | 132,520 |
+| 3015449 | Antithrombin Ag [Moles/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE |  | 0.860 | 0 |
+| 648351 | Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma by LC/MS/MS | LOINC | FALSE |  | 0.860 | 0 |
+| 42868331 | 3-Hydroxy,3-Methylglutarate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.857 | 0 |
+| 3027356 | Cobalt [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.857 | 6,030 |
+| 3022519 | Antithrombin [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.857 | 5,430 |
+| 3019205 | Cobalt [Mass/volume] in Specimen | LOINC | TRUE | mg/L | 0.856 | 0 |
+| 40769422 | Nucleated erythrocytes/Leukocytes [Ratio] in Cord blood | LOINC | TRUE | % | 0.856 | 0 |
+| 3003603 | Dehydroepiandrosterone (DHEA).unconjugated [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.855 | 55,400 |
+| 3044625 | Serotonin [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.855 | 0 |
+| 21492206 | 9-Hydroxyrisperidone [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.854 | 0 |
+| 3044342 | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.854 | 0 |
+| 3013686 | Dehydroepiandrosterone (DHEA) [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.853 | 0 |
+| 648240 | Dehydroepiandrosterone sulfate (DHEA-S) [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.851 | 0 |
+| 3005296 | Entamoeba histolytica [Presence] in Stool by Trichrome stain | LOINC | TRUE |  | 0.849 | 1,240 |
+| 3021311 | Cobalt [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.849 | 0 |
+| 3037945 | Nucleated erythrocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.849 | 2,100 |
+| 43055437 | Beta hydroxybutyrate + Acetoacetate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.849 | 0 |
+| 42868644 | Nucleated erythrocytes/cells in Pleural fluid | LOINC | TRUE | % | 0.848 | 0 |
+| 3053315 | Nucleated erythrocytes/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.846 | 0 |
+| 3006762 | Serine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.845 | 13,040 |
+| 3029886 | Cobalt [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.844 | 0 |
+| 40763175 | 9-Hydroxyrisperidone [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.842 | 0 |
+| 3048415 | Thrombin time in Platelet poor plasma by Coagulation assay --after addition of heparinase | LOINC | TRUE | s | 0.842 | 1,250 |
+| 3000515 | Antithrombin actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.842 | 142,730 |
+| 40769146 | Heparin unfractionated [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.841 | 168,540 |
+| 3041426 | Ketones [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.841 | 15,450 |
+| 3034254 | C reactive protein [Quintile] in Serum or Plasma by High sensitivity method | LOINC | TRUE |  | 0.840 | 5,440 |
+| 40758604 | Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma --1 hour post dose corticotropin | LOINC | TRUE | umol/L | 0.840 | 0 |
+| 40765177 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Automated count | LOINC | TRUE | % | 0.840 | 0 |
+| 40761050 | Cobalt [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ug/L | 0.838 | 0 |
+| 3019320 | Dehydroepiandrosterone (DHEA) [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.837 | 0 |
+| 40762274 | C reactive protein [Mass/volume] in Cerebral spinal fluid by High sensitivity method | LOINC | TRUE | mg/L | 0.837 | 0 |
+| 3033367 | Chloroquine [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.836 | 0 |
+| 21490951 | L-serine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.836 | 0 |
+| 40771130 | Nucleated erythrocytes/Leukocytes [Ratio] in Synovial fluid | LOINC | TRUE | % | 0.836 | 0 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.835 | 0 |
+| 3028166 | Beta hydroxybutyrate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.835 | 6,080 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.835 | 0 |
+| 36031303 | Hydroxychloroquine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.832 | 2,160 |
+| 3045452 | LMW Heparin [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.832 | 75,490 |
+| 3013676 | Sertraline [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.823 | 0 |
+| 44787074 | Acetoacetate [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.822 | 0 |
+| 3007392 | Haloperidol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.821 | 0 |
+| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.820 | 1,440 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.818 | 3,020 |
+| 40769111 | Beta hydroxybutyrate [Moles/volume] in Blood by Test strip | LOINC | TRUE | mmol/L | 0.817 | 58,060 |
+| 3020269 | Mesoridazine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.817 | 0 |
+| 42870303 | Y chromosome AZFc region deletion [Identifier] in Blood or Tissue by Molecular genetics method Narrative | LOINC | TRUE |  | 0.815 | 0 |
+| 42870302 | Y chromosome AZFb region deletion [Identifier] in Blood or Tissue by Molecular genetics method Narrative | LOINC | TRUE |  | 0.810 | 0 |
+| 3036489 | Thrombin time | LOINC | TRUE | s | 0.809 | 528,230 |
+| 43055048 | Beta hydroxybutyrate [Moles/volume] in Blood --pre-meal | LOINC | TRUE | mmol/L | 0.809 | 0 |
+| 3052944 | ARIPiprazole [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.807 | 0 |
+| 37169081 | Erythropoietin mass concentration in plasma | SNOMED | TRUE |  | 0.806 | 0 |
+| 3045640 | Choriogonadotropin [Units/volume] in Amniotic fluid | LOINC | TRUE | [iU]/L | 0.804 | 0 |
+| 42870301 | Y chromosome AZFa region deletion [Identifier] in Blood or Tissue by Molecular genetics method Narrative | LOINC | TRUE |  | 0.803 | 0 |
+| 40758673 | hydrOXYzine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.803 | 0 |
+| 3043980 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of normal plasma | LOINC | TRUE | s | 0.802 | 4,260 |
+| 4212897 | Thrombin time reference | SNOMED | TRUE |  | 0.802 | 0 |
+| 3040175 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of XXX | LOINC | TRUE | s | 0.799 | 0 |
+| 3049710 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of bovine thrombin | LOINC | TRUE | s | 0.799 | 2,030 |
+| 3046008 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of protamine sulfate | LOINC | TRUE | s | 0.799 | 1,010 |
+| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.798 | 4,080 |
+| 37168460 | Erythropoietin mass concentration in serum | SNOMED | TRUE |  | 0.797 | 0 |
+| 3035485 | Oxytocin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.797 | 0 |
+| 40758670 | hydroCHLOROthiazide [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
+| 21494434 | Karyotype in Bone marrow | LOINC | TRUE |  | 0.787 | 17,050 |
+| 40759002 | Hydroxocobalamin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.786 | 0 |
+| 3036969 | Erythropoietin (EPO) given [Units/volume] of Dose | LOINC | TRUE | [iU]/L | 0.779 | 0 |
+| 3027505 | Alpha-1-Fetoprotein [Units/volume] in Amniotic fluid | LOINC | TRUE | 10*3.[iU]/L | 0.778 | 0 |
+| 40765089 | Chromosome analysis panel - Blood by G-banded | LOINC | TRUE |  | 0.777 | 9,650 |
+| 1259712 | Giardia lamblia trophozoites [Presence] in Stool by Microscopy | LOINC | TRUE |  | 0.775 | 0 |
+| 36032319 | Chromium and cobalt panel [Mass/volume] - Synovial fluid | LOINC | TRUE |  | 0.775 | 0 |
+| 1469682 | Chromosome analysis in Blood by Microarray | LOINC | TRUE |  | 0.774 | 0 |
+| 3018148 | Heavy metals panel - Blood | LOINC | TRUE |  | 0.773 | 1,430 |
+| 3021387 | Prolactin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.773 | 79,800 |
+| 3018171 | Choriogonadotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.773 | 8,059,370 |
+| 40765098 | Chromosome analysis overall interpretation Qualitative | LOINC | TRUE |  | 0.773 | 5,030 |
+| 46236024 | Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics | LOINC | TRUE |  | 0.770 | 0 |
+| 3016244 | Insulin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.765 | 993,040 |
+| 42529191 | Alpha-1-Fetoprotein [Units/volume] in Amniotic fluid by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.765 | 0 |
+| 3009947 | Choriogonadotropin.beta subunit [Units/volume] in Amniotic fluid | LOINC | TRUE | [iU]/L | 0.765 | 0 |
+| 3005346 | Estradiol (E2) [Mass/volume] in Amniotic fluid | LOINC | TRUE | ng/L | 0.764 | 0 |
+| 40766806 | Chromosome analysis overall interpretation in Specimen Qualitative by Molecular genetics method | LOINC | TRUE |  | 0.763 | 3,700 |
+| 40760874 | Microscopic exam [Interpretation] of Bone marrow by Cytology | LOINC | TRUE |  | 0.761 | 2,770 |
+| 40762143 | Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative | LOINC | TRUE |  | 0.758 | 8,070 |
+| 3009201 | Thyrotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.755 | 78,070,970 |
+| 1002418 | Chromosome analysis in Blood or Tissue by Microarray | LOINC | TRUE |  | 0.754 | 0 |
+| 3023894 | Epithelial cells [Presence] in Stool by Light microscopy | LOINC | TRUE |  | 0.753 | 0 |
+| 40758321 | Chromosome analysis.interphase [Interpretation] in Amniotic fluid by FISH Narrative | LOINC | TRUE |  | 0.751 | 0 |
+| 3034599 | Y chromosome deletion [Identifier] in Blood or Tissue Nominal | LOINC | TRUE |  | 0.751 | 3,140 |
+| 3044689 | Choriogonadotropin.intact [Units/volume] in Amniotic fluid | LOINC | TRUE | [iU]/L | 0.751 | 0 |
+| 649150 | Giardia sp [Presence] in Stool by Light microscopy | LOINC | FALSE |  | 0.750 | 0 |
+| 40765086 | Chromosome analysis.interphase panel - Blood by FISH | LOINC | TRUE |  | 0.750 | 0 |
+| 3009150 | Pregnanediol [Mass/volume] in Amniotic fluid | LOINC | TRUE | ug/L | 0.747 | 0 |
+| 1092180 | Entamoeba histolytica DNA [Presence] in Stool | LOINC | TRUE |  | 0.746 | 0 |
+| 3053279 | X and Y chromosome [Interpretation] in Blood or Marrow by FISH--post bone marrow transplant | LOINC | TRUE |  | 0.746 | 0 |
+| 40758322 | Chromosome analysis.interphase [Interpretation] in Chorionic villus sample by FISH Narrative | LOINC | TRUE |  | 0.745 | 0 |
+| 3028018 | Entamoeba histolytica Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.742 | 75,620 |
+| 3036500 | Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.741 | 57,840 |
+| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.739 | 0 |
+| 37020440 | Trichomonas vaginalis [Presence] in Genital specimen by Light microscopy | LOINC | TRUE |  | 0.738 | 0 |
+| 3048921 | Eosinophils [Presence] in Specimen by Light microscopy | LOINC | TRUE |  | 0.732 | 22,800,600 |
+| 3027056 | Estriol (E3) [Mass/volume] in Amniotic fluid | LOINC | TRUE | ug/L | 0.731 | 0 |
+| 3013799 | Entamoeba histolytica Ag [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.729 | 0 |
+| 40758037 | Alkaline phosphatase [Enzymatic activity/volume] in Amniotic fluid | LOINC | TRUE | U/L | 0.728 | 0 |
+| 21493621 | Subtelomere analysis in Bone marrow by FISH | LOINC | TRUE |  | 0.727 | 0 |
+| 3040291 | Chromium panel - Urine | LOINC | TRUE |  | 0.723 | 0 |
+| 46234980 | Fetal Y chromosome [Interpretation] based on Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.713 | 31,310 |
+| 3043308 | 1p chromosome deletion [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.706 | 0 |
+| 3046258 | 19q chromosome deletion [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.706 | 0 |
+| 36659886 | Heavy metals panel - Nail | LOINC | TRUE |  | 0.696 | 0 |
+| 46284142 | Whole blood chromium concentration measurement | SNOMED | TRUE |  | 0.688 | 0 |
+| 3005962 | Chromium [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.686 | 0 |
+| 3025577 | Chromium [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.684 | 8,720 |
+| 46284143 | Whole blood cobalt concentration measurement | SNOMED | TRUE |  | 0.684 | 0 |
+| 21492145 | 9q34 chromosome region deletion [Interpretation] in Blood or Tissue by FISH Narrative | LOINC | TRUE |  | 0.683 | 0 |
+| 40480934 | Measurement of cobalt in blood specimen | SNOMED | TRUE |  | 0.681 | 0 |
+| 3017324 | Toxicology panel - Blood | LOINC | TRUE |  | 0.678 | 4,180 |
+| 3032651 | Heavy metals panel - Hair | LOINC | TRUE |  | 0.661 | 0 |
+| 3004752 | Heavy metals panel - Urine | LOINC | TRUE |  | 0.649 | 0 |
+| 37399732 | Whole blood titanium concentration | SNOMED | TRUE |  | 0.641 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5144 | b-cd34-fc |  |  | 926 | 437 | 86% | name | 100 |  |  | N[191] |  | B -Immunofenotyypitys, kantasolut |  | Blood | Flow cytometry | CD34 cells in Blood by Flow cytometry |
-| 5145 | b-hemafc |  |  | 860 | 700 | 95% | name | 100 |  |  |  |  | B -Immunofenotyypitys, veritauti |  | Blood |  | Immunophenotyping [Interpretation] in Blood by Flow cytometry |
-| 5146 | b-lymfosyyttienimmunofenotyypitys,suppea |  |  | 956 | 432 | 100% | name | 100 |  |  | N[239] |  |  |  | Blood |  | Lymphocyte subset panel - Blood by Flow cytometry |
-| 5147 | bm-hemafc |  |  | 3229 | 2089 | 89% | name | 100 |  |  |  |  | Bm-Immunofenotyypitys, veritauti |  | Bone marrow |  | Immunophenotyping [Interpretation] in Bone marrow by Flow cytometry |
-| 5148 | s-ch100al | % | % | 1598 | 1248 | 98% | name+unit+values | 0 | [46, 71, 82, 90, 98, 103, 109, 116, 129] | AF[39,] | N[469];A[65];L[43] |  | S -Komplementti, kokonaishemolyyttinen, vaihtoehtonen tie |  | Serum |  | Complement alternative pathway [Relative activity] in Serum |
-| 5149 | s-ch100cl | % | % | 1613 | 1259 | 98% | name+unit+values | 0 | [80, 92, 99, 104, 109, 113, 117, 123, 133] | AF[74,] | N[450];A[61];L[61] |  | S -Komplementti, kokonaishemolyyttinen, klassinen tie |  | Serum |  | Complement classical pathway [Relative activity] in Serum |
-| 5150 | s-ch100l | % | % | 1397 | 1071 | 97% | name+unit+values | 0 | [0, 5, 25, 51, 78, 96, 108, 119, 134] |  | N[341];A[245];L[114] |  | S -Komplementti, aktiivisuus, lektiinitie |  | Serum |  | Complement lectin pathway [Relative activity] in Serum |
-| 5151 | s-cic | ugeq/ml | ugeq/ml | 764 | 678 | 96% | name+unit+values | 0 | [2, 2, 3, 4, 5, 7, 10, 13, 20] |  | N[172];A[36];H[10] |  | S -Immunokompleksit, kiertävät |  | Serum |  | Immune complexes [Mass/volume] in Serum |
-| 5152 | ts-hemafc |  |  | 1087 | 848 | 83% | name | 100 |  |  | N[87];AA[19] |  | Ts-Immunofenotyypitys, veritauti |  | Tissue |  | Immunophenotyping [Interpretation] in Tissue by Flow cytometry |
-| 5153 | ts-lmark |  |  | 640 | 555 | 100% | name | 100 |  |  |  |  |  | Immunofenotyypitys, veritauti | Tissue |  | Immunophenotyping [Interpretation] in Tissue |
+| 5341 | -amebvr |  |  | 731 | 357 | 100% | name | 100 |  |  | N[16];A[45] |  | -Ameeba, värjäys (trofozoiitit) |  |  |  | Entamoeba histolytica trophozoites [Presence] in Specimen by Light microscopy |
+| 5342 | am-epo | u/l | u/l | 274 | 204 | 71% | name+unit+values | 0.73 | [2.6, 3.4, 4.2, 4.9, 5.8, 7.1, 8.1, 10.7, 21.1] |  | N[9];A[148];H[69] |  | Am-Erytropoietiini |  | Amniotic fluid |  | Erythropoietin [Units/volume] in Amniotic fluid |
+| 5343 | antitrombiiniiii,hus | % | % | 107 | 102 | 100% | name+unit+values | 0 | [97, 103, 107, 110, 115, 118, 122, 127, 131] | AF[85,125] AM[85,125] | N[13];A[22];H[6] |  |  |  |  |  | Antithrombin [Units/volume] in Platelet poor plasma |
+| 5344 | b-beeta-hydroksibutyraatti,pikatutkimus,verestä | mmol/l | mmol/l | 169 | 117 | 100% | name+unit+values | 0 | [0.1, 0.1, 0.2, 0.2, 0.3, 0.6, 0.7, 1.3, 3.4] |  | N[33];A[42];H[82] |  |  |  | Blood |  | 3-Hydroxybutyrate [Moles/volume] in Blood |
+| 5345 | b-co | ug/l | ug/l | 4409 | 2035 | 89% | name+unit+values | 0.02 | [0.6, 0.8, 1.1, 1.4, 1.9, 2.8, 4.2, 6.6, 11] | AF[0.5,3.9] AM[0.5,3.9] | N[300];A[2032];H[312] |  | B -Koboltti |  | Blood |  | Cobalt [Mass/volume] in Blood |
+| 5346 | b-co |  |  | 540 | 439 | 11% | name+values | 83.7 | [0.9, 1, 1, 1.1, 1.6, 2, 3.1, 4.1, 6] | AF[0.5,3.9] AM[0.5,3.9] | N[120];A[142];H[21] | BELOW 68% | B -Koboltti |  | Blood |  | Cobalt [Mass/volume] in Blood |
+| 5347 | b-erytroblasti | e9/l | e9/l | 1459 | 814 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5348 | b-erytroblastit | e9/l | e9/l | 230510 | 33938 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[961];A[4580];H[1113] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5349 | b-erytroblastit |  |  | 1776 | 1273 | 1% | name | 100 |  | AF[,0.02] AM[,0.02] | N[9] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5350 | b-koboltti | ug/l | ug/l | 173 | 128 | 96% | name+unit+values | 0 | [0.5, 0.7, 0.9, 1.2, 1.7, 2.2, 3.9, 6.2, 10] |  | A[102] |  |  |  | Blood |  | Cobalt [Mass/volume] in Blood |
+| 5351 | b-kromhem |  |  | 664 | 599 | 100% | name | 100 |  |  | N[35] |  | B -Kromosomitutkimus, hematologinen |  | Blood |  | Chromosome analysis [Interpretation] in Blood |
+| 5352 | b-kromijakoboltti |  |  | 169 | 147 | 100% | name | 100 |  |  | N[14] |  |  |  | Blood |  | Chromium and Cobalt panel - Blood |
+| 5353 | b-kromikobolttititaani |  |  | 212 | 203 | 100% | name | 100 |  |  | N[89] |  |  |  | Blood |  | Chromium and Cobalt and Titanium panel - Blood |
+| 5354 | b-ohbutyr | mmol/l | mmol/l | 148 | 113 | 73% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.3, 0.4, 0.9, 1.7, 2.5, 4.1] |  | N[6];A[71] |  | B -Beeta-hydroksibutyraatti |  | Blood |  | 3-Hydroxybutyrate [Moles/volume] in Blood |
+| 5355 | b-ykrom-d |  |  | 148 | 146 | 95% | name | 100 |  |  | N[34] |  | B -Y-kromosomin poikkeavuuksia |  | Blood | DNA test | Y chromosome microdeletion [Interpretation] in Blood by Molecular genetics method |
+| 5356 | bm-kromhem |  |  | 388 | 356 | 100% | name | 100 |  |  |  |  |  | Kromosomitutkimus, hematologinen | Bone marrow |  | Chromosome analysis [Interpretation] in Bone marrow |
+| 5357 | crp,herkkä | mg/l | mg/l | 227 | 185 | 73% | name+unit+values | 0 | [0.44, 0.68, 0.93, 1.19, 1.6, 2.33, 3.29, 5.8, 12.13] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 5358 | du-5hiaa | umol | umol | 335 | 285 | 49% | name+unit+values | 1.49 | [15, 18, 20, 22, 24, 27, 29, 35, 52] | AF[10,42] | N[15];A[49] |  | dU-Hydroksi-indolyyliasetaatti (5-) |  | 24-hour urine |  | 5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine |
+| 5359 | du-5hiaa | umol/24h | umol/24h | 179 | 150 | 26% | name+unit+values | 0 | [12.55, 16.21, 19.09, 23, 25.16, 29.92, 36.14, 46, 67.26] | AF[,47] | N[20];A[31];L[6];H[8] |  | dU-Hydroksi-indolyyliasetaatti (5-) |  | 24-hour urine |  | 5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine |
+| 5360 | du-5hiaa |  |  | 148 | 140 | 22% | name | 67.57 |  |  | A[13] |  | dU-Hydroksi-indolyyliasetaatti (5-) |  | 24-hour urine |  | 5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine |
+| 5361 | erikois-nä |  |  | 210 | 171 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5362 | erytroblastit | e9/l | e9/l | 256126 | 46318 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[136684];A[3537];H[4751] |  |  |  |  |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5363 | erytroblastit |  |  | 5798 | 4004 | 2% | name | 100 |  | AF[,0.02] AM[,0.02] | N[461] | BELOW 7% |  |  |  |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5364 | erytropoietiini | iu/l | iu/l | 186 | 173 | 85% | name+unit+values | 0 | [5.1, 7, 8, 9.2, 10.8, 12.9, 16.1, 18.8, 27.8] |  | A[25] |  |  |  |  |  | Erythropoietin [Units/volume] in Serum or Plasma |
+| 5365 | fp-parathormoni(intakti) | ng/l | ng/l | 268 | 125 | 100% | name+unit+values | 0 | [30.9, 42.3, 51.4, 64.1, 75.4, 91.4, 110, 132, 175] |  | A[161] |  |  |  | Fasting plasma |  | Parathyrin.intact [Mass/volume] in Serum or Plasma --fasting |
+| 5366 | fp-parathormoni,intakti | ng/l | ng/l | 718 | 529 | 65% | name+unit+values | 0 | [41, 53, 65, 77, 87, 101, 116, 138, 193] |  | A[418] |  |  |  | Fasting plasma |  | Parathyrin.intact [Mass/volume] in Serum or Plasma --fasting |
+| 5367 | fp-parathormoni,intakti | pmol/l | pmol/l | 366 | 136 | 33% | name+unit+values | 0 | [5.3, 7.2, 8.9, 11.9, 15.5, 21.2, 29.3, 41.8, 58.8] |  | A[240];H[50] |  |  |  | Fasting plasma |  | Parathyrin.intact [Moles/volume] in Serum or Plasma --fasting |
+| 5368 | kroon.inf. |  |  | 730 | 629 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5369 | kroonineninfektio/y |  |  | 146 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5370 | l-erytroblastit | u/100le | u/100le | 102 | 38 | 28% | name+unit | 0 |  |  |  |  |  |  | Leukocyte |  | Nucleated erythrocytes/100 leukocytes in Blood |
+| 5371 | l-erytroblastit | u/100leuk | u/100leuk | 199 | 64 | 55% | name+unit+values | 0 | [1, 1, 1, 1, 1, 2, 3, 3, 5] |  |  |  |  |  | Leukocyte |  | Nucleated erythrocytes/100 leukocytes in Blood |
+| 5372 | p-antitrombiiniiii | % | % | 315 | 251 | 95% | name+unit+values | 0 | [74, 88, 97, 103, 106, 110, 115, 120, 127] |  | N[71];A[79] |  |  |  | Plasma |  | Antithrombin [Units/volume] in Platelet poor plasma |
+| 5373 | p-at3 | % | % | 35169 | 12575 | 98% | name+unit+values | 0.01 | [55, 68, 78, 86, 92, 98, 104, 111, 121] | AF[85,125] AM[85,125] MF[85,125] MM[85,125] | N[9358];A[7803];L[6548];H[1392] |  | P -Antitrombiini III |  | Plasma |  | Antithrombin [Units/volume] in Platelet poor plasma |
+| 5374 | p-at3 |  |  | 770 | 661 | 2% | name+values | 51.69 | [78, 89, 93, 98, 102, 107, 110, 115, 120] | AF[87,111] AM[87,111] | N[56];A[167];L[41];H[33] | ABOVE 3%, BELOW 3% | P -Antitrombiini III |  | Plasma |  | Antithrombin [Units/volume] in Platelet poor plasma |
+| 5375 | p-fii | % | % | 888 | 794 | 47% | name+unit+values | 0.34 | [62, 77, 83, 88, 93, 98, 102, 107, 113] | AF[80,110] AM[80,110] | N[117];A[235];L[35] |  | P -Protrombiini |  | Plasma |  | Coagulation factor II activity actual/normal in Platelet poor plasma |
+| 5376 | p-fii |  |  | 1014 | 945 | 53% | name+values | 88.46 | [77, 84, 88, 91, 93, 97, 101, 106, 112] | AF[80,110] AM[80,110] | N[232];A[28] |  | P -Protrombiini |  | Plasma |  | Coagulation factor II activity actual/normal in Platelet poor plasma |
+| 5377 | p-ohbutyr | mmol/l | mmol/l | 1116 | 413 | 74% | name+unit+values | 2.78 | [0.13, 0.2, 0.33, 0.5, 0.79, 1.15, 1.81, 2.6, 3.8] | AF[0,0.3] AM[0,0.3] | N[50];A[537];H[248];HH[21] |  | P -Beeta-hydroksibutyraatti |  | Plasma |  | 3-Hydroxybutyrate [Moles/volume] in Serum or Plasma |
+| 5378 | p-ohbutyr |  |  | 384 | 256 | 26% | name | 94.79 |  | AF[0,0.3] AM[0,0.3] | N[103];A[11] | BELOW 87% | P -Beeta-hydroksibutyraatti |  | Plasma |  | 3-Hydroxybutyrate [Moles/volume] in Serum or Plasma |
+| 5379 | p-trombai | s | s | 32404 | 13827 | 90% | name+unit+values | 0.01 | [17, 18, 19, 20, 21, 22, 23, 25, 28] | AF[17,25] AM[17,25] MF[17,25] MM[17,25] | N[12128];A[4232];L[471];H[3651] |  | P -Trombiiniaika |  | Plasma |  | Thrombin time in Platelet poor plasma |
+| 5380 | p-trombai |  |  | 3542 | 2175 | 10% | name+values | 94.44 | [16, 17, 18, 18, 19, 20, 21, 21, 24] | AF[17,25] AM[17,25] MF[17,25] MM[17,25] | N[250];A[747];L[20];H[686] | ABOVE 40%, BELOW 1% | P -Trombiiniaika |  | Plasma |  | Thrombin time in Platelet poor plasma |
+| 5381 | p-trombiiniaika | s | s | 166 | 136 | 90% | name+unit+values | 0 | [16, 17, 17, 17, 18, 18, 18, 19, 22] | AF[16,19] AM[16,19] | N[20];A[33] |  |  |  | Plasma |  | Thrombin time in Platelet poor plasma |
+| 5382 | p-troponiinii,herkkä | ng/l | ng/l | 455 | 304 | 100% | name+unit+values | 0 | [1, 2, 3, 4, 6, 8, 12, 22, 48] |  | A[88] |  |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 5383 | p.-trombai | s | s | 5497 | 4867 | 95% | name+unit+values | 0 | [17, 18, 19, 19, 20, 20, 21, 22, 23] | AF[17,25] AM[17,25] MF[17,25] MM[17,25] | N[1893];A[472];L[136];H[175] |  |  |  |  |  | Thrombin time in Platelet poor plasma |
+| 5384 | p.-trombai |  |  | 302 | 284 | 5% | name+values | 34.44 | [16, 17, 17, 18, 18, 19, 20, 20, 21] | AF[17,25] AM[17,25] | N[16];A[30];L[27];H[19] | ABOVE 10% |  |  |  |  | Thrombin time in Platelet poor plasma |
+| 5385 | s-17hprog | nmol/l | nmol/l | 681 | 344 | 92% | name+unit+values | 0 | [0.6, 1, 1.4, 1.9, 2.6, 3.8, 5.4, 13.3, 81] |  | N[87];A[148];H[71] |  | S -Hydroksiprogesteroni (17-) |  | Serum |  | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma |
+| 5386 | s-5-ht | nmol/l | nmol/l | 231 | 172 | 87% | name+unit+values | 0 | [98, 210, 392, 489, 647, 823, 919, 1107, 1583] | AF[227,1135] AM[230,1135] | N[68];A[99];L[14];H[10] |  | S -Hydroksitryptamiini (5-) |  | Serum |  | Serotonin [Moles/volume] in Serum or Plasma |
+| 5387 | s-5hiaa | nmol/l | nmol/l | 11195 | 3181 | 99% | name+unit+values | 0.06 | [45, 54, 62, 72, 83, 99, 127, 204, 554] | AF[0,123] AM[0,123] | N[2085];A[2559];H[915] |  | S-Hydroksi-indolyyliasetaatti (5-) |  | Serum |  | 5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma |
+| 5388 | s-5hiaa |  |  | 154 | 119 | 1% | name | 81.17 |  | AF[,123] AM[,123] | N[14];A[35] | BELOW 19% | S-Hydroksi-indolyyliasetaatti (5-) |  | Serum |  | 5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma |
+| 5389 | s-9-hydroksirisperidoni | nmol/l | nmol/l | 119 | 80 | 100% | name+unit+values | 0 | [24, 31, 44.5, 56, 63, 68, 82, 98, 118] |  | N[20] |  |  |  | Serum |  | 9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma |
+| 5390 | s-crp,herkkä | mg/l | mg/l | 12275 | 9217 | 71% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.95, 1.2, 1.6, 2.2, 3.1, 5.6] | AF[0,3] AM[0,5] MF[,5] | N[10151] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 5391 | s-crp,herkkä |  |  | 4899 | 4050 | 29% | name | 100 |  | AF[,5] | N[837] | ABOVE <1%, BELOW 83% |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 5392 | s-dhea | nmol/l | nmol/l | 437 | 314 | 86% | name+unit+values | 0 | [2.7, 4, 5.4, 7.6, 10.4, 13.9, 18.3, 23.6, 35.6] | AF[9,29.5] | N[87];A[81];L[41];H[32] |  | S -Dehydroepiandrosteroni |  | Serum |  | Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma |
+| 5393 | s-dheas | umol/l | umol/l | 4087 | 3163 | 92% | name+unit+values | 0.02 | [1.1, 1.9, 2.8, 3.7, 4.5, 5.4, 6.6, 7.9, 10] | AF[1.7,9.2] AM[3.5,11.6] | N[1066];A[385];L[125];H[125] |  | S -Dehydroepiandrosteroni, sulfaatti |  | Serum |  | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma |
+| 5394 | s-dheas |  |  | 371 | 286 | 8% | name+values | 57.95 | [1.3, 2, 3, 3.9, 5, 5.7, 7, 7.8, 9.5] | AF[1.7,11] | N[23];A[97];L[27] | BELOW 38% | S -Dehydroepiandrosteroni, sulfaatti |  | Serum |  | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma |
+| 5395 | s-epo | iu/l | iu/l | 2562 | 2029 | 26% | name+unit+values | 0.43 | [4.9, 6.9, 8.8, 10.7, 13, 15.4, 19.6, 28.8, 50.1] | AF[4.3,29] AM[4.3,29] | N[356];A[662];L[24];H[24] |  | S -Erytropoietiini |  | Serum |  | Erythropoietin [Units/volume] in Serum or Plasma |
+| 5396 | s-epo | u/l | u/l | 6837 | 5459 | 70% | name+unit+values | 0 | [4.4, 6.4, 8, 9.8, 11.8, 14.3, 18.3, 27.3, 55.9] | AF[5.4,21.8] AM[5.4,21.8] | N[1292];A[1398];L[427];H[604] |  | S -Erytropoietiini |  | Serum |  | Erythropoietin [Units/volume] in Serum or Plasma |
+| 5397 | s-epo |  |  | 271 | 250 | 3% | name | 100 |  | AF[5.4,21.8] AM[4.3,29] | A[145];L[58] | ABOVE 8%, BELOW 61% | S -Erytropoietiini |  | Serum |  | Erythropoietin [Units/volume] in Serum or Plasma |
+| 5398 | s-erytropoietiini | iu/l | iu/l | 168 | 153 | 28% | name+unit+values | 0 | [3.1, 5.4, 6.8, 8.1, 9.4, 11, 12.6, 16.6, 30] |  | N[30];A[26];L[10] |  |  |  | Serum |  | Erythropoietin [Units/volume] in Serum or Plasma |
+| 5399 | s-erytropoietiini | u/l | u/l | 408 | 388 | 69% | name+unit+values | 0.25 | [3.8, 5.6, 6.8, 8.2, 9.3, 11.2, 12.6, 15.4, 23.3] | AF[5.4,21.8] AM[5.4,21.8] | N[69];A[96];L[9];H[6] |  |  |  | Serum |  | Erythropoietin [Units/volume] in Serum or Plasma |
+| 5400 | s-hydroksi-indolyyliasetaatti(5-) | nmol/l | nmol/l | 102 | 45 | 100% | name+unit | 0 |  |  | A[23] |  |  |  | Serum |  | 5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma |
+| 5401 | s-ohkloro | umol/l | umol/l | 136 | 83 | 91% | name+unit+values | 0 | [0.32, 0.4, 0.53, 0.64, 0.79, 0.89, 1.01, 1.21, 1.42] |  | N[30];A[13] |  | S -Hydroksiklorokiini |  | Serum |  | Hydroxychloroquine [Moles/volume] in Serum or Plasma |
+| 5402 | s-risper | nmol/l | nmol/l | 436 | 281 | 34% | name+unit+values | 3.67 | [2.9, 4.1, 5.9, 8, 11, 14.6, 22.2, 36, 68.3] |  | N[78] |  | S -Risperidoni |  | Serum |  | Risperidone [Moles/volume] in Serum or Plasma |
+| 5403 | s-risper |  |  | 841 | 362 | 65% | name+values | 84.9 | [3.9, 5.4, 7.6, 10.2, 11.7, 16.3, 20.5, 30.7, 56.1] |  | N[83] | BELOW 50% | S -Risperidoni |  | Serum |  | Risperidone [Moles/volume] in Serum or Plasma |
+| 5404 | trombiiniaika,hus | s | s | 149 | 141 | 100% | name+unit+values | 0 | [16, 17, 17, 17, 17, 18, 18, 18, 19] | AF[16,19] AM[16,19] | N[33];A[14] |  |  |  |  |  | Thrombin time in Platelet poor plasma |
+| 5405 | ts-kromhem |  |  | 895 | 734 | 100% | name | 100 |  |  | N[17] |  | Ts-Kromosomitutkimus, hematologinen |  | Tissue |  | Chromosome analysis [Interpretation] in Tissue |
+| 5406 | u-co | nmol/l | nmol/l | 205 | 79 | 66% | name+unit+values | 2.44 | [4, 6, 9, 16, 24, 37, 57, 91, 164] | AM[,25] | N[21];H[58] |  | U -Koboltti |  | Urine |  | Cobalt [Moles/volume] in Urine |
+| 5407 | u-proj.nä |  |  | 121 | 24 | 100% | name | 100 |  |  | N[34] |  |  |  | Urine |  |  |
 

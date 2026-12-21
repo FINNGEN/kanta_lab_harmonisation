@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 6662,
+      "loinc_name_guess": "Alternaria alternata IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6663,
+      "loinc_name_guess": "Amoxicillin IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6664,
+      "loinc_name_guess": "Ampicillin IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6665,
+      "loinc_name_guess": "Yellow jacket IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6666,
+      "loinc_name_guess": "Yellow jacket IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6667,
+      "loinc_name_guess": "Aspergillus fumigatus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6668,
+      "loinc_name_guess": "Aspergillus fumigatus IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6669,
+      "loinc_name_guess": "Fusarium moniliforme IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6670,
+      "loinc_name_guess": "Penicillin G IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6671,
+      "loinc_name_guess": "Penicillin G IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6672,
+      "loinc_name_guess": "Latex IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6673,
+      "loinc_name_guess": "Latex IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6674,
+      "loinc_name_guess": "Honey bee IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6675,
+      "loinc_name_guess": "Muscle specific tyrosine kinase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6676,
+      "loinc_name_guess": "Soybean nGly m 5 IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6677,
+      "loinc_name_guess": "Soybean nGly m 5 IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6678,
+      "loinc_name_guess": "Soybean nGly m 6 IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6679,
+      "loinc_name_guess": "Soybean nGly m 6 IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6680,
+      "loinc_name_guess": "Casein IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6681,
+      "loinc_name_guess": "Casein IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6682,
+      "loinc_name_guess": "Penicillium sp IgG Ab [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 6683,
+      "loinc_name_guess": "Penicillin V IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6684,
+      "loinc_name_guess": "Penicillin V IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6685,
+      "loinc_name_guess": "Penicillin V IgE Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "Group 147 consists mostly of serum allergen-specific IgE assays (plus one IgG mold assay `s-pensppg` in `mg/l` and one autoantibody `s-muskab`). A recurring data pattern here is that the same `TEST_NAME` appears twice: once with `u/ml` and numeric values, and once without a unit where `pos_neg_p` shows high `BELOW` percentages (39%-93%) from censored `<0.35` or `<0.1` results reported without units. Two notable ambiguities: (1) `s-muskab` (`S -Lihasspesifinen tyrosiinikinaasi, vasta-aineet`) has `BELOW 96%` and no unit or reference range, making it impossible to distinguish `[Moles/volume]` (common in Finnish RIA assays using `nmol/l`) from `[Units/volume]` (ELISA); (2) allergen component naming in LOINC varies between native/recombinant prefixes (`nGly m 5` vs `Gly m 5`, `Casein` vs `Bos d 8`, `Yellow jacket` vs `Yellow jacket venom` for `i3`)."
+}

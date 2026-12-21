@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,61 +142,254 @@ Here is group 72.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3023939 | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 622,390 |
-| 3027450 | Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 656,440 |
-| 3046870 | Tissue transglutaminase IgG Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U] | 1.000 | 388,190 |
-| 3019050 | Tissue transglutaminase IgA Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 1.000 | 942,420 |
-| 3041423 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.981 | 20,970 |
-| 3043359 | Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.975 | 264,390 |
-| 3041067 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.975 | 24,930 |
-| 3030352 | Sjogrens syndrome-B extractable nuclear IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.974 | 64,320 |
-| 3045440 | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.973 | 267,710 |
-| 3043998 | Sjogrens syndrome-A extractable nuclear IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.970 | 83,370 |
-| 1091134 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.965 | 0 |
-| 3046538 | Tissue transglutaminase IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [arb'U]/L | 0.963 | 125,340 |
-| 40759657 | Tissue transglutaminase IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [arb'U] | 0.961 | 31,580 |
-| 3022252 | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.959 | 0 |
-| 3003565 | Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.957 | 2,070 |
-| 3028313 | Sjogrens syndrome-A extractable nuclear Ab+Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.956 | 23,270 |
-| 3036688 | Tissue transglutaminase IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.955 | 20,170 |
-| 3045701 | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum by Immunoblot | LOINC | TRUE | 10*3.[arb'U]/L | 0.953 | 0 |
-| 3047144 | Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum by Immunoblot | LOINC | TRUE | 10*3.[arb'U]/L | 0.953 | 0 |
-| 3017980 | Sjogrens syndrome-B extractable nuclear IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.951 | 35,740 |
-| 40759669 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 9,460 |
-| 647325 | Tissue transglutaminase IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.947 | 0 |
-| 1469883 | Sjogrens syndrome-A extractable nuclear 60kD IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.943 | 0 |
-| 42868729 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.940 | 11,370 |
-| 1988945 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | 10*3.[arb'U]/L | 0.935 | 1,400 |
-| 647093 | Tissue transglutaminase IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.904 | 0 |
-| 646194 | Tissue transglutaminase IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.902 | 0 |
-| 3037820 | Gliadin IgA Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.867 | 78,960 |
-| 3033171 | Tissue transglutaminase IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.866 | 51,640 |
-| 3036637 | Gluten IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.859 | 1,270 |
-| 3041414 | Tissue transglutaminase Ab [Presence] in Serum | LOINC | TRUE |  | 0.858 | 9,020 |
-| 3003966 | Gliadin IgG Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.858 | 72,770 |
-| 40758059 | Tissue transglutaminase Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.842 | 0 |
+| 1091049 | Amphetamine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 0 |
+| 3014814 | Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 252,300 |
+| 3012920 | Ethanol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 8,811,250 |
+| 3020191 | Ethanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 167,900 |
+| 3008402 | Methanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3029080 | Hemoglobin [Entitic mass] in Reticulocytes | LOINC | TRUE | pg | 1.000 | 265,960 |
+| 40763480 | Human metapneumovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 7,830 |
+| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 8,706,620 |
+| 3009340 | Metanephrine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 11,300 |
+| 3035055 | Methadone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 59,900 |
+| 3036180 | Methadone [Presence] in Urine | LOINC | TRUE |  | 1.000 | 9,729,720 |
+| 3011069 | Methylphenidate [Presence] in Urine | LOINC | TRUE |  | 1.000 | 9,700 |
+| 3034147 | Methylphenidate [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 1.000 | 388,170 |
+| 3012602 | Metanephrines [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.979 | 13,150 |
+| 3027944 | Amphetamines [Presence] in Urine | LOINC | TRUE |  | 0.963 | 9,018,420 |
+| 3044583 | Methadone.R [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.953 | 0 |
+| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.947 | 1,470 |
+| 3032155 | Metanephrine Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.947 | 4,520 |
+| 3014230 | Methadone [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.946 | 0 |
+| 40763814 | Methylphenidate [Presence] in Specimen | LOINC | TRUE |  | 0.940 | 1,790 |
+| 3051382 | Methadone+Metabolite [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.937 | 9,520 |
+| 3015200 | Metanephrine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.936 | 58,940 |
+| 3000666 | Metamyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.935 | 2,192,280 |
+| 3039848 | Human metapneumovirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.934 | 5,330 |
+| 3026179 | Normetanephrine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.928 | 14,960 |
+| 3010884 | Ethanol [Mass/volume] in Serum or Plasma by Gas chromatography | LOINC | TRUE | mg/L | 0.924 | 154,780 |
+| 3018173 | Methanol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.924 | 15,100 |
+| 3015737 | Metanephrines [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.923 | 40,600 |
+| 3015116 | Methadone [Presence] in Specimen | LOINC | TRUE |  | 0.922 | 253,490 |
+| 649415 | Methadone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.921 | 0 |
+| 3039550 | Methamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.921 | 26,740 |
+| 3044327 | Metanephrine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.919 | 0 |
+| 3034169 | Methylphenidate [Mass/volume] in Urine by Confirmatory method | LOINC | TRUE | mg/L | 0.917 | 68,060 |
+| 3044552 | Amphetamine+Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.917 | 634,720 |
+| 4076931 | Amphetamine in urine | SNOMED | TRUE |  | 0.915 | 0 |
+| 645949 | Ethanol [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.914 | 0 |
+| 42869451 | Hemoglobin [Entitic mass] in Reticulocytes by Automated count | LOINC | TRUE | pg | 0.911 | 182,920 |
+| 3052633 | Methadone.R [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.911 | 0 |
+| 3024604 | Methylphenidate [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 0 |
+| 3023022 | Amphetaminil [Presence] in Urine | LOINC | TRUE |  | 0.909 | 0 |
+| 37021263 | Human metapneumovirus Ag [Presence] in Upper respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.908 | 0 |
+| 3033843 | Methylphenidate [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.907 | 0 |
+| 3000144 | Amphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.904 | 3,980,010 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.904 | 0 |
+| 36768123 | Metamyelocytes | Cancer Modifier | TRUE |  | 0.904 | 0 |
+| 3011402 | Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.904 | 246,110 |
+| 3014028 | Methamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.903 | 155,360 |
+| 3021531 | Metanephrines [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.903 | 0 |
+| 3037013 | Methadone [Mass/volume] in Serum or Plasma by Screen method | LOINC | TRUE | ug/L | 0.903 | 15,440 |
+| 3045129 | Metamyelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.901 | 227,620 |
+| 37021514 | Human metapneumovirus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.898 | 0 |
+| 3003017 | Amphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.897 | 159,220 |
+| 3042027 | Normetanephrine Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.896 | 21,900 |
+| 3007771 | Amphetamines [Presence] in Specimen | LOINC | TRUE |  | 0.895 | 51,190 |
+| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.894 | 0 |
+| 3013830 | Methadone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.892 | 770,660 |
+| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.892 | 7,261,480 |
+| 21493230 | Methadone [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.892 | 0 |
+| 3011419 | Ethanolamine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.889 | 30,200 |
+| 648306 | Methamphetamine [Measurement] in Urine | LOINC | FALSE |  | 0.888 | 0 |
+| 4306418 | Metamyelocytes present | SNOMED | TRUE |  | 0.888 | 0 |
+| 3028707 | Methadone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.887 | 6,580,830 |
+| 648501 | Amphetamine [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
+| 648586 | Methylphenidate [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
+| 3052796 | Metanephrine Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.885 | 80,110 |
+| 3053018 | Methadone [Mass/volume] in Specimen | LOINC | TRUE | ug/L | 0.884 | 10,190 |
+| 3034832 | Methadone [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.884 | 114,070 |
+| 3008524 | Methamphetamine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.884 | 5,360 |
+| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.883 | 0 |
+| 3015953 | Ethanolamine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.883 | 21,600 |
+| 3025767 | Methamphetamine [Presence] in Urine by SAMHSA confirm method | LOINC | TRUE |  | 0.882 | 0 |
+| 3039014 | Metamyelocytes [Presence] in Blood | LOINC | TRUE |  | 0.880 | 2,796,900 |
+| 3026400 | Ethanol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.879 | 50,870 |
+| 36203839 | Methicillin resistance mecA+mecC genes [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.879 | 0 |
+| 37168954 | Ethanol mass concentration in serum | SNOMED | TRUE |  | 0.877 | 0 |
+| 646946 | Methanol [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.877 | 0 |
+| 36305650 | Human metapneumovirus Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.877 | 0 |
+| 648045 | Methadone [Measurement] in Urine | LOINC | FALSE |  | 0.876 | 0 |
+| 3027641 | Methadone [Presence] in Stool | LOINC | TRUE |  | 0.876 | 0 |
+| 3042194 | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.875 | 330,480 |
+| 3001626 | Ethanol [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.875 | 19,090 |
+| 3011454 | Metamyelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.873 | 12,060 |
+| 40770421 | Human metapneumovirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.872 | 0 |
+| 3008938 | Methanol [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.871 | 23,120 |
+| 3021440 | Promyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.870 | 7,261,480 |
+| 3046816 | Methadone [Presence] in Meconium | LOINC | TRUE |  | 0.865 | 8,470 |
+| 3009337 | Methadone [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.864 | 8,431,750 |
+| 44788839 | Urine methadone positive | SNOMED | TRUE |  | 0.861 | 0 |
+| 44787071 | Metamyelocytes.neutrophilic/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.860 | 0 |
+| 3034662 | Methadone+Metabolite [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.860 | 7,670 |
+| 648732 | Reticulocyte - RBC Hemoglobin [Entitic mass difference] in Blood | LOINC | FALSE |  | 0.859 | 0 |
+| 3018965 | Methylphenidate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.859 | 37,690 |
+| 37174446 | Metamyelocyte count in blood | SNOMED | TRUE |  | 0.859 | 0 |
+| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.859 | 0 |
+| 1450282 | Methadone in urine qualitative result | SNOMED | TRUE |  | 0.858 | 0 |
+| 647029 | Human metapneumovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.857 | 0 |
+| 40770422 | Human metapneumovirus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.856 | 0 |
+| 3008781 | MethylePHEDrine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.856 | 0 |
+| 1091752 | Human metapneumovirus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.855 | 0 |
+| 37165157 | Methadone mass concentration in urine | SNOMED | TRUE |  | 0.855 | 0 |
+| 4154346 | Methadone measurement, urine | SNOMED | TRUE |  | 0.850 | 102,450 |
+| 40763846 | Methylphenidate [Presence] in Gastric fluid | LOINC | TRUE |  | 0.850 | 0 |
+| 43533918 | Hemoglobin [Entitic substance] in Reticulocytes by Automated count | LOINC | TRUE | fmol | 0.849 | 81,850 |
+| 3001888 | Ethyl acetate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.848 | 0 |
+| 3008285 | Methyprylon [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.848 | 0 |
+| 3009788 | Metamyelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.847 | 0 |
+| 3016106 | Ethanol [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 26,390 |
+| 3017085 | Methionine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.845 | 30,640 |
+| 4192887 | Urine methadone screen | SNOMED | TRUE |  | 0.844 | 0 |
+| 37168981 | Ethanol mass concentration in plasma | SNOMED | TRUE |  | 0.843 | 0 |
+| 40770436 | Mephedrone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.843 | 51,670 |
+| 3017633 | Methanol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.842 | 8,430 |
+| 3016147 | Phenmetrazine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.842 | 323,990 |
+| 4077505 | Myelocytes in blood | SNOMED | TRUE |  | 0.841 | 0 |
+| 3015616 | Isopropanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.840 | 0 |
+| 44816751 | Ethanol [Mass/volume] in Blood Estimated from serum or plasma level | LOINC | TRUE | mg/L | 0.840 | 10,740 |
+| 3029348 | Methyl ethyl ketone [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.839 | 0 |
+| 3024394 | Myelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.838 | 754,790 |
+| 3661627 | Serum metabolic panel | SNOMED | TRUE |  | 0.837 | 0 |
+| 42868507 | Staphylococcus haemolyticus DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.836 | 0 |
+| 44810724 | Urine methadone metabolites positive | SNOMED | TRUE |  | 0.833 | 0 |
+| 1091727 | Methylphenidate [Mass/volume] in Urine by LC/MS/MS | LOINC | TRUE | mg/L | 0.833 | 0 |
+| 3040834 | Methadone [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.830 | 81,090 |
+| 3023886 | Methylphenidate [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.829 | 0 |
+| 37020591 | Staphylococcus aureus DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.826 | 1,280 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.826 | 0 |
+| 3024507 | Metamyelocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.823 | 3,715,250 |
+| 43534061 | Staphylococcus aureus methicillin resistance SCCmec [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.823 | 51,210 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
+| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.822 | 0 |
+| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.820 | 3,770 |
+| 42868505 | Staphylococcus sp.coagulase negative DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.816 | 0 |
+| 46235542 | Methicillin susceptible Staphylococcus aureus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.814 | 63,560 |
+| 36203568 | Staphylococcus aureus DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.813 | 8,740 |
+| 4016392 | Metamyelocyte count, blood | SNOMED | TRUE |  | 0.812 | 0 |
+| 42868504 | Streptococcus sp DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.811 | 17,280 |
+| 37021439 | Staphylococcus sp DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.809 | 2,910 |
+| 43534066 | MRSA SCCmec and mecA genes panel - Nose by NAA with probe detection | LOINC | TRUE |  | 0.809 | 2,840 |
+| 40484615 | Measurement of blood gases in arterial cord blood | SNOMED | TRUE |  | 0.807 | 34,410 |
+| 46234968 | Reticulocyte cellular hemoglobin distribution width [Entitic mass] in Blood by calculation | LOINC | TRUE | pg | 0.804 | 65,900 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.779 | 1,655,540 |
+| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.776 | 0 |
+| 3041230 | Basic metabolic panel - Blood | LOINC | TRUE |  | 0.772 | 938,260 |
+| 40766250 | Carboxyhemoglobin/Hemoglobin.total in Arterial cord blood | LOINC | TRUE | % | 0.772 | 0 |
+| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.767 | 207,270 |
+| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.760 | 7,160 |
+| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.760 | 0 |
+| 44806427 | Umbilical cord blood gas | SNOMED | TRUE |  | 0.755 | 0 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.754 | 0 |
+| 40757364 | Metabolic panel.small animal - Serum or Plasma | LOINC | TRUE |  | 0.751 | 0 |
+| 42868693 | Basic metabolic 2008 panel with ionized calcium - Serum or Plasma | LOINC | TRUE |  | 0.748 | 0 |
+| 3041849 | Gas panel - Venous cord blood | LOINC | TRUE |  | 0.748 | 4,140 |
+| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.747 | 0 |
+| 46235811 | Reticulocyte corpuscular hemoglobin concentration mean [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.747 | 2,797,090 |
+| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.746 | 37,530 |
+| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.743 | 48,240 |
+| 3027901 | Hemoglobin [Mass/volume] in Arterial cord blood | LOINC | TRUE | g/L | 0.743 | 0 |
+| 648264 | Glucose [Measurement] in Arterial blood | LOINC | FALSE |  | 0.741 | 0 |
+| 648698 | Glucose [Measurement] in Venous blood | LOINC | FALSE |  | 0.739 | 0 |
+| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.737 | 554,540 |
+| 3022035 | Basic metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.730 | 4,632,130 |
+| 1260092 | Basic metabolic with hemoglobin and hematocrit panel - Blood | LOINC | TRUE |  | 0.729 | 0 |
+| 40766251 | Carboxyhemoglobin/Hemoglobin.total in Venous cord blood | LOINC | TRUE | % | 0.727 | 0 |
+| 37398528 | Reticulocyte haemoglobin content | SNOMED | TRUE |  | 0.726 | 0 |
+| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.726 | 5,934,010 |
+| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.724 | 0 |
+| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.724 | 0 |
+| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.720 | 0 |
+| 3003338 | MCHC [Entitic Mass/volume] in Red Blood Cells | LOINC | TRUE | g/L | 0.719 | 412,003,450 |
+| 40757363 | Metabolic panel.large animal - Serum or Plasma | LOINC | TRUE |  | 0.717 | 0 |
+| 3006343 | Basic metabolic 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.716 | 20,170 |
+| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.715 | 2,080,280 |
+| 3051314 | MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood | LOINC | TRUE | g/L | 0.714 | 1,350 |
+| 3026023 | Comprehensive metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.713 | 2,101,220 |
+| 3051365 | Ferritin [Entitic mass] in Red Blood Cells | LOINC | TRUE | 1 | 0.713 | 0 |
+| 46235809 | Reticulocyte hemoglobin distribution width [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.711 | 0 |
+| 36304718 | Metabolic panel.dialysis patient - Serum or Plasma | LOINC | TRUE |  | 0.705 | 0 |
+| 3661905 | Comprehensive metabolic panel | SNOMED | TRUE |  | 0.703 | 204,470,460 |
+| 3041041 | Hemoglobin [Mass/volume] in Cord blood | LOINC | TRUE | g/L | 0.698 | 2,080 |
+| 4120298 | Capillary blood glucose measurement | SNOMED | TRUE |  | 0.694 | 2,073,500 |
+| 3027945 | Reticulocytes/Erythrocytes in Blood | LOINC | TRUE | % | 0.691 | 3,837,440 |
+| 3034072 | Total metabolism [Mass] 24 hour | LOINC | TRUE |  | 0.588 | 0 |
+| 21493634 | Activity metabolic rate/Standard resting metabolic rate [Relative Energy/Time] adjusted for age+sex+race+BMI 1 minute mean Estimated | LOINC | TRUE |  | 0.586 | 0 |
+| 21493637 | Estimated metabolic rate/Predicted RMR [Relative energy/Time] | LOINC | TRUE |  | 0.586 | 0 |
+| 21493625 | Estimated activity metabolic rate/Standard RMR [Relative energy/Time] | LOINC | TRUE |  | 0.577 | 0 |
+| 21493628 | Measured Activity metabolic rate/Measured RMR [Relative energy/Time] | LOINC | TRUE |  | 0.573 | 0 |
+| 21493629 | Estimated Activity metabolic rate/Measured RMR [Relative energy/Time] | LOINC | TRUE |  | 0.572 | 0 |
+| 21493639 | Measured Activity metabolic rate/Predicted RMR [Relative energy/Time] | LOINC | TRUE |  | 0.568 | 0 |
+| 21493624 | Measured activity metabolic rate/Standard RMR [Relative energy/Time] | LOINC | TRUE |  | 0.566 | 0 |
+| 21493633 | Measured Activity metabolic rate/Population RMR [Relative energy/Time] | LOINC | TRUE |  | 0.559 | 0 |
+| 21493638 | Reported Activity metabolic rate/Predicted RMR [Relative energy/Time] | LOINC | TRUE |  | 0.559 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3391 | kudostransglutaminaasi,iga-vasta-aineet | u/ml | u/ml | 847 | 763 | 95% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.6] |  | A[21] |  |  |  |  |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3392 | kudostransglutaminaasi,igavasta-aineet,seerumista |  |  | 692 | 661 | 76% | name | 100 |  |  |  |  |  |  |  |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3393 | s-kudostransglutaminaasi,iga-vasta-aineetosatutk. |  |  | 552 | 524 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3394 | s-kudostransglutaminaasi,igavasta-aineet | u/ml | u/ml | 3036 | 2851 | 37% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.6, 0.8, 1, 1.5] | AF[0,7] AM[0,7] MM[0,7] | N[412];A[122];H[13] |  |  |  | Serum |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3395 | s-kudostransglutaminaasi,igavasta-aineet |  |  | 5242 | 4982 | 63% | name | 99.81 |  | AF[,7] AM[,7] MF[,7] MM[,7] | N[1035];A[28] | ABOVE <1%, BELOW 90% |  |  | Serum |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3396 | s-kudostransglutaminaasi,iggvasta-aineet |  |  | 3382 | 3238 | 100% | name | 100 |  | AF[,7] AM[,7] | N[40] | BELOW 4% |  |  | Serum |  | Tissue transglutaminase IgG Ab [Units/volume] in Serum |
-| 3397 | s-sjögreninsyndroma,a(ro)-vasta-aineet |  |  | 588 | 525 | 95% | name | 100 |  |  | N[66];A[24] | ABOVE 2%, BELOW 21% |  |  | Serum |  | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum |
-| 3398 | s-sjögreninsyndroma,a(ro52)-vasta-aineet |  |  | 1404 | 1278 | 94% | name | 100 |  |  | N[508];A[44] | ABOVE 3%, BELOW 16% |  |  | Serum |  | Sjogrens syndrome-A 52kD extractable nuclear Ab [Units/volume] in Serum |
-| 3399 | s-sjögreninsyndroma,a(ro60)-vasta-aineet |  |  | 1411 | 1282 | 97% | name | 100 |  |  | N[531];A[49] | ABOVE 3%, BELOW 18% |  |  | Serum |  | Sjogrens syndrome-A 60kD extractable nuclear Ab [Units/volume] in Serum |
-| 3400 | s-sjögreninsyndroma,b(la)-vasta-aineet |  |  | 644 | 573 | 97% | name | 100 |  |  | N[100] | BELOW 22% |  |  | Serum |  | Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum |
-| 3401 | s-ssaab | u/ml | u/ml | 1501 | 988 | 11% | name+unit+values | 0 | [0.6, 3, 11, 17, 27, 43, 65, 99, 149] | AF[,7] AM[,7] | N[28];A[797];H[349] |  | S -Sjögrenin syndroma, A (Ro)-vasta-aineet |  | Serum |  | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum |
-| 3402 | s-ssaab |  |  | 12329 | 10216 | 89% | name+values | 97.43 | [0.4, 0.6, 0.9, 1.6, 3.2, 6.9, 13, 35, 105] | AF[,7] AM[,7] MF[,7] MM[,7] | N[3308];A[975];H[283] | NEG <1%, ABOVE 10%, BELOW 44% | S -Sjögrenin syndroma, A (Ro)-vasta-aineet |  | Serum |  | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum |
-| 3403 | s-ssbab | u/ml | u/ml | 1203 | 786 | 6% | name+unit+values | 0 | [0.5, 1, 2, 5, 10, 19, 39, 80, 150] | AF[,7] AM[,7] | N[79];A[506];H[160] |  | S -Sjögrenin syndroma, B (La)-vasta-aineet |  | Serum |  | Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum |
-| 3404 | s-ssbab |  |  | 17824 | 14174 | 94% | name+values | 98.26 | [0.4, 0.6, 1, 1.1, 1.7, 2.5, 4.1, 10, 71] | AF[,7] AM[,7] MF[,7] MM[,7] | N[4225];A[287];H[36] | NEG <1%, ABOVE 2%, BELOW 47% | S -Sjögrenin syndroma, B (La)-vasta-aineet |  | Serum |  | Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum |
-| 3405 | s-transglutaminaasivasta-aineet |  |  | 813 | 792 | 98% | name | 100 |  | AF[,7] AM[,7] |  |  |  |  | Serum |  | Tissue transglutaminase Ab [Units/volume] in Serum |
-| 3406 | s-ttgaba | eliau/ml | eliau/ml | 2716 | 2583 | 2% | name+unit+values | 0 | [0.6, 0.6, 0.7, 0.7, 0.8, 0.9, 1.1, 1.3, 2.1] | AF[,7] AM[,7] | N[12];H[111] |  | S -Kudostransglutaminaasi, IgA-vasta-aineet |  | Serum |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3407 | s-ttgaba | u/ml | u/ml | 49126 | 37683 | 32% | name+unit+values | 0.02 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1, 1.9] | AF[0,7] AM[0,7] MF[0,7] MM[0,7] | N[13029];A[1734];H[917] |  | S -Kudostransglutaminaasi, IgA-vasta-aineet |  | Serum |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3408 | s-ttgaba |  |  | 101695 | 79020 | 66% | name | 100 |  | AF[,7] AM[,7] MF[,7] MM[,7] | N[31607];A[325];H[97] | ABOVE <1%, BELOW 96% | S -Kudostransglutaminaasi, IgA-vasta-aineet |  | Serum |  | Tissue transglutaminase IgA Ab [Units/volume] in Serum |
-| 3409 | s-ttgabg |  |  | 27615 | 24306 | 99% | name+values | 99.48 | [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.6, 3.8] | AF[0,7] AM[0,7] MF[0,10] MM[0,10] | N[10899];A[14] | BELOW 10% | S -Kudostransglutaminaasi, IgG-vasta-aineet |  | Serum |  | Tissue transglutaminase IgG Ab [Units/volume] in Serum |
+| 3206 | -metpnag |  |  | 370 | 356 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human metapneumovirus Ag [Presence] in Specimen |
+| 3207 | ab-hetiogl |  |  | 3335 | 1276 | 100% | name | 100 |  |  | N[15] |  |  |  | Arterial blood |  | Blood gas and Glucose panel - Arterial blood |
+| 3208 | ab-veka+el |  |  | 425 | 189 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and Electrolytes panel - Arterial blood |
+| 3209 | amfetam |  |  | 115 | 25 | 100% | name | 100 |  |  |  | POS 20%, NEG 58% |  |  |  |  | Amphetamine [Presence] in Urine |
+| 3210 | b-meca/cjamrej |  |  | 323 | 275 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Staphylococcus aureus mecA and mecC and mreJ genes [Presence] in Blood by NAA with probe detection |
+| 3211 | b-rethe | pg | pg | 3994 | 1501 | 95% | name+unit+values | 0 | [26, 29, 31, 32, 33, 34, 35, 36, 37] | AF[28,35] AM[28,35] | N[162];A[1401] |  |  |  | Blood |  | Reticulocyte hemoglobin [Entitic mass] in Blood |
+| 3212 | b-rethe |  |  | 228 | 176 | 5% | name+values | 35.96 | [24, 27, 28, 30, 32, 35, 36, 36, 38] | AF[28,35] AM[28,35] | N[16];A[106] |  |  |  | Blood |  | Reticulocyte hemoglobin [Entitic mass] in Blood |
+| 3213 | cb-heta+el |  |  | 277 | 131 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas and Electrolytes panel - Capillary blood |
+| 3214 | cb-hetaypk |  |  | 429 | 298 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas and Electrolytes panel - Capillary blood |
+| 3215 | cb-hetiong |  |  | 1030 | 398 | 100% | name | 100 |  |  | N[603] |  |  |  | Capillary blood |  | Blood gas and Ionized calcium and Glucose panel - Capillary blood |
+| 3216 | e-rethe | pg | pg | 12794 | 6012 | 98% | name+unit+values | 0.53 | [28, 30, 32, 33, 34, 35, 35, 36, 38] | AF[32,39] AM[32,39] MF[32,39] MM[32,39] | N[1091];A[2490];L[1202];H[118] |  |  |  | Erythrocyte |  | Hemoglobin [Entitic mass] in Reticulocytes |
+| 3217 | e-rethe |  |  | 275 | 199 | 2% | name | 90.55 |  | AF[32,39] AM[32,39] | A[29] |  |  |  | Erythrocyte |  | Hemoglobin [Entitic mass] in Reticulocytes |
+| 3218 | fs-metabol |  |  | 9480 | 6841 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Metabolic panel - Serum --fasting |
+| 3219 | l-meta | % | % | 6157 | 1882 | 86% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 2, 2.5, 4] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[127];A[2340];H[622] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3220 | l-meta |  |  | 962 | 498 | 14% | name+values | 51.46 | [0, 0, 0, 0, 1, 1, 2, 3, 5] |  | N[611];A[207] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3221 | l-meta-m | % | % | 2522 | 908 | 78% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 2, 2.5, 4] | AF[,0] AM[,0] MF[,0] | N[21];A[1350] |  |  |  | Leukocyte | Supine (lying down) | Metamyelocytes/100 leukocytes in Blood |
+| 3222 | l-meta-m |  |  | 716 | 326 | 22% | name+values | 48.74 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] MF[,0] | N[76];A[136] |  |  |  | Leukocyte | Supine (lying down) | Metamyelocytes/100 leukocytes in Blood |
+| 3223 | l-metam | % | % | 8994 | 2905 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 3] | AF[,0] AM[,0] MF[,0] | A[4311] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3224 | l-metamy | % | % | 153 | 81 | 75% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 1] |  |  |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3225 | l-metamye | % | % | 19420 | 5216 | 13% | name+unit+values | 1.54 | [0, 0, 0, 0, 0, 1, 1, 2, 3] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[180];A[6514];H[1401] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3226 | l-metamye |  |  | 135660 | 32538 | 87% | name+values | 99.64 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2187];A[26];H[87] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3227 | l-metamyel | % | % | 2522 | 753 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[,0] AM[,0] MF[,0] | A[678] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3228 | l-metmye | % | % | 992 | 411 | 7% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 2] | AF[0,0] AM[0,0] | A[285] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3229 | l-metmye |  |  | 13287 | 3085 | 93% | name | 100 |  | AF[0,0] AM[0,0] | N[142] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood |
+| 3230 | met |  |  | 251 | 65 | 100% | name | 100 |  |  |  |  |  |  |  |  | Metamyelocytes in Blood |
+| 3231 | meta | % | % | 1219 | 376 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  | A[309] |  |  |  |  |  | Metamyelocytes/100 leukocytes in Blood |
+| 3232 | metabolinenikä |  |  | 4000 | 3943 | 100% | name+values | 3.3 | [35, 40, 45, 50, 53, 57, 61, 64, 69] |  | N[1759];H[2215] | ABOVE <1%, BELOW 2% |  |  |  |  | Metabolic age [Time] |
+| 3233 | metadoni |  |  | 104 | 53 | 100% | name | 100 |  |  |  | NEG 73% |  |  |  |  | Methadone [Presence] in Urine |
+| 3234 | metam | % | % | 4666 | 1698 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 3] | AF[,0] AM[,0] MF[,0] | N[6];A[1728] |  |  |  |  |  | Metamyelocytes/100 leukocytes in Blood |
+| 3235 | p-etanoli | promille | promille | 213 | 158 | 49% | name+unit+values | 0 | [0.23, 0.91, 1.6, 2, 2.3, 2.7, 2.9, 3.4, 3.8] |  | A[37] |  |  |  | Plasma |  | Ethanol [Mass/volume] in Serum or Plasma |
+| 3236 | p-etanoli |  |  | 209 | 186 | 48% | name | 100 |  |  | A[17] | BELOW 78% |  |  | Plasma |  | Ethanol [Mass/volume] in Serum or Plasma |
+| 3237 | p-etoh | mmol/l | mmol/l | 1073 | 821 | 10% | name+unit+values | 25.82 | [18.8, 31, 39.7, 47.3, 52, 58.4, 65, 74.8, 88.7] |  | A[153] |  | P -Etanoli |  | Plasma |  | Ethanol [Moles/volume] in Serum or Plasma |
+| 3238 | p-etoh | promille | promille | 4635 | 2768 | 45% | name+unit+values | 0.45 | [0, 0, 0, 0.63, 1.57, 2.1, 2.6, 3, 3.7] |  | N[559];A[651];H[105] |  | P -Etanoli |  | Plasma |  | Ethanol [Mass/volume] in Serum or Plasma |
+| 3239 | p-etoh | promillea | promillea | 196 | 152 | 2% | name+unit+values | 0 | [1, 1.4, 1.8, 2.1, 2.4, 2.6, 3, 3.5, 4] |  |  |  | P -Etanoli |  | Plasma |  | Ethanol [Mass/volume] in Serum or Plasma |
+| 3240 | p-etoh |  |  | 4309 | 3508 | 42% | name | 99.61 |  | AM[,0.11] | N[477];A[97];H[97] | BELOW 87% | P -Etanoli |  | Plasma |  | Ethanol [Mass/volume] in Serum or Plasma |
+| 3241 | p-meoh | mmol/l | mmol/l | 332 | 256 | 49% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[20] |  | P -Metanoli |  | Plasma |  | Methanol [Moles/volume] in Serum or Plasma |
+| 3242 | p-meoh |  |  | 347 | 281 | 51% | name | 100 |  |  |  | BELOW 12% | P -Metanoli |  | Plasma |  | Methanol [Moles/volume] in Serum or Plasma |
+| 3243 | pt-meet2 |  |  | 144 | 142 | 100% | name | 100 |  |  | N[22];AA[72] |  |  |  | Patient |  |  |
+| 3244 | pt-meetin |  |  | 191 | 178 | 100% | name | 100 |  |  | N[29];A[83];AA[26] |  |  |  | Patient |  |  |
+| 3245 | s-etoh | promille | promille | 1634 | 1239 | 50% | name+unit+values | 0 | [0, 0, 0.1, 0.5, 1.3, 1.9, 2.3, 2.8, 3.6] |  | N[212] |  | S -Etanoli |  | Serum |  | Ethanol [Mass/volume] in Serum or Plasma |
+| 3246 | s-etoh |  |  | 1454 | 1208 | 45% | name+values | 50.89 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[113] | NEG 5%, BELOW 45% | S -Etanoli |  | Serum |  | Ethanol [Mass/volume] in Serum or Plasma |
+| 3247 | s-meoh |  |  | 690 | 534 | 93% | name | 100 |  |  | N[153] | NEG 21%, BELOW 77% | S -Metanoli |  | Serum |  | Methanol [Moles/volume] in Serum or Plasma |
+| 3248 | s-metad | mg/l | mg/l | 215 | 82 | 69% | name+unit+values | 0 | [0.13, 0.16, 0.18, 0.21, 0.25, 0.28, 0.32, 0.37, 0.46] |  | N[29] |  | S -Metadoni |  | Serum |  | Methadone [Mass/volume] in Serum or Plasma |
+| 3249 | s-metanef | nmol/l | nmol/l | 146 | 117 | 83% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3] | AF[,0.5] AM[,0.5] |  |  |  |  | Serum |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 3250 | u-menetel |  |  | 15742 | 4928 | 100% | name | 100 |  |  | N[894] |  |  |  | Urine |  |  |
+| 3251 | u-met |  |  | 143 | 10 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Methadone in Urine |
+| 3252 | u-metaf-o |  |  | 128 | 89 | 100% | name | 100 |  |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) | Methamphetamine [Presence] in Urine |
+| 3253 | u-metamf-o |  |  | 224 | 49 | 100% | name | 100 |  |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) | Methamphetamine [Presence] in Urine |
+| 3254 | u-metfe-o |  |  | 364 | 90 | 100% | name | 100 |  |  | N[221];A[13] | POS 4%, NEG 89% |  |  | Urine | Qualitative test (also semi-quantitative) | Methylphenidate [Presence] in Urine |
+| 3255 | u-metfect |  |  | 174 | 41 | 100% | name | 100 |  |  |  | NEG 25% |  |  | Urine |  | Methylphenidate [Presence] in Urine by Confirmatory method |
+| 3256 | ua-hetashb |  |  | 175 | 175 | 100% | name | 100 |  |  | N[51] |  |  |  | Umbilical artery blood |  | Blood gas and Hemoglobin panel - Arterial cord blood |
+| 3257 | vb-hetiogl |  |  | 1993 | 1194 | 100% | name | 100 |  |  | N[114] |  |  |  | Venous blood |  | Blood gas and Glucose panel - Venous blood |
+| 3258 | vb-hetiong |  |  | 680 | 379 | 100% | name | 100 |  |  | N[347] |  |  |  | Venous blood |  | Blood gas and Ionized calcium and Glucose panel - Venous blood |
+| 3259 | vb-veka+el |  |  | 477 | 57 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas and Electrolytes panel - Venous blood |
 

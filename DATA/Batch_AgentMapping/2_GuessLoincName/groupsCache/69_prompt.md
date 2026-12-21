@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,66 +158,33 @@ Here is group 69 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3189 | b-vrab-o |  |  | 638 | 316 | 100% | name | 100 |  |  |  | NEG 89% |  | Veriryhmävasta-aineet, seulonta (kval); Punasoluvasta-aineet, seulonta (kval) | Blood | Qualitative test (also semi-quantitative) |
-| 3190 | li-tpha |  |  | 535 | 518 | 98% | name | 100 |  |  | N[66] | NEG 50%, BELOW 41% | Li-Treponema pallidum, hemagglutinaatio |  | Cerebrospinal fluid |  |
-| 3191 | p-kardabg | gpl | gpl | 1101 | 954 | 10% | name+unit+values | 6.99 | [1, 1, 2, 2, 2, 3, 5, 8, 12] |  | N[12];A[110] |  | P -Kardiolipiini, IgG-vasta-aineet |  | Plasma |  |
-| 3192 | p-kardabg | u/ml | u/ml | 4631 | 3607 | 42% | name+unit+values | 0 | [1, 1, 1, 2, 2, 3, 4, 6, 14] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1919];A[258];H[297] |  | P -Kardiolipiini, IgG-vasta-aineet |  | Plasma |  |
-| 3193 | p-kardabg |  |  | 5411 | 4614 | 49% | name+values | 95.38 | [1, 1, 2, 2, 3, 5, 6, 9, 18] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1712];A[62];H[48] | ABOVE 1%, BELOW 90% | P -Kardiolipiini, IgG-vasta-aineet |  | Plasma |  |
-| 3194 | p-kardabm | mpl | mpl | 1111 | 943 | 57% | name+unit+values | 5.04 | [1, 2, 2, 3, 3, 5, 7, 13, 20] |  | N[16];A[151] |  | P -Kardiolipiini, IgM-vasta-aineet |  | Plasma |  |
-| 3195 | p-kardabm |  |  | 796 | 722 | 41% | name+values | 90.58 | [1, 1, 2, 2, 2, 3, 4, 7, 26] | AF[,10] AM[,10] | N[93];A[13] | BELOW 87% | P -Kardiolipiini, IgM-vasta-aineet |  | Plasma |  |
-| 3196 | p-plab |  |  | 1501 | 1185 | 100% | name | 100 |  |  | N[30];A[6] |  | P -Fosfolipidi, vasta-aineet |  | Plasma |  |
-| 3197 | p-punasoluvasta-aineet |  |  | 23736 | 13028 | 100% | name | 100 |  |  | N[5579] | POS 4%, NEG 96% |  |  | Plasma |  |
-| 3198 | s-adaliab |  |  | 2255 | 1311 | 89% | name | 99.42 |  | AM[,12] | N[283];A[46];H[21] | ABOVE 3%, BELOW 42% | S -Adalimumabi, vasta-aineet |  | Serum |  |
-| 3199 | s-ana | titre | titre | 23310 | 17027 | 26% | name+unit+values | 1.56 | [80, 160, 160, 320, 320, 320, 400, 1280, 1280] | AF[0,320] AM[0,320] MF[,320] MM[,320] | N[4373];A[4463];H[2121] |  | S -Tuma, vasta-aineet |  | Serum |  |
-| 3200 | s-ana |  |  | 67305 | 52544 | 74% | name | 100 |  | AF[0,320] AM[0,320] MF[,320] MM[,320] | N[19249];A[704];H[139] | POS 2%, NEG 22%, ABOVE <1%, BELOW 67% | S -Tuma, vasta-aineet |  | Serum |  |
-| 3201 | s-chlaab |  |  | 981 | 627 | 100% | name | 100 |  |  | N[50] |  | S -Chlamydia, vasta-aineet |  | Serum |  |
-| 3202 | s-dna,natiivi,vasta-aineet | kiu/l | kiu/l | 555 | 399 | 50% | name+unit+values | 0 | [0.6, 0.8, 1.1, 1.3, 1.6, 2.1, 3.4, 7.2, 21] |  | A[91] |  |  |  | Serum |  |
-| 3203 | s-dna,natiivi,vasta-aineet |  |  | 531 | 461 | 48% | name | 100 |  | AF[,10] AM[,10] | N[91] | BELOW 21% |  |  | Serum |  |
-| 3204 | s-dnanab | iu/ml | iu/ml | 3586 | 1648 | 13% | name+unit+values | 0 | [1, 2, 3, 6, 11, 16, 22, 34, 62] | AF[,10] AM[,10] | N[139];A[1535];H[319] |  | S -DNA, natiivi, vasta-aineet |  | Serum |  |
-| 3205 | s-dnanab | kiu/l | kiu/l | 1415 | 858 | 5% | name+unit+values | 0 | [0.7, 0.9, 1.1, 1.4, 1.8, 2.9, 4.7, 12, 31] | AF[0,10] AM[0,10] MF[0,10] | N[340];A[230];H[76] |  | S -DNA, natiivi, vasta-aineet |  | Serum |  |
-| 3206 | s-dnanab | u/ml | u/ml | 2081 | 1456 | 8% | name+unit+values | 0 | [1, 1, 1, 1, 2, 2, 3, 7, 17] | AF[,10] AM[,10] | N[28];A[265];H[57] |  | S -DNA, natiivi, vasta-aineet |  | Serum |  |
-| 3207 | s-dnanab |  |  | 19993 | 14426 | 74% | name+values | 97.56 | [1, 1.9, 3, 6, 13, 19, 29, 43, 63] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[4504];A[285];H[20] | NEG <1%, ABOVE <1%, BELOW 46% | S -DNA, natiivi, vasta-aineet |  | Serum |  |
-| 3208 | s-dsg1ab |  |  | 1391 | 1055 | 91% | name | 100 |  | AF[,14] AM[,14] | N[322];A[42];H[18] | NEG 4%, ABOVE 3%, BELOW 88% | S -Desmogleiini 1, vasta-aineet |  | Serum |  |
-| 3209 | s-dsg3ab |  |  | 1280 | 999 | 84% | name | 100 |  | AF[,7] AM[,7] | N[306];A[23];H[11] | NEG 5%, ABOVE 1%, BELOW 89% | S -Desmogleiini 3, vasta-aineet |  | Serum |  |
-| 3210 | s-dsgab |  |  | 1548 | 1090 | 100% | name | 100 |  |  | N[202] |  | S -Desmogleiini, vasta-aineet |  | Serum |  |
-| 3211 | s-ema |  |  | 2307 | 1990 | 100% | name | 100 |  |  | N[341];A[100] | NEG <1%, BELOW <1% | S -Endomysium, vasta-aineet |  | Serum |  |
-| 3212 | s-emaba | titre | titre | 1044 | 832 | 4% | name+unit+values | 8.62 | [10, 10, 20, 40, 50, 80, 160, 200, 640] | AF[0,10] AM[0,5] MF[,5] | N[35];A[422];H[234] |  | S -Endomysium, IgA-vasta-aineet |  | Serum |  |
-| 3213 | s-emaba |  |  | 26851 | 23953 | 96% | name+values | 99.42 | [10, 10, 40, 40, 50, 160, 160, 250, 640] | AF[0,5] AM[0,5] MF[0,5] MM[,5] | N[4322];A[108];H[24] | POS <1%, NEG 33%, ABOVE <1%, BELOW 62% | S -Endomysium, IgA-vasta-aineet |  | Serum |  |
-| 3214 | s-emabg |  |  | 4771 | 4313 | 100% | name | 100 |  | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[1286];A[8] | POS <1%, NEG 35%, BELOW 23% | S -Endomysium, IgG-vasta-aineet |  | Serum |  |
-| 3215 | s-endomysium,igavasta-aineet |  |  | 1285 | 1263 | 97% | name | 100 |  | AF[0,9.9] AM[0,10] | N[606] | NEG 48%, BELOW 33% |  |  | Serum |  |
-| 3216 | s-gangab |  |  | 574 | 528 | 100% | name | 100 |  |  | N[89] |  | S -Gangliosidi, vasta-aineet |  | Serum |  |
-| 3217 | s-golimab |  |  | 723 | 439 | 95% | name | 100 |  |  | N[98];A[14] | POS <1%, NEG 11%, BELOW 77% | S -Golimumabi, vasta-aineet |  | Serum |  |
-| 3218 | s-histab |  |  | 1023 | 943 | 96% | name | 100 |  |  | N[43];A[18] | POS 6%, NEG 83%, BELOW 4% | S -Histoni, vasta-aineet |  | Serum |  |
-| 3219 | s-infliab |  |  | 4601 | 1664 | 91% | name | 100 |  | AF[,12] AM[,12] MF[,12] MM[,12] | N[792];A[58];H[11] | ABOVE <1%, BELOW 28% | S -Infliksimabi, vasta-aineet |  | Serum |  |
-| 3220 | s-kardab | titre | titre | 1806 | 298 | 10% | name+unit+values | 0 | [1, 1, 2, 2, 4, 4, 8, 16, 32] | AF[,1] AM[,1] | N[244];A[613];H[672] |  | S -Kardiolipiini, vasta-aineet |  | Serum |  |
-| 3221 | s-kardab |  |  | 15518 | 7535 | 90% | name | 99.41 |  | AF[,1] AM[,1] MF[,1] MM[,1] | N[4266];A[23];H[17] | NEG 5%, ABOVE <1%, BELOW 52% | S -Kardiolipiini, vasta-aineet |  | Serum |  |
-| 3222 | s-kardabg |  |  | 1599 | 1429 | 84% | name+values | 95 | [1, 2, 2, 4, 7, 8, 9, 11, 25] | AF[0,10] AM[0,10] | N[12];A[16] | BELOW 79% | S -Kardiolipiini, IgG-vasta-aineet |  | Serum |  |
-| 3223 | s-kardabm |  |  | 1671 | 1528 | 82% | name | 96.53 |  | AF[0,41] AM[0,41] | N[15];A[31] | BELOW 81% | S -Kardiolipiini, IgM-vasta-aineet |  | Serum |  |
-| 3224 | s-kudos,vasta-aineet |  |  | 564 | 538 | 100% | name | 100 |  |  | N[111] |  |  |  | Serum |  |
-| 3225 | s-mitoab | titre | titre | 619 | 431 | 4% | name+unit+values | 4.36 | [50, 160, 200, 200, 320, 640, 1280, 1280, 2560] | AF[0,40] AM[0,40] | N[26];A[380];H[141] |  | S -Mitokondria, vasta-aineet |  | Serum |  |
-| 3226 | s-mitoab |  |  | 16569 | 13337 | 96% | name+values | 99.51 | [160, 160, 320, 640, 1280, 1280, 1280, 2560, 2560] | AF[0,50] AM[,50] MF[,50] MM[,50] | N[4487];A[93];H[24] | POS <1%, NEG 27%, ABOVE <1%, BELOW 67% | S -Mitokondria, vasta-aineet |  | Serum |  |
-| 3227 | s-plab |  |  | 4209 | 3349 | 100% | name | 100 |  |  | N[963] |  | S -Fosfolipidi, vasta-aineet |  | Serum |  |
-| 3228 | s-siliab | titre | titre | 1781 | 1506 | 10% | name+unit+values | 0.39 | [40, 40, 40, 50, 80, 80, 80, 160, 250] | AF[0,80] AM[0,80] MF[,50] MM[,50] | N[175];A[599];H[162] |  | S -Sileälihas, vasta-aineet |  | Serum |  |
-| 3229 | s-siliab |  |  | 16323 | 13119 | 90% | name+values | 99.19 | [40, 40, 40, 50, 80, 80, 160, 160, 320] | AF[0,50] AM[,50] MF[,50] MM[,50] | N[4386];A[120];H[14] | POS <1%, NEG 28%, BELOW 67% | S -Sileälihas, vasta-aineet |  | Serum |  |
-| 3230 | s-sm(smith),vasta-aineet |  |  | 926 | 796 | 94% | name | 100 |  |  | N[111] | BELOW 30% |  |  | Serum |  |
-| 3231 | s-smab | u/ml | u/ml | 1694 | 1218 | 9% | name+unit+values | 0.12 | [1, 1, 1, 1.5, 2, 2, 2.2, 3, 11] | AF[,7] AM[0,7] | N[178];A[176];H[37] |  | S -Sm (Smith), vasta-aineet |  | Serum |  |
-| 3232 | s-smab |  |  | 16315 | 13174 | 91% | name+values | 96.45 | [1, 1, 1.2, 1.4, 1.7, 2, 2, 2.8, 4] | AF[,7] AM[,7] MF[,7] MM[,7] | N[4079];A[43] | NEG <1%, ABOVE <1%, BELOW 42% | S -Sm (Smith), vasta-aineet |  | Serum |  |
-| 3233 | s-toxoab |  |  | 7714 | 6022 | 100% | name | 100 |  |  | N[1537] | NEG <1% | S -Toxoplasma, vasta-aineet |  | Serum |  |
-| 3234 | s-toxoaba |  |  | 2120 | 1815 | 100% | name | 100 |  |  | N[1331] |  | S -Toxoplasma, IgA-vasta-aineet |  | Serum |  |
-| 3235 | s-toxoabg | iu/ml | iu/ml | 895 | 791 | 12% | name+unit+values | 0 | [3.6, 5.2, 7.4, 10, 13, 17, 25, 34, 56] |  | N[205];A[115] |  | S -Toxoplasma, IgG-vasta-aineet |  | Serum |  |
-| 3236 | s-toxoabg |  |  | 6512 | 5170 | 88% | name+values | 98.71 | [3.1, 4.2, 6, 9.1, 10.5, 13.9, 23, 35.7, 69] | AF[,1.6] | N[1477];A[53] | POS 2%, NEG 29%, ABOVE <1%, BELOW 64% | S -Toxoplasma, IgG-vasta-aineet |  | Serum |  |
-| 3237 | s-toxoabm |  |  | 7096 | 5733 | 100% | name | 100 |  |  | N[1523];A[22] | POS <1%, NEG 97% | S -Toxoplasma, IgM-vasta-aineet |  | Serum |  |
-| 3238 | s-tpha | titre | titre | 1797 | 333 | 15% | name+unit+values | 0 | [160, 160, 320, 640, 640, 1280, 3200, 3200, 6400] | AF[,80] AM[,80] | N[89];A[785];H[840] |  | S -Treponema pallidum, hemagglutinaatio |  | Serum |  |
-| 3239 | s-tpha |  |  | 10349 | 6232 | 85% | name | 99.68 |  | AF[,80] AM[,80] | N[1572];A[73];H[13] | NEG 5%, ABOVE <1%, BELOW 31% | S -Treponema pallidum, hemagglutinaatio |  | Serum |  |
-| 3240 | s-treponemapallidum,vasta-aineet |  |  | 7185 | 5733 | 100% | name | 100 |  |  | N[160];A[39] | POS <1%, NEG 77% |  |  | Serum |  |
-| 3241 | s-trpaab |  |  | 105263 | 55438 | 100% | name | 99.99 |  | AF[,0.9] AM[,0.9] | N[15522];A[801];H[9] | POS 1%, NEG 91%, BELOW 4% | S -Treponema pallidum, vasta-aineet |  | Serum |  |
-| 3242 | s-tuma,vasta-aineet |  |  | 2000 | 1848 | 82% | name | 100 |  | AF[0,320] AM[0,320] | N[610];A[36] | POS 1%, NEG 8%, BELOW 25% |  |  | Serum |  |
-| 3243 | s-tyglab | iu/ml | iu/ml | 1921 | 628 | 17% | name+unit+values | 16.14 | [13, 14, 15, 16, 19, 25, 40, 76, 215] | AF[0,40] AM[0,40] | N[196];A[356];H[119] |  | S -Tyreoglobuliini, vasta-aineet |  | Serum |  |
-| 3244 | s-tyglab | u/ml | u/ml | 1098 | 538 | 10% | name+unit+values | 0 | [1.5, 2, 3, 5.5, 12.5, 22.1, 36, 78, 160] | AF[,4.5] AM[,4.5] | N[260];A[330];H[282] |  | S -Tyreoglobuliini, vasta-aineet |  | Serum |  |
-| 3245 | s-tyglab |  |  | 8015 | 2918 | 73% | name+values | 97.94 | [12, 13, 14, 16, 19, 37.7, 84, 150, 340] | AF[0,4.5] AM[0,4.5] MF[,4.5] | N[2821];A[52];H[44] | NEG 3%, ABOVE <1%, BELOW 92% | S -Tyreoglobuliini, vasta-aineet |  | Serum |  |
-| 3246 | s-tyreoglobuliini,vasta-aineet |  |  | 612 | 282 | 63% | name | 100 |  | AF[0,40] AM[,4.5] | N[81] | BELOW 70% |  |  | Serum |  |
-| 3247 | s-vedolab |  |  | 1807 | 578 | 100% | name | 100 |  | AF[,4] AM[,4] MF[,4] MM[,4] | N[740];A[6] | BELOW 4% | S -Vedolitsumabi, vasta-aineet |  | Serum |  |
-| 3248 | treponemapallidum,vasta-aineet |  |  | 1599 | 1284 | 100% | name | 100 |  |  | N[203] | NEG 93% |  |  |  |  |
-| 3249 | trpaab |  |  | 5538 | 3825 | 100% | name | 100 |  |  |  | POS <1%, NEG 99% |  | Treponema pallidum, vasta-aineet |  |  |
-| 3250 | u-punasolutstix |  |  | 1518 | 1013 | 100% | name+values | 93.81 | [1, 2, 2, 2, 2, 3, 3, 3, 3] |  | N[1058] | POS 39%, NEG 28% |  |  | Urine |  |
+| 3113 | -bocanho |  |  | 1114 | 832 | 100% | name | 100 |  |  | N[11] | POS <1%, NEG 98% |  |  |  |  |
+| 3114 | -bopanho |  |  | 1796 | 1336 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3115 | -bopenho. |  |  | 1755 | 1344 | 100% | name | 100 |  |  | N[368] | NEG 98% |  |  |  |  |
+| 3116 | -boppnho |  |  | 3772 | 2551 | 100% | name | 100 |  |  | N[69] | NEG 66% |  |  |  |  |
+| 3117 | -bparnho |  |  | 314 | 276 | 100% | name | 100 |  |  | N[13] | NEG 98% |  |  |  |  |
+| 3118 | -eflonho |  |  | 553 | 480 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
+| 3119 | -epflnho |  |  | 487 | 473 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |
+| 3120 | -pncanho |  |  | 1152 | 828 | 100% | name | 100 |  |  | A[39] | POS 9%, NEG 36% |  |  |  |  |
+| 3121 | -pvlnho |  |  | 140 | 87 | 100% | name | 100 |  |  | N[31] |  |  |  |  |  |
+| 3122 | -urpanho |  |  | 496 | 386 | 100% | name | 100 |  |  | N[12];A[32] | POS 30%, NEG 57% |  |  |  |  |
+| 3123 | b-kpnenho |  |  | 129 | 109 | 100% | name | 100 |  |  | A[6] | NEG 94% |  |  | Blood |  |
+| 3124 | bparanho |  |  | 1752 | 1418 | 100% | name | 100 |  |  | N[6] |  |  |  |  |  |
+| 3125 | f-eaecnho |  |  | 856 | 738 | 100% | name | 100 |  |  | N[7] | POS 3%, NEG 96% |  |  | Feces |  |
+| 3126 | f-ehisnho |  |  | 2519 | 2053 | 100% | name | 100 |  |  | N[61] | NEG 94% |  |  | Feces |  |
+| 3127 | f-ehistnho |  |  | 1595 | 1265 | 100% | name | 100 |  |  | N[34] | NEG 99% |  |  | Feces |  |
+| 3128 | f-entanho |  |  | 259 | 235 | 100% | name | 100 |  |  | N[8] |  |  |  | Feces |  |
+| 3129 | f-epecnho |  |  | 858 | 738 | 100% | name | 100 |  |  | N[7];A[20] | POS 6%, NEG 92% |  |  | Feces |  |
+| 3130 | f-vparnho |  |  | 553 | 444 | 100% | name | 100 |  |  | N[8] | NEG 98% |  |  | Feces |  |
+| 3131 | f-vvulho |  |  | 118 | 82 | 100% | name | 100 |  |  |  |  |  |  | Feces |  |
+| 3132 | f-vvulnho |  |  | 435 | 364 | 100% | name | 100 |  |  | N[6] | NEG 98% |  |  | Feces |  |
+| 3133 | kv229enho |  |  | 6137 | 3780 | 100% | name | 100 |  |  | A[33] | POS <1%, NEG 99% |  |  |  |  |
+| 3134 | kvhku1nho |  |  | 537 | 438 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
+| 3135 | kvnl63nho |  |  | 6136 | 3780 | 100% | name | 100 |  |  | A[11] | POS <1%, NEG 99% |  |  |  |  |
+| 3136 | kvoc43nho |  |  | 6138 | 3780 | 100% | name | 100 |  |  | A[29] | POS 2%, NEG 98% |  |  |  |  |
+| 3137 | li-spnenho |  |  | 685 | 585 | 100% | name | 100 |  |  |  | NEG 99% |  |  | Cerebrospinal fluid |  |
+| 3138 | sh/eiecnho |  |  | 8409 | 5946 | 100% | name | 100 |  |  | N[247] | POS <1%, NEG 99% |  |  |  |  |
+| 3139 | u-gensenho |  |  | 124 | 117 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3140 | urpanho |  |  | 192 | 175 | 100% | name | 100 |  |  | A[21] | NEG 68% |  |  |  |  |
+| 3141 | yliannos |  |  | 1059 | 212 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

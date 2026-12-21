@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "row_id": 10075,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon in Blood by ELISPOT"
+    },
+    {
+      "row_id": 10076,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon in Blood"
+    },
+    {
+      "row_id": 10077,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon in Blood"
+    },
+    {
+      "row_id": 10078,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 10079,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon in Blood"
+    },
+    {
+      "row_id": 10080,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 10081,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 10082,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 10083,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon in Blood"
+    },
+    {
+      "row_id": 10084,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon"
+    }
+  ],
+  "reflection": "All rows in group 229 represent Mycobacterium tuberculosis Interferon-Gamma Release Assays (IGRA). Two main ambiguities arose: First, `b-lytbifn` (`10075`) refers to IFN-gamma secreting lymphocytes (T-SPOT.TB / ELISPOT) rather than soluble IFN-gamma concentration (`b-tbifng`), yet it lacks both a unit and numeric values, making it ambiguous between a qualitative presence/interpretation term, a panel, or a spot-count term. Second, in `b-tbifng` (`10080`), the unit `iu/l` (1% share) contradicts the numeric deciles and `[0, 0.35]` reference range, which clearly correspond to `IU/ml` (both still map to `[Units/volume]`). Meanwhile, `10082` has `value_missing_p=100` alongside `reference_ranges=[0,0.35]`, `H[15]`, `NEG 12%`, and `BELOW 36%`, showing that censored or mixed text/numeric reporting caused numeric values to be dropped during extraction; preserving censored numbers like `<0.01` or `>10` as numeric flags or parsed bounds would clarify whether these rows are reported quantitatively or qualitatively. Finally, `10084` omits any specimen indicator in `TEST_NAME`, forcing omission of `in Blood` despite IGRA always being a blood test."
+}

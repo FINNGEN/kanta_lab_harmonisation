@@ -1,0 +1,215 @@
+{
+  "rows": [
+    {
+      "row_id": 11919,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code b-bakteeri,jatkotutkimus,nho indicates a generic follow-up bacterial nucleic acid test in blood, but the candidate list only includes species-specific DNA tests or Gram-positive/negative panels in positive blood culture, with no generic bacterial identification by NAA in blood.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11920,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaatti ; [Moles/volume] bcs UNIT mmol/l, deciles 0.6-2.8, and reference range 0.5-1.7 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11921,
+      "omop_concept_id": "3037167",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bakteeri,värjäys (bacterial staining) with 100% missing numeric values ; in Specimen bcs no specimen stated in the code ; by Gram stain bcs standard method for bacterial staining though värjäys does not explicitly name Gram",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code says only bakteeri,värjäys without explicitly stating Gram stain, though Gram stain is standard for bacterial staining."
+        }
+      ]
+    },
+    {
+      "row_id": 11922,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs UNIT mg/l, deciles 2-94, and reference range <=5 ; in Serum, Plasma or Blood bcs no specimen stated in the code ; by Rapid immunoassay bcs pikaquikread (rapid POC QuikRead test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Plain Serum, Plasma or Blood CRP without a rapid immunoassay method qualifier if QuikRead immunoturbidimetry is not mapped as rapid immunoassay."
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Capillary blood is commonly used for QuikRead rapid CRP testing, though the code does not state capillary specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 11923,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs UNIT mg/l and deciles 5-42 (floored at 5 mg/l, not high-sensitivity) ; in Serum, Plasma or Blood bcs no specimen stated in the code ; by Rapid immunoassay bcs pikatutkimus (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Plain Serum, Plasma or Blood CRP without a method qualifier if pikatutkimus is not assumed to be specifically rapid immunoassay."
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "In-house rapid CRP tests are often performed on capillary blood, though no specimen is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 11924,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs fp- (fasting) and gluk ; [Moles/volume] bcs deciles 4.6-6.8 matching mmol/l ; in Serum or Plasma bcs fp- prefix (fasting plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007821",
+          "reason": "Captures the 0-minute baseline (gluk0) of the glucose tolerance test, though without explicitly stating fasting."
+        },
+        {
+          "omop_concept_id": "3048522",
+          "reason": "Captures pre-dose glucose timing for the 0-minute OGTT sample, though record_count is 0."
+        }
+      ]
+    },
+    {
+      "row_id": 11925,
+      "omop_concept_id": "46235078",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs deciles 3.4-4.4 matching mmol/l ; in Serum, Plasma or Blood bcs no specimen stated in kalium,pikatutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005456",
+          "reason": "Point-of-care rapid potassium tests often use whole blood, though blood is not stated in the code."
+        },
+        {
+          "omop_concept_id": "3023103",
+          "reason": "Serum or Plasma is the standard chemistry specimen and matches the loinc_name_guess, though no specimen is stated."
+        }
+      ]
+    },
+    {
+      "row_id": 11926,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and deciles 3.6-5.1 ; in Blood bcs verikaasu (blood gas, without specifying arterial/venous/capillary)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11927,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs kalsium and p-ca ; [Moles/volume] bcs UNIT mmol/l, deciles 2.26-2.47, and reference range 2.15-2.51 ; in Serum or Plasma bcs p-ca (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11928,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaatti ; [Moles/volume] bcs UNIT mmol/l and deciles 0.7-3.2 ; in Blood bcs verestä (from blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11929,
+      "omop_concept_id": "3035999",
+      "omop_concept_name": "Lactate [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "Lactate bcs laktaatti ; [Moles/volume] bcs UNIT mmol/l and deciles 1.4-3.8 ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11930,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: likvorivaraputki means a CSF backup/spare tube for specimen storage rather than a measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11931,
+      "omop_concept_id": "46235784",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs deciles 134-142 matching mmol/l ; in Serum, Plasma or Blood bcs no specimen stated in natrium,pikatutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000285",
+          "reason": "Rapid point-of-care sodium tests often use whole blood, though blood is not stated in the code."
+        },
+        {
+          "omop_concept_id": "3019550",
+          "reason": "Serum or Plasma is the standard chemistry specimen and matches the loinc_name_guess, though no specimen is stated."
+        }
+      ]
+    },
+    {
+      "row_id": 11932,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and deciles 134-143 ; in Blood bcs verikaasu (blood gas, without specifying arterial/venous/capillary)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11933,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5-10.5 matching mmol/l ; in Serum or Plasma bcs p- prefix (plasma) ; --2 hours post dose glucose bcs 120 (120 minutes post glucose dose)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11934,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and deciles 3.5-4.5 ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11935,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and deciles 137-143 ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11936,
+      "omop_concept_id": "3023383",
+      "omop_concept_name": "Lactate [Moles/volume] in Pleural fluid",
+      "reasoning": "Lactate bcs laktaatti ; [Moles/volume] bcs UNIT mmol/l and deciles 1.1-8 ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11937,
+      "omop_concept_id": "3032172",
+      "omop_concept_name": "Bacteria [Presence] in Urine by Automated",
+      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs pos_neg_p NEG 82% and 100% missing numeric values ; in Urine bcs u- prefix ; by Automated bcs uf1000 (Sysmex UF-1000 automated urine analyzer)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11938,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriöt ; [#/volume] bcs UNIT e6/l (10*6/L) and deciles 0-0.4 ; in Urine bcs u- prefix ; by Automated count bcs uf1000 (Sysmex UF-1000 automated urine analyzer)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 276, 18 of 20 rows could be mapped cleanly to `in_target` LOINC concepts. Two rows were left unmapped: `likvorivaraputki` (11930) is a specimen-storage code for a spare CSF tube rather than a measurement, and `b-bakteeri,jatkotutkimus,nho` (11919) lacked a generic bacterial NAA identification concept in blood because the candidate list only returned species-specific DNA tests or positive-blood-culture panels. For the unprefixed rapid tests (`crp,pikaquikread`, `crppikatutkimusoma`, `kalium,pikatutkimus`, `natrium,pikatutkimus`), the earlier pass guessed `Blood` or `Serum or Plasma`, whereas the codes themselves omit the specimen; choosing `Serum, Plasma or Blood` (and `by Rapid immunoassay` for the rapid CRP codes) better reflects the row evidence."
+}

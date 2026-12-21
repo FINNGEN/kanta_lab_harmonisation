@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,259 +142,292 @@ Here is group 58.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3026493 | Urate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,228,620 |
-| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 24,831,800 |
-| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 9,677,810 |
-| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 953,280 |
-| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 1,240,060 |
-| 3016293 | Bicarbonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 32,866,510 |
-| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,440,160 |
-| 3026470 | Cobalt [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 7,880 |
-| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 4,651,140 |
-| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 1.000 | 197,850 |
-| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 102,780 |
-| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 836,870 |
-| 3005949 | Lactate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 1.000 | 27,320 |
-| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 28,332,170 |
-| 3035999 | Lactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | mmol/L | 1.000 | 16,790 |
-| 3023383 | Lactate [Moles/volume] in Pleural fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 3027570 | Oxalate [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 1.000 | 5,760 |
-| 3009466 | Valproate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 22,610 |
-| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.971 | 144,830 |
-| 3022915 | Valproate Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.970 | 0 |
-| 3045207 | Oxalate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.956 | 0 |
-| 3027694 | Calcium.ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.940 | 1,648,920 |
-| 3016201 | Valproate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.938 | 2,305,500 |
-| 3007628 | Bicarbonate [Moles/volume] standard in Venous blood | LOINC | TRUE | mmol/L | 0.938 | 1,034,110 |
-| 3014218 | Bicarbonate [Moles/volume] standard in Arterial blood | LOINC | TRUE | mmol/L | 0.937 | 3,062,860 |
-| 3004490 | Bicarbonate [Moles/volume] standard in Capillary blood | LOINC | TRUE | mmol/L | 0.936 | 0 |
-| 3015774 | Calcium.ionized [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.934 | 71,120 |
-| 3025848 | Cobalt [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.932 | 0 |
-| 3016431 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma | LOINC | TRUE | mmol/L | 0.932 | 288,870 |
-| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
-| 3013784 | Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.930 | 42,760 |
-| 3021960 | Folate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.930 | 172,080 |
-| 3025886 | Oxalate [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.929 | 100,770 |
-| 3006270 | Folate [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.927 | 0 |
-| 3003458 | Phosphate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.923 | 2,606,590 |
-| 3021600 | Valproate Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.923 | 38,110 |
-| 3037556 | Urate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.921 | 38,093,470 |
-| 3019309 | Folate [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.920 | 5,340 |
-| 43054903 | Holo-transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.920 | 0 |
-| 3002106 | Lactate [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.918 | 2,740 |
-| 3025022 | Lactate [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.917 | 4,620 |
-| 647174 | Calcium.ionized [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.913 | 2,660 |
-| 3020138 | Lactate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.913 | 1,082,580 |
-| 3040968 | Lactate [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.912 | 2,370 |
-| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.911 | 5,502,240 |
-| 3035561 | Lactate [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.911 | 277,570 |
-| 40763125 | Cobalt [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.910 | 0 |
-| 44816931 | D-Lactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.909 | 0 |
-| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.907 | 2,402,890 |
-| 21491077 | Lactyl lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.907 | 0 |
-| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.904 | 919,580 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 6,801,420 |
-| 1616794 | Bicarbonate [Moles/volume] in Central venous blood | LOINC | TRUE | mmol/L | 0.902 | 0 |
-| 40762097 | Lactate [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.900 | 0 |
-| 3020156 | D-Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.899 | 0 |
-| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.899 | 483,130 |
-| 3031021 | Cobalt [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.897 | 0 |
-| 3028447 | Cobalt [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.896 | 8,780 |
-| 44786992 | Lactose [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 0.896 | 0 |
-| 42868453 | Bicarbonate [Moles/volume] standard in Plasma | LOINC | TRUE | mmol/L | 0.895 | 0 |
-| 3018650 | Bicarbonate [Moles/volume] in Venous cord blood | LOINC | TRUE | mmol/L | 0.895 | 105,290 |
-| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.894 | 544,330 |
-| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
-| 3025817 | Bicarbonate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.892 | 275,350 |
-| 3017809 | Bicarbonate [Moles/volume] in Arterial cord blood | LOINC | TRUE | mmol/L | 0.892 | 584,490 |
-| 3038056 | Oxalate [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.889 | 9,480 |
-| 3028566 | Urate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.886 | 0 |
-| 3015205 | Calcium.ionized [Moles/volume] in Serum or Plasma --5th specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.884 | 0 |
-| 3022620 | Valproate [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.883 | 0 |
-| 40760489 | Oxalate [Mass/time] in 12 hour Urine | LOINC | TRUE | mg/(24.h) | 0.881 | 0 |
-| 3023456 | Valproate Free/Valproate.total in Serum or Plasma | LOINC | TRUE | % | 0.880 | 6,870 |
-| 37168947 | Oxalate molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.879 | 0 |
-| 3024655 | Bicarbonate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.878 | 110,840 |
-| 1617100 | Bicarbonate [Moles/volume] standard in Central venous blood | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3001204 | Oxalate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.877 | 0 |
-| 3024085 | Cobalt [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.876 | 2,320 |
-| 3027874 | Urate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.874 | 27,490 |
-| 3027389 | Bicarbonate [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.872 | 0 |
-| 3009179 | Lactate [Moles/volume] in Peritoneal fluid | LOINC | TRUE | mmol/L | 0.872 | 0 |
-| 3036987 | Folate [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.871 | 15,426,500 |
-| 647936 | Urate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.870 | 0 |
-| 36304718 | Metabolic panel.dialysis patient - Serum or Plasma | LOINC | TRUE |  | 0.868 | 0 |
-| 40762910 | Lactate [Moles/volume] in Serum or Plasma --post exercise | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 3035201 | Calcium oxalate [Mass/time] in 24 hour Urine | LOINC | TRUE |  | 0.867 | 20,250 |
-| 3027515 | Transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.863 | 0 |
-| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.861 | 0 |
-| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.860 | 7,220 |
-| 3014637 | Bicarbonate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.859 | 2,843,630 |
-| 36305033 | Bicarbonate goal [Moles/volume] Blood | LOINC | TRUE |  | 0.859 | 0 |
-| 3009693 | Lactate [Mass/volume] in Blood --fasting | LOINC | TRUE | mg/L | 0.858 | 0 |
-| 3008520 | Urate [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.858 | 1,860 |
-| 3019205 | Cobalt [Mass/volume] in Specimen | LOINC | TRUE | mg/L | 0.856 | 0 |
-| 3006538 | Bicarbonate [Moles/volume] standard in Mixed venous blood | LOINC | TRUE | mmol/L | 0.855 | 0 |
-| 37169118 | Lactate molar concentration in CSF | SNOMED | TRUE |  | 0.853 | 0 |
-| 43533702 | Valproate [Mass/volume] in Serum or Plasma --peak | LOINC | TRUE | mg/L | 0.853 | 0 |
-| 3041008 | Bicarbonate [Moles/volume] standard in Arterial cord blood | LOINC | TRUE | mmol/L | 0.850 | 0 |
-| 3011904 | Phosphate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.850 | 54,640,470 |
-| 40757364 | Metabolic panel.small animal - Serum or Plasma | LOINC | TRUE |  | 0.849 | 0 |
-| 3037749 | Bicarbonate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.849 | 41,200 |
-| 3040637 | Bicarbonate [Moles/volume] standard in Venous cord blood | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3022035 | Basic metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.847 | 4,632,130 |
-| 3026023 | Comprehensive metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.847 | 2,101,220 |
-| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.846 | 0 |
-| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.845 | 0 |
-| 3029886 | Cobalt [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.844 | 0 |
-| 40759093 | Phosphate [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.844 | 0 |
-| 3021311 | Cobalt [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.844 | 0 |
-| 3035569 | Folate [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.844 | 903,400 |
-| 40760487 | Oxalate [Mass/volume] in 12 hour Urine | LOINC | TRUE | mg/L | 0.843 | 0 |
-| 3002112 | Folate [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.842 | 9,457,600 |
-| 40760488 | Oxalate [Mass/volume] in 2 hour Urine | LOINC | TRUE | mg/L | 0.839 | 0 |
-| 40761050 | Cobalt [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ug/L | 0.838 | 0 |
-| 3009015 | Lactate [Moles/volume] in Synovial fluid | LOINC | TRUE | mmol/L | 0.837 | 0 |
-| 40760885 | Valproate.free and Valproate panel - Serum or Plasma | LOINC | TRUE |  | 0.837 | 0 |
-| 3020155 | Valproate Free [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | mg/L | 0.835 | 92,940 |
-| 40757363 | Metabolic panel.large animal - Serum or Plasma | LOINC | TRUE |  | 0.835 | 0 |
-| 3012713 | Urate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.833 | 0 |
-| 646693 | Folate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.833 | 0 |
-| 3035173 | Hydrogen ion [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.833 | 0 |
-| 3018913 | Phosphate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.831 | 0 |
-| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.830 | 0 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.829 | 534,400 |
-| 40762098 | Lactate [Moles/volume] in Serum or Plasma --1 minute post XXX challenge | LOINC | TRUE | mmol/L | 0.829 | 0 |
-| 3029288 | Lactate [Moles/volume] in Serum or Plasma --pre or post XXX challenge | LOINC | TRUE | mmol/L | 0.829 | 0 |
-| 3006343 | Basic metabolic 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.829 | 20,170 |
-| 3042301 | Urate [Moles/volume] in Synovial fluid | LOINC | TRUE | umol/L | 0.828 | 0 |
-| 21491327 | Allopurinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 0 |
-| 3031349 | 5-Methyltetrahydrofolate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 0 |
-| 3966389 | Mitochondrial metabolites panel - Serum or Plasma | LOINC | TRUE |  | 0.826 | 0 |
-| 1761753 | Glucose [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.826 | 0 |
-| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.824 | 207,270 |
-| 37172550 | Valproate mass concentration in serum | SNOMED | TRUE |  | 0.824 | 0 |
-| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.821 | 394,272,380 |
-| 3049552 | Phosphate [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.818 | 0 |
-| 40757440 | Lactate/Pyruvate [Molar ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.818 | 3,820 |
-| 3018279 | Valproate.protein bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.817 | 63,240 |
-| 3019923 | Valproate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.816 | 0 |
-| 3030171 | Hydrogen ion [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.816 | 0 |
-| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 0 |
-| 3025200 | Comprehensive metabolic 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 159,590 |
-| 3040836 | Bicarbonate [Moles/volume] in Nonbiological fluid | LOINC | TRUE | mmol/L | 0.814 | 0 |
-| 43055127 | Homocyst(e)ine [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | umol/L | 0.811 | 0 |
-| 3011531 | Valproate [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.811 | 3,750 |
-| 649431 | Phosphate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.810 | 0 |
-| 3013294 | Phosphate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.810 | 3,840 |
-| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.809 | 0 |
-| 3661627 | Serum metabolic panel | SNOMED | TRUE |  | 0.808 | 0 |
-| 43055060 | 4-Hydroxyphenyllactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.808 | 0 |
-| 40762302 | Transcobalamin I+Transcobalamin III [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.807 | 0 |
-| 3017647 | Transcobalamin [Mass/volume] in Serum | LOINC | TRUE |  | 0.807 | 0 |
-| 43054900 | Apo-transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.805 | 0 |
-| 3036275 | Valproate.bound/Valproate.total in Serum or Plasma | LOINC | TRUE | % | 0.804 | 0 |
-| 43054901 | Apo-transcobalamin I [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.803 | 0 |
-| 3012113 | Leucine [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.802 | 0 |
-| 37170326 | Bicarbonate molar concentration in arterial blood | SNOMED | TRUE |  | 0.800 | 0 |
-| 645985 | Folate [Measurement] in Blood | LOINC | FALSE |  | 0.800 | 0 |
-| 3006844 | Transcobalamin I [Mass/volume] in Serum | LOINC | TRUE |  | 0.793 | 0 |
-| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
-| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.790 | 871,840 |
-| 3016724 | Homocysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.786 | 1,050,440 |
-| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.786 | 0 |
-| 3009035 | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.785 | 175,910 |
-| 37172678 | Folate molar concentration in whole blood | SNOMED | TRUE |  | 0.783 | 0 |
-| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.782 | 0 |
-| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
-| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.782 | 0 |
-| 3050450 | Phosphate [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.780 | 0 |
-| 3022229 | Phosphate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.778 | 16,340 |
-| 3026160 | Phosphate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.777 | 0 |
-| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.776 | 2,080,280 |
-| 3005794 | Folate [Presence] in Blood | LOINC | TRUE |  | 0.775 | 0 |
-| 37208755 | Folate mass concentration in red blood cells | SNOMED | TRUE |  | 0.775 | 0 |
-| 37208756 | Folate mass concentration in serum | SNOMED | TRUE |  | 0.772 | 0 |
-| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.769 | 0 |
-| 40759002 | Hydroxocobalamin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.768 | 0 |
-| 3030105 | 5-Methyltetrahydrofolate/Folate in Serum or Plasma | LOINC | TRUE | % | 0.767 | 0 |
-| 3033826 | Folate [Interpretation] in Blood | LOINC | TRUE |  | 0.764 | 0 |
-| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.763 | 37,530 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.752 | 0 |
-| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.740 | 2,326,960 |
-| 21494138 | Phytanate and pristanate panel - Serum or Plasma | LOINC | TRUE |  | 0.738 | 0 |
+| 3031569 | Natriuretic peptide B [Mass/volume] in Blood | LOINC | TRUE | ng/L | 1.000 | 11,995,540 |
+| 3029187 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 2,860,760 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 3011363 | Streptococcus pneumoniae Ag [Presence] in Urine | LOINC | TRUE |  | 1.000 | 153,240 |
+| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 993,040 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 38,655,570 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 3029435 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.961 | 1,930 |
+| 648637 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.957 | 0 |
+| 42529224 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.955 | 5,650 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.952 | 16,525,740 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.951 | 11,465,700 |
+| 42870364 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ng/L | 0.944 | 4,964,660 |
+| 1469712 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ng/L | 0.941 | 0 |
+| 3007625 | Streptococcus pneumoniae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.940 | 7,690 |
+| 3007023 | Streptococcus pneumoniae Ag [Presence] in Serum | LOINC | TRUE |  | 0.935 | 17,890 |
+| 649308 | Natriuretic peptide.B prohormone N-Terminal [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.935 | 0 |
+| 3008607 | Semen analysis panel | LOINC | TRUE |  | 0.933 | 6,430 |
+| 42529225 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.932 | 0 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
+| 3011960 | Natriuretic peptide B [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.929 | 6,007,880 |
+| 3004484 | Streptococcus pneumoniae Ag [Presence] in Sputum | LOINC | TRUE |  | 0.922 | 0 |
+| 1469767 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Body fluid by Immunoassay | LOINC | TRUE | ng/L | 0.916 | 0 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.913 | 2,507,330 |
+| 3966310 | Neurofilament light chain [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.913 | 0 |
+| 46236341 | Streptococcus pneumoniae Ag [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.913 | 4,040 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
+| 3036843 | Microscopic observation [Identifier] in Soft tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.908 | 0 |
+| 3004993 | Microscopic observation [Identifier] in Superficial tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.907 | 0 |
+| 3014500 | Microscopic observation [Identifier] in Deep tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.907 | 0 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
+| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.904 | 174,950 |
+| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.903 | 0 |
+| 3019701 | Microscopic observation [Identifier] in Lymph node fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.899 | 0 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.899 | 562,590 |
+| 3007738 | Microscopic observation [Identifier] in Breast fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.897 | 0 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
+| 3037444 | Microscopic observation [Identifier] in Abdomen fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.895 | 0 |
+| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
+| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.892 | 0 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.892 | 1,614,860 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
+| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 0.890 | 33,370 |
+| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.890 | 4,300 |
+| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.886 | 4,280 |
+| 3008853 | Microscopic observation [Identifier] in Thyroid fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.882 | 0 |
+| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.878 | 0 |
+| 3036321 | Microscopic observation [Identifier] in Submandibular fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.876 | 0 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 3014286 | Streptococcus pneumoniae Ag [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.875 | 5,680 |
+| 3052295 | Natriuretic peptide B [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.875 | 23,020 |
+| 3009522 | Microscopic observation [Identifier] in Parotid fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.875 | 0 |
+| 3009873 | Streptococcus pneumoniae Ag [Presence] in Specimen by Latex agglutination | LOINC | TRUE |  | 0.873 | 4,590 |
+| 3035975 | Microscopic observation [Identifier] in Neck mass fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.872 | 0 |
+| 3006358 | Streptococcus pneumoniae Ab [Presence] in Serum | LOINC | TRUE |  | 0.870 | 0 |
+| 3029075 | Extractable nuclear Ab panel - Serum | LOINC | TRUE |  | 0.869 | 0 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.868 | 0 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 43533710 | Streptococcus pneumoniae Ag [Presence] in Isolate by Latex agglutination | LOINC | TRUE |  | 0.864 | 0 |
+| 3015683 | Streptococcus pneumoniae Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.862 | 0 |
+| 3965715 | Neurofilament light chain [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.861 | 0 |
+| 4038339 | Gene mutation analysis | SNOMED | TRUE |  | 0.860 | 154,250 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.858 | 1,516,890 |
+| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.858 | 0 |
+| 3012734 | Streptococcus pneumoniae Ag [Presence] in Sputum by Immunofluorescence | LOINC | TRUE |  | 0.856 | 0 |
+| 4087260 | Peak expiratory flow rate | SNOMED | TRUE |  | 0.854 | 1,465,220 |
+| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
+| 3004616 | Nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.852 | 7,356,980 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 40757362 | Semen analysis fertility panel | LOINC | TRUE |  | 0.847 | 3,960 |
+| 1617093 | Nuclear antibody panel - Serum | LOINC | TRUE |  | 0.846 | 0 |
+| 1469998 | Natriuretic peptide B [Mass/volume] adjusted for eGFR in Serum or Plasma | LOINC | TRUE | ng/L | 0.843 | 0 |
+| 3029058 | Nuclear matrix protein 22 [Presence] in Urine | LOINC | TRUE |  | 0.840 | 20,130 |
+| 3042547 | Nuclear matrix Ab pattern [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.839 | 0 |
+| 3045783 | Sodium and Potassium panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.837 | 0 |
+| 4248677 | Paroxysmal nocturnal hemoglobinuria cell marker analysis | SNOMED | TRUE |  | 0.835 | 0 |
+| 648098 | Neurofilament light chain [Z-score] in Serum or Plasma | LOINC | FALSE |  | 0.834 | 0 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 0.833 | 116,475,150 |
+| 3037522 | Nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.833 | 280,910 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
+| 3002949 | Streptococcus pyogenes Ag [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.829 | 0 |
+| 3050002 | Nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.828 | 242,680 |
+| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.828 | 3,361,380 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
+| 1246792 | Detection of Streptococcus pneumoniae antigen in urine | SNOMED | TRUE |  | 0.826 | 0 |
+| 649009 | Nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.826 | 0 |
+| 646953 | Natriuretic peptide B [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.824 | 0 |
+| 3038101 | Streptococcus agalactiae Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.823 | 1,560 |
+| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
+| 3029103 | Nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.819 | 1,077,500 |
+| 3003234 | Neurophysin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.819 | 0 |
+| 37393172 | Paroxysmal nocturnal haemoglobinuria cell marker analysis | SNOMED | TRUE |  | 0.816 | 0 |
+| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 3010683 | Neuronal nuclear type 2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.812 | 4,390 |
+| 3012537 | Nuclear Ab pattern [Interpretation] in Serum | LOINC | TRUE |  | 0.811 | 781,830 |
+| 4106543 | Complete semen analysis | SNOMED | TRUE |  | 0.810 | 652,380 |
+| 21491848 | Neurofilament heavy chain Ab [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.808 | 0 |
+| 4040728 | Semen analysis | SNOMED | TRUE |  | 0.807 | 7,670 |
+| 21491710 | Neurofilament medium chain Ab [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.806 | 0 |
+| 3042232 | Nuclear matrix Ab pattern [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.804 | 0 |
+| 3027995 | Electrolytes 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.804 | 23,910 |
+| 3041395 | Nucleosome Ab [Presence] in Serum | LOINC | TRUE |  | 0.803 | 0 |
+| 40762162 | Nuclear Ab [Presence] in Serum by Hep2 substrate | LOINC | TRUE |  | 0.803 | 76,260 |
+| 3011339 | Nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.803 | 7,730 |
+| 3050945 | Nuclear pore protein gp210 Ab [Presence] in Serum | LOINC | TRUE |  | 0.801 | 0 |
+| 3031964 | Paraneoplastic Ab panel - Serum | LOINC | TRUE |  | 0.797 | 1,370 |
+| 4106714 | Peak expiratory flow measurement | SNOMED | TRUE |  | 0.794 | 3,370,090 |
+| 618886 | Peak expiratory flow rate after exercise | SNOMED | TRUE |  | 0.792 | 0 |
+| 3035792 | Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.790 | 5,740 |
+| 3964861 | Semen and urine analysis fertility panel - Specimen | LOINC | TRUE |  | 0.781 | 0 |
+| 645117 | Mini nutritional assessment - short form 3 months Reported.MNA-SF | LOINC | FALSE |  | 0.776 | 0 |
+| 36032206 | TERT gene promotor region targeted mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.776 | 0 |
+| 4208965 | Expected peak expiratory flow rate | SNOMED | TRUE |  | 0.773 | 644,840 |
+| 646344 | Bone marrow failure multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.772 | 0 |
+| 36031843 | Gene XXX mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.771 | 0 |
+| 4066034 | Peak expiratory pressure | SNOMED | TRUE |  | 0.771 | 0 |
+| 646654 | Melanoma-associated antigen 4 panel - Tissue by Immune stain | LOINC | FALSE |  | 0.769 | 0 |
+| 3025662 | Manual Differential panel - Blood | LOINC | TRUE |  | 0.764 | 3,594,510 |
+| 44806471 | Paroxysmal nocturnal haemoglobinuria glycosyl-PI measurement | SNOMED | TRUE |  | 0.762 | 0 |
+| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.762 | 655,680 |
+| 40758294 | Paroxysmal nocturnal panel - Blood | LOINC | TRUE |  | 0.762 | 2,160 |
+| 1617175 | Brain-derived neurotrophic factor [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.759 | 0 |
+| 645338 | Gene mutations present/reference genome sequence in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.759 | 0 |
+| 619477 | MNA - Mini Nutritional Assessment | SNOMED | TRUE |  | 0.757 | 0 |
+| 1988190 | Norepinephrine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.756 | 0 |
+| 3000288 | Sodium/Potassium [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.756 | 0 |
+| 40484179 | Targeted analysis for gene mutation | SNOMED | TRUE |  | 0.755 | 0 |
+| 649445 | Total score Reported.MNA-SF | LOINC | FALSE |  | 0.755 | 0 |
+| 3011482 | Spermatozoa motility and count panel | LOINC | TRUE |  | 0.753 | 6,330 |
+| 42870543 | ENG gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.753 | 0 |
+| 1092341 | POLE targeted gene mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.749 | 0 |
+| 40769162 | HBA1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.749 | 0 |
+| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.749 | 0 |
+| 1091504 | H3C14 gene targeted mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.749 | 0 |
+| 4090330 | Single peak expiratory flow rate | SNOMED | TRUE |  | 0.748 | 0 |
+| 3039047 | Heavy metals panel - Serum or Plasma | LOINC | TRUE |  | 0.748 | 0 |
+| 40757578 | FLT3 gene targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.748 | 1,840 |
+| 4090327 | Maximum expiratory flow rate | SNOMED | TRUE |  | 0.747 | 0 |
+| 3028531 | Enolase.neuron specific [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.747 | 29,420 |
+| 1175525 | PNH GPI-Linked WBC and RBC Ag Panel - Blood | LOINC | TRUE |  | 0.747 | 0 |
+| 3005833 | Gas panel - Blood | LOINC | TRUE |  | 0.747 | 404,120 |
+| 36304516 | KIT gene exon 13 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.746 | 0 |
+| 3030682 | Semen analysis post vasectomy panel | LOINC | TRUE |  | 0.745 | 1,660 |
+| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.745 | 0 |
+| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.744 | 0 |
+| 1092160 | HBG2 gene mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.744 | 0 |
+| 44509509 | Measurement of peak expiratory flow rate | OPCS4 | TRUE |  | 0.743 | 0 |
+| 3037063 | GBA gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.743 | 0 |
+| 44816923 | CEBPA gene full mutation analysis in Bone marrow by Sequencing | LOINC | TRUE |  | 0.743 | 0 |
+| 46236291 | ENG gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.743 | 0 |
+| 3044283 | MT-TK gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.743 | 0 |
+| 646557 | Potassium [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.741 | 0 |
+| 1001555 | Platelet surface glycoprotein disorders panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.741 | 0 |
+| 3032166 | Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.740 | 0 |
+| 3015620 | Creatine kinase panel - Serum or Plasma | LOINC | TRUE |  | 0.739 | 136,230 |
+| 3036128 | AR gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.739 | 0 |
+| 3042456 | RET gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.738 | 0 |
+| 21494669 | JAK2 gene exon 12 targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.735 | 18,000 |
+| 4193576 | Peak expiratory flow rate after bronchodilation | SNOMED | TRUE |  | 0.735 | 163,440 |
+| 1001826 | Large B-cell lymphoma classification panel - Tissue | LOINC | TRUE |  | 0.730 | 0 |
+| 3044481 | Immunodeficiency panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.730 | 0 |
+| 733021 | Neurofilament light chain, digital immunoassay, plasma, quantitative | CPT4 | TRUE |  | 0.730 | 0 |
+| 3049875 | Spermatozoa morphology panel | LOINC | TRUE |  | 0.730 | 0 |
+| 21494671 | JAK2 gene exon 14 targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.727 | 0 |
+| 4092631 | Maximum mid-expiratory flow rate | SNOMED | TRUE |  | 0.727 | 0 |
+| 3031442 | DNA index in Serum or Plasma by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.723 | 0 |
+| 4211232 | Semen analysis, motility and count | SNOMED | TRUE |  | 0.720 | 113,630 |
+| 44816924 | MPL gene mutations tested for in Bone marrow by Molecular genetics method Nominal | LOINC | TRUE |  | 0.720 | 0 |
+| 21493621 | Subtelomere analysis in Bone marrow by FISH | LOINC | TRUE |  | 0.717 | 0 |
+| 42528767 | Chromosome painting analysis in Blood or Tissue by FISH | LOINC | TRUE |  | 0.715 | 0 |
+| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.712 | 0 |
+| 3039618 | Terminal deoxyribonucleotidyl transferase cells/cells in Tissue by Flow cytometry (FC) | LOINC | TRUE | % | 0.709 | 0 |
+| 4043595 | Semen examination - general | SNOMED | TRUE |  | 0.709 | 232,050 |
+| 3004540 | DNA index in Specimen by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.708 | 0 |
+| 21494434 | Karyotype in Bone marrow | LOINC | TRUE |  | 0.708 | 17,050 |
+| 3051270 | Natural killer cell panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.707 | 2,270 |
+| 3964908 | in Blood or Tissue by FISH | LOINC | TRUE |  | 0.707 | 0 |
+| 46236490 | Tumor morphology panel Cancer | LOINC | TRUE |  | 0.705 | 0 |
+| 36659666 | Hemoglobin panel - Blood by HPLC | LOINC | TRUE |  | 0.705 | 0 |
+| 3042039 | Cytokeratin Cam5.2 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.699 | 0 |
+| 3049551 | Pancytokeratin Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.696 | 0 |
+| 43533931 | D2-40 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.693 | 0 |
+| 3051332 | CD31 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.692 | 0 |
+| 37398967 | DNA (deoxyribonucleic acid) studies | SNOMED | TRUE |  | 0.692 | 0 |
+| 37477084 | Rapid Eating Assessment for Participants - Shortened Version score | SNOMED | FALSE |  | 0.691 | 0 |
+| 36032103 | Hematopoietic progenitor cell product characterization panel - Blood product unit by Flow cytometry (FC) | LOINC | TRUE |  | 0.690 | 0 |
+| 3030442 | WT-1 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.686 | 0 |
+| 1989221 | p40 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.686 | 0 |
+| 40770392 | Thromboelastography panel - Blood | LOINC | TRUE |  | 0.686 | 82,760 |
+| 40763308 | DNA index 4 in Specimen by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.686 | 0 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.686 | 220,360 |
+| 42529558 | PD-L1 by clone 22C3 [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.686 | 0 |
+| 3031196 | DNA index 2 in Serum or Plasma by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.685 | 0 |
+| 646204 | Terminal deoxyribonucleotidyl transferase cells/Cells in Specimen by Flow cytometry (FC) | LOINC | FALSE |  | 0.685 | 0 |
+| 648972 | Terminal deoxyribonucleotidyl transferase cells/Cells in Bone marrow by Flow cytometry (FC) | LOINC | FALSE |  | 0.683 | 0 |
+| 3037799 | Differential panel - Body fluid | LOINC | TRUE |  | 0.675 | 33,030 |
+| 3031674 | Blood coagulation device panel | LOINC | TRUE |  | 0.674 | 0 |
+| 46236023 | DNA analysis discrete sequence variation basic associated observations panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.673 | 0 |
+| 3044640 | Blood type and Crossmatch panel - Blood | LOINC | TRUE |  | 0.670 | 318,400 |
+| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.670 | 684,850 |
+| 1450894 | Mini-Addenbrooke's Cognitive Examination total score | SNOMED | TRUE |  | 0.669 | 0 |
+| 507530 | Dietetic Intervention for Adult Undernutrition TOM (Therapy Outcome Measure) participation score | SNOMED | TRUE |  | 0.665 | 0 |
+| 3044194 | HLA-A2 panel - Blood | LOINC | TRUE |  | 0.664 | 0 |
+| 4165125 | Modified mini-mental state examination | SNOMED | TRUE |  | 0.663 | 0 |
+| 1450896 | Mini-Addenbrooke's Cognitive Examination memory score | SNOMED | TRUE |  | 0.659 | 0 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.659 | 1,518,890 |
+| 4169175 | Mini-mental state examination | SNOMED | TRUE |  | 0.657 | 1,615,960 |
+| 37175417 | FRAIL (fatigue, resistance, ambulation, illness, and loss of weight) scale score | SNOMED | TRUE |  | 0.653 | 0 |
+| 40758337 | DNA analysis discrete sequence variation panel | LOINC | TRUE |  | 0.648 | 0 |
+| 1469682 | Chromosome analysis in Blood by Microarray | LOINC | TRUE |  | 0.638 | 0 |
+| 36203729 | Whole genome sequence analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.629 | 0 |
+| 4192546 | Blood porphyrin DNA analysis | SNOMED | TRUE |  | 0.623 | 0 |
+| 3038762 | Genetic disease DNA analysis panel | LOINC | TRUE |  | 0.623 | 0 |
+| 3966309 | Genetic disease DNA and RNA analysis [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.618 | 0 |
+| 4306239 | International normalized ratio | SNOMED | TRUE |  | 0.617 | 3,956,220 |
+| 4322045 | Polymerase chain reaction analysis | SNOMED | TRUE |  | 0.613 | 29,670 |
+| 1091656 | Hereditary multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.610 | 0 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.605 | 72,776,170 |
+| 3051367 | DNA change type | LOINC | TRUE |  | 0.602 | 1,620 |
+| 4101773 | Blood cell analysis | SNOMED | TRUE |  | 0.597 | 0 |
+| 4261078 | Calculation of international normalized ratio | SNOMED | TRUE |  | 0.596 | 92,593,680 |
+| 3040246 | Genetic analysis report | LOINC | TRUE |  | 0.596 | 273,750 |
+| 3966771 | DNAI1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.596 | 0 |
+| 1002418 | Chromosome analysis in Blood or Tissue by Microarray | LOINC | TRUE |  | 0.592 | 0 |
+| 4306576 | International normalized ratio within reference range | SNOMED | TRUE |  | 0.590 | 34,900 |
+| 21491379 | Acenocoumarol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.588 | 0 |
+| 44807544 | Adenovirus genotype determination by DNA (deoxyribonucleic acid) analysis | SNOMED | TRUE |  | 0.583 | 0 |
+| 3034698 | Nitrate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.581 | 0 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.571 | 7,019,740 |
+| 4098497 | PCR for genomic fingerprinting | SNOMED | TRUE |  | 0.506 | 0 |
+| 43055123 | DNA double strand [Mass/volume] in Specimen | LOINC | TRUE | ug/L | 0.500 | 11,070 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2654 | ab-aktuaalibikarbonaatti | mmol/l | mmol/l | 18272 | 5665 | 100% | name+unit+values | 0 | [19, 21, 22.7, 24, 24.9, 25.9, 27, 28.2, 31] | AF[21,28] AM[21,28] | N[4488];A[4675];L[808];H[878] |  |  |  | Arterial blood |  | Bicarbonate [Moles/volume] in Arterial blood |
-| 2655 | ab-bikarbonaatti | mmol/l | mmol/l | 848 | 480 | 99% | name+unit+values | 0 | [18.9, 21, 22, 23.5, 24.3, 25, 27, 28, 31] |  | A[113];L[177];H[236] |  |  |  | Arterial blood |  | Bicarbonate [Moles/volume] in Arterial blood |
-| 2656 | ab-hco3 | mmol/l | mmol/l | 5989 | 2456 | 97% | name+unit+values | 0 | [20.6, 22.3, 23.5, 24.5, 25.2, 26, 27.1, 28.9, 31.8] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[3195] |  |  | Bikarbonaatti | Arterial blood |  | Bicarbonate [Moles/volume] in Arterial blood |
-| 2657 | ab-laktaat | mmol/l | mmol/l | 5664 | 2554 | 94% | name+unit+values | 0.9 | [0.6, 0.7, 0.9, 1, 1.1, 1.3, 1.6, 1.9, 2.7] | AM[0.5,1.6] | A[1688] |  |  | Laktaatti; -Laktaatti | Arterial blood |  | Lactate [Moles/volume] in Arterial blood |
-| 2658 | ab-laktaatti | mmol/l | mmol/l | 653 | 403 | 98% | name+unit+values | 0 | [0.6, 0.7, 0.8, 1, 1.1, 1.3, 1.6, 2, 3] |  | L[90];H[154] |  |  |  | Arterial blood |  | Lactate [Moles/volume] in Arterial blood |
-| 2659 | ab-standardibikarbonaatti | mmol/l | mmol/l | 5929 | 2824 | 99% | name+unit+values | 0 | [19.8, 21.8, 23, 23.8, 24.5, 25.3, 26, 27.1, 28.9] | AF[22,26] AM[22,26] | N[1839];A[2198];L[401];H[452] |  |  |  | Arterial blood |  | Standard bicarbonate [Moles/volume] in Arterial blood |
-| 2660 | ap-lakt | mmol/l | mmol/l | 1456 | 704 | 99% | name+unit+values | 0 | [0.7, 0.8, 0.97, 1.1, 1.3, 1.5, 1.8, 2.3, 3.2] | AF[0.5,1.6] AM[0.5,1.6] | A[539] |  |  |  |  |  | Lactate [Moles/volume] in Arterial plasma |
-| 2661 | ap-laktaat | mmol/l | mmol/l | 49219 | 10416 | 99% | name+unit+values | 0.02 | [0.7, 0.8, 0.9, 1, 1.2, 1.3, 1.6, 1.9, 2.6] | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[10523];L[126];H[2759] |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Arterial plasma |
-| 2662 | ap-laktaatti | mmol/l | mmol/l | 5262 | 2303 | 99% | name+unit+values | 0 | [0.6, 0.7, 0.8, 1, 1.1, 1.3, 1.5, 1.9, 2.9] | AF[0.5,1.6] AM[0.5,1.6] | N[2519];A[954];L[31];H[561] |  |  |  |  |  | Lactate [Moles/volume] in Arterial plasma |
-| 2663 | b-co | ug/l | ug/l | 4409 | 2035 | 89% | name+unit+values | 0.02 | [0.6, 0.8, 1.1, 1.4, 1.9, 2.8, 4.2, 6.6, 11] | AF[0.5,3.9] AM[0.5,3.9] | N[300];A[2032];H[312] |  | B -Koboltti |  | Blood |  | Cobalt [Mass/volume] in Blood |
-| 2664 | b-co |  |  | 540 | 439 | 11% | name+values | 83.7 | [0.9, 1, 1, 1.1, 1.6, 2, 3.1, 4.1, 6] | AF[0.5,3.9] AM[0.5,3.9] | N[120];A[142];H[21] | BELOW 68% | B -Koboltti |  | Blood |  | Cobalt [Mass/volume] in Blood |
-| 2665 | b-hco3 | mmol/l | mmol/l | 3017 | 650 | 96% | name+unit+values | 0 | [18.9, 20.7, 22, 23, 23.9, 25, 26.1, 27.5, 30.2] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | A[1583] |  |  | Bikarbonaatti | Blood |  | Bicarbonate [Moles/volume] in Blood |
-| 2666 | cb-bikarbonaatti | mmol/l | mmol/l | 754 | 304 | 98% | name+unit+values | 0 | [19, 21, 23, 23.5, 24.3, 25.1, 27, 29, 33] |  | A[196];L[67];H[139] |  |  |  | Capillary blood |  | Bicarbonate [Moles/volume] in Capillary blood |
-| 2667 | cb-hco3 | mmol/l | mmol/l | 6213 | 2023 | 99% | name+unit+values | 0 | [18.4, 20.3, 21.9, 23, 24, 25, 26.5, 28, 32] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[3953] |  |  | Bikarbonaatti | Capillary blood |  | Bicarbonate [Moles/volume] in Capillary blood |
-| 2668 | cb-laktaat | mmol/l | mmol/l | 12061 | 6482 | 98% | name+unit+values | 1.64 | [0.9, 1.1, 1.2, 1.4, 1.5, 1.7, 2, 2.3, 2.9] | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[4919];H[252] |  |  | Laktaatti; -Laktaatti | Capillary blood |  | Lactate [Moles/volume] in Capillary blood |
-| 2669 | cb-standardibikarbonaatti | mmol/l | mmol/l | 15822 | 6592 | 99% | name+unit+values | 0 | [20, 22.1, 23.3, 24.1, 24.9, 25.6, 26.5, 27.8, 30.1] | AF[22,26] AM[22,26] MF[22,26] | N[7019];A[8208];L[56];H[148] |  |  |  | Capillary blood |  | Standard bicarbonate [Moles/volume] in Capillary blood |
-| 2670 | du-oksal | umol/24h | umol/24h | 794 | 535 | 78% | name+unit+values | 0 | [157, 212, 253, 290, 330, 371, 429, 504, 636] | AF[46,353] AM[80,502] | N[252];A[177];H[78] |  | dU-Oksalaatti |  | 24-hour urine |  | Oxalate [Moles/time] in 24 hour Urine |
-| 2671 | fb-folaat | nmol/l | nmol/l | 2987 | 2572 | 84% | name+unit+values | 0.03 | [138, 182, 234, 297, 359, 419, 481, 547, 647] | AF[150,] AM[280,] | N[156];A[10];L[13] |  | fB-Folaatti |  | Fasting blood; Foreign body / implant |  | Folate [Moles/volume] in Blood --fasting |
-| 2672 | fb-folaat |  |  | 581 | 533 | 16% | name+values | 54.04 | [233, 280, 323, 359, 386, 419, 470, 544, 641] |  | N[255];A[9] | ABOVE 2%, BELOW 5% | fB-Folaatti |  | Fasting blood; Foreign body / implant |  | Folate [Moles/volume] in Blood --fasting |
-| 2673 | fe-folaat | nmol/l | nmol/l | 103929 | 69609 | 83% | name+unit+values | 0.17 | [342, 435, 540, 687.5, 910, 1220, 1518, 1799, 2234] | AF[285,1475] AM[285,1475] MF[285,1475] MM[640,2854] | N[4382];A[11569];AA[48];L[352];H[2593];HH[166] |  | fE-Folaatti |  | Fasting erythrocyte |  | Folate [Moles/volume] in Red Blood Cells --fasting |
-| 2674 | fe-folaat |  |  | 21403 | 15148 | 17% | name | 100 |  | AF[285,1475] AM[285,1475] | N[572];A[1646];L[43];H[121];HH[26] | ABOVE 8%, BELOW <1% | fE-Folaatti |  | Fasting erythrocyte |  | Folate [Moles/volume] in Red Blood Cells --fasting |
-| 2675 | fp-folaat | nmol/l | nmol/l | 855 | 701 | 97% | name+unit+values | 0 | [7.5, 10.4, 12.6, 14.9, 18.1, 22, 28.5, 36, 45.4] | AF[7,40] AM[7,40] | N[39];A[270] |  | fP-Folaatti |  | Fasting plasma |  | Folate [Moles/volume] in Serum or Plasma --fasting |
-| 2676 | fp-fosfaatti | mmol/l | mmol/l | 1954 | 515 | 91% | name+unit+values | 0 | [0.81, 0.93, 1.02, 1.1, 1.18, 1.28, 1.4, 1.53, 1.74] | AM[0.71,1.23] | A[816] |  |  |  | Fasting plasma |  | Phosphate [Moles/volume] in Serum or Plasma --fasting |
-| 2677 | fp-kol-paketti |  |  | 1281 | 1078 | 100% | name | 100 |  |  | N[1281] |  |  |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
-| 2678 | fp-laktaat | mmol/l | mmol/l | 308301 | 33918 | 99% | name+unit+values | 0.01 | [0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.7, 2.3] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[241598];A[4579];L[13925];H[30092];HH[11] |  | fP-Laktaatti |  | Fasting plasma |  | Lactate [Moles/volume] in Serum or Plasma --fasting |
-| 2679 | fp-laktaat |  |  | 1661 | 854 | 1% | name | 100 |  | AF[0.5,2.2] AM[0.5,2.2] | N[1248];A[20] | BELOW <1% | fP-Laktaatti |  | Fasting plasma |  | Lactate [Moles/volume] in Serum or Plasma --fasting |
-| 2680 | fp-laktaatti | mmol/l | mmol/l | 2461 | 1401 | 100% | name+unit+values | 0 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2.1, 2.7] | AF[0.5,2.2] AM[0.5,2.2] MM[0.5,2.2] | A[449] |  |  |  | Fasting plasma |  | Lactate [Moles/volume] in Serum or Plasma --fasting |
-| 2681 | fs-folaat | nmol/l | nmol/l | 222038 | 131118 | 93% | name+unit+values | 0.05 | [7.4, 9.6, 11.7, 14, 16.9, 20.8, 26.1, 33.5, 43.6] | AF[7,46] AM[7,42.4] MF[8,40] MM[8,40] | N[82438];A[13733];L[8108];H[777];HH[10] |  | fS-Folaatti |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
-| 2682 | fs-folaat |  |  | 16017 | 12769 | 7% | name | 100 |  | AF[8,] AM[8,42.4] MF[8,] MM[8,] | N[5944];A[1519];L[981];H[171] | ABOVE 64%, BELOW 12% | fS-Folaatti |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
-| 2683 | fs-folaatti | nmol/l | nmol/l | 12083 | 10199 | 91% | name+unit+values | 0 | [6.9, 8.9, 11, 13.4, 16.6, 21, 27.7, 36.8, 48.5] | AF[7,] AM[7,] | N[5521];A[911];L[426] |  |  |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
-| 2684 | fs-folaatti |  |  | 1244 | 1084 | 9% | name | 100 |  | AF[7,] AM[7,] | N[256];A[252] | ABOVE 60%, BELOW 20% |  |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
-| 2685 | li-laktaat | mmol/l | mmol/l | 4275 | 3525 | 92% | name+unit+values | 0.26 | [1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.2, 2.5, 3.3] | AF[0.6,2.7] AM[0.6,2.7] | N[295];A[503];H[16] |  | Li-Laktaatti |  | Cerebrospinal fluid |  | Lactate [Moles/volume] in Cerebral spinal fluid |
-| 2686 | lipidipaketti |  |  | 672 | 574 | 100% | name | 100 |  |  | N[631] |  |  |  |  |  | Lipid panel - Serum or Plasma |
-| 2687 | mb-laktaat | mmol/l | mmol/l | 2454 | 51 | 94% | name+unit | 0 |  |  |  |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Mixed venous blood |
-| 2688 | metaboliapaketti |  |  | 2990 | 2400 | 100% | name | 100 |  |  |  |  |  |  |  |  | Metabolic panel - Serum or Plasma |
-| 2689 | p-aktuaalinenbikarbonaatti | mmol/l | mmol/l | 1912 | 905 | 100% | name+unit+values | 0 | [21, 23, 25, 26, 27, 28, 29, 30, 33] |  |  |  |  |  | Plasma |  | Bicarbonate [Moles/volume] in Serum or Plasma |
-| 2690 | p-hco3 | mmol/l | mmol/l | 303605 | 33439 | 100% | name+unit+values | 0.22 | [20, 22, 23, 24, 25, 26, 27, 28, 30] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[154018];A[16929] |  |  | Bikarbonaatti | Plasma |  | Bicarbonate [Moles/volume] in Serum or Plasma |
-| 2691 | p-hco3 |  |  | 1402 | 949 | 0% | name+values | 57.7 | [20.2, 21.9, 23.4, 25, 25.8, 27, 28.4, 30.7, 34.2] | AF[22,27] AM[22,27] | N[38];A[355] |  |  | Bikarbonaatti | Plasma |  | Bicarbonate [Moles/volume] in Serum or Plasma |
-| 2692 | p-laktaat | mmol/l | mmol/l | 21538 | 7392 | 99% | name+unit+values | 0 | [0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1, 2.7] | AF[0.6,2.4] AM[0.6,2.4] MF[0.6,2.4] MM[0.6,2.4] | A[2165];L[120];H[1017] |  |  | Laktaatti; -Laktaatti | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
-| 2693 | p-laktaatti | mmol/l | mmol/l | 18054 | 6560 | 100% | name+unit+values | 0 | [0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1, 2.7] | AF[0.6,2.4] AM[0.6,2.4] MF[0.6,2.4] MM[0.6,2.4] | N[9440];A[1906];L[154];H[849] |  |  |  | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
-| 2694 | p-uraat | mmol/l | mmol/l | 2952 | 1329 | 1% | name+unit+values | 0 | [244, 281, 311, 339, 363, 389, 418, 451, 503] | AF[155,400] AM[230,480] | N[1312];A[468];L[31];H[195] |  | P -Uraatti |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
-| 2695 | p-uraat | umol/l | umol/l | 277115 | 96885 | 97% | name+unit+values | 0.01 | [227, 268, 300, 329, 358, 389, 423, 466, 529] | AF[155,400] AM[230,480] MF[120,330] MM[120,330] | N[51270];A[54357];L[3937];H[24435] |  | P -Uraatti |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
-| 2696 | p-uraat |  |  | 4785 | 3083 | 2% | name | 100 |  | AF[155,400] AM[230,480] MF[120,330] MM[120,330] | N[101];A[860];L[134] | BELOW 10% | P -Uraatti |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
-| 2697 | p-uraatti | umol/l | umol/l | 9913 | 6108 | 88% | name+unit+values | 0.03 | [232, 269, 298, 324, 351, 380, 411, 453, 512] | AF[155,400] AM[230,480] | N[881];A[2340];L[23];H[242] |  |  |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
-| 2698 | p-uraatti |  |  | 1325 | 1139 | 12% | name+values | 49.43 | [229, 259, 288, 318, 343, 368, 398, 430, 495] | AF[155,400] AM[230,480] | N[522];A[143];H[16] |  |  |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
-| 2699 | pf-laktaat | mmol/l | mmol/l | 996 | 774 | 92% | name+unit+values | 0.8 | [1.22, 1.5, 1.8, 2.2, 2.7, 3.3, 4.16, 5.5, 8.14] |  | N[25];A[332];H[33] |  |  | Laktaatti; -Laktaatti | Pleural fluid |  | Lactate [Moles/volume] in Pleural fluid |
-| 2700 | s-b12-akt | pmol/l | pmol/l | 3424 | 1989 | 91% | name+unit+values | 0 | [63, 78, 92, 104, 118, 133, 148, 171, 210] | AF[50,] AM[50,] | A[129] |  |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 2701 | s-ca(akt) | mmol/l | mmol/l | 98737 | 23109 | 99% | name+unit+values | 0.52 | [1.11, 1.16, 1.18, 1.2, 1.22, 1.24, 1.25, 1.27, 1.31] | AF[1.2,1.35] AM[1.2,1.35] MF[1.2,1.35] MM[1.2,1.35] | N[621];A[37144] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 2702 | s-ca(akt) |  |  | 1035 | 762 | 1% | name | 100 |  | AF[1.2,1.35] AM[1.2,1.35] | A[22] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 2703 | s-ca-akt | mmol/l | mmol/l | 5289 | 2755 | 100% | name+unit+values | 0 | [1.17, 1.2, 1.21, 1.23, 1.24, 1.25, 1.26, 1.28, 1.32] | AF[1,1.5] AM[1,1.5] | A[54] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 2704 | s-uraat | umol/l | umol/l | 39564 | 25316 | 99% | name+unit+values | 0 | [237, 269, 293, 316, 340, 363, 390, 425, 474] | AF[155,400] AM[230,480] | N[9160];A[261];L[470];H[5551] |  | S -Uraatti |  | Serum |  | Urate [Moles/volume] in Serum or Plasma |
-| 2705 | s-uraatti | umol/l | umol/l | 625 | 547 | 94% | name+unit+values | 0 | [233, 258, 279, 298, 318, 345, 368, 403, 449] | AF[155,400] AM[230,480] | N[536];A[89] |  |  |  | Serum |  | Urate [Moles/volume] in Serum or Plasma |
-| 2706 | s-valpr | umol/l | umol/l | 38022 | 6715 | 96% | name+unit+values | 0.07 | [217, 280, 328, 368, 405, 443, 484, 530, 598] | AF[340,700] AM[350,700] MF[300,600] MM[300,600] | N[5830];A[8111];L[4056];H[894] |  | S -Valproaatti |  | Serum |  | Valproate [Moles/volume] in Serum or Plasma |
-| 2707 | s-valpr |  |  | 1685 | 1223 | 4% | name | 100 |  | AF[300,700] AM[300,700] MM[300,600] | N[10];A[562];L[320] | BELOW 50% | S -Valproaatti |  | Serum |  | Valproate [Moles/volume] in Serum or Plasma |
-| 2708 | s-valpr-v | umol/l | umol/l | 887 | 510 | 78% | name+unit+values | 0 | [26, 30, 35, 40, 45, 50, 57, 68, 86] | AF[30,60] AM[30,60] | N[294];A[135];L[149];H[121] |  | S -Valproaatti, vapaa |  | Serum | Free or unconjugated | Valproate.free [Moles/volume] in Serum or Plasma |
-| 2709 | s-valproaatti | umol/l | umol/l | 758 | 316 | 97% | name+unit+values | 0 | [215, 292, 347, 390, 418, 456, 494, 543, 622] | AF[350,700] AM[350,700] | N[138];A[202];L[52];H[8] |  |  |  | Serum |  | Valproate [Moles/volume] in Serum or Plasma |
-| 2710 | tarkastuspaketti1 |  |  | 1122 | 971 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2711 | tarkastuspaketti3 |  |  | 559 | 464 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2712 | tth-pakettia |  |  | 2221 | 2070 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2713 | uraatti | umol/l | umol/l | 5308 | 3142 | 100% | name+unit+values | 0 | [230, 266, 295, 322, 349, 379, 410, 452, 512] | AF[155,400] AM[230,480] | N[1488];A[954];L[71];H[340] |  |  |  |  |  | Urate [Moles/volume] in Serum or Plasma |
-| 2714 | vb-aktuaalibikarbonaatti | mmol/l | mmol/l | 2275 | 849 | 89% | name+unit+values | 0 | [17, 20, 22, 24, 25, 26, 27, 29, 31] | AF[22,29] AM[22,29] MF[22,29] MM[22,29] | N[598];A[559];L[222];H[189] |  |  |  | Venous blood |  | Bicarbonate [Moles/volume] in Venous blood |
-| 2715 | vb-hco3 | mmol/l | mmol/l | 1209 | 334 | 89% | name+unit+values | 0 | [20.5, 22, 23, 24, 24.9, 25.6, 26.8, 28, 30] | AF[24,28] AM[23,28] | N[56];A[223];L[16];H[7] |  |  | Bikarbonaatti | Venous blood |  | Bicarbonate [Moles/volume] in Venous blood |
-| 2716 | vb-laktaat | mmol/l | mmol/l | 17600 | 6205 | 96% | name+unit+values | 0.07 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2.1, 2.8] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | A[3058] |  |  | Laktaatti; -Laktaatti | Venous blood |  | Lactate [Moles/volume] in Venous blood |
-| 2717 | vb-laktaat |  |  | 703 | 598 | 4% | name+values | 83.21 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.4] | AF[0.5,2.2] AM[0.5,2.2] | A[17] |  |  | Laktaatti; -Laktaatti | Venous blood |  | Lactate [Moles/volume] in Venous blood |
-| 2718 | vb-standardibikarbonaatti | mmol/l | mmol/l | 21042 | 7694 | 100% | name+unit+values | 0 | [20.1, 22, 23.1, 24, 24.8, 25.4, 26.1, 27.1, 28.9] | AF[24,28] AM[24,28] MF[24,28] MM[24,28] | N[5516];A[7630];L[2045];H[916];HH[10] |  |  |  | Venous blood |  | Standard bicarbonate [Moles/volume] in Venous blood |
-| 2719 | vb-verikaasupaketti |  |  | 1512 | 776 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
-| 2720 | vp-laktaat | mmol/l | mmol/l | 10893 | 4607 | 98% | name+unit+values | 0 | [0.9, 1.1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.3, 2.9] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | A[2203] |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Venous plasma |
+| 2693 | -nxp2 |  |  | 874 | 765 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Nuclear matrix protein 2 Ab [Presence] in Serum |
+| 2694 | b-bnp-v |  |  | 126 | 66 | 100% | name+values | 2.38 | [27.5, 63.5, 113, 276, 389, 537, 801, 932, 1860] |  | A[88] |  |  |  | Blood | Free or unconjugated | Natriuretic peptide B [Mass/volume] in Blood |
+| 2695 | b-dnabpg |  |  | 104 | 88 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | DNA analysis in Blood |
+| 2696 | b-dnamut | form | form | 581 | 551 | 27% | name+unit | 100 |  |  |  |  |  |  | Blood |  | Gene mutation analysis in Blood |
+| 2697 | b-dnamut |  |  | 1586 | 1422 | 73% | name | 100 |  |  | A[9] |  |  |  | Blood |  | Gene mutation analysis in Blood |
+| 2698 | b-na-pt | mmol/l | mmol/l | 514 | 415 | 82% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 140, 141, 142] | AF[137,144] AM[137,144] | N[354];A[128] |  |  |  | Blood |  | Sodium [Moles/volume] in Blood |
+| 2699 | b-na-pt |  |  | 113 | 93 | 18% | name+values | 0.88 | [133, 136, 137, 138, 138, 139, 140, 141, 142] | AF[137,144] | N[82] |  |  |  | Blood |  | Sodium [Moles/volume] in Blood |
+| 2700 | b-na-v | mmol/l | mmol/l | 130 | 95 | 100% | name+unit+values | 0 | [128, 131, 132, 134, 135, 136, 137, 138, 140] |  | A[81] |  |  |  | Blood | Free or unconjugated | Sodium [Moles/volume] in Blood |
+| 2701 | b-nil |  |  | 5239 | 4643 | 100% | name | 100 |  |  | N[2355] |  |  |  | Blood |  |  |
+| 2702 | b-panel-l |  |  | 163 | 153 | 100% | name | 100 |  |  | N[77] |  |  |  | Blood |  | Panel - Blood |
+| 2703 | b-panel-m |  |  | 306 | 294 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood | Supine (lying down) | Panel - Blood |
+| 2704 | b-panel-s |  |  | 1102 | 1070 | 100% | name | 100 |  |  | N[537] |  |  |  | Blood | Stimulation, stimulated | Panel - Blood |
+| 2705 | b-pnh-la |  |  | 566 | 412 | 100% | name | 100 |  |  | N[153] |  |  |  | Blood |  | Paroxysmal nocturnal hemoglobinuria panel - Blood by Flow cytometry |
+| 2706 | b-tni-v |  |  | 272 | 161 | 100% | name | 85.66 |  |  | A[7] | BELOW 86% |  |  | Blood | Free or unconjugated | Troponin I.cardiac [Mass/volume] in Blood |
+| 2707 | bm-dnamut |  |  | 120 | 100 | 78% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Gene mutation analysis in Bone marrow |
+| 2708 | dna-läh |  |  | 273 | 268 | 100% | name | 100 |  |  |  |  |  |  |  |  | DNA analysis |
+| 2709 | dnauut1 |  |  | 166 | 165 | 100% | name | 100 |  |  |  |  |  |  |  |  | DNA extraction |
+| 2710 | mna-lyhyt |  |  | 116 | 82 | 100% | name | 75 |  |  |  |  |  |  |  |  | Mini nutritional assessment short form score |
+| 2711 | nxp2 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  | Nuclear matrix protein 2 Ab [Presence] in Serum |
+| 2712 | p-na-pa | mmol/l | mmol/l | 200 | 168 | 100% | name+unit+values | 0 | [136, 138, 140, 141, 142, 142, 143, 144, 145] | AF[137,144] AM[137,144] | L[27];H[28] |  |  |  | Plasma | Long-term / prolonged | Sodium [Moles/volume] in Serum or Plasma |
+| 2713 | p-na-pt | mmol/l | mmol/l | 530 | 309 | 100% | name+unit+values | 0 | [135, 137, 138, 139, 139, 140, 141, 141, 142] |  | A[99] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2714 | p-na. | mmol/l | mmol/l | 1467 | 727 | 100% | name+unit+values | 0 | [135, 137, 138, 140, 141, 141, 142, 143, 144] | AF[137,145] | A[295] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2715 | p-na: | mmol/l | mmol/l | 621 | 280 | 100% | name+unit+values | 0 | [132, 134, 135, 136, 138, 139, 140, 141, 142] |  | A[266] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2716 | p-nak |  |  | 261989 | 31393 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Sodium and Potassium panel - Serum or Plasma |
+| 2717 | p-nap | mmol/l | mmol/l | 342 | 109 | 100% | name+unit+values | 0.29 | [133, 135, 137, 139, 140, 141, 142, 143, 145] | AF[137,145] AM[137,145] | N[224];L[91];H[27] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2718 | p-nfl | ng/l | ng/l | 114 | 103 | 91% | name+unit+values | 0 | [7, 8.7, 11, 13.9, 16.8, 20.7, 24.5, 37.8, 61.9] |  | N[23];H[13] |  |  |  | Plasma |  | Neurofilament light polypeptide [Mass/volume] in Serum or Plasma |
+| 2719 | p-pbnp-lb | ng/l | ng/l | 1243 | 583 | 88% | name+unit+values | 0 | [112, 182, 286, 449, 697, 1048, 1454, 2139, 3782] | AF[,125] AM[,125] | A[1103] |  |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
+| 2720 | p-pbnp-lb |  |  | 174 | 141 | 12% | name | 100 |  | AM[,125] | A[37] | ABOVE 20%, BELOW 76% |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
+| 2721 | peak |  |  | 104 | 95 | 90% | name | 100 |  |  | L[31] |  |  |  |  |  | Peak expiratory flow [Volume/time] |
+| 2722 | pneag |  |  | 244 | 174 | 100% | name | 100 |  |  |  | NEG 96% |  |  |  |  | Streptococcus pneumoniae Ag [Presence] |
+| 2723 | ps-nieluag |  |  | 2330 | 2108 | 100% | name | 100 |  |  |  | NEG 4% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 2724 | pt-nselv |  |  | 381 | 138 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 2725 | pt-näesiv |  |  | 482 | 156 | 100% | name | 100 |  |  | N[48] |  |  |  | Patient |  |  |
+| 2726 | s-anaty-jt |  |  | 273 | 245 | 100% | name | 100 |  |  | A[14] |  |  |  | Serum | Follow-up test | Nuclear Ab panel - Serum |
+| 2727 | s-nfl | ng/l | ng/l | 120 | 113 | 100% | name+unit+values | 0 | [8.75, 12.4, 13.5, 16.6, 21.2, 24.6, 28.4, 40.2, 64.2] |  | N[85];H[22] |  |  |  | Serum |  | Neurofilament light polypeptide [Mass/volume] in Serum or Plasma |
+| 2728 | s-nxp2-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | Nuclear matrix protein 2 Ab [Presence] in Serum |
+| 2729 | snabb-crp |  |  | 2149 | 653 | 100% | name+values | 40.07 | [3.7, 7, 10, 15, 22, 30, 41, 57, 84] | AF[0,8] AM[0,8] | N[1159];A[990] | ABOVE <1%, BELOW 34% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 2730 | snabb-inr |  |  | 6286 | 104 | 100% | name+values | 0.37 | [1.8, 2, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.2] |  |  |  |  |  |  |  | INR in Blood |
+| 2731 | sp-anal-s |  |  | 685 | 558 | 100% | name | 100 |  |  |  |  |  |  | Sperm / semen | Stimulation, stimulated | Semen analysis panel - Semen |
+| 2732 | ts-dnaflow |  |  | 349 | 194 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | DNA analysis in Tissue by Flow cytometry |
+| 2733 | ts-dnamut | form | form | 104 | 102 | 24% | name+unit | 100 |  |  |  |  |  |  | Tissue |  | Gene mutation analysis in Tissue |
+| 2734 | ts-dnamut |  |  | 322 | 287 | 76% | name | 100 |  |  |  |  |  |  | Tissue |  | Gene mutation analysis in Tissue |
+| 2735 | ts-fnab-p |  |  | 220 | 212 | 100% | name | 100 |  |  |  |  |  |  | Tissue | Upright (standing) | Microscopic observation [Identifier] in Fine needle aspirate |
+| 2736 | ts-panel-l |  |  | 558 | 451 | 100% | name | 100 |  |  | N[363] |  |  |  | Tissue |  | Immunohistochemistry panel - Tissue |
+| 2737 | u-pneuag |  |  | 2059 | 1665 | 100% | name | 100 |  |  | A[118] | POS 6%, NEG 94% |  |  | Urine |  | Streptococcus pneumoniae Ag [Presence] in Urine |
 

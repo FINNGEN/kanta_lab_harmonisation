@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,60 +158,76 @@ Here is group 129 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5639 | -neut | % | ratio | 1172 | 341 | 100% | name+unit+values | 0 | [0.426, 0.469, 0.504, 0.531, 0.557, 0.588, 0.621, 0.659, 0.722] |  | A[130] |  |  |  |  |  |
-| 5640 | b-basofiilit | e9/l | e9/l | 27143 | 9274 | 95% | name+unit+values | 0 | [0, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06, 0.07, 0.1] | AF[0.01,0.09] AM[0.01,0.09] | N[3394];A[1294] |  |  |  | Blood |  |
-| 5641 | b-basofiilit |  |  | 1439 | 397 | 5% | name | 100 |  | AF[0.01,0.09] AM[0.01,0.09] |  |  |  |  | Blood |  |
-| 5642 | b-eos | % | % | 25788 | 14018 | 2% | name+unit+values | 0 | [1, 1.4, 2, 2.2, 2.9, 3.1, 4, 4.9, 6.2] | AF[1,5] AM[1,5] MF[1,5] | N[762];A[1369];L[1527];H[2393] |  | B -Eosinofiilit |  | Blood |  |
-| 5643 | b-eos | e9/l | e9/l | 1568651 | 234181 | 97% | name+unit+values | 0.02 | [0.02, 0.06, 0.1, 0.12, 0.15, 0.19, 0.23, 0.3, 0.4] | AF[0.03,0.44] AM[0.03,0.44] MF[0.03,0.44] MM[0.03,0.44] | N[398145];A[167816];L[72071];H[48041] |  | B -Eosinofiilit |  | Blood |  |
-| 5644 | b-eos |  |  | 22413 | 8789 | 1% | name | 100 |  | AF[0.01,0.45] AM[0.01,0.45] MF[0,0.3] MM[0,0.3] | N[1586];A[1426];L[92] | BELOW 3% | B -Eosinofiilit |  | Blood |  |
-| 5645 | b-eosinofiilit | e9/l | e9/l | 80390 | 27495 | 97% | name+unit+values | 0 | [0.01, 0.06, 0.1, 0.12, 0.15, 0.2, 0.23, 0.3, 0.4] | AF[0.01,0.44] AM[0.01,0.44] MM[0.03,0.44] | N[11664];A[12469];L[827];H[810] |  |  |  | Blood |  |
-| 5646 | b-eosinofiilit |  |  | 2352 | 835 | 3% | name | 100 |  | AF[0.01,0.45] AM[0.01,0.45] | N[35] |  |  |  | Blood |  |
-| 5647 | b-eosinofiilit,lukumäärä | e9/l | e9/l | 2863 | 904 | 100% | name+unit+values | 0 | [0.01, 0.06, 0.09, 0.12, 0.15, 0.18, 0.22, 0.27, 0.38] | AF[0.03,0.44] AM[0.03,0.44] | N[21];A[116];L[299];H[156] |  |  |  | Blood |  |
-| 5648 | b-eosinofiilit,verestä | e9/l | e9/l | 732 | 557 | 100% | name+unit+values | 0.68 | [0.05, 0.08, 0.11, 0.13, 0.16, 0.19, 0.22, 0.26, 0.37] | AF[0.03,0.44] AM[0.03,0.44] | N[645];A[87] |  |  |  | Blood |  |
-| 5649 | b-neut | % | % | 25622 | 15005 | 1% | name+unit+values | 0.02 | [42, 47, 50.5, 53.5, 56.1, 59, 62, 66, 71] | AF[40,80] AM[40,80] MF[40,75] MM[40,75] | N[2980];A[499];L[1454];H[449] |  | B -Neutrofiilit |  | Blood |  |
-| 5650 | b-neut | e9/l | e9/l | 2638717 | 266453 | 98% | name+unit+values | 0.03 | [1.69, 2.3, 2.76, 3.2, 3.67, 4.2, 4.85, 5.8, 7.57] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | N[626178];A[367796];L[63079];LL[6103];H[136016] |  | B -Neutrofiilit |  | Blood |  |
-| 5651 | b-neut |  |  | 36097 | 11185 | 1% | name | 100 |  | AF[1.6,6.3] AM[1.6,6.3] MF[1.6,6.3] MM[1.5,6.7] | N[3139];A[8221];L[956];LL[1535];H[6] | BELOW 24% | B -Neutrofiilit |  | Blood |  |
-| 5652 | b-neutrofiilit | % | % | 1076 | 691 | 1% | name+unit+values | 0 | [0.514, 0.583, 0.715, 44, 50, 55, 59, 63, 68] | AF[41,81] AM[41,81] MF[29,73] MM[29,73] | N[968];L[33];H[9] |  |  |  | Blood |  |
-| 5653 | b-neutrofiilit | e9/l | e9/l | 112867 | 30284 | 98% | name+unit+values | 0 | [1.82, 2.4, 2.88, 3.3, 3.74, 4.26, 4.9, 5.81, 7.5] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | N[18532];A[20934];L[579];LL[11];H[1984] |  |  |  | Blood |  |
-| 5654 | b-neutrofiilit |  |  | 773 | 401 | 1% | name | 100 |  | AF[1.5,6.7] AM[1.6,6.2] | N[37];A[183] | BELOW 25% |  |  | Blood |  |
-| 5655 | b-neutrofiilit,3-osa | e9/l | e9/l | 3039 | 2437 | 100% | name+unit+values | 0 | [2.3, 2.9, 3.3, 3.8, 4.2, 4.7, 5.2, 6, 7.5] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | N[2530];L[38];LL[8];H[422] |  |  |  | Blood |  |
-| 5656 | b-neutrofiilit,lukumäärä | e9/l | e9/l | 3154 | 947 | 100% | name+unit+values | 0 | [2.09, 2.72, 3.23, 3.65, 4.04, 4.52, 5.16, 6.19, 8.12] | AF[1.5,6.7] AM[1.5,6.7] | N[22];A[127];L[119];H[390] |  |  |  | Blood |  |
-| 5657 | basofiilit | % | % | 30237 | 9838 | 99% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MM[0,1] | N[27395];A[218];H[1372] |  |  |  |  |  |
-| 5658 | basofiilit,5-osa | % | % | 6309 | 5173 | 100% | name+unit+values | 0 | [0.3, 0.5, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.3] | AF[0,1] AM[0,1] | N[5091];H[1218] |  |  |  |  |  |
-| 5659 | basofiilit-osuus | % | % | 1422 | 1208 | 100% | name+unit+values | 0 | [0, 0.3, 1, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] | N[1180];A[179];H[63] |  |  |  |  |  |
-| 5660 | basofiilitosuus | % | % | 6381 | 4898 | 100% | name+unit+values | 0 | [0, 1, 1, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] | N[4121] |  |  |  |  |  |
-| 5661 | eosinofiil. |  |  | 4414 | 3161 | 100% | name+values | 4.58 | [0, 0, 0, 0, 0, 1, 1, 2, 3] |  |  |  |  |  |  |  |
-| 5662 | eosinofiilit | % | % | 31078 | 10299 | 97% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 3, 4, 6] | AF[1,6] AM[1,6] MF[0,3] MM[0,3] | N[23902];A[998];L[3088];H[1980] |  |  |  |  |  |
-| 5663 | eosinofiilit | e9/l | e9/l | 685 | 520 | 2% | name+unit+values | 0 | [0.06, 0.09, 0.11, 0.13, 0.16, 0.2, 0.24, 0.3, 0.4] | AF[0.01,0.44] AM[0.03,0.44] | N[615];A[64] |  |  |  |  |  |
-| 5664 | eosinofiilit,5-osa | % | % | 6310 | 5174 | 100% | name+unit+values | 0 | [0.9, 1.3, 1.8, 2.2, 2.6, 3, 3.6, 4.5, 6] | AF[1,6] AM[1,6] | N[5017];L[667];H[626] |  |  |  |  |  |
-| 5665 | eosinofiilit,osuus | % | % | 4885 | 4026 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,6] AM[1,6] | N[4260];H[429] |  |  |  |  |  |
-| 5666 | eosinofiilit-osuus | % | % | 1427 | 1212 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 4.5, 6] | AF[1,6] AM[1,6] | N[1206];A[191];L[13];H[17] |  |  |  |  |  |
-| 5667 | eosinofiilitosuus | % | % | 1495 | 1144 | 99% | name+unit+values | 0 | [1, 1, 2, 2, 2, 3, 3, 4, 5] | AF[1,6] | N[1304];L[110];H[81] |  |  |  |  |  |
-| 5668 | ex-eos |  |  | 610 | 473 | 100% | name+values | 87.7 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  | N[14];A[39] | POS 18%, NEG 37% | Ex-Eosinofiilit, yskös |  | Expectorate (sputum) |  |
-| 5669 | l-basofiili | % | % | 18105 | 4773 | 99% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] | A[1069] |  |  |  | Leukocyte |  |
-| 5670 | l-basofiilit | % | % | 77792 | 19589 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[51546];A[10463];H[25] |  |  |  | Leukocyte |  |
-| 5671 | l-eos | % | % | 1021444 | 151654 | 99% | name+unit+values | 0.03 | [0, 1, 1, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] MF[0,6] MM[0,6] | N[262591];A[152991];L[69650];H[39149];HH[9] |  | L -Eosinofiilit |  | Leukocyte |  |
-| 5672 | l-eos | e9/l | e9/l | 4141 | 1351 | 0% | name+unit+values | 0 | [0, 0.02, 0.08, 0.11, 0.15, 0.19, 0.23, 0.29, 0.38] | AF[0.01,0.4] AM[0.01,0.4] MF[0.01,0.4] | N[192];A[1044] |  | L -Eosinofiilit |  | Leukocyte |  |
-| 5673 | l-eos |  |  | 9608 | 4581 | 1% | name | 100 |  | AF[1,6] AM[1,6] MF[0,3] MM[0,6] | N[1414];A[1340];L[13] |  | L -Eosinofiilit |  | Leukocyte |  |
-| 5674 | l-eosinofiili | % | % | 17787 | 4657 | 100% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] | A[3975] |  |  |  | Leukocyte |  |
-| 5675 | l-eosinofiilit | % | % | 85247 | 22124 | 100% | name+unit+values | 0 | [0, 1, 2, 2, 2, 3, 4, 5, 6] | AF[1,5] AM[1,5] | N[40393];A[27751];L[85];H[36] |  |  |  | Leukocyte |  |
-| 5676 | l-eosonofiilit | % | % | 11887 | 4338 | 99% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] | A[2450] |  |  |  | Leukocyte |  |
-| 5677 | l-neut | % | % | 411075 | 77554 | 97% | name+unit+values | 0.07 | [40, 47, 51.6, 55, 58, 62, 65, 70, 76] | AF[37,75] AM[37,75] MF[40,75] MM[40,75] | N[27530];A[55979];L[5096];H[7587];HH[42] |  |  | Neutrofiilit | Leukocyte |  |
-| 5678 | l-neut | e9/l | e9/l | 4519 | 1546 | 1% | name+unit+values | 0 | [1.98, 2.49, 2.91, 3.37, 3.8, 4.3, 4.9, 5.7, 7] | AF[1.6,6.3] AM[1.6,6.3] MF[1.6,6.3] | N[64];A[730] |  |  | Neutrofiilit | Leukocyte |  |
-| 5679 | l-neut |  |  | 6122 | 3326 | 1% | name | 100 |  | AF[35,72] AM[35,72] MF[35,72] MM[35,72] | N[124];A[787];L[9] |  |  | Neutrofiilit | Leukocyte |  |
-| 5680 | l-neutrofiilit | % | % | 118623 | 34679 | 100% | name+unit+values | 0 | [42, 48.1, 53, 56, 59, 62, 65.6, 70, 76] | AF[41,81] AM[41,81] MF[40,75] MM[40,75] | N[57940];A[15144];L[535];H[922] |  |  |  | Leukocyte |  |
-| 5681 | l-neutrofiilit,liuskatumaiset | % | % | 5173 | 1725 | 98% | name+unit+values | 0 | [19, 36, 45, 52, 59, 65, 71, 77, 84] | AF[41,81] AM[41,81] | N[2887];A[1937];L[45];H[27] |  |  |  | Leukocyte |  |
-| 5682 | l-neutrofiilit,sauvatumaiset | % | % | 5094 | 1711 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[4190];A[436] |  |  |  | Leukocyte |  |
-| 5683 | neut | % | % | 74114 | 20294 | 94% | name+unit+values | 0 | [43, 48.9, 52.1, 56, 59, 62, 65, 69, 75] | AF[41,81] AM[41,81] MF[41,81] MM[41,81] | N[17854];A[8312];L[636];H[713] |  |  | Neutrofiilit |  |  |
-| 5684 | neut | e9/l | e9/l | 4351 | 591 | 6% | name+unit+values | 0 | [1.9, 2.5, 3, 3.4, 3.9, 4.4, 5.1, 5.9, 7.3] | AF[1.6,6.3] AM[1.6,6.3] | A[1001] |  |  | Neutrofiilit |  |  |
-| 5685 | neutrofiilit | % | % | 45173 | 15912 | 71% | name+unit+values | 0 | [42, 48, 52, 56, 59, 62, 65, 69, 76] | AF[37,75] AM[37,75] MF[40,75] MM[40,75] | N[26586];A[2542];L[1391];H[2934] |  |  |  |  |  |
-| 5686 | neutrofiilit | e9/l | e9/l | 12354 | 1659 | 19% | name+unit+values | 0 | [1.51, 2.18, 2.7, 3.21, 3.77, 4.4, 5.2, 6.42, 9.14] | AF[1.6,6.2] AM[1.6,6.2] | N[757];A[2386];L[614];H[967] |  |  |  |  |  |
-| 5687 | neutrofiilit |  |  | 6036 | 4128 | 9% | name+values | 11.5 | [2, 6, 11, 20, 34, 53, 70, 82, 90] | AF[1.6,6.2] AM[1.6,6.2] | N[40];A[28] | BELOW <1% |  |  |  |  |
-| 5688 | neutrofiilit,3-osa | % | % | 3040 | 2438 | 100% | name+unit+values | 0 | [52.3, 56.9, 59.9, 62.7, 65.1, 68, 70.7, 74.3, 79] | AF[40,75] AM[40,75] MF[40,76] MM[36,77] | N[2445];L[45];H[550] |  |  |  |  |  |
-| 5689 | neutrofiilit,5-osa | % | % | 6309 | 5174 | 100% | name+unit+values | 0 | [42.4, 47.3, 50.4, 53.2, 55.7, 58.2, 60.9, 64.1, 69] | AF[40,75] AM[40,75] | N[5660];L[430];H[219] |  |  |  |  |  |
-| 5690 | neutrofiilit,osuus | % | % | 4886 | 4027 | 100% | name+unit+values | 0 | [43, 48, 51, 54, 56, 59, 61, 65, 69] | AF[40,75] AM[40,75] | N[4464];L[266] |  |  |  |  |  |
-| 5691 | neutrofiilit-osuus | % | % | 2977 | 2526 | 99% | name+unit+values | 0 | [41, 46, 50, 53, 55, 58, 60.7, 64, 68] | AF[40,80] AM[41,81] | N[2687];A[140];L[125];H[25] |  |  |  |  |  |
-| 5692 | neutrofiilitosuus | % | % | 1495 | 1144 | 99% | name+unit+values | 0 | [44, 48, 52, 55, 58, 60, 63, 67, 71] | AF[40,75] | N[1328];L[85];H[82] |  |  |  |  |  |
-| 5693 | pf-neut | % | % | 1292 | 974 | 89% | name+unit+values | 3.33 | [2, 3, 5, 7, 10, 16, 25, 44, 71] |  | A[30] |  |  | Neutrofiilit | Pleural fluid |  |
-| 5694 | sy-neut | % | % | 1433 | 1027 | 86% | name+unit+values | 0 | [6, 15, 33, 52, 67, 78, 85, 90, 94] |  | N[8];A[211] |  |  | Neutrofiilit | Synovial fluid |  |
+| 5883 | -neuvola1 |  |  | 593 | 420 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5884 | -respcv19 |  |  | 197 | 193 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5885 | -respvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5886 | -rsv |  |  | 220 | 211 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  |  |  |
+| 5887 | -rsvagvt |  |  | 297 | 213 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5888 | -rsvvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[92] | POS 3%, NEG 96% |  |  |  |  |
+| 5889 | b-eosin | e9/l | e9/l | 33276 | 12749 | 100% | name+unit+values | 0 | [0.04, 0.08, 0.11, 0.14, 0.17, 0.21, 0.25, 0.32, 0.44] | AF[0.03,0.44] AM[0.03,0.44] MF[0.03,0.44] MM[0.03,0.44] | N[8];A[5579] |  |  |  | Blood |  |
+| 5890 | b-retind | osuus | % | 11249 | 5142 | 82% | name+unit+values | 0.61 | [0.4, 0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.9] |  | N[165] |  |  |  | Blood |  |
+| 5891 | b-retind |  |  | 2429 | 1626 | 18% | name | 100 |  |  | N[18] |  |  |  | Blood |  |
+| 5892 | b-retlnd | osuus | osuus | 111 | 96 | 77% | name+unit+values | 0 | [0.5, 0.5, 0.7, 0.7, 0.8, 0.9, 1, 1.1, 1.4] |  | N[75] |  |  |  | Blood |  |
+| 5893 | b-ristaus |  |  | 4487 | 2025 | 100% | name | 100 |  |  | N[2801] | POS 3%, NEG 94% |  |  | Blood |  |
+| 5894 | bentsod |  |  | 170 | 29 | 100% | name | 100 |  |  |  | POS 59%, NEG 31% |  |  |  |  |
+| 5895 | bioneuvola |  |  | 2832 | 2695 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5896 | bm-resid |  |  | 474 | 137 | 100% | name | 100 |  |  | N[118] |  |  |  | Bone marrow |  |
+| 5897 | e-rdv | % | % | 3960 | 1415 | 99% | name+unit+values | 0 | [12.7, 13, 13, 13.8, 14, 14, 15, 15, 17] | AF[0,15] AM[0,14] | N[960];A[1012];H[30] |  |  |  | Erythrocyte |  |
+| 5898 | e-reti-ma | % | % | 227 | 56 | 100% | name+unit | 0 |  |  | N[119] |  |  |  | Erythrocyte | Macro |
+| 5899 | eosin | % | % | 18343 | 13259 | 97% | name+unit+values | 0 | [1, 1.5, 1.9, 2.3, 2.7, 3.2, 3.8, 4.5, 5.9] | AF[1,6] AM[1,6] MF[1,6] | L[1633];H[1698] |  |  |  |  |  |
+| 5900 | eosin |  |  | 495 | 60 | 3% | name | 9.7 |  | AF[1,6] AM[1,6] | A[462];L[17] |  |  |  |  |  |
+| 5901 | fd-syto |  |  | 340 | 328 | 100% | name | 100 |  |  |  |  |  | -Irtosolututkimus, muu; Peritoneaalinesteen irtosolututkimus; Bronkuseritteen irtosolututkimus; Likvorin irtosolututkimus; Mahalaukun irtosolututkimus; Nenän irtosolututkimus; Pleuranesteen irtosolututkimus; Rintarauhaseritteen irtosolututkimus; Virtsan irtosolututkimus; Ysköksen irtosolututkimus; Kohdun irtosolututkimus; Irtosolututkimus, nivelneste; Irtosolututkimus, poskiontelo; Irtosolututkimus, silmän sidekalvo |  |  |
+| 5902 | fp-fe | umol/l | umol/l | 170684 | 63198 | 99% | name+unit+values | 0.03 | [5, 7, 8.7, 10.3, 11.9, 13.6, 15.5, 18, 22] | AF[9,34] AM[9,34] MF[9,34] MM[9,34] | N[49631];A[32146];L[22762];H[1108] |  | fP-Rauta |  | Fasting plasma |  |
+| 5903 | fp-fe |  |  | 1548 | 1267 | 1% | name | 100 |  | AF[9,34] AM[9,34] | N[38];A[19];L[13] | BELOW 2% | fP-Rauta |  | Fasting plasma |  |
+| 5904 | fp-rauta | umol/l | umol/l | 6749 | 3757 | 93% | name+unit+values | 0.03 | [5, 7.1, 9, 10.6, 12.3, 14.2, 16, 18.6, 22.5] | AF[9,34] AM[9,34] | N[404];A[2057];L[84] |  |  |  | Fasting plasma |  |
+| 5905 | fp-rauta |  |  | 543 | 470 | 7% | name+values | 11.05 | [5, 7, 8, 10, 12, 14, 16, 18, 22] | AF[9,34] AM[9,34] | N[328];A[155] |  |  |  | Fasting plasma |  |
+| 5906 | fs-fe | umol/l | umol/l | 44959 | 21495 | 97% | name+unit+values | 0 | [5, 7.5, 9, 11, 13, 15, 17, 20, 24] | AF[9,34] AM[9,34] MF[9,34] MM[9,34] | N[4910];A[11156];L[1320];H[209] |  | fS-Rauta |  | Fasting serum |  |
+| 5907 | fs-fe |  |  | 1241 | 816 | 3% | name+values | 52.86 | [5, 7, 9, 10, 12, 13.4, 15, 18, 23] | AF[9,34] AM[9,34] | N[293];A[344];AA[22];L[32] | BELOW <1% | fS-Rauta |  | Fasting serum |  |
+| 5908 | fs-rauta | umol/l | umol/l | 156 | 123 | 90% | name+unit+values | 0 | [6, 8, 10, 12, 14, 16, 18, 21, 26] | AF[9,34] AM[9,34] | N[113] |  |  |  | Fasting serum |  |
+| 5909 | l-eos-hy | % | % | 144 | 121 | 96% | name+unit+values | 1.39 | [0, 0, 1, 1, 1, 2, 2, 3, 3] |  | A[39] |  |  |  | Leukocyte |  |
+| 5910 | l-eos-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[1,6] | N[63];L[35];H[13] |  |  |  | Leukocyte |  |
+| 5911 | l-eos-m | % | % | 7452 | 2232 | 91% | name+unit+values | 0.01 | [0, 0, 1, 1, 1, 2, 3, 3.5, 5] | AF[1,6] AM[1,6] | N[17];A[2746] |  |  |  | Leukocyte | Supine (lying down) |
+| 5912 | l-eos-m |  |  | 775 | 356 | 9% | name+values | 47.23 | [0, 0, 1, 1, 1, 2, 3, 3, 5] | AF[1,6] AM[1,6] | N[38];A[286] |  |  |  | Leukocyte | Supine (lying down) |
+| 5913 | l-eosin | % | % | 103921 | 22348 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,5] AM[1,5] MF[1,5] MM[1,5] | A[24712] |  |  |  | Leukocyte |  |
+| 5914 | l-eosin |  |  | 303 | 216 | 0% | name | 100 |  | AF[1,5] AM[1,5] | A[9] |  |  |  | Leukocyte |  |
+| 5915 | l-segm | % | % | 135 | 83 | 39% | name+unit+values | 0 | [8, 17, 28, 36, 43, 48, 57, 65, 74] | AF[40,75] AM[40,75] | N[14];A[71] |  |  |  | Leukocyte |  |
+| 5916 | l-segm |  |  | 207 | 122 | 61% | name+values | 46.86 | [11, 20, 31, 40, 47, 53, 58, 65, 75] | AF[40,75] AM[40,75] | N[149] |  |  |  | Leukocyte |  |
+| 5917 | neuvola1 |  |  | 12334 | 7694 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5918 | neuvolanäy |  |  | 1938 | 1258 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5919 | p-fe | umol/l | umol/l | 2840 | 1754 | 79% | name+unit+values | 0 | [5.5, 7.7, 9.5, 11.2, 13.2, 14.9, 16.9, 19.4, 23.3] | AF[9,34] AM[9,34] MF[9,34] | A[211];L[584];H[45] |  |  | Rauta | Plasma |  |
+| 5920 | p-fe |  |  | 760 | 564 | 21% | name+values | 35.66 | [5.1, 6.8, 8.6, 10, 12.2, 14, 16.4, 19.5, 23.5] |  | L[162];H[13] |  |  | Rauta | Plasma |  |
+| 5921 | p-rasuraat | umol/l | umol/l | 153 | 51 | 62% | name+unit | 0 |  |  | A[129] |  |  |  | Plasma |  |
+| 5922 | p-rauta | umol/l | umol/l | 140 | 91 | 100% | name+unit+values | 0 | [4.8, 6.5, 7.4, 10.3, 12.5, 14.8, 16.7, 21.9, 28.4] |  | A[55] |  |  |  | Plasma |  |
+| 5923 | p-reumafa |  |  | 198 | 171 | 75% | name | 100 |  |  |  | BELOW 100% |  |  | Plasma |  |
+| 5924 | p-rvvt-l |  |  | 1905 | 1521 | 100% | name | 100 |  |  | N[34] | POS 6%, NEG 76% |  |  | Plasma |  |
+| 5925 | pt-notsd |  |  | 226 | 211 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5926 | pt-rasukg |  |  | 109 | 104 | 100% | name | 100 |  |  | N[6] |  |  |  | Patient |  |
+| 5927 | pt-rr-pa |  |  | 378 | 323 | 100% | name | 100 |  |  |  |  |  |  | Patient | Long-term / prolonged |
+| 5928 | pt-sprneuvolanäytteet |  |  | 315 | 228 | 100% | name | 100 |  |  | N[82] |  |  |  | Patient |  |
+| 5929 | pt-syke | times/min | times/min | 159 | 146 | 100% | name+unit+values | 0 | [55, 60, 63, 67, 71, 74, 78, 83, 89] |  |  |  |  |  | Patient |  |
+| 5930 | pt-syn |  |  | 947 | 594 | 100% | name | 100 |  |  | N[947] |  |  |  | Patient |  |
+| 5931 | rasvat |  |  | 811 | 461 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5932 | rauta | umol/l | umol/l | 4737 | 2896 | 97% | name+unit+values | 0 | [5.2, 7.4, 9.2, 10.9, 12.5, 14.2, 16.1, 18.6, 22.9] | AF[9,34] AM[9,34] MM[5,25] | N[3068];A[127];L[1227];H[91] |  |  |  |  |  |
+| 5933 | rauta |  |  | 170 | 124 | 3% | name+values | 44.71 | [3, 4.2, 4.9, 5.5, 6, 7.3, 7.9, 8.6, 8.9] |  | A[94] |  |  |  |  |  |
+| 5934 | resgnsvi |  |  | 2111 | 966 | 100% | name | 100 |  |  |  | NEG 11% |  |  |  |  |
+| 5935 | reuma |  |  | 264 | 255 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5936 | rsv |  |  | 1507 | 946 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  |
+| 5937 | s-leusyto |  |  | 276 | 37 | 100% | name | 100 |  |  | A[12] |  |  |  | Serum |  |
+| 5938 | s-reumapa |  |  | 172 | 167 | 100% | name | 100 |  |  | N[7] |  |  |  | Serum |  |
+| 5939 | s-reumpak |  |  | 583 | 570 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 5940 | s-rsvcf | titre | titre | 605 | 521 | 58% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 32, 32] |  | N[11];H[6] |  |  |  | Serum |  |
+| 5941 | s-rsvcf |  |  | 447 | 395 | 42% | name | 91.05 |  |  | N[27] | BELOW 84% |  |  | Serum |  |
+| 5942 | s-tes-vlik | pmol/l | pmol/l | 3054 | 2284 | 98% | name+unit+values | 0 | [132, 163, 184, 200, 217, 234, 255, 280, 327] | AM[220,800] | L[1402];H[13] |  |  |  | Serum |  |
+| 5943 | s-tesmsvl | pmol/l | pmol/l | 151 | 137 | 100% | name+unit+values | 0.66 | [8, 9, 12, 14, 16, 22, 28, 47, 140] |  | N[77];A[8];L[39];H[17] |  |  |  | Serum |  |
+| 5944 | s-testo-vl | pmol/l | pmol/l | 1580 | 911 | 81% | name+unit+values | 0 | [89, 124, 145, 163, 183, 203, 230, 266, 334] | AM[190,560] | N[12];A[815] |  |  |  | Serum |  |
+| 5945 | s-testo-vl |  |  | 381 | 223 | 19% | name+values | 49.08 | [69, 109, 118, 129, 142, 148, 157, 174, 243] |  | A[172] |  |  |  | Serum |  |
+| 5946 | s-testoms | nmol/l | nmol/l | 869 | 572 | 90% | name+unit+values | 0 | [0.4, 0.6, 0.9, 1.2, 1.8, 3.5, 7.3, 11.3, 15.5] | AF[0.4,2] | N[409];A[84];L[118];H[101] |  |  |  | Serum |  |
+| 5947 | s-testov | % | % | 149 | 118 | 69% | name+unit+values | 0 | [1, 1.2, 1.3, 1.4, 1.5, 1.5, 1.6, 1.7, 1.8] | AM[0.9,2.1] |  |  |  |  | Serum |  |
+| 5948 | testo/shbg |  |  | 667 | 523 | 100% | name+values | 0 | [9.3, 15.3, 23.3, 36.8, 69, 220.6, 343.8, 438, 592.6] | AM[410,1400] | A[244] |  |  |  |  |  |
+| 5949 | ts-resepto |  |  | 1079 | 933 | 100% | name | 100 |  |  | A[74] |  |  |  | Tissue |  |
+| 5950 | u-kems-hy |  |  | 1450 | 960 | 100% | name | 100 |  |  |  | POS 21%, NEG 13% |  |  | Urine |  |
+| 5951 | u-raskaus |  |  | 157 | 130 | 100% | name | 100 |  |  |  | NEG 89% |  |  | Urine |  |
+| 5952 | u-resist. |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  | Urine |  |
+| 5953 | u-sed |  |  | 2162 | 622 | 100% | name | 100 |  |  | N[2162] |  |  |  | Urine |  |
+| 5954 | u-sg | kg/l | kg/l | 3821 | 2147 | 98% | name+unit+values | 0 | [1.005, 1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.025] |  | N[130] |  |  |  | Urine |  |
 

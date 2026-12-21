@@ -1,0 +1,183 @@
+{
+  "rows": [
+    {
+      "row_id": 7042,
+      "omop_concept_id": "40765161",
+      "omop_concept_name": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human bocavirus DNA bcs 'bocavirus,nukleenihappo' ; [Presence] bcs 'NEG 99%' in pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleenihappo' (nucleic acid amplification)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7043,
+      "omop_concept_id": "3964675",
+      "omop_concept_name": "Candida albicans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Candida albicans DNA bcs 'candidaalbicans,nukleiinihappo' ; [Presence] bcs value_missing_p is 100 and qualitative NAA is standard despite empty pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7044,
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs 'koronavirus229e,nukleiinihappo' ; [Presence] bcs 'NEG 99%' in pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7045,
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs 'koronavirushku1,nukleiinihappo' ; [Presence] bcs 'NEG 99%' in pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7046,
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs 'koronavirusnl63,nukleiinihappo' ; [Presence] bcs 'NEG 99%' in pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7047,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs 'koronavirusoc43,nukleiinihappo' ; [Presence] bcs 'NEG 98%' in pos_neg_p and 'A[14]' flag ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7048,
+      "omop_concept_id": "3012202",
+      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Varicella zoster virus DNA bcs '-vzvnho' and LongName 'Vesirokkovirus, nukleiinihappo' ; [Presence] bcs '(kval)' in LongName and 'POS 12%, NEG 74%' in pos_neg_p ; in Specimen bcs leading '-' states no specimen ; by NAA with probe detection bcs 'nho' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7049,
+      "omop_concept_id": "3050332",
+      "omop_concept_name": "BK virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs 'bk-virus,nukleiinihappo' ; [Presence] bcs 'POS 14%, NEG 49%' in pos_neg_p and 'A[72];AA[52]' flags with no numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "POS+NEG is 63% (below 80%) and value_missing_p is 100, though abnormality flags without L/H support qualitative reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 7050,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs 'covid-19,nukleiinihappo' ; [Presence] bcs 'POS 8%, NEG 81%' in pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7051,
+      "omop_concept_id": "3008909",
+      "omop_concept_name": "Norovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Norovirus RNA bcs 'norovirus,nukleiinihappo' ; [Presence] bcs 'NEG 79%' in pos_neg_p and 'N[34];A[16]' flags ; in Stool bcs 'f-' prefix (Feces) ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7052,
+      "omop_concept_id": "3009161",
+      "omop_concept_name": "Rotavirus dsRNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Rotavirus dsRNA bcs 'rotavirus,nukleiinihappo' (rotavirus genome is dsRNA) and chosen in_target concept with 75,520 records ; [Presence] bcs 'NEG 99%' in pos_neg_p ; in Stool bcs 'f-' prefix (Feces) ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647461",
+          "reason": "Exact component 'Rotavirus RNA' matching generic 'nukleiinihappo', but in_target is FALSE and record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 7053,
+      "omop_concept_id": "3037636",
+      "omop_concept_name": "JC virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs 'jc-virus,nukleiinihappo' ; [Presence] bcs 'NEG 75%' in pos_neg_p with no numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7054,
+      "omop_concept_id": "3042596",
+      "omop_concept_name": "Human coronavirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus RNA bcs 'koronavirus,nukleiinihappo(k' ; [Presence] bcs 'NEG 94%' in pos_neg_p and truncated '(k' for '(kval)' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7055,
+      "omop_concept_id": "21493354",
+      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Varicella zoster virus DNA bcs 'vesirokkovirus,nukleiinihappo' ; [Presence] bcs no quantitative qualifier in name and value_missing_p 100 ; in Cerebral spinal fluid bcs 'li-' prefix ; by NAA with non-probe detection bcs 'nukleiinihappo' and highest record_count (8,850 vs 6,000) among equally fitting NAA methods",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016894",
+          "reason": "Probe-based NAA is common for standalone PCR assays and the code does not specify probe vs non-probe detection"
+        },
+        {
+          "omop_concept_id": "3052840",
+          "reason": "No pos_neg_p or values are present to completely rule out quantitative viral load reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 7056,
+      "omop_concept_id": "21493354",
+      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Varicella zoster virus DNA bcs 'vzvnho' and LongName 'Vesirokkovirus, nukleiinihappo' ; [Presence] bcs '(kval)' in LongName and 'POS 2%, NEG 97%' in pos_neg_p ; in Cerebral spinal fluid bcs 'li-' prefix ; by NAA with non-probe detection bcs 'nho' and higher record_count (8,850 vs 6,000) among equally fitting NAA methods",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016894",
+          "reason": "Probe-based NAA is common for standalone PCR assays and the code does not specify probe vs non-probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 7057,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs 'pikornavirus,nukleiinihappo' (diagnostic picornavirus PCR targets shared 5'UTR of rhinovirus and enterovirus, and no family-level Picornavirus candidate exists) ; [Presence] bcs 'NEG 86%' in pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Picornavirus is a virus family broader than Rhinovirus+Enterovirus, though in Finnish respiratory PCR panels it conventionally covers Rhinovirus+Enterovirus"
+        }
+      ]
+    },
+    {
+      "row_id": 7058,
+      "omop_concept_id": "1176173",
+      "omop_concept_name": "BK virus + JC virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "BK virus + JC virus DNA bcs 'polyoomavirus,nukleiinihappo' (clinical polyomavirus PCR screens for human polyomaviruses BK and JC, and no generic Polyomavirus candidate exists) ; [Presence] bcs qualitative NAA convention without kvant qualifier ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Polyomavirus is stated at the family/genus level without explicitly naming BK+JC, and neither pos_neg_p nor numeric values are present"
+        }
+      ]
+    },
+    {
+      "row_id": 7059,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs 'rs-virus,nukleiinihappo' ; [Presence] bcs qualitative RSV NAA convention with value_missing_p 100 and 'POS <1%, NEG 2%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 18 rows in group 158 could be mapped to `in_target` LOINC concepts for viral or fungal nucleic acid amplification (`nukleiinihappo` / `nho`). Most rows were straightforward qualitative `[Presence]` assays supported by `pos_neg_p` shares. Three process/vocabulary gaps stood out: (1) `f-rotavirus,nukleiinihappo` (7052) had `Rotavirus RNA [Presence] in Stool by NAA with probe detection` (`647461`) marked `in_target=FALSE` with 0 records, so `Rotavirus dsRNA` (`3009161`, `in_target=TRUE`, 75,520 records) was chosen instead; (2) family-level Finnish names `pikornavirus,nukleiinihappo` (7057) and `polyoomavirus,nukleiinihappo` (7058) lacked exact family-level LOINC concepts in the candidate pool and were mapped to their clinical diagnostic equivalents `Rhinovirus+Enterovirus RNA` (`3040684`) and `BK virus + JC virus DNA` (`1176173`); and (3) for CSF VZV (`7055`, `7056`), both probe and non-probe NAA detection candidates fitted the Finnish name equally, requiring a tie-break on `record_count` in favor of `21493354`."
+}

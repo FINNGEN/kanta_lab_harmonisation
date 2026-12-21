@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 7015,
+      "loinc_name_guess": "Adenovirus DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7016,
+      "loinc_name_guess": "Adenovirus DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7017,
+      "loinc_name_guess": "Astrovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7018,
+      "loinc_name_guess": "Astrovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7019,
+      "loinc_name_guess": "Astrovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7020,
+      "loinc_name_guess": "Gastrointestinal bacterial pathogen panel - Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7021,
+      "loinc_name_guess": "Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7022,
+      "loinc_name_guess": "Enterovirus RNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7023,
+      "loinc_name_guess": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7024,
+      "loinc_name_guess": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7025,
+      "loinc_name_guess": "Gastrointestinal pathogen panel - Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7026,
+      "loinc_name_guess": "Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7027,
+      "loinc_name_guess": "Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7028,
+      "loinc_name_guess": "Human herpesvirus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7029,
+      "loinc_name_guess": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7030,
+      "loinc_name_guess": "Gastrointestinal pathogen panel - Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7031,
+      "loinc_name_guess": "Meningitis and Encephalitis pathogen panel - Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7032,
+      "loinc_name_guess": "Gastrointestinal pathogen panel - Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7033,
+      "loinc_name_guess": "Norovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7034,
+      "loinc_name_guess": "Norovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7035,
+      "loinc_name_guess": "Norovirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7036,
+      "loinc_name_guess": "Human parechovirus RNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7037,
+      "loinc_name_guess": "Rotavirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7038,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7039,
+      "loinc_name_guess": "Sapovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7040,
+      "loinc_name_guess": "Sapovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7041,
+      "loinc_name_guess": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    }
+  ],
+  "reflection": "All 27 rows in this group are qualitative nucleic acid amplification (NAA) tests, predominantly sub-tests of gastrointestinal stool panels (`uloste`/`ulosteesta`) and CSF meningitis/encephalitis panels (`likvori`). Key challenges and ambiguities in this group include: (1) **Missing metadata and local spellings**: `LongName` and `analyte_meaning` were completely empty, and `prefix_meaning` was only populated once (`7025`), while local names contained spelling variants and typos (`nukeliinihappo`, `eschericiacolik1`) and embedded Kuntaliitto code numbers (`8905` in `7035`). Resolving Finnish specimen words and code numbers (e.g. `8905`) before this step would help. (2) **Missing specimen on sub-tests**: Rows `7035` (`norovirus,nukleiinihappoosatutk8905`) and `7038` (`rs-virus,nukleiinihappo(kval),osatutkimus`) omit the specimen in the name because they are panel sub-tests (`osatutkimus`), forcing a fallback to `in Specimen` rather than `in Stool` or respiratory specimen. Linking sub-tests to their parent order code would resolve the specimen cleanly. (3) **Panel vs. summary screen ambiguity**: Rows `7020` (`bakteerit,nukleiinihappo(kval),uloste`) and `7032` (`mikrobit,nukleiinihappo(kval),uloste`) carry `POS`/`NEG` text in `pos_neg_p`, which could represent either a multiplex panel order/header or an overall screen summary result (`Bacteria/Microorganism DNA [Presence] in Stool` vs. a LOINC panel term). (4) **LOINC target specificity**: For stool viruses like `adenovirus` (`7015`, `7016`) and `norovirus` (`7033`-`7035`), LOINC contains both generic terms and subtype-specific terms (e.g. `Adenovirus 40+41`, `Norovirus genogroup I and II`), which cannot be distinguished from the Finnish names alone."
+}

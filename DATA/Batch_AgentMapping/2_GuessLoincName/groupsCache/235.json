@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "row_id": 10195,
+      "loinc_name_guess": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10196,
+      "loinc_name_guess": "Insulin-like growth factor-I [Z-score] in Serum or Plasma"
+    },
+    {
+      "row_id": 10197,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 10198,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10199,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10200,
+      "loinc_name_guess": "Pathology report addendum"
+    },
+    {
+      "row_id": 10201,
+      "loinc_name_guess": "Pathology report addendum"
+    },
+    {
+      "row_id": 10202,
+      "loinc_name_guess": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10203,
+      "loinc_name_guess": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10204,
+      "loinc_name_guess": "Placental growth factor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10205,
+      "loinc_name_guess": "Testosterone.free [Moles/volume] in Serum or Plasma by calculation"
+    },
+    {
+      "row_id": 10206,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 10207,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    }
+  ],
+  "reflection": "This group mixes well-defined endocrine tests with local administrative and reporting codes. Rows 10198 (näytteenottomaksu) and 10199 (patologian laskutus) are pure billing/fee labels with no laboratory analyte and were left empty, while 10200 and 10201 (patologian lisälausunto/lisävastaus) are supplementary pathology report wrappers mapped to Pathology report addendum so the next step can decide whether a document concept applies. Row 10197 (kemiallinenseulontapika,valinnanvapauskokeilu) omits the U- prefix and embeds a pilot-program tag, but in Finnish lab practice kemiallinen seulonta refers to urine dipstick screening alongside 10206 and 10207. Row 10203 (s-igf1) lacks a unit but its deciles and reference ranges (5-35) confirm nmol/l ([Moles/volume]), matching 10202. Finally, 10205 (s-testo,vap,laskmassasp) combines calculated free testosterone with a mass-spectrometry method tag on the underlying total testosterone/SHBG inputs, creating ambiguity over whether LOINC models it simply as by calculation."
+}

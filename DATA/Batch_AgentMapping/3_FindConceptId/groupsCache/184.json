@@ -1,0 +1,524 @@
+{
+  "rows": [
+    {
+      "row_id": 7940,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri and value_missing_p is 100 with A flags ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Culture bcs TEST_NAME contains viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7941,
+      "omop_concept_id": "3013867",
+      "omop_concept_name": "Bacteria identified in Specimen by Aerobe culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri and pos_neg_p is NEG 90% ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Aerobe culture bcs TEST_NAME contains viljely,aerobi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7942,
+      "omop_concept_id": "3011298",
+      "omop_concept_name": "Bacteria identified in Specimen by Anaerobe culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri and pos_neg_p is NEG 90% ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Anaerobe culture bcs TEST_NAME contains viljely,anaerobi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7943,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs LongName is -Bakteeri, viljely ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Culture bcs baktvi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7944,
+      "omop_concept_id": "3053028",
+      "omop_concept_name": "Streptococcus sp identified in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus sp identified bcs LongName says -Streptococcus without specifying beta-hemolytic ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Organism specific culture bcs LongName says jatkoviljely (seulottu näyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024740",
+          "reason": "In Finnish practice, a follow-up Streptococcus culture on a screened sample often specifically targets beta-hemolytic streptococci."
+        }
+      ]
+    },
+    {
+      "row_id": 7945,
+      "omop_concept_id": "3043614",
+      "omop_concept_name": "Bacteria identified in Aspirate by Culture",
+      "reasoning": "Bacteria identified bcs analyte_meaning Bakteeri, viljely and bakt in TEST_NAME ; in Aspirate bcs prefix af- and prefix_meaning Aspiration fluid ; by Culture bcs vi in TEST_NAME and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7946,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs prefix b- and verestä in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7947,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs prefix b- and prefix_meaning Blood ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7948,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs prefix b- and veriviljely in TEST_NAME ; by Culture bcs veriviljely in TEST_NAME, though seulonta (screening) suggests presence rather than full identification",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Bacteria [Presence] in Blood by Culture concept is present in the candidate list to match the seulonta (screening) qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 7949,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs prefix b- and prefix_meaning Blood ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7950,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs prefix b- and prefix_meaning Blood ; by Culture bcs viljely in TEST_NAME, though seulonta and pos_neg_p NEG 90% suggest a presence screening result",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Bacteria [Presence] in Blood by Culture concept is in the candidates to capture the seulonta qualifier and 90% NEG reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 7951,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs prefix b- and verestä in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7952,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs LongName B -Bakteeri, viljely ; in Blood bcs prefix b- and prefix_meaning Blood ; by Culture bcs baktvi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7953,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs veriviljelynäytteestä in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7954,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs virtsasta in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7955,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs virtsasta in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7956,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs virtsasta in TEST_NAME ; by Culture bcs maljaviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7957,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Specimen bcs no specimen stated in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7958,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs verestä in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7959,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs virtsasta in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7960,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs verestä in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7961,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs virtsasta in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7962,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Sputum bcs ysköksestä in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7963,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME bakteeri,viljelyjanuk orders both bacterial culture (viljely) and nucleic acid detection (nuk) on an unspecified specimen, and no candidate panel covers both culture and nucleic acid testing.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7964,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs virtsasta in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7965,
+      "omop_concept_id": "3025941",
+      "omop_concept_name": "Bacteria identified in Stool by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteerit ; in Stool bcs uloste in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7966,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME bakteeriulosteviljelyjanho combines bacterial stool culture (viljely) and nucleic acid detection (nho), and the candidate list lacks a combined culture and nucleic acid panel for stool.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7967,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs virtsasta in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7968,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Blood bcs verestä in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7969,
+      "omop_concept_id": "1092251",
+      "omop_concept_name": "Bacteria identified in Bronchoalveolar lavage by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Bronchoalveolar lavage bcs prefix bl- and bal-näyte in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7970,
+      "omop_concept_id": "1092251",
+      "omop_concept_name": "Bacteria identified in Bronchoalveolar lavage by Culture",
+      "reasoning": "Bacteria identified bcs analyte_meaning Bakteeri, viljely and bakt in TEST_NAME ; in Bronchoalveolar lavage bcs prefix bl- and prefix_meaning Bronchoalveolar lavage ; by Culture bcs vi in TEST_NAME and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7971,
+      "omop_concept_id": "3014398",
+      "omop_concept_name": "Bacteria identified in Bone by Aerobe culture",
+      "reasoning": "Bacteria identified bcs analyte_meaning Bakteeri, viljely and bakt in TEST_NAME ; in Bone bcs prefix bo- and prefix_meaning Bone ; by Aerobe culture bcs plain Bone by Culture is absent from candidates and Aerobe adds the least method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234834",
+          "reason": "Bone bacterial cultures routinely include both aerobic and anaerobic incubation, and this concept has similar usage in OHDSI."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Plain Bacteria identified in Bone by Culture without aerobe/anaerobe qualifier is missing from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 7972,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Sputum bcs prefix ex- and prefix_meaning Expectorate (sputum) ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7973,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Sputum bcs prefix ex- and ysköksestä in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7974,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria identified bcs LongName Ex-Bakteeri, viljely ; in Sputum bcs prefix ex- and prefix_meaning Expectorate (sputum) ; by Culture bcs baktvi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7975,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME f-bakt.viljelyjanho combines fecal bacterial culture (viljely) and nucleic acid detection (nho), and no candidate panel covers both culture and nucleic acid testing in stool.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7976,
+      "omop_concept_id": "3016914",
+      "omop_concept_name": "Bacteria identified in Cerebral spinal fluid by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Cerebral spinal fluid bcs prefix li- and prefix_meaning Cerebrospinal fluid ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7977,
+      "omop_concept_id": "3016914",
+      "omop_concept_name": "Bacteria identified in Cerebral spinal fluid by Culture",
+      "reasoning": "Bacteria identified bcs LongName Li-Bakteeri, viljely ; in Cerebral spinal fluid bcs prefix li- and prefix_meaning Cerebrospinal fluid ; by Culture bcs baktvi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7978,
+      "omop_concept_id": "3012475",
+      "omop_concept_name": "Bacteria identified in Throat by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Throat bcs prefix ps- and prefix_meaning Pharyngeal secretion ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7979,
+      "omop_concept_id": "3012475",
+      "omop_concept_name": "Bacteria identified in Throat by Culture",
+      "reasoning": "Bacteria identified bcs LongName Ps-Bakteeri, viljely ; in Throat bcs prefix ps- and prefix_meaning Pharyngeal secretion ; by Culture bcs baktvi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7980,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic [Presence] bcs streptokokki follow-up of screened sample clinically targets beta-hemolytic streptococci and pos_neg_p shows NEG 21% ; in Throat bcs prefix ps- and prefix_meaning Pharyngeal secretion ; by Organism specific culture bcs jatkoviljely(seulottunäyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053028",
+          "reason": "Matches generic Streptococcus sp without assuming beta-hemolytic, though it loses the Throat specimen."
+        },
+        {
+          "omop_concept_id": "3000924",
+          "reason": "More specific to Streptococcus pyogenes if only group A is targeted, though Finnish follow-up throat cultures usually cover groups A, C, and G."
+        }
+      ]
+    },
+    {
+      "row_id": 7981,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic [Presence] bcs analyte_meaning -Streptococcus, jatkoviljely (seulottu näyte) in throat screening clinically targets beta-hemolytic streptococci ; in Throat bcs prefix ps- and prefix_meaning Pharyngeal secretion ; by Organism specific culture bcs strjvi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053028",
+          "reason": "Matches generic Streptococcus sp without assuming beta-hemolytic, though it loses the Throat specimen."
+        },
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Targets Streptococcus pyogenes specifically if only group A is reported."
+        }
+      ]
+    },
+    {
+      "row_id": 7982,
+      "omop_concept_id": "1469525",
+      "omop_concept_name": "Bacteria identified in Pus by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Pus bcs prefix pu- and prefix_meaning Pus ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7983,
+      "omop_concept_id": "2720515",
+      "omop_concept_name": "Culture, bacterial, urine; quantitative, sensitivity study",
+      "reasoning": "Culture, bacterial and sensitivity study bcs TEST_NAME contains bakteeri,jatkoviljely,herkkyydet ; urine bcs prefix u- and prefix_meaning Urine ; chosen over LOINC candidates because no LOINC candidate combines Urine culture and susceptibility",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203273",
+          "reason": "LOINC identification and susceptibility panel matching jatkoviljely and herkkyydet, but uses Isolate instead of Urine."
+        },
+        {
+          "omop_concept_id": "3026008",
+          "reason": "Standard LOINC for urine bacterial culture, though it omits susceptibility testing (herkkyydet)."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "2720515 is an HCPCS billing code implying quantitative culture, whereas no LOINC Bacterial culture and susceptibility panel - Urine is in the candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 7984,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7985,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7986,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7987,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7988,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7989,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri and value_missing_p is 100 with A[2861] ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs partikkelilask.jatko denotes follow-up urine culture after particle counting screen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7990,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7991,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and (virtsa) in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7992,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and virtsa in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7993,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and virtsasta in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7994,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7995,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs TEST_NAME contains bakteeri ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7996,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs LongName U -Bakteeri, viljely ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs baktvi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7997,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs jatkoviljely of urine following screening ; in Urine bcs virtsan in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 184 consists of 58 bacterial culture codes across Specimen, Blood, Urine, Sputum, BAL, CSF, Throat, Stool, Aspirate, Pus, and Bone. **Mapped (55/58):** Most routine bacterial cultures mapped cleanly to standard `Bacteria identified in <System> by Culture` LOINC concepts, including `pu-bakteeri,viljely1` (7982) which mapped to `1469525` (`Pus`) rather than the earlier guess `Abscess`. **Unmapped / gaps (3/58):** Combined culture + nucleic acid codes (`7963`, `7966`, `7975`) were left unmapped because no candidate panel covers both culture and NAA simultaneously. **Candidate gaps & imperfect fits:** Plain `Bacteria identified in Bone by Culture` was missing for `bo-baktvi` (7971, forcing a low-certainty choice of `Aerobe culture`), `Bacteria [Presence] in Blood by Culture` was missing for screening codes `7948` and `7950`, `Streptococcus sp identified in Throat by Organism specific culture` was missing for `7980` and `7981`, and `u-bakteeri,jatkoviljely,herkkyydet` (7983) had no LOINC urine culture+susceptibility panel so it fell back to HCPCS `2720515`. **Process note:** The earlier pass guessed several non-existent panel names (`Bacteria culture and nucleic acid panel`, `Bacteria culture and susceptibility panel - Urine`) and `Abscess` for `Pu-`, reinforcing the need to verify against actual code prefixes and candidate concepts."
+}

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,73 +142,73 @@ Here is group 107.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3041449 | Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 321,910 |
-| 3010391 | Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine | LOINC | TRUE | /10*6 | 1.000 | 61,200 |
-| 3011960 | Natriuretic peptide B [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 6,007,880 |
-| 3029187 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 2,860,760 |
-| 3049714 | Procollagen type I.N-terminal propeptide [Mass/volume] in Serum | LOINC | TRUE | ug/L | 1.000 | 129,690 |
-| 42869547 | Procollagen type III.N-terminal propeptide [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.982 | 3,910 |
-| 3017388 | Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in 24 hour Urine | LOINC | TRUE | /10*6 | 0.980 | 3,740 |
-| 3045170 | Collagen crosslinked N-telopeptide/Creatinine [Ratio] in Urine | LOINC | TRUE | mg/mol | 0.971 | 7,950 |
-| 3040526 | Collagen crosslinked C-telopeptide [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.961 | 0 |
-| 3029435 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.961 | 1,930 |
-| 37169331 | Collagen cross linked N-telopeptide/creatinine molar concentration ratio in urine | SNOMED | TRUE |  | 0.960 | 0 |
-| 46236075 | Procollagen type I.N-terminal propeptide [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.958 | 17,060 |
-| 648637 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.957 | 0 |
-| 3044171 | Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine by Immunoassay | LOINC | TRUE | /10*6 | 0.957 | 2,120 |
-| 42529224 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.955 | 5,650 |
-| 40760866 | Procollagen type III.N-terminal propeptide [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.946 | 0 |
-| 3042993 | Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in 24 hour Urine by Immunoassay | LOINC | TRUE | /10*6 | 0.945 | 0 |
-| 42870364 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ng/L | 0.944 | 4,964,660 |
-| 1469712 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ng/L | 0.941 | 0 |
-| 3052295 | Natriuretic peptide B [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.941 | 23,020 |
-| 3053321 | Collagen crosslinked C-telopeptide/Creatinine [Ratio] in Urine | LOINC | TRUE | mg/mol | 0.940 | 0 |
-| 648230 | Collagen crosslinked N-telopeptide [Measurement] in Urine | LOINC | FALSE |  | 0.939 | 0 |
-| 649308 | Natriuretic peptide.B prohormone N-Terminal [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.935 | 0 |
-| 42529225 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.932 | 0 |
-| 3031569 | Natriuretic peptide B [Mass/volume] in Blood | LOINC | TRUE | ng/L | 0.929 | 11,995,540 |
-| 3044942 | Collagen crosslinked N-telopeptide [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.925 | 4,680 |
-| 3049183 | Collagen crosslinked C-telopeptide [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 3045969 | Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Specimen by Immunoassay | LOINC | TRUE | /10*3 | 0.919 | 0 |
-| 648631 | Collagen crosslinked N-telopeptide/Creatinine [Measurement] in Urine | LOINC | FALSE |  | 0.917 | 0 |
-| 3014038 | Collagen crosslinked N-telopeptide [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.917 | 37,410 |
-| 1469767 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Body fluid by Immunoassay | LOINC | TRUE | ng/L | 0.916 | 0 |
-| 3008440 | Collagen crosslinked N-telopeptide [Moles/volume] in Serum | LOINC | TRUE | umol/L | 0.912 | 35,490 |
-| 3037024 | Collagen crosslinked N-telopeptide [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.909 | 0 |
-| 37208672 | Procollagen type III N-terminal propeptide mass concentration in serum | SNOMED | TRUE |  | 0.906 | 0 |
-| 646465 | Collagen crosslinked C-telopeptide [Measurement] in Urine | LOINC | FALSE |  | 0.902 | 0 |
-| 646953 | Natriuretic peptide B [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.902 | 0 |
-| 40761054 | Collagen crosslinked C-telopeptide [Mass/volume] in 24 hour Urine | LOINC | TRUE | ng/L | 0.897 | 0 |
-| 4008117 | Collagen crosslinked N-telopeptide measurement | SNOMED | TRUE |  | 0.895 | 385,400 |
-| 1469998 | Natriuretic peptide B [Mass/volume] adjusted for eGFR in Serum or Plasma | LOINC | TRUE | ng/L | 0.891 | 0 |
-| 44816885 | Collagen crosslinked C-telopeptide [Z-score] in Serum or Plasma | LOINC | TRUE | 1 | 0.890 | 0 |
-| 37208671 | Procollagen type III N-terminal propeptide arbitrary concentration in serum | SNOMED | TRUE |  | 0.872 | 0 |
-| 40759746 | Procollagen type III [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.867 | 0 |
-| 3028330 | Procollagen type III [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.863 | 0 |
-| 3039628 | Collagen crosslinked C-telopeptide [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.862 | 0 |
-| 37172253 | Collagen N-telopeptide fragments mass concentration in serum | SNOMED | TRUE |  | 0.853 | 0 |
-| 3021530 | Procollagen type I [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.840 | 1,690 |
-| 4213656 | Procollagen type III N-terminal propeptide level | SNOMED | TRUE |  | 0.840 | 0 |
-| 4166553 | Procollagen type I amino-terminal propeptide level | SNOMED | TRUE |  | 0.801 | 7,090 |
-| 44789335 | Procollagen type III peptide measurement | SNOMED | TRUE |  | 0.796 | 0 |
-| 44812287 | Serum procollagen type I N-terminal propeptide measurement | SNOMED | TRUE |  | 0.783 | 0 |
+| 3006109 | Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 1.000 | 44,230 |
+| 3019250 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 1.000 | 358,790 |
+| 3001850 | Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 1.000 | 10,350 |
+| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 1.000 | 7,810 |
+| 3011547 | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 1.000 | 8,740 |
+| 3002348 | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 1.000 | 6,310 |
+| 3005757 | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 1.000 | 14,530 |
+| 3032768 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE |  | 1.000 | 0 |
+| 3026785 | Coagulation factor VII activity actual/normal [Molar ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.961 | 0 |
+| 3030959 | Coagulation factor X activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.954 | 4,170 |
+| 3020066 | Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.953 | 5,040 |
+| 36304905 | Coagulation factor IX activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.948 | 0 |
+| 3001036 | Coagulation factor VII+Coagulation factor X actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.942 | 0 |
+| 3017528 | Coagulation factor IX Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.933 | 0 |
+| 3013178 | Coagulation factor XIII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.928 | 0 |
+| 3024402 | Coagulation factor VII+Acarboxy Ag activity actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.927 | 0 |
+| 3023945 | Coagulation factor V Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.925 | 0 |
+| 3015816 | F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.924 | 21,070 |
+| 3033904 | Coagulation factor XI Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.920 | 0 |
+| 3026136 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation.2 stage | LOINC | TRUE | % | 0.920 | 1,060 |
+| 3011832 | Coagulation factor VIII activity [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.918 | 2,190 |
+| 1469950 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Bovine factor X substrate + Chromogenic | LOINC | TRUE | % | 0.918 | 0 |
+| 3020783 | Coagulation factor X Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.917 | 0 |
+| 3030424 | Coagulation factor VII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.917 | 1,530 |
+| 40762140 | F5 gene p.His1299Arg [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.915 | 0 |
+| 3052074 | Coagulation factor VIII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.915 | 2,770 |
+| 3034792 | Coagulation factor XII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.913 | 0 |
+| 3035613 | Coagulation factor XIII activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.908 | 1,190 |
+| 3007204 | Coagulation factor IX activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.908 | 0 |
+| 3005075 | Coagulation factor X+Acarboxy Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.907 | 0 |
+| 3002907 | Coagulation factor XII activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.906 | 0 |
+| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.900 | 359,320 |
+| 3041934 | Coagulation factor XI activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.898 | 0 |
+| 37019707 | F5 gene c.1691G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.872 | 0 |
+| 3016347 | F5 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.833 | 12,180 |
+| 3047791 | CFTR gene c.2789+5G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.829 | 0 |
+| 3025008 | F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.828 | 41,860 |
+| 3030784 | F13A1 gene p.Val34Leu [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.827 | 0 |
+| 3009055 | F5 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.826 | 117,320 |
+| 1761610 | FCGR3A gene.p.Phe176Val [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.822 | 0 |
+| 36660277 | F2 gene.c.20210G>A and c.1691G>A panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.819 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4824 | b-probnp | ng/l | ng/l | 1344 | 597 | 88% | name+unit+values | 0 | [130, 215, 345, 567, 843, 1186, 1658, 2403, 4000] | AF[0,300] AM[0,300] | N[297];A[842] |  |  | Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi | Blood |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood |
-| 4825 | p-bnp | ng/l | ng/l | 94632 | 31491 | 94% | name+unit+values | 0 | [20, 37, 59, 89.3, 133, 197, 292, 461, 888] | AF[,100] AM[,100] MF[,35] MM[,35] | N[1782];A[56636];AA[8];H[6037] |  | P -Natriureettinen peptidi, B-tyypin (32-) |  | Plasma |  | Natriuretic peptide B [Mass/volume] in Serum or Plasma |
-| 4826 | p-bnp |  |  | 5670 | 3716 | 6% | name | 100 |  | AF[,100] AM[,100] MF[,35] MM[,35] | N[54];A[1802];AA[8] | ABOVE 4%, BELOW 38% | P -Natriureettinen peptidi, B-tyypin (32-) |  | Plasma |  | Natriuretic peptide B [Mass/volume] in Serum or Plasma |
-| 4827 | p-natriureettinenpeptidi,b-tyypinn-terminaalin | ng/l | ng/l | 6824 | 3006 | 88% | name+unit+values | 0 | [83, 148, 233, 373, 626, 1036, 1739, 3047, 6029] | AF[,352] AM[,229] | A[4621] |  |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 4828 | p-natriureettinenpeptidi,b-tyypinn-terminaalin |  |  | 971 | 747 | 12% | name | 100 |  | AF[,352] AM[,229] |  | BELOW 26% |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 4829 | p-natriureettinenpeptidi,b-tyypn-term.propeptidi | ng/l | ng/l | 3583 | 2093 | 91% | name+unit+values | 0 | [101, 180, 296, 491, 842, 1401, 2248, 3775, 7210] | AF[0,738] AM[0,486] | A[2268] |  |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 4830 | p-probnp | ng/l | ng/l | 395377 | 120049 | 95% | name+unit+values | 0.14 | [81, 143, 238, 396, 664, 1090, 1750, 2904, 5863] | AF[0,352] AM[0,241] MF[0,155] MM[0,84] | N[40788];A[161167];H[77081];HH[10] |  | P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 4831 | p-probnp |  |  | 22277 | 16094 | 5% | name | 100 |  | AF[0,247] AM[0,194] MF[0,155] MM[0,84] | N[6263];A[654];H[56] | ABOVE 3%, BELOW 82% | P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 4832 | s-ictp | ug/l | ug/l | 858 | 612 | 92% | name+unit+values | 0 | [2.7, 3.3, 3.8, 4.4, 4.9, 5.8, 6.6, 8.1, 11.3] |  | N[23];A[374];H[18] |  | S -Kollageeni I:n karboksiterminaalinen telopeptidi |  | Serum |  | Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma |
-| 4833 | s-piiinp | ug/l | ug/l | 2148 | 1312 | 89% | name+unit+values | 0.14 | [5.2, 6.2, 7.05, 8, 8.9, 9.7, 11, 12.45, 15.3] | AF[4.95,8.1] AM[,8.1] | N[63];A[677];H[79] |  | S -Prokollageeni III:n aminoterminaalinen propeptidi |  | Serum |  | Procollagen type III.N-terminal propeptide [Mass/volume] in Serum or Plasma |
-| 4834 | s-pinp | ug/l | ug/l | 3765 | 1753 | 97% | name+unit+values | 0 | [17.5, 23, 30, 36, 45, 57, 72, 99, 175] | AF[15,59] AM[15,59] | N[541];A[839];L[37];H[316] |  | S -Prokollageeni I:n aminoterminaalinen propeptidi |  | Serum |  | Procollagen type I.N-terminal propeptide [Mass/volume] in Serum or Plasma |
-| 4835 | s-probnp | ng/l | ng/l | 2563 | 2138 | 92% | name+unit+values | 0 | [28.2, 42.7, 58.6, 79.8, 109.3, 151, 219, 430, 1290] | AF[0,125] AM[,125] | N[849];A[81];H[861] |  | S -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi |  | Serum |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 4836 | u-intp | nmol/mmol | nmol/mmol | 2140 | 1034 | 65% | name+unit+values | 0 | [16, 23, 29, 36, 43, 54, 69, 93, 150] | AF[,65] AM[,63] | N[7];A[468];H[65] |  | U -Kollageeni I:n aminoterminaalinen telopeptidi |  | Urine |  | Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine |
-| 4837 | u-intp |  |  | 1086 | 611 | 33% | name | 95.03 |  |  | N[670];A[17];L[54];H[218] | ABOVE 2%, BELOW 1% | U -Kollageeni I:n aminoterminaalinen telopeptidi |  | Urine |  | Collagen crosslinked N-telopeptide in Urine |
+| 4828 | b-fv-d | form | form | 139 | 136 | 2% | name+unit | 100 |  |  |  |  | B -Hyytymistekijä V geeni, DNA-tutkimus |  | Blood | DNA test | F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method |
+| 4829 | b-fv-d |  |  | 8543 | 7685 | 98% | name | 100 |  |  | N[1925];A[13] | NEG <1% | B -Hyytymistekijä V geeni, DNA-tutkimus |  | Blood | DNA test | F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method |
+| 4830 | b-hyytymistekijävgeeni,dna-tutkimus |  |  | 227 | 199 | 100% | name | 100 |  |  | N[12] |  |  |  | Blood |  | F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method |
+| 4831 | hyytymistekijävgeeni,dna-tutkimus |  |  | 183 | 146 | 100% | name | 100 |  |  |  |  |  |  |  |  | F5 gene.c.1601G>A [Presence] in Blood or Tissue by Molecular genetics method |
+| 4832 | p-fix | % | % | 1519 | 1158 | 95% | name+unit+values | 0 | [46, 71, 83, 93, 101, 110, 118, 128, 143] | AF[70,140] AM[70,140] | N[439];A[260];L[101];H[74] |  | P -Hyytymistekijä IX |  | Plasma |  | Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4833 | p-fv | % | % | 7244 | 3039 | 96% | name+unit+values | 0.04 | [44, 59, 70, 80, 90, 100, 111, 123, 140] | AF[65,140] AM[65,140] MF[65,140] MM[65,140] | N[1716];A[1556];L[886];H[275] |  | P -Hyytymistekijä V |  | Plasma |  | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4834 | p-fv |  |  | 266 | 235 | 4% | name+values | 40.98 | [69, 81, 89, 96, 101, 105, 112, 120, 134] | AF[79,139] AM[70,140] | N[14];A[46];L[7] | BELOW 5% | P -Hyytymistekijä V |  | Plasma |  | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4835 | p-fvii | % | % | 1891 | 1605 | 90% | name+unit+values | 0.16 | [48, 69, 86, 96, 104, 113, 123, 135, 151] | AF[76,170] AM[76,170] | N[379];A[300];L[157];H[29] |  | P -Hyytymistekijä VII |  | Plasma |  | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4836 | p-fvii |  |  | 200 | 182 | 10% | name+values | 26.5 | [67, 82, 91, 98, 107, 114, 125, 138, 162] | AF[78,155] | N[8];A[21] |  | P -Hyytymistekijä VII |  | Plasma |  | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4837 | p-fviii | % | % | 6596 | 4380 | 89% | name+unit+values | 0.05 | [82, 107, 127, 150, 171, 195, 224, 263, 325] | AF[70,160] AM[70,160] MF[70,160] MM[70,160] | N[1318];A[1066];L[214];H[2771] |  | P -Hyytymistekijä VIII |  | Plasma |  | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4838 | p-fviii |  |  | 821 | 600 | 11% | name+values | 54.93 | [86, 101, 113, 125, 140, 162, 180, 202, 234] | AF[60,160] AM[70,160] | N[37];A[134];L[12];H[119] | ABOVE 8%, BELOW <1% | P -Hyytymistekijä VIII |  | Plasma |  | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4839 | p-fviiire | % | % | 267 | 41 | 75% | name+unit | 0.75 |  |  |  |  | P-Hyytymistekijä VIII, rekombinantti |  | Plasma |  | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method |
+| 4840 | p-fx | % | % | 932 | 789 | 48% | name+unit+values | 0.32 | [46, 65, 76, 83, 91, 98, 105, 112, 123] | AF[73,128] AM[73,128] | N[89];A[223];L[81] |  | P -Hyytymistekijä X |  | Plasma |  | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4841 | p-fx |  |  | 997 | 924 | 52% | name+values | 88.06 | [66, 79, 83, 90, 95, 99, 106, 113, 121] | AF[73,128] AM[73,128] | N[228];A[20] |  | P -Hyytymistekijä X |  | Plasma |  | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4842 | p-fxi | % | % | 403 | 298 | 30% | name+unit+values | 0 | [49, 64, 75, 82, 90, 97, 105, 116, 141] | AF[60,120] | N[84];A[84];L[23];H[32] |  | P -Hyytymistekijä XI |  | Plasma |  | Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4843 | p-fxi |  |  | 923 | 855 | 70% | name | 98.92 |  |  | N[255];H[11] | ABOVE 1% | P -Hyytymistekijä XI |  | Plasma |  | Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4844 | p-fxii | % | % | 374 | 286 | 29% | name+unit+values | 0.27 | [39, 49, 59, 67, 76, 86, 95, 104, 120] | AF[52,142] | N[82];A[78];L[24];H[12] |  | P -Hyytymistekijä XII |  | Plasma |  | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4845 | p-fxii |  |  | 930 | 862 | 71% | name | 98.82 |  | AF[60,150] | N[257];A[10] | BELOW 1% | P -Hyytymistekijä XII |  | Plasma |  | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4846 | p-fxiii | % | % | 2289 | 1288 | 93% | name+unit+values | 0.13 | [47, 57, 68, 78, 90, 100, 114, 127, 142] | AF[76,156] AM[76,156] | N[516];A[418];L[449];H[24] |  | P -Hyytymistekijä XIII |  | Plasma |  | Coagulation factor XIII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4847 | p-fxiii |  |  | 178 | 163 | 7% | name+values | 24.16 | [92, 100, 108, 115, 122, 128, 133, 137, 152] | AF[64,154] | N[15];A[15] |  | P -Hyytymistekijä XIII |  | Plasma |  | Coagulation factor XIII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4848 | p-hyytymistekijäviii | % | % | 280 | 232 | 96% | name+unit+values | 0 | [101, 124, 141, 161, 183, 205, 234, 274, 328] | AF[70,160] | N[28];A[160];H[17] |  |  |  | Plasma |  | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4849 | p-hyytymistekijäviii(t) | % | % | 125 | 46 | 93% | name+unit | 0 |  |  | N[47];A[78] |  |  |  | Plasma |  | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay |
+| 4850 | p-hyytymistekijäviii. | % | % | 131 | 93 | 100% | name+unit+values | 0 | [107, 123, 148, 163, 186, 204, 217, 269, 367] |  | N[9];A[82] |  |  |  | Plasma |  | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay |
 

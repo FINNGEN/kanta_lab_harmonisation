@@ -1,0 +1,573 @@
+{
+  "rows": [
+    {
+      "row_id": 7744,
+      "omop_concept_id": "3025892",
+      "omop_concept_name": "Trichomonas vaginalis Ag [Presence] in Genital specimen",
+      "reasoning": "Trichomonas vaginalis Ag bcs -trvaag and LongName Trichomonas vaginalis, antigeeni ; [Presence] bcs POS 2%, NEG 92% and N/A flags ; in Genital specimen bcs no specimen prefix (-) in code and Genital specimen is the closest available Ag concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code has leading '-' (unspecified specimen) while candidate specifies Genital specimen; Trichomonas vaginalis Ag [Presence] in Specimen is absent from candidates"
+        },
+        {
+          "omop_concept_id": "3032246",
+          "reason": "Trichomonas vaginalis Ag [Presence] in Vaginal fluid is also common for genital Trichomonas antigen tests"
+        }
+      ]
+    },
+    {
+      "row_id": 7745,
+      "omop_concept_id": "42868427",
+      "omop_concept_name": "Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichomonas vaginalis DNA bcs -trvanho and LongName Trichomonas vaginalis, nukleiinihappo ; [Presence] bcs (kval) and NEG 93% ; in Specimen bcs leading '-' gives no specimen ; by NAA with probe detection bcs nho / nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045342",
+          "reason": "Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection has 1.47M records and is used if the assay targets rRNA (e.g., TMA) rather than DNA"
+        }
+      ]
+    },
+    {
+      "row_id": 7746,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches Escherichia coli presence in Blood without adding an unstated DNA/NAA method; available E. coli candidates are in Stool/CSF/Serum/generic Specimen or Positive blood culture by NAA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7747,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches Haemophilus influenzae presence in Blood without adding unstated qualifiers; the only Blood candidate is serotype-specific Haemophilus influenzae B DNA by NAA, and generic Specimen candidates add DNA by NAA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7748,
+      "omop_concept_id": "1469649",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs campylobacternukl.haponos. ; [Presence] bcs NEG 95% and nukl.haponos. ; in Stool bcs osatutk8905 (subtest of stool GI pathogen panel 8905) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870368",
+          "reason": "Campylobacter sp DNA.diarrheagenic [Presence] in Stool by NAA with probe detection has 88,320 records for enteric Campylobacter PCR"
+        },
+        {
+          "omop_concept_id": "1092359",
+          "reason": "Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection avoids inferring Stool when f- is not explicit in the string"
+        }
+      ]
+    },
+    {
+      "row_id": 7749,
+      "omop_concept_id": "36305771",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryptosporidiumspp.nukl.haponos. ; [Presence] bcs nukl.haponos. qualitative detection ; in Stool bcs osatutk8905 (subtest of stool GI pathogen panel 8905) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493473",
+          "reason": "Cryptosporidium sp DNA [Presence] in Stool by NAA with non-probe detection has 69,620 records if the GI multiplex panel uses non-probe detection"
+        },
+        {
+          "omop_concept_id": "40763599",
+          "reason": "Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection avoids inferring Stool when f- is not explicit"
+        }
+      ]
+    },
+    {
+      "row_id": 7750,
+      "omop_concept_id": "1469822",
+      "omop_concept_name": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli shiga-like toxin DNA bcs ehecnho and analyte_meaning enterohemorrhaginen, nukleiinihappo (EHEC is defined by Shiga-like toxin genes) ; [Presence] bcs POS <1%, NEG 99% and (kval) ; in Stool bcs EHEC PCR is a stool assay (no Specimen candidate for shiga-like toxin DNA) ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091794",
+          "reason": "Escherichia coli Stx1 and Stx2 toxin stx1+stx2 genes [Presence] in Stool if stx1+stx2 gene-specific LOINC is preferred"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code ehecnho omits specimen prefix f- while candidate specifies in Stool"
+        }
+      ]
+    },
+    {
+      "row_id": 7751,
+      "omop_concept_id": "1617228",
+      "omop_concept_name": "Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enterotoxigenic DNA bcs etecnho and analyte_meaning enterotoksigeeninen, nukleiinihappo ; [Presence] bcs POS <1%, NEG 99% and (kval) ; in Stool bcs ETEC PCR is a stool assay (no Specimen single-result DNA candidate) ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493558",
+          "reason": "Escherichia coli enterotoxigenic eltA+estB genes [Presence] in Stool by NAA with probe detection has 22,580 records for toxin-gene PCR"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code etecnho omits specimen prefix f- while candidate specifies in Stool"
+        }
+      ]
+    },
+    {
+      "row_id": 7752,
+      "omop_concept_id": "1469649",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs f-campylobacterspp.(jejuni&coli)nukl.haponos ; [Presence] bcs NEG 96% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870368",
+          "reason": "Campylobacter sp DNA.diarrheagenic [Presence] in Stool by NAA with probe detection captures the diarrheagenic species (jejuni/coli) specifically and has 88,320 records"
+        },
+        {
+          "omop_concept_id": "1616367",
+          "reason": "Campylobacter coli+jejuni+upsaliensis DNA [Presence] in Stool by NAA with probe detection is a multi-species concept but adds upsaliensis"
+        }
+      ]
+    },
+    {
+      "row_id": 7753,
+      "omop_concept_id": "3020489",
+      "omop_concept_name": "Escherichia coli shiga-like toxin [Presence] in Stool by Immunoassay",
+      "reasoning": "Escherichia coli shiga-like toxin bcs f-ehec and LongName enterohemorrhaginen (no DNA/nho stated) ; [Presence] bcs NEG 43% and N[16] ; in Stool bcs f- prefix (Feces) ; by Immunoassay bcs no method-free EHEC/shiga-like toxin in Stool candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469822",
+          "reason": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection if the older f-ehec code was actually used for PCR"
+        },
+        {
+          "omop_concept_id": "3012394",
+          "reason": "Escherichia coli verotoxin [Presence] in Specimen has no unstated method qualifier, though it loses the Stool specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 7754,
+      "omop_concept_id": "1469822",
+      "omop_concept_name": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli shiga-like toxin DNA bcs f-ehecnho and LongName enterohemorrhaginen, nukleiinihappo ; [Presence] bcs POS <1%, NEG 98% and (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091794",
+          "reason": "Escherichia coli Stx1 and Stx2 toxin stx1+stx2 genes [Presence] in Stool if stx1+stx2 gene-specific concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 7755,
+      "omop_concept_id": "1469822",
+      "omop_concept_name": "Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli shiga-like toxin DNA bcs f-escherichiacoli,enterohemorrhaginen,nukleiinihappo(kval) ; [Presence] bcs (kval) and NEG 91% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091794",
+          "reason": "Escherichia coli Stx1 and Stx2 toxin stx1+stx2 genes [Presence] in Stool if stx1+stx2 gene-specific concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 7756,
+      "omop_concept_id": "1617228",
+      "omop_concept_name": "Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enterotoxigenic DNA bcs f-escherichiacoli,enterotoksigeeninen,nukleiinihappo(kval) ; [Presence] bcs (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493558",
+          "reason": "Escherichia coli enterotoxigenic eltA+estB genes [Presence] in Stool by NAA with probe detection has 22,580 records"
+        },
+        {
+          "omop_concept_id": "21492845",
+          "reason": "Escherichia coli enterotoxigenic ltA+st1a+st1b genes [Presence] in Stool by NAA with non-probe detection has 69,620 records"
+        }
+      ]
+    },
+    {
+      "row_id": 7757,
+      "omop_concept_id": "1617228",
+      "omop_concept_name": "Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Escherichia coli enterotoxigenic DNA bcs f-etecnho and LongName enterotoksigeeninen, nukleiinihappo ; [Presence] bcs POS <1%, NEG 97% and (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493558",
+          "reason": "Escherichia coli enterotoxigenic eltA+estB genes [Presence] in Stool by NAA with probe detection has 22,580 records"
+        },
+        {
+          "omop_concept_id": "21492845",
+          "reason": "Escherichia coli enterotoxigenic ltA+st1a+st1b genes [Presence] in Stool by NAA with non-probe detection has 69,620 records"
+        }
+      ]
+    },
+    {
+      "row_id": 7758,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs f-plesiomonasshigelloides,nukleiinihappo(kval) ; [Presence] bcs (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493466",
+          "reason": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with non-probe detection has 69,620 records if non-probe NAA is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7759,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs f-plesiomonasshigelloidesnukl.haponos. ; [Presence] bcs NEG 97% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7760,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs f-plesnho and LongName Plesiomonas shigelloides, nukleiinihappo ; [Presence] bcs NEG 98% and (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7761,
+      "omop_concept_id": "1616933",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs f-salmonellaspp.nukl.haponos ; [Presence] bcs NEG 97% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493883",
+          "reason": "Salmonella sp spaO gene [Presence] in Stool by NAA with probe detection has 53,660 records if gene-specific"
+        },
+        {
+          "omop_concept_id": "21493467",
+          "reason": "Salmonella enterica+bongori DNA [Presence] in Stool by NAA with non-probe detection has 75,190 records"
+        }
+      ]
+    },
+    {
+      "row_id": 7762,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Trichomonas sp in Stool concept for f-tricna (F -Trichomonas, natiivivalmiste); all Light microscopy candidates are wrong specimens (Urine, Genital, Vaginal fluid, Semen, Cervix, Prostatic fluid) and Specimen by Wet preparation specifies Trichomonas vaginalis rather than intestinal Trichomonas sp",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7763,
+      "omop_concept_id": "37020818",
+      "omop_concept_name": "Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Yersinia enterocolitica DNA bcs f-yersiniaenterocoliticanukl.haponos. ; [Presence] bcs NEG 96% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7764,
+      "omop_concept_id": "3050675",
+      "omop_concept_name": "Wet mount panel - Vaginal fluid",
+      "reasoning": "Wet mount panel bcs fl-trihina and LongName Trichomonas ja hiiva, natiivivalmiste (combined wet mount test) ; in Vaginal fluid bcs fl- prefix (Vaginal discharge)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Wet mount panel - Vaginal fluid is a broader standard wet mount panel rather than naming only Trichomonas and Yeast"
+        }
+      ]
+    },
+    {
+      "row_id": 7765,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code fl-trihivi (Fl-Trichomonas ja hiiva, viljely) is a combined culture panel for both Trichomonas and Yeast in vaginal fluid; no candidate covers both organisms by culture (candidates cover only Trichomonas or only Fungus/Yeast)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7766,
+      "omop_concept_id": "37020937",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblianukl.haponos. ; [Presence] bcs nukl.haponos. qualitative detection ; in Stool bcs osatutk8905 (subtest of stool GI pathogen panel 8905) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493476",
+          "reason": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection has 69,620 records"
+        },
+        {
+          "omop_concept_id": "21493564",
+          "reason": "Giardia lamblia 18S rRNA [Presence] in Stool by NAA with probe detection has 28,780 records"
+        }
+      ]
+    },
+    {
+      "row_id": 7767,
+      "omop_concept_id": "40764127",
+      "omop_concept_name": "Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Haemophilus influenzae DNA bcs haemophilusinfluenzae,nukleiinihappo ; [Presence] bcs (kval) and NEG 90% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7768,
+      "omop_concept_id": "40764127",
+      "omop_concept_name": "Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Haemophilus influenzae DNA bcs haemophilusinfluenzaenukleii ; [Presence] bcs POS 11%, NEG 83% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleii (truncated nukleiinihappo)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7769,
+      "omop_concept_id": "40764127",
+      "omop_concept_name": "Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Haemophilus influenzae DNA bcs haemophilusinfluenzaenukleiinihappo ; [Presence] bcs (kval) and POS 9%, NEG 74% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7770,
+      "omop_concept_id": "1988720",
+      "omop_concept_name": "Haemophilus influenzae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Haemophilus influenzae DNA bcs haemophilusinfluezae,nukleiinihappo ; [Presence] bcs (kval) and NEG 23% ; in Cerebral spinal fluid bcs likvori ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493349",
+          "reason": "Haemophilus influenzae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection has 14,420 records if a non-probe meningitis panel is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7771,
+      "omop_concept_id": "1988643",
+      "omop_concept_name": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Escherichia coli K1 DNA bcs li-escherichiacolik1nukl.haponos. ; [Presence] bcs NEG 100% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493348",
+          "reason": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection has 8,850 records if part of a non-probe meningitis panel"
+        }
+      ]
+    },
+    {
+      "row_id": 7772,
+      "omop_concept_id": "1988720",
+      "omop_concept_name": "Haemophilus influenzae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Haemophilus influenzae DNA bcs li-haemophilusinfluenzaenukl.haponos. ; [Presence] bcs NEG 100% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493349",
+          "reason": "Haemophilus influenzae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection has 14,420 records if part of a non-probe meningitis panel"
+        }
+      ]
+    },
+    {
+      "row_id": 7773,
+      "omop_concept_id": "1988744",
+      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Listeria monocytogenes DNA bcs li-l.monocytogenesnukl.haponos. ; [Presence] bcs NEG 100% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493350",
+          "reason": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection has 14,420 records if part of a non-probe meningitis panel"
+        }
+      ]
+    },
+    {
+      "row_id": 7774,
+      "omop_concept_id": "3016894",
+      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Varicella zoster virus DNA bcs li-varicella-zosternukl.haponos. ; [Presence] bcs nukl.haponos. qualitative detection ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493354",
+          "reason": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection has 8,850 records if part of a non-probe meningitis panel"
+        }
+      ]
+    },
+    {
+      "row_id": 7775,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs plesiomonasshigelloides (Plesiomonas is tested in multiplex stool GI PCR) ; [Presence] bcs NEG 99% and N[432] ; in Stool bcs enteric stool pathogen ; by NAA with probe detection bcs no method-free Specimen concept exists in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091690",
+          "reason": "Plesiomonas shigelloides DNA [Presence] in Specimen adds no NAA method or Stool specimen"
+        },
+        {
+          "omop_concept_id": "42529410",
+          "reason": "Plesiomonas shigelloides [Presence] in Stool by Culture if the local code refers to stool culture rather than PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 7776,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs plesiomonasshigelloidesnukl.haponos. ; [Presence] bcs nukl.haponos. qualitative detection ; in Stool bcs osatutk8905 (subtest of stool GI pathogen panel 8905) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493466",
+          "reason": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with non-probe detection has 69,620 records"
+        }
+      ]
+    },
+    {
+      "row_id": 7777,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs plesnho and analyte_meaning Plesiomonas shigelloides, nukleiinihappo ; [Presence] bcs POS <1%, NEG 99% and (kval) ; in Stool bcs enteric GI pathogen PCR ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091690",
+          "reason": "Plesiomonas shigelloides DNA [Presence] in Specimen avoids inferring Stool when f- is omitted"
+        },
+        {
+          "omop_concept_id": "21493466",
+          "reason": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with non-probe detection has 69,620 records"
+        }
+      ]
+    },
+    {
+      "row_id": 7778,
+      "omop_concept_id": "1616933",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmonellaspp.nukl.haponos. ; [Presence] bcs nukl.haponos. qualitative detection ; in Stool bcs osatutk8905 (subtest of stool GI pathogen panel 8905) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493467",
+          "reason": "Salmonella enterica+bongori DNA [Presence] in Stool by NAA with non-probe detection has 75,190 records"
+        },
+        {
+          "omop_concept_id": "21493883",
+          "reason": "Salmonella sp spaO gene [Presence] in Stool by NAA with probe detection has 53,660 records"
+        }
+      ]
+    },
+    {
+      "row_id": 7779,
+      "omop_concept_id": "1761840",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 RNA panel bcs sars-cov-2,influenssaa,bja (names these 3 viruses before truncation after 'ja') ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs inferred RNA NAA panel (method truncated)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031861",
+          "reason": "If the truncated part after 'ja' was 'rsv, nukleiinihappo(kval)' (as in rows 7780-7781), this 4-virus Respiratory system specimen RNA panel covers all four"
+        },
+        {
+          "omop_concept_id": "36033643",
+          "reason": "Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay if the truncated method was rapid antigen test"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "String is truncated mid-list after 'ja', leaving the 4th pathogen and method uncertain"
+        }
+      ]
+    },
+    {
+      "row_id": 7780,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza A and B, SARS-CoV-2 and RSV RNA panel bcs sars-cov-2,influenssaa,bjarsv,nukleiinihappo(kval) and NEG 16% ; in Respiratory system specimen bcs no specimen stated in code (only 4-virus candidate uses Respiratory system specimen) ; by NAA with probe detection bcs nukleiinihappo(kval)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME while candidate specifies Respiratory system specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 7781,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza A and B, SARS-CoV-2 and RSV RNA panel bcs sars-cov-2influenssaa,bjarsvnukleiinihappo(kval) and NEG 10% ; in Respiratory system specimen bcs no specimen stated in code (only 4-virus candidate uses Respiratory system specimen) ; by NAA with probe detection bcs nukleiinihappo(kval)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME while candidate specifies Respiratory system specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 7782,
+      "omop_concept_id": "3966163",
+      "omop_concept_name": "Shigella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Shigella sp DNA bcs shigellanukl.haponos. ; [Presence] bcs nukl.haponos. qualitative detection ; in Stool bcs osatutk8905 (subtest of stool GI pathogen panel 8905) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048762",
+          "reason": "Shigella sp DNA [Presence] in Specimen by NAA with probe detection avoids inferring Stool and has 87,540 records"
+        },
+        {
+          "omop_concept_id": "1469633",
+          "reason": "Shigella species+EIEC DNA [Presence] in Stool by NAA with probe detection if the assay co-detects EIEC"
+        }
+      ]
+    },
+    {
+      "row_id": 7783,
+      "omop_concept_id": "42868427",
+      "omop_concept_name": "Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichomonas vaginalis DNA bcs trichomonasvaginalis,nukleiinihappo ; [Presence] bcs (kval) and NEG 91% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045342",
+          "reason": "Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection has 1.47M records if assay targets rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 7784,
+      "omop_concept_id": "3050126",
+      "omop_concept_name": "Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Yersinia sp DNA bcs yersinia(lajitenterocolitica,pseudotuberculosis,pestis)nho ; [Identifier] bcs closest genus-level Yersinia DNA concept (though NEG 98% indicates [Presence]) ; in Specimen bcs ulosteesta states Stool but no Yersinia sp DNA in Stool candidate exists ; by NAA with probe detection bcs nho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020818",
+          "reason": "Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection matches [Presence] and Stool, but drops Y. pseudotuberculosis and Y. pestis"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Yersinia sp DNA [Presence] in Stool by NAA with probe detection is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7785,
+      "omop_concept_id": "37020818",
+      "omop_concept_name": "Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Yersinia enterocolitica DNA bcs yersiniaenterocoliticanukl.haponos. ; [Presence] bcs NEG 95% ; in Stool bcs osatutk8905 (subtest of stool GI pathogen panel 8905) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493470",
+          "reason": "Yersinia enterocolitica DNA [Presence] in Stool by NAA with non-probe detection has 69,620 records"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 38 of 42 rows in group 179 (mostly stool GI pathogen NAA subtests, CSF meningitis NAA subtests, Trichomonas, H. influenzae, and respiratory virus panels) and left 4 unmapped (`b-escherichiacoli`, `b-haemophilusinfluenzae`, `f-tricna`, `fl-trihivi`). Key candidate gaps: (1) plain blood organism/culture concepts for `b-escherichiacoli` and `b-haemophilusinfluenzae` were missing (only CSF, Stool, generic `Specimen` by NAA, `Positive blood culture` by NAA, or serotype B DNA were returned); (2) `Trichomonas sp [Presence] in Stool by Light microscopy` for `f-tricna` was missing (all microscopy candidates were Urine/Genital/Vaginal fluid); (3) a combined Trichomonas and Yeast culture panel in Vaginal fluid for `fl-trihivi` was missing; (4) `Yersinia sp DNA [Presence] in Stool by NAA with probe detection` for row 7784 and a 2-species `Campylobacter jejuni and coli` concept for row 7752 were missing; (5) for `osatutk8905` rows, the national panel code 8905 is needed to infer Stool because `f-` is omitted from the local subtest strings."
+}

@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 7728,
+      "loinc_name_guess": "Enteroaggregative Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7729,
+      "loinc_name_guess": "Enterohemorrhagic Escherichia coli [Presence] in Stool"
+    },
+    {
+      "row_id": 7730,
+      "loinc_name_guess": "Enterohemorrhagic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7731,
+      "loinc_name_guess": "Enteroaggregative Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7732,
+      "loinc_name_guess": "Enterohemorrhagic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7733,
+      "loinc_name_guess": "Enteropathogenic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7734,
+      "loinc_name_guess": "Enterotoxigenic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7735,
+      "loinc_name_guess": "Enteropathogenic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7736,
+      "loinc_name_guess": "Enterotoxigenic Escherichia coli [Presence] in Stool"
+    },
+    {
+      "row_id": 7737,
+      "loinc_name_guess": "Enterotoxigenic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7738,
+      "loinc_name_guess": "Enteroaggregative Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7739,
+      "loinc_name_guess": "Enterohemorrhagic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7740,
+      "loinc_name_guess": "Enteropathogenic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7741,
+      "loinc_name_guess": "Enterotoxigenic Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7742,
+      "loinc_name_guess": "Shigella sp and Enteroinvasive Escherichia coli DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7743,
+      "loinc_name_guess": "Shigella sp and Enteroinvasive Escherichia coli [Presence] in Stool"
+    }
+  ],
+  "reflection": "All 16 rows in group 178 represent qualitative sub-tests for diarrheagenic Escherichia coli pathotypes (EAEC, EHEC, EPEC, ETEC, and Shigella/EIEC). Key observations and ambiguities: (1) Only rows 7738-7742 carry the `f-` prefix (`Feces`), while the remaining rows omit the specimen prefix because they are local sub-investigation names from multiplex stool PCR panels (e.g., `osatutk8905` referencing the national `F-BaktNhO` code 8905). Mapping them to `in Stool` is clinically clear here, though in general sub-tests missing prefixes could be helped by knowing the parent order code. (2) Several codes abbreviate nucleic acid detection in non-standard ways (`nho` run together with the organism name in 7731-7734, `nukl.haponos.` in 7728/7730/7735/7737), while 7729, 7736, and 7743 omit the method completely in `TEST_NAME` even though their identical cohort counts and `Shigella/EIEC` pairing strongly imply the same NAA panel. (3) In LOINC, these pathotypes are sometimes represented by specific target genes (e.g., `stx1` and `stx2` for EHEC/STEC, `lt` and `st` for ETEC) rather than the organism DNA itself; having the parent panel kit or gene targets in metadata would help distinguish gene-specific vs. organism-level LOINC concepts."
+}

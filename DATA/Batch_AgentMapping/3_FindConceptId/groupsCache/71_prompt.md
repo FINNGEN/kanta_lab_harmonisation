@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,327 +142,124 @@ Here is group 71.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3014599 | Egg white IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 414,710 |
-| 3023430 | Cat dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 487,440 |
-| 3014133 | Dog dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 483,290 |
-| 3004915 | Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
-| 3006237 | Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
-| 3000876 | Codfish IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 373,340 |
-| 3001488 | Cow milk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 280,480 |
-| 3012932 | Hazelnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 174,410 |
-| 3010726 | Horse dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 38,510 |
-| 3008401 | Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 184,260 |
-| 3021082 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 20,860 |
-| 3002823 | Mycoplasma pneumoniae IgG Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
-| 3018387 | Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 8,510 |
-| 3022350 | Ox-eye daisy IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 56,050 |
-| 3012494 | Peanut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 541,180 |
-| 3027300 | Silver Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 214,120 |
-| 3015076 | Soybean IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 493,640 |
-| 3003888 | Timothy IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 340,140 |
-| 3027231 | Wheat IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 500,840 |
-| 40761872 | Peanut recombinant (rAra h) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.988 | 43,280 |
-| 40761873 | Peanut recombinant (rAra h) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.983 | 43,260 |
-| 42528717 | Cashew nut recombinant (rAna o) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.981 | 9,050 |
-| 40767662 | Cashew nut recombinant (rAna o) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.979 | 0 |
-| 3016955 | Mycoplasma pneumoniae IgM Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.979 | 0 |
-| 40767665 | Peanut recombinant (rAra h) 9 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.978 | 43,100 |
-| 40761871 | Peanut recombinant (rAra h) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.978 | 43,100 |
-| 40766207 | Peanut recombinant (rAra h) 8 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.977 | 43,150 |
-| 1175134 | Peanut recombinant (rAra h) 6 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.973 | 29,220 |
-| 3016848 | Dog dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 0 |
-| 3035919 | Mycoplasma pneumoniae IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 0 |
-| 3008417 | Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 9,970 |
-| 3003557 | Cat dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.970 | 90,660 |
-| 3046684 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.968 | 6,540 |
-| 3025830 | Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.968 | 1,440 |
-| 1988265 | Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.965 | 0 |
-| 21494263 | English walnut recombinant (rJug r) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.964 | 10,960 |
-| 3035929 | Mycoplasma pneumoniae Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.964 | 0 |
-| 3020874 | Milk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.963 | 229,430 |
-| 3033827 | Mugwort IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.963 | 0 |
-| 21494262 | English walnut recombinant (rJug r) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.961 | 10,950 |
-| 3015137 | Wheat dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.960 | 0 |
-| 40761846 | Wheat recombinant (rTri a) 19 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.959 | 2,960 |
-| 3038769 | Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.958 | 0 |
-| 3016661 | Chlamydophila pneumoniae Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.955 | 0 |
-| 3024072 | Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.955 | 78,480 |
-| 3035633 | Horse hair+Horse dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.955 | 8,200 |
-| 647346 | Codfish IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.955 | 0 |
-| 3010054 | Hazelnut Pollen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.954 | 18,760 |
-| 3026097 | Wheat IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.954 | 2,330 |
-| 648276 | Silver Birch IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.954 | 0 |
-| 646444 | Mugwort IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.952 | 0 |
-| 3025355 | Hazelnut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.952 | 0 |
-| 3010521 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.951 | 102,470 |
-| 645361 | Hazelnut IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.950 | 0 |
-| 3001679 | Cow milk boiled IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.949 | 2,370 |
-| 40767666 | Wheat recombinant (rTri a) 14 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.949 | 0 |
-| 3035420 | Mycoplasma pneumoniae Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 5,340 |
-| 3016357 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 0 |
-| 645764 | Timothy IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.949 | 0 |
-| 3016358 | Codfish IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 0 |
-| 3007579 | Soybean dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.948 | 0 |
-| 40759832 | Dog dander+Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.948 | 0 |
-| 3027716 | Peanut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 0 |
-| 3019407 | Mycoplasma pneumoniae IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
-| 648099 | Peanut IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.945 | 0 |
-| 648440 | Wheat IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.945 | 0 |
-| 3007522 | Mycoplasma pneumoniae Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 0 |
-| 3006118 | Egg white IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 2,500 |
-| 649179 | Soybean IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.944 | 0 |
-| 3026220 | Chlamydophila pneumoniae Ab [Presence] in Serum | LOINC | TRUE |  | 0.940 | 0 |
-| 3002329 | Wheat smut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.940 | 3,060 |
-| 3018352 | Whole Egg IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.940 | 112,440 |
-| 40761802 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.939 | 0 |
-| 40761876 | Mycoplasma pneumoniae IgM Ab [Units/volume] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE | 1 | 0.939 | 0 |
-| 40759577 | Horse dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.938 | 0 |
-| 3007936 | Chlamydophila pneumoniae IgG Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.935 | 0 |
-| 3040234 | Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.935 | 0 |
-| 3028849 | Mycoplasma pneumoniae Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.934 | 0 |
-| 3016377 | Wheat Bran IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.933 | 6,220 |
-| 3037677 | Mycoplasma pneumoniae IgM Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.932 | 0 |
-| 3033391 | Mycoplasma pneumoniae IgG Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.932 | 0 |
-| 3024605 | Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.932 | 77,760 |
-| 649481 | Mycoplasma pneumoniae IgM Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.932 | 0 |
-| 40765809 | Dog dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.932 | 0 |
-| 3040612 | Horse dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.931 | 0 |
-| 3025327 | Soybean IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.930 | 1,000 |
-| 40765808 | Cat dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.930 | 0 |
-| 3022101 | Horse epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.930 | 8,380 |
-| 3015123 | Egg yolk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.928 | 46,600 |
-| 3024423 | Cow milk IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.928 | 0 |
-| 3034683 | White Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.928 | 33,280 |
-| 3035624 | Silver Birch IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 3022052 | Chlamydophila pneumoniae IgM Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 3002670 | Multiple inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 42,560 |
-| 3027065 | Silver Birch IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 3013797 | California Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 0 |
-| 3027827 | Cultivated Wheat IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 57,540 |
-| 647751 | Mycoplasma pneumoniae IgG Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.925 | 0 |
-| 40759331 | Cat dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.925 | 0 |
-| 3020886 | Egg white IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
-| 3012530 | Timothy IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 4,910 |
-| 40759369 | Dog dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.923 | 0 |
-| 647802 | Chicken egg white IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.923 | 0 |
-| 3004394 | Goat milk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.923 | 4,660 |
-| 3045068 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.923 | 4,630 |
-| 3010737 | Cow whey IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.922 | 9,680 |
-| 3035514 | Cat dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.920 | 0 |
-| 40765940 | Mugwort IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.920 | 0 |
-| 3040902 | Mugwort IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.919 | 0 |
-| 40763989 | Silver Birch IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.919 | 0 |
-| 3013085 | Chlamydophila pneumoniae Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.918 | 0 |
-| 3026395 | Mycoplasma pneumoniae Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.918 | 18,210 |
-| 647057 | Hazelnut Pollen IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.916 | 0 |
-| 40764094 | Dog dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.915 | 0 |
-| 21492784 | Miscellaneous allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.915 | 8,190 |
-| 647742 | Chlamydophila pneumoniae IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.915 | 0 |
-| 3008436 | Chlamydophila pneumoniae IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.915 | 5,540 |
-| 3035562 | Horse serum proteins IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.915 | 0 |
-| 648293 | Chlamydophila pneumoniae IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.914 | 0 |
-| 648979 | Mycoplasma pneumoniae Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.914 | 0 |
-| 1616383 | Peanut recombinant (rAra h) 2 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.914 | 0 |
-| 1617381 | Peanut recombinant (rAra h) 1 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.913 | 0 |
-| 3017558 | Chlamydophila pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.913 | 1,100 |
-| 40759446 | Mugwort IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.913 | 0 |
-| 3001151 | Sole IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.913 | 2,350 |
-| 3041451 | Hazelnut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.912 | 0 |
-| 3025365 | Pea IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.912 | 27,550 |
-| 40758297 | Mycoplasma sp Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.912 | 0 |
-| 645137 | Codfish IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.912 | 0 |
-| 3000998 | Ovalbumin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.911 | 21,300 |
-| 3000656 | Milk powder IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.910 | 0 |
-| 3013437 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.910 | 0 |
-| 3012741 | Chlamydophila pneumoniae IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.910 | 3,540 |
-| 40765812 | Hazelnut IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.910 | 0 |
-| 3012621 | Mycoplasma pneumoniae IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.909 | 5,990 |
-| 647451 | Wheat IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.908 | 0 |
-| 647204 | Mycoplasma pneumoniae IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.908 | 0 |
-| 40768471 | Mugwort native (nArt v) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.908 | 0 |
-| 3009578 | Black Bean IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.907 | 0 |
-| 3007015 | Cashew nut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.907 | 189,160 |
-| 3003633 | Ovomucoid IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.907 | 23,010 |
-| 3039291 | Wheat IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.907 | 0 |
-| 3043915 | Codfish IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.907 | 0 |
-| 647448 | Chlamydophila pneumoniae Ab [Measurement] in Serum | LOINC | FALSE |  | 0.907 | 0 |
-| 1616926 | Peanut recombinant (rAra h) 9 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.906 | 0 |
-| 3013765 | Hay IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.906 | 0 |
-| 3011897 | Casein IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.905 | 41,530 |
-| 648629 | Hazelnut IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.905 | 0 |
-| 3007838 | Sheep milk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.905 | 0 |
-| 3026360 | Chlamydophila pneumoniae IgA Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.905 | 0 |
-| 3024218 | Fig IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.904 | 0 |
-| 3023949 | Allscale IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.904 | 0 |
-| 1988191 | Cashew nut recombinant (rAna o) 3 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.904 | 0 |
-| 645685 | Peanut IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.904 | 0 |
-| 1617349 | Peanut recombinant (rAra h) 8 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.904 | 0 |
-| 40764093 | Cow milk IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.904 | 0 |
-| 21492476 | Cat dander native (nFel d) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.903 | 1,600 |
-| 3012418 | Timothy IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.903 | 0 |
-| 647126 | Mycoplasma pneumoniae Ab [Measurement] in Serum | LOINC | FALSE |  | 0.903 | 0 |
-| 3027545 | Mycoplasma pneumoniae Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.903 | 0 |
-| 3005199 | Silver Birch recombinant (rBet v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 0 |
-| 40766203 | Codfish recombinant (rGad c) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 0 |
-| 3051300 | Chlamydophila pneumoniae Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.901 | 0 |
-| 3019406 | Latex IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 42,290 |
-| 3049220 | Codfish IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.901 | 4,730 |
-| 646185 | Egg white IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.900 | 0 |
-| 3015440 | Wheat Stem Rust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.900 | 0 |
-| 40764057 | Timothy IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.899 | 0 |
-| 1988587 | Horse hair+Horse dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.899 | 0 |
-| 1988651 | Chlamydophila pneumoniae Ab panel - Serum | LOINC | TRUE |  | 0.899 | 0 |
-| 40764032 | Soybean IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.899 | 0 |
-| 649456 | Horse IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.898 | 0 |
-| 3000214 | Silver Birch recombinant (rBet v) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 2,700 |
-| 40768453 | Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 13,850 |
-| 3011777 | Horse meat IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.897 | 0 |
-| 40759349 | Codfish IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.897 | 0 |
-| 40759404 | Hazelnut IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.896 | 0 |
-| 1988926 | English walnut recombinant (rJug r) 1 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.896 | 0 |
-| 3036198 | Mycoplasma pneumoniae IgM Ab [Titer] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.895 | 0 |
-| 40768460 | Soybean native (nGly m) 6 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.895 | 0 |
-| 3038010 | Daisy IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.895 | 0 |
-| 3965713 | Cashew nut recombinant (rAna o) 3 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.895 | 0 |
-| 3014947 | Horse Fly IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 0 |
-| 1988765 | English walnut recombinant (rJug r) 3 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.894 | 0 |
-| 40768458 | Peanut native (nAra h) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 7,710 |
-| 40764029 | Codfish IgG Ab/IgE total in Serum | LOINC | TRUE | % | 0.893 | 0 |
-| 40763980 | Peanut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.893 | 0 |
-| 3021705 | Mycoplasma pneumoniae Ab [Titer] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.893 | 0 |
-| 40766188 | Mugwort native (nArt v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.892 | 0 |
-| 42528750 | Silver Birch recombinant (rBet v) 6 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.892 | 0 |
-| 43533744 | Soybean native (nGly m) 5 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.892 | 0 |
-| 1989008 | Silver Birch IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.891 | 0 |
-| 3021889 | Green Bean IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.891 | 14,090 |
-| 40768459 | Peanut native (nAra h) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.891 | 0 |
-| 3019999 | Cat serum albumin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 1,620 |
-| 3045607 | Chlamydophila pneumoniae IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.889 | 0 |
-| 3035513 | Peanut IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.888 | 7,240 |
-| 40759472 | Peanut IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.887 | 1,090 |
-| 3005322 | IgE [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.887 | 6,386,470 |
-| 3018411 | Mung Bean IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 0 |
-| 3018469 | Dog Fennel IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 38,270 |
-| 3017913 | Chlamydophila pneumoniae IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.886 | 42,170 |
-| 3013708 | Smelt IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 0 |
-| 21493175 | Inhalant Allergen Mix 7 (Dermatophagoides pteronyssinus+Cat dander+Cat epithelium+Horse dander+Dog dander+Rabbit epithelium) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.886 | 0 |
-| 649237 | Dog IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.886 | 0 |
-| 3008136 | Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 97,180 |
-| 3010092 | Mycoplasma pneumoniae IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.885 | 13,300 |
-| 3006451 | Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.885 | 384,870 |
-| 3009705 | Mycoplasma pneumoniae IgG Ab [Titer] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.881 | 0 |
-| 37172925 | rJug r 1 Walnut specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.879 | 0 |
-| 37170500 | Cat dander specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.877 | 0 |
-| 3026610 | Fish IgE Ab [Units/volume] in Serum | LOINC | TRUE |  | 0.875 | 6,420 |
-| 3011841 | English Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.875 | 2,380 |
-| 37020636 | Mycoplasma pneumoniae Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.873 | 0 |
-| 647643 | Cashew nut IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.873 | 0 |
-| 1175686 | Chlamydophila pneumoniae IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.871 | 0 |
-| 3044802 | Chlamydophila pneumoniae IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.871 | 0 |
-| 40759462 | Ox-eye daisy IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.870 | 0 |
-| 3029646 | Wheat native (nTri a) 19 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 0 |
-| 3011492 | Wormwood IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 26,820 |
-| 3044591 | Timothy recombinant (rPhl p) 12 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 0 |
-| 3013836 | Dandelion IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 80,560 |
-| 21493135 | Timothy IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.868 | 0 |
-| 646775 | Chlamydophila pneumoniae IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.867 | 0 |
-| 3001389 | Timothy recombinant (rPhl p) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.866 | 0 |
-| 3009486 | Mycoplasma pneumoniae Ab [Titer] in Cerebral spinal fluid by Complement fixation | LOINC | TRUE | 1 | 0.865 | 0 |
-| 3024774 | Black Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.864 | 5,070 |
-| 3007438 | Timothy recombinant (rPhl p) 11 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.863 | 0 |
-| 3035897 | Timothy recombinant (rPhl p) 6 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.863 | 0 |
-| 646282 | Mycoplasma pneumoniae IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.862 | 0 |
-| 3966303 | English walnut recombinant (rJug r) 1 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.862 | 0 |
-| 40768454 | English Walnut native (nJug r) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.862 | 0 |
-| 3000978 | Cashew nut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.862 | 0 |
-| 42528757 | Wheat native (nTri a) 19+20+21 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.861 | 0 |
-| 3966186 | Wheat recombinant (rTri a) 19 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.858 | 0 |
-| 40769120 | Wheat native (nTri a) 18 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.857 | 0 |
-| 40768462 | Wheat native (nTri a) aA/TI IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.857 | 0 |
-| 40760155 | Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.854 | 0 |
-| 42870315 | Inhalant Allergen Mix 7 (Dermatophagoides pteronyssinus+Cat dander+Cat epithelium+Horse dander+Dog dander+Rabbit epithelium) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.854 | 0 |
-| 42870314 | Inhalant Allergen Mix 6 (Alternaria tenuis+Mugwort+Silver birch+Cladosporium herbarum+Timothy grass) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.849 | 0 |
-| 42528737 | Food Allergen Mix 75 (Cow milk+Egg white+Cod+Wheat) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.844 | 0 |
-| 3965459 | Wheat recombinant (rTri a) 14 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.844 | 0 |
-| 3966153 | Ox-eye daisy IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.841 | 0 |
-| 3002303 | Chlamydophila pneumoniae IgM Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.841 | 25,840 |
-| 3037761 | Dahlia IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 0 |
-| 3035728 | Oat pollen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.838 | 10,160 |
-| 42870312 | Inhalant Allergen Mix 8 (Mugwort+Common silver birch+Cat dander+C herbarum+Dermatophagoides pteronyssinus+Dog dander+Timothy grass+Rye) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.838 | 0 |
-| 36031767 | Gerbera spp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.836 | 0 |
-| 3018001 | Oat IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.835 | 64,180 |
-| 1175715 | Chlamydophila pneumoniae IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.835 | 0 |
-| 3004817 | Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.832 | 0 |
-| 3013102 | Wild Oats IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.831 | 0 |
-| 42868537 | Multiple inhalant allergen IgE Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.826 | 0 |
-| 3028005 | Isocyanate IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.819 | 0 |
-| 3012689 | House dust Allergopharma IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.814 | 0 |
-| 44816894 | Food Allergen Mix 7A (Peanut+Cow milk+Egg white+Soybean+Wheat+Rice) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.812 | 0 |
-| 3009176 | Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Presence] in Serum by Multidisk | LOINC | TRUE |  | 0.807 | 0 |
-| 3013236 | Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab RAST class [Presence] in Serum by Multidisk | LOINC | TRUE |  | 0.805 | 2,140 |
-| 40764099 | Egg white IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.804 | 0 |
-| 3027686 | Food Allergen Mix A (Peanut+Cow milk+Egg white+Soybean+Wheat) IgE Ab [Presence] in Serum by Multidisk | LOINC | TRUE |  | 0.793 | 0 |
-| 3030225 | Food Allergen Mix 26 (Peanut+Cow milk+Egg white+Mustard) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.792 | 0 |
+| 3040808 | Maximum clot firmness [Length] in Blood by Thromboelastography | LOINC | TRUE | mm | 0.960 | 72,680 |
+| 40770392 | Thromboelastography panel - Blood | LOINC | TRUE |  | 0.934 | 82,760 |
+| 3039607 | Maximum clot firmness.extrinsic coagulation system activated [Length] in Blood by Rotational TEG | LOINC | TRUE | mm | 0.903 | 29,870 |
+| 3040527 | Maximum clot firmness.extrinsic coagulation system activated.fibrinolysis suppressed [Length] in Blood by Rotational TEG | LOINC | TRUE | mm | 0.895 | 3,900 |
+| 3040782 | Maximum clot firmness.extrinsic coagulation system activated.platelets inhibited [Length] in Blood by Rotational TEG | LOINC | TRUE | mm | 0.890 | 12,250 |
+| 3039870 | Maximum clot firmness.intrinsic coagulation system activated [Length] in Blood by Rotational TEG | LOINC | TRUE | mm | 0.888 | 6,880 |
+| 40769415 | Maximum clot firmness [Length] in Blood by Thromboelastography --after addition of heparinase | LOINC | TRUE | mm | 0.877 | 3,490 |
+| 3041106 | Extrinsic coagulation system thromboelastography panel - Blood | LOINC | TRUE |  | 0.872 | 11,540 |
+| 3039596 | Maximum lysis [Length fraction] in Blood by Thromboelastography | LOINC | TRUE | % | 0.867 | 1,560 |
+| 3041078 | Clot formation [Time] in Blood by Thromboelastography | LOINC | TRUE | s | 0.865 | 69,820 |
+| 3041678 | Intrinsic coagulation system thromboelastography panel - Blood | LOINC | TRUE |  | 0.859 | 11,540 |
+| 3039879 | Maximum clot firmness.intrinsic coagulation system activated.heparin insensitive [Length] in Blood by Rotational TEG | LOINC | TRUE | mm | 0.855 | 2,640 |
+| 3041105 | Maximum lysis.extrinsic coagulation system activated [Length fraction] in Blood by Rotational TEG | LOINC | TRUE | % | 0.849 | 14,440 |
+| 3040555 | Clot formation.extrinsic coagulation system activated [Time] in Blood by Rotational TEG | LOINC | TRUE | s | 0.832 | 18,480 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
+| 3041664 | Maximum lysis.intrinsic coagulation system activated [Length fraction] in Blood by Rotational TEG | LOINC | TRUE | % | 0.831 | 5,040 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
+| 3039615 | Maximum lysis.extrinsic coagulation system activated.fibrinolysis suppressed [Length fraction] in Blood by Rotational TEG | LOINC | TRUE | % | 0.822 | 0 |
+| 3020891 | Body temperature | LOINC | TRUE |  | 0.816 | 1,936,061,220 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
+| 3039594 | Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel - Blood | LOINC | TRUE |  | 0.810 | 1,090 |
+| 3041952 | Clot initiation [Time] in Blood by Thromboelastography | LOINC | TRUE | s | 0.804 | 71,040 |
+| 3041650 | Intrinsic coagulation system with heparin inhibition thromboelastography panel - Blood | LOINC | TRUE |  | 0.802 | 0 |
+| 21490587 | Arterial blood temperature | LOINC | TRUE |  | 0.800 | 0 |
+| 42870551 | Thromboelastography after addtion of heparinase panel - Blood | LOINC | TRUE |  | 0.800 | 23,590 |
+| 3039621 | Maximum lysis.intrinsic coagulation system activated.heparin insensitive [Length fraction] in Blood by Rotational TEG | LOINC | TRUE | % | 0.798 | 0 |
+| 3041411 | Thromboelastography without activation panel - Blood | LOINC | TRUE |  | 0.797 | 0 |
+| 645351 | Global Hemostasis with heparin neutralization (HN) panel - Blood by Resonance TEG | LOINC | FALSE |  | 0.797 | 0 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
+| 36203618 | Clot formation+Clotting time of Blood by Thromboelastography | LOINC | TRUE | min | 0.795 | 26,640 |
+| 3041070 | Clot formation.extrinsic coagulation system activated.fibrinolysis suppressed [Time] in Blood by Rotational TEG | LOINC | TRUE | s | 0.794 | 1,960 |
+| 648878 | Global Hemostasis panel - Blood by Resonance TEG | LOINC | FALSE |  | 0.791 | 0 |
+| 1761896 | Clot formation.extrinsic coagulation system activated.platelets inhibited [Time] in Blood by Rotational TEG | LOINC | TRUE | s | 0.791 | 0 |
+| 3039622 | Clot formation.intrinsic coagulation system activated [Time] in Blood by Rotational TEG | LOINC | TRUE | s | 0.790 | 9,820 |
+| 40769414 | Clot firmness [Length fraction] in Blood by Thromboelastography --30 min p max clot amplitude + heparinase | LOINC | TRUE | % | 0.790 | 0 |
+| 1616646 | Clot formation kaolin+tissue factor induced [Time] in Blood | LOINC | TRUE | min | 0.785 | 0 |
+| 647894 | Global Hemostasis with Lysis panel - Blood by Resonance TEG | LOINC | FALSE |  | 0.778 | 0 |
+| 21490769 | Venous blood temperature | LOINC | TRUE |  | 0.777 | 0 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.774 | 0 |
+| 1989214 | Clot formation.kaolin induced [Time] in Blood by Resonance TEG | LOINC | TRUE | min | 0.771 | 0 |
+| 3041111 | Clotting time.extrinsic coagulation system activated of Blood by Rotational TEG | LOINC | TRUE | s | 0.769 | 20,530 |
+| 40769418 | Clot firmness reduction [Length fraction] in Blood by Thromboelastography --60M post maximum clot amplitude | LOINC | TRUE | % | 0.768 | 3,630 |
+| 645283 | Maximum clot strength amplitude [Length] in Blood by Thromboelastography.extrinsic coagulation system activated | LOINC | FALSE |  | 0.767 | 0 |
+| 645492 | Maximum clot strength amplitude [Length] in Blood by Thromboelastography.extrinsic coagulation system activated.fibrinolysis | LOINC | FALSE |  | 0.767 | 0 |
+| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
+| 40769405 | Clot Lysis [Length fraction] in Blood by Thromboelastography --30 minutes post maximum clot amplitude | LOINC | TRUE | % | 0.763 | 49,040 |
+| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
+| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.757 | 2,300,850 |
+| 40769413 | Clot formation [Time] in Blood by Thromboelastography --after addition of heparinase | LOINC | TRUE | min | 0.755 | 3,460 |
+| 1617473 | Clot initiation.kaolin+tissue factor induced [Time] in Blood | LOINC | TRUE | min | 0.753 | 0 |
+| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
+| 21490586 | Blood temperature | LOINC | TRUE |  | 0.748 | 0 |
+| 1616701 | Thrombin generation test panel - Platelet poor plasma | LOINC | TRUE |  | 0.746 | 0 |
+| 3031674 | Blood coagulation device panel | LOINC | TRUE |  | 0.741 | 0 |
+| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.734 | 1,095,870 |
+| 3025926 | Body temperature - Core | LOINC | TRUE |  | 0.731 | 0 |
+| 3022803 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.722 | 3,062,860 |
+| 645703 | Hemoglobin [Measurement] in Arterial blood | LOINC | FALSE |  | 0.717 | 0 |
+| 3004529 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.707 | 194,680 |
+| 37164002 | Core body temperature measured in blood | SNOMED | TRUE |  | 0.702 | 0 |
+| 1617238 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.701 | 0 |
+| 37019573 | Body temperature - Brain | LOINC | TRUE |  | 0.699 | 0 |
+| 4082632 | Body temperature medium | SNOMED | TRUE |  | 0.690 | 0 |
+| 3029473 | pH of Arterial blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.688 | 3,062,840 |
+| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.687 | 30,240,600 |
+| 648264 | Glucose [Measurement] in Arterial blood | LOINC | FALSE |  | 0.687 | 0 |
+| 40769417 | Clot lysis estimate [Percentile] by Thromboelastography | LOINC | TRUE | % | 0.684 | 75,600 |
+| 649284 | Hemoglobin [Measurement] in Venous blood | LOINC | FALSE |  | 0.684 | 0 |
+| 3004750 | Body temperature 10 hour | LOINC | TRUE |  | 0.684 | 0 |
+| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.682 | 404,160 |
+| 3033254 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.681 | 13,990 |
+| 3030441 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.679 | 22,460 |
+| 3034260 | Hydrogen ion [Moles/volume] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | nmol/L | 0.678 | 0 |
+| 3045156 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.678 | 3,062,850 |
+| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.674 | 3,880,820 |
+| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.672 | 404,140 |
+| 1616289 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.672 | 0 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.672 | 10,283,980 |
+| 3017614 | Body temperature 1 hour | LOINC | TRUE |  | 0.669 | 0 |
+| 1988377 | Body temperature - Hand surface | LOINC | TRUE |  | 0.665 | 0 |
+| 3007846 | Body temperature 12 hour | LOINC | TRUE |  | 0.661 | 0 |
+| 4174894 | Core body temperature | SNOMED | TRUE |  | 0.650 | 1,367,330 |
+| 648811 | Hemoglobin [Measurement] in Blood | LOINC | FALSE |  | 0.642 | 0 |
+| 3019281 | Histamine [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.639 | 8,590 |
+| 646334 | Glucose [Measurement] in Blood | LOINC | FALSE |  | 0.638 | 0 |
+| 648546 | Calcium [Measurement] in Blood | LOINC | FALSE |  | 0.636 | 0 |
+| 3032503 | Calcium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.632 | 172,730 |
+| 645869 | Thallium [Measurement] in Blood | LOINC | FALSE |  | 0.630 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3334 | li-mypnab |  |  | 663 | 594 | 100% | name | 100 |  |  | N[16] |  | Li-Mycoplasma pneumoniae, vasta-aineet |  | Cerebrospinal fluid |  | Mycoplasma pneumoniae Ab in Cerebral spinal fluid |
-| 3335 | li-mypnabg |  |  | 1340 | 1208 | 98% | name | 100 |  |  | N[29] | NEG 21%, BELOW 76% | Li-Mycoplasma pneumoniae, IgG-vasta-aineet |  | Cerebrospinal fluid |  | Mycoplasma pneumoniae IgG Ab [Units/volume] in Cerebral spinal fluid |
-| 3336 | li-mypnabm |  |  | 1363 | 1230 | 100% | name | 100 |  |  | N[28] | NEG 98% | Li-Mycoplasma pneumoniae, IgM-vasta-aineet |  | Cerebrospinal fluid |  | Mycoplasma pneumoniae IgM Ab [Presence] in Cerebral spinal fluid |
-| 3337 | s-allige | u/ml | u/ml | 1771 | 666 | 38% | name+unit+values | 0 | [0.12, 0.18, 0.31, 0.5, 0.83, 1.38, 2.4, 4.5, 12] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[33];A[12];H[1055] |  | S -Allergeeni, IgE-vasta-aineet |  | Serum |  | Allergen IgE Ab [Units/volume] in Serum |
-| 3338 | s-allige |  |  | 2885 | 2256 | 62% | name | 100 |  | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[152] | NEG 2%, ABOVE <1%, BELOW 66% | S -Allergeeni, IgE-vasta-aineet |  | Serum |  | Allergen IgE Ab [Units/volume] in Serum |
-| 3339 | s-chpnab |  |  | 8967 | 7412 | 100% | name | 100 |  |  | N[1212];A[37] | NEG <1% | S -Chlamydia pneumoniae, vasta-aineet |  | Serum |  | Chlamydophila pneumoniae Ab in Serum |
-| 3340 | s-chpnaba | u/ml | u/ml | 1789 | 1562 | 40% | name+unit+values | 0 | [0.1, 5.9, 7.8, 10.1, 13, 16.3, 20.3, 29.2, 45] | AF[,18] AM[,18] | N[368];A[80];H[589] |  | S -Chlamydia pneumoniae, IgA-vasta-aineet |  | Serum |  | Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum |
-| 3341 | s-chpnaba |  |  | 2375 | 2210 | 53% | name+values | 71.79 | [2.2, 2.6, 3.1, 3.5, 4, 4.7, 5.4, 6.4, 8.4] |  | N[344];A[6];H[60] | POS 2%, NEG 11%, ABOVE <1%, BELOW 55% | S -Chlamydia pneumoniae, IgA-vasta-aineet |  | Serum |  | Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum |
-| 3342 | s-chpnabg | eiu | eiu | 2033 | 1866 | 23% | name+unit+values | 0 | [44, 51, 59, 70, 81, 95, 112, 140, 182] |  | N[286];A[26];H[222] |  | S -Chlamydia pneumoniae, IgG-vasta-aineet |  | Serum |  | Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum |
-| 3343 | s-chpnabg | u/ml | u/ml | 2940 | 2590 | 33% | name+unit+values | 0 | [6.4, 9.7, 12.9, 18.2, 32, 48, 64, 88, 160.9] | AF[,18] AM[,18] | N[213];A[99];H[1524] |  | S -Chlamydia pneumoniae, IgG-vasta-aineet |  | Serum |  | Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum |
-| 3344 | s-chpnabg |  |  | 2860 | 2698 | 33% | name | 100 |  | AF[0,10] | N[388];A[31];H[20] | NEG 11%, ABOVE 8%, BELOW 77% | S -Chlamydia pneumoniae, IgG-vasta-aineet |  | Serum |  | Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum |
-| 3345 | s-chpnabm | index | index | 953 | 845 | 11% | name+unit+values | 0 | [0.05, 0.06, 0.08, 0.09, 0.11, 0.13, 0.16, 0.2, 0.28] | AF[,0.9] AM[,0.9] MM[,0.9] | N[543];H[9] |  | S -Chlamydia pneumoniae, IgM-vasta-aineet |  | Serum |  | Chlamydophila pneumoniae IgM Ab [Ratio] in Serum |
-| 3346 | s-chpnabm |  |  | 7775 | 6997 | 89% | name+values | 82.59 | [0.1, 0.14, 0.2, 0.29, 0.64, 2.9, 3.9, 5.2, 7.5] | AF[,0.9] AM[,0.9] | N[954];A[23];H[95] | POS <1%, NEG 62%, BELOW 18% | S -Chlamydia pneumoniae, IgM-vasta-aineet |  | Serum |  | Chlamydophila pneumoniae IgM Ab [Ratio] in Serum |
-| 3347 | s-haspähe | u/ml | u/ml | 789 | 751 | 82% | name+unit+values | 0.13 | [0, 0.01, 0.01, 0.06, 0.3, 1.21, 2.95, 7.16, 18] | AF[,0.35] | N[360];A[95];H[290] |  | S -Hasselpähkinä (f17), IgE-vasta-aineet |  | Serum |  | Hazelnut IgE Ab [Units/volume] in Serum |
-| 3348 | s-hevohie | u/ml | u/ml | 3754 | 3462 | 44% | name+unit+values | 2.85 | [0, 0.01, 0.02, 0.05, 0.12, 0.24, 0.54, 1.3, 4.32] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1641];A[409];H[806] |  | S -Hevosen hilse (e3), IgE-vasta-aineet |  | Serum |  | Horse dander IgE Ab [Units/volume] in Serum |
-| 3349 | s-hevohie |  |  | 4753 | 4556 | 56% | name+values | 95.41 | [0, 0.1, 0.18, 0.36, 0.61, 0.95, 1.49, 3.04, 9.53] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1022];A[60];H[61] | NEG <1%, ABOVE <1%, BELOW 89% | S -Hevosen hilse (e3), IgE-vasta-aineet |  | Serum |  | Horse dander IgE Ab [Units/volume] in Serum |
-| 3350 | s-kisshie | u/ml | u/ml | 4568 | 4215 | 51% | name+unit+values | 1.6 | [0, 0.02, 0.1, 0.24, 0.55, 1.19, 2.39, 5, 13.3] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1305];A[779];H[1534] |  | S -Kissan hilse (e1), IgE-vasta-aineet |  | Serum |  | Cat dander IgE Ab [Units/volume] in Serum |
-| 3351 | s-kisshie |  |  | 4310 | 4149 | 48% | name+values | 91.9 | [0, 0.09, 0.24, 0.48, 0.87, 1.75, 3.72, 6.87, 16.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[869];A[147];H[89] | NEG 6%, ABOVE 1%, BELOW 78% | S -Kissan hilse (e1), IgE-vasta-aineet |  | Serum |  | Cat dander IgE Ab [Units/volume] in Serum |
-| 3352 | s-koirhie | u/ml | u/ml | 4550 | 4202 | 52% | name+unit+values | 1.56 | [0.02, 0.06, 0.12, 0.21, 0.37, 0.75, 1.54, 3.45, 8.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1345];A[680];H[1452] |  | S- Koiran hilse (e5), IgE-vasta-aineet |  | Serum |  | Dog dander IgE Ab [Units/volume] in Serum |
-| 3353 | s-koirhie |  |  | 4176 | 4026 | 48% | name+values | 91.38 | [0.02, 0.11, 0.21, 0.35, 0.57, 1.09, 1.95, 3.7, 8.42] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[791];A[143];H[75] | NEG 7%, ABOVE 1%, BELOW 77% | S- Koiran hilse (e5), IgE-vasta-aineet |  | Serum |  | Dog dander IgE Ab [Units/volume] in Serum |
-| 3354 | s-koivue | u/ml | u/ml | 7385 | 6356 | 59% | name+unit+values | 0.01 | [0.01, 0.04, 0.15, 0.51, 1.35, 3.1, 6.79, 14.4, 33.8] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1423];A[1769];H[2840] |  | S -Koivun siitepöly (t3), IgE-vasta-aineet |  | Serum |  | Silver birch IgE Ab [Units/volume] in Serum |
-| 3355 | s-koivue |  |  | 5118 | 4895 | 41% | name+values | 86.58 | [0.01, 0.1, 0.36, 0.97, 2.07, 4.17, 8.29, 16.2, 34.3] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[874];A[434];H[328] | NEG <1%, ABOVE 6%, BELOW 67% | S -Koivun siitepöly (t3), IgE-vasta-aineet |  | Serum |  | Silver birch IgE Ab [Units/volume] in Serum |
-| 3356 | s-maapähe | u/ml | u/ml | 2112 | 1781 | 44% | name+unit+values | 0.76 | [0.01, 0.02, 0.04, 0.09, 0.17, 0.33, 0.62, 1.45, 4.6] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[682];A[349];H[435] |  | S -Maapähkinä (f13), IgE-vasta-aineet |  | Serum |  | Peanut IgE Ab [Units/volume] in Serum |
-| 3357 | s-maapähe |  |  | 2673 | 2584 | 56% | name+values | 94.01 | [0.03, 0.09, 0.13, 0.22, 0.3, 0.48, 0.8, 1.59, 3.53] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[548];A[49];H[45] | NEG 10%, ABOVE <1%, BELOW 72% | S -Maapähkinä (f13), IgE-vasta-aineet |  | Serum |  | Peanut IgE Ab [Units/volume] in Serum |
-| 3358 | s-maitoe | u/ml | u/ml | 1378 | 1163 | 35% | name+unit+values | 0.73 | [0.02, 0.08, 0.14, 0.24, 0.35, 0.49, 0.77, 1.37, 5.65] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[232];A[316];H[338] |  | S -Maito (f2), IgE-vasta-aineet |  | Serum |  | Cow milk IgE Ab [Units/volume] in Serum |
-| 3359 | s-maitoe |  |  | 2515 | 2455 | 65% | name+values | 95.11 | [0.02, 0.06, 0.12, 0.21, 0.35, 0.49, 0.6, 0.93, 1.63] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[545];A[29];H[38] | NEG 11%, ABOVE <1%, BELOW 73% | S -Maito (f2), IgE-vasta-aineet |  | Serum |  | Cow milk IgE Ab [Units/volume] in Serum |
-| 3360 | s-munavae | u/ml | u/ml | 1217 | 985 | 32% | name+unit+values | 0.49 | [0.04, 0.12, 0.19, 0.29, 0.39, 0.57, 0.95, 2.19, 12.5] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[206];A[281];H[328] |  | S -Munanvalkuainen (f1), IgE-vasta-aineet |  | Serum |  | Egg white IgE Ab [Units/volume] in Serum |
-| 3361 | s-munavae |  |  | 2620 | 2551 | 68% | name+values | 96.34 | [0.09, 0.15, 0.25, 0.35, 0.42, 0.51, 0.7, 1.55, 3.14] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[510];A[28];H[26] | NEG 10%, BELOW 76% | S -Munanvalkuainen (f1), IgE-vasta-aineet |  | Serum |  | Egg white IgE Ab [Units/volume] in Serum |
-| 3362 | s-mypnab |  |  | 20250 | 15326 | 100% | name | 99.94 |  |  | N[3020];A[33] | POS <1%, NEG <1% | S -Mycoplasma pneumoniae, vasta-aineet |  | Serum |  | Mycoplasma pneumoniae Ab in Serum |
-| 3363 | s-mypnabg | au/ml | au/ml | 2413 | 2230 | 14% | name+unit+values | 0 | [0.5, 1, 1.6, 2.3, 3.1, 4.6, 6.7, 11, 21] | AF[,10] AM[,10] MF[,10] | N[687];A[36];H[466] |  | S -Mycoplasma pneumoniae, IgG-vasta-aineet |  | Serum |  | Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum |
-| 3364 | s-mypnabg | eiu | eiu | 9833 | 8233 | 55% | name+unit+values | 0 | [51, 65, 78, 94, 111, 133, 160, 198, 257] | AF[0,45] AM[0,45] MM[,45] | N[1170];A[1580];H[717] |  | S -Mycoplasma pneumoniae, IgG-vasta-aineet |  | Serum |  | Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum |
-| 3365 | s-mypnabg |  |  | 5173 | 4756 | 29% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] | N[685];A[43] | POS <1%, NEG 6%, ABOVE 10%, BELOW 80% | S -Mycoplasma pneumoniae, IgG-vasta-aineet |  | Serum |  | Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum |
-| 3366 | s-mypnabm | index | index | 3773 | 3450 | 21% | name+unit+values | 0 | [1.2, 1.8, 2.3, 2.8, 3.4, 4.2, 5.2, 6.9, 9.7] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1221];A[39];H[262] |  | S -Mycoplasma pneumoniae, IgM-vasta-aineet |  | Serum |  | Mycoplasma pneumoniae IgM Ab [Ratio] in Serum |
-| 3367 | s-mypnabm | s/co | s/co | 1177 | 1031 | 7% | name+unit+values | 0 | [0.1, 0.1, 0.2, 0.2, 0.3, 0.3, 0.5, 0.6, 1.1] | AF[0,1.1] AM[0,1.1] MM[,1.1] | N[635];A[51];H[49] |  | S -Mycoplasma pneumoniae, IgM-vasta-aineet |  | Serum |  | Mycoplasma pneumoniae IgM Ab [Ratio] in Serum |
-| 3368 | s-mypnabm |  |  | 13088 | 11118 | 72% | name | 100 |  | AF[0,1.04] AM[0,1.04] | N[1995];A[212];H[6] | POS 3%, NEG 88%, ABOVE <1%, BELOW 5% | S -Mycoplasma pneumoniae, IgM-vasta-aineet |  | Serum |  | Mycoplasma pneumoniae IgM Ab [Presence] in Serum |
-| 3369 | s-om5glie | u/ml | u/ml | 929 | 874 | 61% | name+unit+values | 6.03 | [0, 0, 0, 0, 0, 0.01, 0.01, 0.02, 0.11] |  | N[392];A[32];H[22] |  | S -Vehnä, rekombinantti (rTri a 19, Omega-5 Gliadin, f416), IgE vasta-aineet |  | Serum |  | Wheat recombinant (rTri a 19) omega-5 gliadin IgE Ab [Units/volume] in Serum |
-| 3370 | s-om5glie |  |  | 599 | 562 | 39% | name+values | 64.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[150] | BELOW 52% | S -Vehnä, rekombinantti (rTri a 19, Omega-5 Gliadin, f416), IgE vasta-aineet |  | Serum |  | Wheat recombinant (rTri a 19) omega-5 gliadin IgE Ab [Units/volume] in Serum |
-| 3371 | s-pujoe | u/ml | u/ml | 5346 | 4852 | 47% | name+unit+values | 0.02 | [0.01, 0.02, 0.03, 0.06, 0.12, 0.21, 0.37, 0.76, 1.91] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1925];A[582];H[1024] |  | S -Pujon siitepöly (w6), IgE-vasta-aineet |  | Serum |  | Mugwort IgE Ab [Units/volume] in Serum |
-| 3372 | s-pujoe | ucor | ucor | 507 | 407 | 4% | name+unit+values | 0 | [2094, 2252, 2332, 2396, 2482, 2554, 2628, 2743, 2963] |  |  |  | S -Pujon siitepöly (w6), IgE-vasta-aineet |  | Serum |  | Mugwort IgE Ab [Units/volume] in Serum |
-| 3373 | s-pujoe |  |  | 5505 | 5285 | 48% | name+values | 91.28 | [0, 0.02, 0.06, 0.13, 0.25, 0.39, 0.65, 1.1, 2.87] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1142];A[118];H[94] | NEG <1%, BELOW 79% | S -Pujon siitepöly (w6), IgE-vasta-aineet |  | Serum |  | Mugwort IgE Ab [Units/volume] in Serum |
-| 3374 | s-päivke | ucarr | ucarr | 507 | 407 | 100% | name+unit+values | 0 | [310, 348, 365, 381, 405, 425, 453, 482, 537] |  |  |  | S -Päivänkakkaran siitepöly (w7), IgE-vasta-aineet |  | Serum |  | Ox-eye daisy IgE Ab [Units/volume] in Serum |
-| 3375 | s-pölyer | u/ml | u/ml | 18126 | 16174 | 76% | name+unit+values | 1.56 | [0.03, 0.04, 0.06, 0.12, 0.29, 0.79, 2.21, 5.9, 15.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[4535];A[2581];H[4286] |  | S- Pölyerittely, IgE-vasta-aineet |  | Serum |  | Inhalant allergen mix IgE Ab [Units/volume] in Serum |
-| 3376 | s-pölyer |  |  | 5792 | 5432 | 24% | name | 100 |  | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[770];A[45];H[28] | NEG 8%, ABOVE 1%, BELOW 80% | S- Pölyerittely, IgE-vasta-aineet |  | Serum |  | Inhalant allergen mix IgE Ab [Units/volume] in Serum |
-| 3377 | s-pölyerittely,igevasta-aineet | u/ml | u/ml | 789 | 773 | 76% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.07, 0.13, 0.3, 0.88, 2.66, 8.84] | AF[,0.35] | N[62];A[164] |  |  |  | Serum |  | Inhalant allergen mix IgE Ab [Units/volume] in Serum |
-| 3378 | s-ranao3e | u/ml | u/ml | 549 | 495 | 81% | name+unit+values | 2.19 | [0, 0, 0, 0.01, 0.02, 0.05, 0.21, 1.21, 9.48] |  | N[91];A[74];H[72] |  | S -Cashewpähkinä, rekombinantti (rAna o 3, f443), IgE vasta-aineet |  | Serum |  | Cashew nut recombinant (rAna o 3) IgE Ab [Units/volume] in Serum |
-| 3379 | s-rarah2e | u/ml | u/ml | 928 | 767 | 69% | name+unit+values | 2.37 | [0, 0, 0, 0.01, 0.02, 0.03, 0.16, 1.34, 16.9] |  | N[198];A[115];H[119] |  | S -Maapähkinä, rekombinantti (rAra h 2, f423), IgE vasta-aineet |  | Serum |  | Peanut recombinant (rAra h 2) IgE Ab [Units/volume] in Serum |
-| 3380 | s-rjugr1e | u/ml | u/ml | 555 | 503 | 83% | name+unit+values | 2.7 | [0, 0, 0, 0.01, 0.01, 0.02, 0.08, 0.56, 8.26] |  | N[116];A[55];H[57] |  | S -Saksanpähkinä, rekombinantti (rJug r 1, f441), IgE vasta-aineet |  | Serum |  | Walnut recombinant (rJug r 1) IgE Ab [Units/volume] in Serum |
-| 3381 | s-ruok5er | u/ml | u/ml | 1894 | 1826 | 41% | name+unit+values | 1.85 | [0.03, 0.06, 0.1, 0.12, 0.15, 0.19, 0.27, 0.39, 0.77] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[534];A[73];H[240] |  | S- Ruoka-aine-erittely (fx5), IgE-vasta-aineet |  | Serum |  | Egg white+Milk+Codfish+Wheat+Peanut+Soybean IgE Ab [Units/volume] in Serum |
-| 3382 | s-ruok5er |  |  | 2703 | 2624 | 59% | name+values | 94.89 | [0.07, 0.11, 0.12, 0.16, 0.21, 0.32, 0.37, 0.5, 0.79] | AF[,0.35] AM[,0.35] MM[,0.35] | N[540];A[7];H[10] | NEG 1%, BELOW 70% | S- Ruoka-aine-erittely (fx5), IgE-vasta-aineet |  | Serum |  | Egg white+Milk+Codfish+Wheat+Peanut+Soybean IgE Ab [Units/volume] in Serum |
-| 3383 | s-soijape | u/ml | u/ml | 596 | 555 | 20% | name+unit+values | 2.52 | [0.01, 0.04, 0.08, 0.12, 0.17, 0.26, 0.37, 0.65, 1.39] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[209];A[42];H[126] |  | S -Soijapapu (f14), IgE-vasta-aineet |  | Serum |  | Soybean IgE Ab [Units/volume] in Serum |
-| 3384 | s-soijape |  |  | 2459 | 2386 | 80% | name | 98.33 |  | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[491] | NEG 11%, BELOW 83% | S -Soijapapu (f14), IgE-vasta-aineet |  | Serum |  | Soybean IgE Ab [Units/volume] in Serum |
-| 3385 | s-timotee | u/ml | u/ml | 6591 | 5968 | 58% | name+unit+values | 0.03 | [0.01, 0.04, 0.16, 0.38, 0.73, 1.5, 3.02, 6.02, 15] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1257];A[1506];H[2442] |  | S -Timotein siitepöly (g6), IgE-vasta-aineet |  | Serum |  | Timothy IgE Ab [Units/volume] in Serum |
-| 3386 | s-timotee |  |  | 4815 | 4624 | 42% | name+values | 86.79 | [0.02, 0.13, 0.38, 0.74, 1.15, 1.95, 3.47, 6.65, 16.5] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[896];A[286];H[233] | NEG <1%, ABOVE 1%, BELOW 71% | S -Timotein siitepöly (g6), IgE-vasta-aineet |  | Serum |  | Timothy IgE Ab [Units/volume] in Serum |
-| 3387 | s-turskae | u/ml | u/ml | 773 | 693 | 23% | name+unit+values | 1.55 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.18, 1.43] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[256];A[64];H[60] |  | S -Turska (f3), IgE-vasta-aineet |  | Serum |  | Codfish IgE Ab [Units/volume] in Serum |
-| 3388 | s-turskae |  |  | 2632 | 2552 | 77% | name | 97.83 |  | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[661];A[10];H[8] | NEG 11%, BELOW 75% | S -Turska (f3), IgE-vasta-aineet |  | Serum |  | Codfish IgE Ab [Units/volume] in Serum |
-| 3389 | s-vehnäe | u/ml | u/ml | 889 | 836 | 28% | name+unit+values | 2.47 | [0.02, 0.06, 0.11, 0.15, 0.21, 0.3, 0.48, 0.83, 1.8] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[249];A[97];H[191] |  | S -Vehnäjauho (f4), IgE-vasta-aineet |  | Serum |  | Wheat IgE Ab [Units/volume] in Serum |
-| 3390 | s-vehnäe |  |  | 2324 | 2251 | 72% | name+values | 97.2 | [0.04, 0.11, 0.14, 0.18, 0.21, 0.32, 0.47, 0.73, 2.25] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[507];A[12];H[9] | NEG 12%, BELOW 81% | S -Vehnäjauho (f4), IgE-vasta-aineet |  | Serum |  | Wheat IgE Ab [Units/volume] in Serum |
+| 3179 | -extem/a10 | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [41, 46, 50, 52, 55, 57, 59, 61, 65] | AF[40,62] AM[40,62] | N[10];A[55] |  |  |  |  |  | Clot firmness at 10 minutes [Length] in Blood by EXTEM thromboelastometry |
+| 3180 | -extem/a15 | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [47, 51, 55, 57, 60, 61, 63, 65, 69] | AF[44,66] AM[44,66] | N[11];A[49] |  |  |  |  |  | Clot firmness at 15 minutes [Length] in Blood by EXTEM thromboelastometry |
+| 3181 | -extem/a5 | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [30, 35, 38, 40, 43, 45, 47, 49, 54] | AF[31,53] AM[31,53] | N[9];A[50] |  |  |  |  |  | Clot firmness at 5 minutes [Length] in Blood by EXTEM thromboelastometry |
+| 3182 | -extem/cft | s | s | 243 | 150 | 100% | name+unit+values | 2.47 | [72, 82, 92, 99, 109, 115, 127, 147, 178] | AF[34,159] AM[34,159] | N[14];A[33] |  |  |  |  |  | Clot formation time [Time] in Blood by EXTEM thromboelastometry |
+| 3183 | -extem/ct | s | s | 243 | 150 | 100% | name+unit+values | 2.47 | [48, 52, 54, 57, 59, 62, 65, 69, 77] | AF[38,79] AM[38,79] | N[14];A[21] |  |  |  |  |  | Clotting time [Time] in Blood by EXTEM thromboelastometry |
+| 3184 | -extem/mcf | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [52, 56, 58, 60, 63, 64, 66, 68, 72] | AF[50,72] AM[50,72] | N[13];A[35] |  |  |  |  |  | Maximum clot firmness [Length] in Blood by EXTEM thromboelastometry |
+| 3185 | -extem/ml | % | % | 225 | 134 | 100% | name+unit+values | 2.67 | [2, 4, 5, 6, 7, 8, 9, 10, 13] |  | A[12] |  |  |  |  |  | Maximum lysis [Ratio] in Blood by EXTEM thromboelastometry |
+| 3186 | ab-temp | °c | °c | 3691 | 1666 | 90% | name+unit+values | 0 | [36.5, 36.9, 37, 37, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  | Arterial blood |  | Temperature [Temperature] in Arterial blood |
+| 3187 | ab-temp |  |  | 413 | 348 | 10% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Temperature [Temperature] in Arterial blood |
+| 3188 | ab-vkteho |  |  | 57639 | 8569 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
+| 3189 | ab-vktemp |  |  | 2410 | 533 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Temperature [Temperature] in Arterial blood |
+| 3190 | b-aptem |  |  | 286 | 180 | 100% | name | 100 |  |  | N[54] |  |  |  | Blood |  | APTEM thromboelastometry panel - Blood |
+| 3191 | b-extem |  |  | 859 | 575 | 100% | name | 100 |  |  | N[129] |  |  |  | Blood |  | EXTEM thromboelastometry panel - Blood |
+| 3192 | b-fibtem |  |  | 858 | 574 | 100% | name | 100 |  |  | N[129] |  |  |  | Blood |  | FIBTEM thromboelastometry panel - Blood |
+| 3193 | b-heptem |  |  | 348 | 257 | 100% | name | 100 |  |  | N[50] |  |  |  | Blood |  | HEPTEM thromboelastometry panel - Blood |
+| 3194 | b-intem |  |  | 671 | 463 | 100% | name | 100 |  |  | N[131] |  |  |  | Blood |  | INTEM thromboelastometry panel - Blood |
+| 3195 | b-rotem |  |  | 357 | 273 | 100% | name | 100 |  |  | N[47] |  |  |  | Blood |  | Thromboelastometry (ROTEM) panel - Blood |
+| 3196 | b-tem |  |  | 1212 | 705 | 100% | name | 100 |  |  | N[507] |  |  |  | Blood |  | Thromboelastometry panel - Blood |
+| 3197 | b-temp | °c | °c | 5254 | 1663 | 95% | name+unit+values | 3.1 | [36.7, 37, 37, 37, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  | Blood |  | Temperature [Temperature] in Blood |
+| 3198 | b-temp |  |  | 291 | 230 | 5% | name | 76.98 |  |  |  |  |  |  | Blood |  | Temperature [Temperature] in Blood |
+| 3199 | fibtem/a10 | mm | mm | 240 | 146 | 96% | name+unit+values | 2.5 | [8, 9, 11, 12, 13, 15, 16, 18, 21] | AF[6,22] AM[6,22] | N[13];A[24] |  |  |  |  |  | Clot firmness at 10 minutes [Length] in Blood by FIBTEM thromboelastometry |
+| 3200 | fibtem/a15 | mm | mm | 240 | 146 | 96% | name+unit+values | 2.5 | [9, 10, 12, 13, 14, 15, 17, 18, 22] | AF[6,22] AM[6,22] | N[13];A[26] |  |  |  |  |  | Clot firmness at 15 minutes [Length] in Blood by FIBTEM thromboelastometry |
+| 3201 | fibtem/a5 | mm | mm | 240 | 146 | 96% | name+unit+values | 2.5 | [7, 8, 10, 11, 12, 13, 14, 15, 18] | AF[5,21] AM[5,21] | N[13];A[20] |  |  |  |  |  | Clot firmness at 5 minutes [Length] in Blood by FIBTEM thromboelastometry |
+| 3202 | fibtem/mcf | mm | mm | 222 | 130 | 100% | name+unit+values | 2.7 | [9, 11, 13, 14, 15, 17, 18, 20, 23] |  | A[29] |  |  |  |  |  | Maximum clot firmness [Length] in Blood by FIBTEM thromboelastometry |
+| 3203 | temp |  |  | 162 | 21 | 100% | name | 0.62 |  |  |  |  |  |  |  |  | Body temperature [Temperature] |
+| 3204 | vb-temp | °c | °c | 18944 | 6043 | 96% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  | N[10] |  |  |  | Venous blood |  | Temperature [Temperature] in Venous blood |
+| 3205 | vb-temp |  |  | 696 | 559 | 4% | name | 98.13 |  |  |  |  |  |  | Venous blood |  | Temperature [Temperature] in Venous blood |
 

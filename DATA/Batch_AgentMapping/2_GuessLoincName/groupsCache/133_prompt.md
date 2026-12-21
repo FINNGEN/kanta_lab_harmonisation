@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,16 +158,42 @@ Here is group 133 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5811 | abcg2-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 925 | 861 | 100% | name | 100 |  |  | N[74] |  |  |  |  |  |
-| 5812 | cyp2b6-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 951 | 875 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  |
-| 5813 | cyp2c19-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  |
-| 5814 | cyp2c9-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 939 | 875 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  |
-| 5815 | cyp2d6-geeninvariaatiot,dna-tutkimus |  |  | 915 | 858 | 100% | name | 100 |  |  | N[74] |  |  |  |  |  |
-| 5816 | cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 929 | 866 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  |
-| 5817 | cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 939 | 875 | 100% | name+values | 20.45 | [11, 11, 11, 11, 11, 11, 13, 13, 13] |  | N[75] |  |  |  |  |  |
-| 5818 | dpyd-geeninnuleotidivariaatiot,dna-tutkimus |  |  | 534 | 502 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  |
-| 5819 | nudt15-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 97.34 |  |  | N[75] |  |  |  |  |  |
-| 5820 | slco1b1-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 97.56 |  |  | N[75] |  |  |  |  |  |
-| 5821 | tpmt-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 939 | 875 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  |
-| 5822 | vkorc1-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  |
+| 6087 | b-b-cd19,b-solut | e9/l | e9/l | 130 | 100 | 94% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.03, 0.13, 0.25] |  | N[17];A[89];L[14] |  |  |  | Blood |  |
+| 6088 | b-nk | e6/l | e6/l | 6324 | 2178 | 67% | name+unit+values | 0 | [59, 99, 134, 167, 202, 243, 293, 363, 504] | AF[90,590] AM[90,590] MM[84,724] | N[737];A[1475];L[26] |  | B -NK-solut |  | Blood |  |
+| 6089 | b-nk | e9/l | e9/l | 2764 | 1217 | 29% | name+unit+values | 0 | [0.05, 0.08, 0.11, 0.14, 0.18, 0.22, 0.27, 0.34, 0.46] |  | N[806];A[216];L[99];H[12] |  | B -NK-solut |  | Blood |  |
+| 6090 | b-nk |  |  | 376 | 293 | 4% | name+values | 73.4 | [0.06, 0.15, 0.21, 0.31, 0.47, 0.73, 87, 153, 233] | AF[84,724] AM[84,724] | N[12];A[71] |  | B -NK-solut |  | Blood |  |
+| 6091 | b-nk,nk-solut | e9/l | e9/l | 131 | 101 | 100% | name+unit+values | 0 | [0.09, 0.12, 0.16, 0.2, 0.23, 0.28, 0.36, 0.42, 0.59] |  | N[81];A[24] |  |  |  | Blood |  |
+| 6092 | b-solujenosuus | % | % | 1037 | 471 | 100% | name+unit+values | 0 | [0, 0, 0, 2, 5, 9, 12, 16, 25] |  | N[339];A[668] |  |  |  | Blood |  |
+| 6093 | b-t-cd3,t-solut | e9/l | e9/l | 135 | 103 | 100% | name+unit+values | 0 | [0.64, 0.96, 1.17, 1.29, 1.47, 1.7, 2, 2.23, 2.5] |  | N[72];A[34];L[7];H[8] |  |  |  | Blood |  |
+| 6094 | b-t-cd4 | e6/l | e6/l | 1652 | 762 | 19% | name+unit+values | 0 | [168, 248, 331, 427, 547, 668, 813, 956, 1243] | AF[404,1612] AM[404,1612] MM[404,1612] | A[687] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  |
+| 6095 | b-t-cd4 | e9/l | e9/l | 6350 | 2605 | 75% | name+unit+values | 0 | [0.168, 0.26, 0.354, 0.45, 0.559, 0.679, 0.815, 0.991, 1.306] | AF[0.4,1.61] AM[0.4,1.61] | N[1506];A[1314];L[598];H[91] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  |
+| 6096 | b-t-cd4 |  |  | 478 | 362 | 6% | name+values | 70.29 | [0.203, 0.258, 0.333, 0.429, 0.565, 0.688, 0.804, 0.961, 1.247] | AF[404,1612] AM[404,1612] | N[19];A[119];L[9] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  |
+| 6097 | b-t-cd4,t-auttajasolut | e9/l | e9/l | 359 | 244 | 97% | name+unit+values | 0 | [0.19, 0.28, 0.38, 0.48, 0.61, 0.72, 0.85, 1.07, 1.4] |  | N[213];A[100];L[12];H[9] |  |  |  | Blood |  |
+| 6098 | b-t-cd8 | e6/l | e6/l | 1195 | 616 | 27% | name+unit+values | 0 | [142, 210, 285, 364, 448, 526, 636, 792, 1174] | AF[220,1129] AM[220,1129] MM[220,1129] | A[378] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  |
+| 6099 | b-t-cd8 | e9/l | e9/l | 2861 | 1249 | 65% | name+unit+values | 0 | [0.15, 0.23, 0.3, 0.37, 0.46, 0.56, 0.69, 0.87, 1.14] |  | N[759];A[332];L[102];H[86] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  |
+| 6100 | b-t-cd8 |  |  | 312 | 240 | 7% | name | 79.49 |  | AF[220,1129] AM[220,1129] | N[9];A[54] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  |
+| 6101 | b-t-cd8,t-estäjäsolut | e9/l | e9/l | 135 | 103 | 100% | name+unit+values | 0 | [0.19, 0.27, 0.33, 0.37, 0.47, 0.56, 0.74, 0.9, 1.17] |  | N[74];A[32];L[7] |  |  |  | Blood |  |
+| 6102 | blastit | % | % | 2042 | 779 | 7% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] | N[1595];A[37];H[370] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  |
+| 6103 | blastit |  |  | 26508 | 9314 | 93% | name | 99.92 |  | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1281] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  |
+| 6104 | l-blastit | % | % | 28141 | 7760 | 15% | name+unit+values | 1.06 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[4263];A[3466];H[488] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  |
+| 6105 | l-blastit |  |  | 165520 | 35492 | 85% | name+values | 99.68 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1770];A[13];H[12] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  |
+| 6106 | la-t-solut |  |  | 160 | 133 | 100% | name | 100 |  |  | N[61] |  |  | T-solureseptori gamma/delta-positiiviset solut ohutsuolen pintaepiteelissä |  |  |
+| 6107 | li-blastit |  |  | 1401 | 548 | 100% | name | 100 |  |  | N[367] | NEG 3% | Li-Blastisolut |  | Cerebrospinal fluid |  |
+| 6108 | ly-b-cd19,b-solujenosuus | % | % | 129 | 102 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 4, 11] |  | N[11];A[91];L[17] |  |  |  | Lymphocyte |  |
+| 6109 | ly-lymfosyytit,b-cd19-solujenosuus | % | % | 218 | 162 | 56% | name+unit+values | 0 | [2, 3, 5, 7, 9, 12, 15, 19, 24] |  | N[41];A[65];L[17] |  |  |  | Lymphocyte |  |
+| 6110 | ly-lymfosyytit,b-cd19-solujenosuus |  |  | 172 | 93 | 44% | name | 100 |  |  | A[62] | BELOW 36% |  |  | Lymphocyte |  |
+| 6111 | ly-lymfosyytit,nk-solujenosuus | % | % | 385 | 217 | 96% | name+unit+values | 0 | [4, 7, 9, 11, 12, 15, 18, 22, 28] |  | N[79];A[59];L[10];H[9] |  |  |  | Lymphocyte |  |
+| 6112 | ly-lymfosyytit,t-cd3-solujenosuus | % | % | 377 | 209 | 96% | name+unit+values | 0 | [58, 66, 72, 76, 80, 84, 87, 89, 92] |  | N[55];A[123];L[11];H[34] |  |  |  | Lymphocyte |  |
+| 6113 | ly-lymfosyytit,t-estäjäsolujenosuus | % | % | 291 | 175 | 97% | name+unit+values | 0 | [16, 20, 24, 28, 31, 34, 39, 46, 57] |  | A[96] |  |  |  | Lymphocyte |  |
+| 6114 | ly-nk | % | % | 4021 | 1860 | 94% | name+unit+values | 0 | [4, 6, 8, 9, 11, 14, 17, 21, 29] | AF[5,26] AM[5,26] MM[5,26] | N[779];A[603];L[88];H[52] |  |  | NK-solut | Lymphocyte |  |
+| 6115 | ly-nk |  |  | 252 | 190 | 6% | name | 97.22 |  | AF[5,26] AM[5,26] | N[10];A[48] |  |  | NK-solut | Lymphocyte |  |
+| 6116 | ly-nk,nk-solujenosuus | % | % | 132 | 102 | 95% | name+unit+values | 0 | [5, 7, 9, 13, 14, 17, 19, 21, 30] |  | N[69];A[34] |  |  |  | Lymphocyte |  |
+| 6117 | ly-t-auttajasojenosuus | % | % | 353 | 243 | 98% | name+unit+values | 0 | [17, 24, 32, 36, 42, 47, 50, 55, 63] |  | N[183];A[124];L[12];H[12] |  |  |  | Lymphocyte |  |
+| 6118 | ly-t-cd3,t-solujenosuus | % | % | 135 | 103 | 100% | name+unit+values | 0 | [63, 73, 77, 79, 82, 83, 86, 89, 93] |  | N[53];A[55];H[7] |  |  |  | Lymphocyte |  |
+| 6119 | ly-t-cd4 | % | % | 2121 | 976 | 34% | name+unit+values | 0.05 | [19, 25, 30, 34.6, 39, 43, 48, 52, 58] | AF[33,58] AM[33,58] MM[33,58] | N[93];A[887];L[32] |  | Ly-Lymfosyytit, T-auttajasolujen osuus |  | Lymphocyte |  |
+| 6120 | ly-t-cd4 |  |  | 4093 | 1815 | 66% | name | 100 |  | AF[33,58] AM[33,58] | N[849];A[110] |  | Ly-Lymfosyytit, T-auttajasolujen osuus |  | Lymphocyte |  |
+| 6121 | ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde |  |  | 130 | 100 | 100% | name+values | 3.08 | [0.9, 1.2, 1.3, 1.6, 1.9, 2.1, 2.7, 3.1, 4.3] |  | N[72];A[30];H[6] |  |  |  | Lymphocyte |  |
+| 6122 | ly-t-cd8 | % | % | 3097 | 1451 | 93% | name+unit+values | 0 | [15, 19, 23, 27, 30, 34, 38, 44, 53] | AF[13,39] AM[13,39] MM[13,39] | N[877];A[552];L[36];H[210] |  | Ly-Lymfosyytit, T-estäjäsolujen osuus |  | Lymphocyte |  |
+| 6123 | ly-t-cd8 |  |  | 249 | 186 | 7% | name | 100 |  | AF[13,39] AM[13,39] | N[10];A[75] |  | Ly-Lymfosyytit, T-estäjäsolujen osuus |  | Lymphocyte |  |
+| 6124 | t-solujenosuus | % | % | 1037 | 471 | 100% | name+unit+values | 0 | [47, 56, 65, 70, 75, 80, 83, 87, 92] |  | N[439];A[546] |  |  |  | Thrombocyte |  |
 

@@ -1,462 +1,625 @@
 {
   "rows": [
     {
-      "row_id": 4918,
-      "omop_concept_id": "21493881",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA [Identifier] in Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratorisetmikrobit,nukleiinihappo ; [Identifier] bcs no numeric or POS/NEG evidence so multiplex pathogen identification fits in-target ; in Respiratory system specimen bcs respiratoriset ; by NAA with probe detection bcs nukleiinihappo (probe method unstated, chosen as closest in-target candidate without non-probe qualifier).",
+      "row_id": 4899,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the code -myhecp is too truncated and cryptic to identify the analyte and no prefix or LongName is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4900,
+      "omop_concept_id": "37393256",
+      "omop_concept_name": "Drug screening test",
+      "reasoning": "Drug screening test bcs myrkyt means poisons or toxicology screen ; no specimen stated in the code -myrkyt ; SNOMED used bcs no LOINC drug or toxicology screen candidate lacks a specimen",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "37021212",
-          "reason": "Code may represent a multiplex respiratory pathogen panel order rather than a single identifier result."
-        },
-        {
-          "omop_concept_id": "648961",
-          "reason": "Has [Presence] instead of [Identifier], though it is out-of-target and specifies non-probe detection."
+          "omop_concept_id": "",
+          "reason": "myrkyt refers to toxicology or intoxication screening broadly and the specimen is unstated"
         }
       ]
     },
     {
-      "row_id": 4919,
-      "omop_concept_id": "648961",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA [Presence] in Respiratory specimen by NAA with non-probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratorisetviruksetjabakteerit,nukleiinihappo ; [Presence] bcs pos_neg_p shows POS 26% and NEG 66% (92% POS+NEG) and no in-target [Presence] candidate exists ; in Respiratory specimen bcs respiratoriset ; by NAA with non-probe detection bcs nukleiinihappo (non-probe qualifier unstated in code, no probe-based [Presence] candidate available).",
-      "certainty": "low",
+      "row_id": 4901,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto in -sytoblok ; [Identifier] bcs qualitative cytology cell block ; in Specimen bcs no specimen stated in -sytoblok ; by Cyto stain bcs sytoblok denotes a cytological cell block",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4902,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto in -sytokiir ; [Identifier] bcs qualitative cytology with A[19] flags ; in Specimen bcs no specimen stated in -sytokiir ; by Cyto stain bcs sytokiir denotes urgent cytology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4903,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the search returned no arterial oximetry panel concept for ab-het-oks (arterial spot oximetry) and the abbreviation het-oks is somewhat ambiguous",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4904,
+      "omop_concept_id": "3017324",
+      "omop_concept_name": "Toxicology panel - Blood",
+      "reasoning": "Toxicology panel bcs intoks means intoxication or poisoning screen with 100% missing values ; in Blood bcs b- prefix ; no method added bcs none stated",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "21493881",
-          "reason": "In-target concept using probe detection, though [Identifier] fits POS/NEG reporting less well than [Presence]."
+          "omop_concept_id": "43533384",
+          "reason": "if b-intoks only screens for drugs of abuse rather than broader toxicology"
         }
       ]
     },
     {
-      "row_id": 4920,
-      "omop_concept_id": "21493881",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA [Identifier] in Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratoristenmikrobientutkimus (DNA and RNA assumed as no methodless candidate exists) ; [Identifier] bcs qualitative study with A[157] and no numeric values ; in Respiratory system specimen bcs respiratoristen ; by NAA with probe detection bcs unstated in code, added because no methodless respiratory pathogens candidate was returned.",
-      "certainty": "low",
+      "row_id": 4905,
+      "omop_concept_id": "3051245",
+      "omop_concept_name": "Myoglobin [Mass/volume] in Blood",
+      "reasoning": "Myoglobin bcs myogl in b-myogl-v ; [Mass/volume] bcs value_deciles 40.3-148 fit ug/L ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "648961",
-          "reason": "Uses [Presence] which fits A[157], though out-of-target and adds non-probe detection."
+          "omop_concept_id": "3005895",
+          "reason": "if the -v suffix indicates venous serum/plasma rather than whole blood"
         },
         {
           "omop_concept_id": "",
-          "reason": "Code does not specify nucleic acid or NAA method, and no methodless respiratory pathogen concept exists in the candidates."
+          "reason": "the -v suffix (decoded as free or unconjugated) is unexplained for myoglobin"
         }
       ]
     },
     {
-      "row_id": 4921,
-      "omop_concept_id": "40757376",
-      "omop_concept_name": "Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence",
-      "reasoning": "Respiratory virus Ag bcs LongName -Respiratoristen virusten antigeeni and -rvirag ; [Identifier] bcs qualitative antigen panel with N[434] and NEG 1% ; in Specimen bcs leading hyphen with no specific respiratory site stated ; by Immunofluorescence bcs unstated in code, chosen as only respiratory virus antigen candidate available.",
+      "row_id": 4906,
+      "omop_concept_id": "3017324",
+      "omop_concept_name": "Toxicology panel - Blood",
+      "reasoning": "Toxicology panel bcs myrkky means poison or toxin screen with 100% missing values ; in Blood bcs b- prefix ; no method added bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533384",
+          "reason": "if b-myrkky only represents a drugs of abuse screen"
+        }
+      ]
+    },
+    {
+      "row_id": 4907,
+      "omop_concept_id": "3017324",
+      "omop_concept_name": "Toxicology panel - Blood",
+      "reasoning": "Toxicology panel bcs myrkkyv means poison or toxin screen with 100% missing values ; in Blood bcs b- prefix and trailing v (veri) ; no method added bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533384",
+          "reason": "if b-myrkkyv only represents a drugs of abuse screen"
+        }
+      ]
+    },
+    {
+      "row_id": 4908,
+      "omop_concept_id": "3017324",
+      "omop_concept_name": "Toxicology panel - Blood",
+      "reasoning": "Toxicology panel bcs myrkkyveri means poison or toxin screen with 100% missing values ; in Blood bcs b- prefix and veri (blood) ; no method added bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533384",
+          "reason": "if b-myrkkyveri only represents a drugs of abuse screen"
+        }
+      ]
+    },
+    {
+      "row_id": 4909,
+      "omop_concept_id": "3017324",
+      "omop_concept_name": "Toxicology panel - Blood",
+      "reasoning": "Toxicology panel bcs myrkyt means poisons or toxin screen with 100% missing values ; in Blood bcs b- prefix ; no method added bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533384",
+          "reason": "if b-myrkyt only represents a drugs of abuse screen"
+        }
+      ]
+    },
+    {
+      "row_id": 4910,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-sikiör is fetal RhD determination from maternal blood (POS 56%, NEG 37%) and the search returned no fetal RhD or RHD gene in maternal blood concept (only fetal blood Rh [Type] and fetomaternal hemorrhage rosette screen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4911,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-sikiörh is fetal RhD determination from maternal blood (POS 60%, NEG 31%) and the search returned no fetal RhD or RHD gene in maternal blood concept (only fetal blood Rh [Type] and fetomaternal hemorrhage rosette screen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4912,
+      "omop_concept_id": "46235748",
+      "omop_concept_name": "Erythrocytes.hypochromic/Erythrocytes in Blood by Automated count",
+      "reasoning": "Erythrocytes.hypochromic/Erythrocytes bcs e-hypokr and UNIT % with value_deciles 0.6-7.6 and AM[0,4] ; in Blood bcs e- erythrocyte parameter ; by Automated count bcs only LOINC candidate for hypochromic RBC percentage and hematology analyzer parameter",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4913,
+      "omop_concept_id": "3012512",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto in ex-syto-1 ; [Identifier] bcs qualitative cytology ; in Sputum bcs ex- prefix ; by Cyto stain bcs syto denotes cytology",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4914,
+      "omop_concept_id": "3012512",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto in ex-syto-1c ; [Identifier] bcs qualitative cytology ; in Sputum bcs ex- prefix ; by Cyto stain bcs syto denotes cytology",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Immunofluorescence method and [Identifier] vs [Presence] are not stated in -rvirag."
+          "reason": "the trailing c in ex-syto-1c is an unexplained local qualifier"
         }
       ]
     },
     {
-      "row_id": 4922,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents alcoholic liver disease risk or qualitative risk interpretation (all liver candidates are fibrosis/steatosis/HCC scores or generic disease probability).",
-      "certainty": "",
+      "row_id": 4915,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myel (Leukocyte + myelocytes) ; % property bcs UNIT % and deciles 0-4 with ref range [0,0] ; in Blood bcs peripheral leukocyte differential ; no method added bcs none stated",
+      "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 4916,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myel (Leukocyte + myelocytes) ; % property bcs standard leukocyte differential reporting despite missing unit/values ; in Blood bcs peripheral leukocyte differential ; no method added bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4917,
+      "omop_concept_id": "3018229",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myel-m (Leukocyte + myelocytes) ; % property bcs UNIT % and deciles 0-5 with ref range [,0] ; in Blood bcs peripheral leukocyte differential ; by Manual count bcs -m suffix (manual microscopy, not supine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4918,
+      "omop_concept_id": "3018229",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myel-m (Leukocyte + myelocytes) ; % property bcs deciles 0-2 and ref range [,0] ; in Blood bcs peripheral leukocyte differential ; by Manual count bcs -m suffix (manual microscopy, not supine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4919,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myelo (Leukocyte + myelocytes) ; % property bcs UNIT % and deciles 0-2.5 ; in Blood bcs peripheral leukocyte differential ; no method added bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4920,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myelos (Leukocyte + myelosyytit) ; % property bcs UNIT % and deciles 0-4 with ref range [0,0] ; in Blood bcs peripheral leukocyte differential ; no method added bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4921,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myelos (Leukocyte + myelosyytit) ; % property bcs deciles 0-2 and ref range [0,0] ; in Blood bcs peripheral leukocyte differential ; no method added bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4922,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto in ly-sytotuo ; [Identifier] bcs qualitative cytology ; in Specimen bcs ly- prefix is ambiguous (lymph/lymph node vs lymphocyte) and no in Lymph candidate exists ; by Cyto stain bcs sytotuo (fresh cytology)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019701",
+          "reason": "if ly- refers to lymph node fine needle aspirate cytology"
+        }
+      ]
     },
     {
       "row_id": 4923,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents alcoholic liver disease relative risk or qualitative risk comparison.",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "46236080",
+      "omop_concept_name": "Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA bcs muuhpvtyyppikuin16/18 (other high-risk HPV types than 16/18) ; [Presence] bcs POS 10%, NEG 90% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs molecular HPV genotyping assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870370",
+          "reason": "if this code is exclusively used for cervical specimens despite not stating Cervix in the name"
+        }
+      ]
     },
     {
       "row_id": 4924,
-      "omop_concept_id": "3020491",
-      "omop_concept_name": "Glucose [Moles/volume] in Blood",
-      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs value_deciles [5.6 to 13.3] match mmol/l ; in Blood bcs b- prefix and kokoveri (whole blood) ; no method bcs hoitoyksikönvieritesti does not specify test strip vs blood gas/POCT analyzer.",
-      "certainty": "high",
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myel ; % property bcs UNIT % and deciles 0-3 with ref range [,0] ; in Blood bcs ref range [,0] fits blood rather than bone marrow though specimen is not in the name ; no method added bcs none stated",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "43055143",
-          "reason": "If care-unit point-of-care glucose always uses an automated test strip."
-        },
-        {
-          "omop_concept_id": "3001501",
-          "reason": "Common POCT glucometer concept, though code explicitly states whole blood (kokoveri) rather than capillary blood."
+          "omop_concept_id": "3024394",
+          "reason": "if myel represents myelocytes in body fluid since no specimen prefix is present"
         }
       ]
     },
     {
       "row_id": 4925,
-      "omop_concept_id": "40762887",
-      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
-      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs value_deciles [63 to 172] match umol/l ; in Blood bcs b- prefix and veri ; no method bcs vieritesti does not specify a specific LOINC method.",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "4150222",
+      "omop_concept_name": "Blood coagulation panel",
+      "reasoning": "Blood coagulation panel bcs p-hyyttek (Plasma hyytymistekijät, coagulation factors/panel) with 100% missing values ; SNOMED used bcs no general plasma coagulation factor panel LOINC candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014032",
+          "reason": "Coagulation factor assay matches hyytymistekijä literally though it is not labeled as a panel"
+        }
+      ]
     },
     {
       "row_id": 4926,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp-pitoisuus ; [Mass/volume] bcs UNIT mg/l and value_deciles [2.5 to 104] ; in Serum, Plasma or Blood bcs no specimen stated in code and POC CRP can use whole blood/capillary/plasma ; no method bcs vieritestilaitteella does not specify rapid immunoassay vs immunoturbidimetry.",
-      "certainty": "medium",
+      "omop_concept_id": "4150222",
+      "omop_concept_name": "Blood coagulation panel",
+      "reasoning": "Blood coagulation panel bcs pt-hyytek (Patient hyytymistekijät, coagulation factors/panel) with 100% missing values ; SNOMED used bcs no general coagulation factor panel LOINC candidate exists",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "1469985",
-          "reason": "Adds Rapid immunoassay method which may match point-of-care CRP testing, though record_count is 0."
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "If care-unit POC CRP is exclusively measured on capillary blood."
-        },
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Most frequently used CRP concept in OHDSI, though narrower in specimen (Serum or Plasma) than unspecified POC blood."
+          "omop_concept_id": "4014032",
+          "reason": "Coagulation factor assay matches hyytymistekijä literally though it is not labeled as a panel"
         }
       ]
     },
     {
       "row_id": 4927,
-      "omop_concept_id": "40487877",
-      "omop_concept_name": "24 hour esophageal pH study",
-      "reasoning": "24 hour esophageal pH study bcs LongName Esofaguksen pH:n ja impedanssin pitkäaikaisrekisteröinti and esozpa (24h implied by pitkäaikaisrekisteröinti; impedance component absent from all candidates, no LOINC equivalent present).",
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-spr (Patient spirometria) with 100% missing values and N[148]",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4321858",
-          "reason": "Higher record count SNOMED concept, though omits prolonged/24h monitoring and specifies intraluminal pH electrode."
-        },
-        {
-          "omop_concept_id": "4091268",
-          "reason": "Generic SNOMED pH reflux test without 24-hour duration or esophageal site."
+          "omop_concept_id": "3000492",
+          "reason": "if pt-spr is recorded as a single study note rather than a structured panel"
         }
       ]
     },
     {
       "row_id": 4928,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs analyte_meaning Reumafaktori, määritys and fs-rf ; [Units/volume] bcs UNIT iu/ml and value_deciles [7 to 107.9] and reference_ranges [0,14] ; in Serum or Plasma bcs prefix_meaning Fasting serum (no fasting RF candidate exists).",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "4261794",
+      "omop_concept_name": "Electrocardiogram with exercise test",
+      "reasoning": "Electrocardiogram with exercise test bcs pt-sydperg (sydämen polkupyöräergometria, cardiac exercise stress ECG) ; SNOMED used bcs no LOINC exercise EKG panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043216",
+          "reason": "Cardiovascular physiologic and EKG assessment panel if an imprecise LOINC panel is preferred over SNOMED"
+        }
+      ]
     },
     {
       "row_id": 4929,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs analyte_meaning Reumafaktori, määritys and fs-rf ; [Units/volume] bcs pos_neg_p BELOW 90% (>50% censored quantitative) and value_deciles [6 to 29] and reference_ranges [,14] ; in Serum or Plasma bcs prefix_meaning Fasting serum (no fasting RF candidate exists).",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "4261794",
+      "omop_concept_name": "Electrocardiogram with exercise test",
+      "reasoning": "Electrocardiogram with exercise test bcs pt-sydperq (variant of pt-sydperg, cardiac exercise stress ECG) ; SNOMED used bcs no LOINC exercise EKG panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043216",
+          "reason": "Cardiovascular physiologic and EKG assessment panel if an imprecise LOINC panel is preferred over SNOMED"
+        }
+      ]
     },
     {
       "row_id": 4930,
-      "omop_concept_id": "3005456",
-      "omop_concept_name": "Potassium [Moles/volume] in Blood",
-      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and value_deciles [3.5 to 4.7] and reference_ranges [3.3,4.8] ; in Blood bcs veri.",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "4261794",
+      "omop_concept_name": "Electrocardiogram with exercise test",
+      "reasoning": "Electrocardiogram with exercise test bcs pt-sydrasq (sydämen rasitus-EKG, cardiac exercise stress ECG) ; SNOMED used bcs no LOINC exercise EKG panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043216",
+          "reason": "Cardiovascular physiologic and EKG assessment panel if an imprecise LOINC panel is preferred over SNOMED"
+        }
+      ]
     },
     {
       "row_id": 4931,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents COPD risk in smokers (candidates are COPD screening, symptom questionnaires, or GOLD spirometric grading).",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "40762373",
+      "omop_concept_name": "Cardiac stress echo study",
+      "reasoning": "Cardiac stress echo study bcs pt-sydrtuä (syd = heart, rt = rasitus/stress, uä = ultraääni/ultrasound)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762372",
+          "reason": "if rt does not denote stress in this local code"
+        }
+      ]
     },
     {
       "row_id": 4932,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents COPD relative risk comparison in smokers.",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "40762372",
+      "omop_concept_name": "US Heart Transthoracic",
+      "reasoning": "US Heart bcs pt-sydänuä (sydän = heart, uä = ultraääni/ultrasound) ; Transthoracic bcs standard cardiac ultrasound when transesophageal is not stated and no generic US Heart candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203319",
+          "reason": "if any codes under pt-sydänuä include transesophageal echocardiography since Transthoracic is not stated"
+        }
+      ]
     },
     {
       "row_id": 4933,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents generic/unbranded lung cancer risk in smokers (candidates are specific proprietary calculators QCancer/PLCOm2012/Nodify, antibodies, or cfDNA/FISH assays).",
-      "certainty": "",
+      "omop_concept_id": "3028432",
+      "omop_concept_name": "Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Mycoplasma pneumoniae Ab bcs mypl in s-myplcf ; [Titer] bcs UNIT titre and power-of-2 deciles 8-128 ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4934,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents lung cancer relative risk comparison in smokers.",
-      "certainty": "",
+      "omop_concept_id": "3028432",
+      "omop_concept_name": "Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Mycoplasma pneumoniae Ab bcs mypl in s-myplcf ; [Titer] bcs BELOW 98% (censored titers below detection limit) and CF titer test ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4935,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "No candidate represents combined liver fibrosis and cirrhosis risk interpretation (candidates are FIB-4, NAFLD fibrosis score, or qualitative serum fibrosis staging).",
+      "reasoning": "s-sydämenikä means serum heart age (value_deciles 37-69.5 years) and the search returned no concept for Heart age or cardiovascular age",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4936,
-      "omop_concept_id": "3000285",
-      "omop_concept_name": "Sodium [Moles/volume] in Blood",
-      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and value_deciles [132 to 143] and reference_ranges [137,144] ; in Blood bcs veri.",
+      "omop_concept_id": "3025547",
+      "omop_concept_name": "Thyroglobulin Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin Ab bcs tygl-va (tyreoglobuliinivasta-aineet) ; [Units/volume] bcs UNIT u/ml and ref range [,40] with deciles 6.6-548 ; in Serum or Plasma bcs s- prefix ; no method added bcs none stated",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4937,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs reumafaktori ; [Units/volume] bcs UNIT iu/ml and value_deciles [5 to 47.4] and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
+      "omop_concept_id": "3025547",
+      "omop_concept_name": "Thyroglobulin Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin Ab bcs tygl-va (tyreoglobuliinivasta-aineet) ; [Units/volume] bcs BELOW 97% (censored below limit) and ref range [,40] ; in Serum or Plasma bcs s- prefix ; no method added bcs none stated",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4938,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs reumafaktori ; [Units/volume] bcs pos_neg_p BELOW 76% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
+      "omop_concept_id": "3023143",
+      "omop_concept_name": "Ciprofloxacin [Susceptibility]",
+      "reasoning": "Ciprofloxacin bcs sipro (siprofloksasiini) ; [Susceptibility] bcs antibiotic susceptibility code ; no specimen or method stated",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4939,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs reumafaktori,määritys ; [Units/volume] bcs UNIT iu/ml and value_deciles [6 to 50] and reference_ranges [0,15] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40762372",
+      "omop_concept_name": "US Heart Transthoracic",
+      "reasoning": "US Heart bcs sydämenuä (sydämen ultraääni) ; Transthoracic bcs standard cardiac ultrasound when transesophageal is not stated and no generic US Heart candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203319",
+          "reason": "if sydämenuä includes transesophageal echocardiography since Transthoracic is not stated"
+        }
+      ]
     },
     {
       "row_id": 4940,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs reumafaktori,määritys ; [Units/volume] bcs pos_neg_p BELOW 85% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
+      "omop_concept_id": "3026439",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Cyto stain",
+      "reasoning": "Microscopic observation bcs sytobl in ts-sytobl ; [Identifier] bcs qualitative cytology ; in Tissue bcs ts- prefix ; by Cyto stain bcs sytobl (cytological cell block)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4941,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs reumafaktori,rf ; [Units/volume] bcs reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40764133",
+      "omop_concept_name": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 DNA bcs tyyppi16hpv ; [Presence] bcs POS 2%, NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs molecular HPV genotyping assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236100",
+          "reason": "if this code is exclusively used for cervical specimens despite not stating Cervix in the name"
+        }
+      ]
     },
     {
       "row_id": 4942,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs LongName P -Reumafaktori, määritys and p-rf ; [Units/volume] bcs UNIT iu/ml and value_deciles [6 to 99] and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40764134",
+      "omop_concept_name": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18 DNA bcs tyyppi18hpv ; [Presence] bcs POS <1%, NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs molecular HPV genotyping assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236101",
+          "reason": "if this code is exclusively used for cervical specimens despite not stating Cervix in the name"
+        }
+      ]
     },
     {
       "row_id": 4943,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs LongName P -Reumafaktori, määritys and p-rf ; [Units/volume] bcs UNIT u/ml and value_deciles [10 to 145] and reference_ranges [,14] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "työkyky is a 0-10 self-rated work ability score (deciles 7-10, UNIT form) and the search returned no matching Work ability score concept (only the composite Work ability index and unrelated WSAS/DASH/WHODAS scales)",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4944,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs LongName P -Reumafaktori, määritys and p-rf ; [Units/volume] bcs pos_neg_p BELOW 99% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "työkyky0-10 is a 0-10 self-rated work ability score (deciles 7-10, UNIT form) and the search returned no matching Work ability score concept (only the composite Work ability index and unrelated WSAS/DASH/WHODAS scales)",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4945,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "No candidate represents fatty liver disease relative risk comparison (candidates are steatosis/NASH qualitative interpretation or NAFLD fibrosis score).",
+      "reasoning": "työkyky2 is the 2-year work ability prognosis questionnaire item (UNIT form) and the search returned no matching concept",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4946,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs rasvapaketti(6027fp-lipidit) ; Serum or Plasma bcs fp- (fasting plasma; no fasting lipid panel candidate exists).",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760809",
-          "reason": "Lipid panel with direct LDL has high record_count, though standard Finnish lipid panel often uses calculated LDL unless direct is stated."
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "työkyky2vuotta is the 2-year work ability prognosis questionnaire item (UNIT form) and the search returned no matching concept",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4947,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs rasvapaketti(fp-lipidit) ; Serum or Plasma bcs fp- (fasting plasma; no fasting lipid panel candidate exists).",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760809",
-          "reason": "Lipid panel with direct LDL has high record_count, though direct LDL is not stated in the code."
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "työt is too truncated and ambiguous (non-laboratory occupational health or administrative code) to identify any measurement",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4948,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs rasvapaketti(lipidit) ; Serum or Plasma bcs no specimen stated in code, standard specimen for lipid panel.",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "työteli1 is too truncated and ambiguous (non-laboratory occupational health or administrative code) to identify any measurement",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4949,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs rasvapaketti,seuranta ; Serum or Plasma bcs no specimen stated in code, standard specimen for lipid panel.",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "työteli5 is too truncated and ambiguous (non-laboratory occupational health or administrative code) to identify any measurement",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4950,
-      "omop_concept_id": "1092116",
-      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Bacteria DNA bcs respiratorisetbakteerit,nukl ; [Presence] bcs qualitative nucleic acid test with no numeric values ; in Specimen bcs no respiratory-specific Bacteria DNA candidate exists ; by NAA with probe detection bcs nukl (probe method unstated).",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No candidate represents respiratory bacteria DNA specifically without either dropping the respiratory system or including viral RNA."
-        },
-        {
-          "omop_concept_id": "21493881",
-          "reason": "Specifies respiratory system specimen, though it includes RNA and non-bacterial pathogens."
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "työtepe is too truncated and ambiguous (non-laboratory occupational health or administrative code) to identify any measurement",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4951,
-      "omop_concept_id": "648961",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA [Presence] in Respiratory specimen by NAA with non-probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratorisetmikrobit,nukleiinihappo(kval) ; [Presence] bcs (kval) and pos_neg_p POS 1%, NEG <1% and A[34] (no in-target [Presence] candidate exists) ; in Respiratory specimen bcs respiratoriset ; by NAA with non-probe detection bcs nukleiinihappo (non-probe qualifier unstated).",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "21493881",
-          "reason": "In-target concept with probe detection, though [Identifier] fits (kval) less well than [Presence]."
-        }
-      ]
-    },
-    {
-      "row_id": 4952,
-      "omop_concept_id": "1616739",
-      "omop_concept_name": "Blood pressure panel 24 hour mean",
-      "reasoning": "Blood pressure panel 24 hour mean bcs LongName Verenpaine, pitkäaikaisrekisteröinti (24 h) and rr-pa and suffix_meaning Long-term / prolonged (24 hour mean slightly narrower than full ambulatory recording, chosen as closest LOINC panel).",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4065263",
-          "reason": "SNOMED Ambulatory blood pressure recording has 981,970 records and fits 24h ABPM without restricting to mean, though LOINC is preferred."
-        },
-        {
-          "omop_concept_id": "4194579",
-          "reason": "SNOMED 24 hour blood pressure fits duration without restricting to mean."
-        }
-      ]
-    },
-    {
-      "row_id": 4953,
-      "omop_concept_id": "3017762",
-      "omop_concept_name": "Acid phosphatase tartrate resistant [Enzymatic activity/volume] in Serum",
-      "reasoning": "Acid phosphatase tartrate resistant bcs LongName S -Hapan fosfataasi, tartraattiresistentti 5b and s-hfostr (isoform 5b not distinguished in candidate) ; [Enzymatic activity/volume] bcs UNIT u/l and value_deciles [1.48 to 4.2] ; in Serum bcs s- prefix.",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "LOINC candidate does not distinguish isoform 5b specified in LongName."
-        }
-      ]
-    },
-    {
-      "row_id": 4954,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs LongName S -Reumafaktori, määritys and s-rf ; [Units/volume] bcs UNIT iu/ml and value_deciles [7 to 52.8] and reference_ranges [0,14] ; in Serum or Plasma bcs s- prefix.",
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyalie in u-hyalie ; [#/volume] bcs UNIT e6/l and ref range [,1] with deciles 0-1 ; in Urine bcs u- prefix ; no method added bcs none stated",
       "certainty": "high",
       "alternatives": []
     },
     {
+      "row_id": 4952,
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyalie in u-hyalie ; [#/volume] bcs ref range [,1] matches e6/l (10*6/L) despite missing unit ; in Urine bcs u- prefix ; no method added bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4953,
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyalier (hyaliinilieriöt) in u-hyalier ; [#/volume] bcs UNIT e6/l and ref range [,1] with deciles 0-0.6 ; in Urine bcs u- prefix ; no method added bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4954,
+      "omop_concept_id": "36306016",
+      "omop_concept_name": "Hyaline casts [#/area] in Urine sediment",
+      "reasoning": "Hyaline casts bcs hyalier (hyaliinilieriöt) in u-hyalier ; [#/area] bcs UNIT u/field and integer deciles 0-2 ; in Urine sediment bcs u- prefix and only methodless [#/area] candidate ; no method added bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022509",
+          "reason": "if counted by low power field microscopy"
+        },
+        {
+          "omop_concept_id": "3046561",
+          "reason": "if counted by high power field microscopy"
+        }
+      ]
+    },
+    {
       "row_id": 4955,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs LongName S -Reumafaktori, määritys and s-rf ; [Units/volume] bcs UNIT kiu/l and value_deciles [5 to 34] and reference_ranges [,14] ; in Serum or Plasma bcs s- prefix.",
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyalier (hyaliinilieriöt) in u-hyalier ; [#/volume] bcs fractional decile 0.3 and ref range [,1] match 10*6/L ; in Urine bcs u- prefix ; no method added bcs none stated",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4956,
-      "omop_concept_id": "3021614",
-      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
-      "reasoning": "Rheumatoid factor bcs LongName S -Reumafaktori, määritys and s-rf ; [Units/volume] bcs pos_neg_p BELOW 95% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs s- prefix.",
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyallie (spelling variant of hyalie) in u-hyallie ; [#/volume] bcs UNIT e6/l and ref range [0,1] with deciles 0-1 ; in Urine bcs u- prefix ; no method added bcs none stated",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4957,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents qualitative cardiovascular disease risk interpretation without adding unstated 10-year timeframe, numerical likelihood/ratio, or specific named risk score (SCORE/ACC-AHA).",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs u-intoks (intoxication/drug screen) with 100% missing values ; in Urine bcs u- prefix ; by Screen method bcs only broad urine drug screen candidate without fixed 5-panel or home qualifier",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021257",
+          "reason": "if u-intoks is a 5-drug panel without a specified method"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "u-intoks is a toxicology/intoxication screen and no Toxicology panel - Urine concept is in the candidate list"
+        }
+      ]
     },
     {
       "row_id": 4958,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents cardiovascular disease relative risk comparison.",
-      "certainty": "",
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs syto in u-syto-1 ; [Identifier] bcs qualitative cytology with N[159]/A[72] ; in Urine bcs u- prefix ; by Cyto stain bcs syto denotes cytology",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4959,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "No candidate represents myocardial infarction risk (candidates cover myocardial ischemia by EKG or coronary heart disease risk).",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4960,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents myocardial infarction relative risk comparison.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4961,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents qualitative type 2 diabetes risk interpretation without adding unstated score/8Y/UK/QDiabetes qualifiers.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4962,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents type 2 diabetes relative risk comparison.",
+      "reasoning": "the search returned no venous oximetry panel or venous oxygen saturation concept for vb-het-oks (venous spot oximetry) and the abbreviation het-oks is somewhat ambiguous",
       "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "### Group 109 Reflection\n\n- **Mapped cleanly (high certainty):** Routine chemistry POCT rows (`4924` whole-blood glucose, `4925` blood creatinine, `4930` blood potassium, `4936` blood sodium) and all 13 Rheumatoid Factor rows (`4928-4929`, `4937-4944`, `4954-4956`) mapped cleanly. For the unitless RF rows (`4929`, `4938`, `4940`, `4944`, `4956`), high `BELOW` percentages (76%–99%) and `[0,14]` reference ranges confirmed quantitative `[Units/volume]` reporting rather than qualitative `[Presence]`.\n- **Mapped with medium/low certainty & candidate gaps:**\n  - **Respiratory pathogen NAAT/antigen (`4918-4921`, `4950-4951`):** No `in_target` `[Presence]` concept exists for `Respiratory pathogens DNA and RNA` (only `[Identifier]` `21493881` and panel `37021212` are `in_target`, while `[Presence]` `648961` is `in_target=FALSE` and specifies `non-probe detection`). Rows `4919` (`POS 26%, NEG 66%`) and `4951` (`(kval)`) required `[Presence]`, forcing selection of the out-of-target concept `648961`. Similarly, `4920` (`-respiratoristenmikrobientutkimus`), `4921` (`-rvirag`), and `4950` (`respiratorisetbakteerit,nukl`) lacked methodless or respiratory-bacteria-specific candidates.\n  - **Fasting qualifiers (`4928-4929`, `4946-4947`):** Neither `Rheumatoid factor` nor `Lipid panel` had a `--fasting` candidate in the pool, requiring fallback to the non-fasting Serum/Plasma concepts (`3021614` and `1761868`).\n  - **Functional/isoform gaps:** `esozpa` (`4927`) had no LOINC esophageal pH/impedance concept (mapped to SNOMED `40487877`), and `s-hfostr` (`4953`) mapped to tartrate-resistant acid phosphatase `3017762` without isoform `5b` specificity.\n- **Unmapped (`4922-4923`, `4931-4935`, `4945`, `4957-4962`):** Fourteen rows (~19,123 baseline and 4,000 `,vertailu` comparison records each) represent categorical risk-prediction outputs (`alkoholimaksasairausriski`, `keuhkoahtaumatautiriski`, `keuhkosyöpäriski`, `maksanfibroosijakirroosiriski`, `rasvamaksatautiriski`, `sydän-javerisuonitautiriski`, `sydäninfarktiriski`, `tyypin2diabetesriski`) with `N`/`A` flags and no numeric values. The candidate pool contained only unrelated clinical scores/calculators (e.g., FIB-4, QCancer, PLCOm2012, SCORE, ACC-AHA), so these 14 rows were left unmapped."
+  "reflection": "In group 109, 47 of 61 rows were mapped and 14 were left unmapped. Mapped rows covered cytology (ex-syto-1, ex-syto-1c, u-syto-1, ts-sytobl, -sytoblok, -sytokiir, ly-sytotuo), hematology (e-hypokr, l-myel, l-myel-m, l-myelo, l-myelos, myel), urine hyaline casts (u-hyalie, u-hyalier, u-hyallie, cleanly separating [#/volume] e6/l from [#/area] u/field on row 4954), blood toxicology panels (b-intoks, b-myrkky, b-myrkkyv, b-myrkkyveri, b-myrkyt, plus u-intoks and -myrkyt), cardiac diagnostics (pt-spr, pt-sydperg, pt-sydperq, pt-sydrasq, pt-sydrtuä, pt-sydänuä, sydämenuä), HPV genotyping (tyyppi16hpv, tyyppi18hpv, muuhpvtyyppikuin16/18, where in Specimen was chosen over the earlier pass's guessed Cervix since no specimen is stated in the names), and individual chemistry/serology/microbiology tests (b-myogl-v, s-myplcf, s-tygl-va, sipro). Key candidate gaps caused the 14 unmapped rows: fetal RhD genotyping from maternal blood (b-sikiör, b-sikiörh), arterial and venous spot oximetry (ab-het-oks, vb-het-oks), serum heart age (s-sydämenikä), the 0-10 work ability score and 2-year prognosis items (työkyky, työkyky0-10, työkyky2, työkyky2vuotta), and cryptic/local codes (-myhecp, työt, työteli1, työteli5, työtepe). Additionally, the naive suffix decoder misread -m in l-myel-m as Supine (lying down) instead of manual microscopy, and the candidate list lacked generic US Heart and LOINC general coagulation/exercise EKG panels, forcing reliance on US Heart Transthoracic or SNOMED panels with lower certainty."
 }

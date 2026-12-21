@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,164 +142,193 @@ Here is group 127.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3002582 | Erythrocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 2,559,630 |
-| 3035583 | Leukocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 76,162,200 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
-| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 1.000 | 11,507,800 |
-| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 1,687,850 |
-| 3023199 | Leukocytes [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 1.000 | 73,380 |
-| 3000475 | Leukocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*6/L | 1.000 | 33,280 |
-| 3016543 | Leukocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*6/L | 1.000 | 149,180 |
-| 3051232 | Leukocytes [#/volume] in Dialysis fluid | LOINC | TRUE | 10*9/L | 1.000 | 0 |
-| 3029856 | Leukocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 1.000 | 6,270 |
-| 3023487 | Leukocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 1.000 | 32,990 |
-| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,498,510 |
-| 1092301 | Erythrocytes [#/volume] in Urine sediment | LOINC | TRUE | 10*12/L | 0.960 | 0 |
-| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.955 | 0 |
-| 1988100 | Leukocytes [#/volume] in Peritoneal dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.946 | 0 |
-| 40770957 | Leukocytes [#/volume] in Dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.943 | 0 |
-| 3033206 | Leukocytes other [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.941 | 0 |
-| 3040562 | Leukocytes [#/volume] in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | 10*9/L | 0.940 | 0 |
-| 3033183 | Leukocytes other [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.936 | 0 |
-| 3011710 | Leukocytes other [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.935 | 0 |
-| 3002125 | Leukocytes [#/volume] in Cerebral spinal fluid by Automated count | LOINC | TRUE | 10*6/L | 0.934 | 17,720 |
-| 3002858 | Leukocytes [#/volume] in Peritoneal fluid by Manual count | LOINC | TRUE | 10*9/L | 0.934 | 157,370 |
-| 3033822 | Leukocytes [#/volume] in Peritoneal fluid by Automated count | LOINC | TRUE | 10*9/L | 0.933 | 19,060 |
-| 40760956 | Leukocytes [#/volume] in Dialysis fluid by Manual count | LOINC | TRUE | 10*9/L | 0.933 | 0 |
-| 3033195 | Leukocytes other [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.931 | 0 |
-| 3023694 | Leukocytes [#/volume] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 10*6/L | 0.928 | 132,110 |
-| 3033878 | Leukocytes [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*6/L | 0.924 | 137,020 |
-| 3037822 | Leukocytes [#/volume] in Pleural fluid by Manual count | LOINC | TRUE | 10*9/L | 0.924 | 106,750 |
-| 3043507 | Leukocytes [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.923 | 29,270 |
-| 3038189 | Leukocytes [#/volume] in Synovial fluid by Automated count | LOINC | TRUE | 10*6/L | 0.923 | 13,300 |
-| 3037296 | Leukocytes [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 12,230 |
-| 3026446 | Leukocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.919 | 267,510 |
-| 3033169 | Leukocytes other [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.919 | 121,490 |
-| 40760954 | Leukocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.917 | 57,400 |
-| 3012720 | Neutrophils [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.914 | 0 |
-| 3052389 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.911 | 0 |
-| 3029315 | Leukocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.911 | 2,363,030 |
-| 3005489 | Leukocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.908 | 1,484,820 |
-| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
-| 3033463 | Neutrophils [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.905 | 59,040 |
-| 3050658 | Leukocyte clumps [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.905 | 2,169,020 |
-| 3030833 | Lymphocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.904 | 7,670 |
-| 42868609 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Pleural fluid | LOINC | TRUE | 10*9/L | 0.902 | 0 |
-| 3004560 | Lymphocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.902 | 108,590 |
-| 3031154 | Granulocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.901 | 40,790 |
-| 3002864 | Erythrocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.900 | 4,886,040 |
-| 43055189 | Lymphocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.899 | 0 |
-| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.898 | 407,940 |
-| 44786797 | Granulocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.898 | 0 |
-| 3001695 | Erythrocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.898 | 221,540 |
-| 40771016 | Leukocytes other [#/volume] in Peritoneal fluid by Manual count | LOINC | TRUE | 10*9/L | 0.896 | 0 |
-| 3008359 | Neutrophils [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.896 | 9,840 |
-| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.895 | 0 |
-| 3009328 | Leukocytes [#/volume] in Pericardial fluid | LOINC | TRUE | 10*6/L | 0.894 | 1,480 |
-| 3004472 | Leukocytes [#/area] in Sputum by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.893 | 0 |
-| 3030845 | Lymphocytes [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.890 | 3,820 |
-| 3037442 | Leukocytes other [#/volume] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,020 |
-| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.889 | 4,275,810 |
-| 3030862 | Granulocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.889 | 0 |
-| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.889 | 3,590 |
-| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.887 | 2,008,570 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
-| 3029474 | Leukocytes [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.887 | 82,080 |
-| 3031142 | Granulocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.886 | 6,450 |
-| 3021538 | Neutrophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.886 | 4,140 |
-| 40771017 | Leukocytes other [#/volume] in Pleural fluid by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 0 |
-| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
-| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.885 | 379,610 |
+| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 535,060 |
+| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
+| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 3051698 | Osmolality of Urine by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.986 | 18,180 |
+| 3008295 | Osmolality of Serum or Plasma | LOINC | TRUE | mmol/kg | 0.973 | 39,991,130 |
+| 3024316 | Viscosity of Plasma | LOINC | TRUE | cP | 0.971 | 12,140 |
+| 3026782 | Osmolality of Urine | LOINC | TRUE | mmol/kg | 0.956 | 1,849,520 |
+| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
+| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
+| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
+| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
+| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
+| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
+| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
+| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.896 | 1,355,120 |
+| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.888 | 0 |
+| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.886 | 4,275,810 |
+| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
 | 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
-| 3048267 | Leukocytes [#/area] in Semen by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.884 | 38,800 |
-| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.883 | 21,201,480 |
-| 40771018 | Leukocytes other [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*9/L | 0.883 | 0 |
-| 3046986 | Leukocytes [#/area] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.882 | 0 |
-| 3044435 | Leukocytes [#/volume] in Cerebral spinal fluid --3rd tube | LOINC | TRUE | 10*6/L | 0.882 | 0 |
-| 3032064 | Lymphocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.881 | 4,660 |
-| 43054906 | Leukocytes [Presence] in Specimen by Gram stain | LOINC | TRUE |  | 0.880 | 2,294,240 |
-| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.880 | 94,940 |
-| 3039057 | Leukocytes [#/area] in Stool by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.879 | 21,750 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
-| 44786796 | Mononuclear cells [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.877 | 0 |
-| 4077498 | Leukocytes in urine | SNOMED | TRUE |  | 0.876 | 37,480 |
-| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.876 | 211,150 |
-| 3053267 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Body fluid | LOINC | TRUE | 10*9/L | 0.874 | 0 |
-| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.873 | 362,010,460 |
-| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
-| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.872 | 1,329,480 |
-| 40766281 | Leukocytes [#/volume] by Microscopy high power field in Urine sediment collected for unspecified duration | LOINC | TRUE | 10*9/L | 0.870 | 0 |
-| 3044629 | Leukocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.867 | 1,250 |
-| 3051014 | Leukocytes [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.865 | 1,429,420 |
-| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
-| 40762526 | Lymphocytes/Leukocytes in Dialysis fluid | LOINC | TRUE | % | 0.862 | 4,430 |
-| 1092445 | Erythrocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.857 | 0 |
-| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
-| 1091922 | Leukocytes [#/volume] in Urethra by Wet preparation | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3010910 | Erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.856 | 11,519,080 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
+| 4218581 | Osmolality measurement, calculated | SNOMED | TRUE |  | 0.880 | 29,870 |
+| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
+| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
+| 36031617 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --1H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.870 | 0 |
+| 3044947 | aPTT.lupus sensitive in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.870 | 11,420 |
+| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
+| 36032410 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.863 | 0 |
+| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
+| 3006147 | Osmolality of 24 hour Urine | LOINC | TRUE | mmol/kg | 0.855 | 10,800 |
+| 3045961 | aPTT in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.852 | 36,980 |
 | 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.849 | 0 |
-| 1091414 | Leukocyte esterase [Presence] in Urine | LOINC | TRUE |  | 0.846 | 0 |
-| 40771454 | Erythrocytes [#/volume] by Light microscopy in Urine sediment collected for unspecified duration | LOINC | TRUE | 10*6/L | 0.842 | 0 |
-| 646576 | Leukocytes [Presence] in Bronchial specimen by Light microscopy | LOINC | FALSE |  | 0.842 | 0 |
+| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
+| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
+| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 73,560,830 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.848 | 30,113,660 |
+| 37398646 | Urine osmolality | SNOMED | TRUE |  | 0.845 | 0 |
+| 46235123 | aPTT.lupus sensitive with 1:1 PNP (LA mix) | LOINC | TRUE | s | 0.843 | 90,980 |
+| 4193226 | Osmolality measurement, urine | SNOMED | TRUE |  | 0.843 | 5,086,180 |
 | 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
-| 3044864 | Leukocytes [Presence] in Semen | LOINC | TRUE |  | 0.837 | 2,760 |
-| 3042503 | Neutrophils/Leukocytes in Dialysis fluid | LOINC | TRUE | % | 0.837 | 4,430 |
-| 3004879 | Leukocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.836 | 12,120 |
-| 3048433 | Leukocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.835 | 0 |
-| 646190 | Leukocytes [Presence] in Aspirate by Light microscopy | LOINC | FALSE |  | 0.820 | 0 |
-| 40769421 | Lymphocytes/Leukocytes in Dialysis fluid by Manual count | LOINC | TRUE | % | 0.820 | 0 |
-| 3002766 | Leukocytes [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.810 | 7,890 |
-| 3030232 | Leukocytes other [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.771 | 0 |
+| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.837 | 94,940 |
+| 46235122 | aPTT.lupus sensitive with 1:1 PNP actual/Normal (normalized LA mix) | LOINC | TRUE | % | 0.837 | 2,050 |
+| 40758490 | Osmolality of Urine--baseline | LOINC | TRUE | mmol/kg | 0.836 | 0 |
+| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
+| 3019174 | dRVVT (LA screen) | LOINC | TRUE | s | 0.834 | 330,650 |
+| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
+| 1002269 | aPTT.lupus sensitive in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.832 | 61,100 |
+| 44806451 | Calculated osmolarity measurement | SNOMED | TRUE |  | 0.832 | 0 |
+| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.830 | 0 |
+| 3034739 | Osmolality of Serum or Plasma by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.829 | 13,986,230 |
+| 46235717 | Delta dRVVT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.829 | 0 |
+| 3038606 | aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.828 | 0 |
+| 40481511 | Asthma control test | SNOMED | TRUE |  | 0.825 | 538,060 |
+| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.822 | 0 |
+| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.822 | 0 |
+| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.822 | 702,620 |
+| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 3039363 | dRVVT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.816 | 0 |
+| 44789157 | Calculated serum osmolarity | SNOMED | TRUE |  | 0.816 | 0 |
+| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.813 | 58,100 |
+| 3035484 | aPTT in Pooled Platelet poor plasma by Coagulation assay --1 hour post incubation | LOINC | TRUE | s | 0.813 | 1,530 |
+| 1002376 | aPTT.lupus sensitive.excess phospholipid actual/normal in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | % | 0.811 | 0 |
+| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.811 | 1,410 |
+| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.809 | 29,280 |
+| 1002022 | Osmolality of Serum or Plasma--1 hour post fluid fast | LOINC | TRUE | mmol/kg | 0.808 | 0 |
+| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.808 | 0 |
+| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.808 | 39,235,080 |
+| 1002308 | Osmolality of Serum or Plasma--3 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.807 | 0 |
+| 1002018 | Osmolality of Serum or Plasma--4 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.806 | 0 |
+| 1092350 | aPTT.factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.806 | 0 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 0.805 | 125,271,600 |
+| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.804 | 3,715,660 |
+| 3965452 | Osmolality of Arterial blood by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.804 | 0 |
+| 1002012 | Osmolality of Serum or Plasma--2 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.803 | 0 |
+| 1002133 | Osmolality of Serum or Plasma--5 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.801 | 0 |
+| 40760486 | Osmolality of 12 hour Urine | LOINC | TRUE | mmol/kg | 0.800 | 0 |
+| 3027112 | dRVVT actual/normal [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.800 | 20,130 |
+| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 1002040 | Osmolality of Serum or Plasma--6 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.799 | 0 |
+| 4260822 | Osmolality measurement, serum | SNOMED | TRUE |  | 0.798 | 113,150 |
+| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
+| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.796 | 0 |
+| 1002056 | dRVVT in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.796 | 0 |
+| 1091208 | aPTT.factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --immediately after addition of normal plasma | LOINC | TRUE |  | 0.795 | 0 |
+| 4237146 | Osmolality | SNOMED | TRUE |  | 0.793 | 0 |
+| 37392177 | Serum osmolality | SNOMED | TRUE |  | 0.792 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 3964627 | Osmolality of Venous blood by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.792 | 0 |
+| 3042436 | aPTT in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.791 | 0 |
+| 1002253 | dRVVT factor substitution in Platelet poor plasma by Coagulation assay --immediately after 1:1 addition of normal plasma and heparin neutralization | LOINC | TRUE | s | 0.790 | 0 |
+| 46235126 | dRVVT with 1:1 PNP (LA mix) | LOINC | TRUE | s | 0.790 | 30,550 |
+| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
+| 1002443 | aPTT.lupus sensitive.excess phospholipid in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.787 | 0 |
+| 3028160 | Osmolality of Specimen | LOINC | TRUE | mmol/kg | 0.786 | 30,430 |
+| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
+| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 37174485 | Calculated serum osmolarity molar concentration in serum | SNOMED | TRUE |  | 0.776 | 0 |
+| 36659836 | Osmolality of Urine from Fetus | LOINC | TRUE | mmol/kg | 0.775 | 0 |
+| 46235125 | dRVVT with 1:1 PNP actual/normal (normalized LA mix) | LOINC | TRUE | % | 0.773 | 0 |
+| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
+| 1616395 | dRVVT/dRVVT.excess phospholipid [Ratio] normalized in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.770 | 0 |
+| 44811605 | Childhood Asthma Control Test | SNOMED | TRUE |  | 0.770 | 0 |
+| 40483854 | Asthma control questionnaire | SNOMED | TRUE |  | 0.769 | 0 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 36659978 | dRVVT in Platelet poor plasma by Coagulation assay --post DOAC neutralization | LOINC | TRUE | s | 0.764 | 0 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 3010190 | Viscosity of Body fluid | LOINC | TRUE | cP | 0.740 | 8,520 |
+| 4267527 | Plasma viscosity - finding | SNOMED | TRUE |  | 0.739 | 0 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 4058480 | Blood/plasma viscosimetry | SNOMED | TRUE |  | 0.732 | 0 |
+| 3028652 | Viscosity of Blood | LOINC | TRUE | cP | 0.722 | 0 |
+| 3010493 | Viscosity of Serum | LOINC | TRUE | cP | 0.717 | 27,540 |
+| 1244074 | Asthma Therapy Assessment Questionnaire Adult | SNOMED | TRUE |  | 0.698 | 0 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 4153143 | Plasma viscosity measurement | SNOMED | TRUE |  | 0.680 | 0 |
+| 1244075 | Asthma Therapy Assessment Questionnaire for children and adolescents | SNOMED | TRUE |  | 0.670 | 0 |
+| 3042641 | Viscosity of Water | LOINC | TRUE | cP | 0.666 | 0 |
+| 37159142 | Control of Allergic Rhinitis and Asthma Test | SNOMED | TRUE |  | 0.663 | 0 |
+| 4193621 | Viscosity | SNOMED | TRUE |  | 0.658 | 59,160 |
+| 4013086 | Plasma viscosity within reference range | SNOMED | TRUE |  | 0.650 | 0 |
+| 36684442 | Chronic Obstructive Pulmonary Disease Assessment Test scale | SNOMED | TRUE |  | 0.630 | 0 |
+| 44812277 | Symptom Assessment Scale - breathing problems score | SNOMED | TRUE |  | 0.604 | 0 |
+| 40758532 | Asthma tracking panel | LOINC | TRUE |  | 0.604 | 0 |
+| 44795853 | Royal College of Physicians asthma assessment | SNOMED | TRUE |  | 0.593 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5547 | -leuk | e6/l | e6/l | 712 | 619 | 88% | name+unit+values | 0 | [133, 335, 654, 1153, 2063, 4200, 11000, 30000, 79300] |  | N[320] |  |  |  |  |  | Leukocytes [#/volume] in Body fluid |
-| 5548 | as-leuk | e6/l | e6/l | 3089 | 1580 | 94% | name+unit+values | 0 | [60, 102, 148, 200, 288, 394, 582, 986, 2312] |  | N[799];A[175];HH[9] |  | As-Leukosyytit |  | Ascitic fluid |  | Leukocytes [#/volume] in Peritoneal fluid |
-| 5549 | b-leuk | e9/l | e9/l | 10999117 | 474065 | 99% | name+unit+values | 0.02 | [4.4, 5.1, 5.7, 6.3, 6.9, 7.6, 8.4, 9.5, 11.6] | AF[3.4,8.2] AM[3.4,8.2] MF[4.5,13.5] MM[4.5,13.5] | N[2174939];A[2496987];AA[373];L[121416];LL[5496];H[1205870];HH[1565] |  | B -Leukosyytit |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 5550 | b-leuk | g/l | g/l | 776 | 637 | 0% | name+unit+values | 0 | [4.7, 5.3, 5.7, 6.1, 6.5, 7, 7.6, 8.3, 9.7] |  | N[612] |  | B -Leukosyytit |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 5551 | b-leuk |  |  | 93207 | 41163 | 1% | name | 100 |  | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] MM[4.5,13] | N[2295];A[22665];AA[16];L[238];H[72] | ABOVE <1%, BELOW 1% | B -Leukosyytit |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 5552 | b-leukosyytit | e9/l | e9/l | 557709 | 106803 | 99% | name+unit+values | 0 | [4.4, 5.2, 5.7, 6.3, 6.85, 7.5, 8.3, 9.3, 11.3] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] MM[3.4,8.2] | N[62247];A[165972];AA[68];L[2007];H[16885];HH[14] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 5553 | b-leukosyytit |  |  | 3062 | 2209 | 1% | name | 100 |  | AF[3.4,8.2] AM[3.4,8.2] | N[109];A[46] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 5554 | cb-leuk | e9/l | e9/l | 915 | 541 | 95% | name+unit+values | 0 | [4.8, 5.7, 6.4, 7, 7.7, 8.3, 9.3, 10.4, 12.3] | AF[4,10] AM[4,10] | N[668];A[247] |  |  | Leukosyytit | Capillary blood |  | Leukocytes [#/volume] in Capillary blood |
-| 5555 | di-leuk | e6/l | e6/l | 534 | 62 | 75% | name+unit+values | 0.56 | [5, 9, 17, 33, 70, 135, 342, 747, 3298] |  | A[128] |  | Di-Leukosyytit |  | Dialysis fluid |  | Leukocytes [#/volume] in Dialysis fluid |
-| 5556 | erytrosyytit,virtsa | e6/l | e6/l | 9501 | 3275 | 97% | name+unit+values | 0 | [1.4, 2.2, 3.1, 4.3, 5.9, 8.3, 12.4, 23.2, 74.4] | AF[0,18] AM[0,18] MF[0,18] | N[27];A[2202] |  |  |  |  |  | Erythrocytes [#/volume] in Urine |
-| 5557 | fb-leuk | e9/l | e9/l | 405590 | 43721 | 99% | name+unit+values | 0 | [4.5, 5.1, 5.7, 6.1, 6.6, 7.2, 7.9, 8.8, 10.4] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] MM[3.4,8.2] | N[19007];A[17692];AA[46];L[5829];H[87024];HH[52] |  |  | Leukosyytit | Fasting blood; Foreign body / implant |  | Leukocytes [#/volume] in Blood --fasting |
-| 5558 | fb-leuk |  |  | 2978 | 2508 | 1% | name | 100 |  | AF[3.4,8.2] AM[3.4,8.2] | N[10];A[17];H[29] |  |  | Leukosyytit | Fasting blood; Foreign body / implant |  | Leukocytes [#/volume] in Blood --fasting |
-| 5559 | fb-leukosyytit | e9/l | e9/l | 82339 | 24920 | 100% | name+unit+values | 0 | [4.5, 5.2, 5.7, 6.2, 6.7, 7.2, 7.9, 8.8, 10.3] | AF[3.4,8.2] AM[3.4,8.2] MF[4.5,13] | N[54782];A[4379];L[979];H[16744];HH[21] |  |  |  | Fasting blood; Foreign body / implant |  | Leukocytes [#/volume] in Blood --fasting |
-| 5560 | fl-leuk |  |  | 661 | 370 | 100% | name | 100 |  |  | A[121] | POS 38%, NEG 11%, ABOVE 4%, BELOW 36% | Fl-Leukosyytit |  | Vaginal discharge |  | Leukocytes [#/volume] in Vaginal fluid |
-| 5561 | leuk | e6/l | e6/l | 7422 | 4494 | 77% | name+unit+values | 0 | [0.5, 0.9, 1.2, 2, 3.3, 5.8, 10.8, 24.4, 69.2] | AF[0,10] AM[0,10] | A[590];H[1623];HH[74] |  |  | Leukosyytit |  |  | Leukocytes [#/volume] in Urine |
-| 5562 | leuk |  |  | 2176 | 1341 | 23% | name | 100 |  | AF[0,10] AM[0,10] | A[364];H[1437];HH[112] | NEG <1%, ABOVE 88% |  | Leukosyytit |  |  | Leukocytes [#/volume] in Urine |
-| 5563 | leuk-o |  |  | 8377 | 2076 | 100% | name | 100 |  |  | A[1892] | POS 23%, NEG 77% |  | Leukosyytit (kval) |  | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Specimen |
-| 5564 | leukosyytit | e6/l | e6/l | 561 | 462 | 2% | name+unit+values | 0 | [0.4, 0.7, 1.1, 1.6, 2.4, 4, 7.9, 19.1, 108.4] | AF[0,10] AM[0,10] | N[304];A[72] |  |  |  |  |  | Leukocytes [#/volume] in Urine |
-| 5565 | leukosyytit | e9/l | e9/l | 31100 | 9546 | 96% | name+unit+values | 0 | [4.6, 5.2, 5.7, 6.2, 6.7, 7.3, 8, 8.9, 10.4] | AF[3.4,8.2] AM[3.4,8.2] | N[11700];A[4777];L[224];H[3826] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
-| 5566 | leukosyytit |  |  | 664 | 502 | 2% | name+values | 49.7 | [2, 4.3, 5.2, 5.9, 6.5, 7, 7.9, 9.2, 10.4] | AF[3.4,8.2] AM[3.4,8.2] | N[173];A[117] | POS 2%, NEG 17%, ABOVE 1% |  |  |  |  | Leukocytes [#/volume] in Blood |
-| 5567 | leukosyytit(kval) | estimate | estimate | 2276 | 1605 | 71% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1325] |  |  |  |  |  | Leukocytes [Presence] in Specimen |
-| 5568 | leukosyytit(kval) |  |  | 910 | 534 | 29% | name+values | 28.02 | [1, 1, 2, 2, 2, 3, 3, 3, 3] |  | N[263] | POS 79%, NEG 13% |  |  |  |  | Leukocytes [Presence] in Specimen |
-| 5569 | leukosyytit,pikatesti,verestä | e9/l | e9/l | 630 | 281 | 100% | name+unit+values | 0 | [4.9, 5.6, 6.1, 6.7, 7.3, 7.8, 8.5, 9.3, 10.9] |  | A[214] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
-| 5570 | leukosyytit,verestä,osatutk.2474 | e9/l | e9/l | 3673 | 1419 | 99% | name+unit+values | 0 | [4.5, 5.3, 5.9, 6.5, 7, 7.7, 8.6, 9.8, 12.1] | AF[3.4,8.2] AM[3.4,8.2] | L[69];H[1226] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
-| 5571 | leukosyytit,virtsa | e6/l | e6/l | 8314 | 2994 | 98% | name+unit+values | 0 | [0.6, 1.2, 1.9, 3.1, 5.5, 11.5, 28.4, 96.8, 589.4] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[13];A[3432] |  |  |  |  |  | Leukocytes [#/volume] in Urine |
-| 5572 | leukosyytit,virtsasta | e6/l | e6/l | 2922 | 1308 | 99% | name+unit+values | 0 | [0.5, 1, 1.8, 3, 5.4, 10.7, 26.9, 87.4, 437.5] | AF[,10] AM[,10] | A[539] |  |  |  |  |  | Leukocytes [#/volume] in Urine |
-| 5573 | li-leuk | e6/l | e6/l | 14895 | 10215 | 94% | name+unit+values | 1.39 | [0, 0, 1, 1, 2, 3, 5, 11, 60] | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[2911];A[3073];H[1136];HH[29] |  | Li-Leukosyytit |  | Cerebrospinal fluid |  | Leukocytes [#/volume] in Cerebral spinal fluid |
-| 5574 | li-leuk |  |  | 1019 | 866 | 6% | name+values | 85.87 | [0, 0, 1, 1, 1, 2, 3, 6, 25] | AF[0,5] AM[0,5] | N[6];A[100];H[11] | BELOW 49% | Li-Leukosyytit |  | Cerebrospinal fluid |  | Leukocytes [#/volume] in Cerebral spinal fluid |
-| 5575 | pd-leuk | e6/l | e6/l | 2579 | 240 | 99% | name+unit+values | 0 | [10, 22, 45, 80, 153, 307, 642, 1502, 4194] |  | N[579];A[259] |  | Pd-Leukosyytit |  | Peritoneal dialysis fluid |  | Leukocytes [#/volume] in Peritoneal dialysis fluid |
-| 5576 | pf-leuk | e6/l | e6/l | 7574 | 5228 | 95% | name+unit+values | 0 | [133, 243, 386, 563, 800, 1160, 1695, 2601, 4999] | AF[,1000] AM[0,1000] | N[1941];A[1003];L[62];H[92];HH[11] |  | Pf-Leukosyytit |  | Pleural fluid |  | Leukocytes [#/volume] in Pleural fluid |
-| 5577 | se-leuk | e6/l | e6/l | 739 | 149 | 99% | name+unit+values | 0.14 | [10, 20, 41, 70, 130, 286, 755, 2024, 5801] |  | N[23] |  | Se-Leukosyytit |  | Secretion |  | Leukocytes [#/volume] in Body fluid |
-| 5578 | sy-leuk | e6/l | e6/l | 15655 | 10167 | 87% | name+unit+values | 0 | [109, 240, 509, 1314, 3164, 6300, 11080, 19300, 37560] | AF[10,200] AM[10,200] | N[2779];A[4987];H[353] |  | Sy-Leukosyytit |  | Synovial fluid |  | Leukocytes [#/volume] in Synovial fluid |
-| 5579 | sy-leuk |  |  | 2292 | 2000 | 13% | name+values | 56.54 | [100, 240, 440, 1140, 2850, 4896, 8440, 14510, 27570] | AF[10,200] AM[10,200] | N[324];A[608] | ABOVE <1%, BELOW 6% | Sy-Leukosyytit |  | Synovial fluid |  | Leukocytes [#/volume] in Synovial fluid |
-| 5580 | u-leuk | e6/l | e6/l | 487309 | 146668 | 93% | name+unit+values | 0.06 | [0.8, 1, 2, 3, 5, 9.1, 20.6, 59, 277.3] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[110916];A[85236];H[81022] | POS <1% | U -Leukosyytit |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 5581 | u-leuk | u/field | u/field | 2587 | 1406 | 0% | name+unit+values | 0.08 | [0, 0, 0, 0, 1, 2, 3, 5, 10] | AF[0,5] AM[0,5] | N[837];A[107];H[6] |  | U -Leukosyytit |  | Urine |  | Leukocytes [#/area] in Urine sediment by Microscopy high power field |
-| 5582 | u-leuk |  |  | 33631 | 19773 | 6% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3137];A[6956];H[7433] | POS 9%, NEG 14%, ABOVE 46%, BELOW 2% | U -Leukosyytit |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 5583 | u-leuk-o | estimate | estimate | 110421 | 40092 | 15% | name+unit+values | 4.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[5718] |  | U -Leukosyytit (kval) |  | Urine | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine |
-| 5584 | u-leuk-o | form | form | 898 | 609 | 0% | name+unit+values | 0.11 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AM[0,0] | N[835];A[9] |  | U -Leukosyytit (kval) |  | Urine | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine |
-| 5585 | u-leuk-o |  |  | 627136 | 176970 | 85% | name+values | 81.67 | [0, 0, 0, 1, 1, 2, 2, 3, 3] | AF[0,0] AM[0,0] MM[0,0] | N[63015];A[100523] | POS 30%, NEG 61%, ABOVE <1% | U -Leukosyytit (kval) |  | Urine | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine |
-| 5586 | u-leukosyytit | e6/l | e6/l | 32822 | 15376 | 91% | name+unit+values | 0 | [0.5, 1, 1.7, 3, 5, 10.3, 26, 83, 379.8] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[4672];A[7925];H[3055] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 5587 | u-leukosyytit |  |  | 3257 | 2158 | 9% | name+values | 89.68 | [0, 1, 1, 3, 5, 11.8, 36, 174, 567] | AF[0,10] AM[0,10] | N[336];A[945];H[1613] | POS 1%, NEG 5%, ABOVE 74% |  |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 5588 | u-leukosyytit(kval) | estimate | estimate | 19150 | 10761 | 21% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[272] |  |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 5589 | u-leukosyytit(kval) |  |  | 71168 | 30628 | 79% | name+values | 85.59 | [1, 1, 2, 2, 2, 3, 3, 3, 3] |  | N[10805];A[6906] | POS 44%, NEG 56% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 5590 | u-leukosyytit,kval |  |  | 1486 | 771 | 100% | name | 100 |  |  | A[408] | POS 28%, NEG 71% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 5591 | u-leukosyytit,laus |  |  | 1009 | 794 | 100% | name+values | 72.75 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  |  | POS 40%, NEG 44% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 5592 | u-leukosyytitstix |  |  | 1517 | 1012 | 100% | name+values | 93.14 | [1, 1, 2, 3, 3, 3, 3, 4, 4] |  | N[1057] | POS 49%, NEG 30% |  |  | Urine |  | Leukocytes [Presence] in Urine by Test strip |
+| 5783 | astmatesti | u | u | 138 | 63 | 49% | name+unit+values | 0 | [14, 16, 18, 19, 20, 21, 22, 23, 24] |  |  |  |  |  |  |  | Asthma Control Test [Score] |
+| 5784 | astmatesti |  |  | 144 | 116 | 51% | name+values | 0.69 | [12, 15, 17, 19, 20, 22, 23, 24, 25] |  |  |  |  |  |  |  | Asthma Control Test [Score] |
+| 5785 | astmatesti,tk |  |  | 161 | 124 | 100% | name+values | 0 | [13, 17, 18, 19, 21, 21, 22, 23, 24] |  |  |  |  |  |  |  | Asthma Control Test [Score] |
+| 5786 | omaastmat |  |  | 198 | 155 | 100% | name+values | 32.32 | [13, 15, 18, 19, 20, 21, 22, 23, 24] |  |  |  |  |  |  |  | Asthma Control Test [Score] |
+| 5787 | omaastmatesti |  |  | 193 | 178 | 100% | name+values | 20.21 | [11, 13, 16, 17, 19, 20, 22, 23, 24] |  |  |  |  |  |  |  | Asthma Control Test [Score] |
+| 5788 | osmolaliteetinestimaatti | mosm/kgh2o | mosm/kgh2o | 8791 | 5090 | 95% | name+unit+values | 0 | [197, 251, 295, 335, 378, 421, 476, 548, 656] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[8401] |  |  |  |  |  | Osmolality in Urine by calculation |
+| 5789 | osmolaliteetinestimaatti |  |  | 471 | 416 | 5% | name | 100 |  |  | N[6] | BELOW 46% |  |  |  |  | Osmolality by calculation |
+| 5790 | osmolaliteetti,seerumi | mosm/kgh2o | mosm/kgh2o | 177 | 129 | 95% | name+unit+values | 0 | [254, 263, 269, 276, 281, 287, 293, 297, 303] |  | A[119] |  |  |  |  |  | Osmolality in Serum or Plasma |
+| 5791 | osmolaliteetti,seerumista | mosm/kgh2o | mosm/kgh2o | 104 | 81 | 100% | name+unit+values | 0 | [246, 252, 261, 267, 272, 280, 288, 295, 299] |  | A[71] |  |  |  |  |  | Osmolality in Serum or Plasma |
+| 5792 | osmolaliteetti,virtsa | mosm/kgh2o | mosm/kgh2o | 456 | 363 | 96% | name+unit+values | 0 | [190, 232, 275, 310, 346, 390, 439, 505, 600] |  |  |  |  |  |  |  | Osmolality in Urine |
+| 5793 | osmolaliteetti,virtsasta | mosm/kgh2o | mosm/kgh2o | 246 | 193 | 100% | name+unit+values | 0 | [167, 220, 255, 287, 322, 360, 401, 487, 564] |  | A[22] |  |  |  |  |  | Osmolality in Urine |
+| 5794 | osmolaliteettiestimoitu | mosm/kgh2o | mosm/kgh2o | 213 | 163 | 81% | name+unit+values | 0 | [410, 480, 550, 630, 700, 740, 850, 920, 1000] |  | N[168];A[45] |  |  |  |  |  | Osmolality in Urine by calculation |
+| 5795 | p-fs-mix |  |  | 1905 | 1519 | 100% | name+values | 95.7 | [28.6, 29, 29.6, 30, 30.6, 31, 31.9, 34, 37.6] |  | N[33] |  |  |  | Plasma |  | aPTT 1:1 mix [Time] in Platelet poor plasma by Coagulation assay |
+| 5796 | p-fsl-mix |  |  | 1904 | 1517 | 100% | name+values | 89.55 | [27.7, 28.2, 29, 29.4, 30, 30, 31, 32, 34] |  | N[33] |  |  |  | Plasma |  | aPTT.lupus sensitive 1:1 mix [Time] in Platelet poor plasma by Coagulation assay |
+| 5797 | p-la1-mix |  |  | 1904 | 1518 | 100% | name+values | 92.44 | [37, 38, 39, 40, 41, 41.7, 43, 44.7, 47] |  | N[33] |  |  |  | Plasma |  | dRVVT screen 1:1 mix [Time] in Platelet poor plasma by Coagulation assay |
+| 5798 | p-la2-mix |  |  | 1903 | 1518 | 100% | name+values | 96.22 | [33.9, 34.6, 35.4, 36.6, 38, 40, 42, 43.7, 50] |  | N[33] |  |  |  | Plasma |  | dRVVT confirm 1:1 mix [Time] in Platelet poor plasma by Coagulation assay |
+| 5799 | p-osmol | mosm/kgh2o | mosm/kgh2o | 1028 | 700 | 89% | name+unit+values | 0 | [255, 266, 276, 283, 289, 294, 298, 305, 321] |  | N[173];A[342];L[255];H[111] |  | P -Osmolaliteetti |  | Plasma |  | Osmolality in Serum or Plasma |
+| 5800 | p-osmol |  |  | 131 | 121 | 11% | name+values | 3.82 | [252, 262, 267, 276, 279, 288, 292, 296, 299] | AF[285,300] AM[285,300] | L[63];H[12] |  | P -Osmolaliteetti |  | Plasma |  | Osmolality in Serum or Plasma |
+| 5801 | p-viskos | mpas | mpas | 408 | 227 | 92% | name+unit+values | 0 | [1.29, 1.4, 1.48, 1.57, 1.71, 1.9, 2.17, 2.5, 3.27] |  | N[105];A[100];H[89] |  | P -Viskositeetti |  | Plasma |  | Viscosity in Plasma |
+| 5802 | s-osmol | mosm/kgh2o | mosm/kgh2o | 5706 | 3865 | 87% | name+unit+values | 0.12 | [254, 264, 272, 279, 285, 289, 292, 296, 302] | AF[285,300] AM[285,300] MF[285,300] MM[285,300] | N[437];A[2770];L[333];H[94] |  | S -Osmolaliteetti |  | Serum |  | Osmolality in Serum or Plasma |
+| 5803 | s-osmol |  |  | 815 | 675 | 12% | name+values | 19.39 | [255, 263, 267, 272, 277, 283, 288, 292, 297] | AF[280,300] AM[280,300] | N[30];A[321];L[108];H[27] |  | S -Osmolaliteetti |  | Serum |  | Osmolality in Serum or Plasma |
+| 5804 | s-osmolaliteetti | mosm/kgh2o | mosm/kgh2o | 286 | 217 | 83% | name+unit+values | 0 | [257, 262, 269, 273, 278, 283, 288, 294, 305] |  | N[7];A[182];L[19] |  |  |  | Serum |  | Osmolality in Serum or Plasma |
+| 5805 | sisäilmayhteydenotto |  |  | 193 | 127 | 100% | name+values | 12.44 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  |  |
+| 5806 | u-alb-stix |  |  | 346 | 291 | 100% | name | 84.68 |  |  |  | POS 34%, NEG 42% |  |  | Urine |  | Albumin [Presence] in Urine by Test strip |
+| 5807 | u-albstix |  |  | 989 | 728 | 100% | name+values | 76.04 | [1, 1, 1, 1, 2, 2, 2, 3, 5] |  |  | POS 32%, NEG 46% |  |  | Urine |  | Albumin [Presence] in Urine by Test strip |
+| 5808 | u-glukstix |  |  | 1434 | 1006 | 100% | name+values | 92.05 | [2, 2, 3, 3, 3, 3, 4, 4, 50] |  |  | POS 13%, NEG 56% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
+| 5809 | u-leukstix |  |  | 1441 | 1010 | 100% | name+values | 72.1 | [1, 1, 2, 2, 3, 3, 3, 4, 25] |  |  | POS 48%, NEG 38% |  |  | Urine |  | Leukocytes [Presence] in Urine by Test strip |
+| 5810 | u-nitrstix |  |  | 1443 | 1011 | 100% | name | 100 |  |  |  | POS 19%, NEG 67% |  |  | Urine |  | Nitrite [Presence] in Urine by Test strip |
+| 5811 | u-niturstix |  |  | 1522 | 1016 | 100% | name | 100 |  |  | N[1061] | POS 16%, NEG 52% |  |  | Urine |  | Nitrite [Presence] in Urine by Test strip |
+| 5812 | u-osmest | mosm/kgh2o | mosm/kgh2o | 100007 | 33720 | 98% | name+unit+values | 0.24 | [262, 327, 378, 425, 476, 526, 584, 660, 768] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[3091];A[90] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5813 | u-osmest |  |  | 2326 | 1932 | 2% | name | 100 |  | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[22] | BELOW 30% |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5814 | u-osmoe | mosm/kgh2o | mosm/kgh2o | 398 | 290 | 97% | name+unit+values | 0 | [309, 385, 439, 479, 530, 580, 642, 739, 848] | AF[100,900] | N[367];A[31] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5815 | u-osmoest | e6/l | e6/l | 2426 | 581 | 5% | name+unit+values | 0 | [330, 380, 480, 520, 590, 660, 700, 810, 920] | AF[500,] AM[500,] | N[1767];A[659] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5816 | u-osmoest | mosm/kgh2o | mosm/kgh2o | 31197 | 8629 | 63% | name+unit+values | 0 | [335, 440, 520, 550, 630, 700, 740, 850, 1000] | AF[500,] AM[500,] MF[500,] MM[500,] | N[9518];A[7922] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5817 | u-osmoest | mosm/l | mosm/kgh2o | 14299 | 5124 | 29% | name+unit+values | 0.03 | [170, 300, 340, 380, 460, 550, 590, 720, 840] | AF[400,] AM[400,] | N[2032];A[6170] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5818 | u-osmoest |  |  | 1464 | 1149 | 3% | name | 100 |  | AF[400,] AM[500,] | N[89];A[6] | BELOW <1% |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5819 | u-osmoet | mosm/kgh2o | mosm/kgh2o | 356 | 218 | 100% | name+unit+values | 0 | [170, 260, 300, 380, 420, 460, 590, 630, 800] | AF[400,] AM[400,] | N[184];A[172] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5820 | u-osmoie | mosm/kgh2o | mosm/kgh2o | 281 | 129 | 47% | name+unit+values | 0 | [284, 353, 396, 429, 457, 508, 552, 619, 721] |  | A[11] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5821 | u-osmoie |  |  | 323 | 260 | 53% | name+values | 13.93 | [402, 448, 508, 553, 597, 656, 711, 793, 944] | AF[300,900] AM[300,900] | N[52] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5822 | u-osmol | mosm/kgh2o | mosm/kgh2o | 11357 | 8195 | 97% | name+unit+values | 0.09 | [172, 230, 278, 321, 367, 415, 471, 543, 642] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[2580];A[1086];L[45];LL[11] |  | U -Osmolaliteetti |  | Urine |  | Osmolality in Urine |
+| 5823 | u-osmol |  |  | 350 | 288 | 3% | name | 100 |  | AF[50,1200] AM[50,1200] | N[13];A[57] |  | U -Osmolaliteetti |  | Urine |  | Osmolality in Urine |
+| 5824 | u-osmolaliteetti | mosm/kgh2o | mosm/kgh2o | 5218 | 2852 | 94% | name+unit+values | 0 | [226, 280, 324, 366, 407, 447, 496, 562, 653] | AF[50,1200] AM[50,1200] | N[39];A[22] |  |  |  | Urine |  | Osmolality in Urine |
+| 5825 | u-osmolaliteetti |  |  | 314 | 280 | 6% | name+values | 42.36 | [243, 288, 325, 355, 383, 429, 473, 544, 649] | AF[50,1200] AM[50,1200] | N[54];A[10] | BELOW 16% |  |  | Urine |  | Osmolality in Urine |
+| 5826 | u-osmolaliteetti,estimoitu | mosm/kgh2o | mosm/kgh2o | 217 | 173 | 90% | name+unit+values | 0 | [388, 453, 498, 546, 597, 639, 704, 793, 913] |  | N[217] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5827 | u-osmole | mosm/kgh2o | mosm/kgh2o | 84024 | 35853 | 90% | name+unit+values | 0 | [347, 419, 474, 525, 573, 628, 687, 762, 869] | AF[100,900] AM[100,900] MF[100,900] MM[100,900] | N[1170];A[267] |  |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5828 | u-osmole |  |  | 9240 | 6527 | 10% | name | 100 |  | AF[100,900] AM[100,900] | N[1059];A[12] | BELOW <1% |  |  | Urine |  | Osmolality in Urine by calculation |
+| 5829 | u-phstix |  |  | 2895 | 1912 | 100% | name+values | 1.14 | [5, 5, 5.5, 6, 6, 6, 6.5, 6.5, 7] |  | N[1055] | NEG <1% |  |  | Urine |  | pH of Urine by Test strip |
+| 5830 | u-sokeristix |  |  | 1522 | 1017 | 100% | name | 97.24 |  |  | N[1061] | POS 11%, NEG 56% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
+| 5831 | u-stix |  |  | 865 | 649 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
 

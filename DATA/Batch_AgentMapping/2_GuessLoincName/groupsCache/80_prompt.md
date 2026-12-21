@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,35 +158,43 @@ Here is group 80 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3690 | -mycobacteriumtuberculossis,värjäys |  |  | 551 | 273 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3691 | -tbevi |  |  | 4581 | 3302 | 100% | name | 100 |  |  | A[12] | NEG 67% | -Mycobacterium, erikoisviljely |  |  |  |
-| 3692 | -tbvi |  |  | 27084 | 9562 | 100% | name | 100 |  |  | N[186];A[511] | NEG 6% | -Mycobacterium tuberculosis, viljely |  |  |  |
-| 3693 | -tbvr |  |  | 15205 | 5687 | 100% | name | 100 |  |  | N[43] |  | -Mycobacterium tuberculosis, värjäys |  |  |  |
-| 3694 | b-tbevi |  |  | 1142 | 725 | 100% | name | 100 |  |  | N[115] | NEG 25% | B -Mycobacterium, erikoisviljely |  | Blood |  |
-| 3695 | campylobacter |  |  | 1334 | 1077 | 100% | name | 100 |  |  | N[423];A[31] | NEG 97% |  |  |  |  |
-| 3696 | campylobakteerinho |  |  | 579 | 557 | 100% | name | 100 |  |  | A[22] | NEG 91% |  |  |  |  |
-| 3697 | ex-tbvi |  |  | 8395 | 2069 | 100% | name | 100 |  |  | N[26] | NEG 61% | Ex-Mycobacterium tuberculosis, viljely |  | Expectorate (sputum) |  |
-| 3698 | ex-tbvr |  |  | 853 | 265 | 100% | name | 100 |  |  |  |  |  | -Mycobacterium tuberculosis, värjäys | Expectorate (sputum) |  |
-| 3699 | f-campvi |  |  | 14685 | 12588 | 100% | name | 100 |  |  | N[447];A[448] | NEG 5% | F -Campylobacter, viljely |  | Feces |  |
-| 3700 | f-helicobacterpylori,antigeeni |  |  | 2832 | 2495 | 100% | name | 100 |  |  | N[181];A[180] | POS 8%, NEG 65% |  |  | Feces |  |
-| 3701 | f-hepyag |  |  | 42181 | 33717 | 100% | name | 100 |  |  | N[7629];A[1857] | POS 10%, NEG 77% | F -Helicobacter pylori, antigeeni |  | Feces |  |
-| 3702 | helicobacterpylori,antigeeni |  |  | 595 | 495 | 100% | name | 100 |  |  | N[34];A[11] | POS 12%, NEG 65% |  |  |  |  |
-| 3703 | mycobakteriumtuberculosis-her |  |  | 873 | 326 | 98% | name | 100 |  |  | N[131] | BELOW 74% |  |  |  |  |
-| 3704 | pt-hepy-r |  |  | 1062 | 964 | 98% | name | 96.14 |  |  | N[32];A[12] | POS 10%, NEG 72% | Pt-Helicobacter pylori, ureakoe |  | Patient | Exercise / functional test |
-| 3705 | s-campab |  |  | 1826 | 1651 | 100% | name | 100 |  |  | N[372] |  | S -Campylobacter, vasta-aineet |  | Serum |  |
-| 3706 | s-campaba |  |  | 1146 | 1078 | 66% | name+values | 94.59 | [410, 500, 590, 670, 770, 900, 1100, 1300, 1900] | AF[0,2000] AM[,2000] | N[345];A[6] | NEG 11%, BELOW 79% | S -Campylobacter, IgA-vasta-aineet |  | Serum |  |
-| 3707 | s-campabg |  |  | 1205 | 1139 | 68% | name | 95.6 |  | AF[0,9000] AM[,9000] | N[339] | POS <1%, NEG 11%, BELOW 81% | S -Campylobacter, IgG-vasta-aineet |  | Serum |  |
-| 3708 | s-campabm | titre | titre | 555 | 518 | 42% | name+unit+values | 0 | [580, 750, 990, 1200, 1500, 1800, 2400, 3000, 4500] | AF[,4000] AM[,4000] | N[8];A[59];H[15] |  | S -Campylobacter, IgM-vasta-aineet |  | Serum |  |
-| 3709 | s-campabm |  |  | 761 | 716 | 58% | name+values | 90.54 | [470, 660, 840, 1100, 1400, 1800, 2100, 2800, 4200] | AF[,4000] AM[,4000] | N[190];H[8] | POS 2%, NEG 11%, BELOW 74% | S -Campylobacter, IgM-vasta-aineet |  | Serum |  |
-| 3710 | s-helicobacterpylori,iggvasta-aineet |  |  | 551 | 539 | 81% | name | 100 |  | AF[0,0.8] AM[,0.8] | N[124];A[10] | NEG 15%, BELOW 39% |  |  | Serum |  |
-| 3711 | s-hepyab |  |  | 9938 | 8292 | 100% | name | 100 |  |  | N[1485] | NEG 3%, BELOW <1% | S -Helicobacter pylori, vasta-aineet |  | Serum |  |
-| 3712 | s-hepyaba | u/ml | u/ml | 4518 | 4265 | 43% | name+unit+values | 0 | [0.1, 3.6, 10, 10.5, 11, 12, 13.7, 18, 33.8] | AF[,18] AM[,18] | N[1141];A[437];H[686] |  | S -Helicobacter pylori, IgA-vasta-aineet |  | Serum |  |
-| 3713 | s-hepyaba |  |  | 5906 | 5590 | 56% | name+values | 91.23 | [10.1, 11, 12, 13.4, 16.6, 22, 30, 47, 72] | AF[,10] AM[,10] | N[520];A[214];H[250] | POS 1%, NEG 15%, ABOVE 1%, BELOW 73% | S -Helicobacter pylori, IgA-vasta-aineet |  | Serum |  |
-| 3714 | s-hepyabg | index | index | 1202 | 1087 | 5% | name+unit+values | 16.14 | [0.9, 1.05, 1.3, 1.6, 2.1, 2.8, 4.1, 5.3, 6.94] | AF[0,0.8] AM[0,0.8] | A[439];H[562] |  | S -Helicobacter pylori, IgG-vasta-aineet |  | Serum |  |
-| 3715 | s-hepyabg | u/ml | u/ml | 5761 | 5297 | 26% | name+unit+values | 0 | [0.1, 0.1, 0.7, 10, 11, 12.4, 17.6, 56, 168] | AF[,18] AM[,18] | N[1191];A[1435];H[861] |  | S -Helicobacter pylori, IgG-vasta-aineet |  | Serum |  |
-| 3716 | s-hepyabg |  |  | 14646 | 13591 | 67% | name | 100 |  | AF[0,0.8] AM[0,0.8] MF[,10] | N[3456];A[134];H[45] | POS <1%, NEG 29%, ABOVE 2%, BELOW 66% | S -Helicobacter pylori, IgG-vasta-aineet |  | Serum |  |
-| 3717 | tbvi |  |  | 1012 | 545 | 100% | name | 100 |  |  |  |  |  | -Mycobacterium tuberculosis, viljely; Mycobacterium tuberculosis, viljely |  |  |
-| 3718 | tbvr |  |  | 863 | 481 | 100% | name | 100 |  |  |  |  |  | -Mycobacterium tuberculosis, värjäys |  |  |
-| 3719 | ts-hepyvi |  |  | 1910 | 1811 | 100% | name | 100 |  |  | N[345];A[238] | NEG 2% | Ts-Helicobacter pylori, viljely |  | Tissue |  |
-| 3720 | u-tbvi |  |  | 582 | 258 | 100% | name | 100 |  |  | N[155] |  |  | -Mycobacterium tuberculosis, viljely; Mycobacterium tuberculosis, viljely | Urine |  |
+| 3551 | -straag-vt |  |  | 111 | 88 | 100% | name | 100 |  |  |  | POS 32%, NEG 68% |  |  |  |  |
+| 3552 | e-sprcoom |  |  | 118 | 61 | 100% | name | 100 |  |  |  | POS 92% |  |  | Erythrocyte |  |
+| 3553 | l-prom | % | % | 11801 | 3690 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] MF[,0] | N[118];A[1147];H[150] |  |  |  | Leukocyte |  |
+| 3554 | p-prop | % | % | 139 | 135 | 93% | name+unit+values | 0 | [85, 93, 98, 103, 111, 118, 125, 138, 151] |  | A[6] |  |  |  | Plasma |  |
+| 3555 | prom | % | % | 5960 | 2101 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[51];A[293] |  |  |  |  |  |
+| 3556 | ps-str1vrk |  |  | 166 | 131 | 100% | name | 100 |  |  |  | NEG 41% |  |  | Pharyngeal secretion |  |
+| 3557 | ps-stra-ag |  |  | 621 | 413 | 100% | name | 100 |  |  | A[36] | POS 11%, NEG 88% |  |  | Pharyngeal secretion | Antigen |
+| 3558 | ps-stra-o |  |  | 204 | 141 | 100% | name | 100 |  |  |  | POS 15%, NEG 78% |  |  | Pharyngeal secretion | Qualitative test (also semi-quantitative) |
+| 3559 | ps-straagp |  |  | 150 | 133 | 100% | name | 100 |  |  | N[28] | NEG 80% |  |  | Pharyngeal secretion |  |
+| 3560 | ps-stragho |  |  | 583 | 477 | 100% | name | 100 |  |  | A[120] | NEG 79% |  |  | Pharyngeal secretion |  |
+| 3561 | ps-straohy |  |  | 1140 | 866 | 100% | name | 100 |  |  | A[125] | POS 14%, NEG 85% |  |  | Pharyngeal secretion |  |
+| 3562 | ps-straolb |  |  | 774 | 588 | 100% | name | 100 |  |  | A[91] | NEG 87% |  |  | Pharyngeal secretion |  |
+| 3563 | ps-stravt |  |  | 182 | 152 | 100% | name | 100 |  |  |  | NEG 57% |  |  | Pharyngeal secretion |  |
+| 3564 | ps-strcult |  |  | 3207 | 2416 | 100% | name | 100 |  |  |  | POS 26%, NEG 68% |  |  | Pharyngeal secretion |  |
+| 3565 | ps-strtunn |  |  | 170 | 138 | 100% | name | 100 |  |  | A[38] | NEG 41% |  |  | Pharyngeal secretion |  |
+| 3566 | pt-sperma |  |  | 160 | 130 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3567 | pt-spird-x |  |  | 9267 | 7226 | 100% | name | 100 |  |  | N[695] |  |  |  | Patient |  |
+| 3568 | pt-spirlau |  |  | 493 | 447 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3569 | pt-spiro-b |  |  | 103 | 95 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3570 | pt-spiro-x |  |  | 850 | 781 | 100% | name | 100 |  |  | N[23] |  |  |  | Patient |  |
+| 3571 | pt-spirob, |  |  | 746 | 586 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3572 | pt-spirob,tk |  |  | 986 | 724 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3573 | pt-spr/thl |  |  | 164 | 119 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3574 | s-serol-n |  |  | 190 | 182 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3575 | siproflok |  |  | 109 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3576 | spr-nla |  |  | 225 | 138 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3577 | sprkiirlis |  |  | 1318 | 714 | 100% | name | 100 |  |  | N[658] |  |  |  |  |  |
+| 3578 | sprv-helau |  |  | 398 | 333 | 100% | name | 100 |  |  | N[9] |  |  |  |  |  |
+| 3579 | sprv-laus |  |  | 5452 | 3421 | 100% | name | 100 |  |  | N[650] |  |  |  |  |  |
+| 3580 | sprv-lelau |  |  | 7672 | 1743 | 100% | name | 100 |  |  | N[2496] |  |  |  |  |  |
+| 3581 | sprv-neula |  |  | 794 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3582 | sprvlaus |  |  | 226 | 156 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3583 | straag-vt |  |  | 212 | 184 | 100% | name | 100 |  |  |  | NEG 87% |  |  |  |  |
+| 3584 | strep-a |  |  | 1498 | 1068 | 100% | name | 100 |  |  |  | POS 13%, NEG 84% |  |  |  |  |
+| 3585 | strepa |  |  | 406 | 291 | 100% | name | 100 |  |  | N[167] | POS 8%, NEG 49% |  |  |  |  |
+| 3586 | strvi1.vrk |  |  | 508 | 312 | 100% | name | 100 |  |  |  | POS 7%, NEG 59% |  |  |  |  |
+| 3587 | strvi1vrk |  |  | 1079 | 921 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  |
+| 3588 | strvi2.vrk |  |  | 490 | 307 | 100% | name | 100 |  |  |  | POS 4%, NEG 64% |  |  |  |  |
+| 3589 | strvi2vrk |  |  | 977 | 840 | 100% | name | 100 |  |  |  | NEG 87% |  |  |  |  |
 

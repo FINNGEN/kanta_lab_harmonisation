@@ -1,0 +1,420 @@
+{
+  "rows": [
+    {
+      "row_id": 7492,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trach.janeisser.gonorrh in TEST_NAME (nukl.hapon(kval) does not distinguish DNA vs rRNA) ; in Specimen bcs leading dash with no specimen prefix or word ; by NAA with probe detection bcs nukl.hapon(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Finnish nukl.hapon(kval) covers both DNA and rRNA, and no CT+NG DNA panel - Specimen concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7493,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoea in TEST_NAME ; in Specimen bcs leading dash with no specimen stated ; by NAA with probe detection bcs standard nucleic acid panel format (TEST_NAME is truncated after comma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME is truncated after the pathogen names, omitting the method and nucleic acid target (DNA vs rRNA)"
+        }
+      ]
+    },
+    {
+      "row_id": 7494,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Specimen bcs leading dash with no specimen stated ; by NAA with probe detection bcs truncated ,n for nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Truncated at ,n (nukleiinihappo) without specifying DNA vs rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 7495,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Specimen bcs leading dash with no specimen stated ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7496,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs ,klamydia at end of TEST_NAME selects the Chlamydia component of the panel ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs leading dash with no specimen stated ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no Chlamydia trachomatis rRNA concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7497,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Specimen bcs leading dash and kotona (home-collected) without specifying urine vs swab ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo does not specify DNA vs rRNA, and home-collected specimen type (urine vs swab) is unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 7498,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs -ctgcnho and LongName -Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nho and nukleiinihappo in TEST_NAME and LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "National code -CtGcNhO covers both DNA PCR and rRNA TMA assays; no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7499,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs c.trachomatisjan.gonorrhoeae in TEST_NAME ; in Specimen bcs leading dash and itseotettu (self-collected) without specifying anatomical site ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo does not specify DNA vs rRNA, and self-collected specimen type is unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 7500,
+      "omop_concept_id": "3011371",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs gonokokki/neisserea and pcr in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 97% in pos_neg_p ; in Specimen bcs .. prefix with no specimen stated ; by NAA with probe detection bcs nukl.haponos. and pcr in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7501,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs c.trachomatisjan.gonnorreae in TEST_NAME ; in Specimen bcs muistanäytteistä (from other specimens) in TEST_NAME ; by NAA with probe detection bcs nukeliinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukeliinihappo does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7502,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs c.trachomatisjan.gonorrhoeae in TEST_NAME ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7503,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trachom.jan.gonorrhoeae in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7504,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trachom.jan.gonorrhoeae in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7505,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trachomatisjan.gonorrhoe in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo(kval in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7506,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatis+neisseriagonorrhoeae in TEST_NAME ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nukl.happo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukl.happo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7507,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjan.gonorrhoeae in TEST_NAME ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nukleiinihaponos. in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihaponos. does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7508,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Specimen bcs limakalvoilta (mucous membranes, broader than specific genital/pharyngeal sites in candidates) in TEST_NAME ; by NAA with probe detection bcs nho in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "limakalvoilta (mucous membranes) is more specific than Specimen, and nho does not specify DNA vs rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 7509,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nho in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nho does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7510,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Specimen bcs limakalvolta (mucous membrane, broader than specific sites in candidates) in TEST_NAME ; by NAA with probe detection bcs nukl.happo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "limakalvolta (mucous membrane) is more specific than Specimen, and nukl.happo(kval) does not specify DNA vs rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 7511,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036736",
+          "reason": "pos_neg_p shows NEG 55%; if the source reports a single combined presence result rather than separate panel components, 3036736 could fit"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7512,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7513,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoea in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7514,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs ctgcnho in TEST_NAME and analyte_meaning ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nho in TEST_NAME and nukleiinihappo in analyte_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ctgcnho covers both DNA and rRNA nucleic acid assays; no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7515,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs klamydia,tippuri.chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7516,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trach.janeisser.gonorrh in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukl.happo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukl.happo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7517,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlam.trachomatisjaneisseriagonorr in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7518,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatis+neisseriagonorrhoeae in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs truncated ,nu (nukleiinihappo) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Truncated ,nu (nukleiinihappo) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7519,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs standard nucleic acid panel format (TEST_NAME truncated after comma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME is truncated after the pathogen names, omitting DNA vs rRNA specification"
+        }
+      ]
+    },
+    {
+      "row_id": 7520,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7521,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Urine bcs u- prefix, prefix_meaning Urine, and ,virtsa in TEST_NAME ; by NAA with probe detection bcs nnukleiinihappo(kval) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nnukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7522,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoea in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihappo does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7523,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs u-ctgcnho and LongName U -Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nho and nukleiinihappo in TEST_NAME and LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "National code U-CtGcNhO covers both DNA PCR and rRNA TMA assays; no CT+NG DNA panel - Urine is in the candidate list"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 32 rows in group 171 could be mapped to in-target LOINC concepts: 18 unspecified/mucosal/home-collected CT+NG nucleic acid panel rows to `40766734` (rRNA panel - Specimen), 12 urine CT+NG panel rows to `42868635` (rRNA panel - Urine), row 7496 (ending in `,klamydia`) to `3006093` (Chlamydia trachomatis DNA [Presence] in Specimen), and row 7500 (`..-gonokokki/neisserea,nukl.haponos.(kval),pcr` with 97% NEG) to `3011371` (Neisseria gonorrhoeae DNA [Presence] in Specimen). The main gap in the candidate list is that Finnish `nukleiinihappo` (nucleic acid) encompasses both DNA PCR and rRNA TMA assays, yet the candidate table only contains rRNA panels for Specimen and Urine (no CT+NG DNA panel for Specimen or Urine was retrieved, whereas a DNA panel was only present for Urethra). In addition, rows 7508 and 7510 specify mucous membranes (`limakalvoilta`/`limakalvolta`), which had to be broadened to Specimen (`40766734`), and row 7511 shows `NEG 55%` in `pos_neg_p`, raising the possibility that some local codes report a single combined result (`3036736`) rather than separate panel components. The earlier pass's guesses accurately distinguished the two single-pathogen rows (7496, 7500) from the 30 panel rows and separated Urine from Specimen."
+}

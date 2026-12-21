@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,73 @@ Here is group 64 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2958 | -cmvnh |  |  | 2595 | 1638 | 84% | name | 100 |  |  | N[211];A[64] | POS 3%, NEG 14%, BELOW 59% | -Cytomegalovirus, nukleiinihappo (kvant) |  |  |  |
-| 2959 | -cmvnho |  |  | 1724 | 1417 | 100% | name | 99.59 |  |  | N[18];A[41] | POS 10%, NEG 58%, BELOW 2% | -Cytomegalovirus, nukleiinihappo (kval) |  |  |  |
-| 2960 | -ebvnh |  |  | 1078 | 798 | 88% | name | 100 |  |  | N[68];A[34] | POS 6%, NEG 8%, BELOW 57% | -Epstein-Barrin virus, nukleiinihappo (kvant) |  |  |  |
-| 2961 | -hhpvnho |  |  | 16728 | 8817 | 100% | name | 100 |  |  | N[3688];A[4225] | POS 33%, NEG 59% | -Papilloomavirus, nukleiinihappo, suuren riskin (kval) |  |  |  |
-| 2962 | -hmpvnho |  |  | 15805 | 10305 | 100% | name | 100 |  |  | N[970];A[95] | POS 1%, NEG 89% | -Humaani metapneumovirus, nukleiinihappo (kval) |  |  |  |
-| 2963 | -hpvnho |  |  | 25295 | 16952 | 100% | name | 100 |  |  | N[948];A[1367] | POS 10%, NEG 47% | -Papilloomavirus, nukleiinihappo (kval) |  |  |  |
-| 2964 | -hsv1nho |  |  | 817 | 697 | 100% | name | 100 |  |  | N[13];A[16] | POS 18%, NEG 79% |  |  |  |  |
-| 2965 | -hsv2nho |  |  | 816 | 697 | 100% | name | 100 |  |  | N[12];A[11] | POS 9%, NEG 87% |  |  |  |  |
-| 2966 | -hsvnho |  |  | 7973 | 6600 | 100% | name | 100 |  |  | N[1289];A[921] | POS 20%, NEG 49% | -Herpes simplex -virus, nukleiinihappo (kval) |  |  |  |
-| 2967 | -koronho |  |  | 9912 | 6346 | 100% | name | 100 |  |  | N[942];A[58] | POS 2%, NEG 82% | -Humaani koronavirus (muu kuin SARS-koronavirus-2), nukleiinihappo (kval) |  |  |  |
-| 2968 | -lepnnho |  |  | 10305 | 7270 | 100% | name | 100 |  |  | N[155] | POS <1%, NEG 86% | -Legionella pneumophila, nukleiinihappo (kval) |  |  |  |
-| 2969 | -papilloomavirus(hpv),nukleiinihappo(kval),suu |  |  | 551 | 392 | 100% | name | 100 |  |  | A[193] |  |  |  |  |  |
-| 2970 | -povnh |  |  | 1656 | 360 | 94% | name | 100 |  |  | A[73] | POS 7%, NEG 16% |  |  |  |  |
-| 2971 | b-hhv6nh |  |  | 1034 | 379 | 69% | name | 100 |  |  | N[263] | BELOW 94% | B -Human herpesvirus-6 (HHV-6), nukleiinihappo (kvant) |  | Blood |  |
-| 2972 | cytomegalovirus,nukleiinihappo |  |  | 534 | 121 | 95% | name | 100 |  |  | N[7];A[34] | NEG 1% |  |  |  |  |
-| 2973 | cytomegalovirus,nukleiinihappo(kvant),plasmasta |  |  | 720 | 174 | 85% | name | 100 |  |  |  |  |  |  |  |  |
-| 2974 | hhpvnho |  |  | 3412 | 1786 | 100% | name | 100 |  |  | A[967] | POS 23%, NEG 49% |  | -Papilloomavirus, nukleiinihappo, suuren riskin (kval) |  |  |
-| 2975 | hmpvnho |  |  | 3742 | 2020 | 100% | name | 100 |  |  | A[50] | POS 1%, NEG 98% |  | -Humaani metapneumovirus, nukleiinihappo (kval) |  |  |
-| 2976 | li-cmvnho |  |  | 886 | 771 | 100% | name | 100 |  |  |  | NEG 98% | Li-Cytomegalovirus, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 2977 | li-hhv6nh |  |  | 696 | 640 | 100% | name | 100 |  |  | N[224] | NEG 99% | Li -Human herpesvirus-6 (HHV-6), nukleiinihappo (kvant) |  | Cerebrospinal fluid |  |
-| 2978 | li-hhv6nho |  |  | 1139 | 983 | 100% | name | 100 |  |  |  | NEG 98% | Li-Human herpesvirus-6, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 2979 | li-hsv1nho |  |  | 1066 | 892 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 98% | Li-Herpes simplex -virus 1, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 2980 | li-hsv2nho |  |  | 1034 | 905 | 100% | name | 100 |  |  |  | POS <1%, NEG 98% | Li-Herpes simplex -virus 2, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 2981 | li-hsvnho |  |  | 3115 | 2775 | 100% | name | 100 |  |  | N[576];A[22] | POS 2%, NEG 94% | Li-Herpes simplex -virus, nukleiinihappo (kval) |  | Cerebrospinal fluid |  |
-| 2982 | p-cmvnh | iu/ml | iu/ml | 10470 | 1760 | 16% | name+unit+values | 0.55 | [42, 56, 76, 110, 160, 245, 440, 918, 3100] | AF[,20] AM[,20] | N[195];A[5892];H[39] |  | P -Cytomegalovirus, nukleiinihappo (kvant) |  | Plasma |  |
-| 2983 | p-cmvnh | u/ml | u/ml | 1466 | 268 | 2% | name+unit+values | 0 | [100, 150, 200, 250, 400, 600, 900, 1700, 4700] |  |  |  | P -Cytomegalovirus, nukleiinihappo (kvant) |  | Plasma |  |
-| 2984 | p-cmvnh |  |  | 52104 | 10294 | 81% | name | 99.91 |  | AF[,20] AM[,20] | N[9578];A[338] | POS 1%, NEG 8%, BELOW 83% | P -Cytomegalovirus, nukleiinihappo (kvant) |  | Plasma |  |
-| 2985 | p-ebvnh | iu/ml | iu/ml | 1536 | 454 | 6% | name+unit+values | 0 | [43, 59, 81, 120, 200, 330, 640, 1409, 5827] |  | N[21];A[1037] |  | P -Epstein-Barrin virus, nukleiinihappo (kvant) |  | Plasma |  |
-| 2986 | p-ebvnh | u/ml | u/ml | 738 | 265 | 3% | name+unit+values | 8.81 | [50, 50, 100, 200, 300, 600, 1700, 5300, 35000] |  |  |  | P -Epstein-Barrin virus, nukleiinihappo (kvant) |  | Plasma |  |
-| 2987 | p-ebvnh |  |  | 24349 | 7985 | 90% | name | 100 |  |  | N[5880];A[26] | NEG <1%, BELOW 94% | P -Epstein-Barrin virus, nukleiinihappo (kvant) |  | Plasma |  |
-| 2988 | p-hcvnh |  |  | 1245 | 967 | 85% | name | 98.15 |  | AF[,12] AM[,12] | N[319];A[18] | NEG <1%, BELOW 89% | P -Hepatiitti C -virus, nukleiinihappo (kvant) |  | Plasma |  |
-| 2989 | p-hcvnho |  |  | 1024 | 732 | 100% | name | 100 |  |  | A[35] | POS 13%, NEG 85% | P -Hepatiitti C-virus, nukleiinihappo (kval) |  | Plasma |  |
-| 2990 | papillomavirus,nukleiinihappo(kval) |  |  | 757 | 434 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2991 | papilloomavirus(hpv),nukleiinihappo(kval) |  |  | 897 | 460 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2992 | polyoomavirus,nukleiinihappo |  |  | 600 | 176 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2993 | povnh |  |  | 1238 | 240 | 100% | name | 100 |  |  | A[224] | POS 12%, NEG 32% |  | Polyoomavirus, nukleiinihappo (kvant) |  |  |
-| 2994 | pt-papahpv |  |  | 8850 | 4517 | 100% | name | 100 |  |  | N[2293];AA[3160] |  | Pt-Gynekologinen irtosolututkimus ja papilloomavirus, nukleiinihappo, suuren riskin (kval) |  | Patient |  |
-| 2995 | s-hbvnh |  |  | 2044 | 1246 | 93% | name | 100 |  |  | N[520];A[94] | NEG <1%, BELOW 77% | S -Hepatiitti B -virus, nukleiinihappo (kvant) |  | Serum |  |
-| 2996 | s-hbvnho |  |  | 1384 | 1102 | 100% | name | 100 |  |  | N[121];A[12] | POS 2%, NEG 95%, BELOW 2% | S -Hepatiitti B -virus, nukleiinihappo (kval) |  | Serum |  |
-| 2997 | s-hcvnh |  |  | 2853 | 1827 | 93% | name | 98.88 |  |  | N[187];A[62] | POS 7%, NEG 38%, BELOW 30% | S -Hepatiitti C -virus, nukleiinihappo (kvant) |  | Serum |  |
-| 2998 | s-hcvnho |  |  | 5371 | 3556 | 100% | name | 100 |  |  | N[1416];A[617] | POS 15%, NEG 71% | S -Hepatiitti C -virus, nukleiinihappo (kval) |  | Serum |  |
-| 2999 | u-povnh |  |  | 1014 | 227 | 100% | name | 100 |  |  | N[336] |  | U -Polyoomavirus, nukleiinihappo (kvant) |  | Urine |  |
+| 2942 | -agglut |  |  | 1534 | 1124 | 100% | name | 100 |  |  | N[693] |  |  |  |  |  |
+| 2943 | -alk-pak |  |  | 101 | 76 | 100% | name | 100 |  |  | N[52] |  |  |  |  |  |
+| 2944 | -alk-sul |  |  | 147 | 115 | 100% | name | 100 |  |  | N[110] |  |  |  |  |  |
+| 2945 | afosluusto | u/l | u/l | 630 | 555 | 74% | name+unit+values | 0 | [25, 33, 39, 47, 56, 63, 73, 83, 115] | AF[0,66] | N[28] |  |  |  |  |  |
+| 2946 | afosluusto |  |  | 217 | 203 | 26% | name+values | 4.15 | [24, 33, 38, 43, 51, 58, 62, 77, 102] | AF[0,66] AM[0,77] | N[18];H[9] |  |  |  |  |  |
+| 2947 | afosmaksa1 | u/l | u/l | 673 | 589 | 75% | name+unit+values | 0 | [31, 42, 53, 61, 69, 78, 93, 112, 156] | AF[0,68] | N[27] |  |  |  |  |  |
+| 2948 | afosmaksa1 |  |  | 221 | 207 | 25% | name+values | 5.43 | [32, 44, 54, 62, 70, 77, 87, 98, 123] | AF[0,68] AM[0,67] | N[14];H[13] |  |  |  |  |  |
+| 2949 | afosmaksa2 | u/l | u/l | 604 | 532 | 74% | name+unit+values | 0.17 | [4, 5, 7, 8, 10, 13, 21, 32, 65] | AF[0,12] | N[28] |  |  |  |  |  |
+| 2950 | afosmaksa2 |  |  | 216 | 202 | 26% | name+values | 4.17 | [4, 5, 6, 7, 9, 11, 14, 24, 43] | AF[0,12] AM[0,12] | N[16];H[10] |  |  |  |  |  |
+| 2951 | afossuoli | u/l | u/l | 478 | 420 | 53% | name+unit+values | 18.2 | [2, 3, 5, 6, 8, 11, 14, 20, 30] | AF[0,12] | N[20] |  |  |  |  |  |
+| 2952 | afossuoli |  |  | 428 | 392 | 47% | name+values | 69.16 | [2, 3, 4, 6, 8, 10, 14, 17, 25] | AF[0,12] AM[0,12] | N[16];H[11] | NEG 63%, BELOW 1% |  |  |  |  |
+| 2953 | album | g/l | g/l | 346 | 112 | 71% | name+unit+values | 0 | [35.2, 38.2, 39.1, 40.4, 41.4, 42.8, 43.9, 45.8, 47.3] |  | A[159] |  |  |  |  |  |
+| 2954 | album | mg/l | mg/l | 113 | 31 | 23% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2955 | alfa-1 | g/l | g/l | 1630 | 744 | 100% | name+unit+values | 0 | [1.5, 2, 2.3, 2.5, 2.7, 2.8, 3, 3.3, 3.8] |  | A[59] |  |  |  |  |  |
+| 2956 | alfa-2 | g/l | g/l | 1634 | 745 | 100% | name+unit+values | 0 | [5.2, 5.8, 6.2, 6.5, 6.8, 7.1, 7.5, 8, 8.8] |  | A[177] |  |  |  |  |  |
+| 2957 | alkopuhall |  |  | 327 | 18 | 100% | name | 0.31 |  |  |  |  |  |  |  |  |
+| 2958 | alvhuumott |  |  | 120 | 118 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2959 | f-calpro2 | ug/g | ug/g | 395 | 228 | 80% | name+unit+values | 0 | [29, 40, 55, 85, 128, 220, 333, 587, 1258] |  | A[219] |  |  |  | Feces |  |
+| 2960 | iga/prealb |  |  | 2064 | 1776 | 100% | name+values | 0.78 | [5, 6, 8, 9, 11, 13, 16, 22, 39] | AF[,50] AM[,50] MF[,50] MM[,50] | N[1174];A[59];H[89] |  |  |  |  |  |
+| 2961 | kol.kvot |  |  | 179 | 124 | 100% | name+values | 0 | [2.3, 2.6, 2.87, 3.06, 3.29, 3.6, 4.11, 4.42, 5.37] | AF[0.4,6.6] AM[0.4,6.6] | N[163];A[16] |  |  |  |  |  |
+| 2962 | li-alz |  |  | 137 | 127 | 100% | name | 100 |  |  | N[15] |  |  |  | Cerebrospinal fluid |  |
+| 2963 | li-alzheim |  |  | 552 | 538 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 2964 | p-alko |  |  | 611 | 456 | 100% | name | 100 |  |  | A[66] |  |  | Alkoholit | Plasma |  |
+| 2965 | pt-valvot |  |  | 494 | 115 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2966 | s-aaldos | pmol/l | pmol/l | 125 | 115 | 100% | name+unit+values | 0.8 | [507, 660, 768, 840, 900, 1080, 1140, 1450, 2210] |  |  |  |  |  | Serum |  |
+| 2967 | s-afluust | u/l | u/l | 3154 | 2531 | 85% | name+unit+values | 0 | [24, 31, 37, 43, 50, 57, 66, 81, 110] | AF[,69] AM[,69] | N[905];A[407];H[445] |  |  |  | Serum |  |
+| 2968 | s-afluust |  |  | 553 | 520 | 15% | name+values | 67.81 | [23, 29, 36, 42, 49, 58, 65, 77, 92] | AF[,69] AM[,69] | N[139];A[17];H[31] |  |  |  | Serum |  |
+| 2969 | s-afmakro | u/l | u/l | 2960 | 2368 | 83% | name+unit+values | 0 | [4, 5, 6, 8, 10, 14, 22, 34, 65] | AF[,13] AM[,13] | N[634];A[504];H[754] |  |  |  | Serum |  |
+| 2970 | s-afmakro |  |  | 588 | 551 | 17% | name+values | 64.12 | [4, 5, 6, 8, 10, 15, 22, 31, 48] | AF[,13] AM[,13] | N[138];A[32];H[58] |  |  |  | Serum |  |
+| 2971 | s-afmaks1 | u/l | u/l | 199 | 173 | 94% | name+unit+values | 0 | [24, 33, 41, 49, 56, 64, 72, 84, 114] |  | A[69] |  |  |  | Serum |  |
+| 2972 | s-afmaks2 | u/l | u/l | 205 | 180 | 97% | name+unit+values | 0 | [3, 5, 5, 6, 7, 8, 11, 16, 36] |  | A[58] |  |  |  | Serum |  |
+| 2973 | s-afmaksa | u/l | u/l | 3077 | 2464 | 83% | name+unit+values | 0 | [25, 38, 47, 57, 68, 81, 96, 128, 204] | AF[,71] AM[,71] | N[608];A[621];H[841] |  |  |  | Serum |  |
+| 2974 | s-afmaksa |  |  | 553 | 522 | 15% | name+values | 69.44 | [33, 46, 58, 72, 80, 84, 95, 123, 240] | AF[,71] AM[,71] | N[130];A[41];H[63] |  |  |  | Serum |  |
+| 2975 | s-afmuut | u/l | u/l | 1680 | 1421 | 81% | name+unit+values | 0 | [0, 0, 0, 0, 2, 4, 8, 15, 30] |  | N[968] |  |  |  | Serum |  |
+| 2976 | s-afmuut |  |  | 384 | 368 | 19% | name | 96.88 |  |  | N[132] |  |  |  | Serum |  |
+| 2977 | s-afsuol1 | u/l | u/l | 1064 | 914 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 11] | AF[,13] AM[,13] | N[12];A[78];H[19] |  |  |  | Serum |  |
+| 2978 | s-afsuol1 |  |  | 158 | 148 | 13% | name+values | 1.27 | [0, 0, 0, 0, 0, 1, 3, 6, 17] | AF[,13] | A[6];H[17] |  |  |  | Serum |  |
+| 2979 | s-afsuol2 | u/l | u/l | 1070 | 918 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 4, 9] | AF[,13] AM[,13] | N[12];A[44];H[12] |  |  |  | Serum |  |
+| 2980 | s-afsuol2 |  |  | 156 | 145 | 13% | name+values | 0.64 | [0, 0, 0, 0, 0, 1, 3, 4, 8] | AF[,13] |  |  |  |  | Serum |  |
+| 2981 | s-afsuol3 | u/l | u/l | 1075 | 923 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[,13] AM[,13] | N[12];A[9] |  |  |  | Serum |  |
+| 2982 | s-afsuol3 |  |  | 157 | 146 | 13% | name+values | 0.64 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[,13] |  |  |  |  | Serum |  |
+| 2983 | s-afsuoli | u/l | u/l | 189 | 160 | 44% | name+unit+values | 0 | [1, 2, 4, 6, 7, 9, 13, 24, 36] | AF[,13] AM[,13] | A[52];H[8] |  |  |  | Serum |  |
+| 2984 | s-afsuoli |  |  | 182 | 167 | 43% | name | 100 |  |  |  | NEG 49%, BELOW 40% |  |  | Serum |  |
+| 2985 | s-albu | g/l | g/l | 617 | 171 | 98% | name+unit+values | 0 | [35, 36.9, 38.5, 39.9, 40.8, 41.9, 43.2, 44.8, 46.8] | AF[39,46] AM[39,46] | N[26];A[312] |  |  |  | Serum |  |
+| 2986 | s-album | g/l | g/l | 30234 | 13147 | 100% | name+unit+values | 0 | [31.1, 34.4, 36.3, 37.7, 38.9, 40, 41.1, 42.3, 44] | AF[31,46.5] AM[31,46.5] MF[31,46.5] | N[13715];A[2052];L[1701];H[307] |  |  |  | Serum |  |
+| 2987 | s-alfa-1 | g/l | g/l | 32809 | 14291 | 100% | name+unit+values | 0 | [2.1, 2.4, 2.6, 2.7, 2.9, 3, 3.2, 3.5, 4.1] | AF[2.1,5] AM[2.1,5] MF[2.1,5] | N[14715];A[1297];L[404];H[629] |  |  |  | Serum |  |
+| 2988 | s-alfa-2 | g/l | g/l | 32747 | 14235 | 100% | name+unit+values | 0 | [5.5, 6, 6.3, 6.7, 7, 7.4, 7.8, 8.4, 9.3] | AF[4.7,10.5] AM[4.7,10.5] MF[4.7,10.5] | N[14567];A[1348];L[381];H[730] |  |  |  | Serum |  |
+| 2989 | s-alfa1 | g/l | g/l | 1779 | 978 | 95% | name+unit+values | 0 | [1.5, 1.6, 1.7, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1,3] AM[1,3] | N[291];A[168] |  |  |  | Serum |  |
+| 2990 | s-alfa2 | g/l | g/l | 1839 | 1023 | 95% | name+unit+values | 0 | [5.7, 6.3, 6.7, 7, 7.3, 7.6, 8.1, 8.6, 9.4] | AF[2,8] AM[2,8] | N[216];A[644] |  |  |  | Serum |  |
+| 2991 | s-alfgale | u/ml | u/ml | 583 | 557 | 68% | name+unit+values | 11.49 | [0, 0, 0, 0, 0, 0, 0.01, 0.01, 0.07] |  | N[249];A[14];H[16] |  |  |  | Serum |  |
+| 2992 | s-alfgale |  |  | 269 | 253 | 32% | name+values | 59.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | BELOW 43% |  |  | Serum |  |
+| 2993 | s-alko |  |  | 530 | 406 | 100% | name | 100 |  |  | N[89] |  | S -Alkoholit |  | Serum |  |
+| 2994 | s-htlvjt |  |  | 397 | 350 | 100% | name | 100 |  |  | N[186] |  |  |  | Serum |  |
+| 2995 | s-ngmuut |  |  | 23270 | 20988 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2996 | s-oaldos | pmol/l | pmol/l | 200 | 112 | 100% | name+unit+values | 1.5 | [617, 2070, 7570, 14900, 32300, 62000, 83000, 125000, 200000] |  |  |  |  |  | Serum |  |
+| 2997 | s-sital | nmol/l | nmol/l | 117 | 94 | 68% | name+unit+values | 0 | [34, 54, 68, 78, 103, 131, 169, 225, 370] |  | N[17];A[11] |  | S -Sitalopraami |  | Serum |  |
+| 2998 | s-valdos | pmol/l | pmol/l | 157 | 112 | 100% | name+unit+values | 0.64 | [3420, 10100, 18900, 27800, 42200, 61900, 85900, 108000, 194000] |  |  |  |  |  | Serum |  |
+| 2999 | s-valpr | umol/l | umol/l | 38022 | 6715 | 96% | name+unit+values | 0.07 | [217, 280, 328, 368, 405, 443, 484, 530, 598] | AF[340,700] AM[350,700] MF[300,600] MM[300,600] | N[5830];A[8111];L[4056];H[894] |  | S -Valproaatti |  | Serum |  |
+| 3000 | s-valpr |  |  | 1685 | 1223 | 4% | name | 100 |  | AF[300,700] AM[300,700] MM[300,600] | N[10];A[562];L[320] | BELOW 50% | S -Valproaatti |  | Serum |  |
+| 3001 | s-valpr-v | umol/l | umol/l | 887 | 510 | 78% | name+unit+values | 0 | [26, 30, 35, 40, 45, 50, 57, 68, 86] | AF[30,60] AM[30,60] | N[294];A[135];L[149];H[121] |  | S -Valproaatti, vapaa |  | Serum | Free or unconjugated |
+| 3002 | s-valpr-v |  |  | 243 | 188 | 22% | name | 83.54 |  | AF[30,60] | A[70];L[141] | BELOW 77% | S -Valproaatti, vapaa |  | Serum | Free or unconjugated |
+| 3003 | s-valpro | umol/l | umol/l | 171 | 44 | 100% | name+unit | 0 |  |  | A[31] |  |  |  | Serum |  |
+| 3004 | s-valproaatti | umol/l | umol/l | 758 | 316 | 97% | name+unit+values | 0 | [215, 292, 347, 390, 418, 456, 494, 543, 622] | AF[350,700] AM[350,700] | N[138];A[202];L[52];H[8] |  |  |  | Serum |  |
+| 3005 | u-alb-0 |  |  | 992 | 423 | 100% | name | 100 |  |  | A[100] | POS 10%, NEG 90% |  |  | Urine |  |
+| 3006 | u-alvhu4a |  |  | 760 | 672 | 100% | name | 100 |  |  |  | NEG 74% |  |  | Urine |  |
+| 3007 | u-alvhu5b |  |  | 912 | 833 | 100% | name | 100 |  |  |  | NEG 58% |  |  | Urine |  |
+| 3008 | u-alvhu6a |  |  | 1275 | 1199 | 100% | name | 100 |  |  | N[7] | POS <1%, NEG 45% |  |  | Urine |  |
+| 3009 | u-valvott |  |  | 1377 | 1004 | 100% | name | 100 |  |  | N[680] |  |  |  | Urine |  |
+| 3010 | valv.notto |  |  | 535 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

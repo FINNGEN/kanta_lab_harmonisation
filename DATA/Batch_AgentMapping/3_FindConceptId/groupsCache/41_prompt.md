@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,223 +142,406 @@ Here is group 41.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
-| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 1,687,850 |
-| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,498,510 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 282,512,310 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 20,710 |
-| 3018562 | Neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 1.000 | 68,730 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.955 | 0 |
-| 3018977 | Spermatozoa Progressive/Spermatozoa in Semen | LOINC | TRUE | % | 0.954 | 8,430 |
-| 3019580 | Neutrophils/Leukocytes in Cerebral spinal fluid by Microscopy | LOINC | TRUE | % | 0.953 | 0 |
-| 3028597 | Spermatozoa Immotile/Spermatozoa in Semen | LOINC | TRUE | % | 0.950 | 8,410 |
-| 3007458 | Neutrophils/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.942 | 37,930 |
-| 3040949 | Neutrophils/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 30,900 |
-| 46234831 | Other cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.937 | 2,190 |
-| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
-| 3014043 | Spermatozoa Nonprogressive/Spermatozoa in Semen | LOINC | TRUE | % | 0.927 | 2,840 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.913 | 2,660 |
-| 3029315 | Leukocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.911 | 2,363,030 |
-| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.909 | 102,610 |
-| 3017900 | Segmented neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.909 | 6,520 |
-| 3005489 | Leukocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.908 | 1,484,820 |
-| 3014502 | Neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.906 | 2,658,390 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
-| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
-| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.904 | 919,580 |
-| 3042847 | Granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.903 | 4,810 |
-| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.902 | 1,878,280 |
-| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.901 | 142,440,150 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.900 | 8,120 |
-| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.899 | 483,130 |
-| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.898 | 407,940 |
-| 3029037 | Other cells/Leukocytes [Identifier] in Synovial fluid | LOINC | TRUE |  | 0.893 | 0 |
-| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
-| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.891 | 14,850 |
-| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.890 | 11,507,800 |
-| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.889 | 4,275,810 |
-| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.889 | 3,590 |
-| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.888 | 0 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
-| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
-| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.885 | 379,610 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
-| 3048773 | Triglyceride [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 0.884 | 0 |
-| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.880 | 94,940 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
-| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
-| 4077498 | Leukocytes in urine | SNOMED | TRUE |  | 0.876 | 37,480 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
-| 3032908 | Unidentified cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.875 | 13,430 |
-| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
-| 3030619 | Spermatozoa Progressive [Presence] in Semen | LOINC | TRUE |  | 0.873 | 2,410 |
-| 3026086 | Segmented neutrophils/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.871 | 40,690 |
-| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
-| 3000919 | Neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.867 | 79,580 |
-| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.866 | 1,185,480 |
-| 3001307 | Neutrophil Ab [Presence] in Serum | LOINC | TRUE |  | 0.865 | 7,470 |
-| 3013794 | Leukocytes other/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.864 | 11,570 |
-| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
-| 3033463 | Neutrophils [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.862 | 59,040 |
-| 1092008 | Casts [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.861 | 0 |
-| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.861 | 13,205,110 |
-| 3020829 | Basophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.860 | 88,090 |
-| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.860 | 8,420 |
-| 3026514 | Neutrophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.860 | 36,630 |
-| 46235833 | Other cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.858 | 4,090 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
-| 1091922 | Leukocytes [#/volume] in Urethra by Wet preparation | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.854 | 18,073,290 |
-| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.851 | 25,690 |
-| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.848 | 108,200 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
-| 3044629 | Leukocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.848 | 1,250 |
-| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.847 | 27,380 |
-| 1091414 | Leukocyte esterase [Presence] in Urine | LOINC | TRUE |  | 0.846 | 0 |
-| 3003329 | Lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.845 | 50,660 |
-| 3034891 | Synovial lining cells/cells in Synovial fluid | LOINC | TRUE | % | 0.844 | 28,280 |
-| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.843 | 2,326,960 |
-| 3030467 | Casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.840 | 211,150 |
-| 3044864 | Leukocytes [Presence] in Semen | LOINC | TRUE |  | 0.837 | 2,760 |
-| 40761995 | Spermatozoa Progressive [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.836 | 0 |
-| 3019038 | Triglyceride [Moles/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mmol/L | 0.834 | 0 |
-| 21495041 | Spermatozoa Nonprogressive [#] in Semen by Microscopy | LOINC | TRUE | 10*6 | 0.828 | 1,000 |
-| 3003624 | Lipids [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.824 | 282,740 |
-| 40771460 | Spermatozoa Progressive/Spermatozoa in Semen --post concentration | LOINC | TRUE | % | 0.824 | 0 |
-| 36304468 | Casts [Presence] in Urine | LOINC | TRUE |  | 0.824 | 11,270 |
-| 3048281 | Spermatozoa Immature/Spermatozoa in Semen | LOINC | TRUE | % | 0.822 | 0 |
-| 3031160 | Spermatozoa Immotile [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.821 | 0 |
-| 3018291 | Platelet Ab [Presence] in Serum | LOINC | TRUE |  | 0.819 | 12,370 |
-| 4212065 | Erythrocyte sedimentation rate measurement | SNOMED | TRUE |  | 0.816 | 9,435,020 |
-| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 0 |
-| 3016103 | Fatty acids [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.815 | 3,620 |
-| 3039495 | Lysozyme Ab [Presence] in Serum | LOINC | TRUE |  | 0.812 | 0 |
-| 3025123 | LW Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.811 | 0 |
-| 3042733 | HLA Ab [Presence] in Serum | LOINC | TRUE |  | 0.810 | 12,760 |
-| 40760558 | Spermatozoa Immotile/Spermatozoa in Semen --post concentration | LOINC | TRUE | % | 0.809 | 0 |
-| 3039759 | Lactoferrin Ab [Presence] in Serum | LOINC | TRUE |  | 0.809 | 0 |
-| 434481 | Erythrocyte sedimentation rate - finding | SNOMED | TRUE |  | 0.808 | 0 |
-| 1092199 | Hyaline casts [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.808 | 0 |
-| 3025839 | Triglyceride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.805 | 3,225,460 |
-| 3015183 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells | LOINC | TRUE | mm/h | 0.804 | 20,843,310 |
-| 3029054 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --5th specimen fasting | LOINC | TRUE | mmol/L | 0.804 | 0 |
-| 3048139 | Spermatozoa Progressive Grade 3/Spermatozoa in Semen | LOINC | TRUE | % | 0.803 | 0 |
-| 3032218 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --3rd specimen fasting | LOINC | TRUE | mmol/L | 0.802 | 0 |
-| 1092319 | Casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.801 | 0 |
-| 3049954 | Spermatozoa Nonviable/Spermatozoa in Semen | LOINC | TRUE | % | 0.801 | 0 |
-| 3017840 | Spermatozoa Motile/Spermatozoa in Semen | LOINC | TRUE | % | 0.801 | 34,470 |
-| 40765159 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --10th specimen fasting | LOINC | TRUE | mmol/L | 0.801 | 0 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
-| 3049266 | Spermatozoa Progressive Grade 1/Spermatozoa in Semen | LOINC | TRUE | % | 0.799 | 0 |
-| 3019900 | Cholesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.798 | 3,139,390 |
-| 3052143 | Spermatozoa Progressive Grade 2/Spermatozoa in Semen | LOINC | TRUE | % | 0.798 | 0 |
-| 3020811 | Streptococcus sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.793 | 2,240 |
-| 3011358 | Neutrophil Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.792 | 0 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
-| 21493539 | Spermatozoa Progressive Grade 1+2/Spermatozoa in Semen | LOINC | TRUE | % | 0.792 | 0 |
-| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
-| 3042209 | Waxy casts [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.791 | 560,830 |
-| 3039547 | Neutrophil Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.790 | 0 |
-| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.790 | 871,840 |
-| 3016080 | Myeloperoxidase Ab [Presence] in Serum | LOINC | TRUE |  | 0.789 | 10,370 |
-| 3966664 | Spermatozoa Immotile/Spermatozoa in Semen --post vasectomy | LOINC | TRUE | % | 0.787 | 0 |
-| 1988761 | Leukocytes [Presence] in Body fluid by Automated | LOINC | TRUE |  | 0.782 | 0 |
-| 1259874 | Spermatozoa Immotile/Spermatozoa in Urine --post ejaculation | LOINC | TRUE | % | 0.782 | 0 |
-| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
-| 3002285 | Spermatozoa Slow/Spermatozoa in Semen | LOINC | TRUE | % | 0.781 | 6,890 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 1259644 | Spermatozoa Nonprogressive/Spermatozoa in Urine --post ejaculation | LOINC | TRUE | % | 0.774 | 0 |
-| 21491346 | Pathologic casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.773 | 0 |
-| 4016246 | Erythrocyte sedimentation rate, automated | SNOMED | TRUE |  | 0.771 | 24,936,950 |
-| 647541 | Leptocytes [Presence] in Blood | LOINC | FALSE |  | 0.770 | 0 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
-| 3041694 | Casts type not specified [#/volume] in Urine by Computer assisted method | LOINC | TRUE | 10*6/L | 0.764 | 0 |
-| 3040799 | Casts [Presence] in Urine by Automated | LOINC | TRUE |  | 0.764 | 31,820 |
-| 3001828 | Leukocytes [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.764 | 0 |
-| 40761537 | Casts [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.759 | 633,130 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
-| 4015181 | Erythrocyte sedimentation rate, non-automated | SNOMED | TRUE |  | 0.751 | 15,837,600 |
-| 647741 | Leukocytes [Presence] in Tissue by Light microscopy | LOINC | FALSE |  | 0.748 | 0 |
-| 646190 | Leukocytes [Presence] in Aspirate by Light microscopy | LOINC | FALSE |  | 0.748 | 0 |
-| 3013707 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells by Westergren method | LOINC | TRUE | mm/h | 0.746 | 9,827,300 |
-| 4013851 | Erythrocyte sedimentation rate within reference range | SNOMED | TRUE |  | 0.744 | 0 |
-| 21494138 | Phytanate and pristanate panel - Serum or Plasma | LOINC | TRUE |  | 0.738 | 0 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 4013526 | Erythrocyte sedimentation rate above reference range | SNOMED | TRUE |  | 0.722 | 2,573,400 |
-| 3019251 | Erythrocyte sedimentation rate [Relative Velocity] in Red Blood Cells by Zetafuge | LOINC | TRUE |  | 0.717 | 1,150 |
-| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.693 | 280,827,340 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
-| 3013727 | Leukocytes other/Leukocytes in Blood | LOINC | TRUE | % | 0.682 | 75,710 |
-| 3023547 | Leukocytes other/Leukocytes in Body fluid | LOINC | TRUE | % | 0.671 | 56,710 |
+| 3033942 | Copper [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 1.000 | 0 |
+| 3001186 | Copper [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 10,320 |
+| 3048863 | Creatine kinase.MB/Creatine kinase.total [Ratio] in Serum or Plasma | LOINC | TRUE | % | 1.000 | 91,670 |
+| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 2,932,900 |
+| 3042847 | Granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 1.000 | 4,810 |
+| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 1,185,480 |
+| 40763480 | Human metapneumovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 7,830 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3966146 | Soluble urokinase plasminogen activator receptor [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 0 |
+| 36303326 | Yeast [Presence] in Urine | LOINC | TRUE |  | 1.000 | 0 |
+| 3001496 | Yeast [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 1.000 | 15,520 |
+| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.983 | 0 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.964 | 48,290 |
+| 3026738 | Copper [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.963 | 0 |
+| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.963 | 88,370 |
+| 3965350 | Soluble urokinase plasminogen activator receptor [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.962 | 0 |
+| 36660011 | Hepatitis B virus surface Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.952 | 0 |
+| 3052347 | Giardia lamblia+Cryptosporidium sp Ag [Presence] in Stool | LOINC | TRUE |  | 0.950 | 0 |
+| 1091434 | Yeast [Presence] in Urine sediment | LOINC | TRUE |  | 0.943 | 0 |
+| 36660732 | Hepatitis B virus DNA panel - Serum or Plasma | LOINC | TRUE |  | 0.941 | 0 |
+| 36660589 | Hepatitis B virus core Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.941 | 0 |
+| 36660717 | Hepatitis B virus surface Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.939 | 0 |
+| 36303746 | Microscopic observation [Identifier] in Bone marrow by Giemsa stain | LOINC | TRUE |  | 0.936 | 0 |
+| 3006044 | Creatine kinase.total/Creatine kinase.MB [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.934 | 268,020 |
+| 43054914 | Glucose tolerance 2 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.934 | 0 |
+| 3039848 | Human metapneumovirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.934 | 5,330 |
+| 3027126 | Copper [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.932 | 302,810 |
+| 3030737 | Glucose tolerance 5 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.928 | 0 |
+| 3009648 | Yeast [Presence] in Cervix by Wet preparation | LOINC | TRUE |  | 0.927 | 1,480 |
+| 3023851 | Copper [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.924 | 15,780 |
+| 40758442 | Yeast [Presence] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.924 | 7,100 |
+| 3040167 | Schistocytes/1000 erythrocytes in Blood by Light microscopy | LOINC | TRUE | % | 0.924 | 0 |
+| 3051042 | Giardia lamblia+Cryptosporidium parvum Ag [Presence] in Stool | LOINC | TRUE |  | 0.923 | 0 |
+| 3030997 | Glucose tolerance 3 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.923 | 0 |
+| 3014837 | Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain | LOINC | TRUE |  | 0.923 | 46,710 |
+| 3016311 | Creatine kinase.MB/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.921 | 829,190 |
+| 36660489 | Hepatitis B virus core IgM panel - Serum or Plasma | LOINC | TRUE |  | 0.921 | 0 |
+| 3006433 | Cryptosporidium sp Ag [Presence] in Stool | LOINC | TRUE |  | 0.918 | 75,450 |
+| 3029335 | Glucose tolerance 4 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.918 | 0 |
+| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.916 | 19,828,660 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.913 | 0 |
+| 3047178 | Yeast [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.912 | 93,320 |
+| 44786798 | Granulocytes/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.912 | 0 |
+| 44786800 | Granulocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.909 | 186,000 |
+| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.909 | 0 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
+| 3018562 | Neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.909 | 68,730 |
+| 37021263 | Human metapneumovirus Ag [Presence] in Upper respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.908 | 0 |
+| 3029596 | Glucose tolerance 6 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.908 | 0 |
+| 3019250 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.907 | 358,790 |
+| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.907 | 27,380 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
+| 3004849 | Copper [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.906 | 3,370 |
+| 3034531 | Granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.905 | 26,001,190 |
+| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.903 | 0 |
+| 3025093 | Yeast [Presence] in Genital specimen by Wet preparation | LOINC | TRUE |  | 0.903 | 24,710 |
+| 1002388 | Glucose tolerance and insulin sensitivity 2 hour panel - Serum or Plasma | LOINC | TRUE |  | 0.902 | 0 |
+| 3051730 | Giardia lamblia+Cryptosporidium sp Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.901 | 4,190 |
+| 3020030 | Yeast [Presence] in Urethra by Wet preparation | LOINC | TRUE |  | 0.901 | 0 |
+| 21493421 | Microscopic observation [Identifier] in Bone marrow by Toluidine blue O stain | LOINC | TRUE |  | 0.901 | 0 |
+| 3001019 | Free T4 and TSH panel - Serum or Plasma | LOINC | TRUE |  | 0.899 | 926,070 |
+| 3038784 | Granulocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.899 | 5,830 |
+| 37021514 | Human metapneumovirus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.898 | 0 |
+| 3030862 | Granulocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.898 | 0 |
+| 3031154 | Granulocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.897 | 40,790 |
+| 36304954 | Microscopic observation [Identifier] in Bone marrow by Gram stain | LOINC | TRUE |  | 0.896 | 0 |
+| 3044640 | Blood type and Crossmatch panel - Blood | LOINC | TRUE |  | 0.896 | 318,400 |
+| 36031874 | Copper free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 36660125 | Hepatitis B virus surface Ag and Hepatitis B virus e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
+| 3030872 | Granulocytes [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.893 | 2,800 |
+| 3030282 | Creatine kinase.total/Creatine kinase.MB [Enzymatic activity ratio] in Blood | LOINC | TRUE | 1 | 0.893 | 0 |
+| 3034456 | Yeast [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.892 | 14,660 |
+| 43055192 | Yeast [Presence] in Urine by Automated | LOINC | TRUE |  | 0.892 | 16,020 |
+| 40771531 | Immature granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.890 | 1,560 |
+| 21492888 | Glucose tolerance 2 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.890 | 0 |
+| 3000919 | Neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.890 | 79,580 |
+| 3051274 | Microscopic observation [Identifier] in Bone marrow by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.888 | 0 |
+| 3053225 | Giardia lamblia+Cryptosporidium sp Ag [Presence] in Stool by Immunofluorescence | LOINC | TRUE |  | 0.888 | 5,600 |
+| 3051339 | Copper [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.887 | 0 |
+| 3030753 | Glucose tolerance 3 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.886 | 7,100 |
+| 647359 | Yeast [Presence] in Vaginal fluid by Gram stain | LOINC | FALSE |  | 0.886 | 0 |
+| 40771542 | Immature granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 0 |
+| 3011668 | Microscopic observation [Identifier] in Bone marrow by Myeloperoxidase stain | LOINC | TRUE |  | 0.885 | 2,850 |
+| 36303378 | Microscopic observation [Identifier] in Bone marrow by Acid fast stain | LOINC | TRUE |  | 0.884 | 0 |
+| 3034171 | Yeast [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.884 | 2,560,900 |
+| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.883 | 20,710 |
+| 3045177 | Copper [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.882 | 0 |
+| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
+| 36659896 | Hepatitis C virus Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.881 | 0 |
+| 21493422 | Microscopic observation [Identifier] in Bone marrow by Oil red O stain | LOINC | TRUE |  | 0.880 | 0 |
+| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.880 | 0 |
+| 3032768 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE |  | 0.879 | 0 |
+| 3014008 | Giardia sp Ag [Presence] in Stool | LOINC | TRUE |  | 0.879 | 64,840 |
+| 37169314 | Copper molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.879 | 0 |
+| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 278,180,760 |
+| 3019580 | Neutrophils/Leukocytes in Cerebral spinal fluid by Microscopy | LOINC | TRUE | % | 0.877 | 0 |
+| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
+| 36305650 | Human metapneumovirus Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.877 | 0 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 44786799 | Granulocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.875 | 2,320 |
+| 3025909 | Creatine kinase.MB/Creatine kinase.total in Serum or Plasma by calculation | LOINC | TRUE | % | 0.875 | 2,001,260 |
+| 3042194 | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.875 | 330,480 |
+| 46236980 | Schistocytes/cells in Cord blood | LOINC | TRUE | % | 0.875 | 0 |
+| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.874 | 102,610 |
+| 3035848 | Granulocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.873 | 53,320 |
+| 3051390 | Giardia lamblia+Cryptosporidium parvum Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.873 | 0 |
+| 3030783 | Glucose tolerance gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
+| 3017900 | Segmented neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.872 | 6,520 |
+| 40770421 | Human metapneumovirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.872 | 0 |
+| 3031142 | Granulocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.870 | 6,450 |
+| 3046989 | Yeast [#/area] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.870 | 0 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 3005785 | Creatine kinase.MB [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.869 | 8,158,990 |
+| 3000259 | Yeast [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.869 | 4,188,940 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3036468 | Granulocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.869 | 19,520 |
+| 36304718 | Metabolic panel.dialysis patient - Serum or Plasma | LOINC | TRUE |  | 0.868 | 0 |
+| 3023099 | Granulocytes/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.867 | 28,640 |
+| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.866 | 0 |
+| 3030345 | Segmented neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.866 | 0 |
+| 37208942 | Schistocytes per thousand erythrocytes count in blood by light microscopy | SNOMED | TRUE |  | 0.866 | 0 |
+| 3036523 | Granulocytes/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.865 | 0 |
+| 37020480 | Glucose post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.865 | 0 |
+| 3013242 | Cryptosporidium sp Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.865 | 52,660 |
+| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.863 | 8,120 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 1175464 | Levothyroxine absorption panel - Serum or Plasma | LOINC | TRUE |  | 0.862 | 0 |
+| 3015040 | Creatine kinase.BB/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.862 | 8,830 |
+| 3049481 | Giardia lamblia+Cryptosporidium parvum Ag [Presence] in Stool by Immunofluorescence | LOINC | TRUE |  | 0.862 | 0 |
+| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 282,512,310 |
+| 3004762 | Giardia lamblia Ag [Presence] in Stool | LOINC | TRUE |  | 0.861 | 75,500 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
+| 3009794 | Granulocytes [Presence] in Peritoneal fluid by Wright stain | LOINC | TRUE |  | 0.860 | 0 |
+| 42868525 | Granulocytes/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.859 | 0 |
+| 42868550 | Granulocytes/Leukocytes in Pleural fluid by Automated count | LOINC | TRUE | % | 0.859 | 0 |
+| 3026136 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation.2 stage | LOINC | TRUE | % | 0.859 | 1,060 |
+| 43055320 | Granulocytes/Leukocytes [Pure number fraction] in Peritoneal fluid by Manual count | LOINC | TRUE |  | 0.857 | 0 |
+| 21493420 | Microscopic observation [Identifier] in Bone marrow by Acetate esterase stain | LOINC | TRUE |  | 0.857 | 0 |
+| 647029 | Human metapneumovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.857 | 0 |
+| 3007458 | Neutrophils/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.857 | 37,930 |
+| 3007150 | Creatine kinase.MB/Creatine kinase.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.856 | 82,850 |
+| 40770422 | Human metapneumovirus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.856 | 0 |
+| 36305197 | Thyroglobulin and thyroperoxidase Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.856 | 0 |
+| 43055301 | Granulocytes/Leukocytes [Pure number fraction] in Pleural fluid by Manual count | LOINC | TRUE |  | 0.855 | 0 |
+| 1091752 | Human metapneumovirus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.855 | 0 |
+| 3048718 | Copper [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.854 | 0 |
+| 3029790 | Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.853 | 756,270 |
+| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.852 | 25,690 |
+| 3026842 | Granulocytes [Presence] in Cerebral spinal fluid by Wright stain | LOINC | TRUE |  | 0.852 | 0 |
+| 3017994 | Microscopic observation [Identifier] in Bone marrow by Butyrate esterase stain | LOINC | TRUE |  | 0.852 | 0 |
+| 37020905 | Hepatitis B virus core Ab and surface and little e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.852 | 0 |
+| 3008558 | Creatine kinase.MM/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.851 | 5,890 |
+| 3011547 | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.851 | 8,740 |
+| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.850 | 14,850 |
+| 3037553 | Citrate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.850 | 0 |
+| 3021311 | Cobalt [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.850 | 0 |
+| 3036347 | Cobalt [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 0.849 | 0 |
+| 40757364 | Metabolic panel.small animal - Serum or Plasma | LOINC | TRUE |  | 0.849 | 0 |
+| 3013877 | Granulocytes [Presence] in Pleural fluid by Wright stain | LOINC | TRUE |  | 0.849 | 0 |
+| 40758441 | Yeast.pseudohyphae [Presence] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.849 | 0 |
+| 37019734 | Chronic hepatitis differentiation between hepatitis B and C virus panel - Serum or Plasma | LOINC | TRUE |  | 0.849 | 0 |
+| 3052074 | Coagulation factor VIII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.849 | 2,770 |
+| 3022035 | Basic metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.847 | 4,632,130 |
+| 3026023 | Comprehensive metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.847 | 2,101,220 |
+| 40760890 | Thyroglobulin and Thyroglobulin Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.846 | 45,150 |
+| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.846 | 0 |
+| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.845 | 13,580 |
+| 1175900 | Thyroxine and Thyroxine.free panel - Serum or Plasma | LOINC | TRUE |  | 0.845 | 0 |
+| 3005757 | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.845 | 14,530 |
+| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
+| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
+| 3005389 | Copper [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.844 | 0 |
+| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.842 | 0 |
+| 3020830 | Yeast.budding [Presence] in Urine sediment | LOINC | TRUE |  | 0.841 | 1,482,050 |
+| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.841 | 3,280 |
+| 3047074 | Bacteria [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.841 | 14,770 |
+| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.840 | 375,926,800 |
+| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.840 | 0 |
+| 3038899 | Granulocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.840 | 0 |
+| 42869455 | Granulocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.839 | 1,400 |
+| 1176352 | Trichomonas vaginalis [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.839 | 0 |
+| 36031387 | Copper free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.839 | 2,360 |
+| 3024402 | Coagulation factor VII+Acarboxy Ag activity actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.839 | 0 |
+| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.838 | 519,720 |
+| 648684 | Copper [Measurement] in Urine | LOINC | FALSE |  | 0.837 | 0 |
+| 1469950 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Bovine factor X substrate + Chromogenic | LOINC | TRUE | % | 0.837 | 0 |
+| 3661627 | Serum metabolic panel | SNOMED | TRUE |  | 0.837 | 0 |
+| 3041885 | Yeast [Presence] in Stool | LOINC | TRUE |  | 0.836 | 0 |
+| 3040168 | Immature granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.836 | 22,683,030 |
+| 40757363 | Metabolic panel.large animal - Serum or Plasma | LOINC | TRUE |  | 0.835 | 0 |
+| 3032363 | Basophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.834 | 65,470 |
+| 3006109 | Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.833 | 44,230 |
+| 3036035 | von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.832 | 49,160 |
+| 3020829 | Basophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.831 | 88,090 |
+| 3052662 | Ceruloplasmin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.830 | 0 |
+| 37173957 | Granulocytes percent in blood | SNOMED | TRUE |  | 0.830 | 0 |
+| 3002348 | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.830 | 6,310 |
+| 1091859 | Yeast [Presence] in Urine by Computer assisted method | LOINC | TRUE |  | 0.829 | 0 |
+| 37208986 | Schistocyte count in blood by light microscopy | SNOMED | TRUE |  | 0.829 | 0 |
+| 3006343 | Basic metabolic 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.829 | 20,170 |
+| 3007452 | Citrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.829 | 0 |
+| 3008956 | Granulocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.828 | 0 |
+| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.827 | 474,580 |
+| 1176136 | Gardnerella vaginalis [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.826 | 0 |
+| 3966389 | Mitochondrial metabolites panel - Serum or Plasma | LOINC | TRUE |  | 0.826 | 0 |
+| 3045783 | Sodium and Potassium panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.826 | 0 |
+| 3041899 | Schistocytes [Presence] in Blood by Automated count | LOINC | TRUE |  | 0.824 | 194,330 |
+| 46235442 | Granulocytes [#] in Peritoneal fluid by Manual count | LOINC | TRUE | 1 | 0.823 | 0 |
+| 40770918 | von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.823 | 6,870 |
+| 37174018 | von Willebrand factor arbitrary concentration in plasma | SNOMED | TRUE |  | 0.823 | 0 |
+| 37394397 | von Willebrand factor level | SNOMED | TRUE |  | 0.822 | 1,660 |
+| 3050479 | Immature granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.821 | 33,833,080 |
+| 3042263 | Yeast identified in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.821 | 0 |
+| 3003683 | Granulocytes/Leukocytes in Urine | LOINC | TRUE | % | 0.821 | 0 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.820 | 0 |
+| 3039936 | Copper/Creatinine [Molar ratio] in 24 hour Urine | LOINC | TRUE | /10*6 | 0.820 | 0 |
+| 46234782 | Granulocytes [#] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 1 | 0.820 | 0 |
+| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.818 | 0 |
+| 3006425 | Neisseria gonorrhoeae [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.818 | 0 |
+| 37208985 | Schistocyte count in blood by automated count | SNOMED | TRUE |  | 0.818 | 0 |
+| 1091726 | Schistocytes [Presence] in Blood | LOINC | TRUE |  | 0.817 | 0 |
+| 3044343 | Cobalt [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.816 | 0 |
+| 3004916 | Granulocytes/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.816 | 0 |
+| 3025200 | Comprehensive metabolic 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 159,590 |
+| 3028208 | Granulocytes/Leukocytes in Vaginal fluid | LOINC | TRUE | % | 0.814 | 0 |
+| 46235443 | Granulocytes [#] in Pleural fluid by Manual count | LOINC | TRUE | 1 | 0.814 | 0 |
+| 21492987 | Influenza virus A and B Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.814 | 1,550 |
+| 44816700 | von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay --immediately after 1:1 addition of normal plasma | LOINC | TRUE | % | 0.812 | 0 |
+| 3030571 | Basophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.812 | 57,750 |
+| 37172209 | Factor Vlll/vWF (von Willebrand factor) ratio in plasma | SNOMED | TRUE |  | 0.812 | 0 |
+| 44816701 | von Willebrand factor (vWf).activity actual/normal in Control Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.810 | 0 |
+| 3020321 | Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.808 | 216,800 |
+| 3002754 | Copper [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | ug/L | 0.808 | 1,420 |
+| 40758528 | Diabetes tracking panel | LOINC | TRUE |  | 0.808 | 6,700 |
+| 3033741 | Yeast.hyphae [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.807 | 19,140 |
+| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.806 | 0 |
+| 4296480 | Copper measurement, urine | SNOMED | TRUE |  | 0.806 | 0 |
+| 3028506 | Copper [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.805 | 10,190 |
+| 37173020 | von Willebrand factor antigen arbitrary concentration in plasma | SNOMED | TRUE |  | 0.805 | 0 |
+| 3033104 | Yeast.pseudohyphae [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.803 | 3,770 |
+| 3019880 | Schistocytes [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.802 | 1,911,260 |
+| 3041432 | Yeast [Presence] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.800 | 0 |
+| 21494382 | Copper intake 24 hour Measured | LOINC | TRUE |  | 0.798 | 0 |
+| 646531 | Influenza virus A and Influenza virus B and SARS coronavirus 2 and Respiratory syncytial virus Ag panel - Nose by Rapid immunoassay | LOINC | FALSE |  | 0.795 | 0 |
+| 3051014 | Leukocytes [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.795 | 1,429,420 |
+| 44816685 | Influenza virus B Victoria and Yamagata lineage RNA panel - Specimen | LOINC | TRUE |  | 0.795 | 0 |
+| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.793 | 0 |
+| 44806757 | Blood grouping and crossmatch | SNOMED | TRUE |  | 0.793 | 0 |
+| 37392231 | von Willebrand factor activity | SNOMED | TRUE |  | 0.793 | 0 |
+| 36304096 | Influenza virus types A and B panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.792 | 0 |
+| 3003823 | Parathyrin.intact and Calcium panel - Serum or Plasma | LOINC | TRUE |  | 0.792 | 23,980 |
+| 37174131 | von Willebrand factor collagen binding activity arbitrary concentration in plasma | SNOMED | TRUE |  | 0.792 | 0 |
+| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.792 | 3,940 |
+| 37020181 | Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.790 | 0 |
+| 3035583 | Leukocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.788 | 76,162,200 |
+| 4064918 | Diabetes mellitus screening | SNOMED | TRUE |  | 0.787 | 5,901,020 |
+| 3027995 | Electrolytes 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.786 | 23,910 |
+| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.786 | 0 |
+| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.785 | 0 |
+| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.784 | 0 |
+| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.781 | 0 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.780 | 0 |
+| 4220804 | Citrate measurement | SNOMED | TRUE |  | 0.779 | 521,080 |
+| 1002448 | ABO and Rh group panel - Blood from Blood product unit | LOINC | TRUE |  | 0.778 | 0 |
+| 3043507 | Leukocytes [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.777 | 29,270 |
+| 1091831 | Leukocytes [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.777 | 0 |
+| 3040554 | Leukocytes [#/area] in Urethra by Wet preparation | LOINC | TRUE | /[HPF] | 0.775 | 0 |
+| 1001606 | ABO and Rh group post transfusion reaction panel - Blood | LOINC | TRUE |  | 0.773 | 0 |
+| 3041230 | Basic metabolic panel - Blood | LOINC | TRUE |  | 0.772 | 938,260 |
+| 3041765 | Neutrophils [Presence] in Urine by Light microscopy | LOINC | TRUE |  | 0.770 | 2,250 |
+| 3031108 | Parainfluenza virus Ag panel - Specimen by Immunofluorescence | LOINC | TRUE |  | 0.769 | 0 |
+| 43054946 | Parathyrin.intact intraoperative panel - Serum or Plasma | LOINC | TRUE |  | 0.764 | 13,940 |
+| 40757376 | Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.761 | 0 |
+| 3001684 | Respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.760 | 15,420 |
+| 1001763 | ABO and Rh group panel - Cord blood | LOINC | TRUE |  | 0.760 | 0 |
+| 3039047 | Heavy metals panel - Serum or Plasma | LOINC | TRUE |  | 0.758 | 0 |
+| 40763620 | Respiratory pathogens DNA and RNA 12b panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.758 | 3,990 |
+| 3029826 | Respiratory pathogens DNA and RNA 12a panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.757 | 40,080 |
+| 646557 | Potassium [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.756 | 0 |
+| 648794 | Citrate [Measurement] in Urine | LOINC | FALSE |  | 0.756 | 0 |
+| 44787051 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA panel - Specimen | LOINC | TRUE |  | 0.755 | 0 |
+| 46235394 | Respiratory pathogens RNA 8 panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.754 | 0 |
+| 3002514 | Citrate [Presence] in Urine | LOINC | TRUE |  | 0.754 | 0 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.752 | 1,655,540 |
+| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.746 | 0 |
+| 3000288 | Sodium/Potassium [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.746 | 0 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.745 | 0 |
+| 3033554 | Citrate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.744 | 5,680 |
+| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.741 | 655,680 |
+| 1002100 | ABO and Rh group post hematopoietic stem cell transplant panel - Blood | LOINC | TRUE |  | 0.738 | 0 |
+| 44816654 | Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum | LOINC | TRUE | ng/L | 0.738 | 0 |
+| 1002387 | ABO and Rh group during infancy panel - Blood | LOINC | TRUE |  | 0.732 | 0 |
+| 4242700 | Pulmonary ventilation perfusion study | SNOMED | TRUE |  | 0.732 | 23,980 |
+| 3015029 | Plasminogen activator urokinase type [Units/volume] in Urine | LOINC | TRUE | 10*3.[arb'U]/L | 0.732 | 0 |
+| 3036931 | Citrate [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.730 | 24,320 |
+| 3015002 | Electrolytes 3 panel - Urine | LOINC | TRUE |  | 0.729 | 237,680 |
+| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.729 | 5,934,010 |
+| 3013885 | Electrolytes 3 panel - Body fluid | LOINC | TRUE |  | 0.729 | 0 |
+| 3015620 | Creatine kinase panel - Serum or Plasma | LOINC | TRUE |  | 0.727 | 136,230 |
+| 3032166 | Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.726 | 0 |
+| 1091078 | Diabetes mellitus type 1 autoimmune panel - Serum or Plasma | LOINC | TRUE |  | 0.725 | 0 |
+| 3000644 | Citrate [Mass/volume] in Semen | LOINC | TRUE | mg/L | 0.725 | 0 |
+| 40760455 | Citrate [Mass/volume] in 12 hour Urine | LOINC | TRUE | mg/L | 0.723 | 0 |
+| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.723 | 0 |
+| 40760456 | Citrate [Mass/volume] in 2 hour Urine | LOINC | TRUE | mg/L | 0.723 | 0 |
+| 3009101 | Plasminogen activator urokinase type [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.720 | 0 |
+| 4313711 | Ventilation-perfusion ratio | SNOMED | TRUE |  | 0.719 | 0 |
+| 4238806 | Distribution of ventilation:perfusion | SNOMED | TRUE |  | 0.715 | 0 |
+| 3044649 | Blood type and Indirect antibody screen panel - Blood | LOINC | TRUE |  | 0.713 | 591,100 |
+| 3039114 | Acanthocytes/1000 erythrocytes in Blood by Light microscopy | LOINC | TRUE | % | 0.711 | 4,310 |
+| 1616827 | Angiopoietin receptor 2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.707 | 0 |
+| 46235736 | Interleukin 2 Receptor Soluble [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.707 | 9,460 |
+| 46235449 | Electrolytes 3 panel - 24 hour Urine | LOINC | TRUE |  | 0.704 | 0 |
+| 3661905 | Comprehensive metabolic panel | SNOMED | TRUE |  | 0.703 | 204,470,460 |
+| 1259914 | Soluble triggering receptor expressed on myeloid cells-1 [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.699 | 0 |
+| 36031680 | Human epididymis protein 4 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.698 | 0 |
+| 46235360 | Tumor necrosis factor receptor superfamily member 1A [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.695 | 17,690 |
+| 21490869 | Ventilation-perfusion index Respiratory system | LOINC | TRUE |  | 0.692 | 0 |
+| 44791512 | Ventilation perfusion quotient scan | SNOMED | TRUE |  | 0.676 | 0 |
+| 3029340 | Insulin XXX challenge panel - Serum | LOINC | TRUE |  | 0.659 | 0 |
+| 4284253 | Pulmonary ventilation-perfusion study by radioactive nitrogen | SNOMED | TRUE |  | 0.655 | 0 |
+| 44816766 | Metabolic disorder therapy monitoring panel - DBS | LOINC | TRUE |  | 0.652 | 0 |
+| 4208186 | Adequacy of ventilation and alveolar gas exchange | SNOMED | TRUE |  | 0.652 | 0 |
+| 4328895 | Pulmonary ventilation-perfusion study by radioactive oxygen | SNOMED | TRUE |  | 0.651 | 0 |
+| 4198220 | Pulmonary ventilation-perfusion study by radioactive carbon | SNOMED | TRUE |  | 0.643 | 0 |
+| 4037130 | Lipid panel | SNOMED | TRUE |  | 0.631 | 84,851,320 |
+| 4101715 | General health panel | SNOMED | TRUE |  | 0.629 | 61,285,320 |
+| 3031203 | Blood pressure panel | LOINC | TRUE |  | 0.627 | 0 |
+| 2212155 | Insulin-induced C-peptide suppression panel This panel must include the following: Insulin (83525) C-peptide (84681 x 5) Glucose (82947 x 5) | CPT4 | TRUE |  | 0.625 | 1,800 |
+| 4229711 | Pulmonary tissue perfusion status | SNOMED | TRUE |  | 0.617 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1861 | -liik.im | % | % | 4159 | 1283 | 100% | name+unit+values | 0.05 | [2, 7, 18, 29, 38, 46, 54, 62, 74] |  | N[2232] |  |  |  |  |  | Spermatozoa.immotile/Spermatozoa in Semen |
-| 1862 | -liik.np | % | % | 4158 | 1282 | 100% | name+unit+values | 0 | [1, 2, 4, 5, 6, 8, 9, 12, 15] |  | N[2231] |  |  |  |  |  | Spermatozoa.non-progressive/Spermatozoa in Semen |
-| 1863 | -liik.pr | % | % | 4165 | 1283 | 98% | name+unit+values | 0 | [16, 27, 36, 44, 53, 62, 74, 88, 96] | AM[32,] MM[32,] | N[1793];A[360];L[605] |  |  |  |  |  | Spermatozoa.progressive/Spermatozoa in Semen |
-| 1864 | b-la | mm/h | mm/h | 1479880 | 333692 | 98% | name+unit+values | 0.01 | [2, 4, 5, 7, 9, 12, 17, 25, 38] | AF[0,30] AM[0,20] MF[1,15] MM[1,15] | N[323495];A[205793];AA[63];H[83286];HH[7] |  | B -Lasko |  | Blood |  | Erythrocyte sedimentation rate |
-| 1865 | b-la |  |  | 24062 | 17356 | 2% | name | 100 |  | AF[0,25] AM[1,16] MF[0,20] MM[1,15] | N[1296];A[1640];L[56];H[83] | ABOVE <1%, BELOW 3% | B -Lasko |  | Blood |  | Erythrocyte sedimentation rate |
-| 1866 | b-lasko | mm/h | mm/h | 26117 | 14381 | 93% | name+unit+values | 0 | [2, 5, 5, 8, 10, 14, 20, 27, 41] | AF[0,30] AM[0,25] | N[6449];A[3037];H[1760] |  |  |  | Blood |  | Erythrocyte sedimentation rate |
-| 1867 | b-lasko |  |  | 2076 | 1636 | 7% | name | 100 |  | AF[0,30] AM[0,20] | N[19];A[19] | ABOVE <1%, BELOW <1% |  |  | Blood |  | Erythrocyte sedimentation rate |
-| 1868 | b-leuc | e9/l | e9/l | 4051 | 1240 | 100% | name+unit+values | 0 | [4.6, 5.3, 5.9, 6.4, 7, 7.6, 8.3, 9.3, 11.2] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] | A[1248];H[101] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 1869 | b-leuc-v |  |  | 1002 | 614 | 100% | name+values | 0.5 | [4.4, 5.6, 6.5, 7.3, 8.4, 9.2, 10.5, 12, 14.6] |  | A[524] |  |  |  | Blood | Free or unconjugated | Leukocytes [#/volume] in Blood |
-| 1870 | b-leuk-pt | e9/l | e9/l | 678 | 563 | 71% | name+unit+values | 0 | [4.8, 5.4, 6.2, 6.9, 7.5, 8.2, 9.2, 10.4, 11.9] | AF[3.4,8.2] AM[3.4,8.2] | N[319];A[280] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 1871 | b-leukp | e9/l | e9/l | 7467 | 4618 | 99% | name+unit+values | 0 | [4.7, 5.5, 6, 6.6, 7.2, 7.8, 8.5, 9.5, 11.1] | AF[3.3,8.2] AM[3.3,8.2] MF[3.3,8.2] MM[3.3,8.2] | N[893];L[99];H[2476] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 1872 | b-leukvt | e9/l | e9/l | 600 | 428 | 100% | name+unit+values | 0 | [4.6, 5.6, 6.4, 7.1, 7.9, 8.6, 9.4, 10.5, 12.7] | AF[3.4,8.2] AM[3.4,8.2] | N[351];L[29];H[220] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 1873 | b-liuskat | e9/l | e9/l | 28127 | 8520 | 99% | name+unit+values | 0 | [1.93, 2.47, 2.91, 3.34, 3.79, 4.31, 4.97, 5.87, 7.59] | AF[1.6,6.2] AM[1.6,6.2] MF[1.6,6.2] MM[1.6,6.2] | A[6390] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 1874 | fp-lipider |  |  | 1068 | 760 | 100% | name | 100 |  |  | N[1068] |  |  |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
-| 1875 | fp-lipidi |  |  | 1818 | 941 | 100% | name | 100 |  |  |  |  |  |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
-| 1876 | fp-lipidit |  |  | 364650 | 127247 | 100% | name | 100 |  |  | N[65522] |  | fP-Lipidit |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
-| 1877 | fp-lipidit(pi) |  |  | 1068 | 628 | 100% | name | 100 |  |  | N[1068] |  |  |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
-| 1878 | fs-lipidit | mmol/l | mmol/l | 512 | 127 | 0% | name+unit+values | 0 | [0.94, 1.23, 1.5, 1.79, 2.44, 3.4, 4, 5, 5.6] | AF[0,5] | N[8];A[20];L[12];H[162] |  | fS-Lipidit |  | Fasting serum |  | Lipids [Moles/volume] in Serum or Plasma --fasting |
-| 1879 | fs-lipidit |  |  | 147640 | 72060 | 99% | name | 99.95 |  |  | N[28807];A[70] | POS <1% | fS-Lipidit |  | Fasting serum |  | Lipid panel - Serum or Plasma --fasting |
-| 1880 | l-liusk | % | % | 2756 | 855 | 95% | name+unit+values | 0 | [13, 27, 36, 44, 50, 56, 62, 69, 77] | AF[40,75] AM[40,75] | A[1272] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 1881 | l-liuska | % | % | 4519 | 1275 | 98% | name+unit+values | 0 | [10, 22.5, 35, 44, 51, 58, 64, 71, 79] | AF[40,75] AM[40,75] | N[63];A[2126] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 1882 | l-liuskat | % | % | 31510 | 8828 | 99% | name+unit+values | 0 | [40, 47, 52, 55, 59, 62, 66, 71, 78] | AF[37,75] AM[37,75] MF[37,75] MM[37,75] | A[5983] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 1883 | laushetr |  |  | 866 | 734 | 100% | name | 100 |  |  | N[50] |  |  |  |  |  |  |
-| 1884 | li-l/liusk |  |  | 1177 | 936 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Neutrophils/100 leukocytes in Cerebral spinal fluid |
-| 1885 | lieriöt | e6/l | e6/l | 32470 | 15827 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.28, 0.42, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[12895];A[1004];H[1826] |  |  |  |  |  | Casts [#/volume] in Urine |
-| 1886 | lieriöt |  |  | 1087 | 982 | 3% | name | 100 |  |  | N[516] | BELOW 45% |  |  |  |  | Casts [#/volume] in Urine |
-| 1887 | lipidit |  |  | 12272 | 8353 | 99% | name | 100 |  |  | N[1068] |  |  | Lipidit |  |  | Lipid panel - Serum or Plasma |
-| 1888 | lisäpyyntö |  |  | 1898 | 1615 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1889 | lisävast |  |  | 15264 | 11276 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1890 | lisävast2 |  |  | 542 | 517 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1891 | p-lipidit |  |  | 77378 | 33956 | 100% | name | 100 |  |  | N[6370] |  | P -Lipidit |  | Plasma |  | Lipid panel - Serum or Plasma |
-| 1892 | pt-lausklf |  |  | 697 | 617 | 100% | name | 100 |  |  | N[42] |  |  |  | Patient |  |  |
-| 1893 | pt-lisäla2 |  |  | 1136 | 1062 | 100% | name | 100 |  |  | N[194];A[37];AA[719] |  |  |  | Patient |  |  |
-| 1894 | pt-lisälau |  |  | 13570 | 10648 | 100% | name | 100 |  |  | N[2565];A[245];AA[5071] |  |  |  | Patient |  |  |
-| 1895 | pt-lisäsyt |  |  | 2729 | 2228 | 100% | name | 100 |  |  | N[105];AA[30] |  |  |  | Patient |  |  |
-| 1896 | s-leu-eo |  |  | 8411 | 1691 | 100% | name | 100 |  |  | N[2035] |  |  |  | Serum |  | Leukocytes [Presence] in Serum |
-| 1897 | s-leu-es |  |  | 1575 | 733 | 100% | name | 100 |  |  | N[460] |  |  |  | Serum |  | Leukocytes in Serum |
-| 1898 | s-leuk-abo |  |  | 836 | 165 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Leukocyte Ab [Presence] in Serum |
-| 1899 | s-leukab |  |  | 671 | 122 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Leukocyte Ab [Presence] in Serum |
-| 1900 | s-lipidit |  |  | 8341 | 6704 | 100% | name | 100 |  |  | N[2232] |  | S -Lipidit |  | Serum |  | Lipid panel - Serum or Plasma |
-| 1901 | sy-l/liusk | % | % | 683 | 518 | 65% | name+unit+values | 0 | [10, 23, 45, 62, 74, 81, 87, 91, 95] |  | A[59] |  |  |  | Synovial fluid |  | Neutrophils/100 leukocytes in Synovial fluid |
-| 1902 | sy-leukmuu | % | % | 986 | 762 | 87% | name+unit+values | 0 | [2, 3, 5, 7, 9, 12, 19, 29, 47] |  |  |  |  |  | Synovial fluid |  | Other cells/100 leukocytes in Synovial fluid |
-| 1903 | ts-lisähis |  |  | 608 | 589 | 100% | name | 100 |  |  | N[134];AA[195] |  |  |  | Tissue |  |  |
-| 1904 | u-leuk-0 |  |  | 2964 | 987 | 100% | name+values | 90.49 | [0, 1, 1, 2, 2, 2, 3, 4, 4] |  | N[1829];A[276] | POS 19%, NEG 32% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 1905 | u-leuk-bv | e6/l | e6/l | 19306 | 5846 | 97% | name+unit+values | 0 | [0.9, 1.7, 2.7, 4.2, 7.2, 13.9, 34.2, 117.3, 598.2] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1101];A[8519] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 1906 | u-leuk-bv |  |  | 640 | 441 | 3% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[55] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 1907 | u-leuk-hy |  |  | 2751 | 1425 | 100% | name | 100 |  |  | A[1201] | NEG 56% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 1908 | u-leuk-o. |  |  | 25779 | 11481 | 100% | name | 99.96 |  |  | N[6982] | POS 36%, NEG 62% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 1909 | u-leuk-ov |  |  | 818 | 553 | 100% | name | 97.56 |  |  |  | POS 48%, NEG 52% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 1910 | u-leuk. |  |  | 150054 | 51126 | 100% | name+values | 99.79 | [0.4, 0.9, 1.2, 1.7, 2.5, 4.5, 10, 30.9, 464.3] |  | N[100358] | POS 29%, NEG 69% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 1911 | u-leukbv | e6/l | e6/l | 3982 | 1601 | 98% | name+unit+values | 0 | [1, 1, 2, 4, 8, 17, 52, 173, 958] |  |  |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 1912 | u-leukla | e6/l | e6/l | 2575 | 1462 | 96% | name+unit+values | 0.04 | [1, 2, 3, 4, 7, 13, 29, 110, 550] | AF[,10] AM[,10] | A[1113] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 1913 | u-lier | e6/l | e6/l | 370269 | 108127 | 98% | name+unit+values | 0.06 | [0, 0, 0, 0, 0, 0, 0.13, 1, 2] | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[151019];A[8860];H[6158] |  |  |  | Urine |  | Casts [#/volume] in Urine |
-| 1914 | u-lier |  |  | 5661 | 4569 | 2% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1783];A[163];H[107] | NEG <1%, ABOVE 5%, BELOW <1% |  |  | Urine |  | Casts [#/volume] in Urine |
-| 1915 | u-lieriö | e6/l | e6/l | 5122 | 1640 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.1, 1] | AF[,1] AM[,1] MF[,1] | N[17];A[733] |  |  |  | Urine |  | Casts [#/volume] in Urine |
-| 1916 | u-lieriö |  | e6/l | 2459 | 1022 | 32% | name+unit+values | 14.4 | [0, 0, 0, 0, 0.11, 0.11, 0.23, 0.34, 0.81] | AF[,1] AM[,1] | N[25];A[395] | POS <1% |  |  | Urine |  | Casts [#/volume] in Urine |
-| 1917 | u-lieriöt | e6/l | e6/l | 83480 | 34112 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.14, 0.42, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[15783];A[5341];H[1040] |  |  |  | Urine |  | Casts [#/volume] in Urine |
-| 1918 | u-lieriöt |  |  | 1415 | 1171 | 2% | name | 100 |  | AF[0,1] AM[0,1] | N[388];A[45] | ABOVE 2%, BELOW 7% |  |  | Urine |  | Casts [#/volume] in Urine |
-| 1919 | u-lierla | e6/l | e6/l | 2609 | 1465 | 97% | name+unit+values | 0.04 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[,10] AM[,10] | A[15] |  |  |  | Urine |  | Casts [#/volume] in Urine |
-| 1920 | u-liuska |  |  | 1678 | 1203 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
+| 1875 | -hmpvag |  |  | 296 | 231 | 100% | name | 100 |  |  | N[40] | NEG 94% |  |  |  |  | Human metapneumovirus Ag [Presence] in Specimen |
+| 1876 | -hvag |  |  | 676 | 527 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory virus Ag panel - Specimen |
+| 1877 | -infrpak |  |  | 1338 | 1096 | 100% | name | 100 |  |  | N[944] |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus panel - Specimen |
+| 1878 | -mpvag |  |  | 253 | 241 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  | Human metapneumovirus Ag [Presence] in Specimen |
+| 1879 | ab-heräpak |  |  | 333 | 125 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolyte panel - Arterial blood |
+| 1880 | ab-tehopak |  |  | 291 | 185 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolyte panel - Arterial blood |
+| 1881 | as-gran | % | % | 146 | 90 | 45% | name+unit+values | 4.11 | [3, 5, 8, 14, 18, 26, 40, 58, 81] |  | A[14] |  |  |  | Ascitic fluid |  | Granulocytes/100 leukocytes in Peritoneal fluid |
+| 1882 | as-gran |  |  | 182 | 69 | 55% | name | 88.46 |  |  |  |  |  |  | Ascitic fluid |  | Granulocytes in Peritoneal fluid |
+| 1883 | b-gran | e9/l | e9/l | 160 | 101 | 95% | name+unit+values | 0 | [3, 3, 3, 4, 4, 5, 5, 6, 8] |  |  |  |  |  | Blood |  | Granulocytes [#/volume] in Blood |
+| 1884 | b-k-pt | mmol/l | mmol/l | 525 | 425 | 82% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.5,4.8] AM[3.5,4.8] | N[419];A[60] |  |  |  | Blood |  | Potassium [Moles/volume] in Blood |
+| 1885 | b-k-pt |  |  | 115 | 96 | 18% | name+values | 2.61 | [3.4, 3.7, 3.8, 3.9, 4, 4, 4.2, 4.4, 4.6] | AF[3.5,4.8] | N[93] |  |  |  | Blood |  | Potassium [Moles/volume] in Blood |
+| 1886 | b-mkvan |  |  | 256 | 248 | 100% | name | 100 |  |  | N[150] |  |  |  | Blood |  |  |
+| 1887 | bm-bpvalm |  |  | 146 | 87 | 100% | name | 100 |  |  | N[60] |  |  |  | Bone marrow |  | Microscopic observation [Identifier] in Bone marrow |
+| 1888 | dmpak |  |  | 141 | 123 | 100% | name | 100 |  |  |  |  |  |  |  |  | Diabetes mellitus panel |
+| 1889 | dmvuk |  |  | 109 | 89 | 100% | name | 100 |  |  |  |  |  |  |  |  | Diabetes mellitus panel |
+| 1890 | du-cu | umol/24h | umol/24h | 133 | 107 | 34% | name+unit+values | 0.75 | [0.13, 0.16, 0.18, 0.21, 0.27, 0.34, 0.64, 3.09, 8.91] |  | N[13];A[37] |  | dU-Kupari |  | 24-hour urine |  | Copper [Moles/time] in 24 hour Urine |
+| 1891 | du-cu |  |  | 167 | 133 | 42% | name | 90.42 |  |  | N[21] |  | dU-Kupari |  | 24-hour urine |  | Copper in 24 hour Urine |
+| 1892 | e-abo/xko |  |  | 2216 | 1222 | 100% | name | 100 |  |  | N[234] | NEG 1% |  |  | Erythrocyte |  | ABO group and Crossmatch panel - Blood |
+| 1893 | e-fragm | % | % | 1827 | 631 | 97% | name+unit+values | 0.05 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.1, 1.5, 2.4] |  | N[719] |  |  |  | Erythrocyte |  | Schistocytes/100 erythrocytes in Blood |
+| 1894 | f-gicrag |  |  | 162 | 119 | 100% | name | 100 |  |  | N[11] |  |  |  | Feces |  | Cryptosporidium sp and Giardia lamblia Ag [Presence] in Stool |
+| 1895 | fl-hiiva |  |  | 307 | 90 | 100% | name | 100 |  |  |  | POS 25% |  |  | Vaginal discharge |  | Yeast [Presence] in Vaginal fluid |
+| 1896 | fl-hiivana |  |  | 569 | 447 | 100% | name | 100 |  |  | A[21] | POS 14%, NEG 85% |  |  | Vaginal discharge |  | Yeast [Presence] in Vaginal fluid by Wet preparation |
+| 1897 | fl-hiivavi |  |  | 7555 | 5549 | 100% | name | 100 |  |  | N[1403];A[1091] |  |  |  | Vaginal discharge |  | Yeast [Presence] in Vaginal fluid by Organism specific culture |
+| 1898 | fs-mbopak6 |  |  | 372 | 309 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Metabolic panel - Serum --fasting |
+| 1899 | fs-mbopak7 |  |  | 531 | 334 | 100% | name | 100 |  |  | N[391] |  |  |  | Fasting serum |  | Metabolic panel - Serum --fasting |
+| 1900 | fs-mbopak9 |  |  | 1196 | 917 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Metabolic panel - Serum --fasting |
+| 1901 | glukr1valm |  |  | 333 | 246 | 100% | name | 100 |  |  |  |  |  |  |  |  | Glucose tolerance panel - Serum or Plasma |
+| 1902 | glukrvalm |  |  | 2879 | 2044 | 100% | name | 100 |  |  | N[110] |  |  |  |  |  | Glucose tolerance panel - Serum or Plasma |
+| 1903 | gra | % | % | 687 | 115 | 50% | name+unit+values | 0 | [45.9, 50.4, 54.3, 58.1, 61.7, 64.7, 67.8, 72.9, 77] |  | A[160] |  |  |  |  |  | Granulocytes/100 leukocytes in Blood |
+| 1904 | gra | e9/l | e9/l | 685 | 113 | 50% | name+unit+values | 0 | [2.3, 2.9, 3.3, 3.7, 4.1, 4.5, 4.9, 5.5, 6.4] |  |  |  |  |  |  |  | Granulocytes [#/volume] in Blood |
+| 1905 | gran | % | % | 206 | 153 | 100% | name+unit+values | 0 | [26, 33, 42, 46, 51, 56, 61, 67, 74] |  |  |  |  |  |  |  | Granulocytes/100 leukocytes in Blood |
+| 1906 | hmpvag |  |  | 301 | 210 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  | Human metapneumovirus Ag [Presence] in Specimen |
+| 1907 | kipa |  |  | 154 | 116 | 100% | name | 100 |  |  | N[36] |  |  |  |  |  | Thyroid panel - Serum or Plasma |
+| 1908 | l-gran | % | % | 2190 | 1503 | 100% | name+unit+values | 0 | [49, 54, 57, 60, 62.8, 65, 68, 71, 76] | AF[40,75] AM[40,75] | N[24];A[31];L[32];H[89] |  |  |  | Leukocyte |  | Granulocytes/100 leukocytes in Blood |
+| 1909 | li-gran | % | % | 105 | 75 | 30% | name+unit+values | 0 | [0, 0, 1, 3, 4, 10, 24, 52, 78] |  |  |  |  |  | Cerebrospinal fluid |  | Granulocytes/100 leukocytes in Cerebral spinal fluid |
+| 1910 | li-gran |  |  | 245 | 230 | 70% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Granulocytes in Cerebral spinal fluid |
+| 1911 | mbopak-7 |  |  | 1842 | 1494 | 100% | name | 100 |  |  |  |  |  |  |  |  | Metabolic panel - Serum or Plasma |
+| 1912 | mbopak-9 |  |  | 259 | 209 | 100% | name | 100 |  |  |  |  |  |  |  |  | Metabolic panel - Serum or Plasma |
+| 1913 | p-citratm |  |  | 1710 | 1119 | 100% | name | 100 |  |  | N[285] |  |  |  | Plasma |  | Citrate in Plasma |
+| 1914 | p-cu | umol/l | umol/l | 376 | 339 | 82% | name+unit+values | 0.53 | [11.74, 13.1, 14.14, 15.26, 16.1, 16.71, 17.52, 19, 20.9] | AF[10.7,26.6] | N[65];A[32];L[8] |  | P -Kupari |  | Plasma |  | Copper [Moles/volume] in Serum or Plasma |
+| 1915 | p-f8paiv | % | % | 216 | 61 | 95% | name+unit+values | 1.39 | [40, 76, 101, 114, 129, 143, 158, 199, 246] |  | A[121] |  |  |  | Plasma |  | Coagulation factor VIII activity actual/normal in Plasma |
+| 1916 | p-k+na |  |  | 69170 | 16951 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Potassium and Sodium panel - Serum or Plasma |
+| 1917 | p-k,na |  |  | 2517 | 601 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Potassium and Sodium panel - Serum or Plasma |
+| 1918 | p-k-na | mmol/l | mmol/l | 594 | 240 | 76% | name+unit | 100 |  |  |  |  |  |  | Plasma | Native preparation | Potassium and Sodium panel - Serum or Plasma |
+| 1919 | p-k-na |  |  | 187 | 121 | 24% | name | 100 |  |  |  |  |  |  | Plasma | Native preparation | Potassium and Sodium panel - Serum or Plasma |
+| 1920 | p-k-pa | mmol/l | mmol/l | 197 | 166 | 100% | name+unit+values | 0 | [3.5, 3.8, 3.9, 4, 4, 4.1, 4.3, 4.4, 4.6] | AF[3.4,4.7] AM[3.4,4.7] | L[11];H[7] |  |  |  | Plasma | Long-term / prolonged | Potassium [Moles/volume] in Serum or Plasma |
+| 1921 | p-k-pt | mmol/l | mmol/l | 530 | 309 | 100% | name+unit+values | 0 | [3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.4] |  | A[60] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 1922 | p-k/na |  |  | 321 | 184 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Potassium and Sodium panel - Serum or Plasma |
+| 1923 | p-mb/ck |  |  | 180 | 161 | 100% | name+values | 0.56 | [0.06, 0.08, 0.09, 0.12, 0.14, 0.17, 0.22, 0.28, 0.38] | AF[0,0.05] AM[0,0.05] | A[167] |  |  |  | Plasma |  | Creatine kinase.MB/Creatine kinase.total [Ratio] in Serum or Plasma |
+| 1924 | p-supar | ug/l | ug/l | 351 | 287 | 96% | name+unit+values | 0 | [2.9, 3.3, 3.6, 3.9, 4.3, 4.7, 5.3, 6.3, 8.3] |  | H[28] |  |  |  | Plasma |  | Soluble urokinase plasminogen activator receptor [Mass/volume] in Serum or Plasma |
+| 1925 | p-vwfpaiv | % | % | 169 | 44 | 89% | name+unit | 11.24 |  |  | A[50] |  |  |  | Plasma |  | von Willebrand factor actual/normal in Plasma |
+| 1926 | pf-gran | % | % | 443 | 347 | 75% | name+unit+values | 0.9 | [1, 2, 5, 7, 10, 18, 31, 55, 80] |  | A[69] |  |  |  | Pleural fluid |  | Granulocytes/100 leukocytes in Pleural fluid |
+| 1927 | pf-gran |  |  | 145 | 123 | 25% | name | 100 |  |  |  |  |  |  | Pleural fluid |  | Granulocytes in Pleural fluid |
+| 1928 | pt-keupv-g |  |  | 446 | 412 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | NM Lung Ventilation and Perfusion |
+| 1929 | s-cu | umol/l | umol/l | 1718 | 1300 | 92% | name+unit+values | 0 | [11.5, 13, 13.9, 14.9, 15.8, 16.76, 17.9, 19.4, 22] | AF[10.7,26.6] AM[11,24] | N[581];A[173];L[66];H[30] |  | S -Kupari |  | Serum |  | Copper [Moles/volume] in Serum or Plasma |
+| 1930 | s-cu |  |  | 155 | 135 | 8% | name+values | 44.52 | [11.8, 13.3, 14.3, 16, 17, 18, 20.7, 22.8, 25.9] | AF[12.6,24.4] | A[22];H[8] |  | S -Kupari |  | Serum |  | Copper [Moles/volume] in Serum or Plasma |
+| 1931 | s-hbvpak |  |  | 26061 | 18466 | 100% | name | 100 |  |  | N[10662] |  |  |  | Serum |  | Hepatitis B virus panel - Serum or Plasma |
+| 1932 | s-kipa |  |  | 39615 | 24193 | 100% | name | 100 |  |  | N[600] |  |  |  | Serum |  | Thyroid panel - Serum or Plasma |
+| 1933 | sy-gran | % | % | 1467 | 1036 | 66% | name+unit+values | 0.89 | [6, 16, 35, 58, 71, 80, 86, 90, 94] |  | N[8];A[532];H[30] |  |  |  | Synovial fluid |  | Granulocytes/100 leukocytes in Synovial fluid |
+| 1934 | sy-gran |  |  | 760 | 661 | 34% | name+values | 67.5 | [7, 21, 40, 60, 71, 80, 85, 89, 93] | AF[,25] AM[,25] | N[14];A[82] |  |  |  | Synovial fluid |  | Granulocytes/100 leukocytes in Synovial fluid |
+| 1935 | u-gran | u/field | u/field | 518 | 431 | 67% | name+unit+values | 5.21 | [0, 0, 0, 1, 1, 1, 1, 2, 6] |  |  |  |  |  | Urine |  | Granulocytes [#/area] in Urine by Microscopy |
+| 1936 | u-gran |  |  | 250 | 226 | 33% | name+values | 24.8 | [0, 0, 0, 1, 1, 1, 1, 2, 5] |  |  | ABOVE 16% |  |  | Urine |  | Granulocytes [#/area] in Urine by Microscopy |
+| 1937 | u-hiiva |  |  | 108 | 83 | 100% | name | 100 |  |  | N[20] | POS 73% |  |  | Urine |  | Yeast [Presence] in Urine |
+| 1938 | vb-ionpak |  |  | 149 | 126 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Electrolyte panel - Venous blood |
 

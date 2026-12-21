@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,49 +158,65 @@ Here is group 81 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3721 | -activi |  |  | 531 | 474 | 100% | name | 100 |  |  | A[61] | NEG 8% | -Actinomyces, viljely |  |  |  |
-| 3722 | -caauvi |  |  | 583 | 178 | 100% | name | 100 |  |  | N[257] | NEG 4% | -Candida auris, viljely |  |  |  |
-| 3723 | -candvi |  |  | 10027 | 7455 | 100% | name | 100 |  |  | N[1074];A[1177] | POS <1%, NEG 14% | -Hiiva, viljely |  |  |  |
-| 3724 | -hiiva,viljely |  |  | 547 | 471 | 100% | name | 100 |  |  | N[43] | NEG 2% |  |  |  |  |
-| 3725 | -legivi |  |  | 2162 | 1504 | 100% | name | 100 |  |  | N[16] | NEG 7% | -Legionella, viljely |  |  |  |
-| 3726 | -mrsavi |  |  | 153003 | 44058 | 100% | name | 100 |  |  | N[7808];A[188] | NEG 65% | -Staphylococcus aureus, metisilliiniresistenssi viljely |  |  |  |
-| 3727 | -nocavi |  |  | 2379 | 1594 | 100% | name | 100 |  |  | N[158];A[9] | NEG 3% | -Nokardia, viljely |  |  |  |
-| 3728 | -sienvi |  |  | 11565 | 7571 | 100% | name | 100 |  |  | N[1572];A[129] | NEG <1% | -Sieni, viljely |  |  |  |
-| 3729 | -staphylococcusaureus,metilliiniresist.viljely |  |  | 582 | 176 | 100% | name | 100 |  |  |  | NEG 9% |  |  |  |  |
-| 3730 | -staphylococcusaureus,metisilliiniresistentti,v |  |  | 715 | 277 | 100% | name | 100 |  |  | N[48] | NEG 27% |  |  |  |  |
-| 3731 | -stpnag |  |  | 4316 | 3720 | 100% | name | 100 |  |  | N[116];A[124] | POS 4%, NEG 81% | -Streptococcus pneumoniae, antigeeni |  |  |  |
-| 3732 | -strvi |  |  | 1012 | 643 | 100% | name | 100 |  |  | A[117] | NEG 6% |  |  |  |  |
-| 3733 | -virvi |  |  | 1654 | 1412 | 100% | name | 100 |  |  | N[32];A[9] |  | -Virus, viljely |  |  |  |
-| 3734 | candvi |  |  | 507 | 433 | 100% | name | 100 |  |  | A[30] |  |  | -Hiiva, viljely |  |  |
-| 3735 | ex-sienvi |  |  | 1427 | 632 | 100% | name | 100 |  |  | A[27] |  |  | Sieni, viljely; -Sieni, viljely | Expectorate (sputum) |  |
-| 3736 | f-salmonella,viljely |  |  | 588 | 440 | 100% | name | 100 |  |  | N[397] | NEG 19% |  |  | Feces |  |
-| 3737 | f-salmvi |  |  | 33830 | 24009 | 100% | name | 99.95 |  | AF[0,0] AM[0,0] | N[3852];A[357] | NEG 11% | F -Salmonella, viljely |  | Feces |  |
-| 3738 | f-shigvi |  |  | 14878 | 12667 | 100% | name | 100 |  |  | N[465];A[17] | NEG 5% | F -Shigella, viljely |  | Feces |  |
-| 3739 | f-yersvi |  |  | 14747 | 12636 | 100% | name | 100 |  |  | N[464];A[110] | NEG 5% | F -Yersinia, viljely |  | Feces |  |
-| 3740 | fl-candvi |  |  | 787 | 633 | 100% | name | 100 |  |  | A[232] |  |  | -Hiiva, viljely | Vaginal discharge |  |
-| 3741 | fl-hiiva,viljely |  |  | 534 | 365 | 100% | name | 100 |  |  | A[119] | NEG 6% |  |  | Vaginal discharge |  |
-| 3742 | fl-strbvi |  |  | 23255 | 14058 | 100% | name | 100 |  |  | N[184];A[543] | NEG 32% | Fl-Streptococcus agalactiae (B), viljely |  | Vaginal discharge |  |
-| 3743 | fl-streptococcusagalactiae(b),viljely |  |  | 556 | 518 | 100% | name | 100 |  |  | N[35];A[10] | NEG 31% |  |  | Vaginal discharge |  |
-| 3744 | mrsavi |  |  | 880 | 448 | 100% | name | 100 |  |  | N[27] | NEG 34% |  | -Staphylococcus aureus, metisilliiniresistenssi viljely |  |  |
-| 3745 | ns-mrsavi |  |  | 697 | 419 | 100% | name | 100 |  |  |  |  |  | -Staphylococcus aureus, metisilliiniresistenssi viljely | Nasal secretion |  |
-| 3746 | ps-mrsavi |  |  | 694 | 419 | 100% | name | 100 |  |  |  |  |  | -Staphylococcus aureus, metisilliiniresistenssi viljely | Pharyngeal secretion |  |
-| 3747 | ps-straag |  |  | 92279 | 60227 | 100% | name | 99.96 |  |  | N[5167];A[1814];POS[11];NEG[30] | POS 11%, NEG 87%, BELOW <1% | Ps-Streptococcus pyogenes (A), antigeeni |  | Pharyngeal secretion |  |
-| 3748 | ps-streptococcus,viljely |  |  | 807 | 687 | 100% | name | 100 |  |  |  | NEG 77% |  |  | Pharyngeal secretion |  |
-| 3749 | ps-streptococcus,viljely(hemolyytt.streptokokitnielusta) |  |  | 625 | 553 | 100% | name | 100 |  |  |  | NEG 25% |  |  | Pharyngeal secretion |  |
-| 3750 | ps-streptococcuspyogenes(a),antigeeni |  |  | 958 | 845 | 100% | name | 100 |  |  | N[84];A[106] | POS 12%, NEG 86% |  |  | Pharyngeal secretion |  |
-| 3751 | ps-strvi |  |  | 165979 | 98863 | 100% | name | 100 |  |  | N[28358];A[3551] | POS 2%, NEG 46% | Ps-Streptococcus, viljely (hemolyyttiset streptokokit) |  | Pharyngeal secretion |  |
-| 3752 | pu-sienvi |  |  | 21673 | 11801 | 100% | name | 100 |  |  | N[2715];A[2171] | NEG 10% | Pu-Sieni, viljely |  | Pus |  |
-| 3753 | s-spnabvt |  |  | 1146 | 670 | 100% | name | 100 |  |  | N[175] |  | S -Streptococcus pneumoniae, (1, 4, 5, 6B, 7F, 9V, 14, 18C, 19F ja 23F) IgG vasta-aineet |  | Serum |  |
-| 3754 | sienvi |  |  | 5591 | 4454 | 100% | name | 100 |  |  | A[391] |  |  | Sieni, viljely; -Sieni, viljely |  |  |
-| 3755 | sk-sieni,viljely |  |  | 1734 | 1481 | 100% | name | 100 |  |  | N[13];A[377] | NEG 2% |  |  | Skin |  |
-| 3756 | sk-sienvi |  |  | 49674 | 37814 | 100% | name | 100 |  |  | N[6760];A[9729] | POS <1%, NEG 8% | Sk-Sieni, viljely |  | Skin |  |
-| 3757 | staphylococcusaureus,metisilliiniresistentti(mrsa),viljely |  |  | 747 | 200 | 100% | name | 100 |  |  |  | NEG 6% |  |  |  |  |
-| 3758 | straag |  |  | 524 | 358 | 100% | name | 100 |  |  |  | NEG 87% |  | Streptococcus pyogenes (A), antigeeni |  |  |
-| 3759 | straag-o |  |  | 628 | 579 | 100% | name | 100 |  |  | A[57] | POS 9%, NEG 89% |  |  |  | Qualitative test (also semi-quantitative) |
-| 3760 | streptococcuspneumoniaenukle |  |  | 515 | 416 | 100% | name | 100 |  |  |  | POS 3%, NEG 91% |  |  |  |  |
-| 3761 | streptokokki,viljely,nielueritteestä |  |  | 705 | 586 | 100% | name | 100 |  |  | A[66] | NEG 4% |  |  |  |  |
-| 3762 | streptokokkiviljelynielusta |  |  | 827 | 720 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3763 | u-jatkoviljely |  |  | 2048 | 1686 | 100% | name | 100 |  |  | A[826] |  |  |  | Urine |  |
-| 3764 | u-mrsavi |  |  | 3765 | 2170 | 100% | name | 100 |  |  |  | NEG 74% |  | -Staphylococcus aureus, metisilliiniresistenssi viljely | Urine |  |
-| 3765 | u-stpnag |  |  | 2746 | 2562 | 100% | name | 100 |  |  | N[848];A[86] | POS 4%, NEG 88% | U -Streptococcus pneumoniae, antigeeni |  | Urine |  |
+| 3590 | -sulfa-trimetopriimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3591 | -trfe-sa | % | % | 262 | 147 | 100% | name+unit+values | 0 | [7, 11, 14, 17, 19, 22, 27, 32, 41] | AF[15,50] AM[15,50] | N[32];A[93] |  |  |  |  |  |
+| 3592 | -trimethopriimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3593 | b-everoli | ug/l | ug/l | 275 | 18 | 92% | name+unit | 0 |  |  | A[65] |  | B -Everolimuusi |  | Blood |  |
+| 3594 | b-everolimuusi | ug/l | ug/l | 101 | 10 | 100% | name+unit | 0 |  |  |  |  |  |  | Blood |  |
+| 3595 | b-everoms | ug/l | ug/l | 1357 | 87 | 86% | name+unit+values | 0 | [2.7, 3.2, 3.7, 4.1, 4.6, 5.2, 5.9, 6.9, 8.3] |  | N[384] |  |  |  | Blood |  |
+| 3596 | b-everoms |  |  | 218 | 55 | 14% | name | 84.86 |  |  | N[36] | BELOW 65% |  |  | Blood |  |
+| 3597 | b-sirolim | ug/l | ug/l | 463 | 48 | 90% | name+unit | 0.86 |  |  |  |  | B -Sirolimuusi |  | Blood |  |
+| 3598 | b-siroms | ug/l | ug/l | 1469 | 78 | 96% | name+unit+values | 0 | [3.4, 4.1, 5, 5.8, 6.6, 7.7, 8.8, 10.4, 12.6] |  | N[848] |  |  |  | Blood |  |
+| 3599 | b-tacro | ug/l | ug/l | 50082 | 1385 | 98% | name+unit+values | 0.1 | [4.5, 5.3, 5.9, 6.5, 7.2, 7.9, 8.7, 9.9, 11.6] | AF[5,15] AM[5,15] MF[5,15] MM[5,15] | N[2504];A[3396];L[296];H[40] |  | B -Tacrolimus |  | Blood |  |
+| 3600 | b-tacro |  |  | 1167 | 454 | 2% | name | 100 |  | AF[5,15] AM[5,15] | N[15];A[282] | BELOW 42% | B -Tacrolimus |  | Blood |  |
+| 3601 | b-tacrolimus | ug/l | ug/l | 755 | 94 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.7, 6.1, 6.6, 7.1, 7.7, 8.5, 9.6] | AM[5,15] | N[50];L[18] |  |  |  | Blood |  |
+| 3602 | b-tacroms | ug/l | ug/l | 54151 | 1760 | 98% | name+unit+values | 0 | [4.5, 5.4, 6.1, 6.8, 7.4, 8.2, 9, 10.2, 12] |  | N[27596] |  |  |  | Blood |  |
+| 3603 | b-tacroms |  |  | 1085 | 558 | 2% | name | 87.65 |  |  | N[486] | BELOW 67% |  |  | Blood |  |
+| 3604 | b-trfupfa |  |  | 855 | 640 | 100% | name | 100 |  |  | N[181] |  |  |  | Blood |  |
+| 3605 | b-trimatp |  |  | 1179 | 1165 | 100% | name | 100 |  |  | N[1037];A[10] |  |  |  | Blood |  |
+| 3606 | b-trmulti |  |  | 396 | 104 | 100% | name | 100 |  |  | N[301] |  |  |  | Blood |  |
+| 3607 | b-trom-s | e9/l | e9/l | 587 | 233 | 83% | name+unit+values | 0 | [23, 47, 63, 77, 96, 123, 153, 204, 256] |  | A[29] |  |  |  | Blood | Stimulation, stimulated |
+| 3608 | b-trom-s |  |  | 121 | 61 | 17% | name | 92.56 |  |  | N[10] |  |  |  | Blood | Stimulation, stimulated |
+| 3609 | b-tromb | e9/l | e9/l | 398588 | 41214 | 99% | name+unit+values | 0 | [164, 191, 210, 228, 245, 263, 285, 313, 360] | AF[150,360] AM[150,360] MF[150,360] MM[150,360] | N[12788];A[14047];L[17685];LL[1718];H[31398];HH[290] |  |  |  | Blood |  |
+| 3610 | b-tromb |  |  | 3206 | 2623 | 1% | name | 100 |  | AF[150,360] AM[150,360] | N[254];H[12] |  |  |  | Blood |  |
+| 3611 | b-trombos | e9/l | e9/l | 2826 | 641 | 100% | name+unit+values | 0 | [169, 192, 212, 230, 246, 262, 283, 305, 345] | AF[150,360] AM[150,360] | N[1387];A[153];L[82];H[129] |  |  |  | Blood |  |
+| 3612 | b-tromp | e9/l | e9/l | 1290 | 194 | 99% | name+unit+values | 0 | [173, 196, 218, 237, 250, 267, 284, 306, 341] | AF[150,360] AM[150,360] | N[1133];L[58];H[99] |  |  |  | Blood |  |
+| 3613 | b-tromto |  |  | 140 | 125 | 96% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3614 | b-trveadp | pru | pru | 767 | 577 | 97% | name+unit+values | 0 | [20, 50, 75, 98, 121, 142, 166, 188, 216] |  | N[319];A[39];H[13] |  |  |  | Blood |  |
+| 3615 | b-trveasa | au | au | 340 | 277 | 98% | name+unit+values | 0 | [374, 383, 394, 419, 452, 477, 500, 526, 567] |  | N[130];A[36];H[17] |  |  |  | Blood |  |
+| 3616 | fl-tric |  |  | 329 | 105 | 100% | name | 100 |  |  |  | NEG 8% |  |  | Vaginal discharge |  |
+| 3617 | fl-tric-na |  |  | 273 | 197 | 100% | name | 100 |  |  | A[22] | NEG 90% |  |  | Vaginal discharge | Native preparation |
+| 3618 | fp-trfe-sa | % | % | 1262 | 658 | 84% | name+unit+values | 0 | [11, 14, 17, 20, 22, 25, 28, 32, 38] | AF[17,50] AM[17,50] | A[396] |  |  |  | Fasting plasma |  |
+| 3619 | fp-trfe-sa |  |  | 234 | 97 | 16% | name+values | 51.28 | [5, 8, 11, 12, 13, 15, 17, 21, 40] |  | A[88] |  |  |  | Fasting plasma |  |
+| 3620 | fp-trigl | mmol/l | mmol/l | 8568 | 1590 | 99% | name+unit+values | 0 | [0.76, 0.92, 1.06, 1.21, 1.36, 1.53, 1.75, 2.06, 2.55] | AF[0,2] AM[0,2] | N[6594];A[1974] |  |  |  | Fasting plasma |  |
+| 3621 | l-prom-m | % | % | 1463 | 538 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 1] |  | N[20];A[196] |  |  |  | Leukocyte | Supine (lying down) |
+| 3622 | l-prom-m |  |  | 700 | 320 | 32% | name+values | 49.29 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[73];A[15] |  |  |  | Leukocyte | Supine (lying down) |
+| 3623 | l-promye | % | % | 331 | 147 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Leukocyte |  |
+| 3624 | l-promyel | % | % | 23969 | 6547 | 14% | name+unit+values | 1.25 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[348];A[2876];H[602] |  |  |  | Leukocyte |  |
+| 3625 | l-promyel |  |  | 149440 | 33897 | 86% | name+values | 99.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2935];A[23];H[24] |  |  |  | Leukocyte |  |
+| 3626 | p-traispr | s | s | 110 | 103 | 20% | name+unit | 100 |  |  |  |  |  |  | Plasma |  |
+| 3627 | p-traispr |  |  | 447 | 408 | 80% | name | 100 |  |  | N[6] |  |  |  | Plasma |  |
+| 3628 | p-troptkon |  |  | 282 | 172 | 95% | name | 100 |  |  | A[206] | BELOW 26% |  |  | Plasma |  |
+| 3629 | pt-ttr+inr | % | % | 1974 | 196 | 76% | name+unit+values | 0 | [36, 52, 60, 68, 73, 78, 83, 91, 99] |  |  |  |  |  | Patient |  |
+| 3630 | pt-ttr+inr |  |  | 609 | 202 | 24% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3631 | s-frtuaba |  |  | 149 | 127 | 100% | name | 100 |  |  |  | NEG 89% |  |  | Serum |  |
+| 3632 | s-ovomuke | u/ml | u/ml | 467 | 309 | 86% | name+unit+values | 0.21 | [0, 0.01, 0.05, 0.18, 0.48, 1.41, 3.39, 8.4, 34.5] |  | N[70];A[128];H[116] |  |  |  | Serum |  |
+| 3633 | s-sterols |  |  | 238 | 135 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3634 | s-tr1horm |  |  | 10502 | 6190 | 100% | name | 100 |  |  | N[54] |  |  |  | Serum |  |
+| 3635 | s-tr1kem |  |  | 157 | 77 | 100% | name | 100 |  |  | N[56] |  |  |  | Serum |  |
+| 3636 | s-trypt | ug/l | ug/l | 3752 | 2416 | 91% | name+unit+values | 0.08 | [2.7, 3.5, 4.2, 4.9, 5.9, 7.6, 12, 18.5, 44.4] | AF[,13.5] AM[,13.5] MF[,13.5] MM[,13.5] | N[675];A[718];H[328] |  |  |  | Serum |  |
+| 3637 | s-trypt |  |  | 369 | 327 | 9% | name+values | 18.7 | [2.9, 3.4, 4, 4.6, 5.2, 6.1, 7.2, 9.7, 16.4] | AF[,13.5] AM[,13.5] | A[48] | BELOW 7% |  |  | Serum |  |
+| 3638 | s-tryptaasi | ug/l | ug/l | 534 | 421 | 100% | name+unit+values | 0 | [3, 3.8, 4.5, 5.2, 6, 6.8, 8.3, 12.5, 21.2] | AF[,11] AM[,11] | N[330];A[79];H[24] |  |  |  | Serum |  |
+| 3639 | trhicl-na |  |  | 202 | 147 | 100% | name | 100 |  |  |  |  |  |  |  | Native preparation |
+| 3640 | trich.nat. |  |  | 286 | 139 | 100% | name | 100 |  |  | N[286] |  |  |  |  |  |
+| 3641 | trim |  |  | 179 | 104 | 100% | name | 100 |  |  | A[17] |  |  |  |  |  |
+| 3642 | trimethop |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3643 | trimetop |  |  | 109 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3644 | trimetopri |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
+| 3645 | trop-t |  |  | 393 | 264 | 88% | name | 100 |  | AF[0,40] AM[0,40] | N[372] | NEG 5%, BELOW 93% |  |  |  |  |
+| 3646 | tropo |  |  | 243 | 210 | 100% | name | 100 |  |  |  | POS 3%, NEG 93% |  |  |  |  |
+| 3647 | tryptaasi | ug/l | ug/l | 187 | 132 | 100% | name+unit+values | 0 | [2.9, 3.5, 4.4, 5.4, 6.2, 7.6, 14.7, 26.9, 95.1] | AF[0,13.5] AM[0,13.5] | N[69];A[49];H[11] |  |  |  |  |  |
+| 3648 | tu-kromos |  |  | 126 | 115 | 100% | name | 100 |  |  |  |  |  | Kromosomitutkimus |  |  |
+| 3649 | u-tryp2-o |  |  | 148 | 88 | 100% | name | 100 |  |  | N[12] | NEG 76% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 3650 | u-uricult |  |  | 650 | 237 | 100% | name | 100 |  |  | N[650] |  |  |  | Urine |  |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,58 +158,26 @@ Here is group 53 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2432 | -diagn. |  |  | 1487 | 1124 | 100% | name | 100 |  |  | N[709] |  |  |  |  |  |
-| 2433 | -s.yht. | e6 | e6 | 1580 | 1182 | 94% | name+unit+values | 0 | [1.75, 9.8, 23.2, 45, 69, 95, 132, 173.8, 260] | AM[39,] MM[39,] | N[529];A[217];L[368] |  |  |  |  |  |
-| 2434 | -siitt. | e6/ml | e6/ml | 3162 | 1458 | 95% | name+unit+values | 0 | [1.8, 6.2, 15, 23, 31, 40, 51, 68, 96] | AM[15,] MM[15,] | N[1331];A[330];L[610] |  |  |  |  |  |
-| 2435 | 30431 |  |  | 1294 | 470 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
-| 2436 | ab-temp | °c | °c | 3691 | 1666 | 90% | name+unit+values | 0 | [36.5, 36.9, 37, 37, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  | Arterial blood |  |
-| 2437 | ab-vkteho |  |  | 57639 | 8569 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 2438 | ab-vktemp |  |  | 2410 | 533 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 2439 | b-extem |  |  | 859 | 575 | 100% | name | 100 |  |  | N[129] |  |  |  | Blood |  |
-| 2440 | b-fibtem |  |  | 858 | 574 | 100% | name | 100 |  |  | N[129] |  |  |  | Blood |  |
-| 2441 | b-hb,tk |  |  | 1021 | 734 | 100% | name+values | 0.59 | [99, 108, 115, 120, 126, 131, 136, 140, 150] |  |  |  |  |  | Blood |  |
-| 2442 | b-intem |  |  | 671 | 463 | 100% | name | 100 |  |  | N[131] |  |  |  | Blood |  |
-| 2443 | b-talt.kn |  |  | 1142 | 792 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2444 | b-talt.kt |  |  | 1083 | 763 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2445 | b-tem |  |  | 1212 | 705 | 100% | name | 100 |  |  | N[507] |  |  |  | Blood |  |
-| 2446 | b-temp | °c | °c | 5254 | 1663 | 95% | name+unit+values | 3.1 | [36.7, 37, 37, 37, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  | Blood |  |
-| 2447 | b-tnt- |  |  | 791 | 412 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2448 | b-tntp |  |  | 1273 | 1133 | 96% | name | 100 |  | AF[,50] AM[,50] |  | NEG 4%, BELOW 96% |  |  | Blood |  |
-| 2449 | botnia |  |  | 873 | 802 | 100% | name | 100 |  |  | N[873] |  |  |  |  |  |
-| 2450 | fs-tth |  |  | 1117 | 878 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 2451 | li-igg. | mg/l | mg/l | 603 | 566 | 95% | name+unit+values | 0 | [13, 17, 22, 26, 31, 37, 46, 59, 86] |  | N[237];A[47];L[51];H[211] |  |  |  | Cerebrospinal fluid |  |
-| 2452 | li-spektri |  |  | 1114 | 1078 | 97% | name | 100 |  |  | N[135] |  | Li-Spektri (320-640 nm) |  | Cerebrospinal fluid |  |
-| 2453 | nt- |  |  | 3324 | 2553 | 100% | name+values | 4.36 | [0.8, 1, 1.01, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  |  |  |  |  |  |  |
-| 2454 | p-aptt-l |  |  | 1906 | 1521 | 100% | name | 100 |  |  | N[34] | POS 3%, NEG 88% |  |  | Plasma |  |
-| 2455 | p-aptt. | s | s | 829 | 761 | 96% | name+unit+values | 0 | [25, 26, 28, 29, 30, 31, 32, 34, 39] | AF[28,37] | N[204];A[171];L[74];H[42] |  |  |  | Plasma |  |
-| 2456 | p-apttm/m |  |  | 1907 | 1520 | 100% | name+values | 95.6 | [0.9, 0.93, 0.95, 0.96, 0.97, 1, 1.04, 1.06, 1.11] |  | N[33] |  |  |  | Plasma |  |
-| 2457 | p-at3. | % | % | 4852 | 4357 | 95% | name+unit+values | 0 | [83, 91, 96, 100, 104, 108, 112, 117, 124] | AF[85,125] AM[85,125] MF[85,125] MM[85,125] | N[1515];A[658];L[246];H[221] |  |  |  | Plasma |  |
-| 2458 | p-hstni | ng/l | ng/l | 3259 | 1193 | 100% | name+unit+values | 0 | [1, 2, 3, 4, 6, 9, 14, 26, 62] | AF[0,16] AM[0,34] | A[709] |  |  |  | Plasma |  |
-| 2459 | p-hyyttek |  |  | 12999 | 4592 | 100% | name | 100 |  |  | N[66];A[6] |  |  |  | Plasma |  |
-| 2460 | p-ig |  |  | 2169 | 1429 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 2461 | p-sit3.1 |  |  | 774 | 694 | 100% | name | 100 |  |  | N[23] |  |  |  | Plasma |  |
-| 2462 | p-sitr3.8 |  |  | 1063 | 790 | 100% | name | 100 |  |  | N[104] |  |  |  | Plasma |  |
-| 2463 | p-talt.kn |  |  | 2008 | 1175 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 2464 | p-talt.kt |  |  | 1025 | 488 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 2465 | p-tnt-hy |  |  | 699 | 517 | 93% | name | 93.85 |  | AF[0,40] AM[0,40] |  | BELOW 91% |  |  | Plasma |  |
-| 2466 | p-tnt-lb |  |  | 991 | 635 | 86% | name | 100 |  | AF[,50] AM[,50] | A[69] | BELOW 93% |  |  | Plasma |  |
-| 2467 | p-tt- | % | % | 1432 | 250 | 98% | name+unit+values | 0 | [60.1, 72, 78, 83, 89, 95, 102, 112, 122] | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | A[320] |  |  |  | Plasma |  |
-| 2468 | p-tt. | % | % | 5633 | 4961 | 94% | name+unit+values | 0 | [64, 79, 87, 93, 100, 106, 112, 120, 131] | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | N[1700];A[700];L[315];H[287] |  |  |  | Plasma |  |
-| 2469 | p-ttr | % | % | 1114 | 419 | 93% | name+unit+values | 0 | [51, 61, 68, 74, 79, 83, 89, 95, 100] |  |  |  |  |  | Plasma |  |
-| 2470 | pt-vartig |  |  | 2815 | 2783 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2471 | s-talt.kn |  |  | 1751 | 1038 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2472 | s-talt.kt |  |  | 1152 | 509 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2473 | s-talteen |  |  | 627 | 568 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2474 | s-usteki | mg/l | mg/l | 820 | 349 | 90% | name+unit+values | 0.12 | [1, 1.6, 2.1, 2.7, 3.3, 4.1, 4.7, 6, 8.5] |  | N[236] |  |  |  | Serum |  |
-| 2475 | sitrver3.8 |  |  | 650 | 637 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2476 | u-partik |  |  | 14758 | 4858 | 100% | name | 100 |  |  | N[21] |  |  |  | Urine |  |
-| 2477 | u-partikk |  |  | 5462 | 2206 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 2478 | u-sg | kg/l | kg/l | 3821 | 2147 | 98% | name+unit+values | 0 | [1.005, 1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.025] |  | N[130] |  |  |  | Urine |  |
-| 2479 | u-suht-hy |  |  | 2336 | 1280 | 100% | name+values | 10.7 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] | AF[1,1.03] AM[1,1.03] |  | ABOVE 1%, BELOW <1% |  |  | Urine |  |
-| 2480 | u-suhti. |  |  | 25914 | 11547 | 100% | name+values | 3.89 | [1.009, 1.01, 1.012, 1.014, 1.015, 1.017, 1.02, 1.021, 1.025] |  | N[7118] | ABOVE 2%, BELOW <1% |  |  | Urine |  |
-| 2481 | u-suhtih | kg/l | kg/l | 46612 | 13722 | 83% | name+unit+values | 0.01 | [1.01, 1.01, 1.013, 1.015, 1.015, 1.018, 1.02, 1.022, 1.025] | AF[1.01,1.03] AM[1,1.03] MF[1,1.03] MM[1,1.03] | N[5743];A[6711] |  |  |  | Urine |  |
-| 2482 | u-suhtih |  |  | 9855 | 3921 | 17% | name | 100 |  | AF[1.01,1.02] AM[1.01,1.03] MF[1.01,] | N[570];A[553] | ABOVE 3%, BELOW 1% |  |  | Urine |  |
-| 2483 | u-suhtiv |  |  | 766 | 525 | 100% | name+values | 0.13 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  |
-| 2484 | vb-temp | °c | °c | 18944 | 6043 | 96% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  | N[10] |  |  |  | Venous blood |  |
-| 2485 | vb-temp |  |  | 696 | 559 | 4% | name | 98.13 |  |  |  |  |  |  | Venous blood |  |
+| 2459 | -mar-iga |  |  | 128 | 113 | 100% | name | 100 |  |  |  | BELOW 9% |  |  |  |  |
+| 2460 | -mar-igg |  |  | 129 | 114 | 100% | name | 100 |  |  |  | BELOW 9% |  |  |  |  |
+| 2461 | -pakfin1 |  |  | 914 | 818 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2462 | -pakfinag3 |  |  | 245 | 234 | 100% | name | 100 |  |  |  | NEG 3% |  |  |  |  |
+| 2463 | du-mg | mmol | mmol | 609 | 556 | 79% | name+unit+values | 0.33 | [2.1, 2.6, 3.1, 3.5, 4, 4.4, 5, 5.7, 7] | AF[1,12] AM[1,12] | N[197];A[20] |  | dU-Magnesium |  | 24-hour urine |  |
+| 2464 | du-mg |  |  | 165 | 139 | 21% | name | 72.12 |  | AF[0.6,12] | N[7];A[8] | BELOW 13% | dU-Magnesium |  | 24-hour urine |  |
+| 2465 | li-varlikv |  |  | 111 | 96 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 2466 | p-magnesium | mmol/l | mmol/l | 3339 | 1668 | 95% | name+unit+values | 0 | [0.63, 0.7, 0.74, 0.77, 0.8, 0.82, 0.85, 0.88, 0.93] | AF[0.71,0.94] AM[0.71,0.94] | N[384];A[912];L[70];H[46] |  |  |  | Plasma |  |
+| 2467 | p-magnesium |  |  | 174 | 151 | 5% | name+values | 8.62 | [0.64, 0.72, 0.77, 0.8, 0.83, 0.85, 0.88, 0.9, 0.94] | AF[0.7,1] AM[0.7,1] | N[127];A[34] |  |  |  | Plasma |  |
+| 2468 | p-mg | mmol/l | mmol/l | 278449 | 73965 | 99% | name+unit+values | 0.03 | [0.64, 0.7, 0.74, 0.77, 0.8, 0.83, 0.86, 0.89, 0.94] | AF[0.71,0.94] AM[0.71,0.94] MF[0.7,1] MM[0.7,1] | N[56509];A[53948];L[21250];LL[231];H[8795];HH[36] |  | P -Magnesium |  | Plasma |  |
+| 2469 | p-mg |  |  | 2373 | 1508 | 1% | name | 100 |  | AF[0.71,0.94] AM[0.71,0.94] MF[0.71,0.94] MM[0.71,0.94] | N[24];A[442];L[12];LL[35] | BELOW 4% | P -Magnesium |  | Plasma |  |
+| 2470 | paketinosa |  |  | 236 | 163 | 88% | name | 100 |  |  |  |  |  |  |  |  |
+| 2471 | pt-taksim1 |  |  | 257 | 211 | 100% | name | 100 |  |  | N[172] |  |  |  | Patient |  |
+| 2472 | pt-taksim3 |  |  | 112 | 69 | 100% | name | 100 |  |  | N[105] |  |  |  | Patient |  |
+| 2473 | pt-valtim |  |  | 106 | 94 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2474 | pt-vartig |  |  | 2815 | 2783 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2475 | s-mg | mmol/l | mmol/l | 7304 | 5834 | 100% | name+unit+values | 0 | [0.77, 0.8, 0.83, 0.85, 0.86, 0.88, 0.9, 0.92, 0.95] | AF[0.71,0.94] AM[0.71,0.94] MF[0.71,0.94] | N[3288];A[209];L[152];H[642] |  | S -Magnesium |  | Serum |  |
+| 2476 | u-baktvi/oma |  |  | 629 | 262 | 100% | name | 100 |  |  |  | POS 3%, NEG 43%, ABOVE 7%, BELOW 2% |  |  | Urine |  |
+| 2477 | u-manip |  |  | 1799 | 447 | 100% | name | 100 |  |  | N[28] |  |  |  | Urine |  |
+| 2478 | u-mg | mmol/l | mmol/l | 138 | 110 | 84% | name+unit+values | 0.72 | [0.82, 1.31, 1.62, 2, 2.29, 2.97, 3.57, 4.3, 6.38] |  | N[19] |  | U -Magnesium |  | Urine |  |
+| 2479 | u-partik |  |  | 14758 | 4858 | 100% | name | 100 |  |  | N[21] |  |  |  | Urine |  |
+| 2480 | u-partikk |  |  | 5462 | 2206 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

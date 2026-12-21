@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,60 +142,94 @@ Here is group 121.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 407,178,970 |
-| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 12,293,620 |
-| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 185,449,030 |
-| 3029859 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 1,502,770 |
-| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.983 | 5,620,990 |
-| 1619025 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.962 | 19,297,660 |
-| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.954 | 300,519,620 |
-| 1619026 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.948 | 512,980 |
-| 3965919 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)/1.73 sq M | LOINC | TRUE | mL/min | 0.948 | 0 |
-| 36303797 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M among non black population | LOINC | TRUE | mL/min | 0.946 | 25,689,800 |
-| 42869913 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population | LOINC | TRUE | mL/min | 0.945 | 16,400 |
-| 3049187 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among non black population | LOINC | TRUE | mL/min | 0.941 | 119,983,520 |
-| 3029829 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among female population | LOINC | TRUE | mL/min | 0.932 | 65,860 |
+| 3010415 | cloBAZam [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3023964 | clonazePAM [Presence] in Urine | LOINC | TRUE |  | 1.000 | 57,210 |
+| 3017293 | Norclobazam [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 40762814 | Titanium [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 0 |
+| 3007218 | cloBAZam [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.932 | 2,350 |
+| 46234780 | Titanium [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.930 | 0 |
+| 3032341 | Norclobazam [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.923 | 1,790 |
+| 40758475 | cloBAZam+Norclobazam [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.920 | 0 |
+| 3031030 | Titanium [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.920 | 0 |
+| 3000570 | Elastase.pancreatic [Mass/mass] in Stool | LOINC | TRUE | /10*6 | 0.919 | 119,170 |
+| 3014950 | clonazePAM [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.913 | 2,980 |
+| 40763803 | clonazePAM [Presence] in Specimen | LOINC | TRUE |  | 0.912 | 2,970 |
+| 40762816 | Titanium [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.904 | 0 |
+| 40763376 | Norclobazam [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.901 | 0 |
+| 3009651 | clonazePAM [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.900 | 3,720 |
+| 3016642 | Titanium [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.896 | 0 |
+| 40762998 | Norclobazam [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.896 | 0 |
+| 3010067 | clonazePAM [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.895 | 1,570 |
+| 648890 | cloBAZam [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.892 | 0 |
+| 40763351 | cloBAZam [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.882 | 0 |
+| 3020043 | Norcitalopram [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.877 | 0 |
+| 646157 | clonazePAM [Measurement] in Urine | LOINC | FALSE |  | 0.876 | 0 |
+| 3014412 | Titanium [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.865 | 0 |
+| 40762948 | cloBAZam [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.862 | 0 |
+| 40762999 | Norclobazam [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.857 | 0 |
+| 40762694 | cloBAZam [Mass/volume] in Serum or Plasma by Confirmatory method | LOINC | TRUE | ug/L | 0.850 | 0 |
+| 3012843 | Norflunitrazepam [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.850 | 0 |
+| 40762817 | Titanium [Mass/mass] in Tissue | LOINC | TRUE | /10*6 | 0.849 | 0 |
+| 3041420 | cloBAZam [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.848 | 0 |
+| 3026408 | clonazePAM [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.838 | 3,950 |
+| 40762688 | cloBAZam [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.836 | 0 |
+| 3041399 | clonazePAM [Presence] in Gastric fluid | LOINC | TRUE |  | 0.836 | 0 |
+| 3049240 | Titanium [Mass/volume] in Specimen | LOINC | TRUE | ug/L | 0.836 | 0 |
+| 3020844 | Nordiazepam [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.835 | 0 |
+| 3003949 | Midazolam [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.833 | 0 |
+| 3030259 | Titanium [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.832 | 0 |
+| 3040811 | Titanium [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.831 | 0 |
+| 40762690 | cloBAZam [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.816 | 0 |
+| 3029957 | clonazePAM [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.814 | 0 |
+| 40763794 | 7-Aminoclonazepam [Presence] in Urine | LOINC | TRUE |  | 0.813 | 20,550 |
+| 3034965 | Elastase.pancreatic [Presence] in Stool | LOINC | TRUE |  | 0.808 | 202,760 |
+| 3035099 | Clorazepate [Presence] in Urine | LOINC | TRUE |  | 0.803 | 0 |
+| 3000374 | Elastase.pancreatic [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.799 | 7,030 |
+| 37162425 | Elastase mass content in faeces | SNOMED | TRUE |  | 0.797 | 0 |
+| 645995 | 7-Aminoclonazepam [Measurement] in Urine | LOINC | FALSE |  | 0.796 | 0 |
+| 46257490 | Methylenedioxyamphetamines (MDA, MDEA, MDMA) | CPT4 | TRUE |  | 0.796 | 6,236,690 |
+| 44808563 | 7-aminoclonazepam measurement | SNOMED | TRUE |  | 0.795 | 0 |
+| 40763795 | 7-Aminoclonazepam [Presence] in Specimen | LOINC | TRUE |  | 0.794 | 2,970 |
+| 40763793 | 7-Aminoclonazepam [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.789 | 0 |
+| 3003101 | Alpha 1 antitrypsin [Mass/mass] in Stool | LOINC | TRUE | /10*3 | 0.775 | 1,950 |
+| 3001667 | Chymotrypsin [Mass/mass] in Stool | LOINC | TRUE | /10*9 | 0.775 | 0 |
+| 3003815 | Chymotrypsin [Enzymatic activity/mass] in Stool | LOINC | TRUE | 10*3.U/kg | 0.764 | 0 |
+| 3020216 | 7-Aminoclonazepam [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.752 | 155,040 |
+| 40763832 | 7-Aminoclonazepam [Presence] in Gastric fluid | LOINC | TRUE |  | 0.750 | 0 |
+| 3014717 | Alpha 1 antitrypsin [Mass/volume] in Stool | LOINC | TRUE | mg/L | 0.749 | 1,080 |
+| 40761465 | 7-Aminoclonazepam/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*6 | 0.739 | 723,500 |
+| 3020535 | Elastase.pancreatic [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.739 | 14,260 |
+| 4005832 | Methylenedioxymethamphetamine measurement | SNOMED | TRUE |  | 0.738 | 0 |
+| 3048689 | Calprotectin [Mass/mass] in Stool | LOINC | TRUE | /10*6 | 0.737 | 327,940 |
+| 40761466 | 7-Aminoclonazepam [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.727 | 129,640 |
+| 1092278 | 7-Aminoclonazepam [Mass/volume] in Serum by LC/MS/MS | LOINC | TRUE | ug/L | 0.726 | 0 |
+| 44807600 | Methylenedioxymethamphetamine screening test | SNOMED | TRUE |  | 0.707 | 0 |
+| 3038807 | Methylenedioxymethamphetamine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.704 | 7,380 |
+| 648342 | Methylenedioxymethamphetamine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.699 | 0 |
+| 3022551 | Methylenedioxymethamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.698 | 157,010 |
+| 645265 | Methylenedioxymethamphetamine [Measurement] in Urine | LOINC | FALSE |  | 0.692 | 0 |
+| 3028004 | Methylenedioxymethamphetamine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.690 | 17,690 |
+| 44816550 | Methylenedioxymethamphetamine [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | ug/L | 0.688 | 1,110 |
+| 3041060 | Methylenedioxymethamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.686 | 25,560 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5241 | glom.suod.nopeusckd-epi | ml/min/173m2 | ml/min/173m2 | 39262 | 27048 | 100% | name+unit+values | 0 | [66, 74, 80, 85, 89, 93, 97, 102, 109] | AF[77,] AM[77,] | N[31054];L[8208] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5242 | glomerulussuodosnopeus,estimo | ml/min/173m2 | ml/min/173m2 | 90000 | 20500 | 99% | name+unit+values | 0 | [32, 48, 60, 69, 77, 84, 89, 96, 105] | AF[70,] AM[60,] | N[44910];A[6435];L[28545] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5243 | glomerulussuodosnopeus,estimo |  |  | 1320 | 977 | 1% | name | 100 |  | AF[70,] AM[60,] | L[10] | ABOVE <1% |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5244 | glomerulussuodosnopeus,estimoitu | ml/min/173m2 | ml/min/173m2 | 125911 | 31470 | 99% | name+unit+values | 0 | [34, 48, 58, 67, 75, 81, 87, 93, 101] | AF[60,] AM[60,] | N[28686];A[33173];L[15345] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5245 | glomerulussuodosnopeus,estimoitu |  |  | 1046 | 812 | 1% | name | 100 |  | AF[60,] AM[60,] | N[11] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5246 | glomerulussuodosnopeus,estimoitu(6354pt-gfre) | ml/min/173m2 | ml/min/173m2 | 2469 | 1321 | 100% | name+unit+values | 0 | [70, 76, 81, 85, 90, 94, 98, 103, 110] |  | N[1816];A[653] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5247 | glomerulussuodosnopeus,estimoitu(pt-gfre) | ml/min/173m2 | ml/min/173m2 | 3424 | 1964 | 100% | name+unit+values | 0 | [70, 78, 83, 88, 92, 96, 100, 104, 110] |  | N[2821];A[603] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5248 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 98554 | 17397 | 99% | name+unit+values | 0 | [39, 53, 62, 70, 77, 83, 88, 94, 103] | AF[60,] AM[60,] | N[1204];A[34098] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5249 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava |  |  | 769 | 600 | 1% | name | 98.18 |  | AF[70,] AM[60,] | N[23];A[16] | ABOVE 3% |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5250 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava,osatutk. | ml/min/173m2 | ml/min/173m2 | 7507 | 1963 | 49% | name+unit+values | 0 | [32, 43.5, 51.2, 57.3, 65.7, 74, 82.9, 91, 101] | AF[59,] AM[59,] | A[1033];L[3248] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5251 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava,osatutk. |  |  | 7809 | 2119 | 51% | name | 100 |  | AF[69,] AM[69,] |  | ABOVE 98% |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5252 | glomerulussuodosnopeus,estimoitu,kreatiniini-kystatiinic-kaava | ml/min/173m2 | ml/min/173m2 | 1138 | 319 | 97% | name+unit+values | 0 | [14, 19, 23, 28, 35, 42, 48, 60, 78] |  | A[1014] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula |
-| 5253 | glomerulussuodosnopeus,estimoitu,kystatiini | ml/min/173m2 | ml/min/173m2 | 2068 | 1414 | 99% | name+unit+values | 0 | [14, 19, 25, 32, 39, 48, 58, 71, 88] |  | N[195];A[729];L[916] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula |
-| 5254 | glomerulussuodosnopeus,estimoitukystatiinic:stä | ml/min/173m2 | ml/min/173m2 | 555 | 371 | 91% | name+unit+values | 0 | [12, 14, 19, 24, 30, 37, 49, 63, 90] |  | N[81];A[457] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula |
-| 5255 | pt-gfre | form | form | 4147 | 1592 | 0% | name+unit+values | 0 | [37, 46, 55, 63, 70, 77, 83, 87, 94] | AF[60,] | N[2447];A[1689] |  | Pt-Glomerulussuodosnopeus, estimoitu |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5256 | pt-gfre | ml/min/173m2 | ml/min/173m2 | 2844821 | 277992 | 100% | name+unit+values | 0.07 | [39, 55, 65, 74, 81, 87, 92, 98, 107] | AF[69,] AM[69,] | N[1120847];A[277794];L[544932];H[526] |  | Pt-Glomerulussuodosnopeus, estimoitu |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5257 | pt-gfre |  |  | 8032 | 6138 | 0% | name | 100 |  | AF[70,] AM[69,] | N[470];A[189];L[27] | ABOVE <1% | Pt-Glomerulussuodosnopeus, estimoitu |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5258 | pt-gfre-cg | ml/min | ml/min | 596 | 505 | 5% | name+unit+values | 0 | [42.2, 52, 58, 64, 69.6, 76, 84.4, 94, 113] | AF[90,] AM[90,] | N[458];A[74] |  | Pt-Glomerulussuodosnopeus, estimoitu, Cockcroftin-Gaultin kaava |  | Patient |  | Glomerular filtration rate.predicted [Volume Rate] in Serum, Plasma or Blood by Cockcroft-Gault formula |
-| 5259 | pt-gfre-cg | ml/min/173m2 | ml/min/173m2 | 9485 | 4159 | 77% | name+unit+values | 0 | [68, 75, 81, 85, 90, 94, 98, 102, 108] | AF[78,] AM[78,] | N[7567] |  | Pt-Glomerulussuodosnopeus, estimoitu, Cockcroftin-Gaultin kaava |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cockcroft-Gault formula |
-| 5260 | pt-gfre-cg |  |  | 2276 | 983 | 18% | name+values | 57.51 | [40.7, 49.9, 57, 62, 67, 74, 81.7, 90.3, 106.3] | AF[90,] AM[90,] | N[853];A[85];H[6] |  | Pt-Glomerulussuodosnopeus, estimoitu, Cockcroftin-Gaultin kaava |  | Patient |  | Glomerular filtration rate.predicted [Volume Rate] in Serum, Plasma or Blood by Cockcroft-Gault formula |
-| 5261 | pt-gfre-md | ml/min/173m2 | ml/min/173m2 | 30705 | 13403 | 40% | name+unit+values | 0 | [35, 46, 52, 57, 63, 73, 81, 90, 101] | AF[60,] AM[60,] | N[2993];A[10731];L[3209];H[528] |  | Pt-Glomerulussuodosnopeus, estimoitu, MDRD-tutkimuksen kaava (mittayksikkö: ml/min/1.73 m2) |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD) |
-| 5262 | pt-gfre-md |  |  | 46404 | 19585 | 60% | name | 100 |  | AF[60,] AM[60,] | N[405];A[11];L[4589] | ABOVE 98% | Pt-Glomerulussuodosnopeus, estimoitu, MDRD-tutkimuksen kaava (mittayksikkö: ml/min/1.73 m2) |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD) |
-| 5263 | pt-glomerulussuodosnopeus,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 37880 | 6929 | 99% | name+unit+values | 0 | [36, 49, 59, 67, 75, 81, 87, 93, 101] | AF[59,] AM[59,] | A[1988] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5264 | pt-glomerulussuodosnopeus,estimoitu | ml/min/173m2 | ml/min/173m2 | 150036 | 34204 | 100% | name+unit+values | 0 | [40, 54, 64, 72, 79, 84, 89, 94, 101] | AF[59,] AM[59,] | N[5916];A[42650];L[1552] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 5265 | pt-glomerulussuodosnopeus,estimoitu,ckd-ep | ml/min/173m2 | ml/min/173m2 | 1487 | 1035 | 100% | name+unit+values | 0 | [67, 74, 80, 84, 89, 93, 97, 101, 108] |  | N[1091];A[396] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5266 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaav | ml/min/173m2 | ml/min/173m2 | 5341 | 1849 | 100% | name+unit+values | 0 | [45, 56, 63, 69, 75, 80, 85, 90, 97] | AF[60,] AM[59,] | N[70];A[1566];L[29] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5267 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 309174 | 59962 | 97% | name+unit+values | 0 | [35, 49, 59, 68, 76, 82, 88, 93, 102] | AF[60,] AM[60,] | N[120938];A[94207];L[15532] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5268 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava |  |  | 8677 | 4227 | 3% | name | 100 |  | AF[59,] AM[59,] | N[5504] | ABOVE 89% |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5269 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus) | ml/min/173m2 | ml/min/173m2 | 77233 | 8746 | 99% | name+unit+values | 0 | [38, 53, 63, 71, 78, 84, 89, 94, 103] | AF[70,] | N[378];A[27585] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5270 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus) |  |  | 672 | 503 | 1% | name | 100 |  | AF[70,] AM[60,] |  |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5271 | pt-glomerulussuodosnopeus,estimoitu,kreatiniinista |  |  | 14746 | 11535 | 100% | name+values | 0.05 | [42, 52, 60, 67, 73, 79, 84, 89, 95] | AF[59,] | N[10020] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula |
-| 5272 | pt-glomerulussuodosnopeus,estimoitu,kystatiinic-kaava | ml/min/173m2 | ml/min/173m2 | 1417 | 442 | 99% | name+unit+values | 0 | [14, 18, 22, 27, 32, 39, 48, 61, 79] |  | A[1250] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula |
-| 5273 | pt-glomerulussuodosnopeus,estimoituckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 5743 | 4065 | 100% | name+unit+values | 0 | [61, 68, 73, 78, 81, 86, 91, 96, 103] | AF[77,] AM[77,] | N[3801];L[1942] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5274 | pt-glomerulussuodosnopeus,estimoitukreatiniinista | ml/min/173m2 | ml/min/173m2 | 54678 | 14685 | 100% | name+unit+values | 0 | [31, 46, 56, 66, 74, 81, 86, 92, 100] | AF[59,] AM[59,] | N[34212];A[20466] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula |
-| 5275 | pt-glomerulussuodosnopeus,pt-gfreepiestimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 8986 | 4380 | 100% | name+unit+values | 0 | [70, 76, 82, 86, 90, 95, 98, 103, 110] | AF[77,] AM[77,] | N[6986];A[2000] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5276 | pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 15418 | 4817 | 100% | name+unit+values | 0 | [40, 50, 58, 65, 72, 78, 84, 88, 95] | AF[60,] AM[60,] | N[6428];A[5520] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5277 | pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 54186 | 18482 | 100% | name+unit+values | 0 | [41, 53, 63, 70, 77, 82, 87, 92, 99] | AF[59,] AM[59,] | N[37364];A[1054];L[15768] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
-| 5278 | pt-glumerulussuodosnopeus,estimoitu,cjd-epikaava | ml/min/173m2 | ml/min/173m2 | 6300 | 2459 | 100% | name+unit+values | 0 | [40, 51, 60, 66, 72, 78, 83, 88, 94] | AF[59,] AM[60,] | N[2586];A[2119] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 5542 | -icsi |  |  | 134 | 115 | 100% | name | 100 |  |  | N[48] |  |  |  |  |  | Intracytoplasmic sperm injection |
+| 5543 | aminoklonatsepaami |  |  | 107 | 53 | 100% | name | 100 |  |  |  |  |  |  |  |  | 7-Aminoclonazepam |
+| 5544 | b-ti | ug/l | ug/l | 605 | 312 | 39% | name+unit+values | 0 | [2.2, 2.3, 2.5, 2.7, 2.9, 3.2, 3.6, 4.2, 6] |  | A[432] |  | B -Titaani |  | Blood |  | Titanium [Mass/volume] in Blood |
+| 5545 | b-ti |  |  | 959 | 447 | 61% | name | 97.91 |  |  | N[151];A[11] | BELOW 97% | B -Titaani |  | Blood |  | Titanium [Mass/volume] in Blood |
+| 5546 | ekstaasi |  |  | 112 | 57 | 100% | name | 100 |  |  |  |  |  |  |  |  | Methylenedioxymethamphetamine |
+| 5547 | f-elast1 | ug/g | ug/g | 13968 | 9810 | 67% | name+unit+values | 1.45 | [48, 96, 145, 197, 248, 304, 359, 415, 474] | AF[200,] AM[200,] MF[200,] MM[200,] | N[1625];A[3689];L[1389];H[282] |  | F -Elastaasi 1 |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
+| 5548 | f-elast1 |  |  | 6995 | 5851 | 33% | name | 100 |  | AF[200,] AM[200,] MF[200,] MM[200,] | N[1223];A[1389];L[395] | ABOVE 69%, BELOW 22% | F -Elastaasi 1 |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
+| 5549 | f-elastaasi-1 | ug/g | ug/g | 150 | 123 | 48% | name+unit+values | 0 | [29, 64, 125, 171, 249, 318, 391, 452, 598] | AF[200,] AM[200,] | N[19];A[40];L[25] |  |  |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
+| 5550 | f-elastaasi-1 |  |  | 161 | 136 | 52% | name | 60.25 |  | AF[200,] | N[13];L[46] | ABOVE 47% |  |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
+| 5551 | f-elastaasi1 | ug/g | ug/g | 336 | 259 | 68% | name+unit+values | 1.19 | [60, 103, 124, 154, 182, 216, 259, 309, 402] | AF[200,] | N[33];A[178];L[8] |  |  |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
+| 5552 | f-elastaasi1 |  |  | 157 | 141 | 32% | name | 100 |  | AF[200,] | N[28];A[14] | ABOVE 49% |  |  | Feces |  | Pancreatic elastase 1 [Mass/mass] in Stool |
+| 5553 | hitachi |  |  | 260 | 238 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5554 | pt-icsi |  |  | 108 | 72 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Intracytoplasmic sperm injection |
+| 5555 | s-klobat | umol/l | umol/l | 429 | 93 | 85% | name+unit+values | 0 | [0.2, 0.23, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 1.3] | AF[0.1,1] | N[200];A[70];H[18] |  | S -Klobatsaami |  | Serum |  | Clobazam [Moles/volume] in Serum or Plasma |
+| 5556 | s-norklob | umol/l | umol/l | 447 | 98 | 94% | name+unit+values | 0 | [2, 3.43, 4.7, 7, 8.5, 10.5, 12.1, 14.1, 17.15] | AF[1,10.5] AM[1,10.5] | N[142];A[142];L[14];H[65] |  | S -Norklobatsaami |  | Serum |  | Norclobazam [Moles/volume] in Serum or Plasma |
+| 5557 | u-klona-o |  |  | 103 | 89 | 100% | name | 100 |  |  |  | POS 27%, NEG 73% |  | Klonatsepaami (kval) | Urine | Qualitative test (also semi-quantitative) | Clonazepam [Presence] in Urine |
 

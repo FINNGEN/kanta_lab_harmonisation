@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,35 +158,53 @@ Here is group 131 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5738 | -kudosnäytteenhistologinentutkimus,makropreparaatti |  |  | 528 | 514 | 100% | name | 100 |  |  | N[106] |  |  |  |  |  |
-| 5739 | br-pad-4 |  |  | 5558 | 4838 | 100% | name | 100 |  |  | N[150];A[225];AA[1333] |  | Br-Rinnan histologinen tutkimus, laaja leikkauspreparaatti |  |  |  |
-| 5740 | gi-pad-4 |  |  | 4626 | 4310 | 100% | name | 100 |  |  | N[311];A[137];AA[944] |  | Gi-Gi-alueen näytteen histologinen tutkimus, laaja leikkauspreparaatti |  | Gastrointestinal canal |  |
-| 5741 | kudoksenhistologinentutkimus,pienikudosnäyte |  |  | 2104 | 1324 | 100% | name | 100 |  |  | A[322] |  |  |  |  |  |
-| 5742 | kudosnäytteenhist.tutk.,laajaleik.prep. |  |  | 695 | 510 | 100% | name | 100 |  |  | A[283] |  |  |  |  |  |
-| 5743 | kudosnäytteenhist.tutk.,suppealeikkauspreparaatti |  |  | 989 | 784 | 100% | name | 100 |  |  | A[75] |  |  |  |  |  |
-| 5744 | kudosnäytteenhistologinentutkimus,pienikudosnäyte |  |  | 4570 | 3066 | 100% | name | 100 |  |  | N[181];A[465] |  |  |  |  |  |
-| 5745 | kudosnäytteenhistologinentutkimus,suppealeikkauspreparaatti |  |  | 576 | 456 | 100% | name | 100 |  |  | A[19] |  |  |  |  |  |
-| 5746 | lu-pad |  |  | 2366 | 1653 | 100% | name | 100 |  |  | N[488];A[14];AA[657] |  | Lu-Keuhkon histologinen tutkimus, parenkyymitaudin selvittely; Lu-Keuhkon parenkyymitaudin selvittely, biopsianäyte |  | Lung |  |
-| 5747 | lu-pad-4 |  |  | 828 | 762 | 100% | name | 100 |  |  | N[68];A[23];AA[253] |  | Lu-Keuhkonäytteen histologinen tutkimus, laaja leikkauspreparaatti |  | Lung |  |
-| 5748 | ts-histologinentutkimus,1-3näytettä |  |  | 948 | 587 | 100% | name | 100 |  |  | N[553] |  |  |  | Tissue |  |
-| 5749 | ts-kudoksenhistologinentutkimus,laajaleikkauspreparaatti |  |  | 517 | 336 | 100% | name | 100 |  |  | A[173] |  |  |  | Tissue |  |
-| 5750 | ts-kudoksenhistologinentutkimus,suppealeikkauspreparaatti |  |  | 1125 | 791 | 100% | name | 100 |  |  | A[97] |  |  |  | Tissue |  |
-| 5751 | ts-kudosnäytteenhist.tutk.,suppealeikkauspreparaatti |  |  | 1326 | 962 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 5752 | ts-kudosnäytteenhistol.tutk.(1-3näyt.) |  |  | 3845 | 2299 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 5753 | ts-kudosnäytteenhistologinenerikois-/lisävärjäys |  |  | 1385 | 1224 | 100% | name | 100 |  |  | N[281] |  |  |  | Tissue |  |
-| 5754 | ts-kudosnäytteenhistologinentutkimus,laajaleik |  |  | 1116 | 778 | 100% | name | 100 |  |  | A[384] |  |  |  | Tissue |  |
-| 5755 | ts-kudosnäytteenhistologinentutkimus,pieni |  |  | 4259 | 2616 | 100% | name | 100 |  |  | A[503] |  |  |  | Tissue |  |
-| 5756 | ts-kudosnäytteenhistologinentutkimus,pienikudosnäyte |  |  | 3013 | 1835 | 100% | name | 100 |  |  | A[534] |  |  |  | Tissue |  |
-| 5757 | ts-kudosnäytteenhistologinentutkimus,suppeaprepar |  |  | 1112 | 859 | 100% | name | 100 |  |  | A[105] |  |  |  | Tissue |  |
-| 5758 | ts-kudosnäytteenhistologinentutkimus1-3n |  |  | 936 | 553 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 5759 | ts-pad-1 |  |  | 274076 | 151330 | 100% | name | 100 |  |  | N[26649];A[2125];AA[8620] |  | Ts-Kudosnäytteen histologinen tutkimus, 1-3 eriteltyä pientä näytettä, samaan kokonaisuuteen kuuluvia |  | Tissue |  |
-| 5760 | ts-pad-2 |  |  | 10499 | 9053 | 100% | name | 100 |  |  | N[381];A[14];AA[208] |  | Ts-Kudosnäytteen histologinen tutkimus, 4 tai useampia eriteltyjä pieniä näytteitä |  | Tissue |  |
-| 5761 | ts-pad-3 |  |  | 82572 | 62136 | 100% | name | 100 |  |  | N[13101];A[790];AA[5441] |  | Ts-Kudosnäytteen histologinen tutkimus, suppea leikkauspreparaatti |  | Tissue |  |
-| 5762 | ts-pad-4 |  |  | 36176 | 29691 | 100% | name | 100 |  |  | N[6197];A[613];AA[4289] |  | Ts-Kudosnäytteen histologinen tutkimus, laaja leikkauspreparaatti |  | Tissue |  |
-| 5763 | ts-pad-5 |  |  | 5120 | 4569 | 100% | name | 100 |  |  | N[778];A[8];AA[1316] |  | Ts-Erittäin laaja histologinen tutkimus tai monielinkudospreparaatti |  | Tissue |  |
-| 5764 | ts-pad4-hn |  |  | 974 | 874 | 100% | name | 100 |  |  | N[84];AA[254] |  | Ts-Pään ja kaulan alueen histologinen tutkimus, laaja leikkauspreparaatti |  | Tissue |  |
-| 5765 | ts-padcns |  |  | 1224 | 1021 | 100% | name | 100 |  |  | N[35] |  | Ts-Keskushermoston histologinen tutkimus, kirurginen näyte |  | Tissue |  |
-| 5766 | ts-yksinkertainenhistologinentutkimus(perusterv |  |  | 519 | 455 | 100% | name | 100 |  |  | N[186] |  |  |  | Tissue |  |
-| 5767 | ts-yksinkertainenhistologinentutkimus(perusterv.huolto)turku |  |  | 1471 | 1364 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 5768 | ug-pad-4 |  |  | 4926 | 4577 | 100% | name | 100 |  |  | N[258];A[44];AA[595] |  | Ug- Urogenitaalialueen näytteen histologinen tutkimus, laaja leikkauspreparaatti |  |  |  |
+| 6009 | -em-bl |  |  | 104 | 97 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6010 | -hdl/kol | % | % | 5342 | 3622 | 100% | name+unit+values | 0 | [21, 25, 28, 31, 34, 37, 40, 44, 49] |  | N[912] |  |  |  |  |  |
+| 6011 | -hdl/kol. | % | % | 6937 | 4436 | 100% | name+unit+values | 0 | [21, 25, 29, 32, 35, 38, 41, 46, 51] |  | N[1234] |  |  |  |  |  |
+| 6012 | -vi |  |  | 110 | 98 | 100% | name | 100 |  |  |  |  |  |  |  | Culture |
+| 6013 | ab-o2-vol | % | % | 266987 | 26383 | 96% | name+unit+values | 0 | [11.7, 12.6, 13.3, 14, 14.8, 15.6, 16.4, 17.4, 18.8] | AF[18,23] AM[18,23] MF[18,23] MM[18,23] | N[29317];A[38823];L[170923];H[499] |  |  |  | Arterial blood |  |
+| 6014 | ab-o2-vol | vol% | vol% | 1492 | 427 | 1% | name+unit+values | 0 | [11.9, 13.1, 14.1, 15, 15.7, 16.5, 17.4, 18.4, 19.7] | AF[16,23] AM[16,23] | A[795] |  |  |  | Arterial blood |  |
+| 6015 | ab-o2-vol |  |  | 9286 | 1920 | 3% | name | 99.5 |  | AF[15,23] AM[15,23] | N[28];A[4867] |  |  |  | Arterial blood |  |
+| 6016 | b-hbfvol |  |  | 156 | 146 | 91% | name | 100 |  |  | N[75] | BELOW 94% |  |  | Blood |  |
+| 6017 | b-hkr.fol |  |  | 153 | 116 | 85% | name+values | 0 | [0.36, 0.37, 0.38, 0.4, 0.41, 0.42, 0.43, 0.45, 0.46] |  | A[32] |  |  |  | Blood |  |
+| 6018 | b-molbiol |  |  | 592 | 380 | 100% | name | 100 |  |  | N[30] |  |  |  | Blood |  |
+| 6019 | bm-molbiol |  |  | 2435 | 1084 | 100% | name | 100 |  |  | N[151] |  |  |  | Bone marrow |  |
+| 6020 | bm-molbiot |  |  | 116 | 44 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 6021 | cu-vm | ml | ml | 2756 | 1051 | 77% | name+unit+values | 0.07 | [297, 375, 450, 524, 604, 682, 783, 909, 1100] |  | N[461] |  |  |  | Collected urine |  |
+| 6022 | cu-vm |  |  | 828 | 599 | 23% | name+values | 11.47 | [282, 375, 448, 517, 596, 673, 789, 938, 1165] |  | N[710] |  |  |  | Collected urine |  |
+| 6023 | du-vm | ml | ml | 866 | 478 | 92% | name+unit+values | 0 | [1036, 1280, 1530, 1739, 1930, 2161, 2399, 2690, 3031] |  | N[62] |  |  |  | 24-hour urine |  |
+| 6024 | du-vmml | ml | ml | 261 | 132 | 78% | name+unit+values | 0.38 | [710, 1100, 1450, 1650, 1850, 2100, 2350, 2600, 2900] |  | N[65] |  |  |  | 24-hour urine |  |
+| 6025 | e-rdw(ko) | % | % | 509 | 414 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] |  | N[488];A[21] |  |  |  | Erythrocyte |  |
+| 6026 | erisopimus |  |  | 286 | 267 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6027 | hdl/kol | % | % | 229219 | 49629 | 99% | name+unit+values | 0 | [21, 25, 28, 30, 33, 35, 38, 42, 47] |  | N[23298] |  |  |  |  |  |
+| 6028 | hdl/kol |  |  | 2193 | 2047 | 1% | name | 100 |  |  | N[7] |  |  |  |  |  |
+| 6029 | hdl/kol. | % | % | 20997 | 15359 | 99% | name+unit+values | 0 | [23, 27, 30, 33, 36, 39, 42, 45, 50] |  |  |  |  |  |  |  |
+| 6030 | hdl/kol. |  |  | 175 | 174 | 1% | name | 100 |  |  |  |  |  |  |  |  |
+| 6031 | ks-viabil |  |  | 220 | 190 | 100% | name | 100 |  |  | N[77] |  |  |  |  |  |
+| 6032 | mb-o2-vol | % | % | 375 | 151 | 100% | name+unit+values | 0 | [5.5, 7, 8.2, 8.8, 9.4, 10, 10.7, 11.3, 12.3] |  | N[338] |  |  |  |  |  |
+| 6033 | oma-audio |  |  | 157 | 142 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6034 | p-pbmcbio |  |  | 448 | 445 | 100% | name | 100 |  |  | N[367] |  |  |  | Plasma |  |
+| 6035 | pt-esopais |  |  | 157 | 155 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 6036 | pt-esozmot |  |  | 499 | 487 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 6037 | pt-hembio |  |  | 138 | 111 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 6038 | puheaudio |  |  | 156 | 154 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6039 | s-e2 | nmol/l | nmol/l | 11047 | 7538 | 80% | name+unit+values | 2.52 | [0.07, 0.1, 0.13, 0.155, 0.2, 0.26, 0.37, 0.54, 0.97] | AM[,0.16] | N[2740];A[111];H[386] |  | S -Estradioli |  | Serum |  |
+| 6040 | s-e2 |  |  | 2738 | 2197 | 20% | name+values | 85.35 | [0.068, 0.095, 0.114, 0.14, 0.17, 0.2, 0.264, 0.37, 0.6] | AM[,0.13] | N[362];A[32] | BELOW 74% | S -Estradioli |  | Serum |  |
+| 6041 | s-estdio | nmol/l | nmol/l | 344 | 302 | 70% | name+unit+values | 0 | [0.08, 0.09, 0.12, 0.15, 0.18, 0.21, 0.3, 0.44, 0.63] | AM[,0.13] | N[15];A[16];H[22] |  |  |  | Serum |  |
+| 6042 | s-estdio |  |  | 146 | 143 | 30% | name+values | 43.84 | [0.1, 0.11, 0.13, 0.15, 0.17, 0.19, 0.24, 0.31, 0.5] |  |  | BELOW 41% |  |  | Serum |  |
+| 6043 | s-estdiol | nmol/l | nmol/l | 720 | 375 | 71% | name+unit+values | 0.97 | [0.013, 0.021, 0.04, 0.07, 0.09, 0.116, 0.15, 0.2, 0.37] |  | N[358] |  |  |  | Serum |  |
+| 6044 | s-estdiol |  |  | 297 | 193 | 29% | name | 87.21 |  |  | N[156] | ABOVE 2%, BELOW 81% |  |  | Serum |  |
+| 6045 | s-prlbio | mu/l | mu/l | 2635 | 1850 | 94% | name+unit+values | 0 | [126, 173, 214, 264, 328, 422, 544, 727, 1284] |  | N[617] |  |  |  | Serum |  |
+| 6046 | s-prlbio |  |  | 119 | 113 | 4% | name+values | 26.89 | [113, 142, 195, 248, 306, 397, 526, 694, 996] |  | N[7] |  |  |  | Serum |  |
+| 6047 | ts-em-valu |  |  | 373 | 363 | 100% | name | 100 |  |  | N[6] |  |  |  | Tissue |  |
+| 6048 | ts-vgh-ml |  |  | 309 | 293 | 100% | name | 100 |  |  | N[75] |  |  |  | Tissue |  |
+| 6049 | u.-bil-o |  |  | 189 | 185 | 100% | name | 100 |  |  |  | POS 21%, NEG 79% |  |  |  | Qualitative test (also semi-quantitative) |
+| 6050 | vb-o2-vol | % | % | 17383 | 5626 | 100% | name+unit+values | 0.01 | [7, 8.4, 9.3, 10.1, 10.8, 11.5, 12.4, 13.6, 15.7] | AF[13,18] AM[13,18] MM[13,18] | N[3442];A[252];L[12847];H[636] |  |  |  | Venous blood |  |
+| 6051 | vi | form | form | 101 | 85 | 29% | name+unit | 100 |  |  |  |  |  |  |  |  |
+| 6052 | vi |  |  | 251 | 217 | 71% | name | 100 |  |  |  |  |  |  |  |  |
+| 6053 | zb-o2-vol | % | % | 4877 | 736 | 80% | name+unit+values | 0 | [7.3, 8.3, 9, 9.6, 10.2, 10.9, 11.5, 12.4, 13.5] | AF[13,18] AM[13,18] | N[73];A[3771];L[80] |  |  |  | Central blood |  |
+| 6054 | zb-o2-vol | vol% | vol% | 142 | 16 | 2% | name+unit | 0 |  |  | A[50] |  |  |  | Central blood |  |
+| 6055 | zb-o2-vol |  |  | 1067 | 145 | 18% | name | 100 |  |  |  |  |  |  | Central blood |  |
+| 6056 | äänesaudio |  |  | 2795 | 2573 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6057 | äänesaudiometria |  |  | 266 | 255 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,50 +158,38 @@ Here is group 43 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1943 | -askirje |  |  | 841 | 741 | 100% | name | 100 |  |  | N[436] |  |  |  |  |  |
-| 1944 | -kiire |  |  | 731 | 555 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |
-| 1945 | b-angap | mmol/l | mmol/l | 51727 | 8124 | 86% | name+unit+values | 0 | [7, 8, 9, 10, 11, 12, 13, 14, 16] | AF[8,16] AM[8,16] MF[8,16] MM[8,16] | A[11853] |  |  | Anionivaje | Blood |  |
-| 1946 | b-angap |  |  | 8184 | 1531 | 14% | name+values | 98.31 | [-4, -3, -3, -2, -2, -2, -1, -1, -1] | AF[8,16] AM[8,16] | A[122] |  |  | Anionivaje | Blood |  |
-| 1947 | b-anionivaje | mmol/l | mmol/l | 11673 | 2774 | 99% | name+unit+values | 0 | [8, 9, 11, 12, 13, 13, 14, 16, 18] | AF[8,16] AM[8,16] | N[2698];A[2128];L[253];H[503] |  |  |  | Blood |  |
-| 1948 | down-riski |  |  | 3450 | 2634 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  |
-| 1949 | down-risuh |  |  | 19824 | 12474 | 100% | name | 100 |  |  | N[4496] |  |  |  |  |  |
-| 1950 | f-kystat |  |  | 7018 | 3779 | 100% | name | 100 |  |  | N[460];A[363] | NEG 2% |  |  | Feces |  |
-| 1951 | ikäriski |  |  | 21402 | 14476 | 100% | name | 100 |  |  | N[4335] |  |  |  |  |  |
-| 1952 | kiire |  |  | 507 | 445 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |
-| 1953 | kissa |  |  | 638 | 608 | 77% | name+values | 77.27 | [0.16, 0.44, 0.8, 1.2, 2.1, 3, 4.8, 6.8, 15] | AF[,0.35] AM[,0.35] | N[11];A[135] | ABOVE 2%, BELOW 75% |  |  |  |  |
-| 1954 | koivu |  |  | 647 | 619 | 73% | name+values | 67.7 | [0.4, 0.76, 1.4, 2.6, 3.9, 6, 9.4, 20, 37] | AF[,0.35] AM[,0.35] MF[,0.35] | N[12];A[216] | ABOVE 4%, BELOW 64% |  |  |  |  |
-| 1955 | p-angap | mmol/l | mmol/l | 5888 | 3222 | 96% | name+unit+values | 0 | [6, 7, 8, 8, 9, 9, 10, 11, 13] | AF[8,16] AM[8,16] MM[8,16] | A[1802] |  | P -Anionivaje |  | Plasma |  |
-| 1956 | p-k-ses | mmol/l | mmol/l | 571 | 149 | 97% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.2, 4.3, 4.5, 4.7, 5.26] |  | A[136] |  |  |  | Plasma |  |
-| 1957 | p-kysc | mg/l | mg/l | 61163 | 13671 | 100% | name+unit+values | 0.03 | [0.85, 0.97, 1.09, 1.23, 1.41, 1.63, 1.92, 2.33, 3.11] | AF[0,1.2] AM[0,1.2] MF[0,1] MM[0,1] | N[6631];A[21864];H[20279] |  | P -Kystatiini C |  | Plasma |  |
-| 1958 | p-kystatiinic | mg/l | mg/l | 1074 | 682 | 98% | name+unit+values | 0 | [0.9, 1.01, 1.13, 1.25, 1.44, 1.63, 1.9, 2.39, 3.13] | AF[0,1.2] AM[0,1.2] | N[23];A[720];H[26] |  |  |  | Plasma |  |
-| 1959 | pt-keli-su |  |  | 1886 | 1771 | 100% | name | 100 |  |  |  | BELOW 4% |  |  | Patient |  |
-| 1960 | pt-keli-xl |  |  | 692 | 685 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1961 | pt-keliseu |  |  | 1388 | 1350 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1962 | pt-kiire |  |  | 11794 | 8497 | 100% | name | 100 |  |  | N[300] |  |  |  | Patient |  |
-| 1963 | pt-klr-tau |  |  | 661 | 612 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1964 | pt-klr-tje |  |  | 3301 | 3035 | 97% | name | 100 |  |  | N[83] |  |  |  | Patient |  |
-| 1965 | s-k/l-s-v | ratio | ratio | 42563 | 13253 | 98% | name+unit+values | 0 | [0.18, 0.77, 1.01, 1.2, 1.39, 1.62, 2.01, 3.55, 14.9] | AF[0.52,1.4] AM[0.52,1.4] | N[4614];A[17001];L[1950];H[6733] |  |  |  | Serum | Free or unconjugated |
-| 1966 | s-k/l-s-v |  |  | 889 | 279 | 2% | name | 100 |  | AF[0.52,1.4] AM[0.52,1.4] | N[72];A[219] | BELOW 3% |  |  | Serum | Free or unconjugated |
-| 1967 | s-keli-s |  |  | 506 | 502 | 100% | name | 100 |  |  |  |  |  |  | Serum | Stimulation, stimulated |
-| 1968 | s-kelia-l |  |  | 546 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1969 | s-kelia-m |  |  | 1699 | 1667 | 100% | name | 100 |  |  |  |  |  |  | Serum | Supine (lying down) |
-| 1970 | s-keliab |  |  | 9351 | 6608 | 100% | name | 100 |  |  | N[418] |  |  |  | Serum |  |
-| 1971 | s-keliat1 |  |  | 535 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1972 | s-kelila |  |  | 1465 | 1334 | 100% | name | 100 |  |  | N[89] |  |  |  | Serum |  |
-| 1973 | s-keliseu |  |  | 30985 | 26396 | 100% | name | 100 |  |  | N[9044] |  |  |  | Serum |  |
-| 1974 | s-keliseul |  |  | 10249 | 8340 | 100% | name | 100 |  |  | N[770] |  |  |  | Serum |  |
-| 1975 | s-kelisu |  |  | 3374 | 2870 | 100% | name | 100 |  |  | N[729] |  |  |  | Serum |  |
-| 1976 | s-kissae | u/ml | u/ml | 2265 | 2140 | 62% | name+unit+values | 0 | [0, 0.01, 0.03, 0.08, 0.27, 0.71, 1.7, 4.22, 13.2] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[213];A[701];H[382] |  |  |  | Serum |  |
-| 1977 | s-kissae |  |  | 1410 | 1311 | 38% | name+values | 80.92 | [0.01, 0.02, 0.08, 0.41, 0.92, 1.77, 3.28, 7.07, 18.4] | AF[0,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[229];A[94];H[109] | ABOVE 3%, BELOW 43% |  |  | Serum |  |
-| 1978 | s-koirae | u/ml | u/ml | 2296 | 2167 | 62% | name+unit+values | 0 | [0.01, 0.03, 0.06, 0.12, 0.25, 0.53, 1.14, 2.7, 8.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[224];A[692];H[353] |  |  |  | Serum |  |
-| 1979 | s-koirae |  |  | 1426 | 1324 | 38% | name+values | 80.22 | [0.02, 0.04, 0.12, 0.25, 0.46, 0.89, 2, 5.86, 11.7] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[219];A[79];H[106] | ABOVE 2%, BELOW 44% |  |  | Serum |  |
-| 1980 | s-koivspe | u/ml | u/ml | 788 | 744 | 75% | name+unit+values | 8.12 | [0.01, 0.1, 0.31, 0.87, 2.15, 4.85, 9.9, 17, 40.9] |  | N[6];A[377] |  |  |  | Serum |  |
-| 1981 | s-kysc | mg/l | mg/l | 6022 | 2783 | 87% | name+unit+values | 0 | [0.81, 0.89, 0.97, 1.06, 1.17, 1.31, 1.51, 1.8, 2.32] | AF[0.62,1.11] AM[0.61,1.2] | N[734];A[2059];H[477] |  | S -Kystatiini C |  | Serum |  |
-| 1982 | s-kysc |  |  | 869 | 489 | 13% | name+values | 16 | [0.94, 1.12, 1.25, 1.37, 1.55, 1.78, 1.97, 2.31, 3] | AF[0.7,1.53] AM[0.7,1.53] | A[583] |  | S -Kystatiini C |  | Serum |  |
-| 1983 | t18-riski |  |  | 3421 | 2606 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  |
-| 1984 | tr13riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1985 | tr18riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1986 | tri18risuh |  |  | 18779 | 12300 | 100% | name | 100 |  |  | N[4258] |  |  |  |  |  |
-| 1987 | ts-kiire |  |  | 720 | 556 | 100% | name | 100 |  |  | A[243] |  |  |  | Tissue |  |
-| 1988 | u-käsma |  |  | 954 | 496 | 100% | name | 100 |  |  | N[252] |  |  |  | Urine |  |
+| 1976 | -pyör.s. | e6/ml | e6/ml | 1651 | 1201 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.3, 1.9, 3.3] |  | N[764] |  |  |  |  |  |
+| 1977 | ab-vkperus |  |  | 2759 | 1392 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 1978 | as-perust |  |  | 265 | 108 | 100% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  |
+| 1979 | b.pertus |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 1980 | cb-vkperus |  |  | 1032 | 412 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 1981 | d.pteronys | u/ml | u/ml | 111 | 108 | 15% | name+unit+values | 0 | [0.39, 0.47, 0.56, 0.66, 0.91, 1.2, 1.7, 2.64, 5.69] |  | A[101] |  |  |  |  |  |
+| 1982 | d.pteronys |  |  | 603 | 574 | 82% | name+values | 80.43 | [0.35, 0.48, 0.54, 0.82, 1.2, 1.79, 2.77, 4.21, 11.1] | AF[,0.35] AM[,0.35] | N[10];A[104] | BELOW 80% |  |  |  |  |
+| 1983 | li-perust |  |  | 2389 | 1710 | 100% | name | 100 |  |  | N[7] |  |  |  | Cerebrospinal fluid |  |
+| 1984 | li-perust1 |  |  | 245 | 215 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 1985 | li-perust2 |  |  | 244 | 214 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 1986 | li-perust3 |  |  | 245 | 215 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 1987 | p-apcres. | form | form | 3154 | 2854 | 99% | name+unit+values | 0 | [2.5, 2.7, 2.8, 2.9, 2.9, 3, 3, 3.1, 3.2] | AF[2.2,] AM[2.2,] MF[2.2,] MM[2.2,] | N[322];A[163];L[31];H[35] |  |  |  | Plasma |  |
+| 1988 | p-posturea | mmol/l | mmol/l | 1584 | 157 | 92% | name+unit+values | 0.06 | [2.6, 3.2, 3.7, 4.3, 4.8, 5.4, 6.1, 6.8, 8.1] |  |  |  |  |  | Plasma |  |
+| 1989 | p-posturea |  |  | 146 | 68 | 8% | name+values | 2.05 | [3, 3, 3, 4, 4, 5, 6, 6, 8] |  |  |  |  |  | Plasma |  |
+| 1990 | p-pre-urea | mmol/l | mmol/l | 338 | 35 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 1991 | p-preurea | mmol/l | mmol/l | 2928 | 178 | 90% | name+unit+values | 0 | [11.6, 13.4, 14.9, 16.4, 17.7, 19, 20.4, 22.2, 24.9] |  |  |  |  |  | Plasma |  |
+| 1992 | p-preurea |  |  | 327 | 105 | 10% | name+values | 0 | [10, 13, 14, 16, 17, 19, 20, 22, 25] |  |  |  |  |  | Plasma |  |
+| 1993 | pd-perust |  |  | 238 | 27 | 100% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 1994 | perus-s |  |  | 1124 | 514 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |
+| 1995 | pf-perust |  |  | 334 | 260 | 100% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 1996 | post-urea | mmol/l | mmol/l | 279 | 31 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 1997 | pt-sppesu |  |  | 141 | 68 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 1998 | s-pr3abg |  |  | 788 | 744 | 94% | name | 98.6 |  | AF[,2] AM[,2] | N[6];H[9] | BELOW 98% |  |  | Serum |  |
+| 1999 | s-prlrec | % | % | 2667 | 1878 | 96% | name+unit+values | 0.04 | [63, 69, 71, 74, 76, 77, 79, 82, 86] | AF[60,] | N[613] |  |  |  | Serum |  |
+| 2000 | s-prlrec |  |  | 123 | 116 | 4% | name+values | 29.27 | [59, 63, 66, 69, 72, 74, 76, 79, 81] |  | N[10] |  |  |  | Serum |  |
+| 2001 | s-prlrec,saanto | % | % | 112 | 80 | 100% | name+unit+values | 0 | [71.6, 75, 77, 78, 79, 80, 82, 83, 86] |  |  |  |  |  | Serum |  |
+| 2002 | sp-pesu |  |  | 1185 | 622 | 100% | name | 100 |  |  |  |  |  |  | Sperm / semen |  |
+| 2003 | sp-pesud |  |  | 150 | 31 | 100% | name | 100 |  |  | N[76] |  |  |  | Sperm / semen |  |
+| 2004 | sy-perust |  |  | 1367 | 1076 | 100% | name | 100 |  |  | N[25] |  |  |  | Synovial fluid |  |
+| 2005 | ts-breast |  |  | 1475 | 1384 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2006 | u-preg-o |  |  | 103 | 89 | 100% | name | 100 |  |  |  | POS 15%, NEG 85% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 2007 | u-pregact |  |  | 495 | 99 | 100% | name | 100 |  |  |  | POS 6%, NEG 42% |  |  | Urine |  |
+| 2008 | vb-vkperus |  |  | 5512 | 1334 | 100% | name | 100 |  |  | A[3497] |  |  |  | Venous blood |  |
+| 2009 | zb-vkperus |  |  | 3759 | 607 | 100% | name | 100 |  |  |  |  |  |  | Central blood |  |
 

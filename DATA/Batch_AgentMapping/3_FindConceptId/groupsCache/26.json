@@ -1,466 +1,668 @@
 {
   "rows": [
     {
-      "row_id": 1152,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV bcs co+in+rsv in TEST_NAME ; RNA panel bcs multiplex respiratory panel ; in Respiratory system specimen bcs no specimen stated in leading '-' ; by NAA with probe detection bcs standard multiplex method though not stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "646531",
-          "reason": "Out-of-target Ag panel by Rapid immunoassay if the local test is a point-of-care antigen test rather than NAA"
-        }
-      ]
-    },
-    {
-      "row_id": 1153,
-      "omop_concept_id": "1091136",
-      "omop_concept_name": "Microscopic observation [Identifier] in Specimen",
-      "reasoning": "Microscopic observation bcs mikr in TEST_NAME ; [Identifier] bcs qualitative microscopy observation with 100% missing values ; in Specimen bcs unspecified x in -mikrx ; no method bcs none stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3012236",
-          "reason": "Wet preparation microscopy if local code refers to wet mount"
-        },
-        {
-          "omop_concept_id": "3003905",
-          "reason": "Smear microscopy if local code refers to stained smear"
-        }
-      ]
-    },
-    {
-      "row_id": 1154,
-      "omop_concept_id": "42870366",
-      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
-      "reasoning": "Fibrin D-dimer bcs d-dimer in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 0.16-1.67 with reference range <=0.5 ; in Blood bcs b- prefix ; by Rapid immunoassay bcs only in-target LOINC Blood D-dimer concept for FEU mg/L",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "37209010",
-          "reason": "SNOMED whole blood D-dimer FEU mass concentration with no method specified, matching the <=0.5 mg/l FEU reference range"
-        },
-        {
-          "omop_concept_id": "647499",
-          "reason": "Out-of-target LOINC concept for Immunoassay.FEU in Serum, Plasma or Blood"
-        }
-      ]
-    },
-    {
-      "row_id": 1155,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs dif in b-difmorf ; method unspecified bcs no method stated in code ; in Blood bcs b- prefix",
+      "row_id": 1191,
+      "omop_concept_id": "42529125",
+      "omop_concept_name": "Mi-2 alpha IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 alpha Ab bcs mi-2a in code (IgG unstated in code) ; [Presence] bcs 100% missing values and Mi-2a is part of qualitative myositis blot ; in Serum bcs no specimen stated in code ; by Line blot bcs method unstated in code",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3031750",
-          "reason": "Covers the morphology (morf) half of b-difmorf as Smear morphology panel - Blood, since no single LOINC panel covers both differential and morphology"
+          "omop_concept_id": "3013637",
+          "reason": "Plain Mi-2 Ab [Presence] in Serum without unstated IgG and Line blot, but loses alpha specificity"
         },
         {
-          "omop_concept_id": "3025662",
-          "reason": "Manual differential panel - Blood, as combined diff+morphology orders typically involve manual smear review"
+          "omop_concept_id": "36304323",
+          "reason": "Quantitative Mi-2 alpha Ab [Units/volume] in Serum by Line blot if numeric values were omitted"
         }
       ]
     },
     {
-      "row_id": 1156,
-      "omop_concept_id": "42870366",
-      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
-      "reasoning": "Fibrin D-dimer bcs fidd in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 0.1-1 ; in Blood bcs b- prefix ; by Rapid immunoassay bcs trailing p (pikatesti) in b-fiddp",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1157,
-      "omop_concept_id": "40485063",
-      "omop_concept_name": "Detection of factor V Leiden mutation and prothrombin G20210A mutation",
-      "reasoning": "Factor V Leiden and prothrombin G20210A bcs fv and fii in b-fvfii-d ; detection bcs suffix -d (DNA test) and pos_neg_p POS 9% NEG 71% ; no LOINC candidate covers both mutations together",
-      "certainty": "medium",
+      "row_id": 1192,
+      "omop_concept_id": "42529124",
+      "omop_concept_name": "Mi-2 beta IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 beta Ab bcs mi-2b in code (IgG unstated in code) ; [Presence] bcs NEG 98% in pos_neg_p and 100% missing values ; in Serum bcs no specimen stated in code ; by Line blot bcs method unstated in code",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "1092115",
-          "reason": "LOINC Hereditary thrombosis disorders multigene analysis in Blood by Molecular genetics method, though broader than just FV and FII"
+          "omop_concept_id": "3013637",
+          "reason": "Plain Mi-2 Ab [Presence] in Serum without unstated IgG and Line blot, but loses beta specificity"
+        },
+        {
+          "omop_concept_id": "36303431",
+          "reason": "Quantitative Mi-2 beta Ab [Units/volume] in Serum by Line blot if reported numerically elsewhere"
         }
       ]
     },
     {
-      "row_id": 1158,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in b-inrvieri ; in Blood bcs b- prefix ; by Coagulation assay bcs all LOINC INR concepts carry this method",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1159,
+      "row_id": 1193,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Search returned no Blood chimerism ratio or molecular genetics chimerism concept; candidate 3964788 is a Plasma cell-free DNA by Sequencing panel (wrong specimen, method, and scale) and 645983 is Clonal frequency",
+      "reasoning": "3990ts-fnab is a generic tissue fine-needle aspiration biopsy cytology code (ts-fnab), and all retrieved FNA candidates specify a particular anatomical site or depth (e.g. Soft tissue, Thyroid, Breast, Lymph node) with no generic FNA concept returned.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 1160,
-      "omop_concept_id": "46236730",
-      "omop_concept_name": "Fetal RhD antigen in Plasma cell-free DNA by MS.MALDI-TOF",
-      "reasoning": "Fetal RhD bcs sikiörh in b-sikiörh and POS 60% NEG 31% ; in Plasma cell-free DNA and by MS.MALDI-TOF bcs only in-target LOINC fetal RhD concept in candidates despite b- prefix and likely PCR method",
+      "row_id": 1194,
+      "omop_concept_id": "3031248",
+      "omop_concept_name": "Chloride [Moles/volume] in Arterial blood",
+      "reasoning": "Chloride bcs cl in code and analyte_meaning Kloridi ; [Moles/volume] bcs UNIT mmol/l and deciles 96-114 ; in Arterial blood bcs ap- prefix (arterial plasma/blood gas sample, ignoring mis-parsed Clearance suffix_meaning) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1195,
+      "omop_concept_id": "3043409",
+      "omop_concept_name": "Potassium [Moles/volume] in Arterial blood",
+      "reasoning": "Potassium bcs k in code and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l, deciles 3.4-4.6 and ref 3.4-4.7 ; in Arterial blood bcs ap- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1196,
+      "omop_concept_id": "3043409",
+      "omop_concept_name": "Potassium [Moles/volume] in Arterial blood",
+      "reasoning": "Potassium bcs k in code and analyte_meaning Kalium ; [Moles/volume] bcs reference range AM[3.4,4.7] mmol/l ; in Arterial blood bcs ap- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1197,
+      "omop_concept_id": "3043706",
+      "omop_concept_name": "Sodium [Moles/volume] in Arterial blood",
+      "reasoning": "Sodium bcs na in code and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l, deciles 131-142 and ref 137-144 ; in Arterial blood bcs ap- prefix (ignoring mis-parsed Native preparation suffix_meaning) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1198,
+      "omop_concept_id": "3043706",
+      "omop_concept_name": "Sodium [Moles/volume] in Arterial blood",
+      "reasoning": "Sodium bcs na in code and analyte_meaning Natrium ; [Moles/volume] bcs reference range AM[137,144] mmol/l ; in Arterial blood bcs ap- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1199,
+      "omop_concept_id": "44786996",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Blood",
+      "reasoning": "Sodium and Potassium panel bcs nak in ap-nak ; [Moles/volume] bcs standard electrolyte unit ; - Blood bcs ap- arterial blood-gas plasma and no Arterial blood Na/K panel candidate was returned ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045783",
+          "reason": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma matches the p (plasma) part of ap- but loses blood-gas arterial context"
+        }
+      ]
+    },
+    {
+      "row_id": 1200,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs ph in code and analyte_meaning Happamuusaste ; [pH] bcs deciles 7.35-7.50 ; of Arterial blood bcs ap- prefix ; no temperature adjustment stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1201,
+      "omop_concept_id": "37474014",
+      "omop_concept_name": "6-methylmercaptopurine molar concentration in red blood cell",
+      "reasoning": "6-methylmercaptopurine bcs 6-me-mp in code ; molar concentration bcs UNIT pmol/02ml (moles per 0.2 ml volume) and deciles 147-6950 ; in red blood cell bcs packed RBC measurement though code prefix is b- Blood ; out-of-target SNOMED chosen because no LOINC [Moles/volume] candidate was retrieved",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029161",
+          "reason": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells is LOINC and in_target=TRUE with 14,820 records, though its property is entitic substance rather than molar concentration"
+        },
+        {
+          "omop_concept_id": "44812021",
+          "reason": "Red blood cell 6-methylmercaptopurine measurement is SNOMED and in_target=TRUE, though propertyless"
+        }
+      ]
+    },
+    {
+      "row_id": 1202,
+      "omop_concept_id": "37474014",
+      "omop_concept_name": "6-methylmercaptopurine molar concentration in red blood cell",
+      "reasoning": "6-methylmercaptopurine bcs 6-me-mp in code ; molar concentration bcs UNIT umol/l, deciles 8-99 and ref <50 ; in red blood cell bcs metabolite is measured in erythrocytes though code prefix is b- Blood ; out-of-target SNOMED chosen because no LOINC [Moles/volume] candidate was retrieved",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44812021",
+          "reason": "Red blood cell 6-methylmercaptopurine measurement is SNOMED and in_target=TRUE, though propertyless"
+        },
+        {
+          "omop_concept_id": "3029161",
+          "reason": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells is LOINC and in_target=TRUE, but wrong property for umol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1203,
+      "omop_concept_id": "37474014",
+      "omop_concept_name": "6-methylmercaptopurine molar concentration in red blood cell",
+      "reasoning": "6-methylmercaptopurine bcs 6-me-mp in code ; molar concentration bcs deciles 109-7307 matching pmol/0.2ml concentration ; in red blood cell bcs erythrocyte assay though code prefix is b- Blood ; out-of-target SNOMED chosen because no LOINC [Moles/volume] candidate was retrieved",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029161",
+          "reason": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells is LOINC and in_target=TRUE, though property is entitic substance"
+        },
+        {
+          "omop_concept_id": "44812021",
+          "reason": "Red blood cell 6-methylmercaptopurine measurement is SNOMED and in_target=TRUE, though propertyless"
+        }
+      ]
+    },
+    {
+      "row_id": 1204,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-aso2-qd is a quantitative allele-specific oligonucleotide RQ-PCR minimal residual disease DNA assay in blood, and no LOINC quantitative molecular genetics MRD concept was returned (only flow cytometry, sequencing qualitative, myeloma NAA presence, Cancer Modifier, or out-of-target Clonal frequency).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1205,
+      "omop_concept_id": "42868647",
+      "omop_concept_name": "JC virus Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "JC virus Ab bcs jcv-ab in code and suffix_meaning Antibodies ; [Presence] bcs POS 27% NEG 65% (92%) and 100% missing values ; in Serum or Plasma bcs no Blood JC virus Ab candidate returned (code has b- Blood) ; by Immunoassay bcs method unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Blood (b-) and no method, whereas the only JC virus Ab candidate is Serum or Plasma by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 1206,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-kim-d is an unfractionated whole blood DNA chimerism test, and no matching LOINC concept was returned (candidates only offer a plasma cell-free DNA sequencing panel and a CPT4 cell-selection chimerism code).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1207,
+      "omop_concept_id": "42742321",
+      "omop_concept_name": "Chimerism (engraftment) analysis, post transplantation specimen (eg, hematopoietic stem cell), includes comparison to previously performed baseline analyses; with cell selection (eg, CD3, CD33), each cell type",
+      "reasoning": "Chimerism analysis with cell selection bcs kim-fd (fractionated DNA chimerism) ; [procedure/panel] bcs 100% missing values and -fd fractionated panel ; specimen Blood (b-) not explicitly stated in CPT4 concept ; non-LOINC CPT4 chosen as no LOINC blood chimerism candidate exists",
       "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Specimen (Blood vs Plasma cell-free DNA) and method (MS.MALDI-TOF vs PCR) do not match standard Finnish B-SikiöRh testing"
-        },
-        {
-          "omop_concept_id": "3034603",
-          "reason": "RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal matches Blood and molecular method, though not fetal-specific"
+          "reason": "CPT4 code bills per cell type rather than representing a LOINC blood chimerism panel"
         }
       ]
     },
     {
-      "row_id": 1161,
-      "omop_concept_id": "3051593",
-      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
-      "reasoning": "INR bcs inr in cp-inr-hy and deciles 1.7-3.5 ; in Capillary blood bcs cp- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "row_id": 1208,
+      "omop_concept_id": "3049056",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22) ABL1,BCR fusion/control transcript bcs kml in b-kml-qr (CML BCR-ABL1 transcript) ; [# Ratio] bcs -qr (quantitative RNA ratio) ; in Blood or Tissue bcs b- prefix (Blood) ; by Molecular genetics method bcs -qr quantitative RNA assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40771901",
+          "reason": "International Scale b2a2+b3a2 fusion transcript/control transcript [# Ratio] (%) is more commonly used (41,100 records) if the assay reports p210 IS %"
+        }
+      ]
+    },
+    {
+      "row_id": 1209,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-aso-qd is a quantitative ASO-PCR minimal residual disease DNA assay in bone marrow, and no quantitative molecular genetics MRD concept in bone marrow was returned in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1210,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-aso2-qd is a quantitative ASO-PCR minimal residual disease DNA assay in bone marrow, and no quantitative molecular genetics MRD concept in bone marrow was returned in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1211,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-npm1-qd is a generic quantitative NPM1 DNA mutation assay in bone marrow, whereas all quantitative NPM1 candidates are RNA transcript ratios restricted to single specific insertion variants (c.956dupTCTG, c.960insCATG, c.960insCCTG), and the generic candidate is qualitative [Identifier].",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1212,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-npm1-qr is a generic quantitative NPM1 RNA transcript ratio in bone marrow, whereas all quantitative NPM1 candidates are restricted to single specific insertion variants (c.956dupTCTG, c.960insCATG, c.960insCCTG) without a generic NPM1 transcript ratio concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1213,
+      "omop_concept_id": "3040893",
+      "omop_concept_name": "Potassium [Moles/volume] in Capillary blood",
+      "reasoning": "Potassium bcs k in code and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l and deciles 3.7-5.2 ; in Capillary blood bcs cp- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1162,
-      "omop_concept_id": "3051593",
-      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
-      "reasoning": "INR bcs inr in cp-inr-vt, analyte_meaning Tromboplastiiniaika, vieritutkimus, and deciles 1.6-3.4 ; in Capillary blood bcs cp- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "row_id": 1214,
+      "omop_concept_id": "3038702",
+      "omop_concept_name": "Sodium [Moles/volume] in Capillary blood",
+      "reasoning": "Sodium bcs na in code and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l and deciles 132-143 ; in Capillary blood bcs cp- prefix (ignoring mis-parsed Native preparation suffix_meaning) ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1163,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp in crp-vieri ; [Mass/volume] bcs deciles 6-103, reference range 0-10, and BELOW 35% indicating ordinary CRP in mg/l ; in Serum, Plasma or Blood bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Adds by Rapid immunoassay which may reflect vieri (point-of-care test), though vieri does not specify immunoassay"
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "Capillary blood is a common specimen for point-of-care CRP, though not stated in code"
-        },
-        {
-          "omop_concept_id": "3020460",
-          "reason": "High-usage Serum or Plasma CRP concept if Blood is not needed"
-        }
-      ]
-    },
-    {
-      "row_id": 1164,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp in crpvieri ; [Mass/volume] bcs UNIT mg/l and deciles 4-94 ; in Serum, Plasma or Blood bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Adds by Rapid immunoassay which may reflect vieri (point-of-care test)"
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "Capillary blood is common for POC CRP, though not stated in code"
-        }
-      ]
-    },
-    {
-      "row_id": 1165,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp in crpvieri ; [Mass/volume] bcs deciles 1.3-24 with BELOW 79% (left-censored ordinary POC CRP in mg/l) ; in Serum, Plasma or Blood bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Adds by Rapid immunoassay which may reflect vieri (point-of-care test)"
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "Capillary blood is common for POC CRP, though not stated in code"
-        }
-      ]
-    },
-    {
-      "row_id": 1166,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp in crpvieritesti ; [Mass/volume] bcs UNIT mg/l and deciles 2.2-96 ; in Serum, Plasma or Blood bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Adds by Rapid immunoassay which may reflect vieritesti (point-of-care test)"
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "Capillary blood is common for POC CRP, though not stated in code"
-        }
-      ]
-    },
-    {
-      "row_id": 1167,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp in crpvieritesti ; [Mass/volume] bcs deciles 1.3-49 with BELOW 45% (left-censored ordinary POC CRP in mg/l) ; in Serum, Plasma or Blood bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Adds by Rapid immunoassay which may reflect vieritesti (point-of-care test)"
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "Capillary blood is common for POC CRP, though not stated in code"
-        }
-      ]
-    },
-    {
-      "row_id": 1168,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV bcs cv19+inf+rs in cv19infrs ; RNA panel bcs multiplex panel ; in Respiratory system specimen bcs no specimen prefix in code ; by NAA with probe detection bcs standard multiplex method though not stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "646531",
-          "reason": "Out-of-target Ag panel by Rapid immunoassay if the local test is a rapid antigen test"
-        }
-      ]
-    },
-    {
-      "row_id": 1169,
-      "omop_concept_id": "723477",
-      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
-      "reasoning": "SARS-CoV-2 Ag bcs cv19 in cv19vieri ; [Presence] bcs pos_neg_p NEG 97% ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs vieri (point-of-care rapid test)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "706163",
-          "reason": "SARS-CoV-2 RNA [Presence] in Respiratory system specimen by NAA with probe detection if cv19vieri denotes a rapid point-of-care PCR test"
-        },
-        {
-          "omop_concept_id": "36033641",
-          "reason": "Specifically Upper respiratory specimen if restricted to nasopharyngeal/nasal swabs"
-        }
-      ]
-    },
-    {
-      "row_id": 1170,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvieri and deciles 38-72 mmol/mol ; in Blood bcs standard specimen for HbA1c ; note [Moles/mole] LOINC concept is absent from candidates so mapped to base HbA1c/Hb.total concept",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT is mmol/mol (IFCC substance ratio), whereas 3004410 has target_unit % (NGSP); the exact [Moles/mole] concept was not retrieved in candidates"
-        }
-      ]
-    },
-    {
-      "row_id": 1171,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in hbvieri ; [Mass/volume] bcs UNIT g/l and deciles 96-149 ; in Blood bcs standard Hb specimen with no capillary qualifier stated",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3006184",
-          "reason": "Capillary blood if POC hemoglobin is specifically measured from capillary samples, though code does not state capillary"
-        }
-      ]
-    },
-    {
-      "row_id": 1172,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in inr-vieri, deciles 1.8-3.4, and reference range 0.8-3.5 ; in Blood bcs no capillary prefix stated ; by Coagulation assay bcs standard LOINC method for INR",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3051593",
-          "reason": "Capillary blood if this POC INR test is performed specifically on capillary samples, though code does not state capillary"
-        }
-      ]
-    },
-    {
-      "row_id": 1173,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in inrvieri, UNIT inr, and deciles 1.8-3.3 ; in Blood bcs no capillary prefix stated ; by Coagulation assay bcs standard LOINC method for INR",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3051593",
-          "reason": "Capillary blood if this POC INR test is performed specifically on capillary samples, though code does not state capillary"
-        }
-      ]
-    },
-    {
-      "row_id": 1174,
-      "omop_concept_id": "36203320",
-      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and RSV bcs inf+rsv in np-pinfrsv ; Upper respiratory specimen bcs np- (nasopharynx) ; RNA panel by NAA with probe detection bcs only in-target concept covering both Influenza A/B and RSV without SARS-CoV-2",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The p in np-pinfrsv denotes a rapid test (pikatesti), which may be an Ag rapid immunoassay panel rather than NAA; no Influenza A/B + RSV Ag rapid immunoassay panel is in candidates"
-        },
-        {
-          "omop_concept_id": "21492987",
-          "reason": "Upper respiratory Rapid immunoassay Ag panel, but missing RSV"
-        }
-      ]
-    },
-    {
-      "row_id": 1175,
-      "omop_concept_id": "36033641",
-      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay",
-      "reasoning": "SARS-CoV-2 Ag bcs kor in np-pkorsi ; [Presence] bcs qualitative test_outcome A[1483] ; in Upper respiratory specimen bcs np- (nasopharynx) ; by Rapid immunoassay bcs p (pikatesti)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "723477",
-          "reason": "Respiratory system specimen (more general specimen, much higher record count)"
-        },
-        {
-          "omop_concept_id": "586526",
-          "reason": "SARS-CoV-2 RNA [Presence] in Nasopharynx by NAA if p refers to rapid PCR rather than rapid antigen"
-        }
-      ]
-    },
-    {
-      "row_id": 1176,
-      "omop_concept_id": "3016407",
-      "omop_concept_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Fibrinogen bcs fibr in p-fibr. ; [Mass/volume] bcs UNIT g/l, deciles 2.1-5, and reference range 2-4 ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard Clauss method for P-Fibr",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3052964",
-          "reason": "Coagulation.derived method with target_unit g/L if locally derived from PT rather than Clauss assay"
-        },
-        {
-          "omop_concept_id": "37208754",
-          "reason": "SNOMED methodless Fibrinogen mass concentration in plasma"
-        }
-      ]
-    },
-    {
-      "row_id": 1177,
-      "omop_concept_id": "3051714",
-      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
-      "reasoning": "Fibrin D-dimer FEU bcs fidd in p-fidd-lb and deciles 0.2-1.7 with A[305] consistent with 0.5 mg/l FEU cutoff ; [Mass/volume] bcs UNIT mg/l ; in Platelet poor plasma bcs p- prefix ; no method bcs none stated",
+      "row_id": 1215,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs ph in code and analyte_meaning Happamuusaste ; [pH] bcs deciles 7.35-7.48 ; of Capillary blood bcs cp- prefix ; no fetus or temperature adjustment stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1178,
-      "omop_concept_id": "3019250",
-      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor VIII activity actual/normal bcs fviii in p-fviii., UNIT %, deciles 100-344, and reference range 60-160 ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage assay for P-FVIII",
+      "row_id": 1216,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-tp-1 is an opaque local fasting-serum test package abbreviation with no LongName, unit, values, or guess, so the analyte or panel cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1217,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-tp-3 is an opaque local fasting-serum test package abbreviation with no LongName, unit, values, or guess, so the analyte or panel cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1218,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-tp-4 is an opaque local fasting-serum test package abbreviation with no LongName, unit, values, or guess, so the analyte or panel cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1219,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-tp-7 is an opaque local fasting-serum test package abbreviation with no LongName, unit, values, or guess, so the analyte or panel cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1220,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "gds-15 is the 15-item Geriatric Depression Scale total score (ignoring unrelated analyte_meaning EKG 15 kytkentaa), and no GDS score concept was returned in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1221,
+      "omop_concept_id": "3013247",
+      "omop_concept_name": "Albumin in CSF/Albumin in Serum or Plasma",
+      "reasoning": "Albumin/Albumin ratio bcs li-/s-alb ; [Ratio] bcs UNIT mg/g (10^-3 CSF/serum albumin quotient) and deciles 2.91-11.29 ; in CSF and Serum or Plasma bcs li-/s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1179,
-      "omop_concept_id": "3019250",
-      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor VIII activity actual/normal bcs fviii in p-fviii., deciles 102-275, and reference range 60-160 (%) ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage assay for P-FVIII",
+      "row_id": 1222,
+      "omop_concept_id": "42529125",
+      "omop_concept_name": "Mi-2 alpha IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 alpha Ab bcs mi-2a in code (IgG unstated in code) ; [Presence] bcs POS <1% NEG 91% and 100% missing values ; in Serum bcs no specimen stated in code ; by Line blot bcs method unstated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013637",
+          "reason": "Mi-2 Ab [Presence] in Serum avoids unstated IgG and Line blot but loses alpha specificity"
+        },
+        {
+          "omop_concept_id": "36304323",
+          "reason": "Mi-2 alpha Ab [Units/volume] in Serum by Line blot if quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 1223,
+      "omop_concept_id": "42529124",
+      "omop_concept_name": "Mi-2 beta IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 beta Ab bcs mi-2b in code (IgG unstated in code) ; [Presence] bcs POS 1% NEG 89% (90%) and 100% missing values ; in Serum bcs no specimen stated in code ; by Line blot bcs method unstated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013637",
+          "reason": "Mi-2 Ab [Presence] in Serum avoids unstated IgG and Line blot but loses beta specificity"
+        },
+        {
+          "omop_concept_id": "36303431",
+          "reason": "Mi-2 beta Ab [Units/volume] in Serum by Line blot if quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 1224,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pf-ada/s-ada is a pleural fluid-to-serum adenosine deaminase activity ratio (deciles 0.3-1.8), and no pleural fluid/serum ADA ratio concept was returned in the candidate list (only single-specimen U/L activity concepts).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1225,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs spi in pt-klr-spi and 100% missing numeric values indicating a panel/study ; in Patient bcs pt- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000492",
+          "reason": "Spirometry study if recorded as a single study/narrative rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1226,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-klr-tau is an opaque local abbreviation with no LongName, unit, values, or guess, so the investigation cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1227,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-klr-tje (unit=form) is an opaque local abbreviation/form with no LongName, numeric values, or guess, so the investigation cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1228,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-klr-tje is an opaque local abbreviation with no LongName, unit, values, or guess, so the investigation cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1229,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-klr-tjm is an opaque local abbreviation with no LongName, unit, values, or guess, so the investigation cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1230,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-utp-1 is an opaque local patient-level code with no LongName, unit, values, or guess, so the investigation cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1231,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-utp-2 is an opaque local patient-level code with no LongName, unit, values, or guess, so the investigation cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1232,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-utp-3 is an opaque local patient-level code with no LongName, unit, values, or guess, so the investigation cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1233,
+      "omop_concept_id": "4354254",
+      "omop_concept_name": "Non-invasive arterial pressure",
+      "reasoning": "Arterial pressure bcs vp (verenpaine) in pt-vp-ple ; Non-invasive bcs ple (plethysmography) ; in Patient bcs pt- prefix ; SNOMED concept chosen as no LOINC arterial blood pressure by plethysmography concept exists in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098042",
+          "reason": "Strain gauge plethysmography captures the plethysmography procedure if peripheral pulse/pressure study"
+        },
+        {
+          "omop_concept_id": "4101912",
+          "reason": "Pulse volume recorder plethysmography if PVR rather than strain-gauge arterial pressure"
+        }
+      ]
+    },
+    {
+      "row_id": 1234,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+D2 bcs d-25-32 in code ; [Moles/volume] bcs UNIT nmol/l, deciles 43-108 and ref >=50 ; in Serum or Plasma bcs s- prefix (Serum) ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1180,
-      "omop_concept_id": "3020066",
-      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Coagulation factor XIII activity actual/normal bcs fxiii in p-fxiii., UNIT %, deciles 69-147, and reference range 76-156 ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs standard assay for P-FXIII activity and only LOINC FXIII activity candidate",
+      "row_id": 1235,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+D2 bcs d-25-32 in code ; [Moles/volume] bcs deciles 39-101 and ref AF[50,] matching nmol/l ; in Serum or Plasma bcs s- prefix (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1236,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hbc-ab in code and suffix_meaning Antibodies ; [Presence] bcs NEG 95% and 100% missing values ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1237,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hbs-ag in code and suffix_meaning Antigen ; [Presence] bcs NEG 96% and 100% missing values ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1238,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hcv-ab in code and suffix_meaning Antibodies ; [Presence] bcs POS 2% NEG 83% (85%) and 100% missing values ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1239,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa.free/Lambda.free bcs k/l-ex in code and deciles 0.11-17.07 matching free light chain ratio ; [Mass Ratio] bcs deciles around 1.0-1.5 ; in Serum bcs s- prefix ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3013178",
-          "reason": "Factor XIII Ag by Immunoassay if antigen rather than activity is measured, though code lacks -Ag suffix"
+          "omop_concept_id": "3007778",
+          "reason": "Total Kappa/Lambda [Mass Ratio] in Serum if -ex did not denote free light chains, though 0.11-17.07 range fits free light chains"
         }
       ]
     },
     {
-      "row_id": 1181,
-      "omop_concept_id": "1616554",
-      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
-      "reasoning": "Liver fibrosis score Calculated by FIB4 bcs fib-4 in pt-fib-4, deciles 0.55-2.38, and reference range <=2.67 ; in Serum bcs only numeric LOINC FIB-4 score concept in candidates despite pt- (Patient) prefix",
+      "row_id": 1240,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa.free/Lambda.free bcs k/l-s-v (v = vapaa/free) and suffix_meaning Free or unconjugated ; [Mass Ratio] bcs UNIT ratio, deciles 0.18-14.9 and ref 0.52-1.4 ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1241,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa.free/Lambda.free bcs k/l-s-v and suffix_meaning Free or unconjugated ; [Mass Ratio] bcs ref AF/AM[0.52,1.4] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1242,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "Kappa light chains.free bcs kap-ex with deciles 10.3-267 matching free kappa in mg/L (far below total kappa ~2000 mg/L) ; [Mass/volume] bcs deciles 10.3-267 mg/L ; in Serum bcs s- prefix ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "36714577",
-          "reason": "SNOMED Fibrosis-4 index without Serum specimen, matching the pt- (Patient) prefix"
+          "omop_concept_id": "3019812",
+          "reason": "Total Kappa light chains [Mass/volume] in Serum or Plasma if -ex were total kappa, though deciles 10.3-267 fit free kappa"
         }
       ]
     },
     {
-      "row_id": 1182,
-      "omop_concept_id": "4229709",
-      "omop_concept_name": "Cardiac tissue perfusion status",
-      "reasoning": "Cardiac tissue perfusion status bcs syd (heart) + per (perfusion) in pt-sydperq and pt- (Patient) prefix ; no LOINC general myocardial perfusion interpretation concept in candidates",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "42528821",
-          "reason": "Cardiac summed score panel Myocardium SPECT if pt-sydperq specifically orders a SPECT summed score panel"
-        }
-      ]
-    },
-    {
-      "row_id": 1183,
-      "omop_concept_id": "3048882",
-      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Streptococcus agalactiae bcs strb in strbvieri ; [Presence] bcs pos_neg_p NEG 82% ; in Specimen bcs no specimen stated in code ; DNA by NAA with probe detection bcs standard Finnish delivery-ward GBS POC test (vieri)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022008",
-          "reason": "Streptococcus agalactiae Ag [Presence] in Specimen if strbvieri is a rapid antigen test rather than rapid NAAT"
-        },
-        {
-          "omop_concept_id": "1091604",
-          "reason": "Streptococcus agalactiae DNA [Presence] in Specimen by Molecular genetics method (less specific method)"
-        }
-      ]
-    },
-    {
-      "row_id": 1184,
-      "omop_concept_id": "43055190",
-      "omop_concept_name": "Macrophages [#/area] in Urine sediment by Microscopy high power field",
-      "reasoning": "Macrophages bcs makrof in u-makrof. ; in Urine sediment bcs u- prefix ; [#/area] by Microscopy high power field bcs only Macrophages in Urine concept in candidates, though no unit or values are present",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3040478",
-          "reason": "Histiocytes [Presence] in Urine sediment by Light microscopy if reported qualitatively as presence/absence"
-        },
-        {
-          "omop_concept_id": "3027359",
-          "reason": "Monocytes/Leukocytes in Urine if reported as percentage of leukocytes"
-        }
-      ]
-    },
-    {
-      "row_id": 1185,
-      "omop_concept_id": "40761545",
-      "omop_concept_name": "Erythrocytes.dysmorphic [Presence] in Urine sediment by Light microscopy",
-      "reasoning": "Erythrocytes.dysmorphic bcs morf in u-morf-o ; [Presence] bcs -o suffix and pos_neg_p NEG 98% ; in Urine sediment bcs u- prefix ; by Light microscopy bcs standard method for urine erythrocyte morphology",
+      "row_id": 1243,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lambda light chains.free bcs lam-ex with deciles 5.9-186 matching free lambda in mg/L (far below total lambda ~1500 mg/L) ; [Mass/volume] bcs deciles 5.9-186 mg/L ; in Serum or Plasma bcs s- prefix and no methodless Serum-only candidate ; no method stated",
       "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493214",
+          "reason": "Lambda light chains.free [Mass/volume] in Serum by Nephelometry matches Serum exactly but adds unstated Nephelometry"
+        }
+      ]
+    },
+    {
+      "row_id": 1244,
+      "omop_concept_id": "40759756",
+      "omop_concept_name": "Mi-2 Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "Mi-2 Ab bcs mi-2 in code ; [Units/volume] bcs quantitative reference range AF[,7] (no -o qualitative suffix) ; in Serum bcs s- prefix ; by Immunoassay bcs only in-target quantitative LOINC candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092020",
+          "reason": "Mi-2 Ab [Units/volume] in Serum Qualitative avoids unstated Immunoassay but states Qualitative despite numeric ref <7"
+        }
+      ]
+    },
+    {
+      "row_id": 1245,
+      "omop_concept_id": "42529125",
+      "omop_concept_name": "Mi-2 alpha IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 alpha Ab bcs mi-2a in code (IgG unstated in code) ; [Presence] bcs -o suffix and 100% missing values ; in Serum bcs s- prefix ; by Line blot bcs method unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013637",
+          "reason": "Mi-2 Ab [Presence] in Serum avoids unstated IgG and Line blot but loses alpha specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 1246,
+      "omop_concept_id": "42529124",
+      "omop_concept_name": "Mi-2 beta IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "Mi-2 beta Ab bcs mi-2b in code (IgG unstated in code) ; [Presence] bcs -o suffix, NEG 98% and 100% missing values ; in Serum bcs s- prefix ; by Line blot bcs method unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013637",
+          "reason": "Mi-2 Ab [Presence] in Serum avoids unstated IgG and Line blot but loses beta specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 1247,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sms-1mak is an opaque local code with no LongName, unit, values, or guess, so the test cannot be identified.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1248,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs hcg in u-hcgo-lb ; [Presence] bcs o in hcgo and POS 10% NEG 90% ; in Urine bcs u- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1249,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hb in v-hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs deciles 109-163 g/L ; in Venous blood bcs v- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1250,
+      "omop_concept_id": "3041354",
+      "omop_concept_name": "Potassium [Moles/volume] in Venous blood",
+      "reasoning": "Potassium bcs k in v-k and analyte_meaning Kalium ; [Moles/volume] bcs deciles 3.4-4.6 mmol/L ; in Venous blood bcs v- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1251,
+      "omop_concept_id": "3035285",
+      "omop_concept_name": "Chloride [Moles/volume] in Venous blood",
+      "reasoning": "Chloride bcs cl in vp-cl and analyte_meaning Kloridi ; [Moles/volume] bcs UNIT mmol/l, deciles 100-111 and ref 100-110 ; in Venous blood bcs vp- prefix (ignoring mis-parsed Clearance suffix_meaning) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1252,
+      "omop_concept_id": "3035285",
+      "omop_concept_name": "Chloride [Moles/volume] in Venous blood",
+      "reasoning": "Chloride bcs cl in vp-cl and analyte_meaning Kloridi ; [Moles/volume] bcs standard Finnish mmol/l unit for blood-gas chloride (no unit/values in extract) ; in Venous blood bcs vp- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1253,
+      "omop_concept_id": "3041354",
+      "omop_concept_name": "Potassium [Moles/volume] in Venous blood",
+      "reasoning": "Potassium bcs k in vp-k and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l, deciles 3.6-4.7 and ref 3.5-4.8 ; in Venous blood bcs vp- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1254,
+      "omop_concept_id": "3041354",
+      "omop_concept_name": "Potassium [Moles/volume] in Venous blood",
+      "reasoning": "Potassium bcs k in vp-k and analyte_meaning Kalium ; [Moles/volume] bcs ref AM[3.5,4.8] mmol/l ; in Venous blood bcs vp- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1255,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs na in vp-na and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l, deciles 133-143 and ref 137-145 ; in Venous blood bcs vp- prefix (ignoring mis-parsed Native preparation suffix_meaning) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1256,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs na in vp-na and analyte_meaning Natrium ; [Moles/volume] bcs standard Finnish mmol/l unit for blood-gas sodium (no unit/values in extract) ; in Venous blood bcs vp- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1257,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs ph in vp-ph and analyte_meaning Happamuusaste ; [pH] bcs deciles 7.27-7.42 and ref 7.32-7.42 ; of Venous blood bcs vp- prefix ; no temperature adjustment stated",
+      "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "Most rows in group 26 mapped cleanly, especially the coagulation tests (`b-fiddp`, `cp-inr-hy`, `cp-inr-vt`, `p-fibr.`, `p-fidd-lb`, `p-fviii.`, `p-fxiii.`), hemoglobin (`hbvieri`), and urine dysmorphic erythrocytes (`u-morf-o`). One row (`1159`, `b-mkimer`) was left unmapped because the candidate pool lacked a Blood chimerism quantitative/ratio concept, returning only a Plasma cell-free DNA sequencing panel (`3964788`) and clonal frequency (`645983`). Several other rows had partial gaps in the candidate list: `1170` (`hba1cvieri` in `mmol/mol`) lacked the `[Moles/mole]` HbA1c LOINC concept (despite `loinc_name_guess` naming it), forcing a low-certainty fallback to `3004410` (`target_unit=%`); `1174` (`np-pinfrsv`) lacked an Influenza A/B + RSV rapid antigen panel, forcing fallback to the RNA NAA panel `36203320`; `1160` (`b-sikiörh`) only had a MALDI-TOF plasma cfDNA concept (`46236730`); and `1155` (`b-difmorf`) combines differential and smear morphology into one local order with no single combined LOINC panel. Finally, for the five `crpvieri` / `crp-vieri` / `crpvieritesti` rows (`1163`-`1167`), the candidate list included `1091617` (`Serum, Plasma or Blood`) and `1469985` (`by Rapid immunoassay`), both with zero OHDSI record counts, making it ambiguous whether POC CRP (`vieri`) should take the methodless concept or `by Rapid immunoassay`."
+  "reflection": "Group 26 mixes routine arterial/venous/capillary blood-gas electrolytes and pH, serum serology/vitamins/free light chains, molecular hematology tests, and opaque local clinical physiology or package codes. Most routine chemistry, blood gas (`ap-*`, `cp-*`, `vp-*`, `v-*`), hepatitis serology, vitamin D, free light chain (`s-k/l-s-v`, `s-k/l-ex`, `s-kap-ex`, `s-lam-ex`), `li-/s-alb`, `b-kml-qr`, and `u-hcgo-lb` rows mapped cleanly. Several candidate-list gaps prevented or weakened mappings: (1) generic `3990ts-fnab` had only site-specific FNA concepts; (2) `pf-ada/s-ada` lacked any pleural fluid/serum ADA ratio concept; (3) `gds-15` lacked a Geriatric Depression Scale concept; (4) `b-aso2-qd`, `bm-aso-qd`, `bm-aso2-qd` lacked quantitative molecular genetics MRD ratio concepts; (5) `bm-npm1-qd` and `bm-npm1-qr` had only single-variant RNA transcript ratios (`c.956dupTCTG`, `c.960insCATG`, `c.960insCCTG`) rather than a generic NPM1 quantitative concept; (6) `b-kim-d` lacked an unfractionated blood chimerism LOINC concept; (7) `b-6-me-mp` had no LOINC `[Moles/volume]` concept, forcing use of out-of-target SNOMED `37474014` over LOINC `[Entitic substance]`; (8) `ap-nak` lacked an `Arterial blood` Sodium and Potassium panel; and (9) opaque local codes (`fs-tp-1/3/4/7`, `pt-klr-tau/tje/tjm`, `pt-utp-1/2/3`, `sms-1mak`) lacked `LongName`, units, and values and could not be mapped. Note also that automated prefix/suffix/analyte decoding produced misleading noise on `ap-cl`/`vp-cl` (`Clearance`), `ap-na`/`cp-na`/`vp-na` (`Native preparation`), and `gds-15` (`EKG, 15 kytkentää`), which had to be overridden by the code and numeric distributions."
 }

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,266 +142,132 @@ Here is group 6.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
-| 3035062 | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 2,690 |
-| 3036185 | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 44,200 |
-| 3014429 | Appearance of Body fluid | LOINC | TRUE |  | 1.000 | 2,701,720 |
-| 3014891 | Appearance of Pleural fluid | LOINC | TRUE |  | 1.000 | 117,490 |
-| 3015421 | Appearance of Peritoneal fluid | LOINC | TRUE |  | 1.000 | 128,660 |
-| 3024263 | Appearance of Synovial fluid | LOINC | TRUE |  | 1.000 | 114,780 |
-| 3023410 | Appearance of Cerebral spinal fluid | LOINC | TRUE |  | 1.000 | 117,320 |
-| 3010189 | Epithelial cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 71,435,870 |
-| 3035124 | Erythrocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 72,649,860 |
-| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 2,402,890 |
-| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 28,332,170 |
-| 3035583 | Leukocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 76,162,200 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
-| 3001008 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.950 | 11,910,750 |
-| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.946 | 16,160 |
-| 3001494 | Erythrocytes [#/volume] in Urine sediment by Microscopy high power field | LOINC | TRUE | 10*3/L | 0.944 | 12,195,060 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.935 | 3,119,440 |
-| 3043366 | Epithelial cells [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.928 | 463,900 |
-| 3015023 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.925 | 3,211,370 |
-| 3042062 | Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.924 | 4,094,730 |
-| 3043507 | Leukocytes [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.923 | 29,270 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
-| 3020138 | Lactate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.913 | 1,082,580 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
-| 3013094 | Hepatic function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.909 | 275,740 |
-| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.907 | 102,780 |
-| 21491077 | Lactyl lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.907 | 0 |
-| 3011760 | Epithelial cells.extrarenal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.906 | 50,240 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
-| 3050658 | Leukocyte clumps [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.905 | 2,169,020 |
-| 4056982 | Synovial fluid appearance | SNOMED | TRUE |  | 0.903 | 0 |
-| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 836,870 |
-| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.902 | 4,651,140 |
-| 40762097 | Lactate [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.900 | 0 |
-| 3020156 | D-Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.899 | 0 |
-| 43055189 | Lymphocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.899 | 0 |
-| 40761550 | Erythrocyte clumps [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.898 | 84,430 |
-| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.897 | 0 |
-| 42870305 | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.896 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
-| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.895 | 0 |
-| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.894 | 7,220 |
-| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
-| 40762125 | Lactate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.893 | 489,350 |
-| 3004472 | Leukocytes [#/area] in Sputum by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.893 | 0 |
-| 3020322 | Bladder cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.891 | 0 |
-| 42870307 | Alkaline phosphatase.placental 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.890 | 0 |
-| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.890 | 233,686,740 |
-| 4065661 | Cerebrospinal fluid appearance | SNOMED | TRUE |  | 0.888 | 0 |
-| 4056999 | Pleural fluid appearance | SNOMED | TRUE |  | 0.888 | 0 |
-| 1092445 | Erythrocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.884 | 0 |
-| 3048267 | Leukocytes [#/area] in Semen by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.884 | 38,800 |
-| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.883 | 144,830 |
-| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 0.881 | 197,850 |
-| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
-| 3039057 | Leukocytes [#/area] in Stool by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.879 | 21,750 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.878 | 225,450 |
-| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3043863 | Epithelial casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.876 | 0 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
-| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.874 | 0 |
-| 3038812 | Alkaline phosphatase.liver 1 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
-| 40766281 | Leukocytes [#/volume] by Microscopy high power field in Urine sediment collected for unspecified duration | LOINC | TRUE | 10*9/L | 0.870 | 0 |
-| 3039637 | Appearance of Spun Peritoneal fluid | LOINC | TRUE |  | 0.870 | 0 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
-| 3046731 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.869 | 154,750 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
-| 3026863 | Hepatic function 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.868 | 131,830 |
-| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.868 | 0 |
-| 40762910 | Lactate [Moles/volume] in Serum or Plasma --post exercise | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 3028622 | Alkaline phosphatase.lung [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.868 | 0 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
-| 3042572 | Alkaline phosphatase.liver 2 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.867 | 0 |
-| 3051014 | Leukocytes [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.865 | 1,429,420 |
-| 3026942 | Alkaline phosphatase.liver 2/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.865 | 2,620 |
-| 3021434 | Alkaline phosphatase.liver 1/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.864 | 2,710 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 40761861 | Erythrocytes [#/area] in Semen by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.861 | 4,230 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
-| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.859 | 64,100 |
-| 3041209 | Appearance of Peritoneal dialysis fluid | LOINC | TRUE |  | 0.857 | 6,240 |
-| 3033870 | Appearance of Spun Cerebral spinal fluid | LOINC | TRUE |  | 0.856 | 91,940 |
-| 3038529 | Appearance of Spun Synovial fluid | LOINC | TRUE |  | 0.854 | 0 |
-| 3004595 | Liver cytosol Ab [Presence] in Serum | LOINC | TRUE |  | 0.854 | 0 |
-| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
-| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
-| 44817126 | Erythrocytes [#/area] in Synovial fluid by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.852 | 0 |
-| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
-| 46235778 | Appearance of Cerebral spinal fluid--2nd tube | LOINC | TRUE |  | 0.851 | 0 |
-| 3040784 | Appearance of Spun Pleural fluid | LOINC | TRUE |  | 0.849 | 0 |
-| 3048402 | Erythrocytes [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.849 | 1,298,800 |
-| 46235777 | Appearance of Cerebral spinal fluid--1st tube | LOINC | TRUE |  | 0.849 | 0 |
-| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 46235779 | Appearance of Cerebral spinal fluid--3rd tube | LOINC | TRUE |  | 0.846 | 0 |
-| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
-| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
-| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.842 | 11,270 |
-| 3042421 | RBC casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.839 | 2,001,330 |
-| 46235780 | Appearance of Cerebral spinal fluid--4th tube | LOINC | TRUE |  | 0.838 | 0 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 0.833 | 282,360 |
-| 3007636 | Appearance of Pericardial fluid | LOINC | TRUE |  | 0.832 | 2,790 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.829 | 1,136,100 |
-| 3028053 | Eosinophils [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.829 | 28,720 |
-| 3001729 | Color of Synovial fluid | LOINC | TRUE |  | 0.826 | 149,080 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.824 | 267,200 |
-| 3020458 | Soluble liver Ab [Presence] in Serum | LOINC | TRUE |  | 0.819 | 0 |
-| 3010437 | Character of Cerebral spinal fluid | LOINC | TRUE |  | 0.817 | 6,990 |
-| 40760858 | Liver cytosol Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.816 | 0 |
-| 3029810 | Clarity of Cerebral spinal fluid | LOINC | TRUE |  | 0.816 | 84,710 |
-| 3038077 | Color of Cerebral spinal fluid | LOINC | TRUE |  | 0.812 | 162,900 |
-| 4057617 | Ascitic fluid appearance | SNOMED | TRUE |  | 0.808 | 0 |
-| 3029287 | Urinalysis microscopic panel [#/volume] - Urine by Automated count | LOINC | TRUE |  | 0.803 | 131,020 |
-| 3041668 | Urinalysis microscopic panel [#/area] - Urine sediment by Automated count | LOINC | TRUE |  | 0.802 | 69,690 |
-| 36031200 | Hepatocellular carcinoma risk panel - Serum or Plasma | LOINC | TRUE |  | 0.802 | 0 |
-| 3021660 | Color of Peritoneal fluid | LOINC | TRUE |  | 0.800 | 170,480 |
-| 3002708 | Liver kidney microsomal 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.798 | 7,800 |
-| 40759838 | Liver cytosol Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.797 | 0 |
-| 3009731 | Liver kidney microsomal Ab [Presence] in Serum | LOINC | TRUE |  | 0.797 | 190,160 |
-| 3966204 | Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC) | LOINC | TRUE |  | 0.796 | 0 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.794 | 989,750 |
-| 3965374 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.791 | 0 |
-| 40480857 | Evaluation of peritoneal fluid | SNOMED | TRUE |  | 0.783 | 0 |
-| 40757360 | Lymphoma - T-cell screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.781 | 0 |
-| 3044715 | Alkaline phosphatase.liver [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.781 | 0 |
-| 3000809 | Color of Pleural fluid | LOINC | TRUE |  | 0.780 | 120,830 |
-| 3041112 | Appearance of Spun Pericardial fluid | LOINC | TRUE |  | 0.779 | 0 |
-| 4098135 | Hepatic function panel | SNOMED | TRUE |  | 0.777 | 7,504,200 |
-| 3032249 | Soluble liver Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.777 | 0 |
-| 645820 | Liver cytosol Ab [Measurement] in Serum | LOINC | FALSE |  | 0.777 | 0 |
-| 40761535 | Cells panel - Urine sediment | LOINC | TRUE |  | 0.777 | 0 |
-| 3012027 | Character of Synovial fluid | LOINC | TRUE |  | 0.776 | 0 |
-| 3045592 | Acute leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.775 | 1,250 |
-| 36659896 | Hepatitis C virus Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.773 | 0 |
-| 4091285 | Total exercise time | SNOMED | TRUE |  | 0.772 | 0 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
-| 3047142 | Chronic leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.769 | 0 |
-| 40757357 | Lymphoma panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.768 | 66,260 |
-| 3031757 | Liver cytosol Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.768 | 0 |
-| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.768 | 0 |
-| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.765 | 655,680 |
-| 3015579 | Color of Body fluid | LOINC | TRUE |  | 0.763 | 1,978,170 |
-| 3048564 | Hepatitis C virus FibroSURE panel - Serum or Plasma | LOINC | TRUE |  | 0.761 | 7,290 |
-| 40757359 | Lymphoma - CLL screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.760 | 2,190 |
-| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.760 | 0 |
-| 42870522 | Lymphocyte proliferation antigen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.756 | 0 |
-| 40757358 | Lymphoma - acute screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.755 | 0 |
-| 3038183 | Appearance of Spun Body fluid | LOINC | TRUE |  | 0.754 | 25,780 |
-| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.744 | 0 |
-| 44786996 | Sodium and Potassium panel [Moles/volume] - Blood | LOINC | TRUE |  | 0.743 | 0 |
-| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.739 | 2,250 |
-| 3044298 | Cell count and Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.738 | 30,610 |
-| 40760944 | Appearance of Dialysis fluid | LOINC | TRUE |  | 0.737 | 0 |
-| 3044290 | Cell count panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.735 | 15,300 |
-| 4057464 | Synovial fluid examination | SNOMED | TRUE |  | 0.730 | 0 |
-| 40771023 | Appearance of Vitreous fluid | LOINC | TRUE |  | 0.729 | 0 |
-| 3045783 | Sodium and Potassium panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.728 | 0 |
-| 1001880 | Clarity of Body fluid | LOINC | TRUE |  | 0.725 | 0 |
-| 42870519 | Lymphocyte proliferation mitogen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.721 | 0 |
-| 3044481 | Immunodeficiency panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.719 | 0 |
-| 3009663 | Fluid output [Appearance] | LOINC | TRUE |  | 0.718 | 0 |
-| 3036663 | Lymphocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.717 | 2,620,500 |
-| 1616714 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Lower respiratory specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.717 | 0 |
-| 36304575 | Protein and creatinine panel - Urine | LOINC | TRUE |  | 0.709 | 280,910 |
-| 648566 | Sodium/Creatinine [Measurement] in Urine | LOINC | FALSE |  | 0.700 | 0 |
-| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
-| 3964859 | Duration of physical activity | LOINC | TRUE |  | 0.693 | 0 |
-| 40758541 | Exercise distance unspecified time | LOINC | TRUE |  | 0.687 | 0 |
-| 21492525 | Creatine, guanidinoacetate and creatinine panel - Urine | LOINC | TRUE |  | 0.685 | 0 |
-| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
-| 1092102 | Creatine, guanidinoacetate and creatinine panel - Serum or Plasma | LOINC | TRUE |  | 0.677 | 0 |
-| 3047005 | Sodium/Creatinine [Ratio] in Urine | LOINC | TRUE | mol/kg | 0.674 | 45,960 |
-| 40760099 | Sodium/Creatinine [Ratio] in 24 hour Urine | LOINC | TRUE | mol/kg | 0.667 | 0 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.665 | 0 |
-| 44806219 | Urinary flow time | SNOMED | TRUE |  | 0.656 | 0 |
-| 1988480 | Duration of muscle exercise | LOINC | TRUE |  | 0.656 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
-| 4088671 | Time since previous micturition | SNOMED | TRUE |  | 0.654 | 0 |
-| 4092796 | Test duration | SNOMED | TRUE |  | 0.653 | 0 |
-| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
-| 4090798 | Urinary voiding total flow time | SNOMED | TRUE |  | 0.645 | 0 |
-| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
-| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
-| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
-| 3965425 | Duration of vigorous activity | LOINC | TRUE |  | 0.636 | 0 |
-| 4090812 | Duration of micturition | SNOMED | TRUE |  | 0.633 | 0 |
-| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
-| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
-| 1002185 | Exercise distance in 24 hour | LOINC | TRUE |  | 0.623 | 0 |
-| 21493222 | Voiding time by Uroflowmetry | LOINC | TRUE |  | 0.622 | 0 |
-| 3965828 | Duration of intense heart rate zone | LOINC | TRUE |  | 0.619 | 0 |
-| 4090343 | Urinary times | SNOMED | TRUE |  | 0.617 | 0 |
-| 3965263 | Duration of light heart rate zone | LOINC | TRUE |  | 0.614 | 0 |
-| 4227850 | Timed urine volume | SNOMED | TRUE |  | 0.612 | 0 |
-| 21493224 | Time to max urine flow by Uroflowmetry | LOINC | TRUE |  | 0.611 | 0 |
-| 3002473 | Heart rate measure duration | LOINC | TRUE |  | 0.609 | 0 |
-| 4092644 | Rate of urinary bladder filling | SNOMED | TRUE |  | 0.605 | 0 |
-| 21493218 | Flow time by Uroflowmetry | LOINC | TRUE |  | 0.595 | 0 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
+| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 1.000 | 30,130 |
+| 3015024 | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 14,270 |
+| 3016701 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 13,640 |
+| 3008799 | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 43054914 | Glucose tolerance 2 hours panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 3019047 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.971 | 0 |
+| 3034101 | Glucose [Moles/volume] in Serum or Plasma --2.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.970 | 0 |
+| 3036895 | Glucose [Moles/volume] in Serum or Plasma --1.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.969 | 0 |
+| 3006520 | Glucose [Moles/volume] in Serum or Plasma --2.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.965 | 0 |
+| 3007619 | Glucose [Moles/volume] in Serum or Plasma --1.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 3003912 | Glucose [Moles/volume] in Serum or Plasma --1.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.962 | 0 |
+| 3014194 | Glucose [Moles/volume] in Serum or Plasma --40 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.958 | 0 |
+| 3012413 | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mmol/L | 0.955 | 0 |
+| 3018582 | Glucose [Moles/volume] in Serum or Plasma --20 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.954 | 0 |
+| 3023228 | Glucose [Moles/volume] in Serum or Plasma --45 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.952 | 0 |
+| 3028247 | Glucose [Mass/volume] in Serum or Plasma --30 minutes post dose glucose | LOINC | TRUE | mg/L | 0.951 | 26,230 |
+| 3040659 | Glucose [Moles/volume] in Serum or Plasma --1 hour post meal | LOINC | TRUE | mmol/L | 0.951 | 0 |
+| 3009877 | Glucose [Moles/volume] in Serum or Plasma --15 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.950 | 0 |
+| 3037432 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.950 | 0 |
+| 40757389 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
+| 3030997 | Glucose tolerance 3 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.948 | 0 |
+| 40757394 | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
+| 3039422 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
+| 3009154 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
+| 3026300 | Glucose [Mass/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mg/L | 0.947 | 435,380 |
+| 3010300 | Glucose [Mass/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mg/L | 0.947 | 2,348,200 |
+| 3017538 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 17,160 |
+| 1002388 | Glucose tolerance and insulin sensitivity 2 hour panel - Serum or Plasma | LOINC | TRUE |  | 0.946 | 0 |
+| 3020869 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 50 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 0 |
+| 3001022 | Glucose [Moles/volume] in Serum or Plasma --10 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.946 | 0 |
+| 3029335 | Glucose tolerance 4 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.944 | 0 |
+| 3049428 | Glucose [Moles/volume] in Serum or Plasma --5 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.943 | 0 |
+| 3030737 | Glucose tolerance 5 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.942 | 0 |
+| 3002666 | Glucose [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | mg/L | 0.936 | 29,890 |
+| 21492888 | Glucose tolerance 2 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.935 | 0 |
+| 3029596 | Glucose tolerance 6 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
+| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.910 | 15,729,290 |
+| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
+| 3004077 | Glucose [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.904 | 14,238,870 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.901 | 3,902,940 |
+| 3030753 | Glucose tolerance 3 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.901 | 7,100 |
+| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.897 | 0 |
+| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.880 | 0 |
+| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 37020480 | Glucose post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.876 | 0 |
+| 3003169 | Glucose tolerance 2 hours gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.876 | 71,900 |
+| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 622,780 |
+| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.873 | 98,080 |
+| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.873 | 14,910 |
+| 3030783 | Glucose tolerance gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
+| 36659830 | Insulin post fasting and meal stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.868 | 0 |
+| 3048522 | Glucose [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 3965951 | Glucose post arginine stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.857 | 0 |
+| 3042469 | Glucose [Moles/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | mmol/L | 0.857 | 0 |
+| 3964981 | Cortisol post dose insulin IV panel - Serum or Plasma | LOINC | TRUE |  | 0.845 | 0 |
+| 3966401 | Fasting glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.844 | 0 |
+| 46236950 | Fasting glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.842 | 0 |
+| 36660046 | Glucose post fasting and meal stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.840 | 0 |
+| 647347 | Glucose [Measurement] in Capillary blood | LOINC | FALSE |  | 0.835 | 0 |
+| 3965411 | Somatotropin post dose insulin IV panel - Serum or Plasma | LOINC | TRUE |  | 0.834 | 0 |
+| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.832 | 22,960 |
+| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.829 | 0 |
+| 3966759 | Glucose and somatotropin post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.825 | 0 |
+| 4012477 | Glucose tolerance test | SNOMED | TRUE |  | 0.813 | 3,613,610 |
+| 44790867 | Extended glucose tolerance test | SNOMED | TRUE |  | 0.768 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 179 | -unäkö-n |  |  | 789 | 675 | 100% | name | 100 |  |  | N[364] |  |  |  |  |  | Appearance of Body fluid |
-| 180 | as-unäkö-o |  |  | 1894 | 1014 | 100% | name | 100 |  |  | N[626] |  | As-Ulkonäkö (kval) |  | Ascitic fluid | Qualitative test (also semi-quantitative) | Appearance of Peritoneal fluid |
-| 181 | b-nakkrea |  |  | 501 | 341 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Sodium and Potassium and Creatinine panel - Blood |
-| 182 | bm-lmark-h |  |  | 584 | 459 | 100% | name | 100 |  |  | N[256] |  |  |  | Bone marrow |  | Leukemia and lymphoma immunophenotyping panel - Bone marrow by Flow cytometry |
-| 183 | digiekgmak |  |  | 1216 | 837 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
-| 184 | ekg |  |  | 2586 | 1456 | 100% | name+values | 94.74 | [4062000, 7092000, 9092000, 11110000, 14010000, 16090000, 20050000, 23120000, 27110000] |  | N[1140] |  |  |  |  |  | 12 lead EKG panel |
-| 185 | hoiekg |  |  | 747 | 626 | 100% | name | 100 |  |  |  | POS 3% |  |  |  |  | 12 lead EKG panel |
-| 186 | jäku |  |  | 849 | 836 | 100% | name | 100 |  |  | N[680] |  |  |  |  |  |  |
-| 187 | laktpika | mmol/l | mmol/l | 1191 | 889 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1.1, 1.3, 1.5, 1.8, 2.2, 3] | AM[0.6,2.4] | A[280] |  |  |  |  |  | Lactate [Moles/volume] in Blood |
-| 188 | li-lmark-h |  |  | 675 | 301 | 100% | name | 100 |  |  | N[268] |  |  |  | Cerebrospinal fluid |  | Leukemia and lymphoma immunophenotyping panel - Cerebral spinal fluid by Flow cytometry |
-| 189 | li-unäkö-n |  |  | 7696 | 4807 | 100% | name | 100 |  |  | N[2436] |  |  |  | Cerebrospinal fluid |  | Appearance of Cerebral spinal fluid |
-| 190 | li-unäkö-o |  |  | 9608 | 6075 | 100% | name | 100 |  |  | N[2294] |  | Li-Ulkonäkö (kval) |  | Cerebrospinal fluid | Qualitative test (also semi-quantitative) | Appearance of Cerebral spinal fluid |
-| 191 | lääkmää |  |  | 1015 | 286 | 67% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 192 | maksa-1-is | u/l | u/l | 1048 | 923 | 94% | name+unit+values | 0 | [35, 46, 53, 61, 70, 78, 89, 109, 158] | AF[,68] AM[,67] | A[547] |  |  |  |  | Isoenzymes | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma |
-| 193 | maksa-2-is | u/l | u/l | 1051 | 927 | 94% | name+unit+values | 0 | [4, 5, 6, 7, 9, 12, 18, 28, 56] | AF[,12] AM[,12] | A[432] |  |  |  |  | Isoenzymes | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma |
-| 194 | mb-k-veka | mmol/l | mmol/l | 2503 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
-| 195 | mb-na-veka | mmol/l | mmol/l | 2502 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
-| 196 | p-k-veka | mmol/l | mmol/l | 22018 | 7621 | 96% | name+unit+values | 0 | [3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.3, 4.5, 4.8] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.8] MM[3.3,4.8] | A[3153] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 197 | p-k-veka |  |  | 968 | 809 | 4% | name+values | 88.12 | [3.5, 3.8, 3.8, 3.9, 4, 4.1, 4.3, 4.5, 4.7] | AF[3.3,4.8] AM[3.3,4.8] | A[10] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 198 | p-k. | mmol/l | mmol/l | 1513 | 743 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.3,4.9] | A[87] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 199 | p-k: | mmol/l | mmol/l | 625 | 280 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.1, 4.3, 4.5, 4.6, 4.9] |  | A[85] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 200 | p-lakveka | mmol/l | mmol/l | 1581 | 550 | 98% | name+unit+values | 0 | [0.9, 1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.1, 2.8] |  | A[290] |  |  |  | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
-| 201 | p-na-veka | mmol/l | mmol/l | 22020 | 7618 | 96% | name+unit+values | 0 | [133, 136, 137, 138, 139, 140, 141, 142, 144] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | A[7174] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 202 | p-na-veka |  |  | 964 | 808 | 4% | name+values | 87.97 | [132, 136, 138, 139, 140, 141, 142, 142, 144] | AF[137,144] AM[137,144] MM[137,144] | A[35] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 203 | pf-unäkö-o |  |  | 5106 | 3352 | 100% | name | 100 |  |  | N[1675] |  | Pf-Ulkonäkö (kval) |  | Pleural fluid | Qualitative test (also semi-quantitative) | Appearance of Pleural fluid |
-| 204 | pika-ekg |  |  | 954 | 652 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
-| 205 | pt-ekg |  |  | 14773 | 6114 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
-| 206 | pt-tk-ekg |  |  | 522 | 354 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
-| 207 | pt-tko-ekg |  |  | 1342 | 726 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
-| 208 | rakkoaika | h | h | 61377 | 21514 | 97% | name+unit+values | 0.55 | [2, 3, 4, 4, 4, 5, 6, 7, 8] |  | N[3627] |  |  |  |  |  | Time urine held in bladder [Time] |
-| 209 | rakkoaika |  |  | 1603 | 1319 | 3% | name | 98.07 |  |  | N[8] | ABOVE <1% |  |  |  |  | Time urine held in bladder [Time] |
-| 210 | ras.aika |  |  | 28318 | 7898 | 100% | name | 100 |  |  |  |  |  |  |  |  | Exercise duration [Time] |
-| 211 | s-maksaab |  |  | 1129 | 712 | 100% | name | 100 |  |  | N[171] | NEG <1% |  |  | Serum |  | Liver Ab [Presence] in Serum |
-| 212 | s-makspak |  |  | 778 | 587 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Hepatic function panel - Serum or Plasma |
-| 213 | s-pakkas |  |  | 1479 | 749 | 100% | name | 100 |  |  | N[386] |  |  |  | Serum |  |  |
-| 214 | s-pakkask |  |  | 1070 | 147 | 100% | name | 100 |  |  | N[113] |  |  |  | Serum |  |  |
-| 215 | s-pakkasl |  |  | 927 | 241 | 100% | name | 100 |  |  | N[124] |  |  |  | Serum |  |  |
-| 216 | s-pakkasn |  |  | 563 | 204 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 217 | s-tk-äpkl |  |  | 523 | 404 | 100% | name | 100 |  |  | N[100] |  |  |  | Serum |  |  |
-| 218 | satks,haj |  |  | 1150 | 341 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 219 | sjukhus |  |  | 698 | 230 | 100% | name | 100 |  |  | N[698] |  |  |  |  |  |  |
-| 220 | sy-unäkö-n |  |  | 923 | 762 | 100% | name | 100 |  |  | N[26] |  |  |  | Synovial fluid |  | Appearance of Synovial fluid |
-| 221 | sy-unäkö-o |  |  | 9388 | 5793 | 100% | name | 100 |  |  | N[2719] |  | Sy-Ulkonäkö (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) | Appearance of Synovial fluid |
-| 222 | tark1 |  |  | 1833 | 1538 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 223 | tark2 |  |  | 4298 | 3638 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 224 | tark2b |  |  | 16335 | 14114 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 225 | ts-lmarkfc |  |  | 980 | 776 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Leukemia and lymphoma immunophenotyping panel - Tissue by Flow cytometry |
-| 226 | u-sakka |  |  | 2747 | 1892 | 100% | name | 100 |  |  | N[875] |  |  | Sakka | Urine |  | Urinalysis microscopic panel - Urine |
-| 227 | u-sakka,epit |  |  | 1253 | 611 | 100% | name+values | 71.35 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  | NEG 1% |  |  | Urine |  | Epithelial cells [#/area] in Urine sediment by Microscopy high power field |
-| 228 | u-sakka,eryt | u/field | u/field | 1249 | 652 | 91% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3, 7] | AF[0,2] AM[0,2] | N[59];H[27] |  |  |  | Urine |  | Erythrocytes [#/area] in Urine sediment by Microscopy high power field |
-| 229 | u-sakka,leuk | u/field | u/field | 1089 | 623 | 81% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 10] | AF[0,4] AM[0,4] | N[75];H[10] |  |  |  | Urine |  | Leukocytes [#/area] in Urine sediment by Microscopy high power field |
+| 218 | cb-glukr | mmol/l | mmol/l | 107 | 96 | 100% | name+unit+values | 0 | [4.4, 4.6, 4.8, 5.1, 5.4, 5.8, 6.2, 6.5, 6.7] |  |  |  |  |  | Capillary blood |  | Glucose [Moles/volume] in Capillary blood |
+| 219 | fb-gluc | mmol/l | mmol/l | 220 | 27 | 100% | name+unit | 0 |  | AF[3.3,5.6] AM[3.3,5.6] |  |  |  |  | Fasting blood; Foreign body / implant |  | Glucose [Moles/volume] in Blood --fasting |
+| 220 | fp-gluk-2h | mmol/l | mmol/l | 109 | 96 | 71% | name+unit+values | 0 | [4.3, 5.4, 5.7, 6.2, 6.7, 7.5, 8.2, 9.1, 10.8] |  | A[37] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 221 | fp-gluk/0 | mmol/l | mmol/l | 296 | 265 | 87% | name+unit+values | 0 | [4.5, 4.7, 4.9, 5.2, 5.5, 5.9, 6.2, 6.5, 6.9] |  | N[131];A[15] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 222 | fp-gluk0 | mmol/l | mmol/l | 1777 | 1283 | 91% | name+unit+values | 0 | [4.6, 4.7, 4.9, 5, 5.2, 5.4, 5.7, 6, 6.5] | AF[4,6] AM[4,6] | N[14];A[174] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 223 | fp-gluk0 |  |  | 179 | 163 | 9% | name+values | 2.23 | [5, 5.6, 6, 6.2, 6.3, 6.5, 6.7, 6.8, 7.1] | AF[4,6] AM[4,6] | A[112] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 224 | fp-glukr0 | mmol/l | mmol/l | 173 | 153 | 89% | name+unit+values | 0 | [4.6, 4.9, 5.2, 5.5, 5.9, 6.1, 6.4, 6.6, 7.1] |  |  |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 225 | fp-glukr0h | mmol/l | mmol/l | 961 | 889 | 97% | name+unit+values | 0 | [5.4, 5.7, 5.9, 6, 6.2, 6.3, 6.5, 6.8, 7.2] |  | N[13];A[7];H[35] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 226 | gluk0 | mmol/l | mmol/l | 143 | 100 | 93% | name+unit+values | 0 | [4.6, 4.8, 5, 5, 5.2, 5.5, 5.8, 6.2, 6.7] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 227 | gluk1h | mmol/l | mmol/l | 282 | 200 | 100% | name+unit+values | 0 | [5.4, 6.3, 6.9, 7.4, 7.9, 8.7, 9.1, 9.7, 11.4] | AF[0,9.9] | N[123];H[20] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 228 | gluk2h | mmol/l | mmol/l | 280 | 199 | 98% | name+unit+values | 0 | [4.5, 5.3, 5.7, 6.1, 6.6, 7, 7.4, 8.2, 9.4] | AF[0,8.5] | N[126];H[15] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 229 | glukr-0 | mmol/l | mmol/l | 144 | 113 | 100% | name+unit+values | 0 | [4.8, 5.2, 5.5, 5.6, 5.9, 6.2, 6.4, 6.6, 7.2] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 230 | glukr-1h | mmol/l | mmol/l | 125 | 98 | 100% | name+unit+values | 0 | [6.7, 7.1, 7.9, 8.7, 9.2, 10.2, 11.4, 12.7, 14.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 231 | glukr-2h | mmol/l | mmol/l | 144 | 113 | 100% | name+unit+values | 0 | [5.3, 5.8, 6.3, 6.9, 7.5, 8.2, 8.8, 10.2, 11.7] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 232 | glukr0 | mmol/l | mmol/l | 204 | 127 | 100% | name+unit+values | 0 | [4.5, 4.8, 4.9, 5.1, 5.2, 5.5, 5.8, 6.3, 6.9] |  | A[52] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 233 | glukr0-n | mmol/l | mmol/l | 618 | 413 | 100% | name+unit+values | 0 | [4.7, 4.9, 5.1, 5.3, 5.6, 5.8, 6, 6.3, 6.7] |  | A[184] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 234 | glukr1h | mmol/l | mmol/l | 381 | 218 | 100% | name+unit+values | 0 | [5.7, 6.2, 6.9, 7.4, 7.9, 8.3, 8.8, 9.4, 10.3] |  | A[10] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 235 | glukr2h | mmol/l | mmol/l | 780 | 506 | 100% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.6, 7, 7.5, 8.2, 9.8] |  | A[205] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 236 | glukras120 | mmol/l | mmol/l | 153 | 119 | 100% | name+unit+values | 0 | [5.1, 5.5, 5.7, 6.1, 6.5, 7, 7.6, 8.1, 9.2] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 237 | p-glu/0 | mmol/l | mmol/l | 1832 | 1314 | 99% | name+unit+values | 0 | [4.4, 4.6, 4.9, 5.1, 5.3, 5.6, 5.9, 6.2, 6.7] | AF[,5.3] AM[,6.1] | N[337];A[440] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 238 | p-glu/1h | mmol/l | mmol/l | 684 | 451 | 98% | name+unit+values | 0 | [5.2, 5.9, 6.4, 7, 7.4, 7.8, 8.3, 8.8, 9.7] | AF[,10] | N[184];A[57] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 239 | p-glu/2h | mmol/l | mmol/l | 1814 | 1307 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.5, 5.9, 6.39, 6.9, 7.7, 8.86, 11] | AF[,8.6] AM[,7.8] | N[328];A[456] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 240 | p-glu/30m | mmol/l | mmol/l | 228 | 213 | 100% | name+unit+values | 0 | [6.53, 7.13, 7.55, 7.98, 8.36, 8.71, 9.23, 9.84, 10.96] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose |
+| 241 | p-gluc | mmol/l | mmol/l | 904 | 448 | 38% | name+unit+values | 0 | [5.7, 6.1, 6.5, 6.9, 7.2, 7.6, 8.2, 8.9, 10.5] | AF[4,6] AM[4,6] | N[162];A[742] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 242 | p-gluc |  |  | 1464 | 464 | 62% | name | 100 |  | AF[4,6] AM[4,6] | N[142];A[1322] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 243 | p-gluk-1h | mmol/l | mmol/l | 404 | 263 | 71% | name+unit+values | 0 | [5.6, 6.2, 6.8, 7.2, 7.6, 8.1, 8.5, 9, 9.9] |  | A[114] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 244 | p-gluk-1h |  |  | 165 | 93 | 29% | name+values | 6.06 | [5.8, 6.5, 7, 7.5, 7.8, 8.1, 8.5, 9, 10.1] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 245 | p-gluk-2h | mmol/l | mmol/l | 888 | 652 | 77% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.5, 7.1, 7.7, 8.5, 10] | AF[,7.8] AM[,7.8] | N[16];A[200];H[6] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 246 | p-gluk-2h |  |  | 259 | 159 | 23% | name+values | 13.13 | [4.8, 5.4, 5.8, 6.2, 6.5, 6.9, 7.2, 7.8, 8.9] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 247 | p-gluk. | mmol/l | mmol/l | 752 | 269 | 92% | name+unit+values | 0 | [4.6, 4.9, 5.2, 5.6, 5.9, 6.4, 6.8, 7.4, 8.6] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 248 | p-gluk/2h | mmol/l | mmol/l | 204 | 186 | 92% | name+unit+values | 0 | [4.6, 5.2, 5.5, 6, 6.5, 7.1, 7.9, 9.7, 11.9] |  | N[50];A[14] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 249 | p-gluk0 | mmol/l | mmol/l | 205 | 181 | 60% | name+unit+values | 0 | [4.7, 5, 5.2, 5.3, 5.5, 5.7, 5.8, 6, 6.4] | AF[4,6] | A[14] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 250 | p-gluk0 |  |  | 136 | 112 | 40% | name+values | 5.15 | [4.9, 5.3, 6, 6.1, 6.2, 6.4, 6.7, 6.9, 7.2] |  | A[70] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 251 | p-gluk120 | mmol/l | mmol/l | 1796 | 1221 | 96% | name+unit+values | 0 | [4.8, 5.3, 5.7, 6.1, 6.5, 7, 7.6, 8.4, 10] |  | N[30] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 252 | p-gluk1h | mmol/l | mmol/l | 181 | 129 | 83% | name+unit+values | 0 | [5.5, 5.9, 6.6, 7.3, 7.7, 8.4, 9.4, 10.7, 12.6] | AF[0,11.1] | N[87];H[9] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 253 | p-gluk2h | mmol/l | mmol/l | 261 | 192 | 66% | name+unit+values | 0 | [4.6, 5, 5.7, 6, 6.5, 7, 7.6, 8.4, 10] | AF[0,7.8] AM[0,7.8] | N[129];A[27];H[41] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 254 | p-gluk2h |  |  | 132 | 112 | 34% | name+values | 0.76 | [5.4, 6, 6.8, 7.1, 7.8, 8.5, 9.1, 10.1, 11.9] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 255 | p-gluk60 | mmol/l | mmol/l | 1023 | 649 | 96% | name+unit+values | 0.2 | [5.6, 6.2, 6.7, 7.2, 7.6, 8.1, 8.7, 9.3, 10.2] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 256 | p-gluk: | mmol/l | mmol/l | 627 | 281 | 100% | name+unit+values | 0 | [5.4, 6, 6.3, 6.7, 7.1, 7.7, 8.5, 9.6, 11.8] |  | A[118] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 257 | p-glukp | mmol/l | mmol/l | 175 | 171 | 100% | name+unit+values | 0.57 | [4.6, 4.9, 5.2, 5.5, 5.9, 6.4, 6.8, 7.6, 13.1] |  | H[78] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 258 | p-glukr0h | mmol/l | mmol/l | 535 | 344 | 100% | name+unit+values | 0 | [4.5, 4.7, 4.9, 5, 5.1, 5.3, 5.4, 5.7, 6.2] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 259 | p-glukr1h | mmol/l | mmol/l | 468 | 283 | 98% | name+unit+values | 0.43 | [5.5, 6.1, 6.7, 7.1, 7.5, 7.9, 8.5, 9.1, 9.9] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 260 | p-glukr2h | mmol/l | mmol/l | 1610 | 1289 | 96% | name+unit+values | 0 | [4.6, 5.2, 5.7, 6.1, 6.6, 7.2, 7.9, 9, 10.5] |  | N[8];H[7] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 261 | pt-gluk,0 |  |  | 130 | 109 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 262 | pt-gluk-1h | mmol/l | mmol/l | 773 | 513 | 99% | name+unit+values | 0 | [5.2, 5.9, 6.4, 6.9, 7.4, 8, 8.6, 9.3, 10.4] |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 263 | pt-gluk-2h | mmol/l | mmol/l | 1500 | 1089 | 91% | name+unit+values | 0 | [4.5, 5, 5.4, 5.8, 6.3, 6.7, 7.4, 8.2, 9.8] |  | A[18] |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 264 | pt-gluk-2h |  |  | 156 | 145 | 9% | name+values | 12.18 | [4, 4.7, 5.1, 5.5, 5.9, 6.4, 6.9, 7.6, 9.4] |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 265 | pt-glukr-0 | mmol/l | mmol/l | 296 | 247 | 100% | name+unit+values | 0 | [5.4, 5.6, 5.8, 6, 6.1, 6.3, 6.5, 6.7, 7.2] |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 266 | pt-glukr1p |  |  | 902 | 831 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
+| 267 | pt-glukr1v |  |  | 1247 | 990 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Blood |
+| 268 | pt-glukr2h |  |  | 5359 | 3639 | 100% | name | 100 |  |  | N[12] |  |  |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
+| 269 | pt-glur3-g |  |  | 118 | 57 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
+| 270 | pt-glur3-i |  |  | 118 | 57 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Insulin post dose glucose panel - Serum or Plasma |
 

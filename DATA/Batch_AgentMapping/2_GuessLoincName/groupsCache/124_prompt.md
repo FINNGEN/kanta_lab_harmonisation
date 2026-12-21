@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,40 @@ Here is group 124 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5398 | du-iglc |  |  | 752 | 295 | 100% | name | 100 |  |  |  |  | dU-Immunoglobuliini, kevyet ketjut |  | 24-hour urine |  |
-| 5399 | du-iglck |  |  | 1773 | 565 | 73% | name+values | 83.47 | [0.017, 0.025, 0.03, 0.04, 0.053, 0.079, 0.132, 0.258, 0.989] |  | N[16];A[617] | BELOW 39% | dU-Immunoglobuliini, kevyet ketjut, Kappa |  | 24-hour urine |  |
-| 5400 | du-iglcl |  |  | 1921 | 649 | 80% | name+values | 90.63 | [0.009, 0.014, 0.021, 0.028, 0.036, 0.051, 0.067, 0.107, 0.484] |  | N[28];A[645] | BELOW 48% | dU-Immunoglobuliini, kevyet ketjut, Lambda |  | 24-hour urine |  |
-| 5401 | immunoglobuliini,kevyetketjut,vapaat,seerumista |  |  | 981 | 286 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5402 | immunoglobuliinia,plasma | g/l | g/l | 646 | 544 | 94% | name+unit+values | 0 | [1.05, 1.4, 1.62, 1.95, 2.19, 2.48, 2.94, 3.52, 4.88] |  | A[112] |  |  |  |  |  |
-| 5403 | immunoglobuliinig,plasma | g/l | g/l | 567 | 311 | 98% | name+unit+values | 0 | [5.6, 6.8, 8.1, 8.9, 9.8, 10.6, 11.8, 12.9, 15.3] |  | A[171] |  |  |  |  |  |
-| 5404 | li-igg | mg/l | mg/l | 4132 | 3561 | 84% | name+unit+values | 0 | [14, 18, 22, 26, 31, 36, 44, 55, 82] | AF[13,36] | N[400];A[1207];L[77];H[234];HH[6] |  | Li-Immunoglobuliini G |  | Cerebrospinal fluid |  |
-| 5405 | li-igg |  |  | 737 | 679 | 15% | name+values | 30.66 | [0.02, 0.026, 0.035, 0.054, 0.134, 18, 26.9, 36, 51.4] | AF[0,40] AM[,40] | A[229];L[20] | BELOW 7% | Li-Immunoglobuliini G |  | Cerebrospinal fluid |  |
-| 5406 | li-igg-ind | osuus | ratio | 3723 | 3481 | 77% | name+unit+values | 0 | [0.41, 0.45, 0.47, 0.49, 0.51, 0.54, 0.58, 0.67, 0.96] | AF[0.2,0.6] AM[,0.6] | N[439];A[708];L[29];H[199] |  | Li-Immunoglobuliini G, indeksi |  | Cerebrospinal fluid | Index |
-| 5407 | li-igg-ind |  |  | 866 | 759 | 18% | name | 100 |  |  | N[15];A[18] |  | Li-Immunoglobuliini G, indeksi |  | Cerebrospinal fluid | Index |
-| 5408 | li-igg-oc |  |  | 4077 | 3757 | 100% | name | 100 |  |  | N[463] |  | Li-Immunoglobuliini G, oligoklonaalinen |  | Cerebrospinal fluid | Oligoclonal |
-| 5409 | li-igg/alb | osuus | osuus | 2136 | 1992 | 98% | name+unit+values | 0 | [0.09, 0.1, 0.11, 0.12, 0.13, 0.15, 0.16, 0.19, 0.26] | AF[,0.21] AM[,0.21] | N[489];A[277];L[43];H[114] |  | Li-Immunoglobuliini G:n ja albumiinin suhde |  | Cerebrospinal fluid |  |
-| 5410 | p-iga | g/l | g/l | 66484 | 43229 | 97% | name+unit+values | 0.09 | [0.8, 1.2, 1.5, 1.76, 2.04, 2.37, 2.77, 3.33, 4.48] | AF[0.52,4.02] AM[0.88,4.84] MF[0.52,4.02] MM[0.88,4.84] | N[13055];A[7438];L[2212];H[2437] |  | P -Immunoglobuliini A |  | Plasma |  |
-| 5411 | p-iga |  |  | 1973 | 897 | 3% | name | 100 |  | AF[0.52,4.02] AM[0.88,4.84] MM[0.88,4.84] | N[18];A[758];L[818] | BELOW 81% | P -Immunoglobuliini A |  | Plasma |  |
-| 5412 | p-ige | u/ml | u/ml | 6133 | 4642 | 94% | name+unit+values | 0.34 | [6.2, 12.1, 21, 34, 51, 82, 136, 241, 618] | AF[0,100] AM[0,100] MF[0,100] MM[0,100] | N[740];A[1337];H[838] |  | P -Immunoglobuliini E |  | Plasma |  |
-| 5413 | p-igg | g/l | g/l | 84759 | 28258 | 100% | name+unit+values | 0 | [5.1, 6.6, 7.8, 8.8, 9.7, 10.7, 11.8, 13.4, 16.6] | AF[6.8,15] AM[6.8,15] MF[6.8,15] MM[6.8,15] | N[17307];A[18306];L[6657];H[4000] |  | P -Immunoglobuliini G |  | Plasma |  |
-| 5414 | p-igm | g/l | g/l | 44276 | 23073 | 97% | name+unit+values | 0.01 | [0.27, 0.41, 0.57, 0.71, 0.9, 1.1, 1.38, 1.86, 3.62] | AF[0.47,2.84] AM[0.36,2.59] MF[0.47,2.84] MM[0.36,2.59] | N[9143];A[8082];L[4067];H[2242] |  | P -Immunoglobuliini M |  | Plasma |  |
-| 5415 | p-igm |  |  | 1396 | 592 | 3% | name | 100 |  | AF[0.47,2.84] AM[0.36,2.59] | A[878];L[396] | ABOVE 1%, BELOW 90% | P -Immunoglobuliini M |  | Plasma |  |
-| 5416 | p-immunoglobuliinig | g/l | g/l | 892 | 472 | 100% | name+unit+values | 0 | [5.3, 6.9, 8.1, 9.1, 10, 11.1, 12.2, 13.6, 15.8] |  | A[281] |  |  |  | Plasma |  |
-| 5417 | s-iga | g/l | g/l | 40973 | 33665 | 98% | name+unit+values | 0.05 | [1.05, 1.35, 1.56, 1.77, 1.99, 2.23, 2.53, 2.94, 3.68] | AF[0.52,4] AM[0.88,4.8] MF[0.5,4.02] MM[0.5,4.1] | N[11510];A[2514];L[257];H[1011] |  | S -Immunoglobuliini A |  | Serum |  |
-| 5418 | s-iga |  |  | 860 | 655 | 2% | name | 100 |  | AF[0.52,4.02] AM[0.88,4.84] | N[32];A[243];L[115] | BELOW 36% | S -Immunoglobuliini A |  | Serum |  |
-| 5419 | s-ige | u/ml | u/ml | 38087 | 28989 | 96% | name+unit+values | 0.01 | [8, 15, 23.2, 36, 54, 84, 137, 247, 599] | AF[0,110] AM[0,110] MF[0,110] MM[0,110] | N[8047];A[9136];H[3935];HH[33] |  | S -Immunoglobuliini E |  | Serum |  |
-| 5420 | s-ige |  |  | 1461 | 1186 | 4% | name | 100 |  | AF[0,110] AM[0,110] | N[319];A[141] | ABOVE 3%, BELOW 61% | S -Immunoglobuliini E |  | Serum |  |
-| 5421 | s-ige-ps |  |  | 656 | 628 | 100% | name | 100 |  |  | N[89] |  | S -Immunoglobuliini E, perusseulonta |  | Serum | Basic screening |
-| 5422 | s-ige-pse |  |  | 5344 | 5134 | 100% | name | 100 |  |  | N[778];A[95] | BELOW <1% | S -Immunoglobuliini E, perusseulonta ja erittely |  | Serum | Basic screening with specified follow-up |
-| 5423 | s-ige-sse | u/ml | u/ml | 735 | 558 | 27% | name+unit+values | 0 | [0.12, 0.17, 0.26, 0.44, 0.91, 2.08, 4.1, 8.3, 19.8] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | H[294] |  | S -Immunoglobuliini E, suunnattu seulonta ja erittely |  | Serum | Targeted screening with specified follow-up |
-| 5424 | s-ige-sse |  |  | 1991 | 1939 | 73% | name | 100 |  | AF[,0.35] AM[,0.35] MF[,0.35] | N[21] | BELOW 36% | S -Immunoglobuliini E, suunnattu seulonta ja erittely |  | Serum | Targeted screening with specified follow-up |
-| 5425 | s-igg | g/l | g/l | 23733 | 12806 | 96% | name+unit+values | 0.01 | [5.6, 7.2, 8.22, 9.1, 9.96, 10.8, 11.8, 13.2, 16] | AF[6.77,15] AM[6.77,15] MF[6.77,15] MM[6.77,15] | N[2777];A[5930];L[494];H[340] |  | S -Immunoglobuliini G |  | Serum |  |
-| 5426 | s-igg |  |  | 887 | 588 | 4% | name | 100 |  | AF[6.77,15] AM[6.77,15] | N[6];A[237] | BELOW 2% | S -Immunoglobuliini G |  | Serum |  |
-| 5427 | s-igg-oc | g/l | g/l | 999 | 936 | 82% | name+unit+values | 0 | [6.9, 7.8, 8.5, 9.2, 9.8, 10.3, 11, 11.8, 13.3] |  |  |  |  | Immunoglobuliini G, oligoklonaalinen | Serum | Oligoclonal |
-| 5428 | s-igg-sc |  |  | 7377 | 5248 | 100% | name | 100 |  |  | N[540];A[18] |  | S -Immunoglobuliini G, alaluokat |  | Serum | Classification, subclasses |
-| 5429 | s-igg1 | g/l | g/l | 7183 | 5173 | 99% | name+unit+values | 0 | [3.84, 4.65, 5.2, 5.72, 6.26, 6.81, 7.45, 8.33, 9.88] | AF[4.9,11.4] AM[4.9,11.4] | N[1011];A[1466];L[265];H[116] |  | S -Immunoglobuliini G, alaluokka 1 |  | Serum |  |
-| 5430 | s-igg2 | g/l | g/l | 7169 | 5167 | 99% | name+unit+values | 0 | [1.3, 1.77, 2.1, 2.39, 2.69, 3.05, 3.41, 3.97, 4.8] | AF[1.5,6.4] AM[1.5,6.4] | N[1123];A[868];L[234];H[41] |  | S -Immunoglobuliini G, alaluokka 2 |  | Serum |  |
-| 5431 | s-igg3 | g/l | g/l | 7138 | 5141 | 99% | name+unit+values | 0 | [0.13, 0.17, 0.21, 0.25, 0.29, 0.34, 0.42, 0.52, 0.69] | AF[0.2,1.1] AM[0.2,1.1] | N[968];A[1054];L[410];H[33] |  | S -Immunoglobuliini G, alaluokka 3 |  | Serum |  |
-| 5432 | s-igg4 | g/l | g/l | 13137 | 8248 | 98% | name+unit+values | 0 | [0.11, 0.21, 0.317, 0.44, 0.583, 0.786, 1.07, 1.58, 2.72] | AF[0.08,1.4] AM[0.08,1.4] | N[3168];A[2248];L[277];H[966] |  | S -Immunoglobuliini G, alaluokka 4 |  | Serum |  |
-| 5433 | s-iglc-v |  |  | 33523 | 9790 | 100% | name | 99.9 |  |  | N[111] |  | S -Immunoglobuliini, kevytketjut, vapaat |  | Serum | Free or unconjugated |
-| 5434 | s-iglck-v | mg/l | mg/l | 52345 | 15736 | 98% | name+unit+values | 0 | [8, 12.3, 16.6, 21.4, 27.5, 36.1, 50.7, 80.3, 172] | AF[6.9,25.6] AM[6.9,25.6] | N[6745];A[22591];L[1128];H[9072] |  | S -Immunoglobuliini, kevytketjut, Kappa, vapaat |  | Serum | Free or unconjugated |
-| 5435 | s-iglck-v |  |  | 1011 | 294 | 2% | name | 100 |  | AF[6.7,22] AM[6.9,25.6] | N[10];A[633];L[126] | BELOW 52% | S -Immunoglobuliini, kevytketjut, Kappa, vapaat |  | Serum | Free or unconjugated |
-| 5436 | s-iglcl-v | mg/l | mg/l | 51893 | 15708 | 97% | name+unit+values | 0 | [6.1, 9.3, 12.3, 15.5, 19.3, 24.4, 32.4, 48.9, 117] | AF[8.6,26.5] AM[8.6,26.5] | N[8183];A[18379];L[2349];H[6233] |  | S -Immunoglobuliini, kevytketjut, Lambda, vapaat |  | Serum | Free or unconjugated |
-| 5437 | s-iglcl-v |  |  | 1332 | 351 | 3% | name | 100 |  | AF[8.6,26.5] AM[8.6,26.5] | N[7];A[846];L[180] | BELOW 61% | S -Immunoglobuliini, kevytketjut, Lambda, vapaat |  | Serum | Free or unconjugated |
-| 5438 | s-igm | g/l | g/l | 11497 | 7764 | 89% | name+unit+values | 0.03 | [0.31, 0.48, 0.63, 0.78, 0.94, 1.12, 1.36, 1.72, 2.54] | AF[0.47,2.84] AM[0.36,2.59] MF[0.47,2.84] MM[0.6,2.7] | N[1648];A[2492];L[397];H[186] |  | S -Immunoglobuliini M |  | Serum |  |
-| 5439 | s-igm |  |  | 1415 | 923 | 11% | name+values | 45.51 | [0.31, 0.48, 0.65, 0.82, 0.99, 1.2, 1.51, 2.33, 5.5] | AF[0.47,2.84] AM[0.36,2.59] | A[624];L[10] | ABOVE 5%, BELOW 16% | S -Immunoglobuliini M |  | Serum |  |
-| 5440 | s-immunoglobuliini,kevyetketjut,kappa-lambda-suhde |  |  | 1164 | 356 | 100% | name+values | 66.15 | [0.42, 0.81, 0.97, 1.08, 1.2, 1.35, 1.67, 2.59, 6.39] |  | N[196];A[475];L[48];H[149] |  |  |  | Serum |  |
-| 5441 | s-immunoglobuliini,kevyetketjut,vapaat |  |  | 658 | 339 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 5442 | s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde | 1 | 1 | 4033 | 1434 | 98% | name+unit+values | 0 | [0.23, 0.65, 0.79, 0.9, 1.04, 1.2, 1.46, 2.25, 9.41] | AF[0.31,1.56] AM[0.31,1.56] | N[2143];A[1468];L[85];H[131] |  |  |  | Serum |  |
-| 5443 | s-immunoglobuliini,kevytketjut,kappa,vapaat | mg/l | mg/l | 867 | 274 | 100% | name+unit+values | 0 | [5.4, 10.7, 15, 18.8, 23, 29.7, 39.8, 72.5, 120] |  | A[511] |  |  |  | Serum |  |
-| 5444 | s-immunoglobuliini,kevytketjut,kappa-lambdasu |  |  | 872 | 273 | 100% | name+values | 1.26 | [0.25, 0.81, 1.02, 1.18, 1.35, 1.51, 1.75, 2.66, 9.74] |  | A[531] |  |  |  | Serum |  |
-| 5445 | s-immunoglobuliini,kevytketjut,lambda,vapaat | mg/l | mg/l | 869 | 275 | 100% | name+unit+values | 0 | [4.8, 7.3, 11.2, 15.7, 19.5, 22.8, 28.7, 40.3, 87.3] |  | A[487] |  |  |  | Serum |  |
-| 5446 | s-immunoglobuliini,kevytketjut,vapaat |  |  | 2106 | 706 | 100% | name | 100 |  |  | N[8] |  |  |  | Serum |  |
-| 5447 | s-immunoglobuliinia/osatutkimusaitkeli |  |  | 1207 | 1165 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 5448 | s-immunoglobuliinie | u/ml | u/ml | 504 | 463 | 94% | name+unit+values | 0 | [7, 13.1, 20, 29, 41, 60, 102, 198, 429] | AF[0,100] AM[0,100] | N[133];A[123];H[17] |  |  |  | Serum |  |
+| 5661 | -unäkö-n |  |  | 789 | 675 | 100% | name | 100 |  |  | N[364] |  |  |  |  |  |
+| 5662 | ab-happamuusaste,lämpötilakorjattu |  |  | 664 | 404 | 100% | name+values | 0.9 | [7.32, 7.37, 7.39, 7.41, 7.42, 7.44, 7.45, 7.47, 7.49] |  | A[21];L[87];H[187] |  |  |  | Arterial blood |  |
+| 5663 | ab-happiosapaine,lämpötilakorjattu | kpa | kpa | 655 | 404 | 99% | name+unit+values | 0 | [7.4, 8.2, 8.8, 9.3, 9.9, 10.6, 11.3, 12.3, 14.4] |  | L[454];H[89] |  |  |  | Arterial blood |  |
+| 5664 | ab-hiilidioksidiosapaine,lämpötilakorjattu | kpa | kpa | 658 | 404 | 99% | name+unit+values | 0 | [3.73, 4.13, 4.39, 4.63, 4.84, 5.08, 5.37, 5.75, 6.65] |  | L[267];H[97] |  |  |  | Arterial blood |  |
+| 5665 | ab-lämpö | °c | °c | 1072 | 605 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37.7] |  |  |  |  |  | Arterial blood |  |
+| 5666 | ab-lämpöti | °c | °c | 942 | 358 | 99% | name+unit+values | 0 | [36.4, 36.8, 37, 37, 37, 37, 37, 37, 37.4] |  |  |  |  |  | Arterial blood |  |
+| 5667 | am-unäkö |  |  | 233 | 153 | 100% | name | 100 |  |  | N[52] |  |  |  | Amniotic fluid |  |
+| 5668 | as-unäkö-n |  |  | 194 | 97 | 100% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  |
+| 5669 | as-unäkö-o |  |  | 1894 | 1014 | 100% | name | 100 |  |  | N[626] |  | As-Ulkonäkö (kval) |  | Ascitic fluid | Qualitative test (also semi-quantitative) |
+| 5670 | b-lääk-hu |  |  | 169 | 123 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  |
+| 5671 | di-unäkö-o |  |  | 189 | 11 | 100% | name | 100 |  |  |  |  |  | Ulkonäkö (kval) | Dialysis fluid | Qualitative test (also semi-quantitative) |
+| 5672 | li-unäkö |  |  | 106 | 98 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 5673 | li-unäkö-n |  |  | 7696 | 4807 | 100% | name | 100 |  |  | N[2436] |  |  |  | Cerebrospinal fluid |  |
+| 5674 | li-unäkö-o |  |  | 9608 | 6075 | 100% | name | 100 |  |  | N[2294] |  | Li-Ulkonäkö (kval) |  | Cerebrospinal fluid | Qualitative test (also semi-quantitative) |
+| 5675 | li-unäkö-s |  |  | 219 | 201 | 100% | name | 100 |  |  | N[6] |  |  |  | Cerebrospinal fluid | Stimulation, stimulated |
+| 5676 | lämpöt. | °c | °c | 103 | 75 | 100% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  |
+| 5677 | lääkmää | mg/24h | mg/24h | 489 | 169 | 33% | name+unit+values | 0 | [150, 150, 250, 300, 350, 400, 450, 500, 700] |  |  |  |  |  |  |  |
+| 5678 | lääkmää |  |  | 1015 | 286 | 67% | name | 100 |  |  |  |  |  |  |  |  |
+| 5679 | pd-unäkö-o |  |  | 279 | 36 | 100% | name | 100 |  |  |  |  |  | Ulkonäkö (kval) | Peritoneal dialysis fluid | Qualitative test (also semi-quantitative) |
+| 5680 | pf-unäkö-n |  |  | 356 | 282 | 100% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 5681 | pf-unäkö-o |  |  | 5106 | 3352 | 100% | name | 100 |  |  | N[1675] |  | Pf-Ulkonäkö (kval) |  | Pleural fluid | Qualitative test (also semi-quantitative) |
+| 5682 | poikkeavalämpötila | °c | °c | 21354 | 2714 | 100% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  |
+| 5683 | potilaanlämpötila | °c | °c | 10187 | 4794 | 95% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  |
+| 5684 | potilaanlämpötila |  |  | 586 | 485 | 5% | name | 100 |  |  |  |  |  |  |  |  |
+| 5685 | pt-lämpöt | °c | °c | 66463 | 12750 | 100% | name+unit+values | 0 | [36.3, 36.7, 37, 37, 37, 37, 37, 37.3, 37.7] |  |  |  |  |  | Patient |  |
+| 5686 | pt-lämpöt |  |  | 298 | 248 | 0% | name+values | 59.73 | [36.3, 36.9, 37, 37, 37, 37, 37, 37, 37.2] |  |  |  |  |  | Patient |  |
+| 5687 | pt-lämpötila | °c | °c | 23035 | 7270 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37] |  | N[23] |  |  |  | Patient |  |
+| 5688 | pt-näkös |  |  | 112 | 105 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5689 | sy-ulkonäkö(kval) |  |  | 406 | 351 | 100% | name | 100 |  |  | N[6] |  |  |  | Synovial fluid |  |
+| 5690 | sy-unäkö-0 |  |  | 147 | 123 | 100% | name | 100 |  |  | N[24] |  |  |  | Synovial fluid |  |
+| 5691 | sy-unäkö-n |  |  | 923 | 762 | 100% | name | 100 |  |  | N[26] |  |  |  | Synovial fluid |  |
+| 5692 | sy-unäkö-o |  |  | 9388 | 5793 | 100% | name | 100 |  |  | N[2719] |  | Sy-Ulkonäkö (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) |
+| 5693 | u-huum-10,lämpötila |  |  | 141 | 6 | 100% | name | 7.8 |  |  |  |  |  |  | Urine |  |
+| 5694 | u-unäkö-o |  |  | 120 | 93 | 100% | name | 100 |  |  | N[23] |  | U -Ulkonäkö (kval) |  | Urine | Qualitative test (also semi-quantitative) |
+| 5695 | ulkonäkö |  |  | 107 | 76 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5696 | vb-lämpöti | °c | °c | 545 | 84 | 93% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  | Venous blood |  |
 

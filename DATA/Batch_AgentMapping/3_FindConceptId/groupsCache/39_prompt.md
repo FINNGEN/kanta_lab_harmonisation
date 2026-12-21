@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,227 +142,238 @@ Here is group 39.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3032700 | Glomerular basement membrane Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 12,880 |
-| 3008832 | Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
-| 3006899 | Norfloxacin [Susceptibility] | LOINC | TRUE |  | 1.000 | 76,070 |
-| 3052592 | Norovirus Ag [Presence] in Stool | LOINC | TRUE |  | 1.000 | 7,250 |
-| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,972,810 |
-| 3016087 | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.984 | 1,334,960 |
-| 3012749 | Borrelia burgdorferi IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.977 | 1,980 |
-| 3042973 | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone | LOINC | TRUE | nmol/L | 0.976 | 0 |
-| 3015707 | Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.965 | 1,720 |
-| 40762485 | Glomerular basement membrane Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.965 | 7,280 |
-| 3032511 | Borrelia burgdorferi 37kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.963 | 0 |
-| 3003455 | Glomerular basement membrane IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 11,560 |
-| 3024900 | Borrelia burgdorferi 28kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.959 | 0 |
-| 3016924 | Borrelia burgdorferi 29kD Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.959 | 0 |
-| 3032709 | Borrelia burgdorferi 31kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.958 | 0 |
-| 3027883 | Borrelia burgdorferi 30kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.958 | 0 |
-| 3028721 | Borrelia burgdorferi 93kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.957 | 3,870 |
-| 3016388 | Borrelia burgdorferi 25kD Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.957 | 0 |
-| 3031883 | Borrelia burgdorferi 35kD IgG Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.956 | 0 |
-| 3041642 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 714,800 |
-| 40761025 | Borrelia burgdorferi C6 Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 21,440 |
-| 3043338 | Cortisol [Moles/volume] in Serum or Plasma --pre dose dexamethasone | LOINC | TRUE | nmol/L | 0.947 | 0 |
-| 3965970 | Human coronavirus 229E RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
-| 3040173 | Glomerular basement membrane Ab [Mass/volume] in Serum | LOINC | TRUE | ng/L | 0.946 | 1,260 |
-| 40768453 | Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.946 | 13,850 |
-| 21494261 | Hazelnut recombinant (rCor a) 14 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.943 | 13,680 |
-| 3966673 | Human coronavirus OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 36304464 | Human coronavirus OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.942 | 343,340 |
-| 40757342 | Cortisol [Moles/volume] in Serum or Plasma --24 hours post dose dexamethasone | LOINC | TRUE | nmol/L | 0.940 | 0 |
-| 40761847 | Hazelnut recombinant (rCor a) 8 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.937 | 13,890 |
-| 36304601 | Human coronavirus 229E RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.937 | 21,030 |
-| 3038546 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 714,730 |
-| 1617625 | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone PO overnight | LOINC | TRUE | nmol/L | 0.936 | 0 |
-| 3964787 | Human coronavirus HKU1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 36304330 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.932 | 2,720 |
-| 42529122 | Norovirus Ag [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.931 | 0 |
-| 3965395 | Human coronavirus NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
-| 42870531 | Hazelnut recombinant (rCor a) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.929 | 13,920 |
-| 1259627 | Norovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.929 | 0 |
-| 3008751 | Glomerular basement membrane IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.928 | 6,150 |
-| 3019417 | Norclozapine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.928 | 1,420 |
-| 3048821 | Cortisol [Moles/volume] in Serum or Plasma --post 1 mg dexamethasone PO overnight | LOINC | TRUE | nmol/L | 0.928 | 0 |
-| 36305676 | Human coronavirus HKU1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 308,090 |
-| 646724 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.927 | 0 |
-| 36304961 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.926 | 2,720 |
-| 646159 | Norclozapine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.926 | 0 |
-| 3049167 | Cortisol [Mass/volume] in Serum or Plasma --post dose dexamethasone | LOINC | TRUE | ug/L | 0.925 | 0 |
-| 3023602 | Cholesterol in HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.925 | 3,073,020 |
-| 40765160 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 720,310 |
-| 1092421 | Human coronavirus OC43 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 36304548 | Human coronavirus NL63 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 316,240 |
-| 40767664 | Hazelnut recombinant (rCor a) 1.0401 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.924 | 0 |
-| 40767668 | Hazelnut recombinant (rCor a) 1.0101 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.924 | 0 |
-| 36305656 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
-| 647396 | Glomerular basement membrane Ab [Measurement] in Serum | LOINC | FALSE |  | 0.923 | 0 |
-| 3011163 | Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.923 | 75,064,970 |
-| 36660491 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.922 | 0 |
-| 3040359 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 720,260 |
-| 3012984 | Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.921 | 35,440 |
-| 37020776 | Human coronavirus 229E+NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 42868674 | Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma | LOINC | TRUE | /10*3 | 0.919 | 0 |
-| 3012932 | Hazelnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.919 | 174,410 |
-| 36660364 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.918 | 3,100 |
-| 40757343 | Cortisol [Moles/volume] in Serum or Plasma --3 days post dose dexamethasone | LOINC | TRUE | nmol/L | 0.918 | 0 |
-| 40757345 | Cortisol [Moles/volume] in Serum or Plasma --5 days post dose dexamethasone | LOINC | TRUE | nmol/L | 0.918 | 0 |
-| 36305349 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 2,720 |
-| 3044286 | Opiates [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 59,780 |
-| 1091709 | Human coronavirus NL63 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
-| 3027865 | Cortisol [Moles/volume] in Serum or Plasma --24 hours post 1 mg dexamethasone PO overnight | LOINC | TRUE | nmol/L | 0.915 | 0 |
-| 645449 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.915 | 0 |
-| 3006092 | Cortisol [Moles/volume] in Serum or Plasma --10 hours post 1 mg dexamethasone PO overnight | LOINC | TRUE | nmol/L | 0.912 | 0 |
-| 3049783 | Cholesterol in HDL/Cholesterol in HDL+VLDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.912 | 0 |
-| 36660329 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.912 | 0 |
-| 1091933 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.909 | 0 |
-| 36659667 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.907 | 0 |
-| 645895 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.906 | 0 |
-| 3030802 | Norclozapine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.905 | 0 |
-| 3002960 | cloZAPine+Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.904 | 0 |
-| 37019802 | Human coronavirus HKU1+OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.902 | 0 |
-| 3042198 | Norovirus genogroup I Ag [Presence] in Stool | LOINC | TRUE |  | 0.901 | 0 |
-| 1091342 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 3045001 | Cholesterol in LDL/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.899 | 71,410 |
-| 43055134 | VKORC1 gene c.1173C>T [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.899 | 0 |
-| 37020262 | Human coronavirus 229E+HKU1+NL63+OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 3020518 | Borrelia burgdorferi IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.898 | 163,120 |
-| 1091866 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
-| 646769 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.895 | 0 |
-| 21493148 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.893 | 110,260 |
-| 36303607 | Human coronavirus 229E RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
-| 649579 | Glomerular basement membrane IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.893 | 0 |
-| 3015208 | Opiates [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.892 | 25,430,930 |
-| 21493147 | Human coronavirus 229E RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.891 | 388,100 |
-| 3004072 | Borrelia burgdorferi Ab [Presence] in Serum | LOINC | TRUE |  | 0.891 | 2,297,670 |
-| 1259564 | Norovirus genogroup II Ag [Presence] in Stool | LOINC | TRUE |  | 0.890 | 0 |
-| 3000081 | cloZAPine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.889 | 0 |
-| 3010054 | Hazelnut Pollen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 18,760 |
-| 1091840 | Human coronavirus NL63 RNA [Presence] in Bronchoalveolar lavage by NAA with probe detection | LOINC | TRUE |  | 0.885 | 0 |
-| 3019121 | Opiates [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.885 | 0 |
-| 3021623 | Borrelia burgdorferi IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.883 | 315,360 |
-| 3023562 | Opiates [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.883 | 1,023,680 |
-| 3027391 | Platelet function (closure time) collagen+ADP induced [Time] in Blood | LOINC | TRUE | s | 0.882 | 34,980 |
-| 3023921 | Ofloxacin [Susceptibility] | LOINC | TRUE |  | 0.882 | 66,940 |
-| 3012479 | Opiates [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.881 | 62,320 |
-| 36305386 | Human coronavirus HKU1 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.880 | 0 |
-| 3005807 | Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood | LOINC | TRUE | s | 0.880 | 59,850 |
-| 21493330 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.880 | 110,260 |
-| 3026895 | Opiates [Presence] in Stool | LOINC | TRUE |  | 0.879 | 0 |
-| 40765994 | Glomerular basement membrane Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.878 | 1,540 |
-| 3964652 | VKORC1 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.878 | 0 |
-| 1616436 | Hazelnut recombinant (rCor a) 14 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.876 | 0 |
-| 1617117 | Hazelnut recombinant (rCor a) 9 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.875 | 0 |
-| 3020189 | Cholesterol in HDL 2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 9,530 |
-| 3025355 | Hazelnut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.873 | 0 |
-| 3041451 | Hazelnut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.872 | 0 |
-| 3006770 | Pefloxacin [Susceptibility] | LOINC | TRUE |  | 0.871 | 0 |
-| 3015406 | Norfloxacin [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.871 | 162,790 |
-| 3013859 | Borrelia burgdorferi IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.870 | 68,920 |
-| 3021865 | Basement membrane Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.869 | 6,220 |
-| 647067 | Opiates [Measurement] in Urine | LOINC | FALSE |  | 0.869 | 0 |
-| 40770973 | Glomerular basement membrane Ab [Presence] in Serum | LOINC | TRUE |  | 0.868 | 2,950 |
-| 3005561 | Cholesterol in HDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 3026758 | Borrelia burgdorferi IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.866 | 0 |
-| 3013104 | Cholesterol.total/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.863 | 9,710 |
-| 3023143 | Ciprofloxacin [Susceptibility] | LOINC | TRUE |  | 0.862 | 1,740,340 |
-| 3023884 | Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.861 | 5,105,590 |
-| 44786740 | Norolanzapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.861 | 0 |
-| 3036919 | Norfloxacin [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.860 | 0 |
-| 3001858 | Opiates [Presence] in Meconium | LOINC | TRUE |  | 0.859 | 5,960 |
-| 3019900 | Cholesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.858 | 3,139,390 |
-| 40758736 | Triglyceride/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.858 | 13,170 |
-| 3017821 | Norclomipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.857 | 0 |
-| 3016480 | Norfloxacin [Susceptibility] by Serum bactericidal titer | LOINC | TRUE | 1 | 0.856 | 0 |
-| 37168991 | Norclozapine mass concentration in plasma | SNOMED | TRUE |  | 0.855 | 0 |
-| 3027939 | Cholesterol in HDL/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.855 | 142,360 |
-| 40758658 | Clopenthixol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.855 | 0 |
-| 43055139 | VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.853 | 0 |
-| 3021877 | Borrelia burgdorferi Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.853 | 138,650 |
-| 3001272 | Opiates [Presence] in Urine by SAMHSA confirm method | LOINC | TRUE |  | 0.852 | 0 |
-| 3000310 | cloZAPine+Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.851 | 9,400 |
-| 3008909 | Norovirus RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.851 | 87,530 |
-| 3016443 | Nalidixate [Susceptibility] | LOINC | TRUE |  | 0.849 | 58,180 |
-| 3000535 | Borrelia burgdorferi IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.847 | 547,830 |
-| 3001624 | Enoxacin [Susceptibility] | LOINC | TRUE |  | 0.847 | 0 |
-| 40768324 | cloZAPine and Norclozapine panel - Serum or Plasma | LOINC | TRUE |  | 0.845 | 0 |
-| 4005840 | Norclozapine measurement | SNOMED | TRUE |  | 0.845 | 0 |
-| 3005635 | Borrelia burgdorferi IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.844 | 6,810 |
-| 3037131 | Borrelia burgdorferi IgG Ab [Presence] in Specimen | LOINC | TRUE |  | 0.844 | 0 |
-| 3007070 | Cholesterol in HDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.843 | 120,196,300 |
-| 40759253 | Cholesterol in HDL 2a [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.843 | 1,620 |
-| 3019095 | Fleroxacin [Susceptibility] | LOINC | TRUE |  | 0.840 | 0 |
-| 3002109 | Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.839 | 11,690,630 |
-| 44812093 | Serum norclozapine measurement | SNOMED | TRUE |  | 0.836 | 0 |
-| 40759254 | Cholesterol in HDL 2b [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.834 | 0 |
-| 3022487 | Cholesterol in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.833 | 28,650 |
-| 3015162 | Norovirus [Presence] in Stool by Electron microscopy | LOINC | TRUE |  | 0.832 | 0 |
-| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.827 | 0 |
-| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 0.827 | 17,080 |
-| 42868678 | Cholesterol non HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.824 | 483,670 |
-| 3001308 | Cholesterol in LDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.823 | 3,110,520 |
-| 3008284 | Rotavirus Ag [Presence] in Stool | LOINC | TRUE |  | 0.823 | 42,410 |
-| 723477 | SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.819 | 3,649,880 |
-| 1001906 | CYP4F2 gene c.1297G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.816 | 0 |
-| 46235492 | CYP1A2 gene c.-163C>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.813 | 0 |
-| 40758035 | Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.812 | 10,430 |
-| 21493479 | Norovirus genogroup I+II RNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.811 | 69,620 |
-| 3001684 | Respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.809 | 15,420 |
-| 3030676 | VKORC1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.809 | 2,280 |
-| 36033641 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.809 | 2,410 |
-| 757685 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.799 | 52,460 |
-| 3034661 | Human coronavirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.798 | 0 |
-| 46235489 | CYP1A2 gene c.-3860G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.798 | 0 |
-| 3024185 | MTHFR gene c.1298A>C [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.792 | 6,100 |
-| 36660258 | ANKK1 gene c.2137G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.788 | 0 |
-| 40769400 | CYP2C19 gene c.636G>A(*3) [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.787 | 0 |
-| 1259611 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen | LOINC | TRUE |  | 0.786 | 0 |
-| 3033385 | SARS coronavirus [Presence] in Specimen | LOINC | TRUE |  | 0.784 | 15,930 |
-| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.781 | 0 |
-| 43055222 | Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood | LOINC | TRUE |  | 0.778 | 2,340 |
-| 3046625 | Platelet aggregation collagen induced lag [Time] in Platelet rich plasma --High dose | LOINC | TRUE | s | 0.728 | 0 |
-| 3046290 | Platelet aggregation collagen induced lag [Time] in Control Platelet rich plasma --High dose | LOINC | TRUE | s | 0.720 | 0 |
-| 4190575 | Collagen/epinephrine platelet function test | SNOMED | TRUE |  | 0.713 | 10,610 |
-| 40759135 | Platelet aggregation collagen induced ATP secretion in Blood --5 ug/mL | LOINC | TRUE |  | 0.703 | 0 |
-| 40759136 | Platelet aggregation collagen induced ATP secretion in Blood --1 ug/mL | LOINC | TRUE |  | 0.698 | 0 |
-| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.697 | 0 |
-| 40759130 | Platelet aggregation collagen induced in Blood --5 ug/mL | LOINC | TRUE |  | 0.691 | 0 |
-| 40759129 | Platelet aggregation collagen induced in Blood --1 ug/mL | LOINC | TRUE |  | 0.681 | 0 |
-| 3024203 | Courtesy consultation Document | LOINC | TRUE |  | 0.566 | 0 |
+| 3003694 | ABO and Rh group [Type] in Blood | LOINC | TRUE |  | 1.000 | 22,778,540 |
+| 3002529 | ABO group [Type] in Blood | LOINC | TRUE |  | 1.000 | 5,546,280 |
+| 3000764 | Benzodiazepines [Presence] in Urine | LOINC | TRUE |  | 1.000 | 3,467,410 |
+| 3006140 | Bilirubin.total [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 4,943,730 |
+| 3025159 | Blasts/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
+| 1092452 | Blood [Presence] in Urine | LOINC | TRUE |  | 1.000 | 0 |
+| 46235782 | Bilirubin.total [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.970 | 0 |
+| 3028479 | European tick borne encephalitis virus Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.952 | 0 |
+| 3029945 | B IgM Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.947 | 14,340 |
+| 3030447 | B IgG Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.946 | 13,450 |
+| 3029429 | A IgG Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.945 | 14,210 |
+| 3030746 | A IgM Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.940 | 15,400 |
+| 44786921 | Mycobacterium tuberculosis stimulated gamma interferon ESAT-6 Ag spot count [#] in Blood | LOINC | TRUE | 1 | 0.928 | 83,520 |
+| 3017889 | European tick borne encephalitis virus IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
+| 36659777 | Mycobacterial stain and culture panel - Specimen | LOINC | TRUE |  | 0.924 | 0 |
+| 3026596 | Blasts/Leukocytes in Body fluid | LOINC | TRUE | % | 0.919 | 1,060 |
+| 3004721 | European tick borne encephalitis virus IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.918 | 0 |
+| 3045942 | Benzodiazepines [Presence] in Specimen | LOINC | TRUE |  | 0.918 | 55,450 |
+| 44786920 | Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count [#] in Blood | LOINC | TRUE | 1 | 0.917 | 105,200 |
+| 40757494 | Bilirubin.total [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.915 | 494,300 |
+| 3006806 | B Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.915 | 5,010 |
+| 3023643 | Blasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.912 | 903,970 |
+| 647106 | Designer benzodiazepines [Presence] in Urine | LOINC | FALSE |  | 0.908 | 0 |
+| 3023661 | A Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.905 | 5,010 |
+| 3024128 | Bilirubin.total [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 239,247,560 |
+| 3017588 | European tick borne encephalitis virus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.904 | 0 |
+| 3005739 | European tick borne encephalitis virus IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.904 | 0 |
+| 3051227 | Blood [Presence] in Urine by Visual | LOINC | TRUE |  | 0.903 | 772,800 |
+| 3036768 | Bilirubin.total [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.902 | 381,120 |
+| 3017047 | European tick borne encephalitis virus IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.900 | 0 |
+| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.900 | 519,720 |
+| 3007682 | Benzodiazepines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.898 | 22,087,550 |
+| 3035732 | Benzodiazepines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.897 | 645,360 |
+| 649588 | European tick borne encephalitis virus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.896 | 0 |
+| 3031951 | Benzodiazepines [Presence] in Blood | LOINC | TRUE |  | 0.889 | 35,930 |
+| 3030837 | M Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.887 | 0 |
+| 3012728 | Benzodiazepines [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.886 | 192,410 |
+| 3001499 | ABO and Rh group [Type] in Capillary blood | LOINC | TRUE |  | 0.885 | 0 |
+| 3031458 | I Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.884 | 0 |
+| 3005772 | Bilirubin.conjugated [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.879 | 14,420 |
+| 647235 | Benzodiazepines [Measurement] in Urine | LOINC | FALSE |  | 0.875 | 0 |
+| 3044338 | C Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.874 | 0 |
+| 1616780 | Bilirubin.total [Moles/volume] in Capillary blood | LOINC | TRUE | umol/L | 0.873 | 0 |
+| 3020768 | Bilirubin.delta [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.873 | 0 |
+| 1469824 | Tick borne encephalitis virus Ab [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.873 | 0 |
+| 649466 | Bilirubin.total [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.872 | 0 |
+| 3044905 | B Ab [Titer] in Serum or Plasma by Antihuman globulin | LOINC | TRUE | 1 | 0.872 | 0 |
+| 3028638 | Bilirubin.direct [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.868 | 334,670 |
+| 3045765 | ABO and Rh group [Type] in Cord blood | LOINC | TRUE |  | 0.868 | 1,708,890 |
+| 3043094 | A2 Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.867 | 3,120 |
+| 3013221 | ABO and Rh group [Type] in Blood from Newborn | LOINC | TRUE |  | 0.865 | 5,180 |
+| 43054991 | Microscopic observation [Presence] in Specimen by Acid fast stain | LOINC | TRUE |  | 0.865 | 39,460 |
+| 1001641 | Benzodiazepines panel [Presence] - Urine by Screen method | LOINC | TRUE |  | 0.863 | 0 |
+| 3004607 | ABO and Rh group [Type] in Blood from Donor | LOINC | TRUE |  | 0.860 | 255,940 |
+| 645110 | European tick borne encephalitis virus IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.859 | 0 |
+| 3047194 | A1 Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.859 | 0 |
+| 3038735 | ABO group [Type] in Cord blood | LOINC | TRUE |  | 0.858 | 41,070 |
+| 3015271 | Benzodiazepines [Presence] in Stool | LOINC | TRUE |  | 0.857 | 0 |
+| 3029448 | S Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.856 | 0 |
+| 3009992 | Blasts/cells in Bone marrow | LOINC | TRUE | % | 0.855 | 79,400 |
+| 21493399 | B IgG Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.855 | 0 |
+| 3007708 | Blasts/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.854 | 25,430 |
+| 42868419 | European tick borne encephalitis virus IgG Ab index [Units/volume] in Serum and CSF by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.853 | 0 |
+| 3000437 | ABO and Rh group [Type] in Blood from Blood product unit | LOINC | TRUE |  | 0.852 | 11,700 |
+| 3040373 | Mycobacterium tuberculosis tuberculin stimulated gamma interferon/Mitogen stimulated gamma interferon in Blood | LOINC | TRUE |  | 0.847 | 34,800 |
+| 3010652 | ABO group [Type] in Blood from Newborn | LOINC | TRUE |  | 0.845 | 0 |
+| 3003238 | ABO group [Type] in Blood from Donor | LOINC | TRUE |  | 0.843 | 2,670 |
+| 3051607 | IgM Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.842 | 0 |
+| 3050388 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 1,001,130 |
+| 44787098 | Blasts/Leukocytes in Cord blood | LOINC | TRUE | % | 0.842 | 0 |
+| 3004333 | ABO group [Type] in Blood from Blood product unit | LOINC | TRUE |  | 0.840 | 2,520 |
+| 44787103 | Blasts/Leukocytes in Blood from Fetus | LOINC | TRUE | % | 0.839 | 0 |
+| 40757548 | ABO and Rh group [Type] in Blood from Fetus | LOINC | TRUE |  | 0.837 | 0 |
+| 36304997 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.837 | 66,300 |
+| 44786924 | Mycobacterium tuberculosis stimulated gamma interferon and spot count panel - Blood | LOINC | TRUE |  | 0.835 | 34,900 |
+| 37168531 | Presence of blood in urine | SNOMED | TRUE |  | 0.834 | 0 |
+| 3034361 | Cryptosporidium sp [Presence] in Specimen by Acid fast stain | LOINC | TRUE |  | 0.833 | 0 |
+| 3016608 | B Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
+| 3010451 | Benzodiazepines [Presence] in Gastric fluid | LOINC | TRUE |  | 0.831 | 0 |
+| 3028880 | Blasts/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.827 | 0 |
+| 3042976 | IgA IgM Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.826 | 0 |
+| 21493397 | A IgG Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.824 | 0 |
+| 3013055 | A Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
+| 3044649 | Blood type and Indirect antibody screen panel - Blood | LOINC | TRUE |  | 0.819 | 591,100 |
+| 3044222 | Benzodiazepines [Presence] in Meconium | LOINC | TRUE |  | 0.817 | 7,880 |
+| 1617039 | Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.815 | 0 |
+| 3046425 | Mycobacterium tuberculosis tuberculin stimulated gamma interferon [Presence] in Blood | LOINC | TRUE |  | 0.815 | 929,350 |
+| 36305335 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.813 | 935,450 |
+| 1002240 | ABO and Rh group [Type] in Blood--during infancy | LOINC | TRUE |  | 0.812 | 0 |
+| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.811 | 10,082,680 |
+| 3045865 | IgA IgG Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.811 | 0 |
+| 40766800 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.811 | 1,258,310 |
+| 46236098 | ABO and Rh group [Type] in Blood by Confirmatory method | LOINC | TRUE |  | 0.811 | 221,070 |
+| 1001534 | ABO group [Type] in Blood--during infancy | LOINC | TRUE |  | 0.805 | 0 |
+| 3000339 | Benzodiazepines [Presence] in Vitreous fluid | LOINC | TRUE |  | 0.804 | 0 |
+| 43055450 | Benzodiazepines [Presence] in Saliva (oral fluid) | LOINC | TRUE |  | 0.802 | 0 |
+| 42869530 | Mycobacterium tuberculosis stimulated gamma interferon panel - Blood | LOINC | TRUE |  | 0.802 | 38,320 |
+| 1001763 | ABO and Rh group panel - Cord blood | LOINC | TRUE |  | 0.797 | 0 |
+| 3026128 | IgM IgM Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.796 | 1,150 |
+| 42869528 | Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative | LOINC | TRUE |  | 0.795 | 754,360 |
+| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.795 | 11,072,790 |
+| 3044169 | IgA Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.794 | 1,000 |
+| 1001606 | ABO and Rh group post transfusion reaction panel - Blood | LOINC | TRUE |  | 0.793 | 0 |
+| 36304271 | Microscopic observation [Presence] in Lower respiratory specimen by Acid fast stain.Kinyoun | LOINC | TRUE |  | 0.789 | 0 |
+| 3030526 | Mycobacterium sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.789 | 162,980 |
+| 1002448 | ABO and Rh group panel - Blood from Blood product unit | LOINC | TRUE |  | 0.787 | 0 |
+| 1002387 | ABO and Rh group during infancy panel - Blood | LOINC | TRUE |  | 0.786 | 0 |
+| 36660725 | Microscopic observation [Presence] in Sputum by Acid fast stain --3rd specimen | LOINC | TRUE |  | 0.786 | 0 |
+| 3027744 | Microscopic observation [Identifier] in Specimen by Acid fast stain | LOINC | TRUE |  | 0.786 | 123,230 |
+| 4307445 | Acid fast bacilli culture | SNOMED | TRUE |  | 0.786 | 101,000 |
+| 3016597 | I Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.786 | 0 |
+| 3005910 | Mycobacterium avium ss paratuberculosis [Presence] in Stool by Acid fast stain.Ziehl-Neelsen | LOINC | TRUE |  | 0.783 | 0 |
+| 36303760 | Microscopic observation [Presence] in Pleural fluid by Acid fast stain | LOINC | TRUE |  | 0.782 | 0 |
+| 36659990 | Microscopic observation [Presence] in Sputum by Acid fast stain --2nd specimen | LOINC | TRUE |  | 0.781 | 0 |
+| 36304858 | Microscopic observation [Presence] in Isolate by Acid fast stain | LOINC | TRUE |  | 0.780 | 0 |
+| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.774 | 45,060 |
+| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.773 | 0 |
+| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.768 | 0 |
+| 4015191 | Sputum culture for mycobacterium | SNOMED | TRUE |  | 0.764 | 0 |
+| 21492788 | Serial sputum smears for diagnosing pulmonary tuberculosis panel - by Acid fast stain | LOINC | TRUE |  | 0.764 | 0 |
+| 1002100 | ABO and Rh group post hematopoietic stem cell transplant panel - Blood | LOINC | TRUE |  | 0.753 | 0 |
+| 3010213 | Para aminosalicylate [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.752 | 0 |
+| 443363 | Acid-fast bacilli in sputum | SNOMED | TRUE |  | 0.749 | 0 |
+| 3045142 | Bone marrow Pathology biopsy report | LOINC | TRUE |  | 0.747 | 10,470 |
+| 1001651 | Rh antigens and K Ag panel - Blood | LOINC | TRUE |  | 0.744 | 0 |
+| 4098070 | Blood group antibody screening | SNOMED | TRUE |  | 0.743 | 0 |
+| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.741 | 1,355,120 |
+| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 0.740 | 38,093,470 |
+| 3003862 | Trimethoprim+Sulfamethoxazole [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.739 | 0 |
+| 3015950 | Clofazimine [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.737 | 0 |
+| 3029356 | Cefotaxime [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.737 | 0 |
+| 4065776 | Urine culture - acid-fast bacilli | SNOMED | TRUE |  | 0.735 | 0 |
+| 4264337 | Mycobacteria culture | SNOMED | TRUE |  | 0.735 | 451,430 |
+| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.734 | 0 |
+| 3007039 | Tobramycin [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.734 | 0 |
+| 3011071 | Ethambutol [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.732 | 3,840 |
+| 3005863 | Doxycycline [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.732 | 0 |
+| 4016362 | Culture, acid-fast bacilli, concentration and isolation | SNOMED | TRUE |  | 0.729 | 6,179,430 |
+| 4270018 | Mycobacteria microscopy, culture and sensitivities | SNOMED | TRUE |  | 0.727 | 0 |
+| 3022242 | Isoniazid [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.725 | 3,840 |
+| 3021883 | Trimethoprim [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.723 | 0 |
+| 46235166 | Rifapentine [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.723 | 0 |
+| 4015189 | Microbial culture of sputum | SNOMED | TRUE |  | 0.723 | 8,660 |
+| 40768802 | Bone marrow Pathology biopsy report Narrative | LOINC | TRUE |  | 0.717 | 0 |
+| 36659890 | Mycobacterial identification panel - Specimen by Molecular genetics method | LOINC | TRUE |  | 0.712 | 0 |
+| 4192429 | Bone marrow trephine examination | SNOMED | TRUE |  | 0.706 | 0 |
+| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.685 | 17,650 |
+| 37392887 | Acid fast bacilli microscopy | SNOMED | TRUE |  | 0.680 | 0 |
+| 40760874 | Microscopic exam [Interpretation] of Bone marrow by Cytology | LOINC | TRUE |  | 0.680 | 2,770 |
+| 3042631 | Mycobacterium sp identified in Specimen | LOINC | TRUE |  | 0.676 | 2,450 |
+| 4043761 | Bone marrow examination | SNOMED | TRUE |  | 0.668 | 803,960 |
+| 3048879 | Bone marrow aspiration report | LOINC | TRUE |  | 0.667 | 6,490 |
+| 44786882 | Other observations in Bone marrow Narrative | LOINC | TRUE |  | 0.664 | 0 |
+| 40768791 | Bone Pathology biopsy report | LOINC | TRUE |  | 0.663 | 0 |
+| 44786878 | Immunohistochemical stains in Bone marrow Narrative | LOINC | TRUE |  | 0.657 | 0 |
+| 4094377 | Bone marrow laboratory procedure | SNOMED | TRUE |  | 0.651 | 0 |
+| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.651 | 0 |
+| 40756845 | Macroscopic examination, dissection, and preparation of tissue for non-microscopic analytical studies (eg, nucleic acid-based molecular studies); in conjunction with a touch imprint, intraoperative consultation, or frozen section, each tis... (Deprecated) | CPT4 | TRUE |  | 0.640 | 2,720 |
+| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.638 | 57,870 |
+| 42529483 | Pathology report intraoperative observation in Specimen Document | LOINC | TRUE |  | 0.638 | 0 |
+| 2213280 | Level I - Surgical pathology, gross examination only | CPT4 | TRUE |  | 0.628 | 5,702,030 |
+| 4098214 | Histopathology test | SNOMED | TRUE |  | 0.624 | 2,719,960 |
+| 42869893 | Pathology report.section heading | LOINC | TRUE |  | 0.612 | 0 |
+| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.612 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1793 | -kor229e |  |  | 2946 | 2008 | 100% | name | 100 |  |  | N[11];A[8] | POS <1%, NEG 99% |  |  |  |  | Coronavirus 229E RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1794 | -korhku1 |  |  | 790 | 586 | 100% | name | 100 |  |  | N[10] | NEG 99% |  |  |  |  | Coronavirus HKU1 RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1795 | -kornl63 |  |  | 2910 | 1981 | 100% | name | 100 |  |  | N[13];A[12] | POS <1%, NEG 99% |  |  |  |  | Coronavirus NL63 RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1796 | -koroag |  |  | 538 | 478 | 100% | name | 100 |  |  | N[52] | NEG 96% |  |  |  |  | Coronavirus Ag [Presence] in Respiratory specimen |
-| 1797 | -koroc43 |  |  | 2944 | 2006 | 100% | name | 100 |  |  | N[11];A[13] | POS <1%, NEG 99% |  |  |  |  | Coronavirus OC43 RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1798 | -vkorc1 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | VKORC1 gene c.-1639G>A [Genotype] in Blood or Tissue by Molecular genetics method |
-| 1799 | b-ko/adp1 | s | s | 602 | 458 | 88% | name+unit+values | 0 | [73, 80, 87, 93, 100, 107, 116, 130, 151] | AF[62,100] | N[132];A[183];H[114] |  |  |  | Blood |  | Platelet function.collagen+ADP induced [Time] in Blood |
-| 1800 | b-ko/adp2 | s | s | 598 | 461 | 88% | name+unit+values | 0 | [75, 82, 88, 92, 100, 108, 118, 133, 154] | AF[62,100] | N[133];A[190];H[107] |  |  |  | Blood |  | Platelet function.collagen+ADP induced [Time] in Blood |
-| 1801 | b-ko/epi1 | s | s | 555 | 430 | 81% | name+unit+values | 0 | [90, 101, 110, 120, 129, 141, 157, 173, 201] | AF[82,150] | N[158];A[142];L[10];H[66] |  |  |  | Blood |  | Platelet function.collagen+epinephrine induced [Time] in Blood |
-| 1802 | b-ko/epi2 | s | s | 556 | 431 | 82% | name+unit+values | 0 | [89, 102, 112, 122, 132, 143, 154, 172, 208] | AF[82,150] | N[152];A[129];L[16];H[71] |  |  |  | Blood |  | Platelet function.collagen+epinephrine induced [Time] in Blood |
-| 1803 | corona229e |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus 229E RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1804 | coronahku1 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Coronavirus HKU1 RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1805 | coronanl63 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus NL63 RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1806 | coronaoc43 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus OC43 RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 1807 | f-noroag |  |  | 1048 | 800 | 100% | name | 100 |  |  |  | POS 6%, NEG 84% |  |  | Feces |  | Norovirus Ag [Presence] in Stool |
-| 1808 | fp-kolhdl | mmol/l | mmol/l | 1223 | 406 | 100% | name+unit+values | 0 | [0.97, 1.1, 1.22, 1.33, 1.44, 1.55, 1.7, 1.88, 2.12] | AF[1,] AM[1,] | A[148] |  |  |  | Fasting plasma |  | Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting |
-| 1809 | kol/hdl-su |  | ratio | 980 | 739 | 100% | name+unit+values | 0.1 | [2.5, 2.7, 2.9, 3.1, 3.4, 3.6, 3.8, 4.3, 4.9] |  | H[249] |  |  |  |  |  | Cholesterol.total/Cholesterol.in HDL [Molar ratio] in Serum or Plasma |
-| 1810 | kol/hdlsuh |  | ratio | 67038 | 40389 | 100% | name+unit+values | 0.06 | [2.3, 2.6, 2.9, 3.1, 3.4, 3.7, 4, 4.5, 5.3] |  | N[12];A[10] |  |  |  |  |  | Cholesterol.total/Cholesterol.in HDL [Molar ratio] in Serum or Plasma |
-| 1811 | li-borrabl |  |  | 560 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid by Immunoblot |
-| 1812 | mor/opi300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Opiates [Presence] in Urine |
-| 1813 | norfloksas |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  | Norfloxacin [Susceptibility] |
-| 1814 | norfloxaci |  |  | 511 | 213 | 100% | name | 100 |  |  | N[511] |  |  |  |  |  | Norfloxacin [Susceptibility] |
-| 1815 | pt-konsul |  |  | 578 | 547 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Consult note |
-| 1816 | s-borc6ab |  |  | 1957 | 1778 | 100% | name | 100 |  |  | N[238];A[239] | POS 13%, NEG 7% |  |  | Serum |  | Borrelia burgdorferi C6 peptide Ab [Presence] in Serum |
-| 1817 | s-cora14e | u/ml | u/ml | 832 | 746 | 85% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.01, 0.02, 0.06, 0.62] |  | N[265];A[47];H[50] |  |  |  | Serum |  | Hazelnut rCor a 14 IgE Ab [Units/volume] in Serum |
-| 1818 | s-cora9e | u/ml | u/ml | 503 | 477 | 80% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.16, 1.19] |  | N[32];A[67];H[19] |  |  |  | Serum |  | Hazelnut rCor a 9 IgE Ab [Units/volume] in Serum |
-| 1819 | s-goodpk |  |  | 570 | 493 | 77% | name | 94.91 |  | AF[,7] | N[114] | BELOW 92% |  |  | Serum |  | Glomerular basement membrane Ab [Units/volume] in Serum |
-| 1820 | s-kol/hdl |  |  | 744 | 435 | 100% | name+values | 37.5 | [2.1, 2.3, 2.6, 2.7, 2.9, 3.1, 3.4, 3.8, 4.4] |  |  |  |  |  | Serum |  | Cholesterol.total/Cholesterol.in HDL [Molar ratio] in Serum or Plasma |
-| 1821 | s-kors/r | nmol/l | nmol/l | 1204 | 1030 | 81% | name+unit+values | 0 | [25, 31, 36, 42, 49, 60, 76, 106, 208] |  | N[7] |  |  |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma --post dexamethasone |
-| 1822 | s-norklot | nmol/l | nmol/l | 27127 | 1140 | 98% | name+unit+values | 0 | [345, 488, 609, 731, 858, 997, 1160, 1380, 1709] |  | N[8927] |  |  |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
-| 1823 | s-norklot |  |  | 665 | 276 | 2% | name | 100 |  |  | N[180] | BELOW 78% |  |  | Serum |  | Norclozapine in Serum or Plasma |
+| 1791 | -lab-läh |  |  | 167 | 153 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1792 | -tb-lh |  |  | 292 | 144 | 100% | name | 100 |  |  |  |  |  |  |  |  | Mycobacterium tuberculosis [Susceptibility] in Specimen |
+| 1793 | -tbpvr |  |  | 395 | 161 | 100% | name | 100 |  |  |  |  |  |  |  |  | Mycobacterium [Presence] in Specimen by Acid fast stain |
+| 1794 | -tbvivr |  |  | 131 | 86 | 100% | name | 100 |  |  |  |  |  |  |  |  | Acid fast stain and Mycobacteria culture panel - Specimen |
+| 1795 | -tbvrvi |  |  | 10031 | 6360 | 100% | name | 100 |  |  | N[2634];A[44] |  |  |  |  |  | Acid fast stain and Mycobacteria culture panel - Specimen |
+| 1796 | ab-bio-0 |  |  | 688 | 632 | 100% | name | 100 |  |  | N[162] |  |  |  | Arterial blood |  |  |
+| 1797 | b-bio |  |  | 4573 | 3641 | 100% | name | 100 |  |  | N[1426] |  |  |  | Blood |  |  |
+| 1798 | b-bio-0 |  |  | 86377 | 81951 | 100% | name | 100 |  |  | N[15092] |  |  |  | Blood |  |  |
+| 1799 | b-biodna |  |  | 1564 | 1544 | 100% | name | 100 |  |  | N[662] |  |  |  | Blood |  |  |
+| 1800 | b-biomam |  |  | 1562 | 1489 | 100% | name | 100 |  |  | N[75] |  |  |  | Blood |  |  |
+| 1801 | b-biomamd |  |  | 1560 | 1486 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  |  |
+| 1802 | bio-nla-b |  |  | 2708 | 2632 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1803 | bio-nla-p |  |  | 2699 | 2625 | 100% | name | 100 |  |  |  |  |  |  |  | Upright (standing) |  |
+| 1804 | bio-nla-s |  |  | 2694 | 2622 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |  |
+| 1805 | bioctdna |  |  | 257 | 247 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1806 | biopctdna |  |  | 486 | 470 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1807 | biopdna |  |  | 3205 | 3197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1808 | biopplasma |  |  | 111 | 110 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1809 | bla | % | % | 4769 | 1742 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[6];A[390] |  |  |  |  |  | Blasts/100 leukocytes in Blood |
+| 1810 | bm-biopsia |  |  | 848 | 657 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Surgical pathology study in Bone marrow |
+| 1811 | bzd |  |  | 146 | 56 | 100% | name | 100 |  |  |  | POS 30%, NEG 70% |  |  |  |  | Benzodiazepines [Presence] |
+| 1812 | e-abo-rh |  |  | 19039 | 17822 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Erythrocyte | Releasing hormone | ABO and Rh group [Type] in Blood |
+| 1813 | e-aborh-t |  |  | 803 | 415 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
+| 1814 | e-aborhab |  |  | 140 | 140 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group and Antibody screen panel - Blood |
+| 1815 | e-aborhne |  |  | 374 | 273 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
+| 1816 | e-aborhsp |  |  | 12802 | 6254 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
+| 1817 | e-aborht |  |  | 132 | 71 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
+| 1818 | e-aborhvp |  |  | 2061 | 1465 | 100% | name | 100 |  |  | N[554] |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
+| 1819 | e-abotark |  |  | 1658 | 1021 | 100% | name | 100 |  |  | N[70] |  |  |  | Erythrocyte |  | ABO group [Type] in Blood |
+| 1820 | e-abovarm |  |  | 10069 | 4686 | 100% | name | 100 |  |  | N[613] |  |  |  | Erythrocyte |  | ABO group [Type] in Blood |
+| 1821 | ex-tbvivr |  |  | 808 | 250 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  | Acid fast stain and Mycobacteria culture panel - Sputum |
+| 1822 | ex-tbvrvi |  |  | 16995 | 4296 | 100% | name | 100 |  |  | N[5169];A[586] |  |  |  | Expectorate (sputum) |  | Acid fast stain and Mycobacteria culture panel - Sputum |
+| 1823 | l-bla | % | % | 10971 | 3261 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | A[899] |  |  |  | Leukocyte |  | Blasts/100 leukocytes in Blood |
+| 1824 | l:e-abo-rh |  |  | 670 | 634 | 100% | name | 100 |  |  | N[46] |  |  |  |  | Releasing hormone | ABO and Rh group [Type] in Blood |
+| 1825 | li-bio |  |  | 199 | 188 | 100% | name | 100 |  |  | N[39] |  |  |  | Cerebrospinal fluid |  |  |
+| 1826 | ly-tbspota | spot/e6lymfos | spot/e6lymfos | 701 | 660 | 58% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 3, 10] |  | N[260];A[17];H[18] |  |  |  | Lymphocyte |  | Mycobacterium tuberculosis ESAT-6 stimulated gamma interferon spot forming cells [#/10^6 cells] in Blood |
+| 1827 | ly-tbspota |  |  | 401 | 363 | 33% | name | 95.51 |  | AF[,25] AM[,25] | N[221] | BELOW 2% |  |  | Lymphocyte |  | Mycobacterium tuberculosis ESAT-6 stimulated gamma interferon spot forming cells in Blood |
+| 1828 | ly-tbspotb | spot/e6lymfos | spot/e6lymfos | 701 | 660 | 60% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 2, 3, 16] |  | N[252];A[28];H[26] |  |  |  | Lymphocyte |  | Mycobacterium tuberculosis CFP-10 stimulated gamma interferon spot forming cells [#/10^6 cells] in Blood |
+| 1829 | ly-tbspotb |  |  | 361 | 325 | 31% | name | 95.01 |  | AF[,25] AM[,25] | N[219];H[8] | BELOW 2% |  |  | Lymphocyte |  | Mycobacterium tuberculosis CFP-10 stimulated gamma interferon spot forming cells in Blood |
+| 1830 | ly-tbspppd | spot/e6lymfos | spot/e6lymfos | 453 | 427 | 39% | name+unit+values | 0 | [0, 9, 23, 36, 66, 107, 161, 270, 531] |  | N[273] |  |  |  | Lymphocyte |  | Mycobacterium tuberculosis PPD stimulated gamma interferon spot forming cells [#/10^6 cells] in Blood |
+| 1831 | ly-tbspppd |  |  | 607 | 558 | 52% | name+values | 57 | [0, 9, 19, 32, 59, 96, 132, 198, 330] |  | N[145];H[83] |  |  |  | Lymphocyte |  | Mycobacterium tuberculosis PPD stimulated gamma interferon spot forming cells [#/10^6 cells] in Blood |
+| 1832 | p-aboabag | titre | titre | 366 | 38 | 76% | name+unit | 0 |  |  | N[166] |  |  |  | Plasma |  | A Ab.IgG [Titer] in Serum or Plasma |
+| 1833 | p-aboabag |  |  | 114 | 23 | 24% | name | 100 |  |  | N[68] |  |  |  | Plasma |  | A Ab.IgG in Serum or Plasma |
+| 1834 | p-aboabam | titre | titre | 565 | 214 | 83% | name+unit+values | 0 | [0, 0, 0, 1, 2, 4, 4, 16, 32] |  | N[218] |  |  |  | Plasma |  | A Ab.IgM [Titer] in Serum or Plasma |
+| 1835 | p-aboabam |  |  | 116 | 24 | 17% | name | 100 |  |  | N[69] |  |  |  | Plasma |  | A Ab.IgM in Serum or Plasma |
+| 1836 | p-aboabbg | titre | titre | 234 | 48 | 53% | name+unit | 0 |  |  | N[148] |  |  |  | Plasma |  | B Ab.IgG [Titer] in Serum or Plasma |
+| 1837 | p-aboabbg |  |  | 211 | 21 | 47% | name | 100 |  |  | N[86] |  |  |  | Plasma |  | B Ab.IgG in Serum or Plasma |
+| 1838 | p-aboabbm | titre | titre | 437 | 225 | 67% | name+unit+values | 0 | [0, 0, 0, 2, 4, 8, 8, 16, 32] |  | N[201] |  |  |  | Plasma |  | B Ab.IgM [Titer] in Serum or Plasma |
+| 1839 | p-aboabbm |  |  | 213 | 22 | 33% | name | 100 |  |  | N[87] |  |  |  | Plasma |  | B Ab.IgM in Serum or Plasma |
+| 1840 | p-bil-lap | umol/l | umol/l | 1420 | 378 | 36% | name+unit+values | 0 | [6, 13, 43, 67, 93, 127, 164, 200, 241] |  | N[857] |  |  |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 1841 | p-bil-lap |  |  | 2488 | 159 | 64% | name | 100 |  |  | N[2446] | BELOW 99% |  |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 1842 | p-hbcfdn |  |  | 3484 | 2816 | 100% | name | 100 |  |  | N[2732] |  |  |  | Plasma |  |  |
+| 1843 | p-hbcfdna |  |  | 340 | 244 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
+| 1844 | p-laboratorio |  |  | 601 | 496 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
+| 1845 | pt-biomam |  |  | 1496 | 1406 | 100% | name | 100 |  |  | N[211] |  |  |  | Patient |  |  |
+| 1846 | pt-biop |  |  | 10293 | 9942 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Surgical pathology study in Tissue |
+| 1847 | s-bio |  |  | 11747 | 10248 | 100% | name | 100 |  |  | N[3355] |  |  |  | Serum |  |  |
+| 1848 | s-biol |  |  | 511 | 507 | 100% | name | 100 |  |  | N[190] |  |  |  | Serum |  |  |
+| 1849 | s-biomam |  |  | 1563 | 1486 | 100% | name | 100 |  |  | N[78] |  |  |  | Serum |  |  |
+| 1850 | s-tbetot |  |  | 604 | 547 | 87% | name | 100 |  |  | N[53] | POS 3%, NEG 19%, BELOW 71% |  |  | Serum |  | Tick borne encephalitis virus Ab [Units/volume] in Serum |
+| 1851 | tbvrvi |  |  | 174 | 135 | 100% | name | 100 |  |  |  |  |  |  |  |  | Acid fast stain and Mycobacteria culture panel - Specimen |
+| 1852 | u-bio |  |  | 2748 | 1792 | 100% | name | 100 |  |  | N[841] |  |  |  | Urine |  |  |
+| 1853 | u-bld-o |  |  | 209 | 147 | 100% | name+values | 30.14 | [0, 0, 0, 0, 0, 0, 1, 2, 3] |  | N[176] | POS 22%, NEG 13% |  |  | Urine | Qualitative test (also semi-quantitative) | Blood [Presence] in Urine |
+| 1854 | u-blod-0 |  |  | 1793 | 437 | 100% | name+values | 91.41 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[1793] | POS 10%, NEG 4% |  |  | Urine |  | Blood [Presence] in Urine |
+| 1855 | u-bzd |  |  | 143 | 10 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Benzodiazepines [Presence] in Urine |
 

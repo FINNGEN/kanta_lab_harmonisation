@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,50 +158,55 @@ Here is group 128 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5593 | b-b-lymfosyytit | e6/l | e6/l | 947 | 431 | 100% | name+unit+values | 0 | [0, 0, 5, 30, 58, 108, 170, 251, 399] |  | N[399];A[548] |  |  |  | Blood |  |
-| 5594 | b-ly | % | % | 21101 | 13564 | 2% | name+unit+values | 0 | [18, 22.5, 25.8, 28, 30.5, 33, 35.4, 38.5, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | N[2293];A[776];L[2072];H[1395] |  | B -Lymfosyytit |  | Blood |  |
-| 5595 | b-ly | e9/l | e9/l | 1202579 | 187252 | 98% | name+unit+values | 0 | [0.86, 1.12, 1.34, 1.53, 1.71, 1.92, 2.16, 2.46, 2.94] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | N[309724];A[194368];L[125236];H[18208] |  | B -Lymfosyytit |  | Blood |  |
-| 5596 | b-ly |  |  | 8761 | 4062 | 1% | name | 100 |  | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[1317];A[1078];L[107] |  | B -Lymfosyytit |  | Blood |  |
-| 5597 | b-lycd4 |  |  | 530 | 240 | 100% | name | 100 |  |  |  |  | B -Lymfosyytti CD4-alaluokka |  | Blood |  |
-| 5598 | b-lydiff |  |  | 5829 | 2579 | 100% | name | 100 |  |  | N[14] |  | B -Lymfosyytit, erittely |  | Blood |  |
-| 5599 | b-lymfosyytit | % | % | 585 | 244 | 1% | name+unit+values | 0 | [0.276, 0.306, 0.348, 0.384, 0.433, 11.1, 27, 32.9, 40] | AF[20,45] | N[499];L[22] |  |  |  | Blood |  |
-| 5600 | b-lymfosyytit | e9/l | e9/l | 78599 | 25596 | 99% | name+unit+values | 0 | [0.93, 1.19, 1.4, 1.59, 1.78, 1.98, 2.2, 2.5, 3] | AF[1.2,3.5] AM[1.2,3.5] MM[1.2,3.6] | N[8344];A[18267];L[384];H[32] |  |  |  | Blood |  |
-| 5601 | b-lymfosyytit,3-osa | e9/l | e9/l | 3038 | 2437 | 100% | name+unit+values | 0 | [1.1, 1.3, 1.5, 1.7, 1.8, 2, 2.2, 2.4, 2.8] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | N[2477];L[472];H[50] |  |  |  | Blood |  |
-| 5602 | b-lymfosyytit,abs | e9/l | e9/l | 4366 | 3484 | 100% | name+unit+values | 0 | [1.13, 1.37, 1.56, 1.73, 1.9, 2.08, 2.29, 2.57, 3.08] | AF[1.3,3.6] AM[1.3,3.6] | N[3435];L[696];H[217] |  |  |  | Blood |  |
-| 5603 | b-lymfosyytitsuhde | % | % | 576 | 487 | 100% | name+unit+values | 0 | [18, 23, 25, 28, 30, 33, 36, 39, 44] | AF[20,45] AM[20,45] MF[17,51] MM[17,57] | N[469];L[71];H[36] |  |  |  | Blood |  |
-| 5604 | b-monos | % | % | 21583 | 13919 | 1% | name+unit+values | 0 | [5.9, 7, 7.6, 8.1, 9, 9.7, 10.4, 11.4, 13] | AF[1,11] AM[1,11] MF[1,11] MM[2,12] | N[1142];A[127];L[14];H[3958] |  | B -Monosyytit |  | Blood |  |
-| 5605 | b-monos | e9/l | e9/l | 1432238 | 222713 | 97% | name+unit+values | 0.02 | [0.33, 0.4, 0.47, 0.51, 0.57, 0.62, 0.7, 0.8, 0.94] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | N[360186];A[169170];L[8891];H[100118] |  | B -Monosyytit |  | Blood |  |
-| 5606 | b-monos |  |  | 21037 | 8023 | 1% | name | 100 |  | AF[0.2,0.8] AM[0.2,0.8] MF[0,0.5] MM[0,0.5] | N[1446];A[1019];L[121];H[6] |  | B -Monosyytit |  | Blood |  |
-| 5607 | b-monosyytit | e9/l | e9/l | 70566 | 22372 | 97% | name+unit+values | 0 | [0.35, 0.41, 0.47, 0.51, 0.57, 0.62, 0.69, 0.77, 0.9] | AF[0.2,0.8] AM[0.2,0.8] MM[0.2,0.8] | N[4998];A[12493];H[147] |  |  |  | Blood |  |
-| 5608 | b-monosyytit |  |  | 2274 | 789 | 3% | name | 100 |  | AF[0.2,0.8] AM[0.2,0.8] | N[33] |  |  |  | Blood |  |
-| 5609 | b-monosyytitsuhde | % | % | 576 | 487 | 100% | name+unit+values | 0 | [6, 7, 7, 8, 8, 9, 10, 10, 12] | AF[1,11] AM[1,11] MF[4,12] MM[4,12] | N[500];H[65] |  |  |  | Blood |  |
-| 5610 | b-t-cd4 | e6/l | e6/l | 1652 | 762 | 19% | name+unit+values | 0 | [168, 248, 331, 427, 547, 668, 813, 956, 1243] | AF[404,1612] AM[404,1612] MM[404,1612] | A[687] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  |
-| 5611 | b-t-cd4 | e9/l | e9/l | 6350 | 2605 | 75% | name+unit+values | 0 | [0.168, 0.26, 0.354, 0.45, 0.559, 0.679, 0.815, 0.991, 1.306] | AF[0.4,1.61] AM[0.4,1.61] | N[1506];A[1314];L[598];H[91] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  |
-| 5612 | b-t-cd8 | e6/l | e6/l | 1195 | 616 | 27% | name+unit+values | 0 | [142, 210, 285, 364, 448, 526, 636, 792, 1174] | AF[220,1129] AM[220,1129] MM[220,1129] | A[378] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  |
-| 5613 | b-t-cd8 | e9/l | e9/l | 2861 | 1249 | 65% | name+unit+values | 0 | [0.15, 0.23, 0.3, 0.37, 0.46, 0.56, 0.69, 0.87, 1.14] |  | N[759];A[332];L[102];H[86] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  |
-| 5614 | l-ly | % | % | 146733 | 33039 | 95% | name+unit+values | 0 | [12.6, 18, 22, 25, 28, 31, 34.5, 38.5, 45] | AF[18,52] AM[18,52] MF[20,52] MM[20,52] | N[10520];A[38220];L[1136];H[1515];HH[78] |  |  | Lymfosyytit | Leukocyte |  |
-| 5615 | l-ly | e9/l | e9/l | 2847 | 1081 | 2% | name+unit+values | 0 | [1.1, 1.3, 1.5, 1.7, 1.83, 2, 2.2, 2.5, 2.9] | AF[1.2,3.5] AM[1.2,3.5] | A[489] |  |  | Lymfosyytit | Leukocyte |  |
-| 5616 | l-ly |  |  | 4314 | 2029 | 3% | name | 100 |  | AF[18,52] AM[18,52] MF[18,52] | N[150];A[913];L[6] |  |  | Lymfosyytit | Leukocyte |  |
-| 5617 | l-lymfosyytit | % | % | 119564 | 34844 | 100% | name+unit+values | 0 | [12, 17, 21, 24, 27, 30, 34, 38, 44] | AF[20,45] AM[20,45] MF[25,45] MM[20,45] | N[46414];A[36322];L[1794];H[725] |  |  |  | Leukocyte |  |
-| 5618 | l-lymfosyytti | % | % | 17791 | 4657 | 100% | name+unit+values | 0 | [14, 20, 23, 26, 29, 31, 35, 38, 44] | AF[23,53] AM[23,53] | A[5687] |  |  |  | Leukocyte |  |
-| 5619 | l-monos | % | % | 476373 | 89779 | 98% | name+unit+values | 0.06 | [5.2, 7, 7.5, 8, 9, 10, 10.2, 11.8, 13] | AF[3,11] AM[3,11] MF[0,5] MM[0,5] | N[23508];A[90768];L[1503];H[13803];HH[43] |  |  | Monosyytit | Leukocyte |  |
-| 5620 | l-monos | e9/l | e9/l | 2593 | 806 | 1% | name+unit+values | 0 | [0.33, 0.39, 0.45, 0.5, 0.54, 0.59, 0.65, 0.73, 0.87] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] | N[70];A[337] |  |  | Monosyytit | Leukocyte |  |
-| 5621 | l-monos |  |  | 6246 | 3467 | 1% | name | 100 |  | AF[4,12] AM[4,12] MF[4,12] MM[0,5] | N[175];A[957] |  |  | Monosyytit | Leukocyte |  |
-| 5622 | l-monosyytit | % | % | 103590 | 28378 | 100% | name+unit+values | 0 | [5, 7, 7.5, 8, 9, 10, 10.5, 12, 13.1] | AF[1,11] AM[1,11] MF[1,11] MM[1,11] | N[51550];A[23019];L[164];H[1222] |  |  |  | Leukocyte |  |
-| 5623 | l-monosyytti | % | % | 29910 | 9091 | 99% | name+unit+values | 0 | [6, 7, 7, 8, 9, 9, 10, 11, 13] | AF[3,11] AM[3,11] | A[6007] |  |  |  | Leukocyte |  |
-| 5624 | ly | % | % | 10735 | 2007 | 100% | name+unit+values | 0 | [13.3, 17.8, 21.4, 24.6, 27.5, 30.4, 33.5, 36.9, 41.9] | AF[20,45] AM[20,45] MF[14,41] | N[7266] |  |  | Lymfosyytit |  |  |
-| 5625 | ly-t-cd4 | % | % | 2121 | 976 | 34% | name+unit+values | 0.05 | [19, 25, 30, 34.6, 39, 43, 48, 52, 58] | AF[33,58] AM[33,58] MM[33,58] | N[93];A[887];L[32] |  | Ly-Lymfosyytit, T-auttajasolujen osuus |  | Lymphocyte |  |
-| 5626 | ly-t-cd4 |  |  | 4093 | 1815 | 66% | name | 100 |  | AF[33,58] AM[33,58] | N[849];A[110] |  | Ly-Lymfosyytit, T-auttajasolujen osuus |  | Lymphocyte |  |
-| 5627 | ly-t-cd8 | % | % | 3097 | 1451 | 93% | name+unit+values | 0 | [15, 19, 23, 27, 30, 34, 38, 44, 53] | AF[13,39] AM[13,39] MM[13,39] | N[877];A[552];L[36];H[210] |  | Ly-Lymfosyytit, T-estäjäsolujen osuus |  | Lymphocyte |  |
-| 5628 | lymfosyytit | % | % | 32905 | 11554 | 99% | name+unit+values | 0 | [13, 18, 22, 25, 28, 31, 34, 38, 44] | AF[23,53] AM[23,53] MF[25,45] MM[25,45] | N[20773];A[1779];L[8516];H[870] |  |  |  |  |  |
-| 5629 | lymfosyytit,3-osa | % | % | 3040 | 2438 | 100% | name+unit+values | 0 | [16.5, 20.8, 24.4, 27, 29.7, 32.1, 34.7, 37.5, 41.8] | AF[20,45] AM[20,45] MF[13,45] MM[13,48] | N[2338];L[529];H[173] |  |  |  |  |  |
-| 5630 | lymfosyytit,5-osa | % | % | 6309 | 5173 | 100% | name+unit+values | 0 | [20.1, 24.3, 27, 29.5, 31.8, 33.8, 36.4, 39.5, 43.9] | AF[20,45] AM[20,45] | N[5192];L[612];H[505] |  |  |  |  |  |
-| 5631 | lymfosyytit-osuus | % | % | 3051 | 2581 | 99% | name+unit+values | 0 | [21, 25, 28, 30, 32, 35, 37, 40, 45] | AF[20,45] AM[20,45] | N[2531];A[203];L[180] |  |  |  |  |  |
-| 5632 | lymfosyytitosuus | % | % | 6381 | 4898 | 100% | name+unit+values | 0 | [20, 24, 26, 28, 31, 33, 36, 38, 43] | AF[20,45] AM[20,45] | N[5360];L[636] |  |  |  |  |  |
-| 5633 | monos | % | % | 27793 | 14668 | 99% | name+unit+values | 0 | [6, 6.9, 7.4, 8, 8.5, 9, 9.8, 10.6, 12] | AF[2,10] AM[2,10] MF[2,10] MM[2,10] | N[6320];L[50];H[6558] |  |  | Monosyytit |  |  |
-| 5634 | monosyytit | % | % | 32748 | 11453 | 99% | name+unit+values | 0 | [5, 7, 7, 8, 9, 9, 10, 11, 13] | AF[3,11] AM[3,11] MF[0,5] MM[0,5] | N[24939];A[981];L[598];H[5114] |  |  |  |  |  |
-| 5635 | monosyytit,5-osa | % | % | 6309 | 5174 | 100% | name+unit+values | 0 | [5.8, 6.5, 7.1, 7.6, 8.1, 8.7, 9.3, 10.1, 11.4] | AF[2,10] AM[2,10] | N[5023] |  |  |  |  |  |
-| 5636 | monosyytit-osuus | % | % | 2965 | 2517 | 99% | name+unit+values | 0 | [6, 7, 7, 8, 8, 9, 9.7, 10, 12] | AF[1,11] AM[1,11] | N[2676];H[167] |  |  |  |  |  |
-| 5637 | monosyytitosuus | % | % | 6381 | 4898 | 100% | name+unit+values | 0 | [6, 7, 7, 8, 8, 9, 9, 10, 12] | AF[2,12] AM[2,12] | N[5944];H[426] |  |  |  |  |  |
-| 5638 | sy-ly | % | % | 1172 | 909 | 88% | name+unit+values | 0 | [2, 4, 7, 11, 17, 26, 38, 55, 75] |  | N[17] |  | Sy-Lymfosyytit |  | Synovial fluid |  |
+| 5832 | -nt | mm | mm | 16998 | 11640 | 95% | name+unit+values | 0 | [0.8, 1, 1.03, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  | N[4071] |  |  |  |  |  |
+| 5833 | -nt |  |  | 988 | 945 | 5% | name | 100 |  |  | N[180] |  |  |  |  |  |
+| 5834 | ab-be-vt |  |  | 214 | 139 | 83% | name+values | 0.47 | [-4.7, -3, -1.9, -1.2, -0.6, -0.1, 0.5, 1.6, 3.7] |  | A[77] |  |  |  | Arterial blood |  |
+| 5835 | ab-hb02sat | % | % | 749 | 283 | 99% | name+unit+values | 0 | [90, 93, 95, 96.2, 97.3, 98, 98.9, 99, 99.7] |  | A[424] |  |  |  | Arterial blood |  |
+| 5836 | ab-o2sat | % | % | 270140 | 19523 | 100% | name+unit+values | 0 | [92.2, 94.3, 95.5, 96.4, 97.2, 97.8, 98.5, 99, 99.7] | AF[95,98.5] AM[95,98.5] MF[95,98.5] MM[95,98.5] | N[126066];A[835];L[66530];H[76190] |  |  |  | Arterial blood |  |
+| 5837 | ab-o2sat |  |  | 297 | 239 | 0% | name+values | 56.23 | [79.8, 86.7, 90, 91.9, 93.9, 94.9, 95.9, 96.5, 97.6] | AF[95,98.5] AM[95,98.5] | N[78];A[15];L[66] |  |  |  | Arterial blood |  |
+| 5838 | ab-pco2-vt |  |  | 175 | 111 | 66% | name+values | 1.14 | [3.63, 4, 4.3, 4.56, 4.79, 4.97, 5.22, 5.51, 6.42] |  | A[82] |  |  |  | Arterial blood |  |
+| 5839 | ab-ph-vt |  |  | 266 | 160 | 100% | name+values | 0 | [7.356, 7.392, 7.413, 7.424, 7.434, 7.444, 7.453, 7.47, 7.502] |  | A[102] |  |  |  | Arterial blood |  |
+| 5840 | ab-po2-vt |  |  | 184 | 119 | 66% | name+values | 1.09 | [6.37, 7.08, 8, 8.6, 9.64, 10.43, 11.11, 12.3, 13.91] |  | A[121] |  |  |  | Arterial blood |  |
+| 5841 | ab-t | °c | °c | 4064 | 938 | 98% | name+unit+values | 0 | [36.2, 36.5, 36.7, 37, 37, 37, 37.2, 37.5, 37.9] |  |  |  |  |  | Arterial blood |  |
+| 5842 | b-cl-vt | mmol/l | mmol/l | 26055 | 3633 | 100% | name+unit+values | 0 | [98, 102, 104, 105, 106, 108, 109, 110, 112] | AF[99,111] AM[99,111] MM[99,111] | N[20046];L[2712];H[3297] |  |  |  | Blood |  |
+| 5843 | b-lt | e9/l | e9/l | 1314 | 534 | 100% | name+unit+values | 0 | [1.93, 2.34, 2.74, 3.1, 3.51, 3.92, 4.42, 5.25, 6.61] |  | N[672];A[65];L[26];H[70] |  |  |  | Blood |  |
+| 5844 | cb-o2sat | % | % | 655 | 336 | 98% | name+unit+values | 0 | [85, 90, 92, 93, 94, 95, 96, 96, 97] |  |  |  |  |  | Capillary blood |  |
+| 5845 | cbhbo2satp | % | % | 1695 | 710 | 100% | name+unit+values | 0 | [78, 83, 86, 88, 90, 91, 93, 94, 95] | AF[95,98] AM[95,98] | A[1359] |  |  |  |  |  |
+| 5846 | f-kystat |  |  | 7018 | 3779 | 100% | name | 100 |  |  | N[460];A[363] | NEG 2% |  |  | Feces |  |
+| 5847 | fp-tffesat | % | % | 1121 | 322 | 98% | name+unit+values | 0 | [11, 15, 20, 24, 27, 30, 33, 38, 45] |  |  |  |  |  | Fasting plasma |  |
+| 5848 | l-nlt | % | % | 9646 | 3084 | 100% | name+unit+values | 0 | [22, 35, 44, 51, 57, 63, 69, 76, 83] | AF[41,81] AM[41,81] | N[128];A[3592] |  |  |  | Leukocyte |  |
+| 5849 | l-nst | % | % | 9164 | 2985 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[125];A[761] |  |  |  | Leukocyte |  |
+| 5850 | l-nst |  |  | 144 | 93 | 2% | name | 100 |  | AF[0,6] AM[0,6] | N[131] |  |  |  | Leukocyte |  |
+| 5851 | mb-hbo2sat | % | % | 2509 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Happikyllästeisyys (hemoglobiini) |  |  |
+| 5852 | mb-hbo2sat |  |  | 103 | 29 | 4% | name | 100 |  |  |  |  |  | Happikyllästeisyys (hemoglobiini) |  |  |
+| 5853 | mb-o2sat | % | % | 620 | 226 | 100% | name+unit+values | 0 | [54, 59.7, 63.1, 65.3, 67.6, 69.8, 71.9, 74.7, 78.1] |  | N[498] |  |  |  |  |  |
+| 5854 | nlt | % | % | 5883 | 2213 | 100% | name+unit+values | 0 | [21, 36, 45, 50.7, 55.9, 60.7, 66, 72, 80] | AF[41,81] AM[41,81] | N[7];A[1946] |  |  |  |  |  |
+| 5855 | nst | % | % | 4683 | 1713 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[8];A[437] |  |  |  |  |  |
+| 5856 | o2-virt |  |  | 324 | 255 | 67% | name+values | 48.77 | [0, 0, 0, 1, 1.5, 2, 3, 4, 8] |  |  |  |  |  |  |  |
+| 5857 | p-b12-bc | pmol/l | pmol/l | 129 | 126 | 64% | name+unit+values | 0 | [48, 59, 64, 73, 83, 88, 97, 108, 119] |  |  |  |  |  | Plasma | Binding capacity |
+| 5858 | p-tffesat | % | % | 2969 | 1611 | 94% | name+unit+values | 0 | [9, 13, 16, 19, 22, 25, 29, 33, 40] | AF[12,61] AM[14,59] | A[216];L[395];H[41] |  |  |  | Plasma |  |
+| 5859 | p-tffesat |  |  | 176 | 113 | 6% | name | 75 |  |  |  |  |  |  | Plasma |  |
+| 5860 | plt | e9/l | e9/l | 3108 | 564 | 100% | name+unit+values | 0 | [172, 196, 213, 227, 243, 260, 280, 305, 350] | AF[150,360] AM[150,360] | A[412] |  |  |  |  |  |
+| 5861 | pt-aiv-pet |  |  | 106 | 102 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5862 | pt-fdg-pet |  |  | 2425 | 1831 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5863 | pt-fdgvpet |  |  | 735 | 432 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5864 | pt-som-pet |  |  | 448 | 351 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5865 | pt-syd-pet |  |  | 270 | 230 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5866 | s-b12-akt | pmol/l | pmol/l | 3424 | 1989 | 91% | name+unit+values | 0 | [63, 78, 92, 104, 118, 133, 148, 171, 210] | AF[50,] AM[50,] | A[129] |  |  |  | Serum |  |
+| 5867 | s-b12-akt |  |  | 325 | 238 | 9% | name | 100 |  | AF[50,] AM[50,] |  |  |  |  | Serum |  |
+| 5868 | s-b12t-c2 | pmol/l | pmol/l | 132 | 81 | 40% | name+unit+values | 0 | [56.6, 72.5, 83.2, 90.1, 100.9, 108.5, 116.7, 123.7, 134.5] |  | A[7] |  |  |  | Serum |  |
+| 5869 | s-b12t-c2 |  |  | 200 | 129 | 60% | name | 100 |  |  |  | ABOVE 100% |  |  | Serum |  |
+| 5870 | s-b12vit | pmol/l | pmol/l | 147 | 127 | 100% | name+unit+values | 0 | [201, 244, 289, 330, 359, 427, 505, 594, 877] |  | A[27] |  |  |  | Serum |  |
+| 5871 | s-nt | mm | mm | 987 | 857 | 100% | name+unit+values | 0 | [1, 1.2, 1.3, 1.39, 1.42, 1.5, 1.6, 1.79, 1.9] |  |  |  |  |  | Serum |  |
+| 5872 | tffesat | % | % | 3996 | 2697 | 87% | name+unit+values | 0 | [7.7, 10.9, 14, 17, 19.8, 22.9, 26.3, 30.6, 37.1] |  |  |  |  |  |  |  |
+| 5873 | tffesat |  |  | 575 | 442 | 13% | name | 100 |  |  |  |  |  |  |  |  |
+| 5874 | transf-sat | % | % | 1644 | 689 | 99% | name+unit+values | 0 | [9, 12, 15, 18, 21, 23, 26, 31, 37] | AF[15,50] AM[15,50] | A[504] |  |  |  |  |  |
+| 5875 | vb-be-vt | mmol/l | mmol/l | 399 | 300 | 38% | name+unit+values | 0 | [-2, -1, 0, 0.6, 1.1, 1.8, 2.5, 3.5, 5] |  | N[30];A[67] |  |  |  | Venous blood |  |
+| 5876 | vb-be-vt |  |  | 649 | 422 | 62% | name+values | 0.92 | [-3.3, -2, -1.2, -0.6, -0.2, 0.4, 1.2, 1.8, 3.2] |  | A[159] |  |  |  | Venous blood |  |
+| 5877 | vb-cl-vt |  |  | 114 | 98 | 100% | name+values | 0 | [98, 100, 102, 103, 104, 105, 106, 107, 108] |  |  |  |  |  | Venous blood |  |
+| 5878 | vb-o2sat | % | % | 40241 | 11951 | 98% | name+unit+values | 0 | [39.5, 52.9, 60.5, 65.9, 70.3, 74.8, 80, 87.4, 94.5] | AF[65,80] AM[65,80] MF[65,80] MM[65,80] | N[12067];A[1488];L[14571];H[11301] |  |  |  | Venous blood |  |
+| 5879 | vb-o2sat |  |  | 908 | 653 | 2% | name+values | 7.93 | [35.7, 44.1, 51.1, 58.5, 64.9, 71.8, 77.7, 84.1, 91] | AF[65,80] AM[65,80] | N[27];A[61];L[376];H[213] |  |  |  | Venous blood |  |
+| 5880 | vb-pco2-vt | kpa | kpa | 335 | 236 | 29% | name+unit+values | 0 | [4.29, 4.68, 4.94, 5.22, 5.4, 5.59, 5.89, 6.12, 6.61] |  | N[22];A[132] |  |  |  | Venous blood |  |
+| 5881 | vb-pco2-vt |  |  | 817 | 605 | 70% | name+values | 1.47 | [4.42, 4.83, 5.17, 5.45, 5.66, 5.93, 6.38, 7.17, 24] |  | A[187] |  |  |  | Venous blood |  |
+| 5882 | vb-ph-vt |  |  | 1058 | 647 | 98% | name+values | 0.38 | [7.345, 7.368, 7.379, 7.39, 7.4, 7.413, 7.422, 7.438, 7.457] |  | N[30];A[219] |  |  |  | Venous blood |  |
 

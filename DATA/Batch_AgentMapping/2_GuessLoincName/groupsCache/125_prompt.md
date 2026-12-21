@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,42 +158,38 @@ Here is group 125 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5449 | ab-erytrosyytit,tilavuusosuus | osuus | osuus | 652 | 403 | 98% | name+unit+values | 0 | [0.3, 0.33, 0.35, 0.37, 0.38, 0.4, 0.42, 0.45, 0.47] |  | A[20];L[268];H[41] |  |  |  | Arterial blood |  |
-| 5450 | ab-hkr | osuus | osuus | 864 | 535 | 77% | name+unit+values | 0 | [0.3, 0.32, 0.35, 0.37, 0.39, 0.41, 0.42, 0.45, 0.47] |  | A[338] |  |  | Erytrosyytit, tilavuusosuus | Arterial blood |  |
-| 5451 | b-erytrosyytit(tilavuusosuus) | osuus | osuus | 1808 | 665 | 100% | name+unit+values | 0 | [0.32, 0.35, 0.37, 0.39, 0.4, 0.42, 0.43, 0.44, 0.47] | AF[0.35,0.46] | L[459];H[91] |  |  |  | Blood |  |
-| 5452 | b-erytrosyytit,kokojakaumaprosentti | % | % | 616 | 398 | 100% | name+unit+values | 0 | [11.9, 12.2, 12.5, 12.7, 12.8, 13, 13.2, 13.4, 14.2] | AF[,15] AM[,14] | N[590];A[14];H[12] |  |  |  | Blood |  |
-| 5453 | b-erytrosyytit,tilavuusosuus | % | % | 123949 | 20807 | 22% | name+unit+values | 0 | [31, 35, 37, 38, 40, 41, 42, 44, 46] | AF[35,46] AM[39,50] MF[35,46] MM[39,50] | N[10925];A[39542];L[789];H[108] |  |  |  | Blood |  |
-| 5454 | b-erytrosyytit,tilavuusosuus | osuus | ratio | 433951 | 85573 | 78% | name+unit+values | 0 | [0.31, 0.35, 0.37, 0.39, 0.4, 0.41, 0.42, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] MM[0.39,0.5] | N[93341];A[88509];L[36586];H[4492] |  |  |  | Blood |  |
-| 5455 | b-erytrosyytit,tilavuusosuus |  |  | 1983 | 1488 | 0% | name | 100 |  | AF[0.35,0.46] AM[0.39,0.5] | N[108];A[43] |  |  |  | Blood |  |
-| 5456 | b-erytrosyytit,tilavuusosuuspoc-tutkimus | % | % | 584 | 151 | 100% | name+unit+values | 0 | [35.2, 38.4, 40, 40.7, 41.5, 42.4, 43.2, 44.2, 45.9] | AF[35,46] AM[39,50] | N[476];L[85];H[23] |  |  |  | Blood |  |
-| 5457 | b-erytrosyyttientilavuusosuus | % | % | 7609 | 3811 | 55% | name+unit+values | 0 | [37.5, 38.7, 39.6, 40.4, 41.1, 41.8, 42.6, 43.6, 45] | AF[35,46] AM[39,50] | N[7364];A[245] |  |  |  | Blood |  |
-| 5458 | b-erytrosyyttientilavuusosuus | osuus | % | 6321 | 3290 | 45% | name+unit+values | 0 | [38, 39, 40, 41, 42, 42, 43, 44, 46] | AF[35,46] AM[39,] | N[6098];A[223] |  |  |  | Blood |  |
-| 5459 | b-hkr | % | % | 5489471 | 332953 | 47% | name+unit+values | 0 | [30, 33, 36, 38, 39, 41, 42, 43, 45] | AF[35,46] AM[39,50] MF[35,45] MM[35,45] | N[1713334];A[728265];L[904553];H[94863] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  |
-| 5460 | b-hkr | fl | fl | 9436 | 6419 | 0% | name+unit+values | 0 | [85, 86, 87, 88, 89, 90, 91, 93, 95] | AF[82,98] AM[82,98] MF[76,92] MM[76,92] | N[5953];L[288];H[179] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  |
-| 5461 | b-hkr | l/l | l/l | 3621 | 1451 | 0% | name+unit+values | 0 | [0.36, 0.38, 0.39, 0.4, 0.41, 0.42, 0.43, 0.442, 0.46] | AF[0.35,0.46] AM[0.39,0.5] | N[1015];A[48];L[421];H[95] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  |
-| 5462 | b-hkr | osuus | ratio | 6118946 | 299418 | 52% | name+unit+values | 0.04 | [0.31, 0.34, 0.36, 0.38, 0.4, 0.41, 0.42, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] MM[0.36,0.48] | N[640197];A[1695813];AA[165];L[277718];H[31449] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  |
-| 5463 | b-hkr |  |  | 125713 | 49779 | 1% | name | 100 |  | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] MM[0.39,0.5] | N[2758];A[35142];AA[8];L[298];H[25] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  |
-| 5464 | b-hkr(erytrosyytit,tilavuusosuus) | osuus | ratio | 81224 | 15051 | 99% | name+unit+values | 0 | [0.3, 0.34, 0.36, 0.38, 0.39, 0.41, 0.42, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] | A[25409];L[3092];H[301] |  |  |  | Blood |  |
-| 5465 | b-hkr(erytrosyytit,tilavuusosuus) |  |  | 699 | 540 | 1% | name | 100 |  | AF[0.35,0.46] AM[0.39,0.5] | A[21] |  |  |  | Blood |  |
-| 5466 | b-mcv | fl | fl | 1253 | 819 | 100% | name+unit+values | 0 | [85, 86, 88, 89, 90, 91, 92, 93, 95] | AF[82,98] AM[82,98] | L[35];H[28] |  |  | Erytrosyytit, keskitilavuus | Blood |  |
-| 5467 | e-erytrosyytiit,kokojakaumaprosentti | % | % | 2057 | 1182 | 100% | name+unit+values | 0 | [12, 12.3, 12.8, 13, 13, 13, 13.4, 14, 14.1] |  | N[1888];A[169] |  |  |  | Erythrocyte |  |
-| 5468 | e-erytrosyytit,keskitilavuus | fl | fl | 171940 | 51123 | 100% | name+unit+values | 0 | [86, 88, 89.2, 91, 92, 93, 95, 96, 99] | AF[82,98] AM[82,98] MF[82,98] MM[82,98] | N[88246];A[15150];L[1669];H[7680] |  |  |  | Erythrocyte |  |
-| 5469 | e-erytrosyytit,keskitilavuus,poc-tutkimus | fl | fl | 584 | 151 | 100% | name+unit+values | 0 | [86.4, 88.4, 89.4, 90.7, 91.8, 92.8, 94, 95.1, 97.2] | AF[82,98] AM[82,98] | N[531] |  |  |  | Erythrocyte |  |
-| 5470 | e-erytrosyytit,kokojakauma | % | % | 179386 | 27460 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 16, 17] | AF[,15] AM[,14] MM[,14] | N[42101];A[39867];H[15444] |  |  |  | Erythrocyte |  |
-| 5471 | e-erytrosyytit,kokojakauma |  |  | 1225 | 905 | 1% | name | 100 |  | AF[,15] | N[82] |  |  |  | Erythrocyte |  |
-| 5472 | e-erytrosyytit,kokojakaumaindeksi | % | % | 92965 | 9344 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 16, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,15] | N[600];A[14700];H[10337] |  |  |  | Erythrocyte |  |
-| 5473 | e-erytrosyytit,kokojakaumaindeksi |  |  | 1065 | 691 | 1% | name | 100 |  | AF[0,15] AM[0,14] |  |  |  |  | Erythrocyte |  |
-| 5474 | e-erytrosyytit,kokojakaumaprosentti | % | % | 37253 | 5197 | 100% | name+unit+values | 0 | [12.5, 12.8, 13.1, 13.4, 13.7, 14.2, 14.6, 15.5, 17] | AF[,15] AM[,14] | N[19];A[646];H[12013] |  |  |  | Erythrocyte |  |
-| 5475 | e-erytrosyytit,kokojakumaprosentti | % | % | 749 | 41 | 100% | name+unit | 0 |  |  | A[86] |  |  |  | Erythrocyte |  |
-| 5476 | e-erytrosyytit,tilavuus | fl | fl | 45313 | 7875 | 100% | name+unit+values | 0 | [86, 88, 90, 91, 92, 93, 95, 97, 99] | AF[82,98] AM[82,98] | N[4014];A[7686] |  |  |  | Erythrocyte |  |
-| 5477 | e-erytrosyyttienkeskitilavuus | fl | fl | 7549 | 3786 | 100% | name+unit+values | 0 | [84.5, 86.4, 87.8, 88.8, 89.9, 91, 92.1, 93.4, 95.3] | AF[82,98] AM[82,98] | N[7045];A[504] |  |  |  | Erythrocyte |  |
-| 5478 | e-mcv | % | % | 3171 | 1399 | 0% | name+unit+values | 0 | [12.2, 12.6, 12.8, 13, 13.2, 13.3, 13.6, 14, 14.6] | AF[0,15] AM[0,14] | N[3102];A[62] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  |
-| 5479 | e-mcv | fl | fl | 11731011 | 477102 | 99% | name+unit+values | 0.02 | [85, 87, 89, 90, 91, 93, 94, 96, 99] | AF[82,98] AM[82,98] MF[78,92] MM[75,90] | N[2834921];A[1102854];L[150400];H[507067] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  |
-| 5480 | e-mcv | pg | pg | 773 | 637 | 0% | name+unit+values | 0 | [87, 88, 89, 91, 91, 92, 93, 95, 97] |  | N[725] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  |
-| 5481 | e-mcv |  |  | 96667 | 43996 | 1% | name | 100 |  | AF[82,98] AM[82,98] MF[82,98] MM[76,98] | N[2783];A[7383];L[210];H[51] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  |
-| 5482 | e-mcv(erytrosyytit,keskitilavuus) | fl | fl | 68488 | 14243 | 99% | name+unit+values | 0 | [85, 87, 89, 90, 92, 93, 95, 97, 99] | AF[82,98] AM[82,98] | A[11277] |  |  |  | Erythrocyte |  |
-| 5483 | e-mcv(erytrosyytit,keskitilavuus) |  |  | 599 | 471 | 1% | name | 100 |  | AF[82,98] AM[82,98] |  |  |  |  | Erythrocyte |  |
-| 5484 | erytrosyytit,keskitilavuus | fl | fl | 1360 | 1054 | 100% | name+unit+values | 0 | [87, 88, 90, 91, 92, 93, 94, 96, 98] | AF[82,98] | N[1232];A[128] |  |  |  |  |  |
-| 5485 | erytrosyytit,kokojakaumaindeksi,osatutk.2474 | % | % | 18679 | 2997 | 99% | name+unit+values | 0 | [12.3, 12.8, 13, 13.2, 13.5, 14, 14.3, 15, 16.6] | AF[,15] AM[,14] | A[663] |  |  |  |  |  |
-| 5486 | erytrosyytit,tilavuusosuus | osuus | ratio | 16907 | 4697 | 100% | name+unit+values | 0 | [0.33, 0.36, 0.38, 0.4, 0.41, 0.42, 0.43, 0.45, 0.47] | AF[0.35,0.46] | N[3400];A[4027] |  |  |  |  |  |
+| 5697 | -generik |  |  | 131 | 101 | 69% | name | 100 |  |  |  |  |  |  |  |  |
+| 5698 | -kemerik |  |  | 327 | 251 | 87% | name | 100 |  |  |  |  |  |  |  |  |
+| 5699 | -mikerik |  |  | 317 | 260 | 92% | name | 100 |  |  |  |  |  |  |  |  |
+| 5700 | aika/ed.virt | h | h | 4668 | 3309 | 96% | name+unit+values | 0.04 | [2, 3, 3, 4, 4, 5, 5, 6.5, 8] |  | N[1621] |  |  |  |  |  |
+| 5701 | aika/ed.virt |  |  | 178 | 169 | 4% | name | 100 |  |  |  |  |  |  |  |  |
+| 5702 | b-c/epi | s | s | 148 | 128 | 94% | name+unit+values | 0 | [88, 95, 111, 116, 122, 132, 143, 156, 177] |  | N[13];A[29];H[8] |  |  |  | Blood |  |
+| 5703 | b-genesik |  |  | 219 | 192 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 5704 | b-ko/epi1 | s | s | 555 | 430 | 81% | name+unit+values | 0 | [90, 101, 110, 120, 129, 141, 157, 173, 201] | AF[82,150] | N[158];A[142];L[10];H[66] |  |  |  | Blood |  |
+| 5705 | b-ko/epi1 |  |  | 129 | 98 | 19% | name | 86.05 |  | AF[82,150] | N[10];A[66];H[35] | ABOVE 77% |  |  | Blood |  |
+| 5706 | b-ko/epi2 | s | s | 556 | 431 | 82% | name+unit+values | 0 | [89, 102, 112, 122, 132, 143, 154, 172, 208] | AF[82,150] | N[152];A[129];L[16];H[71] |  |  |  | Blood |  |
+| 5707 | b-ko/epi2 |  |  | 126 | 95 | 18% | name | 85.71 |  | AF[82,150] | N[10];A[65];H[31] | ABOVE 76% |  |  | Blood |  |
+| 5708 | bm-genesik |  |  | 387 | 213 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 5709 | f-projekti |  |  | 476 | 149 | 100% | name | 100 |  |  | N[47] |  |  |  | Feces |  |
+| 5710 | igakeli |  |  | 200 | 193 | 100% | name | 100 |  |  | N[36] | ABOVE 18% |  |  |  |  |
+| 5711 | lateksi |  |  | 159 | 156 | 94% | name | 100 |  |  |  |  |  |  |  |  |
+| 5712 | linkkiweblabiin |  |  | 35766 | 19363 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5713 | lykopeeni | umol/l | umol/l | 305 | 249 | 100% | name+unit+values | 0 | [0.14, 0.24, 0.33, 0.43, 0.51, 0.57, 0.67, 0.75, 0.95] |  | N[305] |  |  |  |  |  |
+| 5714 | opi |  |  | 135 | 53 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5715 | p-hyyerik |  |  | 156 | 118 | 92% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 5716 | p-se | umol/l | umol/l | 1210 | 608 | 95% | name+unit+values | 0.08 | [0.92, 1.06, 1.16, 1.24, 1.31, 1.38, 1.46, 1.55, 1.7] | AF[0.64,1.52] AM[0.64,1.52] | N[293];A[198];H[219] |  | P -Seleeni |  | Plasma |  |
+| 5717 | projekti1 |  |  | 160 | 30 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5718 | pt-neni |  |  | 146 | 127 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5719 | s-igakeli |  |  | 45286 | 37030 | 100% | name | 100 |  | AF[0.07,] AM[0.07,] MF[0.07,] MM[0.07,] | N[11440];A[49] | ABOVE 21%, BELOW <1% |  |  | Serum |  |
+| 5720 | s-kaseiie | u/ml | u/ml | 251 | 199 | 93% | name+unit+values | 0.8 | [0.01, 0.01, 0.02, 0.05, 0.14, 0.52, 1.2, 3.62, 23.4] |  | N[14];A[94];H[17] |  |  |  | Serum |  |
+| 5721 | s-usteki | mg/l | mg/l | 820 | 349 | 90% | name+unit+values | 0.12 | [1, 1.6, 2.1, 2.7, 3.3, 4.1, 4.7, 6, 8.5] |  | N[236] |  |  |  | Serum |  |
+| 5722 | u-epi | e6/l | e6/l | 8723 | 2678 | 98% | name+unit+values | 0 | [0.2, 0.8, 1, 1.7, 2.2, 3.4, 5, 8.8, 18.4] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] |  |  |  |  | Urine |  |
+| 5723 | u-epi |  |  | 199 | 183 | 2% | name | 100 |  | AF[0,10] |  |  |  |  | Urine |  |
+| 5724 | u-epit | e6/l | e6/l | 189498 | 74467 | 94% | name+unit+values | 0.13 | [0.2, 1, 1, 1.8, 2, 3.1, 5, 8, 16.3] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3511];A[19793];H[2070] |  |  |  | Urine |  |
+| 5725 | u-epit | u/field | u/field | 324 | 235 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 2, 4] |  | A[47] |  |  |  | Urine |  |
+| 5726 | u-epit |  |  | 10746 | 7848 | 5% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[0,10] | N[1072];A[112];H[18] | NEG <1%, ABOVE 1% |  |  | Urine |  |
+| 5727 | u-legi-o |  |  | 123 | 115 | 100% | name | 100 |  |  |  |  |  | -Legionella (kval) | Urine | Qualitative test (also semi-quantitative) |
+| 5728 | u-ni | umol/l | umol/l | 785 | 359 | 60% | name+unit+values | 0.89 | [0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.06] | AF[,0.05] AM[,0.05] | N[132];H[51] |  | U -Nikkeli |  | Urine |  |
+| 5729 | u-ni |  |  | 365 | 265 | 28% | name | 92.6 |  |  | N[50] | BELOW 43% | U -Nikkeli |  | Urine |  |
+| 5730 | uvb,kapeakaistainen |  |  | 172 | 10 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

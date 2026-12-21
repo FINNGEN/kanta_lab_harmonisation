@@ -1,0 +1,205 @@
+{
+  "rows": [
+    {
+      "row_id": 10103,
+      "omop_concept_id": "1989156",
+      "omop_concept_name": "Adalimumab and Adalimumab Ab panel - Serum or Plasma by Immunoassay",
+      "reasoning": "Adalimumab and Adalimumab Ab panel bcs TEST_NAME adalimumabi,pitoisuusjavasta-aine-paketti ; in Serum or Plasma bcs no specimen stated in the code (inferred from routine drug monitoring) ; by Immunoassay bcs no method stated in the code (only available panel candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Neither Serum or Plasma nor Immunoassay is explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 10104,
+      "omop_concept_id": "1259853",
+      "omop_concept_name": "Infliximab and Infliximab Ab Panel - Serum or Plasma",
+      "reasoning": "Infliximab and Infliximab Ab Panel bcs TEST_NAME infliksimabi,pitoisuusjavas (truncated pitoisuus ja vasta-aine) ; in Serum or Plasma bcs no specimen stated in the code (inferred from routine drug monitoring)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME is truncated at javas and omits specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 10105,
+      "omop_concept_id": "1259853",
+      "omop_concept_name": "Infliximab and Infliximab Ab Panel - Serum or Plasma",
+      "reasoning": "Infliximab and Infliximab Ab Panel bcs TEST_NAME infliksimabi,pitoisuusjavasta-aine-paketti ; in Serum or Plasma bcs no specimen stated in the code (inferred from routine drug monitoring)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 10106,
+      "omop_concept_id": "1259853",
+      "omop_concept_name": "Infliximab and Infliximab Ab Panel - Serum or Plasma",
+      "reasoning": "Infliximab and Infliximab Ab Panel bcs TEST_NAME infliksimabi,pitoisuusjavasta-aineet-paketti ; in Serum or Plasma bcs seerumi in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10107,
+      "omop_concept_id": "44816808",
+      "omop_concept_name": "CXCL13 Ag [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "CXCL13 Ag bcs cxcl13 in TEST_NAME and LongName Li-CXCL13 -kemokiinipitoisuus ; [Mass/volume] bcs UNIT ng/l and value_deciles [0, 0, 8, 16, 25, 41, 72, 143, 470] ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning Cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10108,
+      "omop_concept_id": "44816808",
+      "omop_concept_name": "CXCL13 Ag [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "CXCL13 Ag bcs cxcl13 in TEST_NAME and LongName Li-CXCL13 -kemokiinipitoisuus ; [Mass/volume] bcs LongName kemokiinipitoisuus, pos_neg_p BELOW 88% (censored quantitative assay), and reference_ranges [,7.8] matching ng/L ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning Cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10109,
+      "omop_concept_id": "36031807",
+      "omop_concept_name": "Fractional concentration of exhaled nitric oxide",
+      "reasoning": "nitric oxide bcs no- in TEST_NAME and typpioksidi in LongName ; Fractional concentration bcs UNIT ppb and value_deciles [8, 11, 13, 15, 18, 22, 28, 36, 58] ; of exhaled bcs -ex in TEST_NAME and Uloshengityskaasun in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787012",
+          "reason": "High record_count (63,810) for exhaled nitric oxide, though [Moles/volume] with target_unit umol/L does not match ppb volume fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 10110,
+      "omop_concept_id": "36031807",
+      "omop_concept_name": "Fractional concentration of exhaled nitric oxide",
+      "reasoning": "nitric oxide bcs no- in TEST_NAME and typpioksidi in LongName ; Fractional concentration bcs standard reporting form for FeNO in Finnish labs (no unit or values present) ; of exhaled bcs -ex in TEST_NAME and Uloshengityskaasun in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787012",
+          "reason": "High record_count (63,810) for exhaled nitric oxide if mapped to [Moles/volume]; no unit is given on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 10111,
+      "omop_concept_id": "4092627",
+      "omop_concept_name": "Expired carbon monoxide concentration",
+      "reasoning": "carbon monoxide bcs pco- in TEST_NAME and hiilimonoksidi in LongName ; concentration bcs hiilimonoksidipitoisuus in LongName (no unit or values present) ; Expired bcs -ex in TEST_NAME and Uloshengityskaasun in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36032404",
+          "reason": "LOINC alternative in Exhaled gas, though it adds unstated ambient CO correction and end-expiration timing"
+        }
+      ]
+    },
+    {
+      "row_id": 10112,
+      "omop_concept_id": "3043729",
+      "omop_concept_name": "Maximum expiratory gas flow Respiratory system airway",
+      "reasoning": "Maximum expiratory gas flow bcs pef in TEST_NAME and Uloshengityksen huippuvirtaus in LongName ; in Respiratory system airway bcs expiratory flow test (no unit or values present)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023329",
+          "reason": "Adds by Peak flow meter method, which is not explicitly stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "4087260",
+          "reason": "Widely used SNOMED concept (1,465,220 records), though LOINC 3043729 is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 10113,
+      "omop_concept_id": "3033688",
+      "omop_concept_name": "Peak flow meter device panel",
+      "reasoning": "Peak flow panel bcs pef-pa in TEST_NAME and Uloshengityksen huippuvirtaus, sarjamittaus, pitkäaikaisseuranta in LongName (100% missing values indicating a serial bundle order) ; device bcs no device qualifier stated in code (only PEF panel candidate available)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043729",
+          "reason": "Plain single-measurement LOINC concept if not mapped as a panel, though it omits sarjamittaus (serial monitoring)"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Peak flow meter device panel adds unstated device qualifier and misses long-term serial follow-up (pitkäaikaisseuranta)"
+        }
+      ]
+    },
+    {
+      "row_id": 10114,
+      "omop_concept_id": "618886",
+      "omop_concept_name": "Peak expiratory flow rate after exercise",
+      "reasoning": "Peak expiratory flow rate bcs pef- in TEST_NAME and Uloshengityksen huippuvirtaus in LongName ; after exercise bcs -ras in TEST_NAME and rasituskoe in LongName (sarjamittaus not captured by candidate)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName states sarjamittaus, rasituskoe (serial exercise challenge panel), whereas 618886 is a single post-exercise SNOMED measurement and no LOINC PEF exercise concept is in the candidates"
+        },
+        {
+          "omop_concept_id": "3033688",
+          "reason": "Captures the serial panel aspect of sarjamittaus, though misses exercise challenge"
+        }
+      ]
+    },
+    {
+      "row_id": 10115,
+      "omop_concept_id": "3043729",
+      "omop_concept_name": "Maximum expiratory gas flow Respiratory system airway",
+      "reasoning": "Maximum expiratory gas flow bcs -pef in TEST_NAME and analyte_meaning Uloshengityksen huippuvirtaus ; in Respiratory system airway bcs pt- prefix (Patient investigation, no unit or values present)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4087260",
+          "reason": "Widely used SNOMED concept (1,465,220 records), though LOINC 3043729 is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 10116,
+      "omop_concept_id": "4182565",
+      "omop_concept_name": "Diurnal variation of peak expiratory flow rate",
+      "reasoning": "Diurnal variation of peak expiratory flow rate bcs uloshengityksenhuippuvirtaus,vuorokausivaihtelunseuranta in TEST_NAME (no LOINC candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4295039",
+          "reason": "If the diurnal variability result is specifically reported as a percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 10117,
+      "omop_concept_id": "1259853",
+      "omop_concept_name": "Infliximab and Infliximab Ab Panel - Serum or Plasma",
+      "reasoning": "Infliximab and Infliximab Ab Panel bcs infliksimabi,pitoisuusjavasta-aine-paketti in TEST_NAME ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10118,
+      "omop_concept_id": "36305075",
+      "omop_concept_name": "Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Vedolizumab bcs vedolitsumabi in TEST_NAME ; [Mass/volume] bcs pitoisuus in TEST_NAME, UNIT mg/l, and value_deciles [16, 22, 26, 30, 33, 37, 41, 47, 57] ; in Serum or Plasma bcs no specimen stated in code (inferred from routine drug monitoring) ; by Immunoassay bcs no method stated in code (least-specific LOINC candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37163729",
+          "reason": "SNOMED concept without immunoassay method qualifier, though misspelled (Vedolizamab) and LOINC is preferred"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 16 rows in group 231 were mapped, though several required compromises due to missing methodless or serial-panel LOINC concepts in the candidate pool. The biologic drug rows (`10103`-`10106`, `10117`, `10118`) and CSF CXCL13 (`10107`, `10108`) mapped cleanly; for `10108` without a unit, the `BELOW 88%` censoring and `<7.8` reference range clearly confirmed quantitative `ng/L` mass concentration rather than qualitative. For exhaled nitric oxide (`10109`, `10110`), `ppb` values conflicted with the `umol/L` target unit of `44787012`, making LOINC `36031807` (`Fractional concentration of exhaled nitric oxide`) the better property match despite `44787012` having high `record_count`. Notable candidate gaps included a plain LOINC concept for exhaled carbon monoxide (`10111` fell back to SNOMED `4092627` because `36032404` added unstated ambient CO correction and end-expiration timing), a methodless LOINC Vedolizumab concept (`10118` used `by Immunoassay`), and LOINC concepts for serial PEF monitoring (`10113`), post-exercise PEF (`10114`), and diurnal PEF variation (`10116`), forcing low-certainty or SNOMED choices."
+}

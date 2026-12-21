@@ -1,0 +1,250 @@
+{
+  "rows": [
+    {
+      "row_id": 7161,
+      "omop_concept_id": "3050332",
+      "omop_concept_name": "BK virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME -bkvnh and LongName -BK-virus, nukleiinihappo (kvant) ; [Presence] bcs pos_neg_p is POS 20%, NEG 75% (95% qualitative results despite kvant in LongName) ; in Specimen bcs no specimen prefix in -bkvnh ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7162,
+      "omop_concept_id": "3031287",
+      "omop_concept_name": "JC virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs TEST_NAME -jc-virusnukleiinihappo(kvant) ; [#/volume] (viral load) bcs (kvant) indicates quantitative and no unit is given ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Without a unit or values, the test could be reported in [Units/volume] (IU/ml) rather than [#/volume] (copies/ml), and no [Units/volume] in Specimen candidate is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 7163,
+      "omop_concept_id": "3037636",
+      "omop_concept_name": "JC virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs TEST_NAME -jcvnh and LongName -JC-virus, nukleiinihappo (kvant) ; [Presence] bcs pos_neg_p is NEG 88% (>=80% qualitative results despite kvant in LongName) ; in Specimen bcs no specimen prefix in -jcvnh ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7164,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME -rs-virus,nukeliinihapon(kval) ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukeliinihapon (misspelled nukleiinihapon)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7165,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME -rs-virus,nukleiinihappo(kav) ; [Presence] bcs pos_neg_p NEG 99% and (kav) (misspelled kval) ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7166,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME -rs-virus,nukleiinihappo(kva) ; [Presence] bcs pos_neg_p NEG 98% and (kva) (truncated kval) ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7167,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME -rs-virus,nukleiinihappo(kval) ; [Presence] bcs (kval) and pos_neg_p POS 2%, NEG 98% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7168,
+      "omop_concept_id": "3032264",
+      "omop_concept_name": "BK virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME bk-virus,nukleiinihappo(kvant) ; [Units/volume] (viral load) bcs (kvant) in TEST_NAME with NEG 79% (<80% threshold) and highest record_count among quantitative Specimen candidates ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050099",
+          "reason": "Without a unit, the quantitative test could be reported in copies/ml ([# /volume]) rather than IU/ml ([Units/volume])."
+        },
+        {
+          "omop_concept_id": "3050332",
+          "reason": "pos_neg_p is NEG 79% with 100% missing values, very close to the 80% qualitative reporting threshold."
+        }
+      ]
+    },
+    {
+      "row_id": 7169,
+      "omop_concept_id": "3050332",
+      "omop_concept_name": "BK virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME bkvnh and analyte_meaning BK-virus, nukleiinihappo ; [Presence] bcs pos_neg_p POS 31%, NEG 68% (99% qualitative results) ; in Specimen bcs no specimen prefix in bkvnh ; by NAA with probe detection bcs nh",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7170,
+      "omop_concept_id": "3031287",
+      "omop_concept_name": "JC virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs TEST_NAME jc-virus,nukleiinihappo(kvant) ; [#/volume] (viral load) bcs (kvant) in TEST_NAME and only quantitative Specimen candidate ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Without a unit or values, the test could be reported in [Units/volume] (IU/ml) rather than [#/volume] (copies/ml), and no [Units/volume] in Specimen candidate is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 7171,
+      "omop_concept_id": "3037636",
+      "omop_concept_name": "JC virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs TEST_NAME jcvnh and analyte_meaning JC-virus, nukleiinihappo ; [Presence] bcs pos_neg_p NEG 98% (>=80% qualitative results) ; in Specimen bcs no specimen prefix in jcvnh ; by NAA with probe detection bcs nh",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7172,
+      "omop_concept_id": "3032492",
+      "omop_concept_name": "JC virus DNA [#/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs TEST_NAME li-jcvnh and LongName Li-JC-virus, nukleiinihappo (kvant) ; [#/volume] (viral load) bcs (kvant) in LongName with no unit and higher record_count (2,990 vs 0) ; in Cerebral spinal fluid bcs prefix Li- ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029830",
+          "reason": "Without a unit or values, the quantitative viral load could be reported in [Units/volume] (IU/ml) instead of [#/volume] (copies/ml)."
+        }
+      ]
+    },
+    {
+      "row_id": 7173,
+      "omop_concept_id": "3000504",
+      "omop_concept_name": "BK virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME p-bkvnh and LongName P -BK-virus, nukleiinihappo (kvant) ; [Units/volume] (viral load) bcs UNIT iu/ml and value_deciles 35 to 49000 ; in Serum or Plasma bcs prefix P- (Plasma) and Serum or Plasma is the closest candidate system ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7174,
+      "omop_concept_id": "3000504",
+      "omop_concept_name": "BK virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME p-bkvnh and LongName P -BK-virus, nukleiinihappo (kvant) ; [Units/volume] (viral load) bcs UNIT u/ml and (kvant) ; in Serum or Plasma bcs prefix P- (Plasma) and Serum or Plasma is the closest candidate system ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7175,
+      "omop_concept_id": "3033445",
+      "omop_concept_name": "BK virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME p-bkvnh and LongName P -BK-virus, nukleiinihappo (kvant) ; [#/volume] (viral load) bcs (kvant) and pos_neg_p BELOW 97% (>=50% quantitative limit results) with no unit and higher record_count (104,940 vs 19,980) ; in Serum or Plasma bcs prefix P- (Plasma) ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000504",
+          "reason": "Without a unit on this row, the quantitative BKV viral load could be reported in [Units/volume] (IU/ml) rather than [#/volume] (copies/ml)."
+        }
+      ]
+    },
+    {
+      "row_id": 7176,
+      "omop_concept_id": "40765206",
+      "omop_concept_name": "HIV 1 RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "HIV 1 RNA bcs TEST_NAME p-hiv1nh and LongName P -HI-virus 1, nukleiinihappo (kvant) ; [Units/volume] (viral load) bcs UNIT u/ml and value_deciles 22 to 690 ; in Serum or Plasma bcs prefix P- (Plasma) ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7177,
+      "omop_concept_id": "3010747",
+      "omop_concept_name": "HIV 1 RNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "HIV 1 RNA bcs TEST_NAME p-hiv1nh and LongName P -HI-virus 1, nukleiinihappo (kvant) ; [#/volume] (viral load) bcs (kvant) and pos_neg_p BELOW 99% (>=50% quantitative limit results) with no unit and higher record_count (1,103,050 vs 16,710) ; in Serum or Plasma bcs prefix P- (Plasma) ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765206",
+          "reason": "Without a unit on this row, the quantitative HIV-1 viral load could be reported in [Units/volume] (IU/ml) rather than [#/volume] (copies/ml)."
+        }
+      ]
+    },
+    {
+      "row_id": 7178,
+      "omop_concept_id": "3966373",
+      "omop_concept_name": "JC virus DNA [Units/volume] (viral load) in Plasma by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs TEST_NAME p-jcvnh and LongName P -JC-virus, nukleiinihappo (kvant) ; [Units/volume] (viral load) bcs (kvant) and pos_neg_p BELOW 97% (>=50% quantitative limit results) with no unit ; in Plasma bcs prefix P- (Plasma) ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032185",
+          "reason": "Without a unit on this row, the quantitative JCV viral load could be reported in [#/volume] (copies/ml) instead of [Units/volume] (IU/ml)."
+        },
+        {
+          "omop_concept_id": "3965014",
+          "reason": "Serum or Plasma system variant of the [Units/volume] concept."
+        }
+      ]
+    },
+    {
+      "row_id": 7179,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME rs-virus,nukleiinihappo(kval ; [Presence] bcs (kval and pos_neg_p NEG 96% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7180,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME rs-virus,nukleiinihappo(kval) ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7181,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME rsvnukleiinihappo(kval) ; [Presence] bcs (kval) and pos_neg_p NEG 97% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7182,
+      "omop_concept_id": "3003752",
+      "omop_concept_name": "BK virus DNA [Units/volume] (viral load) in Urine by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME u-bkvnh and LongName U -BK-virus, nukleiinihappo (kvant) ; [Units/volume] (viral load) bcs UNIT u/ml and value_deciles 5100 to 3488000 ; in Urine bcs prefix U- (Urine) ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7183,
+      "omop_concept_id": "3034629",
+      "omop_concept_name": "BK virus DNA [#/volume] (viral load) in Urine by NAA with probe detection",
+      "reasoning": "BK virus DNA bcs TEST_NAME u-bkvnh and LongName U -BK-virus, nukleiinihappo (kvant) ; [#/volume] (viral load) bcs (kvant) and pos_neg_p BELOW 89% (>=50% quantitative limit results) with no unit and higher record_count (23,960 vs 3,270) ; in Urine bcs prefix U- (Urine) ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003752",
+          "reason": "Without a unit on this row, the quantitative urine BKV viral load could be reported in [Units/volume] (IU/ml) rather than [#/volume] (copies/ml)."
+        }
+      ]
+    },
+    {
+      "row_id": 7184,
+      "omop_concept_id": "3032390",
+      "omop_concept_name": "JC virus DNA [#/volume] (viral load) in Urine by NAA with probe detection",
+      "reasoning": "JC virus DNA bcs TEST_NAME u-jcvnh and LongName U -JC-virus, nukleiinihappo (kvant) ; [#/volume] (viral load) bcs (kvant) and pos_neg_p BELOW 94% (>=50% quantitative limit results) with no unit ; in Urine bcs prefix U- (Urine) ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965572",
+          "reason": "Without a unit on this row, the quantitative urine JCV viral load could be reported in [Units/volume] (IU/ml) instead of [#/volume] (copies/ml)."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 24 rows in group 161 were mapped across four viruses (BK virus, JC virus, HIV-1, and RSV) tested by nucleic acid amplification (`-nh` / `nukleiinihappo`). A notable pattern in this group is that several codes labeled `(kvant)` (`-bkvnh`, `-jcvnh`, `bkvnh`, `jcvnh`) had 88% to 99% `POS`/`NEG` text results in `pos_neg_p`, so `pos_neg_p` properly shifted them to `[Presence]` concepts, whereas `p-bkvnh`, `p-hiv1nh`, `p-jcvnh`, `u-bkvnh`, and `u-jcvnh` rows with no unit had 89% to 99% `BELOW` results (values below detection limits), confirming quantitative viral load concepts. For unitless quantitative rows (`7162`, `7168`, `7170`, `7172`, `7175`, `7177`, `7178`, `7183`, `7184`), the main gap is distinguishing `[Units/volume]` (IU/ml) from `[#/volume]` (copies/ml) without borrowing units from sibling rows; additionally, the candidate list lacked `JC virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection` for rows `7162` and `7170` and lacked `in Plasma` for BK virus and HIV-1 NAA viral loads (requiring `in Serum or Plasma`)."
+}

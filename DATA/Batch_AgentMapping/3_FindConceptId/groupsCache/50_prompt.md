@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,329 +142,335 @@ Here is group 50.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3001186 | Copper [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 10,320 |
-| 3001019 | Free T4 and TSH panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 926,070 |
-| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 14,130 |
-| 3000185 | Iron saturation [Mass Fraction] in Serum or Plasma | LOINC | TRUE | % | 1.000 | 9,230,980 |
-| 3009201 | Thyrotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 78,070,970 |
-| 40762814 | Titanium [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 0 |
-| 3019832 | Treponema pallidum Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,043,280 |
-| 3001076 | Trimethoprim [Susceptibility] | LOINC | TRUE |  | 1.000 | 84,950 |
-| 3019420 | Tryptase [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 267,340 |
-| 3012565 | Volume of 24 hour Urine | LOINC | TRUE | mL | 1.000 | 1,170,300 |
-| 3001894 | Volume of Semen | LOINC | TRUE | mL | 1.000 | 73,370 |
-| 43055457 | inFLIXimab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.978 | 8,210 |
-| 36305253 | inFLIXimab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.956 | 0 |
-| 40763593 | Tryptase.beta [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.945 | 0 |
-| 3009814 | Iron saturation [Molar fraction] in Serum or Plasma | LOINC | TRUE | % | 0.941 | 308,110 |
-| 3021253 | Trimethoprim+Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.941 | 1,579,940 |
-| 3011520 | Treponema pallidum Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.940 | 261,010 |
-| 3004786 | Treponema pallidum Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.939 | 82,360 |
-| 3042084 | Tryptase [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.933 | 0 |
-| 3023399 | Thyrotropin [Units/volume] in Blood | LOINC | TRUE | 10*-3.[iU]/L | 0.933 | 103,253,800 |
-| 3027126 | Copper [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.932 | 302,810 |
-| 3011981 | Treponema pallidum IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.932 | 1,142,110 |
-| 36304486 | inFLIXimab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.931 | 0 |
-| 46234780 | Titanium [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.930 | 0 |
-| 3024286 | Treponema pallidum Ab [Presence] in Serum by Immobilization | LOINC | TRUE |  | 0.925 | 0 |
-| 3027502 | Tryptase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.922 | 0 |
-| 3028061 | Treponema pallidum Ab [Presence] in Serum by Hemagglutination | LOINC | TRUE |  | 0.920 | 170,480 |
-| 3031030 | Titanium [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.920 | 0 |
-| 3004905 | Lipase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.919 | 23,907,220 |
-| 3016587 | Treponema sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 23,850 |
-| 3004772 | Treponema pallidum Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.915 | 518,360 |
-| 3017768 | Volume [Flow] of 24 hour Urine | LOINC | TRUE | L/(24.h) | 0.914 | 200,510 |
-| 40760151 | Treponema pallidum Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.912 | 0 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.909 | 220,360 |
-| 3010055 | Treponema pallidum Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
-| 3003888 | Timothy IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.906 | 340,140 |
-| 3019055 | Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.906 | 0 |
-| 1175556 | inFLIXimab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.906 | 2,490 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.906 | 72,776,170 |
-| 40762816 | Titanium [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.904 | 0 |
-| 3042655 | Tryptase [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.900 | 0 |
-| 3016735 | Thyrotropin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.898 | 2,990 |
-| 4227850 | Timed urine volume | SNOMED | TRUE |  | 0.897 | 0 |
-| 3016642 | Titanium [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.896 | 0 |
-| 36031874 | Copper free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 3027700 | Thyrotropin [Units/volume] in Serum or Plasma --baseline | LOINC | TRUE | 10*-3.[iU]/L | 0.893 | 0 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.892 | 684,850 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.890 | 1,518,890 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.889 | 0 |
-| 3051339 | Copper [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.887 | 0 |
-| 647250 | Thyrotropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
-| 3019025 | Thyrotropin.long acting [Units/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.884 | 0 |
-| 646602 | Tryptase [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.883 | 0 |
-| 37170334 | Timothy grass pollen specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.883 | 0 |
-| 3031086 | Tryptase.mature [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.878 | 0 |
-| 3029985 | Thyrotropin [Units/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.872 | 0 |
-| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.872 | 16,730,830 |
-| 3030198 | Thyrotropin [Units/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.869 | 0 |
-| 3035870 | Volume of 24 hour Specimen | LOINC | TRUE | mL | 0.868 | 18,700 |
-| 3033315 | Trimethoprim [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.868 | 0 |
-| 43533618 | Ormetroprim+Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.867 | 0 |
-| 3047203 | Thyrotropin [Units/volume] in Serum or Plasma --1 hour post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
-| 3030538 | Thyrotropin [Units/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
-| 3017835 | Volume of 4 hour Urine | LOINC | TRUE | mL | 0.866 | 0 |
-| 3014412 | Titanium [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.865 | 0 |
-| 36304052 | Adalimumab Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.863 | 0 |
-| 3030381 | Thyrotropin [Units/volume] in Serum or Plasma --pre or post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.861 | 0 |
-| 3026434 | Volume of 12 hour Urine | LOINC | TRUE | mL | 0.859 | 0 |
-| 3037799 | Differential panel - Body fluid | LOINC | TRUE |  | 0.858 | 33,030 |
-| 645764 | Timothy IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.858 | 0 |
-| 3018037 | Trimethoprim [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.857 | 0 |
-| 1175900 | Thyroxine and Thyroxine.free panel - Serum or Plasma | LOINC | TRUE |  | 0.856 | 0 |
-| 3005829 | Sulfonamide [Susceptibility] | LOINC | TRUE |  | 0.855 | 0 |
-| 3048718 | Copper [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.854 | 0 |
-| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.853 | 359,320 |
-| 3034406 | Trimethoprim [Susceptibility] by Serum bactericidal titer | LOINC | TRUE | 1 | 0.851 | 0 |
-| 3021311 | Cobalt [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.850 | 0 |
-| 3009559 | Thyrotropin [Units/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | 10*-3.[iU]/L | 0.849 | 0 |
-| 40762817 | Titanium [Mass/mass] in Tissue | LOINC | TRUE | /10*6 | 0.849 | 0 |
-| 4213300 | Timothy grass specific IgE antibody measurement | SNOMED | TRUE |  | 0.847 | 0 |
-| 40768056 | Thyrotropin [Units/volume] in Serum or Plasma --pre or post XXX challenge | LOINC | TRUE | 10*-3.[iU]/L | 0.845 | 0 |
-| 40771878 | Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting | LOINC | TRUE | U/L | 0.844 | 0 |
-| 3005389 | Copper [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.844 | 0 |
-| 3001389 | Timothy recombinant (rPhl p) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.843 | 0 |
-| 3019448 | Volume of Seminal plasma | LOINC | TRUE | mL | 0.843 | 0 |
-| 3018930 | Thyrotropin [Units/volume] in Serum or Plasma --pre dose TRH IV | LOINC | TRUE | 10*-3.[iU]/L | 0.843 | 0 |
-| 3046029 | Thyrotropin [Units/volume] in Serum or Plasma --pre dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.842 | 0 |
-| 3014551 | Thyme IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 0 |
-| 3007438 | Timothy recombinant (rPhl p) 11 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 0 |
-| 3042353 | Volume of 72 hour Urine | LOINC | TRUE | mL | 0.842 | 0 |
-| 3044591 | Timothy recombinant (rPhl p) 12 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 0 |
-| 37208683 | Iron saturation in serum | SNOMED | TRUE |  | 0.840 | 0 |
-| 36031387 | Copper free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.839 | 2,360 |
-| 3023221 | Lipoprotein lipase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.839 | 274,120 |
-| 3019708 | Timothy recombinant (rPhl p) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.837 | 0 |
-| 3044598 | Timothy recombinant (rPhl p) 1 + 5b IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.837 | 0 |
-| 3022345 | Volume of 8 hour Urine | LOINC | TRUE | mL | 0.837 | 0 |
-| 3049240 | Titanium [Mass/volume] in Specimen | LOINC | TRUE | ug/L | 0.836 | 0 |
-| 36303309 | Sulfathiazole [Susceptibility] | LOINC | TRUE |  | 0.835 | 0 |
-| 3005758 | Thyrotropin [Units/volume] in Serum or Plasma --1 hour post dose TRH IV | LOINC | TRUE | 10*-3.[iU]/L | 0.834 | 0 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 0.833 | 116,475,150 |
-| 36304315 | Certolizumab Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.833 | 0 |
-| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.832 | 6,530 |
-| 3030259 | Titanium [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.832 | 0 |
-| 44787056 | Differential panel - Cord blood | LOINC | TRUE |  | 0.831 | 0 |
-| 3040811 | Titanium [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.831 | 0 |
-| 3048233 | Platelet aggregation panel - Platelet rich plasma | LOINC | TRUE |  | 0.831 | 6,960 |
-| 36306063 | Golimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.830 | 0 |
-| 3052662 | Ceruloplasmin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.830 | 0 |
-| 3005951 | Thyrotropin [Units/volume] in Serum or Plasma --1st specimen post XXX challenge | LOINC | TRUE | 10*-3.[iU]/L | 0.830 | 0 |
-| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.829 | 10,020 |
-| 3013635 | Trimethoprim+Sulfamethoxazole [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.827 | 336,720 |
-| 1175645 | Adalimumab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.827 | 2,360 |
-| 37208684 | Iron saturation in plasma | SNOMED | TRUE |  | 0.827 | 0 |
-| 3045177 | Copper [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.826 | 0 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.826 | 0 |
-| 37208812 | Lipase enzyme activity in serum | SNOMED | TRUE |  | 0.825 | 0 |
-| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.824 | 0 |
-| 3020381 | Volume of 2 hour Urine | LOINC | TRUE | mL | 0.824 | 0 |
-| 46237003 | Prothrombin activity [Units/volume] in Platelet poor plasma by Coagulation assay --immediately after addition of factor II depleted plasma | LOINC | TRUE | 10*3.[iU]/L | 0.823 | 0 |
-| 4268541 | Semen volume - finding | SNOMED | TRUE |  | 0.822 | 0 |
-| 3032491 | Iron [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ug/L | 0.821 | 0 |
-| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 0.821 | 3,040 |
-| 3014553 | Volume of 10 hour Urine | LOINC | TRUE | mL | 0.821 | 0 |
-| 3035140 | Volume of 24 hour Stool | LOINC | TRUE | mL | 0.821 | 0 |
-| 3030073 | Trypsin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.821 | 3,520 |
-| 36305036 | Ustekinumab Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.820 | 0 |
-| 36305197 | Thyroglobulin and thyroperoxidase Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
-| 36304617 | Golimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.818 | 0 |
-| 37160342 | Infliximab mass concentration in serum | SNOMED | TRUE |  | 0.817 | 0 |
-| 3023017 | Iron/Transferrin [Mass Ratio] in Serum or Plasma | LOINC | TRUE | /10*6 | 0.815 | 166,840 |
-| 3022948 | Iron [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.814 | 324,020 |
-| 3026286 | Lipase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.814 | 30,930 |
-| 3006469 | Lipase [Enzymatic activity/volume] in Urine | LOINC | TRUE | U/L | 0.814 | 4,020 |
-| 1175464 | Levothyroxine absorption panel - Serum or Plasma | LOINC | TRUE |  | 0.813 | 0 |
-| 4004235 | Carbohydrate deficient transferrin measurement | SNOMED | TRUE |  | 0.812 | 16,300 |
-| 3025662 | Manual Differential panel - Blood | LOINC | TRUE |  | 0.811 | 3,594,510 |
-| 4055560 | Semen volume measurement | SNOMED | TRUE |  | 0.809 | 0 |
-| 40760890 | Thyroglobulin and Thyroglobulin Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.809 | 45,150 |
-| 648729 | TIF1-gamma Ab [Presence] in Serum or Plasma | LOINC | FALSE |  | 0.809 | 0 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 0 |
-| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.808 | 3,020 |
-| 43055237 | Amylase and triacylglycerol lipase panel - Serum or Plasma | LOINC | TRUE |  | 0.807 | 0 |
-| 3031053 | Iron [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ug/L | 0.805 | 0 |
-| 3023411 | Lipase [Enzymatic activity/volume] in 24 hour Urine | LOINC | TRUE | U/L | 0.805 | 0 |
-| 646529 | TIF1-gamma IgG Ab [Presence] in Serum by Immunoassay | LOINC | FALSE |  | 0.805 | 0 |
-| 1091858 | Prothrombin time (PT) factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.803 | 0 |
-| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.802 | 17,170,840 |
-| 4197648 | Platelet function test | SNOMED | TRUE |  | 0.802 | 0 |
-| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.801 | 795,060 |
-| 3964626 | Phosphatidylethanol panel - Blood | LOINC | TRUE |  | 0.800 | 0 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.800 | 613,875,770 |
-| 37172644 | Tryptase enzyme activity in serum | SNOMED | TRUE |  | 0.799 | 0 |
-| 3032794 | Iron [Mass/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | ug/L | 0.799 | 0 |
-| 21491244 | Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.799 | 0 |
-| 44786773 | Adalimumab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.798 | 7,420 |
-| 3028938 | Iron [Mass/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | ug/L | 0.797 | 0 |
-| 36303967 | Iron saturation goal Serum or Plasma | LOINC | TRUE |  | 0.796 | 105,460 |
-| 3036603 | Volume of Urine | LOINC | TRUE | mL | 0.796 | 621,310 |
-| 3023763 | Trypsinogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.796 | 0 |
-| 3039998 | Platelet aggregation arachidonate induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.794 | 28,290 |
-| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.791 | 2,326,960 |
-| 43055222 | Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood | LOINC | TRUE |  | 0.790 | 2,340 |
-| 3002681 | Prothrombin Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.789 | 0 |
-| 3048603 | Platelet aggregation ADP induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.787 | 33,770 |
-| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.786 | 0 |
-| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.784 | 0 |
-| 1761659 | Cortisol free and total panel - Serum or Plasma | LOINC | TRUE |  | 0.784 | 0 |
-| 646881 | TIF1-gamma Ab [Measurement] in Serum | LOINC | FALSE |  | 0.783 | 0 |
-| 3008561 | Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.783 | 29,200 |
-| 3041133 | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.782 | 0 |
-| 3021977 | Prothrombin Ag [Units/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.781 | 0 |
-| 3039557 | Volume of Semen--post washing | LOINC | TRUE | mL | 0.780 | 0 |
-| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.780 | 7,810 |
-| 40760554 | Volume of Semen--post concentration | LOINC | TRUE | mL | 0.778 | 0 |
-| 3035372 | Lipase [Enzymatic activity/time] in 24 hour Urine | LOINC | TRUE | U/(24.h) | 0.778 | 0 |
-| 3035536 | Lipase [Enzymatic activity/volume] in Body fluid --1st specimen post Sincalide | LOINC | TRUE | U/L | 0.778 | 0 |
-| 40761507 | Platelet morphology panel - Blood | LOINC | TRUE |  | 0.777 | 1,420 |
-| 648876 | Platelet mapping (function) panel - Blood by Resonance TEG | LOINC | FALSE |  | 0.776 | 0 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.776 | 2,660 |
-| 1175102 | Platelet function with adenosine diphosphate induction panel - Blood by Resonance TEG | LOINC | TRUE |  | 0.776 | 0 |
-| 4014026 | Specimen volume measurement for timed urine collection | SNOMED | TRUE |  | 0.774 | 1,795,890 |
-| 3002453 | Volume of 6 hour Urine | LOINC | TRUE | mL | 0.774 | 0 |
-| 3041348 | Volume of Semen--pre washing | LOINC | TRUE | mL | 0.774 | 0 |
-| 37020970 | INR goal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.772 | 0 |
-| 4055338 | Platelet aggregation test | SNOMED | TRUE |  | 0.771 | 3,211,880 |
-| 40760502 | Volume [Flow] of 12 hour Urine | LOINC | TRUE | L/(24.h) | 0.770 | 0 |
-| 3015227 | Volume of 5 hour Urine | LOINC | TRUE | mL | 0.769 | 0 |
-| 3016018 | Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.769 | 15,140 |
-| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.767 | 483,130 |
-| 3012441 | Differential panel - Pleural fluid | LOINC | TRUE |  | 0.767 | 0 |
-| 36305936 | Inhibin A and B panel - Serum or Plasma | LOINC | TRUE |  | 0.766 | 0 |
-| 4040636 | Platelet aggregation with ADP test | SNOMED | TRUE |  | 0.765 | 0 |
-| 42528593 | TIF1-gamma Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.764 | 4,730 |
-| 21491243 | Platelet aggregation thrombin receptor activating peptide-6 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.761 | 0 |
-| 1091380 | TIF1-gamma Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.760 | 0 |
-| 3033799 | Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.760 | 0 |
-| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.759 | 0 |
-| 40758283 | Biotinidase panel - Serum or Plasma | LOINC | TRUE |  | 0.759 | 0 |
-| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.759 | 30,113,660 |
-| 40770911 | Transcortin and Cortisol.free panel - Serum or Plasma | LOINC | TRUE |  | 0.758 | 0 |
-| 40759140 | Platelet aggregation thrombin induced ATP secretion in Blood --1 U/mL | LOINC | TRUE |  | 0.757 | 0 |
-| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.757 | 0 |
-| 21493693 | Estimated Non-liquefied volume [Volume Fraction] in Semen | LOINC | TRUE | % | 0.757 | 0 |
-| 42529123 | TIF1-gamma IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.756 | 0 |
-| 3050583 | Platelets panel - Blood by Automated count | LOINC | TRUE |  | 0.756 | 0 |
-| 3966559 | Platelet function profile in plasma | LOINC | TRUE |  | 0.756 | 0 |
-| 36032110 | Interferon beta IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.756 | 0 |
-| 43055243 | Volume of Prostatic fluid | LOINC | TRUE | mL | 0.755 | 0 |
-| 40759141 | Platelet aggregation thrombin induced ATP secretion in Blood --5 U/mL | LOINC | TRUE |  | 0.753 | 0 |
-| 40769146 | Heparin unfractionated [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.750 | 168,540 |
-| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.749 | 919,580 |
-| 3013094 | Hepatic function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.749 | 275,740 |
-| 42868445 | Human upstream binding factor IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.746 | 0 |
-| 36031500 | TIF1-gamma Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.745 | 2,710 |
-| 3050758 | Platelet aggregation arachidonate induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.744 | 32,370 |
-| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.744 | 0 |
-| 3037738 | Interferon beta Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.743 | 0 |
-| 40759134 | Platelet aggregation arachidonate induced ATP secretion in Blood --500 umol/L | LOINC | TRUE |  | 0.741 | 0 |
-| 4274014 | Platelet aggregation with drug test | SNOMED | TRUE |  | 0.738 | 0 |
-| 40770392 | Thromboelastography panel - Blood | LOINC | TRUE |  | 0.735 | 82,760 |
-| 40759132 | Platelet aggregation ADP induced ATP secretion in Blood --10 umol/L | LOINC | TRUE |  | 0.734 | 0 |
-| 1617567 | Carnitine free and total and acylcarnitine panel - Serum or Plasma | LOINC | TRUE |  | 0.732 | 0 |
-| 3047123 | Acylcarnitine panel - Serum or Plasma | LOINC | TRUE |  | 0.732 | 104,100 |
-| 3015149 | Testosterone [Mass/volume] in Semen | LOINC | TRUE | ng/L | 0.732 | 0 |
-| 40759126 | Platelet aggregation ADP induced in Blood --5 umol/L | LOINC | TRUE |  | 0.728 | 0 |
-| 21491344 | Platelet aggregation ristocetin induced [Units/volume] in Blood --Low dose | LOINC | TRUE | 10*3.[arb'U]/L | 0.728 | 0 |
-| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.727 | 192,170 |
-| 46235199 | Phosphatidylethanol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.727 | 1,050 |
-| 3040026 | Transferrin.carbohydrate deficient panel - Serum or Plasma | LOINC | TRUE |  | 0.716 | 0 |
-| 37170975 | Carbohydrate deficient transferrin arbitrary concentration in plasma | SNOMED | TRUE |  | 0.713 | 0 |
-| 1001555 | Platelet surface glycoprotein disorders panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.713 | 0 |
-| 4021133 | Phosphoethanolamine measurement | SNOMED | TRUE |  | 0.702 | 0 |
-| 1175924 | Transferrin.carbohydrate deficient and Apolipoprotein C-III panel - Serum or Plasma | LOINC | TRUE |  | 0.696 | 0 |
-| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.693 | 0 |
-| 903650 | Cigarettes pack-years smoked during life | OMOP Extension | TRUE |  | 0.689 | 0 |
-| 4260903 | Plasma phosphoethanolamine measurement | SNOMED | TRUE |  | 0.688 | 0 |
-| 3052708 | Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.685 | 5,860 |
-| 3003031 | Transferrin.carbohydrate deficient.disialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.673 | 10,830 |
-| 37020917 | Transferrin.carbohydrate deficient.disialo/Transferrin.total standardized per IFCC-RMP for CDT in Serum or Plasma | LOINC | TRUE | % | 0.666 | 0 |
-| 3034154 | Transferrin.carbohydrate deficient.trisialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.665 | 0 |
-| 4039199 | Measurement of phosphatidylethanolamine antibody | SNOMED | TRUE |  | 0.663 | 0 |
-| 3038215 | Transferrin.carbohydrate deficient.tetrasialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.658 | 0 |
-| 44816559 | Phosphatidylethanol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.654 | 15,780 |
-| 21493275 | Clotting time of Capillary blood by Sukharev method | LOINC | TRUE | min | 0.651 | 0 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.650 | 164,060 |
-| 3001919 | Transferrin.carbohydrate deficient.monosialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.645 | 0 |
-| 4120298 | Capillary blood glucose measurement | SNOMED | TRUE |  | 0.640 | 2,073,500 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.629 | 682,320 |
-| 3041830 | Prothrombin time (PT) PIVKA sensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.626 | 0 |
-| 3017142 | Phosphoethanolamine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.626 | 0 |
-| 3011944 | Phosphoethanolamine [Presence] in Urine | LOINC | TRUE |  | 0.620 | 0 |
-| 4306239 | International normalized ratio | SNOMED | TRUE |  | 0.617 | 3,956,220 |
-| 4216311 | Phospholipid antibody screening test | SNOMED | TRUE |  | 0.616 | 0 |
-| 645943 | Phosphatidylethanolamine Ab [Measurement] in Serum | LOINC | FALSE |  | 0.610 | 0 |
-| 4261078 | Calculation of international normalized ratio | SNOMED | TRUE |  | 0.596 | 92,593,680 |
-| 4306576 | International normalized ratio within reference range | SNOMED | TRUE |  | 0.590 | 34,900 |
-| 21491379 | Acenocoumarol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.588 | 0 |
-| 3034698 | Nitrate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.581 | 0 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.571 | 7,019,740 |
-| 36305032 | Tobacco use panel | LOINC | TRUE |  | 0.533 | 0 |
-| 4203316 | Nicotine measurement | SNOMED | TRUE |  | 0.532 | 295,320 |
-| 40765234 | PhenX - tobacco - 30D quantity and frequency - adult protocol 030802 | LOINC | TRUE |  | 0.529 | 0 |
-| 40484023 | Number of alcohol units consumed on heaviest drinking day | SNOMED | TRUE |  | 0.527 | 0 |
-| 649379 | Nicotine [Measurement] in Urine | LOINC | FALSE |  | 0.514 | 0 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
+| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 535,060 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
+| 3019900 | Cholesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 3,139,390 |
+| 3018954 | Choriogonadotropin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 18,414,760 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
+| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
+| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
+| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 993,040 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
+| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.955 | 0 |
+| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
+| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.948 | 613,875,770 |
+| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
+| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
+| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 40758961 | Cholesterol esters [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.922 | 0 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 3027114 | Cholesterol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.917 | 125,403,880 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
+| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
+| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
+| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.911 | 71,900 |
+| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.911 | 622,780 |
+| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
+| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.910 | 15,729,290 |
+| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
+| 3001308 | Cholesterol in LDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.908 | 3,110,520 |
+| 21492990 | Choriogonadotropin [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.907 | 1,240 |
+| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
+| 3023602 | Cholesterol in HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.905 | 3,073,020 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
+| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
+| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.904 | 174,950 |
+| 3004077 | Glucose [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.904 | 14,238,870 |
+| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
+| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.903 | 30,130 |
+| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.903 | 1,890 |
+| 44787075 | Cholestanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.902 | 0 |
+| 3042469 | Glucose [Moles/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | mmol/L | 0.902 | 0 |
+| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
+| 42870592 | CBC W Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.901 | 15,180,960 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.901 | 3,902,940 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
+| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.899 | 83,690 |
+| 3009417 | Choriogonadotropin.beta subunit [Presence] in Urine | LOINC | TRUE |  | 0.898 | 1,099,750 |
+| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
+| 40757504 | Cholesterol.non-esterified [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.898 | 0 |
+| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
+| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.896 | 1,355,120 |
+| 42870366 | Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.896 | 26,150 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 3022487 | Cholesterol in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.894 | 28,650 |
+| 44817191 | Cholesterol sulfate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.893 | 0 |
+| 648034 | Choriogonadotropin [Measurement] in Urine | LOINC | FALSE |  | 0.891 | 0 |
+| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 0.890 | 33,370 |
+| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.890 | 4,300 |
+| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.889 | 10,082,680 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
+| 3048522 | Glucose [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | mmol/L | 0.889 | 0 |
+| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.889 | 0 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.888 | 0 |
+| 3015548 | Cholesterol [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.888 | 17,040 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.886 | 4,280 |
+| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.886 | 4,275,810 |
+| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
+| 46236950 | Fasting glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.885 | 0 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
+| 3019474 | Glucose [Mass/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mg/L | 0.885 | 0 |
+| 37021210 | Fibrin D-dimer [Mass/volume] in Blood by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.885 | 0 |
+| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
+| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
+| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
+| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.881 | 2,670 |
+| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
+| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.878 | 0 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
+| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.875 | 13,290 |
+| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
+| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.874 | 21,201,480 |
+| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
+| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.873 | 98,080 |
+| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.873 | 14,910 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
+| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.870 | 0 |
+| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.868 | 237,200 |
+| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
+| 3015760 | Choriogonadotropin [Presence] in Body fluid | LOINC | TRUE |  | 0.864 | 5,250 |
+| 3003191 | Choriogonadotropin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.863 | 3,894,180 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 3023511 | Choriogonadotropin [Units/volume] in Urine | LOINC | TRUE | [iU]/L | 0.859 | 54,630 |
+| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.858 | 0 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
+| 1989578 | Choriogonadotropin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.858 | 0 |
+| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
+| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.857 | 3,715,640 |
+| 3011288 | Drugs identified in Urine by Screen method Nominal | LOINC | TRUE |  | 0.854 | 817,190 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
+| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
+| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.853 | 295,160 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
+| 3048530 | Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.852 | 228,960 |
+| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
+| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
+| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.850 | 0 |
+| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.850 | 0 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
+| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
+| 1469937 | Drugs tested for in Urine by Screen method | LOINC | TRUE |  | 0.849 | 0 |
+| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.849 | 0 |
+| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
+| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 73,560,830 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
+| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
+| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.847 | 39,235,080 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.844 | 0 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
+| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
+| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 3023596 | Amphetamines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.839 | 8,191,070 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.838 | 0 |
+| 3018060 | Cocaine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.837 | 5,203,540 |
+| 3015208 | Opiates [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.837 | 25,430,930 |
+| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.837 | 94,940 |
+| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
+| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.835 | 827,210 |
+| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.835 | 0 |
+| 647347 | Glucose [Measurement] in Capillary blood | LOINC | FALSE |  | 0.835 | 0 |
+| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
+| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.833 | 0 |
+| 3011402 | Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.832 | 246,110 |
+| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.832 | 22,960 |
+| 3002949 | Streptococcus pyogenes Ag [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.829 | 0 |
+| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.828 | 3,361,380 |
+| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.824 | 0 |
+| 3038101 | Streptococcus agalactiae Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.823 | 1,560 |
+| 4232336 | Drug of abuse screen | SNOMED | TRUE |  | 0.822 | 0 |
+| 40761511 | CBC panel - Blood by Automated count | LOINC | TRUE |  | 0.821 | 5,911,060 |
+| 3051714 | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.821 | 1,760,430 |
+| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 647499 | Fibrin D-dimer [Mass/volume] in Serum, Plasma or Blood by Immunoassay.FEU | LOINC | FALSE |  | 0.817 | 0 |
+| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.815 | 0 |
+| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.813 | 211,150 |
+| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.811 | 1,410 |
+| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.809 | 29,280 |
+| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.808 | 0 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
+| 3052716 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.807 | 3,550 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 0.805 | 125,271,600 |
+| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.804 | 3,715,660 |
+| 37172928 | D-dimer mass concentration in plasma | SNOMED | TRUE |  | 0.803 | 0 |
+| 37209010 | D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood | SNOMED | TRUE |  | 0.803 | 0 |
+| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
+| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.797 | 754,820 |
+| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.796 | 0 |
+| 42869631 | Hemoglobin A/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.794 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
+| 36660656 | CBC W Differential panel - Stem cell product | LOINC | TRUE |  | 0.788 | 0 |
+| 3034639 | Hemoglobin A1c [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.787 | 212,050 |
+| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
+| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.785 | 0 |
+| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 42869632 | Hemoglobin A/Hemoglobin.total [Pure mass fraction] in Blood by HPLC | LOINC | TRUE |  | 0.779 | 0 |
+| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
+| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.770 | 15,200 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
+| 42869627 | Hemoglobin A2/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.767 | 0 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
+| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.741 | 684,850 |
+| 36660157 | Sarcoma targeted gene fusion transcript analysis in Tissue by Sequencing | LOINC | TRUE |  | 0.735 | 0 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.732 | 0 |
+| 3965170 | Lung cancer targeted gene fusion transcript analysis in Tissue by Sequencing | LOINC | TRUE |  | 0.728 | 0 |
+| 745476 | Oncology (solid organ neoplasia), targeted genomic sequence analysis panel of 361 genes, interrogation for gene fusions, translocations, or other rearrangements, using DNA from formalin-fixed paraffin-embedded (FFPE) tumor tissue, report of clinically... | CPT4 | TRUE |  | 0.723 | 0 |
+| 647789 | Hematologic malignancy gene fusion panel - Specimen by Molecular genetics method | LOINC | FALSE |  | 0.721 | 0 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
+| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
+| 3966100 | ESR1 gene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.706 | 0 |
+| 3965879 | Gastrointestinal stromal tumor multigene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.703 | 0 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
+| 1733812 | Oncology (hematolymphoid neoplasms), DNA, targeted genomic sequence of 417 genes, interrogation for gene fusions, translocations, rearrangements, utilizing formalin-fixed paraffin-embedded (FFPE) tumor tissue, results report clinically significant vari... | CPT4 | FALSE |  | 0.690 | 0 |
+| 745519 | Oncology (solid tumor), cell-free circulating DNA, targeted genomic sequence analysis panel of 84 genes, interrogation for sequence variants, aneuploidy-corrected gene copy number amplifications and losses, gene rearrangements, and microsatellite insta... | CPT4 | TRUE |  | 0.688 | 0 |
+| 745570 | Oncology (solid tumor), next-generation targeted sequencing analysis, formalin-fixed paraffin-embedded (FFPE) tumor tissue, DNA analysis of 600 genes, interrogation for single-nucleotide variants, insertions/deletions, gene rearrangements, and copy num... | CPT4 | FALSE |  | 0.686 | 0 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
+| 1552116 | Oncology (solid organ), targeted genomic sequence analysis, formalin-fixed paraffin-embedded (FFPE) tumor tissue, DNA analysis, 84 or more genes, interrogation for sequence variants, gene copy number amplifications, gene rearrangements, microsatellite... | CPT4 | TRUE |  | 0.680 | 0 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
+| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.645 | 0 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
+| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
+| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2311 | -tif1y |  |  | 874 | 765 | 100% | name | 100 |  |  | A[14] | NEG 98% |  |  |  |  | Transcription intermediary factor 1 gamma Ab [Presence] in Serum |
-| 2312 | -tilav. | ml | ml | 1937 | 1317 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2.2, 2.5, 3, 3.5, 4, 4.8] | AM[1.5,] MM[1.5,] | N[998];A[104];L[180] |  |  |  |  |  | Volume of Semen |
-| 2313 | b-diflave |  |  | 1310 | 141 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Differential panel - Blood |
-| 2314 | b-ti | ug/l | ug/l | 605 | 312 | 39% | name+unit+values | 0 | [2.2, 2.3, 2.5, 2.7, 2.9, 3.2, 3.6, 4.2, 6] |  | A[432] |  | B -Titaani |  | Blood |  | Titanium [Mass/volume] in Blood |
-| 2315 | b-ti |  |  | 959 | 447 | 61% | name | 97.91 |  |  | N[151];A[11] | BELOW 97% | B -Titaani |  | Blood |  | Titanium [Mass/volume] in Blood |
-| 2316 | b-trfupfa |  |  | 855 | 640 | 100% | name | 100 |  |  | N[181] |  |  |  | Blood |  | Platelet function panel - Blood |
-| 2317 | b-trimatp |  |  | 1179 | 1165 | 100% | name | 100 |  |  | N[1037];A[10] |  |  |  | Blood |  | Platelet aggregation and ATP release panel - Blood |
-| 2318 | b-trveadp | pru | pru | 767 | 577 | 97% | name+unit+values | 0 | [20, 50, 75, 98, 121, 142, 166, 188, 216] |  | N[319];A[39];H[13] |  |  |  | Blood |  | Platelet ADP reactivity [Units] in Blood by Aggregation |
-| 2319 | b-tt-inrv |  |  | 3466 | 162 | 100% | name+values | 0.35 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 3.3] | AF[2,3] AM[2,3] | A[914] |  |  |  | Blood |  | INR in Blood |
-| 2320 | cb-tt-inrp |  |  | 7496 | 219 | 100% | name+values | 0.15 | [1.8, 2, 2.2, 2.4, 2.5, 2.7, 2.8, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  | INR in Capillary blood |
-| 2321 | cu-tilav | ml | ml | 2549 | 1068 | 71% | name+unit+values | 0.04 | [340, 440, 550, 630, 710, 800, 950, 1100, 1350] |  | N[14] |  |  |  | Collected urine |  | Volume of Timed urine |
-| 2322 | cu-tilav |  |  | 1023 | 703 | 29% | name+values | 22.58 | [320, 430, 500, 580, 665, 760, 870, 990, 1260] |  |  |  |  |  | Collected urine |  | Volume of Timed urine |
-| 2323 | du-tilav | ml | ml | 3559 | 1921 | 89% | name+unit+values | 0.93 | [800, 1150, 1400, 1650, 1900, 2150, 2400, 2700, 3150] |  |  |  |  |  | 24-hour urine |  | Volume of 24 hour Urine |
-| 2324 | du-tilavu | ml | ml | 611 | 317 | 96% | name+unit+values | 0 | [1200, 1500, 1770, 2000, 2200, 2400, 2550, 2860, 3200] |  |  |  |  |  | 24-hour urine |  | Volume of 24 hour Urine |
-| 2325 | fp-lipaas | u/l | u/l | 2257 | 508 | 96% | name+unit+values | 0 | [20, 26, 31, 34, 37, 41, 46, 54, 71] | AF[,50] AM[,50] MM[,50] | N[697];A[420];H[48] |  |  | Lipaasi | Fasting plasma |  | Lipase [Enzymatic activity/volume] in Serum or Plasma --fasting |
-| 2326 | fp-tffesat | % | % | 1121 | 322 | 98% | name+unit+values | 0 | [11, 15, 20, 24, 27, 30, 33, 38, 45] |  |  |  |  |  | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 2327 | fp-trfe-sa | % | % | 1262 | 658 | 84% | name+unit+values | 0 | [11, 14, 17, 20, 22, 25, 28, 32, 38] | AF[17,50] AM[17,50] | A[396] |  |  |  | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 2328 | fs-lipaas | u/l | u/l | 2067 | 381 | 99% | name+unit+values | 0 | [17, 22, 26, 30, 35, 41, 48, 61, 95] | AF[13,60] AM[13,60] | N[386];A[402];H[56] |  | fS-Lipaasi |  | Fasting serum |  | Lipase [Enzymatic activity/volume] in Serum or Plasma --fasting |
-| 2329 | fs-lipalat |  |  | 2055 | 1547 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Lipids and alanine aminotransferase panel - Serum or Plasma --fasting |
-| 2330 | fs-ttpaka |  |  | 5425 | 4680 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 2331 | p-tffesat | % | % | 2969 | 1611 | 94% | name+unit+values | 0 | [9, 13, 16, 19, 22, 25, 29, 33, 40] | AF[12,61] AM[14,59] | A[216];L[395];H[41] |  |  |  | Plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 2332 | p-tt-inrqc | inr | inr | 767 | 157 | 71% | name+unit+values | 0 | [1.9, 2, 2.2, 2.4, 2.5, 2.6, 2.8, 3.1, 3.5] | AF[0.9,1.2] AM[0.9,1.2] | A[759] |  |  |  | Plasma |  | INR in Platelet poor plasma |
-| 2333 | p-tt-spr | % | % | 512 | 464 | 84% | name+unit+values | 0.2 | [72, 81, 86, 90, 95, 100, 107, 112, 124] | AF[75,123] AM[75,123] | A[115] |  |  |  | Plasma |  | Prothrombin time [Relative activity] in Platelet poor plasma |
-| 2334 | s-cu | umol/l | umol/l | 1718 | 1300 | 92% | name+unit+values | 0 | [11.5, 13, 13.9, 14.9, 15.8, 16.76, 17.9, 19.4, 22] | AF[10.7,26.6] AM[11,24] | N[581];A[173];L[66];H[30] |  | S -Kupari |  | Serum |  | Copper [Moles/volume] in Serum or Plasma |
-| 2335 | s-ifx | mg/l | mg/l | 1299 | 395 | 93% | name+unit+values | 0 | [2.1, 3.7, 4.8, 5.7, 6.7, 7.9, 9.5, 12, 16] |  | N[45] |  |  |  | Serum |  | Infliximab [Mass/volume] in Serum or Plasma |
-| 2336 | s-ifx-ab |  |  | 1032 | 358 | 96% | name | 100 |  |  | N[38];A[6] | ABOVE <1%, BELOW 27% |  |  | Serum | Antibodies | Infliximab Ab [Units/volume] in Serum or Plasma |
-| 2337 | s-kipa |  |  | 39615 | 24193 | 100% | name | 100 |  |  | N[600] |  |  |  | Serum |  | Free T4 and TSH panel - Serum or Plasma |
-| 2338 | s-lipalat |  |  | 4025 | 2974 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Lipids and alanine aminotransferase panel - Serum or Plasma |
-| 2339 | s-tif1g-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | Transcription intermediary factor 1 gamma Ab [Presence] in Serum |
-| 2340 | s-timospe | u/ml | u/ml | 739 | 706 | 73% | name+unit+values | 6.36 | [0.02, 0.1, 0.27, 0.6, 1.32, 2.72, 5.11, 9.11, 21.8] |  | A[349] |  |  |  | Serum |  | Timothy grass IgE Ab [Units/volume] in Serum |
-| 2341 | s-tryptaasi | ug/l | ug/l | 534 | 421 | 100% | name+unit+values | 0 | [3, 3.8, 4.5, 5.2, 6, 6.8, 8.3, 12.5, 21.2] | AF[,11] AM[,11] | N[330];A[79];H[24] |  |  |  | Serum |  | Tryptase [Mass/volume] in Serum or Plasma |
-| 2342 | s-tsh,s-t4v |  |  | 1243 | 1008 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Free T4 and TSH panel - Serum or Plasma |
-| 2343 | s-tsh-abr | mu/l | mu/l | 2402 | 947 | 88% | name+unit+values | 0 | [0.52, 0.75, 0.97, 1.22, 1.5, 1.83, 2.29, 3.13, 4.95] |  | N[115] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
-| 2344 | s-tsh-peg | mu/l | mu/l | 565 | 315 | 50% | name+unit+values | 0 | [0.88, 1.65, 2.24, 2.8, 3.28, 3.72, 4.48, 5.38, 7.58] |  |  |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma --post PEG precipitation |
-| 2345 | s-tsh-peg |  |  | 568 | 216 | 50% | name+values | 68.13 | [1.21, 1.69, 2.12, 2.56, 3.14, 3.52, 4.16, 5.4, 8.7] |  |  |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma --post PEG precipitation |
-| 2346 | s-tshrefl | mu/l | mu/l | 1735 | 921 | 19% | name+unit+values | 0 | [0.47, 0.81, 1.1, 1.3, 1.5, 1.7, 2, 2.6, 3.5] | AF[0.5,3.6] AM[0.5,3.6] | N[288];A[297] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
-| 2347 | s-tshrefl |  |  | 7194 | 5470 | 81% | name | 100 |  | AF[0.5,3.6] | N[5340];A[18] | BELOW <1% |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
-| 2348 | s-tshreflpt |  |  | 1404 | 1278 | 100% | name | 100 |  |  | N[1404] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
-| 2349 | tffesat | % | % | 3996 | 2697 | 87% | name+unit+values | 0 | [7.7, 10.9, 14, 17, 19.8, 22.9, 26.3, 30.6, 37.1] |  |  |  |  |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 2350 | tffesat |  |  | 575 | 442 | 13% | name | 100 |  |  |  |  |  |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 2351 | tif1y |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 90% |  |  |  |  | Transcription intermediary factor 1 gamma Ab [Presence] in Serum |
-| 2352 | timotei |  |  | 541 | 521 | 67% | name+values | 61.74 | [0.46, 0.72, 1.1, 1.8, 3.2, 5.3, 8, 15, 30] | AF[,0.35] AM[,0.35] | N[12];A[204] | ABOVE 2%, BELOW 60% |  |  |  |  | Timothy grass IgE Ab [Units/volume] in Serum |
-| 2353 | transf-sat | % | % | 1644 | 689 | 99% | name+unit+values | 0 | [9, 12, 15, 18, 21, 23, 26, 31, 37] | AF[15,50] AM[15,50] | A[504] |  |  |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 2354 | trimethop |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trimethoprim [Susceptibility] |
-| 2355 | trimetopri |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  | Trimethoprim [Susceptibility] |
-| 2356 | trpaab. |  |  | 527 | 524 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Treponema pallidum Ab [Presence] in Serum |
-| 2357 | tth-scrcdt |  |  | 6584 | 5855 | 100% | name | 100 |  |  |  |  |  |  |  |  | Health screening and carbohydrate deficient transferrin panel |
-| 2358 | tth-screen |  |  | 64145 | 47720 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2359 | tth-screenlaajapethnextgen |  |  | 598 | 549 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2360 | tth-screennextgen |  |  | 19213 | 17571 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2361 | tth-screenpethnextgen |  |  | 3291 | 3101 | 100% | name | 100 |  |  |  |  |  |  |  |  | Health screening and phosphatidylethanol panel |
-| 2362 | tth-scrlaa |  |  | 2683 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2363 | tth-scrpet |  |  | 748 | 737 | 100% | name | 100 |  |  |  |  |  |  |  |  | Health screening and phosphatidylethanol panel |
-| 2364 | tth-scrsup |  |  | 3842 | 3599 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2365 | tupakka | u/24h | u/24h | 599 | 593 | 85% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 10] |  |  |  |  |  |  |  | Cigarettes smoked per day |
+| 2265 | oma,pvk+t |  |  | 218 | 150 | 55% | name | 83.49 |  |  |  |  |  |  |  |  | CBC panel - Blood |
+| 2266 | oma,pvk+tv |  |  | 137 | 111 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC W Differential panel - Blood |
+| 2267 | oma-b-fid |  |  | 116 | 110 | 89% | name+values | 6.03 | [0.15, 0.2, 0.23, 0.29, 0.34, 0.4, 0.52, 0.79, 1.6] |  |  |  |  |  |  |  | Fibrin D-dimer [Mass/volume] in Blood |
+| 2268 | oma-b-fidd | mg/l | mg/l | 397 | 353 | 92% | name+unit+values | 0 | [0.16, 0.19, 0.26, 0.3, 0.39, 0.46, 0.64, 0.99, 1.89] |  |  |  |  |  |  |  | Fibrin D-dimer [Mass/volume] in Blood |
+| 2269 | oma-b-hb | g/l | g/l | 614 | 435 | 68% | name+unit+values | 0 | [91, 102, 112, 117, 123, 128, 133, 139, 147] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2270 | oma-b-hb |  |  | 285 | 190 | 32% | name+values | 5.96 | [96, 111, 118, 122, 124, 128, 134, 139, 148] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2271 | oma-b-pvk+ |  |  | 419 | 275 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC panel - Blood |
+| 2272 | oma-cp-glu |  |  | 171 | 137 | 96% | name+values | 1.17 | [5, 5.4, 5.9, 6.2, 6.5, 6.9, 7.8, 9.2, 13.1] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Capillary blood |
+| 2273 | oma-crp-pi |  |  | 2049 | 1055 | 100% | name+values | 37.77 | [8, 11, 14, 18, 26, 34, 47, 70, 104] | AF[0,10] AM[0,10] | N[89];H[67] | ABOVE 1%, BELOW 35% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2274 | oma-crp-pika |  |  | 1928 | 1025 | 99% | name+values | 31.64 | [8, 10, 14, 19, 26, 37, 49, 66, 95] | AF[0,10] AM[0,10] | N[168];H[190] | ABOVE 1%, BELOW 30% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2275 | oma-ekg |  |  | 833 | 560 | 100% | name | 98.8 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
+| 2276 | oma-fp-glu |  |  | 538 | 228 | 100% | name+values | 0.37 | [5.2, 5.6, 5.8, 6, 6.2, 6.5, 6.9, 7.3, 8.2] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
+| 2277 | oma-fp-gluk |  |  | 1667 | 427 | 100% | name+values | 0.42 | [5.1, 5.4, 5.7, 6, 6.3, 6.6, 7, 7.7, 8.9] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
+| 2278 | oma-ghb-a1 | mmol/mol | mmol/mol | 787 | 373 | 42% | name+unit+values | 0 | [50, 55, 59, 63, 66, 69, 74, 79, 87] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2279 | oma-ghb-a1 |  |  | 1087 | 477 | 58% | name+values | 2.85 | [40, 43, 49, 53, 57, 62, 66, 73, 79] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2280 | oma-ghb-a1c | mmol/mol | mmol/mol | 3249 | 1035 | 71% | name+unit+values | 0 | [46, 51, 55, 58, 62, 65, 69, 75, 82] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2281 | oma-ghb-a1c |  |  | 1331 | 516 | 29% | name+values | 1.35 | [39, 43, 46, 50, 53, 56, 60, 65, 71] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2282 | oma-ghba1c | % | % | 1078 | 465 | 40% | name+unit+values | 0 | [6.3, 6.8, 7.2, 7.5, 7.8, 8.1, 8.5, 9, 9.8] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 2283 | oma-ghba1c | mmol/mol | mmol/mol | 1077 | 413 | 40% | name+unit+values | 0 | [48, 54, 57, 61, 64, 67, 72, 77, 87] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2284 | oma-ghba1c |  |  | 546 | 257 | 20% | name | 83.7 |  |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 2285 | oma-gluk | mmol/l | mmol/l | 18900 | 3038 | 98% | name+unit+values | 0 | [5.4, 6.1, 6.8, 7.5, 8.3, 9.3, 10.5, 12, 14.6] |  |  |  |  | Glukoosi; -Glukoosi |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2286 | oma-gluk |  |  | 292 | 223 | 2% | name | 100 |  |  |  |  |  | Glukoosi; -Glukoosi |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2287 | oma-hb |  |  | 6322 | 2617 | 100% | name+values | 0.27 | [104, 115, 122, 127, 131, 136, 141, 146, 154] | AF[120,160] AM[130,180] MF[120,160] | N[362];L[193] |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  | Hemoglobin [Mass/volume] in Blood |
+| 2288 | oma-hb-a1c |  |  | 306 | 93 | 100% | name+values | 29.74 | [6.9, 7.4, 7.6, 7.9, 8.1, 8.4, 8.8, 9.2, 13.4] |  |  |  |  | Hemoglobiini-A1C, glykoitunut |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 2289 | oma-hba1c | mmol | mmol | 443 | 181 | 11% | name+unit+values | 0 | [40, 44, 47, 50, 53, 58, 63, 67, 74] |  |  |  |  | Hemoglobiini-A1c |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2290 | oma-hba1c | mmol/mol | mmol/mol | 922 | 353 | 23% | name+unit+values | 0 | [43, 47, 50, 53, 56, 60, 63, 68, 76] |  |  |  |  | Hemoglobiini-A1c |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2291 | oma-hba1c |  |  | 2563 | 904 | 65% | name+values | 8.58 | [43, 49, 53, 57, 61, 65, 68, 75, 83] |  |  | ABOVE <1% |  | Hemoglobiini-A1c |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood |
+| 2292 | oma-hcg-o |  |  | 135 | 117 | 100% | name | 80 |  |  |  | NEG 70% |  | Koriongonadotropiini (kval) |  | Qualitative test (also semi-quantitative) | Choriogonadotropin [Presence] in Urine |
+| 2293 | oma-huums-o |  |  | 349 | 13 | 100% | name | 100 |  |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Drugs of abuse [Presence] in Urine by Screen method |
+| 2294 | oma-huumse |  |  | 345 | 19 | 100% | name | 100 |  |  |  |  |  |  |  |  | Drugs of abuse screen panel - Urine |
+| 2295 | oma-i-stat |  |  | 152 | 111 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2296 | oma-inr |  |  | 6426 | 361 | 100% | name+values | 2.75 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.7, 2.9, 3.3] |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 2297 | oma-inr-pi |  |  | 966 | 86 | 100% | name+values | 2.69 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 2298 | oma-inr-pika |  |  | 212 | 53 | 100% | name | 3.77 |  |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 2299 | oma-k |  |  | 157 | 147 | 100% | name+values | 0 | [3.3, 3.6, 3.7, 3.8, 3.9, 4.1, 4.1, 4.3, 4.5] |  |  |  |  | Kalium |  |  | Potassium [Moles/volume] in Serum or Plasma |
+| 2300 | oma-kemseu |  |  | 242 | 171 | 100% | name | 100 |  |  |  | NEG 13% |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 2301 | oma-kemseula |  |  | 108 | 88 | 100% | name | 100 |  |  |  |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 2302 | oma-kol |  |  | 350 | 154 | 100% | name+values | 3.43 | [4.32, 4.68, 4.94, 5.22, 5.53, 5.81, 6.15, 6.54, 6.93] |  |  | BELOW 2% |  | Kolesteroli |  |  | Cholesterol [Moles/volume] in Serum or Plasma |
+| 2303 | oma-na |  |  | 157 | 147 | 100% | name+values | 0 | [132, 135, 138, 139, 140, 141, 142, 142, 143] |  |  |  |  | Natrium |  | Native preparation | Sodium [Moles/volume] in Serum or Plasma |
+| 2304 | oma-p-gluk |  |  | 6012 | 1556 | 100% | name+values | 21.32 | [5.4, 5.9, 6.4, 7.1, 7.7, 8.6, 9.6, 11.1, 13.2] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2305 | oma-p-tnt |  |  | 2260 | 1438 | 100% | name+values | 90.27 | [41, 44, 49, 58, 65, 70, 95, 138, 272] |  |  | ABOVE <1%, BELOW 77% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 2306 | oma-pt-ekg |  |  | 14257 | 5122 | 100% | name+values | 97.36 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  | 12 lead EKG panel |
+| 2307 | oma-straag |  |  | 361 | 341 | 100% | name | 100 |  |  |  | POS 17%, NEG 80% |  | Streptococcus pyogenes (A), antigeeni |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 2308 | oma-strag |  |  | 636 | 532 | 100% | name | 100 |  |  |  | POS 9%, NEG 82% |  | -Streptococcus, antigeeni |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 2309 | oma-strepa |  |  | 379 | 347 | 100% | name | 100 |  |  |  | POS 9%, NEG 87% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 2310 | oma-strept |  |  | 121 | 103 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 2311 | oma-strepta |  |  | 252 | 183 | 100% | name | 100 |  |  |  | POS 17%, NEG 78% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 2312 | oma-tnt |  |  | 584 | 434 | 100% | name+values | 83.22 | [42, 45, 49, 51, 55, 62, 85, 137, 235] |  |  | NEG 9%, BELOW 72% |  | Troponiini T |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 2313 | oma-trop-2 |  |  | 1066 | 670 | 99% | name+values | 87.62 | [0.05, 41, 45, 48, 52, 58, 66, 113, 209] |  |  | NEG 2%, BELOW 79% |  |  |  |  | Troponin [Mass/volume] in Serum or Plasma |
+| 2314 | oma-tropon |  |  | 131 | 110 | 100% | name | 100 |  |  |  | BELOW 93% |  |  |  |  | Troponin [Mass/volume] in Serum or Plasma |
+| 2315 | oma-u-kems |  |  | 761 | 529 | 100% | name | 100 |  |  |  |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 2316 | oma-u-kemseul |  |  | 234 | 194 | 100% | name | 100 |  |  |  |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 2317 | oma-u-tutk |  |  | 2419 | 1415 | 100% | name | 100 |  |  |  | POS 3%, NEG 18% |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 2318 | oma-u-tutk,u-alb |  |  | 1592 | 865 | 100% | name+values | 78.14 | [0, 0, 1, 1, 1, 1, 2, 2, 3] |  |  | POS 28%, NEG 6% |  |  |  |  | Albumin [Presence] in Urine by Test strip |
+| 2319 | oma-u-tutk,u-alb-o |  |  | 962 | 640 | 100% | name+values | 32.74 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  | POS 15%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) | Albumin [Presence] in Urine by Test strip |
+| 2320 | oma-u-tutk,u-eryt |  |  | 1589 | 866 | 100% | name+values | 67.59 | [0, 1, 1, 2, 2, 3, 3, 3, 4] |  |  | POS 40%, NEG 5% |  |  |  |  | Erythrocytes [Presence] in Urine by Test strip |
+| 2321 | oma-u-tutk,u-eryt-o |  |  | 958 | 639 | 100% | name+values | 31.11 | [0, 0, 0, 0, 0, 1, 2, 3, 3] |  |  | POS 20%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) | Erythrocytes [Presence] in Urine by Test strip |
+| 2322 | oma-u-tutk,u-gluk |  |  | 1602 | 866 | 100% | name+values | 86.52 | [0, 0, 0, 0, 0, 0, 1, 2, 4] |  |  | POS 4%, NEG 9% |  |  |  |  | Glucose [Presence] in Urine by Test strip |
+| 2323 | oma-u-tutk,u-gluk-o |  |  | 961 | 640 | 100% | name+values | 24.77 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | POS 2%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine by Test strip |
+| 2324 | oma-u-tutk,u-keto-o |  |  | 962 | 641 | 100% | name+values | 25.68 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  | POS 5%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine by Test strip |
+| 2325 | oma-u-tutk,u-leuk |  |  | 1604 | 869 | 100% | name+values | 68.64 | [0, 1, 1, 2, 2, 3, 3, 3, 3] |  |  | POS 38%, NEG 5% |  |  |  |  | Leukocytes [Presence] in Urine by Test strip |
+| 2326 | oma-u-tutk,u-leuk-o |  |  | 970 | 643 | 100% | name+values | 28.66 | [0, 0, 0, 0, 0, 1, 2, 3, 3] |  |  | POS 19%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) | Leukocytes [Presence] in Urine by Test strip |
+| 2327 | oma-u-tutk,u-nitr |  |  | 1599 | 867 | 100% | name+values | 89.12 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  | POS 12%, NEG 10% |  |  |  |  | Nitrite [Presence] in Urine by Test strip |
+| 2328 | oma-u-tutk,u-nitr-o |  |  | 968 | 642 | 100% | name+values | 30.68 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | POS 7%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine by Test strip |
+| 2329 | oma-u-tutk,u-ph |  |  | 2541 | 1480 | 100% | name+values | 2.44 | [5, 5, 5, 5, 6, 6, 6, 7, 7] |  |  |  |  |  |  |  | pH of Urine by Test strip |
+| 2330 | p-omagluk | mmol/l | mmol/l | 1464 | 1043 | 11% | name+unit+values | 0 | [5.5, 6, 6.4, 6.8, 7.3, 7.8, 8.5, 9.5, 12] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2331 | p-omagluk |  |  | 11398 | 4352 | 89% | name | 100 |  |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2332 | pt-omaekg |  |  | 522 | 375 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
+| 2333 | ts-tmrfuus |  |  | 150 | 143 | 100% | name | 100 |  |  | N[120] |  |  |  | Tissue |  | Tumor gene fusion panel - Tissue |
 

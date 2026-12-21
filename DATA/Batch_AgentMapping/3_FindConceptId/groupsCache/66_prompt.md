@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,400 +142,155 @@ Here is group 66.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 36304745 | Adenovirus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 3,220 |
-| 37020445 | Astrovirus RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 10,360 |
-| 647461 | Rotavirus RNA [Presence] in Stool by NAA with probe detection | LOINC | FALSE |  | 1.000 | 0 |
-| 3036500 | Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 57,840 |
-| 3029077 | Cyclospora cayetanensis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 78,300 |
-| 40763598 | Giardia lamblia DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 87,490 |
-| 37020300 | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3037875 | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 49,960 |
-| 3012477 | Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 171,820 |
-| 1092359 | Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 1469649 | Campylobacter sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3966351 | Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 40763599 | Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 87,490 |
-| 36305771 | Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 3,220 |
-| 1616599 | Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 37020937 | Giardia lamblia DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 40764127 | Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 10,140 |
-| 3053301 | Helicobacter pylori DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 6,860 |
-| 40765161 | Human bocavirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 59,790 |
-| 3041642 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 714,800 |
-| 40765160 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 720,310 |
-| 3040359 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 720,260 |
-| 3038546 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 714,730 |
-| 3014162 | Mycobacterium tuberculosis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 32,500 |
-| 42868425 | Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 320,080 |
-| 3002482 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 170,740 |
-| 3009595 | Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 53,860 |
-| 3044254 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 666,060 |
-| 3040684 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 721,700 |
-| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 4,132,310 |
-| 1988894 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3048882 | Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 313,510 |
-| 1175573 | Streptococcus agalactiae DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3032699 | Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 3,640 |
-| 40763543 | Streptococcus pyogenes DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,129,550 |
-| 3039962 | Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 78,520 |
-| 1617673 | Vibrio cholerae DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 1617136 | Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 1617314 | Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 37020007 | Mycoplasma genitalium DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.995 | 2,260 |
-| 3024270 | Haemophilus influenzae A DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.988 | 1,110 |
-| 37020058 | Rotavirus A RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.987 | 0 |
-| 3005156 | Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.984 | 59,790 |
-| 646724 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.983 | 0 |
-| 3029123 | Cryptosporidium parvum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.983 | 1,890 |
-| 648164 | Haemophilus influenzae E DNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.982 | 0 |
-| 649183 | Haemophilus influenzae F DNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.980 | 0 |
-| 645732 | Haemophilus influenzae D DNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.980 | 0 |
-| 645449 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.980 | 0 |
-| 1175392 | Giardia sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.978 | 0 |
-| 42870505 | Ureaplasma sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.978 | 46,570 |
-| 646769 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.977 | 0 |
-| 21493473 | Cryptosporidium sp DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.977 | 69,620 |
-| 1469897 | Bordetella parapertussis DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.977 | 0 |
-| 21493474 | Cyclospora cayetanensis DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.976 | 69,620 |
-| 649026 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.976 | 0 |
-| 3964796 | Streptococcus pyogenes DNA [Presence] in Throat by NAA with non-probe detection | LOINC | TRUE |  | 0.975 | 0 |
-| 1469600 | Bordetella pertussis DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 0 |
-| 3009161 | Rotavirus dsRNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.973 | 75,520 |
-| 21493352 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.973 | 14,420 |
-| 3048086 | Mycobacterium tuberculosis complex DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 38,380 |
-| 647393 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.972 | 0 |
-| 645895 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.972 | 0 |
-| 21493475 | Entamoeba histolytica DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.971 | 69,620 |
-| 3966123 | Rotavirus B RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.971 | 0 |
-| 21493476 | Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.971 | 69,620 |
-| 648689 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.970 | 0 |
-| 3024794 | Haemophilus influenzae B DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 13,600 |
-| 42870368 | Campylobacter sp DNA.diarrheagenic [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.970 | 88,320 |
-| 37020575 | Ureaplasma urealyticum DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.969 | 0 |
-| 21493469 | Vibrio cholerae DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.968 | 69,620 |
-| 37019683 | Rhinovirus+Enterovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
-| 1469765 | Mycoplasma pneumoniae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.967 | 0 |
-| 3966289 | Campylobacter jejuni DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.967 | 0 |
-| 42868424 | Ureaplasma urealyticum+Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
-| 1617228 | Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
-| 37021152 | Respiratory syncytial virus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 1,529,540 |
-| 37020939 | Streptococcus agalactiae DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.964 | 0 |
-| 36305676 | Human coronavirus HKU1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 308,090 |
-| 3000108 | Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 59,780 |
-| 3965728 | Rotavirus C RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
-| 1469830 | Clostridioides difficile toxin A DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
-| 42868423 | Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 11,210 |
-| 1469884 | Haemophilus influenzae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 0 |
-| 36304464 | Human coronavirus OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 343,340 |
-| 1091042 | Respiratory syncytial virus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 0 |
-| 36203323 | Respiratory syncytial virus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 263,600 |
-| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.962 | 0 |
-| 1091709 | Human coronavirus NL63 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 0 |
-| 1092421 | Human coronavirus OC43 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 0 |
-| 42868763 | Blastocystis hominis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 37019690 | Mycoplasma pneumoniae DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 16,980 |
-| 3965358 | Campylobacter coli DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 21493480 | Rotavirus A RNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.959 | 159,770 |
-| 36304237 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 1469781 | Clostridioides difficile toxin B DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 40764129 | Campylobacter jejuni DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 1,550 |
-| 3028048 | Mycobacterium tuberculosis DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 1,200 |
-| 36304601 | Human coronavirus 229E RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 21,030 |
-| 1469864 | Clostridioides difficile toxin A+B DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
-| 37019602 | Bordetella parapertussis DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 1,450 |
-| 1176171 | Respiratory syncytial virus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 37020998 | Streptococcus pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 36304548 | Human coronavirus NL63 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 316,240 |
-| 3965970 | Human coronavirus 229E RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 1470022 | Streptococcus pneumoniae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 648705 | Haemophilus influenzae C DNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.956 | 0 |
-| 37019853 | Mycoplasma pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 89,710 |
-| 1091334 | Ureaplasma urealyticum DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 37021247 | Adenovirus 40+41 DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.955 | 10,430 |
-| 1259863 | Entamoeba hartmanni DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
-| 40764128 | Clostridioides difficile DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 13,720 |
-| 37021179 | Bordetella parapertussis DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
-| 1091344 | Haemophilus parainfluenzae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
-| 3027813 | Mycobacterium tuberculosis DNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.953 | 6,650 |
-| 3964787 | Human coronavirus HKU1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 3027467 | Mycoplasma sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 43,790 |
-| 42869862 | Sapovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 87,490 |
-| 1092379 | Ureaplasma urealyticum DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 37020862 | Bordetella pertussis DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 1,440 |
-| 3034012 | Cyclospora papionis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 40766162 | Bordetella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 6,000 |
-| 3966673 | Human coronavirus OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 36659904 | Streptococcus pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.951 | 0 |
-| 42868766 | Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.951 | 1,340 |
-| 3034972 | Bordetella parapertussis DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.951 | 996,720 |
-| 37020160 | Bordetella pertussis DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.951 | 0 |
-| 36305655 | Human bocavirus DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 19,790 |
-| 42868428 | Astrovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 87,490 |
-| 3966224 | Campylobacter upsaliensis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
-| 3034348 | Cyclospora carcopitheci DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
-| 3965131 | Sapovirus genogroup V RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
-| 37020188 | Mycoplasma genitalium DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
-| 3034322 | Cryptosporidium hominis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 37020278 | Cryptosporidium parvum+hominis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 36660466 | Haemophilus influenzae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 3965617 | Respiratory syncytial virus A RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 1092255 | Campylobacter sp DNA [Identifier] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 40762897 | Mycoplasma sp+Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 3965395 | Human coronavirus NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 37021065 | Mycobacterium tuberculosis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 36306032 | Mycoplasma genitalium DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.947 | 20,340 |
-| 1091933 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 36305656 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
-| 647485 | Pneumocystis jirovecii DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | FALSE |  | 0.946 | 0 |
-| 1091866 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
-| 1091764 | Bordetella parapertussis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.945 | 0 |
-| 36304562 | Pneumocystis jirovecii DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.945 | 0 |
-| 36304330 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 2,720 |
-| 1091048 | Respiratory syncytial virus A RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 3035296 | Cyclospora colobi DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 36659767 | Bordetella pertussis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 1617150 | Escherichia coli O157 DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 1259851 | Entamoeba coli DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 3035109 | Mycobacterium sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 7,670 |
-| 40765591 | Rotavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 88,320 |
-| 36305349 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 2,720 |
-| 1616605 | Rhinovirus+Enterovirus A+B+C RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 37021540 | Ureaplasma parvum DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 37021002 | Bordetella parapertussis DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 36304423 | Rhinovirus+Enterovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.943 | 14,450 |
-| 3047117 | Bordetella pertussis DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.942 | 691,100 |
-| 37020896 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.942 | 180,010 |
-| 36204249 | Human bocavirus DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
-| 36304961 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.941 | 2,720 |
-| 36660329 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.941 | 0 |
-| 1091342 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
-| 36032393 | Pneumocystis jirovecii DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
-| 40764159 | Escherichia coli DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.940 | 231,800 |
-| 36660364 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.940 | 3,100 |
-| 36660491 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.939 | 0 |
-| 40764132 | Vibrio cholerae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.939 | 78,290 |
-| 37021202 | Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.939 | 0 |
-| 37020168 | Bordetella pertussis DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
-| 3025023 | Rhinovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 139,720 |
-| 3029221 | Campylobacter sp DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.937 | 28,400 |
-| 36305584 | Mycoplasma pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.937 | 314,170 |
-| 42869457 | Rotavirus RNA [Identifier] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.937 | 3,530 |
-| 1091444 | Human coronavirus 229E RNA [Presence] in Specimen | LOINC | TRUE |  | 0.937 | 0 |
-| 1469496 | Human bocavirus DNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
-| 1616308 | Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 1259587 | Human bocavirus DNA [Presence] in Upper respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 1092055 | Human bocavirus DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 16,821,960 |
-| 36304050 | Mycoplasma genitalium DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 21493564 | Giardia lamblia 18S rRNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.936 | 28,780 |
-| 1176131 | Pneumocystis jirovecii DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 1091702 | Ureaplasma parvum DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.935 | 0 |
-| 37020039 | Entamoeba histolytica DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.935 | 0 |
-| 1616367 | Campylobacter coli+jejuni+upsaliensis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.935 | 0 |
-| 1761869 | Mycoplasma genitalium rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 21493148 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.934 | 110,260 |
-| 37020792 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.934 | 10,940 |
-| 36303776 | Human bocavirus DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 37020146 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 1091086 | Streptococcus pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 1469822 | Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 36305615 | Human coronavirus NL63 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 3038874 | Streptococcus pneumoniae DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.934 | 17,690 |
-| 3031357 | Vibrio parahaemolyticus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 36659667 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 109,410 |
-| 1470006 | Mycoplasma genitalium DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
-| 36303607 | Human coronavirus 229E RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
-| 37021476 | Mycobacterium tuberculosis DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.932 | 0 |
-| 1260031 | Streptococcus pyogenes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.932 | 0 |
-| 36306023 | Mycoplasma genitalium DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.932 | 5,030 |
-| 3040868 | Escherichia coli O157:H7 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.931 | 87,480 |
-| 3042596 | Human coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.931 | 1,730 |
-| 1616730 | Entamoeba moshkovskii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.931 | 0 |
-| 21493477 | Adenovirus 40+41 DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.930 | 69,620 |
-| 648190 | Mycobacterium tuberculosis DNA [Presence] in Tissue by NAA with probe detection | LOINC | FALSE |  | 0.930 | 0 |
-| 37019817 | Streptococcus agalactiae DNA [Presence] in Vag+Rectum by NAA with probe detection | LOINC | TRUE |  | 0.930 | 8,060 |
-| 37020776 | Human coronavirus 229E+NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 3964934 | Sapovirus genogroups I+II+IV RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 36204411 | Rotavirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 10,360 |
-| 1091533 | Mycoplasma genitalium DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
-| 21493468 | Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.929 | 69,620 |
-| 21493563 | Entamoeba histolytica 18S rRNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.929 | 28,780 |
-| 3051552 | Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.929 | 5,518,630 |
-| 36305386 | Human coronavirus HKU1 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.928 | 0 |
-| 3015081 | Mycobacterium tuberculosis DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.928 | 0 |
-| 36304729 | Human coronavirus OC43 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.928 | 0 |
-| 21493147 | Human coronavirus 229E RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.928 | 388,100 |
-| 21493331 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.928 | 110,260 |
-| 3026478 | Mycobacterium tuberculosis DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
-| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.926 | 134,970 |
-| 40763328 | Rotavirus RNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.925 | 1,370 |
-| 1616645 | Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
-| 1091130 | Pneumocystis murina DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 21493341 | Rhinovirus+Enterovirus RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.924 | 228,640 |
-| 37020957 | Sapovirus genogroups I+II+IV+V RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
-| 37021509 | Streptococcus agalactiae DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.922 | 2,410 |
-| 37019507 | Mycoplasma genitalium DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.922 | 0 |
-| 36304170 | Clostridioides difficile BI-NAP1-027 strain DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.922 | 154,290 |
-| 36659688 | Streptococcus agalactiae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
-| 1092209 | Streptococcus sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 1988536 | Streptococcus agalactiae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 21493330 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.920 | 110,260 |
-| 3023352 | Astrovirus RNA [Presence] in Serum by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 1176156 | Helicobacter pylori DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.919 | 0 |
-| 706175 | SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 10,470 |
-| 3041623 | Adenovirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 722,170 |
-| 36305591 | Cryptosporidium sp DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
-| 706173 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
-| 1989596 | Streptococcus pyogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
-| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 0 |
-| 21493472 | Escherichia coli O157 DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.916 | 39,620 |
-| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.916 | 127,870 |
-| 3031478 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 170,410 |
-| 723472 | SARS-related coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
-| 1175949 | Helicobacter pylori DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
-| 37019747 | Rhinovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
-| 645848 | Vibrio sp DNA [Identifier] in Stool by NAA with probe detection | LOINC | FALSE |  | 0.915 | 0 |
-| 44816714 | Clostridioides difficile toxin B tcdB gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.915 | 303,690 |
-| 3966743 | Escherichia coli enteroinvasive DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
-| 21493362 | Campylobacter coli+jejuni+upsaliensis DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.913 | 69,640 |
-| 37020488 | Streptococcus pneumoniae DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.912 | 2,590 |
-| 1091185 | Human bocavirus 1+2+3+4 DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.911 | 0 |
-| 3033136 | Entamoeba dispar DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 21493555 | Adenovirus 40+41 fiber protein gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 21493481 | Sapovirus genogroups I+II+IV+V RNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.910 | 69,620 |
-| 1091854 | Cyclospora cayetanensis DNA [Presence] in Stool | LOINC | TRUE |  | 0.910 | 0 |
-| 36203756 | Adenovirus DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 1092348 | Streptococcus pneumoniae DNA [Presence] in Bronchoalveolar lavage by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 37021321 | Human bocavirus 1+2+3 DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 1988899 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.909 | 0 |
-| 1091604 | Streptococcus agalactiae DNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.909 | 0 |
-| 3002281 | Mycoplasma agalactiae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.907 | 0 |
-| 36203570 | Streptococcus agalactiae DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.907 | 9,240 |
-| 21493566 | Clostridioides difficile toxin A+B tcdA+tcdB genes [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
-| 21493561 | Vibrio cholerae toxin ctxA gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.905 | 6,000 |
-| 1091403 | Cryptosporidium sp DNA [Presence] in Stool | LOINC | TRUE |  | 0.904 | 0 |
-| 36303825 | Escherichia coli eaeA gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 3008909 | Norovirus RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.902 | 87,530 |
-| 42868767 | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.901 | 80,210 |
-| 46235749 | Adenovirus DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.901 | 33,360 |
-| 36660467 | Streptococcus pyogenes DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 645310 | Adenovirus DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.900 | 0 |
-| 3966418 | Streptococcus pyogenes DNA [Presence] in Wound by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 21493478 | Astrovirus subtypes 1-8 RNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.900 | 69,620 |
-| 42868764 | Entamoeba histolytica+Entamoeba dispar+Entamoeba ecuadoriensis+Entamoeba nuttalli DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
-| 36203754 | Adenovirus DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
-| 3036452 | Chlamydia sp DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
-| 3966671 | Aeromonas sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
-| 1092029 | Giardia lamblia DNA [Presence] in Stool | LOINC | TRUE |  | 0.897 | 0 |
-| 21493558 | Escherichia coli enterotoxigenic eltA+estB genes [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.896 | 22,580 |
-| 1092159 | Adenovirus DNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
-| 1469780 | Streptococcus agalactiae DNA [Presence] in Body fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.894 | 0 |
-| 37019786 | Giardia sp DNA [Presence] in Duodenal fluid by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
-| 21492842 | Escherichia coli enteropathogenic eae gene [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.892 | 72,300 |
-| 1469570 | Streptococcus pyogenes DNA [Presence] in Body fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.892 | 0 |
-| 1988744 | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 36304443 | Parechovirus RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 1092180 | Entamoeba histolytica DNA [Presence] in Stool | LOINC | TRUE |  | 0.889 | 0 |
-| 37020473 | Streptococcus pyogenes DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.888 | 2,340 |
-| 3964996 | Streptococcus dysgalactiae subspecies equisimilis DNA [Presence] in Throat by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 0 |
-| 36303893 | Neisseria gonorrhoeae DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.886 | 3,490 |
-| 1988643 | Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.885 | 0 |
-| 21493353 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.885 | 14,420 |
-| 36305477 | Microsporidia DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
-| 1092273 | Streptococcus salivarius DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
-| 1616616 | Entamoeba bangladeshi DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
-| 42868504 | Streptococcus sp DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.882 | 17,280 |
-| 21493465 | Clostridioides difficile toxin A+B tcdA+tcdB genes [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.880 | 41,580 |
-| 1469941 | Gardnerella vaginalis DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.879 | 0 |
-| 1616546 | Streptococcus agalactiae DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.879 | 0 |
-| 1175348 | Hepatitis A virus RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.879 | 0 |
-| 21492668 | Gastrointestinal pathogens identified in Stool by NAA with probe detection | LOINC | TRUE |  | 0.878 | 0 |
-| 3043572 | Escherichia coli O157:H7 DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.877 | 3,220 |
-| 1092075 | Human bocavirus 1+2+3+4 DNA [Presence] in Bronchoalveolar lavage by NAA with probe detection | LOINC | TRUE |  | 0.875 | 0 |
-| 21492662 | Vibrio cholerae+parahaemolyticus rfbL+trkH+tnaA genes [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.875 | 53,660 |
-| 40766154 | Escherichia coli eaeA gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.875 | 0 |
-| 36203572 | Streptococcus pyogenes DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.872 | 17,260 |
-| 1175359 | Enterovirus RNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.871 | 0 |
-| 3966738 | Aeromonas hydrophila DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
-| 21492665 | Escherichia coli Stx2 toxin stx2 gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.868 | 54,680 |
-| 1259554 | Enterobacter spp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.865 | 0 |
-| 36303809 | Escherichia coli enterotoxigenic heat-labile toxin DNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.860 | 0 |
-| 37020294 | Giardia sp DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.860 | 0 |
-| 36305146 | Escherichia coli enterotoxigenic gene panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.856 | 0 |
-| 1092116 | Bacteria DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.853 | 0 |
-| 3001849 | Virus identified in Stool by Culture | LOINC | TRUE |  | 0.842 | 2,040 |
-| 1091590 | Haemophilus haemolyticus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.832 | 0 |
-| 42870504 | Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.830 | 60,580 |
-| 3028787 | Enterocytozoon bieneusi DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.829 | 0 |
-| 40764165 | Staphylococcus aureus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.829 | 28,060 |
-| 36303493 | Brachyspira pilosicoli DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.826 | 0 |
-| 1091512 | Bacteroides fragilis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.825 | 0 |
-| 21493556 | Rotavirus A VP6 gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.824 | 0 |
-| 36303358 | Gastrointestinal pathogens identified in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.823 | 0 |
+| 46236100 | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,887,370 |
+| 46236101 | Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,887,060 |
+| 36031312 | Human papilloma virus 45 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1259531 | Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1091437 | Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 42868427 | Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 144,770 |
+| 3965727 | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3044254 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.992 | 666,060 |
+| 3005156 | Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.988 | 59,790 |
+| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.987 | 0 |
+| 3000108 | Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.986 | 59,780 |
+| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.983 | 13,580 |
+| 37020466 | Trichomonas vaginalis DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.976 | 0 |
+| 3965617 | Respiratory syncytial virus A RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 1092373 | Respiratory syncytial virus B RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 37021212 | Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 36031556 | Human papilloma virus 35+39+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.973 | 0 |
+| 37021152 | Respiratory syncytial virus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.973 | 1,529,540 |
+| 3966646 | Respiratory syncytial virus B RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
+| 37020818 | Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.972 | 10,630 |
+| 36203323 | Respiratory syncytial virus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 263,600 |
+| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 3,940 |
+| 37019510 | Respiratory syncytial virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 0 |
+| 1091042 | Respiratory syncytial virus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 0 |
+| 1091048 | Respiratory syncytial virus A RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 0 |
+| 36031448 | Human papilloma virus 33+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
+| 36304133 | Respiratory syncytial virus B RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
+| 37019752 | Respiratory syncytial virus B RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 19,790 |
+| 42870370 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.968 | 412,320 |
+| 36303588 | Respiratory syncytial virus A RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
+| 1176171 | Respiratory syncytial virus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
+| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.964 | 1,380 |
+| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 2,160 |
+| 706164 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 0 |
+| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 0 |
+| 648689 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.961 | 0 |
+| 647875 | Respiratory pathogens DNA and RNA panel - Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.960 | 0 |
+| 37021116 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
+| 36031212 | Human papilloma virus 31 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
+| 40764141 | Human papilloma virus 45 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
+| 36032027 | Human papilloma virus 56+59+66 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
+| 40763620 | Respiratory pathogens DNA and RNA 12b panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 3,990 |
+| 42528835 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.955 | 49,900 |
+| 36659876 | Respiratory viral pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
+| 36660039 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
+| 37020753 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
+| 3029826 | Respiratory pathogens DNA and RNA 12a panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 40,080 |
+| 40764133 | Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 332,100 |
+| 40764134 | Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 331,840 |
+| 21491816 | Respiratory pathogens DNA and RNA panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.948 | 1,550 |
+| 706162 | Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection | LOINC | TRUE |  | 0.948 | 15,350 |
+| 40765198 | Trichomonas vaginalis DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.947 | 188,060 |
+| 42868429 | Trichophyton rubrum DNA [Presence] in Nail by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
+| 46234983 | Respiratory syncytial virus B RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.943 | 24,090 |
+| 36204250 | Human papilloma virus 16 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
+| 37020511 | Human papilloma virus 18 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 21493470 | Yersinia enterocolitica DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.939 | 69,620 |
+| 36204252 | Human papilloma virus 18 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.939 | 0 |
+| 37020661 | Human papilloma virus 16 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
+| 37020981 | Trichomonas vaginalis DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.937 | 3,310 |
+| 36032213 | Human papilloma virus 51 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
+| 647635 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.937 | 0 |
+| 44787116 | Middle East respiratory syndrome coronavirus (MERS-CoV) N2 gene RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 36032296 | Human papilloma virus 52 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 37021437 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 46236080 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.935 | 48,200 |
+| 36303657 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
+| 42528601 | Human papilloma virus 16 E6+E7 mRNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.932 | 131,370 |
+| 37021547 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.932 | 0 |
+| 1761788 | Trichomonas vaginalis DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.931 | 0 |
+| 3964938 | Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
+| 36204253 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
+| 44787115 | Middle East respiratory syndrome coronavirus (MERS-CoV) N3 gene RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
+| 37020529 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
+| 40762355 | Human papilloma virus 18 DNA [Presence] in Cervix by Probe with signal amplification | LOINC | TRUE |  | 0.927 | 48,200 |
+| 1175208 | Trichomonas vaginalis DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
+| 3965321 | Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
+| 36305830 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
+| 46235394 | Respiratory pathogens RNA 8 panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
+| 3966223 | Trichophyton eriotrephon DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
+| 42868547 | Human papilloma virus 16 and 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 5,960 |
+| 1091300 | Yersinia enterocolitica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 0 |
+| 3966334 | Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 0 |
+| 3965357 | Trichophyton bullosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
+| 3966568 | Human papilloma virus 18 DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
+| 3964624 | Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
+| 3045342 | Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 1,468,660 |
+| 1469742 | Trichomonas vaginalis DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
+| 46236096 | Human papilloma virus 18 DNA [Presence] in Anorectal by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 3965975 | Dermatophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 3965812 | Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 36204268 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 37020181 | Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.905 | 0 |
+| 21492663 | Yersinia enterocolitica recN gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.904 | 54,340 |
+| 1092427 | Trichomonas vaginalis DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
+| 21494892 | Influenza virus types A and B and subtypes RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.897 | 0 |
+| 37020653 | Trichomonas vaginalis DNA [Presence] in Vaginal fluid by Probe | LOINC | TRUE |  | 0.895 | 0 |
+| 46236739 | Respiratory pathogens DNA and RNA 14 panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.895 | 1,260 |
+| 3966093 | Adenovirus DNA and Human Metapneumovirus and Rhinovirus RNA panel - Respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
+| 36032352 | SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
+| 36304096 | Influenza virus types A and B panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
+| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.889 | 0 |
+| 46235796 | Respiratory pathogens DNA and RNA 4 panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.888 | 0 |
+| 1091454 | Yersinia pseudotuberculosis complex DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.888 | 0 |
+| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
+| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.886 | 0 |
+| 1617384 | Influenza virus types A and B and subtypes RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
+| 3050126 | Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.879 | 87,540 |
+| 1469649 | Campylobacter sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
+| 37020688 | Human metapneumovirus and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
+| 3966671 | Aeromonas sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.863 | 0 |
+| 3966163 | Shigella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.858 | 0 |
+| 1616933 | Salmonella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.856 | 0 |
+| 37019683 | Rhinovirus+Enterovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.854 | 0 |
+| 1616605 | Rhinovirus+Enterovirus A+B+C RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.847 | 0 |
+| 37021231 | Human coronavirus 229E+HKU1+NL63+OC43 and Parainfluenza virus 1+2+3+4 RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.845 | 0 |
+| 37020812 | Human metapneumovirus and Respiratory syncytial virus RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.845 | 0 |
+| 37020086 | Enterovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.844 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3057 | -bocavirus,nukleenihappo |  |  | 1143 | 837 | 100% | name | 100 |  |  | N[14] | NEG 99% |  |  |  |  | Human bocavirus DNA [Presence] in Specimen by NAA with probe detection |
-| 3058 | -bopenho |  |  | 13165 | 9384 | 100% | name | 100 |  |  | N[194];A[36] | POS <1%, NEG 80% | -Bordetella pertussis, nukleiinihappo (kval) |  |  |  | Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3059 | -bordetellaparapertussis,nukleiinihappo |  |  | 785 | 596 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3060 | -hepynho |  |  | 2762 | 2537 | 100% | name | 100 |  |  | N[1262];A[114] | POS <1%, NEG 8% | -Helicobacter pylori, nukleiinihappo (kval) |  |  |  | Helicobacter pylori DNA [Presence] in Specimen by NAA with probe detection |
-| 3061 | -koronavirus229e,nukleiinihappo |  |  | 812 | 614 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection |
-| 3062 | -koronavirushku1,nukleiinihappo |  |  | 921 | 737 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection |
-| 3063 | -koronavirusnl63,nukleiinihappo |  |  | 812 | 614 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection |
-| 3064 | -koronavirusoc43,nukleiinihappo |  |  | 812 | 614 | 100% | name | 100 |  |  | A[14] | NEG 98% |  |  |  |  | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection |
-| 3065 | -mycoplasmapneumoniae,nukleiinihappo(kval) |  |  | 519 | 444 | 100% | name | 100 |  |  | N[9];A[12] | POS 2%, NEG 95% |  |  |  |  | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3066 | -mygenho |  |  | 1878 | 1533 | 100% | name | 100 |  |  | N[363];A[59] | POS 6%, NEG 87% | -Mycoplasma genitalium, nukleiinihappo (kval) |  |  |  | Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection |
-| 3067 | -mypnnho |  |  | 16479 | 11451 | 100% | name | 100 |  |  | N[855];A[142] | POS 2%, NEG 89% | -Mycoplasma pneumoniae, nukleiinihappo (kval) |  |  |  | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3068 | -pnjinho |  |  | 4510 | 2719 | 100% | name | 100 |  |  | N[783];A[370] | POS 6%, NEG 22% | -Pneumocystis jirovecii, nukleiinihappo (kval) |  |  |  | Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection |
-| 3069 | -rino/enterovirus,nukleiinihappo |  |  | 919 | 735 | 100% | name | 100 |  |  | A[53] | NEG 94% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 3070 | -stpnnho |  |  | 3971 | 2737 | 100% | name | 100 |  |  | N[25] | POS 4%, NEG 67% |  |  |  |  | Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3071 | -strbnho |  |  | 667 | 598 | 100% | name | 100 |  |  |  | POS 22%, NEG 78% |  |  |  |  | Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection |
-| 3072 | -tbnho |  |  | 14239 | 9290 | 100% | name | 100 |  |  | N[2571];A[58] | POS <1%, NEG 56% | -Mycobacterium tuberculosis, nukleiinihappo (kval) |  |  |  | Mycobacterium tuberculosis DNA [Presence] in Specimen by NAA with probe detection |
-| 3073 | -ururnho |  |  | 602 | 478 | 100% | name | 100 |  |  | N[52];A[32] | POS 11%, NEG 74% | -Ureaplasma urealyticum, nukleiinihappo (kval) |  |  |  | Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection |
-| 3074 | blastocystishominis,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[241];A[63] | POS 11%, NEG 78% |  |  |  |  | Blastocystis hominis DNA [Presence] in Specimen by NAA with probe detection |
-| 3075 | bopenho |  |  | 608 | 495 | 100% | name | 100 |  |  |  |  |  | -Bordetella pertussis, nukleiinihappo (kval) |  |  | Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3076 | bordetellaparapertussis,nukleiinihappo(kval) |  |  | 549 | 462 | 100% | name | 100 |  |  | N[42] | NEG 98% |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3077 | bordetellaparapertussis,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3078 | bordetellaparapertussisnukle |  |  | 652 | 519 | 100% | name | 100 |  |  |  | NEG 74% |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3079 | bordetellaparapertussisnukleiinihappo(kval) |  |  | 617 | 481 | 100% | name | 100 |  |  |  | NEG 35% |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3080 | bordetellapertussis,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection |
-| 3081 | campnho |  |  | 8483 | 5994 | 100% | name | 100 |  |  | N[233];A[104] | POS 4%, NEG 96% |  | Campylobacter, nukleiinihappo (kval) |  |  | Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection |
-| 3082 | covid-19,nukleiinihappo |  |  | 2865 | 2181 | 100% | name | 100 |  |  |  | POS 8%, NEG 81% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 3083 | cryptosporidiumspp.nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[299] | NEG 98% |  |  |  |  | Cryptosporidium sp DNA [Presence] in Specimen by NAA with probe detection |
-| 3084 | cyclosporacayetanensis,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[304] |  |  |  |  |  | Cyclospora cayetanensis DNA [Presence] in Specimen by NAA with probe detection |
-| 3085 | dientamoebafragilis,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[264];A[40] | POS 7%, NEG 85% |  |  |  |  | Dientamoeba fragilis DNA [Presence] in Specimen by NAA with probe detection |
-| 3086 | ehecnho |  |  | 8367 | 5896 | 100% | name | 100 |  |  | N[202];A[36] | POS <1%, NEG 99% |  | Escherichia coli, enterohemorrhaginen, nukleiinihappo (kval) |  |  | Enterohemorrhagic Escherichia coli DNA [Presence] in Specimen by NAA with probe detection |
-| 3087 | entamoebahistolytica,nukleiinihappo |  |  | 508 | 448 | 100% | name | 100 |  |  | N[304] |  |  |  |  |  | Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection |
-| 3088 | etecnho |  |  | 8400 | 5927 | 100% | name | 100 |  |  | N[243];A[15] | POS <1%, NEG 99% |  | Escherichia coli, enterotoksigeeninen, nukleiinihappo (kval) |  |  | Enterotoxigenic Escherichia coli DNA [Presence] in Specimen by NAA with probe detection |
-| 3089 | f-campnho |  |  | 4121 | 3237 | 100% | name | 100 |  |  | N[138];A[63] | POS 3%, NEG 95% | F -Campylobacter, nukleiinihappo (kval) |  | Feces |  | Campylobacter sp DNA [Presence] in Stool by NAA with probe detection |
-| 3090 | f-clostridioidesdifficile,nukleiinihappo(kval) |  |  | 868 | 649 | 100% | name | 100 |  |  | A[121] | POS 3%, NEG 85% |  |  | Feces |  | Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection |
-| 3091 | f-cryptosporidiumspp.,nukleiinihappo(kval) |  |  | 1042 | 742 | 100% | name | 100 |  |  | N[23];A[14] | POS 1%, NEG 97% |  |  | Feces |  | Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection |
-| 3092 | f-cyclosporacayetanensis,nukleiinihappo(kval) |  |  | 1187 | 852 | 100% | name | 100 |  |  | N[45] | NEG 98% |  |  | Feces |  | Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection |
-| 3093 | f-ehecnho |  |  | 4162 | 3255 | 100% | name | 100 |  |  | N[219];A[19] | POS <1%, NEG 98% | F -Escherichia coli, enterohemorrhaginen, nukleiinihappo (kval) |  | Feces |  | Enterohemorrhagic Escherichia coli DNA [Presence] in Stool by NAA with probe detection |
-| 3094 | f-entamoebahistolytica,nukleiinihappo(kval) |  |  | 1027 | 732 | 100% | name | 100 |  |  | N[20] | NEG 99% |  |  | Feces |  | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection |
-| 3095 | f-etecnho |  |  | 4370 | 3399 | 100% | name | 100 |  |  | N[183];A[28] | POS <1%, NEG 97% | F -Escherichia coli, enterotoksigeeninen, nukleiinihappo (kval) |  | Feces |  | Enterotoxigenic Escherichia coli DNA [Presence] in Stool by NAA with probe detection |
-| 3096 | f-giardialamblia,nukleiinihappo(kval) |  |  | 1069 | 765 | 100% | name | 100 |  |  | N[64] | NEG 99% |  |  | Feces |  | Giardia lamblia DNA [Presence] in Stool by NAA with probe detection |
-| 3097 | f-rotavirus,nukleiinihappo |  |  | 859 | 687 | 100% | name | 100 |  |  | N[267] | NEG 99% |  |  | Feces |  | Rotavirus RNA [Presence] in Stool by NAA with probe detection |
-| 3098 | f-vibrioparahaemolyticus,nukleiinihappo(kval) |  |  | 1056 | 751 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Feces |  | Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection |
-| 3099 | f-vibriovulnificus,nukleiinihappo(kval) |  |  | 1056 | 751 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Feces |  | Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection |
-| 3100 | f-vichnho |  |  | 1722 | 1235 | 100% | name | 100 |  |  | N[65] | NEG 99% | F -Vibrio cholerae, nukleiinihappo (kval) |  | Feces |  | Vibrio cholerae DNA [Presence] in Stool by NAA with probe detection |
-| 3101 | f-viruspatogeenit,nukleiinihappo(kval) |  |  | 805 | 592 | 100% | name | 100 |  |  | N[6];A[125] | POS 15%, NEG 3% |  |  | Feces |  | Virus identified in Stool by NAA with probe detection |
-| 3102 | fl-strbnho |  |  | 11655 | 9101 | 100% | name | 100 |  |  | N[5609];A[776] | POS 17%, NEG 80% | Fl-Streptococcus agalactiae (B), nukleiinihappo (kval) |  | Vaginal discharge |  | Streptococcus agalactiae DNA [Presence] in Vaginal fluid by NAA with probe detection |
-| 3103 | giardialamblia,nukleiinihappo |  |  | 507 | 447 | 100% | name | 100 |  |  | N[299] | NEG 99% |  |  |  |  | Giardia lamblia DNA [Presence] in Specimen by NAA with probe detection |
-| 3104 | haemophilusinfluenzae,nukleiinihappo(kval) |  |  | 534 | 467 | 100% | name | 100 |  |  | N[30];A[40] | NEG 90% |  |  |  |  | Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection |
-| 3105 | haemophilusinfluenzaenukleii |  |  | 516 | 416 | 100% | name | 100 |  |  |  | POS 11%, NEG 83% |  |  |  |  | Haemophilus influenzae DNA [Presence] in Specimen by NAA with probe detection |
-| 3106 | li-strbnho |  |  | 923 | 809 | 100% | name | 100 |  |  |  | NEG 98% | Li-Streptococcus agalactiae (B), nukleiinihappo (kval) |  | Cerebrospinal fluid |  | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 3107 | mycoplasmapneumoniae,nukleiinihappo(kval) |  |  | 753 | 636 | 100% | name | 100 |  |  | A[8] | POS <1%, NEG 70% |  |  |  |  | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3108 | mypnnho |  |  | 651 | 538 | 100% | name | 100 |  |  |  | NEG 98% |  | -Mycoplasma pneumoniae, nukleiinihappo (kval) |  |  | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3109 | ps-stranho |  |  | 676 | 593 | 100% | name | 100 |  |  | N[30];A[52] | POS 12%, NEG 83% | Ps-Streptococcus pyogenes (A), nukleiinihappo (kval) |  | Pharyngeal secretion |  | Streptococcus pyogenes DNA [Presence] in Throat by NAA with probe detection |
-| 3110 | ps-strnho |  |  | 1018 | 812 | 100% | name | 100 |  |  | N[136];A[178] | POS <1%, NEG 4% | Ps-Streptococcus, nukleiinihappo (kval) |  | Pharyngeal secretion |  | Streptococcus sp DNA [Presence] in Throat by NAA with probe detection |
-| 3111 | rs-virus,nukleiinihappo |  |  | 2846 | 2175 | 100% | name | 100 |  |  |  | POS <1%, NEG 2% |  |  |  |  | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection |
-| 3112 | stpnnho |  |  | 752 | 647 | 100% | name | 100 |  |  | A[6] | NEG 97% |  | Streptococcus pneumoniae, nukleiinihappo (kval) |  |  | Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3113 | streptococcuspneumoniae,nukleiinihappo(kval) |  |  | 569 | 481 | 100% | name | 100 |  |  | N[64];A[18] | POS 4%, NEG 96% |  |  |  |  | Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 3114 | ulosteenadenovirus,nukleiinihappo |  |  | 924 | 741 | 100% | name | 100 |  |  | N[291] |  |  |  |  |  | Adenovirus DNA [Presence] in Stool by NAA with probe detection |
-| 3115 | ulosteenastrovirus,nukleiinihappo |  |  | 924 | 741 | 100% | name | 100 |  |  | N[290] | NEG 98% |  |  |  |  | Astrovirus RNA [Presence] in Stool by NAA with probe detection |
-| 3116 | ulosteensapovirus,nukleiinihappo |  |  | 911 | 730 | 100% | name | 100 |  |  | N[279] | NEG 98% |  |  |  |  | Sapovirus RNA [Presence] in Stool by NAA with probe detection |
+| 3032 | -hr16nho |  |  | 259 | 170 | 100% | name | 100 |  |  | N[11];A[7] | NEG 92% |  |  |  |  | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection |
+| 3033 | -hr18nho |  |  | 260 | 171 | 100% | name | 100 |  |  | N[11] |  |  |  |  |  | Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection |
+| 3034 | -hr45nho |  |  | 242 | 206 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  |  |  | Human papilloma virus 45 DNA [Presence] in Cervix by NAA with probe detection |
+| 3035 | -hranho |  |  | 242 | 206 | 100% | name | 100 |  |  |  | POS 19%, NEG 81% |  |  |  |  | Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection |
+| 3036 | -hrbnho |  |  | 242 | 206 | 100% | name | 100 |  |  |  | POS 15%, NEG 85% |  |  |  |  | Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection |
+| 3037 | -hrnho |  |  | 191 | 130 | 100% | name | 100 |  |  | N[9];A[11] | NEG 77% |  |  |  |  | Human papilloma virus high risk DNA [Presence] in Cervix by NAA with probe detection |
+| 3038 | -inabrsnho |  |  | 432 | 348 | 100% | name | 100 |  |  | A[7] |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection |
+| 3039 | -infrsvnho |  |  | 173 | 159 | 100% | name | 100 |  |  | N[7];A[47] |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection |
+| 3040 | -inrscvnho |  |  | 893 | 653 | 100% | name | 100 |  |  |  | POS 36%, NEG 62% |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus and SARS-CoV-2 (COVID-19) RNA panel - Respiratory specimen by NAA with probe detection |
+| 3041 | -rbaktnho |  |  | 4663 | 3206 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory bacterial pathogens DNA panel - Respiratory specimen by NAA with probe detection |
+| 3042 | -resnho |  |  | 1493 | 898 | 100% | name | 100 |  |  |  | POS 11%, NEG 30% |  |  |  |  | Respiratory viral pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection |
+| 3043 | -respnho |  |  | 3056 | 2416 | 100% | name | 100 |  |  | N[391];A[12] |  |  |  |  |  | Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection |
+| 3044 | -rsnho |  |  | 304 | 275 | 100% | name | 100 |  |  |  | NEG 29% |  |  |  |  | Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3045 | -rsvanho |  |  | 1761 | 1320 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  | Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3046 | -rsvbnho |  |  | 1760 | 1320 | 100% | name | 100 |  |  | A[9] | POS <1%, NEG 99% |  |  |  |  | Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3047 | -trrunho |  |  | 501 | 485 | 100% | name | 100 |  |  | N[7] | NEG 62% |  |  |  |  | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection |
+| 3048 | -trubnho |  |  | 595 | 515 | 100% | name | 100 |  |  | N[91];A[26] | POS 38%, NEG 59% |  |  |  |  | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection |
+| 3049 | enrirsvnho |  |  | 835 | 586 | 100% | name | 100 |  |  | A[65] |  |  |  |  |  | Enterovirus and Rhinovirus and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection |
+| 3050 | f-yersnh |  |  | 151 | 124 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Feces |  | Yersinia sp DNA [Presence] in Stool by NAA with probe detection |
+| 3051 | infrsvnho |  |  | 1501 | 1122 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection |
+| 3052 | mersnho |  |  | 537 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  | Middle East respiratory syndrome coronavirus RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3053 | resbaktnho |  |  | 771 | 660 | 100% | name | 100 |  |  | A[11] |  |  |  |  |  | Respiratory bacterial pathogens DNA panel - Respiratory specimen by NAA with probe detection |
+| 3054 | respnho |  |  | 538 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection |
+| 3055 | rsnho |  |  | 7093 | 5030 | 100% | name | 100 |  |  |  | POS <1%, NEG 2% |  |  |  |  | Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3056 | rsvanho |  |  | 3215 | 1620 | 100% | name | 100 |  |  | A[22] | POS <1%, NEG 99% |  |  |  |  | Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3057 | rsvbnho |  |  | 3214 | 1619 | 100% | name | 100 |  |  | A[49] | POS 2%, NEG 98% |  |  |  |  | Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3058 | rsvnhho |  |  | 969 | 567 | 100% | name | 100 |  |  |  | POS 2%, NEG 96% |  |  |  |  | Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 3059 | tricnho |  |  | 192 | 175 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection |
 

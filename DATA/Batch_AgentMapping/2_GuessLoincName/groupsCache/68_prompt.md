@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,28 +158,42 @@ Here is group 68 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3165 | li-borrab |  |  | 5126 | 4812 | 100% | name | 100 |  |  | N[703];A[9] |  | Li-Borrelia, vasta-aineet |  | Cerebrospinal fluid |  |
-| 3166 | li-borrabg |  |  | 5488 | 5083 | 92% | name | 99.87 |  | AF[,3] AM[,3] MF[,3] MM[,3] | N[935];A[28] | POS 1%, NEG 49%, ABOVE <1%, BELOW 45% | Li-Borrelia, IgG-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3167 | li-borrabm |  |  | 5689 | 5290 | 96% | name | 99.81 |  | AF[,3] AM[,3] MF[,3] MM[,3] | N[1086];A[17] | POS <1%, NEG 58%, BELOW 37% | Li-Borrelia, IgM-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3168 | s-bopeab |  |  | 4312 | 3658 | 100% | name | 100 |  |  | N[619] | POS <1%, NEG <1% | S -Bordetella pertussis, vasta-aineet |  | Serum |  |
-| 3169 | s-bopeaba | iu/ml | iu/ml | 1117 | 1037 | 27% | name+unit+values | 0 | [1.3, 1.8, 2.1, 2.8, 3.5, 4.7, 7.2, 13.3, 23] | AF[,10] AM[,10] | N[263];A[87];H[155] |  | S -Bordetella pertussis, IgA-vasta-aineet |  | Serum |  |
-| 3170 | s-bopeaba |  |  | 3015 | 2845 | 73% | name+values | 95.72 | [3, 5, 7, 11, 15, 20, 25, 29, 44] | AF[0,12] AM[0,12] MF[,12] MM[,12] | N[678];A[80];H[39] | POS 2%, NEG 34%, ABOVE 1%, BELOW 56% | S -Bordetella pertussis, IgA-vasta-aineet |  | Serum |  |
-| 3171 | s-bopeabg | iu/ml | iu/ml | 1233 | 1145 | 35% | name+unit+values | 0 | [1.3, 3.6, 6.1, 8.4, 11.3, 16, 27, 51, 91] | AF[,40] AM[,40] MF[,40] | N[269];A[101];H[193] |  | S -Bordetella pertussis, IgG-vasta-aineet |  | Serum |  |
-| 3172 | s-bopeabg |  |  | 2147 | 2039 | 62% | name+values | 93.99 | [10, 20.1, 32, 62, 130, 1700, 3200, 4900, 5900] | AF[0,40] AM[0,40] | N[539];A[45];H[31] | POS 2%, NEG 11%, ABOVE 4%, BELOW 75% | S -Bordetella pertussis, IgG-vasta-aineet |  | Serum |  |
-| 3173 | s-bopeabm |  |  | 2130 | 2010 | 92% | name+values | 95.96 | [1, 2, 410, 550, 670, 860, 1000, 1200, 1900] | AF[,1.1] AM[,1.1] MF[,1.1] MM[,1.1] | N[553];A[25];H[6] | POS 2%, NEG 30%, BELOW 62% | S -Bordetella pertussis, IgM-vasta-aineet |  | Serum |  |
-| 3174 | s-borrab |  |  | 43907 | 32560 | 100% | name | 99.92 |  | AF[0,2.1] AM[0,2.1] | N[6536];A[80] | POS <1%, NEG <1%, BELOW <1% | S -Borrelia, vasta-aineet |  | Serum |  |
-| 3175 | s-borrabg | au/ml | au/ml | 2248 | 1780 | 5% | name+unit+values | 0 | [8.4, 12, 15.6, 20.1, 28, 38.4, 58, 89, 140] | AF[0,10] AM[0,10] | N[239];A[126];H[1128] |  | S -Borrelia, IgG-vasta-aineet |  | Serum |  |
-| 3176 | s-borrabg | responseequivalent/ml | responseequivalent/ml | 2439 | 1845 | 6% | name+unit+values | 0 | [10, 11, 12, 13, 16, 20, 25, 32, 39] | AF[,9] AM[,9] MF[,9] MM[,9] | N[18];A[1167];H[1133] |  | S -Borrelia, IgG-vasta-aineet |  | Serum |  |
-| 3177 | s-borrabg | ru/ml | ru/ml | 524 | 429 | 1% | name+unit+values | 0 | [6, 8.1, 10.5, 13.8, 18.2, 25.2, 39.1, 61.4, 118.3] | AF[,10] AM[,10] | H[368] |  | S -Borrelia, IgG-vasta-aineet |  | Serum |  |
-| 3178 | s-borrabg |  |  | 36893 | 29791 | 88% | name+values | 98.94 | [10, 11, 12, 15, 18, 23, 31, 39, 47] | AF[0,9] AM[0,10] MF[0,9] MM[0,9] | N[6936];A[523];H[363] | POS 4%, NEG 40%, ABOVE 1%, BELOW 50% | S -Borrelia, IgG-vasta-aineet |  | Serum |  |
-| 3179 | s-borrabm | au/ml | au/ml | 3953 | 3309 | 9% | name+unit+values | 0 | [3.2, 4.6, 6.3, 8.3, 12, 19, 24.6, 36, 57.2] | AF[0,18] AM[0,18] MF[,18] MM[,18] | N[1308];A[117];H[1310] |  | S -Borrelia, IgM-vasta-aineet |  | Serum |  |
-| 3180 | s-borrabm | responseequivalent/ml | responseequivalent/ml | 4021 | 3139 | 10% | name+unit+values | 0 | [10, 10, 11, 12, 13, 14, 16, 19, 24] | AF[,9] AM[,9] MF[,9] MM[,9] | N[30];A[1991];H[1777] |  | S -Borrelia, IgM-vasta-aineet |  | Serum |  |
-| 3181 | s-borrabm | ru/ml | ru/ml | 2257 | 1926 | 5% | name+unit+values | 0 | [3.3, 4.6, 6, 7.6, 9.3, 12.3, 16.3, 22.5, 34.8] | AF[,18] AM[,18] | N[46];A[12];H[591] |  | S -Borrelia, IgM-vasta-aineet |  | Serum |  |
-| 3182 | s-borrabm |  |  | 31812 | 26011 | 76% | name+values | 97.95 | [10, 11, 12, 13, 14, 16, 19, 23, 31] | AF[0,9] AM[0,9] MF[0,9] MM[0,9] | N[5461];A[321];H[423] | POS 5%, NEG 55%, ABOVE 1%, BELOW 32% | S -Borrelia, IgM-vasta-aineet |  | Serum |  |
-| 3183 | s-borrelia,iggvasta-aineet |  |  | 1082 | 976 | 85% | name | 100 |  | AF[0,4] AM[0,4] | N[123];A[34] | NEG 17%, ABOVE 3%, BELOW 40% |  |  | Serum |  |
-| 3184 | s-borrelia,igmvasta-aineet |  |  | 1060 | 949 | 89% | name | 100 |  | AF[0,18] | N[30];A[9] | POS 4%, NEG 35%, ABOVE 1%, BELOW 15% |  |  | Serum |  |
-| 3185 | s-borrelia,vasta-aineet |  |  | 638 | 552 | 99% | name | 100 |  |  | N[68] |  |  |  | Serum |  |
-| 3186 | s-borreliaburgdorferi,c6vasta-aineet |  |  | 682 | 640 | 100% | name | 100 |  |  | A[78] | POS 12%, NEG 8% |  |  | Serum |  |
-| 3187 | s-borreliaburgdorferi,jatkotutkimus |  |  | 509 | 475 | 100% | name | 100 |  |  |  | POS 2% |  |  | Serum |  |
-| 3188 | s-borreliaburgdorferi,vasta-aineet |  |  | 625 | 564 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3075 | -maudnho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
+| 3076 | -mcannho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
+| 3077 | -micanho |  |  | 498 | 485 | 100% | name | 100 |  |  | N[7] |  |  |  |  |  |
+| 3078 | -myhonho |  |  | 496 | 386 | 100% | name | 100 |  |  | N[12];A[13] | POS 11%, NEG 76% |  |  |  |  |
+| 3079 | -ncovnhj |  |  | 168 | 164 | 100% | name | 100 |  |  | N[148] |  |  |  |  |  |
+| 3080 | -ncovnho |  |  | 12235 | 7551 | 100% | name | 100 |  |  | N[245];A[212] | POS 4%, NEG 44% |  |  |  |  |
+| 3081 | -nivenho |  |  | 138 | 127 | 100% | name | 100 |  |  | N[16];A[31] |  |  |  |  |  |
+| 3082 | -piconh0 |  |  | 1477 | 802 | 100% | name | 100 |  |  | N[6] | POS 13%, NEG 86% |  |  |  |  |
+| 3083 | -rcomnho |  |  | 3844 | 2891 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3084 | -riennho |  |  | 818 | 610 | 100% | name | 100 |  |  | N[10];A[29] | NEG 92% |  |  |  |  |
+| 3085 | -rievnho |  |  | 2192 | 1714 | 100% | name | 100 |  |  | N[350];A[172] | POS 8%, NEG 90% |  |  |  |  |
+| 3086 | -rmiknho |  |  | 1328 | 939 | 100% | name | 100 |  |  | N[12] | POS <1%, NEG 5% |  |  |  |  |
+| 3087 | -rvirnho |  |  | 8825 | 5718 | 100% | name | 100 |  |  | N[149];A[22] | NEG <1% |  |  |  |  |
+| 3088 | -tbennho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
+| 3089 | -tmennho |  |  | 558 | 487 | 100% | name | 100 |  |  | N[76] | NEG 98% |  |  |  |  |
+| 3090 | -ttonnho |  |  | 561 | 487 | 100% | name | 100 |  |  | N[61] | NEG 98% |  |  |  |  |
+| 3091 | -tvernho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
+| 3092 | -tvionho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
+| 3093 | -zoonnho |  |  | 1616 | 1514 | 100% | name | 100 |  |  | N[631];A[20] | POS 13%, NEG 85% |  |  |  |  |
+| 3094 | f-dienho |  |  | 246 | 222 | 100% | name | 100 |  |  |  | NEG 85% |  |  | Feces |  |
+| 3095 | f-diennho |  |  | 1880 | 1526 | 100% | name | 100 |  |  | N[29];A[96] | POS 10%, NEG 82% |  |  | Feces |  |
+| 3096 | f-difrnho |  |  | 431 | 371 | 100% | name | 100 |  |  | N[14];A[23];AA[13] | POS 12%, NEG 85% |  |  | Feces |  |
+| 3097 | f-giarnho |  |  | 4304 | 3484 | 100% | name | 100 |  |  | N[112];A[15] | POS <1%, NEG 95% |  |  | Feces |  |
+| 3098 | f-mikrnho |  |  | 596 | 483 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Feces |  |
+| 3099 | f-vibrnho |  |  | 1293 | 1056 | 100% | name | 100 |  |  | N[110] | NEG 97% |  |  | Feces |  |
+| 3100 | f-virnho |  |  | 4753 | 3483 | 100% | name | 100 |  |  | N[49];A[189] | POS 2%, NEG 15% |  |  | Feces |  |
+| 3101 | li-eck1nho |  |  | 229 | 215 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Cerebrospinal fluid |  |
+| 3102 | li-ecolnho |  |  | 614 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3103 | li-mennho |  |  | 155 | 138 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3104 | li-mibnho |  |  | 647 | 469 | 100% | name | 100 |  |  | A[10] |  |  |  | Cerebrospinal fluid |  |
+| 3105 | li-mikrnho |  |  | 269 | 253 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3106 | li-mikrobinho |  |  | 176 | 147 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3107 | li-nmennho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3108 | myhonho |  |  | 192 | 175 | 100% | name | 100 |  |  | A[8] | NEG 91% |  |  |  |  |
+| 3109 | resvirnho |  |  | 3262 | 1634 | 100% | name | 100 |  |  | A[590] |  |  |  |  |  |
+| 3110 | rin/entnho |  |  | 537 | 438 | 100% | name | 100 |  |  | A[9] | NEG 90% |  |  |  |  |
+| 3111 | rinoentero |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  |  |  |
+| 3112 | vibrnho |  |  | 7901 | 5585 | 100% | name | 100 |  |  | N[248] | POS <1%, NEG 99% |  |  |  |  |
 

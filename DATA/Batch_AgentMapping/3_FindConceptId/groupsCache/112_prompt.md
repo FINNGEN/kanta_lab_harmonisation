@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,172 +142,238 @@ Here is group 112.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3033533 | Heterophile Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 1,320,340 |
-| 3025662 | Manual Differential panel - Blood | LOINC | TRUE |  | 1.000 | 3,594,510 |
-| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,420 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,120 |
-| 3001490 | Nucleated erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 33,315,770 |
-| 3027831 | CD3-CD16+CD56+ (Natural killer) cells/cells in Blood | LOINC | TRUE | % | 0.974 | 115,280 |
-| 3007449 | CD3+CD8+ (T8 suppressor) cells/cells in Blood | LOINC | TRUE | % | 0.969 | 1,055,440 |
-| 3014037 | CD3+CD4+ (T4 helper) cells/cells in Blood | LOINC | TRUE | % | 0.969 | 1,379,560 |
-| 1761703 | CD3+CD8+ (T8 suppressor) cells/cells in Blood mononuclear cells | LOINC | TRUE |  | 0.949 | 0 |
-| 3009490 | Mononuclear cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.941 | 33,060 |
-| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 25,690 |
-| 3020946 | Heterophile Ab [Presence] in Serum by Latex agglutination | LOINC | TRUE |  | 0.935 | 253,680 |
-| 1761320 | CD3+CD4+ (T4 helper) cells/cells in Blood mononuclear cells | LOINC | TRUE |  | 0.933 | 0 |
-| 42868526 | Granulocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
-| 3026802 | Heterophile Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.929 | 21,450 |
-| 3031121 | CD3+CD16+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.923 | 13,480 |
-| 3028129 | Nucleated erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.923 | 12,080 |
-| 3015187 | Cells [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*9/L | 0.920 | 12,520 |
-| 42868528 | Mononuclear cells/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.920 | 0 |
-| 1616424 | Nucleated erythrocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.918 | 0 |
-| 3046383 | Heterophile Ab [Presence] in Control Serum | LOINC | TRUE |  | 0.917 | 0 |
-| 40761535 | Cells panel - Urine sediment | LOINC | TRUE |  | 0.914 | 0 |
-| 3007238 | Nucleated erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.913 | 20,005,040 |
-| 42870530 | Heterophile Ab [Presence] in Blood by Immunoassay | LOINC | TRUE |  | 0.910 | 0 |
-| 36660727 | Heterophile Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.909 | 0 |
-| 3003466 | CD3+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.909 | 18,590 |
-| 3006135 | Nucleated erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.908 | 9,040,580 |
-| 40758220 | CD3-CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.906 | 2,240 |
-| 3000683 | CD3+CD8+ (T8 suppressor) cells/cells in Body fluid | LOINC | TRUE | % | 0.906 | 3,110 |
-| 3034432 | CD3-CD16+CD56+ (Natural killer) cells/cells in Specimen | LOINC | TRUE | % | 0.904 | 29,100 |
-| 3033090 | Heterophile Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.902 | 0 |
-| 3001575 | CD3-CD16+CD56+ (Natural killer) cells/cells in Tissue | LOINC | TRUE | % | 0.900 | 0 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.897 | 20,710 |
-| 3002870 | CD3+CD4+ (T4 helper) cells/cells in Body fluid | LOINC | TRUE | % | 0.895 | 2,760 |
-| 3015455 | CD16+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.895 | 206,110 |
-| 3033861 | Mononuclear cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.895 | 28,650 |
-| 3003300 | CD3-CD16+CD56+ (Natural killer) cells/cells in Bone marrow | LOINC | TRUE | % | 0.894 | 1,120 |
-| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.893 | 43,730 |
-| 3025450 | Polymorphonuclear cells/100 leukocytes in Body fluid | LOINC | FALSE |  | 0.890 | 67,960 |
-| 3010004 | Heterophile Ab [Presence] in Serum by Sheep Cell Agglutination | LOINC | TRUE |  | 0.890 | 9,490 |
-| 3031004 | Mononuclear cells/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.889 | 1,488,010 |
-| 3033899 | CD3+CD8+ (T8 suppressor) cells/cells in Specimen | LOINC | TRUE | % | 0.888 | 89,190 |
-| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.888 | 88,370 |
-| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.888 | 36,910 |
-| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.887 | 48,290 |
-| 648030 | Heterophile Ab [Measurement] in Serum | LOINC | FALSE |  | 0.886 | 0 |
-| 46234827 | Other cells [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 0 |
-| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 11,070 |
-| 3001405 | CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.883 | 1,101,260 |
-| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.882 | 13,205,110 |
-| 3009722 | CD16C+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.882 | 0 |
-| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.879 | 102,610 |
-| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.874 | 3,280 |
-| 3018724 | CD3+CD8+ (T8 suppressor) cells/cells in Bone marrow | LOINC | TRUE | % | 0.872 | 5,810 |
-| 40765176 | Nucleated erythrocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.872 | 0 |
-| 3000541 | Mononuclear cells [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.870 | 6,570 |
-| 3029895 | CD3+CD4+ (T4 helper) cells/cells in Tissue | LOINC | TRUE | % | 0.869 | 5,580 |
-| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.868 | 85,270 |
-| 3033043 | Mononuclear cells/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.868 | 2,680 |
-| 3000739 | CD3+CD4+ (T4 helper) cells/cells in Specimen | LOINC | TRUE | % | 0.867 | 63,660 |
-| 40765009 | Nucleated erythrocytes [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*9/L | 0.865 | 0 |
-| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.865 | 362,010,460 |
-| 3008797 | Heterophile Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.864 | 2,020 |
-| 3006032 | Nucleated erythrocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.864 | 49,780 |
-| 1175426 | CD3 cells/Lymphocytes in Blood | LOINC | TRUE | % | 0.855 | 0 |
-| 3032343 | Mesothelial cells [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.855 | 0 |
-| 42869454 | Mononuclear cells/Leukocytes in Body fluid by Automated count | LOINC | TRUE | % | 0.849 | 1,800 |
-| 3020707 | Mononuclear cells/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.848 | 370,630 |
-| 3028167 | CD3+CD4+ (T4 helper) cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.847 | 1,335,590 |
-| 3032950 | CD3+CD4+CD45RO+CD45RA+ cells/cells in Blood | LOINC | TRUE | % | 0.847 | 0 |
-| 1091304 | Synovial lining cells [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
-| 3016396 | Synovial cells [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.844 | 1,010 |
-| 3013640 | Mononuclear cells/Leukocytes in Semen | LOINC | TRUE | % | 0.838 | 0 |
-| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.837 | 58,800 |
-| 3032941 | Macrophages [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.837 | 1,640 |
-| 3036391 | Cells Counted Total [#] in Synovial fluid | LOINC | TRUE | 1 | 0.833 | 15,210 |
-| 3031142 | Granulocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.825 | 6,450 |
-| 3039497 | Nucleated cells [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*9/L | 0.824 | 6,030 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.816 | 0 |
-| 3050452 | Leukogram panel - Blood | LOINC | TRUE |  | 0.807 | 0 |
-| 3009823 | Mononuclear cells [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*9/L | 0.803 | 3,990 |
-| 3039071 | Ependymal cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.796 | 0 |
-| 3029037 | Other cells/Leukocytes [Identifier] in Synovial fluid | LOINC | TRUE |  | 0.791 | 0 |
-| 3034891 | Synovial lining cells/cells in Synovial fluid | LOINC | TRUE | % | 0.788 | 28,280 |
-| 40761508 | Leukocyte morphology panel - Blood | LOINC | TRUE |  | 0.780 | 0 |
-| 3031314 | Other cells/Leukocytes [Identifier] in Cerebral spinal fluid | LOINC | TRUE |  | 0.779 | 2,200 |
-| 40761533 | Casts panel - Urine sediment | LOINC | TRUE |  | 0.767 | 0 |
-| 3007666 | Histiocytes/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.767 | 2,800 |
-| 3966464 | Crystals panel - Urine | LOINC | TRUE |  | 0.766 | 0 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.765 | 613,875,770 |
-| 3044045 | Cell count and Differential panel - Body fluid | LOINC | TRUE |  | 0.763 | 130,020 |
-| 3003542 | Nonhematic cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.759 | 0 |
-| 3011271 | Mesothelial cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.754 | 68,730 |
-| 3029692 | CD61 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.753 | 0 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.753 | 237,200 |
-| 3034689 | CD3 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.752 | 0 |
-| 3030283 | CD81 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.749 | 0 |
-| 3037799 | Differential panel - Body fluid | LOINC | TRUE |  | 0.747 | 33,030 |
-| 3029053 | CD9 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.747 | 0 |
-| 3030186 | CD42 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.747 | 0 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.745 | 684,850 |
-| 36303790 | Epithelial cells [Presence] in Urine | LOINC | TRUE |  | 0.745 | 34,860 |
-| 40761534 | Crystals panel - Urine sediment | LOINC | TRUE |  | 0.744 | 24,290 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.742 | 3,119,440 |
-| 40761539 | Cells [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.740 | 0 |
-| 3043694 | Mesothelial cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.739 | 11,650 |
-| 46234831 | Other cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.733 | 2,190 |
-| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.733 | 2,670 |
-| 3023869 | Synovial lining cells [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.732 | 10,200 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.731 | 1,890 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.730 | 0 |
-| 4042254 | Urine microscopy for cells | SNOMED | TRUE |  | 0.728 | 14,560 |
-| 1092033 | Epithelial cells [Presence] in Urine sediment | LOINC | TRUE |  | 0.728 | 0 |
-| 3021223 | Hemogram without Platelets and with Manual Differential panel - Blood | LOINC | TRUE |  | 0.727 | 142,340 |
-| 3045971 | Malignant cells/cells in Synovial fluid | LOINC | TRUE | % | 0.722 | 0 |
-| 3030494 | Manual differential performed [Presence] in Blood | LOINC | TRUE |  | 0.719 | 765,700 |
-| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 0.713 | 3,040 |
-| 647537 | Epithelial cells [Measurement] in Urine sediment | LOINC | FALSE |  | 0.712 | 0 |
-| 46235833 | Other cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.711 | 4,090 |
-| 40761557 | Bladder cells [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.710 | 0 |
-| 21495030 | Cell count and Differential panel - Dialysis fluid | LOINC | TRUE |  | 0.709 | 0 |
-| 3044039 | Cell count panel - Body fluid | LOINC | TRUE |  | 0.709 | 35,050 |
-| 3030856 | Unidentified cells [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.709 | 0 |
-| 3041418 | Urinalysis type of non-squamous epithelial cells panel - Urine by Computer assisted method | LOINC | TRUE |  | 0.708 | 0 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.707 | 1,136,100 |
-| 4014489 | Cell count, urine | SNOMED | TRUE |  | 0.706 | 0 |
-| 1092089 | Epithelial cells.squamous [Presence] in Urine | LOINC | TRUE |  | 0.705 | 0 |
-| 44787056 | Differential panel - Cord blood | LOINC | TRUE |  | 0.704 | 0 |
-| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.703 | 667,050 |
-| 1617005 | Zimnitsky urine concentration panel - Urine | LOINC | TRUE |  | 0.703 | 0 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.703 | 989,750 |
-| 3040291 | Chromium panel - Urine | LOINC | TRUE |  | 0.702 | 0 |
-| 3019767 | Volatiles panel - Urine | LOINC | TRUE |  | 0.699 | 0 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.697 | 225,450 |
-| 3053331 | Differential cell count method - Blood | LOINC | TRUE |  | 0.678 | 2,691,310 |
-| 3027945 | Reticulocytes/Erythrocytes in Blood | LOINC | TRUE | % | 0.670 | 3,837,440 |
-| 3044637 | Erythrocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.665 | 2,430 |
-| 3046876 | Cell Fractions/Differential [Interpretation] in Blood | LOINC | TRUE |  | 0.664 | 1,381,880 |
-| 1988822 | Erythrocytes [Presence] in Body fluid by Automated | LOINC | TRUE |  | 0.662 | 0 |
-| 3023451 | Erythrocytes [Morphology] in Blood by Automated count | LOINC | TRUE |  | 0.661 | 412,670 |
-| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.658 | 0 |
-| 3002809 | Reticulocytes/Erythrocytes in Blood by Manual | LOINC | TRUE | % | 0.652 | 210,660 |
-| 3012764 | Erythrocyte [Morphology] in Blood | LOINC | TRUE |  | 0.646 | 4,277,320 |
-| 1450296 | Red blood cell count in blood | SNOMED | TRUE |  | 0.646 | 0 |
+| 3041230 | Basic metabolic panel - Blood | LOINC | TRUE |  | 1.000 | 938,260 |
+| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 6,720,790 |
+| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 192,550 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 1.000 | 52,179,580 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
+| 3013603 | Prostate specific Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 64,853,740 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
+| 43534077 | Urea [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 1,086,630 |
+| 3039355 | Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture | LOINC | TRUE |  | 0.980 | 44,330 |
+| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 0.979 | 394,980,000 |
+| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.977 | 2,174,130 |
+| 3019902 | Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.965 | 5,977,360 |
+| 648992 | SAE-1 Ab [Presence] in Serum or Plasma | LOINC | FALSE |  | 0.953 | 0 |
+| 40762632 | Urea nitrogen [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.941 | 57,380 |
+| 46235781 | Urea [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.936 | 0 |
+| 46235760 | Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture | LOINC | TRUE |  | 0.935 | 0 |
+| 42529229 | Prostate specific Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.934 | 470,000 |
+| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.933 | 73,930 |
+| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.931 | 1,125,480 |
+| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.930 | 40,030 |
+| 43534101 | Urea [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.928 | 0 |
+| 3037249 | Prostate specific Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.925 | 0 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.920 | 35,200 |
+| 43534100 | Urea [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.920 | 0 |
+| 3039348 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 1,380 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.919 | 3,040,140 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.912 | 0 |
+| 3009810 | Urea [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.912 | 0 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
+| 3964702 | Creatinine [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.910 | 0 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
+| 40762499 | Oxygen saturation in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.907 | 430,503,000 |
+| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.907 | 880,220 |
+| 3041067 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.907 | 24,930 |
+| 3041423 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.906 | 20,970 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
+| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.905 | 534,400 |
+| 1091134 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.904 | 0 |
+| 3042793 | Prostate specific Ag.protein bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.903 | 35,240 |
+| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 4,788,950 |
+| 3012898 | Urea [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.903 | 5,310 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.901 | 0 |
+| 1761890 | Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.898 | 0 |
+| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.897 | 0 |
+| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
+| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.896 | 9,094,230 |
+| 3040499 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.896 | 9,190 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
+| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.894 | 98,080 |
+| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.894 | 0 |
+| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.894 | 1,397,470 |
+| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.894 | 6,797,280 |
+| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.894 | 14,910 |
+| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
+| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.893 | 1,900 |
+| 3014594 | Urea [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.892 | 0 |
+| 1091581 | Methicillin resistant Staphylococcus aureus [Presence] in Skin by Organism specific culture | LOINC | TRUE |  | 0.892 | 0 |
+| 3032915 | Prostate specific Ag [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.892 | 0 |
+| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.891 | 78,560 |
+| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.889 | 350,670 |
+| 3039443 | Prostate specific Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.888 | 219,780 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.888 | 394,272,380 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.885 | 421,865,550 |
+| 3038011 | Prostate specific Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.884 | 0 |
+| 3051825 | Creatinine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.884 | 5,017,720 |
+| 3052038 | Prostate specific Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.884 | 385,950 |
+| 40766175 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.884 | 0 |
+| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
+| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
+| 3050898 | Methicillin resistant Staphylococcus aureus [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.880 | 0 |
+| 40766074 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.880 | 0 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.878 | 410,617,930 |
+| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
+| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.876 | 17,660 |
+| 3021871 | Sjogrens syndrome-A extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.876 | 20,970 |
+| 42529064 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.875 | 0 |
+| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.874 | 3,170,000 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 1,504,690 |
+| 1469883 | Sjogrens syndrome-A extractable nuclear 60kD IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.873 | 0 |
+| 40759669 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.873 | 9,460 |
+| 40766269 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.872 | 0 |
+| 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
+| 42868729 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.870 | 11,370 |
+| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
+| 3004295 | Urea nitrogen [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.867 | 398,360,290 |
+| 3018086 | Chloride [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.865 | 28,740 |
+| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.865 | 2,069,150 |
+| 3015154 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.863 | 166,710 |
+| 1988945 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | 10*3.[arb'U]/L | 0.862 | 1,400 |
+| 40762107 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.862 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.861 | 3,770 |
+| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.861 | 64,470 |
+| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
+| 40766142 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.859 | 9,600 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.858 | 544,310 |
+| 3043998 | Sjogrens syndrome-A extractable nuclear IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.857 | 83,370 |
+| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.854 | 0 |
+| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
+| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.852 | 0 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.852 | 232,970 |
+| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
+| 648758 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.847 | 0 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.846 | 0 |
+| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.846 | 487,640 |
+| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.845 | 34,820 |
+| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
+| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 1,267,800 |
+| 647135 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Measurement] in Serum | LOINC | FALSE |  | 0.844 | 0 |
+| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
+| 3023939 | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.843 | 622,390 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.843 | 34,440 |
+| 1091253 | Methicillin resistant Staphylococcus aureus [Presence] in Axilla by Organism specific culture | LOINC | TRUE |  | 0.841 | 0 |
+| 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
+| 647789 | Hematologic malignancy gene fusion panel - Specimen by Molecular genetics method | LOINC | FALSE |  | 0.837 | 0 |
+| 3013502 | Oxygen saturation in Blood | LOINC | TRUE |  | 0.836 | 2,836,020,740 |
+| 40483579 | Arterial oxygen saturation | SNOMED | TRUE |  | 0.835 | 140,470 |
+| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.834 | 6,710 |
+| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.833 | 3,361,380 |
+| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.833 | 109,040 |
+| 3003351 | S Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.829 | 2,280 |
+| 40762328 | Prostate Specific Ag Free/Prostate specific Ag.total in Pleural fluid | LOINC | TRUE | % | 0.827 | 0 |
+| 645112 | Stenotrophomonas maltophilia.multidrug resistant [Presence] in Specimen by Organism specific culture | LOINC | FALSE |  | 0.825 | 0 |
+| 36305005 | Neisseria meningitidis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.820 | 0 |
+| 40768031 | Sc1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
+| 3016598 | A1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.818 | 0 |
+| 42529562 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.816 | 33,990 |
+| 43534061 | Staphylococcus aureus methicillin resistance SCCmec [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.814 | 51,210 |
+| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.813 | 417,580 |
+| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.813 | 0 |
+| 3036349 | Prostate Specific Ag Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.811 | 7,430 |
+| 3014295 | Oxygen saturation in Arterial cord blood | LOINC | TRUE | % | 0.807 | 248,660 |
+| 3050937 | sp100 Ab [Presence] in Serum | LOINC | TRUE |  | 0.807 | 0 |
+| 3005256 | PM-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 1,610 |
+| 3036007 | Streptococcus agalactiae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.802 | 41,320 |
+| 1175793 | Methicillin resistant Staphylococcus aureus (MRSA) DNA [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.799 | 28,090 |
+| 40758467 | Sd sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.798 | 0 |
+| 3049172 | Sequence variation panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.794 | 0 |
+| 40766210 | Pseudomonas aeruginosa.multidrug resistant isolate [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.794 | 0 |
+| 3023601 | Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.793 | 68,020 |
+| 3966040 | Es^a Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
+| 3964676 | Basic metabolic and hematocrit panel - Blood | LOINC | TRUE |  | 0.790 | 0 |
+| 3013055 | A Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.790 | 0 |
+| 3017800 | H Ab [Presence] in Serum | LOINC | TRUE |  | 0.786 | 0 |
+| 46236372 | Staphylococcus aureus methicillin resistance SCCmec+orfX junction [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.785 | 1,750 |
+| 3049122 | Sequencing methodology panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.776 | 0 |
+| 40762508 | Oxygen saturation in Arterial blood by Pulse oximetry --resting | LOINC | TRUE |  | 0.774 | 0 |
+| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.773 | 30,240,600 |
+| 3966100 | ESR1 gene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.770 | 0 |
+| 40762501 | Oxygen saturation in Arterial blood by Pulse oximetry --on room air | LOINC | TRUE |  | 0.769 | 0 |
+| 3051704 | Genechip kit panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.769 | 0 |
+| 3661627 | Serum metabolic panel | SNOMED | TRUE |  | 0.757 | 0 |
+| 40762243 | Vancomycin resistant enterococcus [Presence] in Anal by Organism specific culture | LOINC | TRUE |  | 0.756 | 0 |
+| 21493868 | CYP3A4 and CYP3A5 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.754 | 0 |
+| 46236285 | Enterobacteriaceae.carbapenem resistant [Presence] in Anorectal or stool specimen by Organism specific culture | LOINC | TRUE |  | 0.749 | 55,400 |
+| 43534060 | CYP2D6 gene and CYP2C19 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.748 | 0 |
+| 3965879 | Gastrointestinal stromal tumor multigene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.745 | 0 |
+| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.745 | 0 |
+| 3040040 | HTT gene mutation panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.744 | 0 |
+| 2212090 | Basic metabolic panel (Calcium, total) This panel must include the following: Calcium, total (82310) Carbon dioxide (bicarbonate) (82374) Chloride (82435) Creatinine (82565) Glucose (82947) Potassium (84132) Sodium (84295) Urea nitrogen (BUN) (84520) | CPT4 | TRUE |  | 0.741 | 475,502,670 |
+| 1259695 | Neuromuscular multigene analysis in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.740 | 0 |
+| 21492856 | Neisseria gonorrhoeae [Presence] in Anorectal by Organism specific culture | LOINC | TRUE |  | 0.736 | 0 |
+| 3022035 | Basic metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.731 | 4,632,130 |
+| 3006343 | Basic metabolic 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.730 | 20,170 |
+| 1260092 | Basic metabolic with hemoglobin and hematocrit panel - Blood | LOINC | TRUE |  | 0.724 | 0 |
+| 2212089 | Basic metabolic panel (Calcium, ionized) This panel must include the following: Calcium, ionized (82330) Carbon dioxide (bicarbonate) (82374) Chloride (82435) Creatinine (82565) Glucose (82947) Potassium (84132) Sodium (84295) Urea Nitrogen (BUN) (84520) | CPT4 | TRUE |  | 0.717 | 17,103,930 |
+| 3661905 | Comprehensive metabolic panel | SNOMED | TRUE |  | 0.714 | 204,470,460 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5050 | -diffi |  |  | 787 | 674 | 100% | name | 100 |  |  | N[361] |  |  |  |  |  | WBC differential panel - Blood |
-| 5051 | mononukleaariset |  |  | 5578 | 3796 | 100% | name+values | 3.64 | [9, 17, 30, 46, 65, 79, 88, 94, 97] |  |  |  |  |  |  |  | Mononuclear cells/100 leukocytes |
-| 5052 | mononukleaarisetsolut,nivelneste | % | % | 694 | 466 | 56% | name+unit+values | 0 | [6, 10, 14, 21, 28, 40, 56, 77, 89] |  |  |  |  |  |  |  | Mononuclear cells/100 leukocytes in Synovial fluid |
-| 5053 | mononukleaarisetsolut,nivelneste |  |  | 536 | 398 | 44% | name | 100 |  |  |  |  |  |  |  |  | Mononuclear cells in Synovial fluid |
-| 5054 | muutsolut,nivelneste |  |  | 1223 | 851 | 98% | name | 100 |  |  |  |  |  |  |  |  | Other cells in Synovial fluid |
-| 5055 | muutsolut,selkäydinneste |  |  | 721 | 562 | 100% | name | 100 |  |  | N[12] |  |  |  |  |  | Other cells in Cerebral spinal fluid |
-| 5056 | nk-solujenosuus(määritettynäcd3-/cd16+/cd56+-soluina) | % | % | 947 | 431 | 100% | name+unit+values | 0 | [4, 8, 10, 13, 15, 17, 21, 27, 37] |  | N[686];A[261] |  |  |  |  |  | CD3-CD16+CD56+ (Natural killer) cells/100 lymphocytes in Blood |
-| 5057 | punasolujenerittelylaskenta |  |  | 563 | 381 | 90% | name+values | 6.22 | [12, 12, 12, 13, 13, 13, 13, 14, 14] |  | A[59] |  |  |  |  |  | Erythrocytes differential in Blood |
-| 5058 | punasolujenesiasteet(erytroblastit) | e9/l | e9/l | 1221 | 838 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1206] |  |  |  |  |  | Nucleated erythrocytes [#/volume] in Blood |
-| 5059 | s-monab-o |  |  | 9042 | 8180 | 100% | name | 100 |  |  | N[941];A[227] | POS 9%, NEG 86% | S -Mononukleoosi, vasta-aineet (kval) |  | Serum | Qualitative test (also semi-quantitative) | Heterophile Ab [Presence] in Serum |
-| 5060 | solut,nivelneste | e6/l | e6/l | 891 | 596 | 82% | name+unit+values | 0 | [120, 251, 508, 1215, 3074, 5952, 10180, 19260, 40100] |  | A[566] |  |  |  |  |  | Cells [#/volume] in Synovial fluid |
-| 5061 | solut,virtsasta |  |  | 6919 | 2383 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cells in Urine |
-| 5062 | sy-mononukleaarisetvalkosolut | % | % | 565 | 386 | 83% | name+unit+values | 0 | [6, 12, 16, 24, 34, 51, 66, 78, 92] |  | N[113] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
-| 5063 | sy-polymorfonukleaarisetvalkosolut | % | % | 568 | 388 | 83% | name+unit+values | 0 | [8, 22, 34, 50, 66, 77, 84, 88, 94] |  | N[116] |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
-| 5064 | t-auttajasolujenosuus(määritettynäcd3+cd4+soluina) | % | % | 947 | 431 | 100% | name+unit+values | 0 | [14, 18, 21, 25, 30, 36, 44, 50, 59] |  | N[405];A[542] |  |  |  | Thrombocyte |  | CD3+CD4+ (T4 helper) cells/100 lymphocytes in Blood |
-| 5065 | t-estäjäsolujenosuus(määritettynäcd3+cd8+soluina) | % | % | 947 | 431 | 100% | name+unit+values | 0 | [14, 20, 24, 28, 33, 38, 45, 52, 65] |  | N[533];A[414] |  |  |  | Thrombocyte |  | CD3+CD8+ (T8 suppressor) cells/100 lymphocytes in Blood |
-| 5066 | u-diffi |  |  | 1269 | 1049 | 98% | name | 100 |  |  | N[46] | POS <1% | U -Solut, erittelylaskenta |  | Urine |  | Cells differential panel - Urine |
-| 5067 | u-solut,peruslaskenta |  |  | 3078 | 1394 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Cells panel - Urine |
-| 5068 | verenvalkosolujenerittelylaskennanmikrosk.tarkistus |  |  | 4601 | 1496 | 100% | name | 100 |  |  | N[840] |  |  |  |  |  | Manual differential panel - Blood |
+| 5027 | -mrsavine |  |  | 825 | 413 | 100% | name | 100 |  |  | N[102] |  |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Nose by Organism specific culture |
+| 5028 | -mrsavini |  |  | 835 | 413 | 100% | name | 100 |  |  | N[103] |  |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Throat by Organism specific culture |
+| 5029 | -mrsrivi |  |  | 262 | 98 | 100% | name | 100 |  |  |  | NEG 54% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
+| 5030 | -psa-v/t | % | % | 217 | 105 | 33% | name+unit+values | 0 | [11, 14, 16, 18, 20, 23, 25, 28, 34] |  | A[48] |  |  |  |  |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5031 | -psa-v/t |  |  | 435 | 208 | 67% | name | 100 |  |  |  |  |  |  |  |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5032 | -sae1 |  |  | 874 | 765 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | SAE1 Ab [Presence] in Serum |
+| 5033 | i-stat-8 |  |  | 171 | 98 | 100% | name | 100 |  |  |  |  |  |  |  |  | Basic metabolic panel - Blood |
+| 5034 | i-statcl |  |  | 574 | 347 | 93% | name+values | 0 | [96, 99, 100, 101, 102, 103, 104, 105, 107] |  |  |  |  |  |  |  | Chloride [Moles/volume] in Blood |
+| 5035 | i-statcrea | umol/l | umol/l | 1603 | 781 | 100% | name+unit+values | 0 | [55, 64, 71, 78, 87, 96, 109, 126, 162] |  | N[208] |  |  |  |  |  | Creatinine [Moles/volume] in Blood |
+| 5036 | i-statglu |  |  | 575 | 347 | 93% | name+values | 0.35 | [5.3, 5.6, 5.9, 6.3, 6.6, 6.9, 7.5, 8.4, 10] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
+| 5037 | i-stathb | g/l | g/l | 105 | 92 | 19% | name+unit+values | 0 | [119, 126, 129, 136, 139, 143, 150, 156, 160] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 5038 | i-stathb |  |  | 439 | 289 | 81% | name+values | 0.46 | [112, 122, 129, 136, 139, 143, 150, 156, 160] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 5039 | i-stathct |  |  | 1243 | 619 | 89% | name+values | 0.16 | [0.34, 0.37, 0.4, 0.41, 0.43, 0.45, 0.47, 0.52, 40] |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] in Blood |
+| 5040 | i-statk | mmol/l | mmol/l | 1405 | 668 | 100% | name+unit+values | 0 | [3.3, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
+| 5041 | i-statna | mmol/l | mmol/l | 1409 | 667 | 100% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 141, 142, 143] |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
+| 5042 | i-staturea |  |  | 525 | 329 | 93% | name+values | 0.38 | [3.7, 4.5, 5.2, 6.1, 6.9, 7.8, 8.8, 10.5, 13.5] |  |  |  |  |  |  |  | Urea [Moles/volume] in Blood |
+| 5043 | mrsa-nenä |  |  | 1763 | 909 | 100% | name | 100 |  |  | N[15] | NEG 85% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Nose by Organism specific culture |
+| 5044 | mrsa-nielu |  |  | 1692 | 838 | 100% | name | 100 |  |  | N[12] | NEG 88% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Throat by Organism specific culture |
+| 5045 | mrsa-perin |  |  | 1643 | 813 | 100% | name | 100 |  |  |  | NEG 90% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Perineum by Organism specific culture |
+| 5046 | mrsa-sevi |  |  | 3135 | 1408 | 100% | name | 100 |  |  | N[18] |  |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
+| 5047 | mrsaneni |  |  | 3116 | 1362 | 100% | name | 100 |  |  | N[25] | NEG 31% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Nose and Throat by Organism specific culture |
+| 5048 | mrsaperin |  |  | 3199 | 1385 | 100% | name | 100 |  |  | N[23] | NEG 30% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Perineum by Organism specific culture |
+| 5049 | mrsasevi |  |  | 518 | 242 | 100% | name | 100 |  |  |  | NEG 14% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
+| 5050 | ngspanel |  |  | 771 | 750 | 100% | name | 100 |  |  |  |  |  |  |  |  | Gene mutation panel - Specimen by Molecular genetics method |
+| 5051 | p-psa-i | % | % | 188 | 101 | 28% | name+unit+values | 0 | [8.7, 11.5, 14, 15.5, 18.2, 19.6, 22.2, 24.4, 28.4] | AM[10,100] | A[25] |  |  |  | Plasma |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5052 | p-psa-i |  |  | 486 | 275 | 72% | name | 100 |  |  |  |  |  |  | Plasma |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5053 | p-psa-t | ug/l | ug/l | 11085 | 2276 | 100% | name+unit+values | 0 | [0.1, 0.5, 0.8, 1.1, 1.6, 2.3, 3.4, 5.2, 8.7] | AM[,6.5] | A[2086] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5054 | p-psa-v/t | % | % | 891 | 611 | 9% | name+unit+values | 0 | [11, 14, 16, 18, 20, 22, 25, 29, 35] | AM[26,100] | N[159];L[570] |  |  |  | Plasma |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5055 | p-psa-v/t |  |  | 8602 | 2048 | 91% | name | 100 |  |  |  |  |  |  | Plasma |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5056 | p-psagen | ug/l | ug/l | 1121 | 368 | 72% | name+unit+values | 0 | [0.013, 0.03, 0.053, 0.088, 0.15, 0.25, 0.425, 1, 4.1] |  | N[35];A[9] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5057 | p-psagen |  |  | 443 | 143 | 28% | name | 100 |  |  | N[15] | BELOW 100% |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5058 | p-psamob | ug/l | ug/l | 575 | 171 | 67% | name+unit+values | 0 | [0.05, 0.08, 0.12, 0.19, 0.27, 0.42, 0.86, 2.1, 5.84] |  | A[57] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5059 | p-psamob |  |  | 287 | 81 | 33% | name | 100 |  |  |  | BELOW 100% |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5060 | pt-psmapet |  |  | 509 | 411 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | PET Whole body PSMA |
+| 5061 | s-psa-t | ug/l | ug/l | 36282 | 8832 | 86% | name+unit+values | 0 | [0.3, 0.6, 0.8, 1.1, 1.5, 2, 2.9, 4.2, 6.8] | AM[,6.5] | N[297];A[5159] |  |  |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5062 | s-psa-t |  |  | 5798 | 1585 | 14% | name+values | 97.96 | [0.4, 0.7, 0.9, 1.4, 1.8, 2.7, 4.6, 6.3, 9.1] | AM[,6.5] | A[489] | BELOW 72% |  |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5063 | s-psa-v/t | % | % | 13487 | 4351 | 83% | name+unit+values | 0 | [10, 13, 15, 18, 20, 23, 26, 30, 36.66] | AM[15,] | N[349];A[3358];L[114] |  |  |  | Serum |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5064 | s-psa-v/t |  |  | 2783 | 1833 | 17% | name+values | 77.54 | [9.4, 12.8, 15, 17, 20, 23, 26, 29.4, 36] | AM[15,] | N[648];A[390];L[103] | ABOVE 3% |  |  | Serum |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5065 | s-psa/oma | ug/l | ug/l | 183 | 100 | 100% | name+unit+values | 0 | [0.2, 0.5, 0.7, 1.2, 1.6, 2.1, 2.8, 4.7, 8.5] | AM[0,6.5] | N[148];H[35] |  |  |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 5066 | s-psatot+v |  |  | 11471 | 7144 | 100% | name | 99.93 |  |  |  |  |  |  | Serum |  | Prostate specific Ag.total and free panel - Serum or Plasma |
+| 5067 | s-psav/t | % | % | 1118 | 373 | 90% | name+unit+values | 0.09 | [9, 12, 14, 16, 19, 22, 25, 29, 36] | AM[15,] | N[13];A[322];L[10] |  |  |  | Serum |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5068 | s-psav/t |  |  | 129 | 99 | 10% | name | 100 |  | AM[15,] | N[42];A[22] |  |  |  | Serum |  | Prostate Specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 5069 | s-sae1-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) | SAE1 Ab [Presence] in Serum |
+| 5070 | s-ssa-52 | u/ml | u/ml | 332 | 239 | 8% | name+unit+values | 0 | [1.3, 3, 4, 7, 14, 26, 62, 96, 150] |  | A[199] |  |  |  | Serum |  | Sjogrens syndrome-A 52kD Ab [Units/volume] in Serum |
+| 5071 | s-ssa-52 |  |  | 3785 | 3160 | 92% | name | 99.71 |  | AF[0,7] AM[0,7] | A[195] | ABOVE 5%, BELOW 21% |  |  | Serum |  | Sjogrens syndrome-A 52kD Ab [Units/volume] in Serum |
+| 5072 | s-ssa-60 | u/ml | u/ml | 201 | 145 | 5% | name+unit+values | 0 | [2, 6, 12, 25, 48, 85, 103, 138, 173] |  | A[153] |  |  |  | Serum |  | Sjogrens syndrome-A 60kD Ab [Units/volume] in Serum |
+| 5073 | s-ssa-60 |  |  | 3897 | 3240 | 95% | name | 99.74 |  | AF[0,7] AM[0,7] | A[237] | ABOVE 6%, BELOW 23% |  |  | Serum |  | Sjogrens syndrome-A 60kD Ab [Units/volume] in Serum |
+| 5074 | s-ssa52-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 10%, NEG 89% |  |  | Serum | Qualitative test (also semi-quantitative) | Sjogrens syndrome-A 52kD Ab [Presence] in Serum |
+| 5075 | sae1 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  | SAE1 Ab [Presence] in Serum |
+| 5076 | sao2 | % | % | 159 | 150 | 6% | name+unit+values | 0 | [94, 96, 96, 97, 97, 98, 98, 99, 99] |  |  |  |  |  |  |  | Oxygen saturation in Arterial blood |
+| 5077 | sao2 |  |  | 2620 | 1574 | 94% | name+values | 22.82 | [94, 95, 96, 97, 98, 98, 98, 98, 99] |  |  |  |  |  |  |  | Oxygen saturation in Arterial blood |
 

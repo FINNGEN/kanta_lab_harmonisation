@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,265 +142,179 @@ Here is group 29.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 953,280 |
-| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,440,160 |
-| 3023024 | Carbon dioxide [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 1.000 | 1,363,370 |
-| 3021447 | Carbon dioxide [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 1,584,440 |
-| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
+| 3019145 | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 53,260 |
+| 3008105 | Epstein Barr virus capsid IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 867,410 |
 | 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 1.000 | 394,980,000 |
 | 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 1.000 | 682,320 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
-| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 1.000 | 682,270 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 1.000 | 1,537,530 |
-| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 1.000 | 15,315,560 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
-| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 11,465,700 |
-| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
-| 3052931 | Troponin T.cardiac [Presence] in Blood | LOINC | TRUE |  | 1.000 | 0 |
-| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 46235781 | Urea [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.968 | 0 |
-| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
-| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
-| 3024641 | Urea nitrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.953 | 1,499,880 |
-| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.951 | 38,655,570 |
-| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.942 | 562,590 |
-| 3027694 | Calcium.ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.940 | 1,648,920 |
-| 3042837 | Troponin T.cardiac [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.937 | 218,840 |
-| 3004490 | Bicarbonate [Moles/volume] standard in Capillary blood | LOINC | TRUE | mmol/L | 0.936 | 0 |
-| 3015774 | Calcium.ionized [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.934 | 71,120 |
-| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
-| 3034204 | Urea [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.933 | 2,687,660 |
-| 3016431 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma | LOINC | TRUE | mmol/L | 0.932 | 288,870 |
-| 3013784 | Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.930 | 42,760 |
-| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 3013290 | Carbon dioxide [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 0.922 | 14,704,950 |
-| 3021513 | Carbon dioxide [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.921 | 278,560 |
-| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
-| 1616989 | Carbon dioxide [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.918 | 0 |
+| 3016650 | Hepatitis A virus Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 637,090 |
+| 3017143 | Hepatitis C virus Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 11,539,260 |
+| 3021125 | Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 1.000 | 723,080 |
+| 3003867 | Hepatitis E virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 3,790 |
+| 3002222 | Hepatitis E virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 5,580 |
+| 3011325 | HIV 1+2 Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 6,461,530 |
+| 3034719 | Porphobilinogen [Presence] in Urine | LOINC | TRUE |  | 1.000 | 0 |
+| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 4,132,310 |
+| 1091714 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.986 | 0 |
+| 3034979 | HIV 1+2 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.975 | 0 |
+| 3006585 | Epstein Barr virus capsid IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.973 | 823,320 |
+| 3019284 | Hepatitis B virus surface Ag [Presence] in Serum | LOINC | TRUE |  | 0.970 | 13,563,770 |
+| 3011465 | Choriogonadotropin.beta subunit free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.965 | 17,610 |
+| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.962 | 0 |
+| 3017979 | Hepatitis C virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.959 | 254,950 |
+| 3029795 | Epstein Barr virus capsid Ab [Presence] in Serum | LOINC | TRUE |  | 0.959 | 0 |
+| 3013906 | HIV 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.958 | 676,320 |
+| 3019497 | Choriogonadotropin.beta subunit free [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.956 | 2,860 |
+| 40760007 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.955 | 6,811,540 |
+| 3019209 | Epstein Barr virus capsid IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.954 | 29,500 |
+| 3029023 | Hepatitis E virus IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.954 | 1,850 |
+| 40758990 | Choriogonadotropin.beta subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.952 | 150,100 |
+| 3006922 | Hepatitis E virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.952 | 0 |
+| 3008075 | Hepatitis C virus RNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.951 | 765,570 |
+| 3035456 | Hepatitis A virus Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.948 | 1,345,810 |
+| 3019510 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.947 | 5,099,370 |
+| 3013801 | Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.947 | 5,576,950 |
+| 3040400 | Epstein Barr virus capsid IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.946 | 2,200 |
+| 21494565 | Hepatitis C virus core Ab+Ag [Presence] in Serum | LOINC | TRUE |  | 0.946 | 0 |
+| 3012732 | Epstein Barr virus nuclear IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.942 | 0 |
+| 3003974 | HIV 1 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.942 | 133,950 |
+| 3006631 | Hepatitis A virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.941 | 505,620 |
+| 647911 | Choriogonadotropin.beta subunit free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.939 | 0 |
+| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 16,821,960 |
+| 40758988 | Choriogonadotropin.beta subunit free [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.934 | 0 |
+| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 109,410 |
+| 36304328 | Hepatitis E virus IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.932 | 0 |
+| 3019231 | Epstein Barr virus capsid IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.931 | 32,010 |
+| 3013327 | Hepatitis A virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.931 | 847,290 |
+| 3035962 | HIV 1+2 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.931 | 1,444,800 |
+| 3009672 | Porphobilinogen [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.929 | 0 |
+| 3032287 | HIV 1+2 Ab [Presence] in Specimen | LOINC | TRUE |  | 0.929 | 69,100 |
+| 3015451 | Hepatitis C virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 20,130 |
+| 3038554 | Epstein Barr virus capsid IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.926 | 9,520 |
+| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.926 | 134,970 |
+| 3017797 | Hepatitis B virus surface Ab [Presence] in Serum | LOINC | TRUE |  | 0.925 | 2,521,900 |
+| 3048929 | Epstein Barr virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.925 | 72,210 |
+| 3050934 | HIV 1+Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
+| 3041870 | Hepatitis C virus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.923 | 332,110 |
+| 3038136 | Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.922 | 602,210 |
+| 3018883 | Hepatitis C virus 100-3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.921 | 0 |
+| 3053246 | HIV 1+O+2 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.921 | 1,447,250 |
+| 3011996 | Choriogonadotropin.beta subunit [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.918 | 604,090 |
+| 3021849 | Epstein Barr virus nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.918 | 31,380 |
+| 706175 | SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 10,470 |
+| 706173 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
+| 3039234 | HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.917 | 0 |
+| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 0 |
+| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.916 | 127,870 |
+| 723472 | SARS-related coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
 | 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.915 | 9,094,230 |
-| 647174 | Calcium.ionized [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
-| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.911 | 5,502,240 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.909 | 220,360 |
-| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
-| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.906 | 72,776,170 |
-| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 6,801,420 |
-| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
-| 3027315 | Oxygen [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 0.898 | 2,596,140 |
-| 43534077 | Urea [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.897 | 1,086,630 |
-| 3027946 | Carbon dioxide [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.895 | 30,284,470 |
-| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
-| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.894 | 544,330 |
-| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.894 | 192,550 |
-| 3039815 | Urea [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.893 | 0 |
-| 3007696 | Carbon dioxide [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.893 | 149,390 |
+| 3014801 | Hepatitis C virus 22-3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.915 | 0 |
+| 3022659 | Hepatitis C virus c33c Ab [Presence] in Serum | LOINC | TRUE |  | 0.914 | 0 |
+| 3033106 | HIV 1 p24 Ab [Presence] in Serum | LOINC | TRUE |  | 0.914 | 0 |
+| 40762029 | Hepatitis E virus Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.911 | 0 |
+| 3040257 | Hepatitis A virus Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.910 | 0 |
+| 4077657 | Porphobilinogen in urine - finding | SNOMED | TRUE |  | 0.910 | 0 |
+| 3039319 | Hepatitis A virus IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.909 | 256,030 |
+| 40768325 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Confirmatory method | LOINC | TRUE |  | 0.908 | 36,640 |
+| 3040363 | Hepatitis A virus IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.907 | 35,720 |
+| 3030141 | Hepatitis C virus RNA panel (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.906 | 13,080 |
+| 3040890 | HIV 1 p24 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.906 | 1,020 |
+| 646215 | Hepatitis A virus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.905 | 0 |
+| 36660550 | Hepatitis B virus surface Ag [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.904 | 0 |
+| 1002102 | Choriogonadotropin.intact+Beta subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.903 | 0 |
+| 3020647 | HIV 1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.901 | 110,020 |
+| 645803 | Choriogonadotropin.beta subunit [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 3002302 | Hepatitis C virus Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.900 | 261,620 |
+| 3006735 | Hepatitis A virus RNA [Presence] in Serum by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
+| 648393 | HIV 1+2 Ab+HIV1 p24 Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.899 | 0 |
+| 3028734 | HIV 1 p24 Ag [Presence] in Serum | LOINC | TRUE |  | 0.899 | 648,660 |
+| 3039218 | Hepatitis A virus Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.897 | 67,970 |
+| 43055007 | Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.897 | 13,340 |
+| 3003980 | Hepatitis C virus 5-1-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.897 | 0 |
+| 3039401 | Hepatitis C virus RNA [Presence] in Body fluid by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
+| 36659788 | Hepatitis C virus Ab [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.894 | 29,280 |
+| 3965717 | Hepatitis E virus IgM Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.894 | 0 |
+| 649586 | Hepatitis B virus surface Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.893 | 0 |
+| 3042397 | Hepatitis B virus surface Ag [Presence] in Body fluid | LOINC | TRUE |  | 0.893 | 24,450 |
+| 3006453 | Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.893 | 1,970,780 |
+| 46234931 | Hepatitis B virus surface Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.893 | 0 |
+| 3966021 | Hepatitis E virus IgG Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.893 | 0 |
 | 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.892 | 3,170,000 |
-| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.892 | 9,677,810 |
-| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.890 | 11,507,800 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.890 | 1,518,890 |
+| 3044442 | Hepatitis C virus c100p+5-1-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.892 | 0 |
+| 37208994 | Hepatitis B virus surface antigen presence in serum | SNOMED | TRUE |  | 0.891 | 0 |
+| 1175245 | Hepatitis E virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
+| 3018447 | Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*6.[iU]/L | 0.890 | 2,322,600 |
 | 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.888 | 0 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
 | 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
-| 3015205 | Calcium.ionized [Moles/volume] in Serum or Plasma --5th specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.884 | 0 |
-| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
-| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.884 | 17,660 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.883 | 409,190 |
-| 3005124 | Urea [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.882 | 0 |
-| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.882 | 1,178,870 |
-| 3013682 | Urea nitrogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.881 | 237,270,300 |
-| 645941 | Urea [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.880 | 0 |
-| 3003129 | Base excess in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.880 | 420,320 |
+| 42528658 | Hepatitis C virus genotype 3 [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.884 | 0 |
+| 645629 | Porphobilinogen [Measurement] in Urine | LOINC | FALSE |  | 0.882 | 0 |
+| 46237023 | Hepatitis B virus core and surface Ab and surface Ag panel - Serum | LOINC | TRUE |  | 0.881 | 0 |
+| 3013527 | Hepatitis B virus core IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.881 | 3,411,940 |
 | 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.876 | 880,220 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
-| 3029797 | Carbon dioxide [Partial pressure] in Capillary blood by Transcutaneous CO2 monitor | LOINC | TRUE |  | 0.874 | 0 |
-| 3001938 | Carbon dioxide [Partial pressure] (8 hour minimum) in Capillary blood | LOINC | TRUE |  | 0.874 | 0 |
-| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
-| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.873 | 0 |
+| 36660732 | Hepatitis B virus DNA panel - Serum or Plasma | LOINC | TRUE |  | 0.874 | 0 |
 | 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.872 | 544,310 |
-| 3025516 | Carbon dioxide [Partial pressure] in Capillary blood --pre XXX treatment | LOINC | TRUE |  | 0.871 | 0 |
-| 43534101 | Urea [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.871 | 0 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 46235425 | Hepatitis B virus little e Ag and Ab panel - Serum | LOINC | TRUE |  | 0.872 | 0 |
 | 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.869 | 232,970 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
-| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.869 | 24,690 |
-| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.868 | 1,687,850 |
+| 37169005 | Porphobilinogen molar concentration in urine | SNOMED | TRUE |  | 0.868 | 0 |
 | 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.867 | 64,470 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
-| 3036839 | Oxygen [Partial pressure] in Capillary blood --pre treatment | LOINC | TRUE |  | 0.867 | 0 |
-| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.867 | 0 |
 | 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.867 | 0 |
-| 3027480 | Carbon dioxide [Partial pressure] in Body fluid | LOINC | TRUE | mm[Hg] | 0.866 | 1,440 |
-| 43055554 | Base excess.100% oxygenated [Moles/volume] standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.866 | 0 |
-| 3003892 | Carbon dioxide [Partial pressure] in Capillary blood --pre bronchodilation | LOINC | TRUE |  | 0.865 | 0 |
-| 43055557 | Base excess.100% oxygenated [Moles/volume] standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.864 | 0 |
 | 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.864 | 0 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.862 | 3,880,820 |
-| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
+| 36660717 | Hepatitis B virus surface Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.863 | 0 |
 | 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.862 | 487,640 |
 | 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.861 | 30,240,600 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 3026613 | Base excess standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.859 | 34,070 |
 | 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 36660125 | Hepatitis B virus surface Ag and Hepatitis B virus e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.859 | 0 |
 | 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
-| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.858 | 24,831,800 |
 | 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
-| 42868544 | Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.857 | 0 |
-| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
-| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.853 | 232,970 |
-| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 37169875 | Porphobilinogen molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.855 | 0 |
+| 36660011 | Hepatitis B virus surface Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.853 | 0 |
 | 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
-| 645971 | Hantavirus puumala IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.852 | 0 |
-| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.851 | 1,240,060 |
-| 42868545 | Hantavirus puumala IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.851 | 0 |
-| 3035968 | Oxygen [Partial pressure] in Capillary blood --post treatment | LOINC | TRUE |  | 0.850 | 0 |
-| 3004097 | Oxygen content in Capillary blood | LOINC | TRUE | mol/L | 0.849 | 29,550 |
-| 3037749 | Bicarbonate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.849 | 41,200 |
-| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
+| 36660589 | Hepatitis B virus core Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.852 | 0 |
+| 21492332 | Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.849 | 0 |
+| 3017750 | Porphobilinogen [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.848 | 2,060 |
 | 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 3030327 | pH of Capillary blood from Fetus | LOINC | TRUE | [pH] | 0.845 | 0 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
-| 3017553 | Oxygen [Partial pressure] (8 hour minimum) in Capillary blood | LOINC | TRUE |  | 0.844 | 0 |
-| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.844 | 0 |
-| 46235895 | Troponin I.cardiac [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.841 | 0 |
-| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.841 | 114,270 |
-| 3010251 | Oxygen [Partial pressure] in Body fluid | LOINC | TRUE | mm[Hg] | 0.840 | 0 |
-| 21490848 | Carbon dioxide [Partial pressure] in Pulmonary artery | LOINC | TRUE |  | 0.839 | 0 |
-| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.839 | 404,140 |
-| 37173653 | Puumala virus IgG antibody in serum immunoassay qualitative result | SNOMED | TRUE |  | 0.838 | 0 |
-| 1616794 | Bicarbonate [Moles/volume] in Central venous blood | LOINC | TRUE | mmol/L | 0.833 | 0 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 0.833 | 116,475,150 |
-| 3017809 | Bicarbonate [Moles/volume] in Arterial cord blood | LOINC | TRUE | mmol/L | 0.833 | 584,490 |
-| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 0.833 | 125,016,930 |
-| 649469 | Hantavirus puumala IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.833 | 0 |
-| 3016293 | Bicarbonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.831 | 32,866,510 |
-| 1617100 | Bicarbonate [Moles/volume] standard in Central venous blood | LOINC | TRUE | mmol/L | 0.831 | 0 |
-| 3019199 | Base deficit in Capillary blood | LOINC | TRUE | mmol/L | 0.830 | 216,190 |
-| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.825 | 0 |
-| 3006454 | Hantavirus puumala IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.824 | 0 |
-| 3964760 | Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.820 | 0 |
-| 1091931 | Rheumatoid Factor IgM and IgA antibody panel - Serum or Plasma | LOINC | TRUE |  | 0.818 | 0 |
-| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.817 | 0 |
-| 3021990 | Hantavirus puumala IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.816 | 0 |
-| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.816 | 295,160 |
-| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.814 | 275,340 |
-| 43055555 | Base excess.100% oxygenated [Moles/volume] standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.812 | 0 |
-| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.811 | 0 |
-| 645624 | Troponin T.cardiac [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.811 | 0 |
-| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.811 | 114,250 |
-| 3966530 | Hantavirus puumala IgG Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.810 | 0 |
-| 3016012 | Hantavirus puumala IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.809 | 0 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 0 |
-| 3030537 | Base excess in Capillary blood from Fetus by calculation | LOINC | TRUE | mmol/L | 0.806 | 0 |
-| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 0.806 | 2,510,070 |
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.806 | 3,403,090 |
-| 3040135 | pH of Capillary blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.804 | 0 |
-| 3040042 | pH of 4 hour Urine | LOINC | TRUE | [pH] | 0.804 | 0 |
-| 46235366 | Rheumatoid arthritis disease activity panel - Serum or Plasma by VectraDA | LOINC | TRUE |  | 0.800 | 0 |
-| 3040711 | Drugs identified in Urine | LOINC | TRUE |  | 0.797 | 700,180 |
-| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.796 | 4,841,100 |
-| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.791 | 28,990,570 |
-| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 0.789 | 1,972,810 |
-| 3016879 | Cocaine [Presence] in Urine | LOINC | TRUE |  | 0.786 | 14,571,980 |
-| 3015501 | pH of 24 hour Urine | LOINC | TRUE | [pH] | 0.786 | 81,270 |
-| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.786 | 0 |
-| 3050667 | Rheumatoid Factor and Cyclic Citrullinated Peptide IgG panel [Units/volume] - Serum | LOINC | TRUE |  | 0.786 | 3,300 |
-| 3027944 | Amphetamines [Presence] in Urine | LOINC | TRUE |  | 0.783 | 9,018,420 |
-| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.781 | 83,690 |
-| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.780 | 0 |
-| 40761501 | Specimen pH acceptable of Urine | LOINC | TRUE |  | 0.780 | 150,700 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.778 | 71,900 |
-| 3040007 | pH of 2 hour Urine | LOINC | TRUE | [pH] | 0.775 | 0 |
-| 37393424 | Rheumatoid arthritis screening test | SNOMED | TRUE |  | 0.772 | 0 |
-| 37020970 | INR goal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.772 | 0 |
-| 44789342 | Rheumatoid arthritis test | SNOMED | TRUE |  | 0.772 | 0 |
-| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.769 | 2,700 |
-| 1246796 | Rheumatoid factor in serum | SNOMED | TRUE |  | 0.769 | 0 |
-| 36304662 | Troponin T.cardiac [Interpretation] in Serum or Plasma Qualitative by High sensitivity method | LOINC | TRUE |  | 0.768 | 303,020 |
-| 646786 | Synthetic opioids [Presence] in Urine | LOINC | FALSE |  | 0.767 | 0 |
-| 3014814 | Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.766 | 252,300 |
-| 4064383 | Rheumatoid arthritis screening | SNOMED | TRUE |  | 0.764 | 34,030 |
-| 36303714 | Connective tissue autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.761 | 0 |
-| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.759 | 30,113,660 |
-| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.757 | 0 |
-| 606776 | Finding of venous blood pH | SNOMED | TRUE |  | 0.756 | 0 |
-| 3006598 | pH of Arterial cord blood | LOINC | TRUE | [pH] | 0.755 | 1,096,240 |
-| 3046513 | Cardiolipin IgA and IgG and IgM panel - Serum | LOINC | TRUE |  | 0.752 | 26,040 |
-| 3012487 | Cardiolipin IgG and IgM panel - Serum | LOINC | TRUE |  | 0.752 | 11,570 |
-| 40769146 | Heparin unfractionated [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.750 | 168,540 |
-| 3002681 | Prothrombin Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.743 | 0 |
-| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.743 | 3,020 |
-| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.743 | 404,160 |
-| 4055298 | Urine pH test | SNOMED | TRUE |  | 0.742 | 6,066,250 |
-| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.727 | 192,170 |
-| 21493275 | Clotting time of Capillary blood by Sukharev method | LOINC | TRUE | min | 0.651 | 0 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.650 | 164,060 |
-| 4120298 | Capillary blood glucose measurement | SNOMED | TRUE |  | 0.640 | 2,073,500 |
-| 3041830 | Prothrombin time (PT) PIVKA sensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.626 | 0 |
-| 4306239 | International normalized ratio | SNOMED | TRUE |  | 0.617 | 3,956,220 |
-| 4261078 | Calculation of international normalized ratio | SNOMED | TRUE |  | 0.596 | 92,593,680 |
-| 4306576 | International normalized ratio within reference range | SNOMED | TRUE |  | 0.590 | 34,900 |
-| 21491379 | Acenocoumarol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.588 | 0 |
-| 3034698 | Nitrate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.581 | 0 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.571 | 7,019,740 |
+| 3050932 | Hepatitis A virus Ab panel - Serum | LOINC | TRUE |  | 0.844 | 6,280 |
+| 40758989 | Choriogonadotropin.beta subunit [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.840 | 12,870 |
+| 36659717 | Hepatitis A virus IgM panel - Serum | LOINC | TRUE |  | 0.839 | 0 |
+| 3046071 | Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.838 | 977,420 |
+| 37020905 | Hepatitis B virus core Ab and surface and little e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.838 | 0 |
+| 3002395 | Porphobilinogen [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.835 | 4,200 |
+| 3015021 | Porphobilinogen [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.829 | 0 |
+| 3020207 | Porphobilinogen [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 0.819 | 0 |
+| 3016360 | Urobilinogen [Presence] in Urine | LOINC | TRUE |  | 0.811 | 7,868,940 |
+| 3044592 | Porphobilinogen [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.811 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1293 | b-hb/pika | g/l | g/l | 2581 | 1425 | 99% | name+unit+values | 0 | [102, 113, 119, 124, 129, 134, 139, 144, 152] | AF[117,155] AM[134,167] MF[117,155] MM[124,161] | N[1596];L[886];H[99] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 1294 | b-inrpika | inr | inr | 3045 | 56 | 100% | name+unit | 0.03 |  |  |  |  |  |  | Blood |  | INR in Blood |
-| 1295 | b-tnt-o-pika |  |  | 506 | 352 | 100% | name | 95.45 |  | AF[0,2000] AM[0,2000] |  | POS 1%, NEG 52%, BELOW 32% |  |  | Blood |  | Troponin T.cardiac [Presence] in Blood |
-| 1296 | b-tnt/pika |  |  | 606 | 454 | 100% | name | 91.91 |  |  |  | POS 2%, NEG 17%, BELOW 67% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
-| 1297 | ca-ionpika | mmol/l | mmol/l | 1162 | 873 | 100% | name+unit+values | 0 | [1.1, 1.14, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.27] | AF[1.16,1.3] AM[1.16,1.3] | A[396] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 1298 | cb-bepika |  |  | 3207 | 1197 | 100% | name+values | 7.3 | [-4, -2, 0, 1, 2, 4, 5, 8, 12] | AF[-2.5,2.5] AM[-2.5,2.5] | A[1953] |  |  |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
-| 1299 | cb-inrpika |  |  | 1321 | 1186 | 100% | name+values | 0.15 | [1, 1, 1, 1, 1, 1.1, 1.1, 1.2, 1.8] | AF[0.8,1.2] AM[0.8,1.2] | A[217] |  |  |  | Capillary blood |  | INR in Capillary blood |
-| 1300 | cb-phpika |  |  | 1702 | 713 | 100% | name+values | 0.29 | [7.36, 7.39, 7.4, 7.41, 7.42, 7.43, 7.45, 7.46, 7.48] | AF[7.35,7.45] AM[7.35,7.45] | A[542] |  |  |  | Capillary blood |  | pH of Capillary blood |
-| 1301 | cb-tt-inrpika |  |  | 4859 | 181 | 100% | name+values | 0.06 | [1.8, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  | INR in Capillary blood |
-| 1302 | cbhco3pika | mmol/l | mmol/l | 4580 | 1489 | 100% | name+unit+values | 0 | [21, 23, 24, 25, 26, 28, 29, 32, 35] | AF[21,28] AM[21,28] | A[1965] |  |  |  |  |  | Bicarbonate [Moles/volume] in Capillary blood |
-| 1303 | cbpco2pika | kpa | kpa | 3196 | 1193 | 100% | name+unit+values | 0 | [4.4, 4.7, 5, 5.2, 5.4, 5.7, 6.1, 6.6, 7.4] | AF[4.5,6] AM[4.5,6] | A[1343] |  |  |  |  |  | Carbon dioxide [Partial pressure] in Capillary blood |
-| 1304 | cbpo2pika | kpa | kpa | 1697 | 711 | 100% | name+unit+values | 0 | [6, 6, 7, 7, 8, 8, 9, 9, 10] | AF[9,14] AM[9,14] | A[1095] |  |  |  |  |  | Oxygen [Partial pressure] in Capillary blood |
-| 1305 | hb-pika | g/l | g/l | 1804 | 1117 | 73% | name+unit+values | 0 | [98, 110, 116, 122, 128, 132, 138, 144, 153] | AF[117,155] AM[134,167] | A[369] |  |  |  | Hemoglobin |  | Hemoglobin [Mass/volume] in Blood |
-| 1306 | hb-pika |  |  | 651 | 463 | 27% | name+values | 4.92 | [95, 111, 120, 126, 130, 135, 140, 146, 155] |  | A[114] |  |  |  | Hemoglobin |  | Hemoglobin [Mass/volume] in Blood |
-| 1307 | hbpika | g/l | g/l | 1142 | 860 | 78% | name+unit+values | 0 | [105, 119, 126, 131, 136, 140, 145, 150, 157] | AF[121,160] AM[139,173] | A[399] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 1308 | hema-pika |  |  | 1349 | 986 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] of Blood |
-| 1309 | inrpika |  |  | 563 | 49 | 71% | name | 1.24 |  |  |  |  |  |  |  |  | INR in Blood |
-| 1310 | k-pika | mmol/l | mmol/l | 1408 | 726 | 98% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.5] | AM[3.3,4.8] | A[107] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
-| 1311 | kpika | mmol/l | mmol/l | 2342 | 1467 | 99% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.5] | AF[3.3,4.8] | A[162] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
-| 1312 | krea-pika | umol/l | umol/l | 1294 | 623 | 99% | name+unit+values | 0 | [56, 63, 70, 75, 81, 87, 95, 107, 129] |  | A[446] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 1313 | kreapika | umol/l | umol/l | 1572 | 1152 | 99% | name+unit+values | 0 | [54, 62, 67, 73, 79, 85, 92, 104, 135] | AF[,90] AM[,100] | A[420] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 1314 | leuk-pika | e9/l | e9/l | 978 | 751 | 65% | name+unit+values | 0 | [4.5, 5.3, 6, 6.6, 7.3, 8, 8.7, 9.7, 11.1] | AF[3.4,8.2] AM[3.4,8.2] | A[368] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
-| 1315 | leuk-pika |  |  | 526 | 375 | 35% | name+values | 5.51 | [4.8, 5.6, 6.3, 6.9, 7.6, 8.1, 9, 10.2, 12.2] |  | A[202] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
-| 1316 | leukpika | e9/l | e9/l | 793 | 476 | 77% | name+unit+values | 0 | [4.9, 5.8, 6.5, 7, 7.7, 8.2, 9, 10, 12] | AF[3.4,8.2] AM[3.4,8.2] | A[320] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
-| 1317 | na-pika | mmol/l | mmol/l | 1412 | 725 | 98% | name+unit+values | 0 | [134, 137, 139, 140, 141, 142, 142, 143, 144] | AF[137,144] | A[371] |  |  |  | Nail |  | Sodium [Moles/volume] in Serum or Plasma |
-| 1318 | napika | mmol/l | mmol/l | 2339 | 1464 | 99% | name+unit+values | 0 | [133, 136, 138, 139, 140, 140, 141, 142, 143] | AF[137,144] | A[543] |  |  |  |  |  | Sodium [Moles/volume] in Serum or Plasma |
-| 1319 | p-inrpika |  |  | 2644 | 2038 | 100% | name+values | 5.67 | [0.9, 1, 1, 1.1, 1.1, 1.3, 1.6, 2.1, 2.6] | AF[2,3.5] AM[2,3.5] | A[1900] | BELOW 5% |  |  | Plasma |  | INR in Platelet poor plasma |
-| 1320 | p-tntpika |  |  | 998 | 732 | 95% | name | 98.7 |  |  | N[173];A[15] | BELOW 97% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 1321 | s-puumpik |  |  | 2003 | 1738 | 100% | name | 100 |  |  | A[239] | POS 12%, NEG 84% |  |  | Serum |  | Puumala virus IgM Ab [Presence] in Serum |
-| 1322 | s-reumpak |  |  | 583 | 570 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Rheumatoid arthritis panel - Serum |
-| 1323 | u-huumpika |  |  | 805 | 276 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Drugs of abuse [Presence] in Urine |
-| 1324 | u-ph-pika |  |  | 666 | 388 | 100% | name+values | 1.5 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  | pH of Urine |
-| 1325 | ureapika | mmol/l | mmol/l | 894 | 721 | 100% | name+unit+values | 0 | [3, 3.8, 4.6, 5.1, 5.7, 6.4, 7, 7.8, 9.5] |  | A[264] |  |  |  |  |  | Urea [Moles/volume] in Serum or Plasma |
-| 1326 | vb-bepika | mmol/l | mmol/l | 574 | 484 | 62% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 5, 6] |  | A[285] |  |  |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
-| 1327 | vb-phpika |  |  | 933 | 716 | 100% | name+values | 0.32 | [7.31, 7.35, 7.36, 7.38, 7.39, 7.4, 7.42, 7.43, 7.45] |  | A[348] |  |  |  | Venous blood |  | pH of Venous blood |
-| 1328 | vbpco2pika | kpa | kpa | 926 | 712 | 100% | name+unit+values | 0 | [4.4, 4.8, 5.1, 5.4, 5.6, 5.8, 6.1, 6.4, 7] |  | A[502] |  |  |  |  |  | Carbon dioxide [Partial pressure] in Venous blood |
+| 1369 | -covidjt |  |  | 396 | 390 | 100% | name | 100 |  |  | N[41] |  |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
+| 1370 | -hcgbsuh | % | % | 349 | 86 | 13% | name+unit+values | 0 | [2, 3.5, 5.1, 7.3, 10.1, 13.7, 18, 34.3, 53.8] |  | N[105] |  |  |  |  |  | Choriogonadotropin.beta subunit/Choriogonadotropin.total [Ratio] in Serum or Plasma |
+| 1371 | -hcgbsuh |  |  | 2317 | 410 | 87% | name | 100 |  |  | N[841] |  |  |  |  |  | Choriogonadotropin.beta subunit/Choriogonadotropin.total [Ratio] in Serum or Plasma |
+| 1372 | b-hemat |  |  | 382 | 77 | 100% | name | 100 |  |  | N[42] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
+| 1373 | hbsag-o/ko |  |  | 156 | 132 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hepatitis B virus surface Ag [Presence] in Serum or Plasma |
+| 1374 | hbsag-o/lä |  |  | 130 | 117 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hepatitis B virus surface Ag [Presence] in Serum or Plasma |
+| 1375 | hcvab-o/ko |  |  | 157 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hepatitis C virus Ab [Presence] in Serum or Plasma |
+| 1376 | hcvab-o/lä |  |  | 108 | 100 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hepatitis C virus Ab [Presence] in Serum or Plasma |
+| 1377 | hgb | g/l | g/l | 3107 | 564 | 100% | name+unit+values | 0 | [114, 122, 128, 131, 135, 139, 144, 148, 155] | AF[117,155] AM[134,167] | A[723] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 1378 | hivagab/ko |  |  | 159 | 135 | 100% | name | 100 |  |  |  |  |  |  |  |  | HIV 1+2 Ab + HIV 1 p24 Ag [Presence] in Serum or Plasma |
+| 1379 | hivagab/lä |  |  | 132 | 119 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | HIV 1+2 Ab + HIV 1 p24 Ag [Presence] in Serum or Plasma |
+| 1380 | p-hcvnhjt |  |  | 899 | 672 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Plasma |  | Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection |
+| 1381 | pgb |  |  | 350 | 68 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  |  |  | Porphobilinogen [Presence] in Urine |
+| 1382 | s-ebvabmo |  |  | 433 | 399 | 100% | name | 100 |  |  | A[59] | POS 14%, NEG 78% |  |  | Serum |  | Epstein Barr virus capsid IgM Ab [Presence] in Serum |
+| 1383 | s-havtot |  |  | 3887 | 3646 | 100% | name | 100 |  |  | N[1394];A[417] | POS 57%, NEG 43% |  |  | Serum |  | Hepatitis A virus Ab [Presence] in Serum |
+| 1384 | s-hbvtut |  |  | 509 | 449 | 100% | name | 100 |  |  |  | NEG 39% |  |  | Serum |  | Hepatitis B virus panel - Serum |
+| 1385 | s-hcg-b/d | ug/l | ug/l | 205 | 199 | 81% | name+unit+values | 0 | [6.98, 9.24, 12.19, 13.99, 16.62, 19.82, 23.52, 27.81, 38.22] |  | N[75] |  |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
+| 1386 | s-hcgbsuh |  |  | 101 | 38 | 92% | name | 100 |  |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit/Choriogonadotropin.total [Ratio] in Serum or Plasma |
+| 1387 | s-hcgbv | ug/l | ug/l | 3404 | 2622 | 82% | name+unit+values | 0.06 | [23, 32.8, 41.4, 49.1, 58, 68, 80, 99, 128.4] |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
+| 1388 | s-hcgbv |  |  | 762 | 708 | 18% | name+values | 9.32 | [26.5, 34.6, 42.5, 49.7, 57.7, 66, 79.4, 95.3, 122] |  |  | BELOW 1% |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
+| 1389 | s-hcgbv/d | ug/l | ug/l | 19832 | 12675 | 99% | name+unit+values | 0 | [22.5, 30.9, 38.3, 45.8, 54.3, 64.3, 76.9, 93.3, 124] |  | N[4634] |  |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
+| 1390 | s-hcgbv/d |  |  | 125 | 119 | 1% | name | 100 |  |  | N[19] | BELOW 20% |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
+| 1391 | s-hcgbvtr | ug/l | ug/l | 1332 | 1081 | 100% | name+unit+values | 0 | [21, 30, 39, 47, 57, 69, 83, 102, 134] |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
+| 1392 | s-hcvabjt |  |  | 124 | 112 | 100% | name | 100 |  |  | A[14] | POS 13% |  |  | Serum |  | Hepatitis C virus Ab [Presence] in Serum |
+| 1393 | s-hcvagab |  |  | 2974 | 2471 | 100% | name | 100 |  |  | N[8];A[8] | POS 3%, NEG 95% |  |  | Serum |  | Hepatitis C virus Ag + Ab [Presence] in Serum |
+| 1394 | s-hevabg |  |  | 3728 | 3469 | 99% | name | 99.28 |  |  | N[834];A[33] | POS 9%, NEG 87% |  |  | Serum |  | Hepatitis E virus IgG Ab [Presence] in Serum |
+| 1395 | s-hevabm |  |  | 3741 | 3482 | 100% | name | 99.79 |  |  | N[822];A[27] | POS 2%, NEG 93%, BELOW <1% |  |  | Serum |  | Hepatitis E virus IgM Ab [Presence] in Serum |
+| 1396 | s-hivab+tod |  |  | 172 | 128 | 100% | name | 100 |  |  | N[87] | NEG 100% |  |  | Serum |  | HIV 1+2 Ab [Presence] in Serum |
+| 1397 | s-hivagabt |  |  | 683 | 514 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | HIV 1+2 Ab + HIV 1 p24 Ag [Presence] in Serum or Plasma |
+| 1398 | u-pgb |  |  | 144 | 11 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Porphobilinogen in Urine |
 

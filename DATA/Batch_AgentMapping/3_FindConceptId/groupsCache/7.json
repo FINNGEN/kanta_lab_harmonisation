@@ -1,427 +1,572 @@
 {
   "rows": [
     {
-      "row_id": 230,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs deciles 13-88 fit mg/L and BELOW 51% shows quantitative limit-censored reporting ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "row_id": 271,
+      "omop_concept_id": "1469878",
+      "omop_concept_name": "Time below range, low in Reporting Period Interstitial fluid by calculation",
+      "reasoning": "Time below range, low bcs gluk-tbr (time below range) ; % property bcs UNIT % and deciles 0 to 6 ; in Interstitial fluid by calculation bcs CGM metric gluk-tbr with no specimen prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be mapped to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 231,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-94, and reference_ranges [0,8] ; in Serum, Plasma or Blood bcs b- prefix states Blood and no plain Blood candidate exists ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 232,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs BELOW 97% indicates limit-censored quantitative values and reference_ranges [0,8] fit mg/L ; in Serum, Plasma or Blood bcs b- prefix states Blood and no plain Blood candidate exists ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 233,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs u-alb in TEST_NAME ; [Presence] bcs ordinal deciles 0-3 and POS/NEG text without unit indicate qualitative or semi-quantitative grading ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3029937",
-          "reason": "Ordinal 0-3 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 234,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs u-alb in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-2 without unit indicate semi-quantitative grading ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3029937",
-          "reason": "Ordinal 0-2 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 235,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs u-eryt in Finnish urine screening panels represents blood/hemoglobin and no urine erythrocyte candidate exists ; [Presence] bcs ordinal deciles 0-4 and POS 40% without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011397",
-          "reason": "Ordinal 0-4 values and u-eryt convention suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 236,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs u-eryt in Finnish urine screening panels represents blood/hemoglobin and no urine erythrocyte candidate exists ; [Presence] bcs -o suffix and ordinal deciles 0-3 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011397",
-          "reason": "Ordinal 0-3 values and u-eryt-o convention suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 237,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs u-gluk in TEST_NAME ; [Presence] bcs 86.52% missing values and ordinal deciles 0-4 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009261",
-          "reason": "Ordinal 0-4 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 238,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs u-gluk in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles all 0 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009261",
-          "reason": "Ordinal 0 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 239,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs u-keto in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-1 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3035350",
-          "reason": "Ordinal 0-1 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 240,
-      "omop_concept_id": "1091414",
-      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
-      "reasoning": "Leukocyte esterase bcs u-leuk in Finnish urine screening panels reflects leukocyte esterase and no urine leukocyte candidate exists ; [Presence] bcs ordinal deciles 0-3 and POS 38% without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000348",
-          "reason": "Ordinal 0-3 values suggest a urine dipstick panel and 3000348 has 121M records vs 0 for 1091414"
-        }
-      ]
-    },
-    {
-      "row_id": 241,
-      "omop_concept_id": "1091414",
-      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
-      "reasoning": "Leukocyte esterase bcs u-leuk in Finnish urine screening panels reflects leukocyte esterase and no urine leukocyte candidate exists ; [Presence] bcs -o suffix and ordinal deciles 0-3 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000348",
-          "reason": "Ordinal 0-3 values suggest a urine dipstick panel and 3000348 has 121M records vs 0 for 1091414"
-        }
-      ]
-    },
-    {
-      "row_id": 242,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs u-nitr in TEST_NAME ; [Presence] bcs 89.12% missing values and binary 0-1 deciles without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3021601",
-          "reason": "Binary 0-1 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 243,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs u-nitr in TEST_NAME ; [Presence] bcs -o suffix and binary 0 deciles without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3021601",
-          "reason": "Binary values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 244,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs u-ph in TEST_NAME and deciles 5-7 ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022621",
-          "reason": "Integer pH values 5-7 and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
-        }
-      ]
-    },
-    {
-      "row_id": 245,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-95, and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 246,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs ABOVE+BELOW 97% indicates quantitative limit-censored reporting and reference_ranges [0,10] fit mg/L ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 247,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs 0% missing values, UNIT mg/l, deciles 6-107, and reference_ranges [,8] override -o suffix ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 248,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs ABOVE+BELOW 86%, deciles 5-103, and reference_ranges [,8] show quantitative mg/L reporting despite -o suffix ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 249,
-      "omop_concept_id": "46236948",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum, Plasma or Blood",
-      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.3-13.8 ; in Serum, Plasma or Blood bcs no specimen stated in pika-gluk",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020491",
-          "reason": "Point-of-care glucose is commonly whole blood and 3020491 has 3.9M records vs 0 for 46236948"
+          "omop_concept_id": "1469666",
+          "reason": "Could be very low threshold (<3.0 mmol/L) instead of low (<3.9 mmol/L) if tbr tracks level 2 hypoglycemia, though tbr without qualifier usually denotes total time below 3.9 mmol/L."
         },
         {
-          "omop_concept_id": "3040151",
-          "reason": "Point-of-care glucose is often capillary blood though code does not state capillary"
+          "omop_concept_id": "37174358",
+          "reason": "SNOMED equivalent for percentage of time below level 1 hypoglycemic threshold if LOINC low vs total TBR distinction is undesirable."
         }
       ]
     },
     {
-      "row_id": 250,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 99-152 ; in Blood bcs hemoglobin is a blood analyte and no capillary or venous specimen is stated",
+      "row_id": 272,
+      "omop_concept_id": "37174353",
+      "omop_concept_name": "Percentage of time in target glucose range to total glucose monitoring time using minimally-invasive continuous glucose monitoring device",
+      "reasoning": "Percentage of time in target glucose range bcs gluk-tir (time in range) ; % property bcs UNIT % and deciles 27 to 80 ; using continuous glucose monitoring device bcs CGM metric tir with no LOINC single-value candidate available",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 251,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in TEST_NAME, deciles 1.8-3.3, and reference_ranges [2,3] ; in Blood bcs rapid point-of-care pika-inr uses whole blood rather than centrifuged plasma ; by Coagulation assay bcs INR is measured by coagulation assay",
+      "row_id": 273,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, deciles 5.3 to 11.9, and ref range 4-6 ; in Blood bcs prefix b- ; no specific instrument method stated beyond POC -vt",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3042605",
-          "reason": "Specimen is not explicitly stated in pika-inr so Platelet poor plasma or blood is more general"
+          "omop_concept_id": "43055143",
+          "reason": "Fits if -vt (vieritutkimus, POC) specifically denotes an automated test strip method on whole blood."
         },
         {
-          "omop_concept_id": "3051593",
-          "reason": "Point-of-care INR is frequently capillary blood though code does not state capillary"
+          "omop_concept_id": "3001501",
+          "reason": "Fits if -vt POC whole blood glucose was measured on capillary blood by glucometer."
         }
       ]
     },
     {
-      "row_id": 252,
-      "omop_concept_id": "1469858",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "Troponin T.cardiac bcs tropt in TEST_NAME ; [Mass/volume] bcs BELOW 88% indicates quantitative limit-censored reporting ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "row_id": 274,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5.2 to 12.4 matching mmol/l ; in Blood bcs prefix b- ; no specific instrument method stated beyond POC -vt",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3048529",
-          "reason": "Methodless Blood concept with 11.4M records if rapid immunoassay method is not required"
-        }
-      ]
-    },
-    {
-      "row_id": 253,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 8-28, and reference_ranges [0,9] ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 254,
-      "omop_concept_id": "46236948",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum, Plasma or Blood",
-      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs deciles 5.1-10.7 fit mmol/L ; in Serum, Plasma or Blood bcs no specimen stated in pikagluk",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020491",
-          "reason": "Point-of-care glucose is commonly whole blood and 3020491 has 3.9M records vs 0 for 46236948"
+          "omop_concept_id": "43055143",
+          "reason": "Fits if -vt (vieritutkimus, POC) specifically denotes an automated test strip method on whole blood."
         },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Fits if -vt POC whole blood glucose was measured on capillary blood by glucometer."
+        }
+      ]
+    },
+    {
+      "row_id": 275,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs standard Finnish SI unit for glucose with no unit or values present ; in Blood bcs prefix b- ; suffix /tt unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The /tt suffix is unexplained and no unit or value distribution is provided to confirm quantitative molar concentration."
+        }
+      ]
+    },
+    {
+      "row_id": 276,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5.2 to 12 matching mmol/l ; in Capillary blood bcs prefix cb- ; no method stated since -v is ambiguous (vieri vs decoded free)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "If -v denotes vieritutkimus (POC), capillary glucose POC is typically measured by Glucometer (and carries 15.7M records)."
+        }
+      ]
+    },
+    {
+      "row_id": 277,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.6 to 20.1 ; in Capillary blood bcs prefix cb- ; by Glucometer bcs -vt (vieritutkimus/POC) for capillary glucose",
+      "certainty": "medium",
+      "alternatives": [
         {
           "omop_concept_id": "3040151",
-          "reason": "Point-of-care glucose is often capillary blood though code does not state capillary"
+          "reason": "Plainer concept without Glucometer if -vt (POC) could include non-glucometer capillary analyzers."
         }
       ]
     },
     {
-      "row_id": 255,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs deciles 111-154 unambiguously fit g/L ; in Blood bcs hemoglobin is a blood analyte and no capillary or venous specimen is stated",
+      "row_id": 278,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs standard Finnish SI unit for glucose with no unit or deciles present ; in Capillary blood bcs prefix cb- ; by Glucometer bcs -vt (vieritutkimus/POC)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Plainer concept without Glucometer if -vt (POC) does not specify a glucometer, and evidence_level is name only."
+        }
+      ]
+    },
+    {
+      "row_id": 279,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs prefix fp- (fasting) and gluk ; [Moles/volume] bcs deciles 5.6 to 10.4 and ref range <=6.1 matching mmol/l ; in Serum or Plasma bcs prefix fp- (plasma)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 256,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in TEST_NAME and deciles 1.5-3.4 ; in Blood bcs rapid point-of-care pikainr uses whole blood rather than centrifuged plasma ; by Coagulation assay bcs INR is measured by coagulation assay",
+      "row_id": 280,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs prefix fp- (fasting) and gluk ; [Moles/volume] bcs deciles 4.8 to 9.3 and ref range <=6.1 matching mmol/l ; in Serum or Plasma bcs prefix fp- (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 281,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.6 to 7.2 ; in Serum or Plasma bcs prefix fp- (plasma) ; --baseline bcs -0h (0-hour OGTT baseline)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 282,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 4.5 to 6.4 matching mmol/l ; in Serum or Plasma bcs prefix fp- (plasma) ; --baseline bcs -0h (0-hour OGTT baseline)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 283,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5 to 10.2 ; in Serum or Plasma bcs prefix fp- (plasma) ; --1 hour post dose glucose bcs -1 (1h OGTT timepoint)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 284,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, deciles 4.7 to 10.2, and ref range <=7.8 ; in Serum or Plasma bcs prefix fp- (plasma) ; --2 hours post dose glucose bcs -2 (2h OGTT timepoint)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 285,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs prefix fp- and gluk with ref range 4-6.1 ; [Moles/volume] bcs UNIT mmol/l and deciles 4.8 to 7.2 ; in Serum or Plasma bcs prefix fp- (plasma) ; suffix -p unclear (not standing posture)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3042605",
-          "reason": "Specimen is not explicitly stated in pikainr so Platelet poor plasma or blood is more general"
-        },
-        {
-          "omop_concept_id": "3051593",
-          "reason": "Point-of-care INR is frequently capillary blood though code does not state capillary"
-        },
-        {
           "omop_concept_id": "",
-          "reason": "reference_ranges AF[3.5,5.5] is unusually high for INR though observed deciles 1.5-3.4 fit INR"
+          "reason": "The -p suffix is unexplained (auto-decoded as Upright/standing, which is implausible for glucose; may be a local POC or plasma marker)."
         }
       ]
     },
     {
-      "row_id": 257,
-      "omop_concept_id": "3011397",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
-      "reasoning": "Hemoglobin bcs u-eryt on a urine dipstick measures hemoglobin/blood and no urine erythrocyte candidate exists ; [Presence] bcs -o suffix and ordinal deciles 0-3 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "row_id": 286,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs prefix fp- and gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5 to 10.8 ; in Serum or Plasma bcs prefix fp- (plasma) ; suffix -sn unclear",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "u-eryt literally names erythrocytes whereas the dipstick detects hemoglobin"
+          "reason": "The -sn suffix is unexplained and could represent a local clinic or challenge qualifier."
         }
       ]
     },
     {
-      "row_id": 258,
+      "row_id": 287,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5.1 to 11.3 and ref range 3.5-5.5 matching mmol/l ; in Blood bcs standard whole-blood ref range 3.5-5.5 and no capillary prefix stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "If gluk-vieri is capillary POC glucometer measurement rather than venous/whole blood."
+        },
+        {
+          "omop_concept_id": "43055143",
+          "reason": "If -vieri specifically denotes automated test strip on blood."
+        }
+      ]
+    },
+    {
+      "row_id": 288,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glukbel ; [Moles/volume] bcs UNIT mmol/l and deciles 4.8 to 10.2 ; in Serum or Plasma bcs -vp (venous plasma) ; --2 hours post dose glucose bcs glukbel (OGTT) and 2h ref ranges AF 0-8.6, AM 0-7.7",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Plain plasma glucose if glukbel-vp reports mixed OGTT timepoints under one code rather than solely the 2-hour sample."
+        }
+      ]
+    },
+    {
+      "row_id": 289,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukbel (glukosbelastning/OGTT) with no unit and 100% missing values (order row) ; Serum or Plasma bcs -vp (venous plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492888",
+          "reason": "Gestational 2-hour OGTT panel if glukbel-vp is specifically used for gestational diabetes screening."
+        }
+      ]
+    },
+    {
+      "row_id": 290,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.3 to 12.3 ; in Blood bcs standard POC blood glucose without capillary prefix ; no specific meter method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "If glukvieri is capillary POC glucometer measurement."
+        },
+        {
+          "omop_concept_id": "43055143",
+          "reason": "If vieri specifically denotes automated test strip on blood."
+        }
+      ]
+    },
+    {
+      "row_id": 291,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5.2 to 10.5 and ref range 4-6 matching mmol/l ; in Blood bcs standard POC blood glucose without capillary prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "If glukvieri is capillary POC glucometer measurement."
+        },
+        {
+          "omop_concept_id": "43055143",
+          "reason": "If vieri specifically denotes automated test strip on blood."
+        }
+      ]
+    },
+    {
+      "row_id": 292,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk without fasting prefix p- ; [Moles/volume] bcs UNIT mmol/l and deciles 5.6 to 14.5 ; in Serum or Plasma bcs prefix p- (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 293,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, deciles 4.6 to 7, and ref range <=5.3 ; in Serum or Plasma bcs prefix p- (plasma) ; --baseline bcs -0 (0h OGTT baseline)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 294,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 4.5 to 6.7 ; in Serum or Plasma bcs prefix p- (plasma) ; --baseline bcs -0h (0h OGTT baseline)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 295,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.3 to 10.1 ; in Serum or Plasma bcs prefix p- (plasma) ; --1 hour post dose glucose bcs -1t (1 tunti/hour)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 296,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, deciles 4.6 to 11, and ref range 4-7.7 ; in Serum or Plasma bcs prefix p- (plasma) ; --2 hours post dose glucose bcs -2t (2 tuntia/hours)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 297,
+      "omop_concept_id": "3012413",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post meal",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 6.1 to 19.4 ; in Serum or Plasma bcs prefix p- (plasma) ; --2 hours post meal bcs -a2 (ateria 2h postprandial)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 298,
+      "omop_concept_id": "3012413",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post meal",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 6.4 to 18.4 matching mmol/l ; in Serum or Plasma bcs prefix p- (plasma) ; --2 hours post meal bcs -a2 (ateria 2h postprandial)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 299,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.7 to 13.5 ; in Serum or Plasma bcs prefix p- (plasma) ; suffix -po ambiguous (poliklinikka vs post-meal)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041930",
+          "reason": "Fits if -po stands for postprandial (after meal) glucose rather than poliklinikka/outpatient."
+        }
+      ]
+    },
+    {
+      "row_id": 300,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5.3 to 12.6 matching mmol/l ; in Serum or Plasma bcs prefix p- (plasma) ; suffix -po ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041930",
+          "reason": "Fits if -po stands for postprandial (after meal) glucose rather than poliklinikka/outpatient."
+        }
+      ]
+    },
+    {
+      "row_id": 301,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.6 to 16.4 ; in Serum or Plasma bcs prefix p- (plasma) ; suffix -sn unclear",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -sn suffix is unexplained and may denote a specific sample type or challenge condition."
+        }
+      ]
+    },
+    {
+      "row_id": 302,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs standard Finnish SI unit for plasma glucose with no unit or values present ; in Serum or Plasma bcs prefix p- (plasma) ; suffix -sn unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or value distribution is present and the -sn suffix is unexplained."
+        }
+      ]
+    },
+    {
+      "row_id": 303,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5 to 15.9 and ref range 4.2-6.3 matching mmol/l despite erroneous UNIT 1 ; in Serum or Plasma bcs prefix p- (plasma) ; POC -vt has no plasma-strip candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Serum or Plasma by Glucometer or Test strip candidate exists to capture the -vt (POC) qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 304,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, deciles 4.5 to 9.7, and ref range 3.7-6.2 ; in Serum or Plasma bcs prefix p- (plasma) ; POC -vt has no plasma-strip candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Serum or Plasma by Glucometer or Test strip candidate exists to capture the -vt (POC) qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 305,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 4.3 to 6.5 ; in Serum or Plasma bcs OGTT baseline is measured in plasma/serum despite pt- order prefix ; --baseline bcs -0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 306,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 4.5 to 5.8 matching mmol/l ; in Serum or Plasma bcs OGTT baseline is measured in plasma/serum despite pt- order prefix ; --baseline bcs -0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 307,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 4.4 to 6.5 ; in Serum or Plasma bcs OGTT baseline is measured in plasma/serum despite pt- order prefix ; --baseline bcs -0h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 308,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 5 to 6.6 matching mmol/l ; in Serum or Plasma bcs OGTT baseline is measured in plasma/serum despite pt- order prefix ; --baseline bcs -0h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 309,
+      "omop_concept_id": "3008799",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs deciles 7 to 12.2 matching mmol/l ; in Serum or Plasma bcs OGTT sample measured in plasma/serum despite pt- prefix ; --30 minutes post dose glucose bcs -30",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 310,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs pt-gluk-r2 (Pt-Gluk-R2 = 2h oral glucose tolerance test) with no unit or values ; Serum or Plasma bcs Finnish OGTT specimen is plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 311,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs pt-gluk-r (glucose tolerance test) with 2h being standard Finnish OGTT duration (no unit or values) ; Serum or Plasma bcs Finnish OGTT specimen is plasma ; suffix -r8 unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492888",
+          "reason": "Could be gestational 2-hour OGTT panel if local code -r8 denotes pregnancy OGTT."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No duration-unspecified Serum or Plasma OGTT panel candidate exists, and -r8 duration is unconfirmed."
+        }
+      ]
+    },
+    {
+      "row_id": 312,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs pt-gluk-rg (r = rasitus/OGTT, g = gestational) with standard Finnish gestational OGTT being 2 hours ; Serum or Plasma bcs Finnish OGTT specimen is plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030783",
+          "reason": "Duration-unspecified gestational OGTT panel if urine glucose was also included in the local protocol."
+        }
+      ]
+    },
+    {
+      "row_id": 313,
+      "omop_concept_id": "1617103",
+      "omop_concept_name": "Glucose standard deviation Calculated",
+      "reasoning": "Glucose standard deviation bcs gluk-sd ; Calculated bcs SD is a calculated CGM metric ; no unit or values present (target_unit mg/L differs from typical Finnish mmol/L)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091739",
+          "reason": "If -sd actually stores CV% (SD/mean) rather than absolute standard deviation."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No molar ([Moles/volume]) glucose standard deviation candidate exists in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 314,
+      "omop_concept_id": "3005570",
+      "omop_concept_name": "Glucose [Moles/volume] in Urine",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs value_missing_p 46.82 (<=80), POS+NEG 36% (<80%), and numeric deciles 0 to 3 matching mmol/l ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "If u-gluk-0 is qualitative u-gluk-o where 36% POS/NEG and 0 values reflect qualitative/semi-quantitative reporting."
+        },
+        {
+          "omop_concept_id": "3008770",
+          "reason": "If numeric mmol/l steps (e.g. 0, 3) come specifically from urine test strip reading."
+        }
+      ]
+    },
+    {
+      "row_id": 315,
+      "omop_concept_id": "3005570",
+      "omop_concept_name": "Glucose [Moles/volume] in Urine",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs numeric deciles 1046 to 1480 indicating quantitative reporting (SI preference) though magnitude is atypical for mmol/l ; in Urine bcs prefix u- ; suffix -de unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020399",
+          "reason": "If deciles 1046-1480 represent mass concentration (e.g. mg/L) rather than molar concentration."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix -de is unexplained and the narrow range 1046-1480 is anomalous for routine urine glucose."
+        }
+      ]
+    },
+    {
+      "row_id": 316,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs pos_neg_p NEG 89% (>=80%) and 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 317,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs suffix -o., pos_neg_p POS 9% NEG 90% (99% >=80%), and 99.96% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 318,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs suffix -ov, pos_neg_p POS 6% NEG 94% (100% >=80%), and 100% missing numeric values ; in Urine bcs prefix u- ; no explicit strip method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "If -ov denotes qualitative vieritutkimus (POC test strip)."
+        }
+      ]
+    },
+    {
+      "row_id": 319,
       "omop_concept_id": "3009261",
       "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
-      "reasoning": "Glucose bcs u-gluk in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles all 0 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 259,
-      "omop_concept_id": "3035350",
-      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
-      "reasoning": "Ketones bcs u-keto in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-1 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 260,
-      "omop_concept_id": "3000348",
-      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
-      "reasoning": "Leukocyte esterase bcs u-leuk on a urine dipstick detects leukocyte esterase ; [Presence] bcs -o suffix and ordinal deciles 0-2 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 261,
-      "omop_concept_id": "3021601",
-      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
-      "reasoning": "Nitrite bcs u-nitr in TEST_NAME ; [Presence] bcs -o suffix and binary deciles 0-1 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 262,
-      "omop_concept_id": "3022621",
-      "omop_concept_name": "pH of Urine by Test strip",
-      "reasoning": "pH bcs u-ph in TEST_NAME and deciles 5.5-7 ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 263,
-      "omop_concept_id": "3014051",
-      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
-      "reasoning": "Protein bcs u-prot in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-2 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs pos_neg_p NEG 95% (>=80%) and 95.97% missing numeric values ; in Urine bcs prefix u- ; by Test strip bcs -pi (pikatesti/rapid strip test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Plainer concept without Test strip if -pi is a local clinic code rather than pikatesti."
+        }
+      ]
     }
   ],
-  "reflection": "All 34 rows in group 7 (point-of-care `pika` tests and `oma-u-tutk`/`pikau-stix` urine dipstick tests) could be mapped to `in_target = TRUE` LOINC concepts. Key observations: (1) The earlier pass's guesses systematically omitted the `by Rapid immunoassay` method on `pika` CRP and Troponin T codes (`1469985` and `1469858`) and misread `b-pikacrp` as `in Blood` even though no plain `C reactive protein [Mass/volume] in Blood` concept exists in the candidates; (2) For `oma-u-tutk,*`, the earlier guesses assumed `by Test strip` even though the code itself only says `oma-u-tutk` ('own urine exam'), whereas `pikau-stix,*` explicitly states `stix`, so `oma-u-tutk` was mapped to the methodless `... in Urine` concepts with the `by Test strip` concepts listed as alternatives; (3) In `oma-u-tutk` and `pikau-stix`, numeric deciles `0`–`4` represent ordinal dipstick grades (`0` to `4+`) rather than quantitative concentrations, so `[Presence]` remains appropriate even when `value_missing_p` is low; (4) Similarly, `pika-crp-o` and `pika-tropt` had high missing numeric values or `-o` suffixes, yet `ABOVE`/`BELOW` shares (86%–97%) proved they are limit-censored quantitative assays."
+  "reflection": "All 49 rows in Group 7 (glucose measurements, OGTT challenges/panels, CGM metrics, and urine glucose) could be mapped, though several required careful handling of Finnish suffixes and candidate gaps: (1) **CGM metrics (`-gluk-tbr`, `-gluk-tir`, `pt-gluk-sd`)**: `-gluk-tir` (row 272) had no LOINC single-value concept in the candidate list, requiring the SNOMED concept `37174353` (`Percentage of time in target glucose range...`); `pt-gluk-sd` (row 313) only had `1617103` (`Glucose standard deviation Calculated`, target_unit `mg/L`) with no `[Moles/volume]` SD candidate. (2) **POC / `-vt` / `vieri` codes (`b-gluk-vt`, `p-gluk-vt`, `gluk-vieri`, `glukvieri`)**: the candidate list has `by Glucometer` only for `Capillary blood` (`3001501`) and `by Automated test strip` for `Blood` (`43055143`), with no POC/strip qualifier for `Serum or Plasma` (`p-gluk-vt`, rows 303-304) or generic `by Glucometer` in `Blood`. Row 303 (`p-gluk-vt`) also had an erroneous `UNIT` of `1` contradicted by `mmol/l` values and reference ranges. (3) **Panel vs component disambiguation**: `glukbel-vp` appeared both as a 2h OGTT component with `mmol/l` values and 2h reference ranges (row 288) and as a valueless order row mapped to the 2-hour OGTT panel (row 289); `pt-gluk-r8` (row 311) lacked a duration-unspecified Serum/Plasma OGTT panel candidate. (4) **Ambiguous/anomalous rows**: `u-gluk-0` (row 314) had 53% numeric values (`0` to `3`) alongside 36% `POS`/`NEG`, landing on quantitative `[Moles/volume]` by the <=80% missing-value rule; `u-gluk-de` (row 315) had an unexplained `-de` suffix and anomalously narrow values (`1046-1480`). (5) **Auto-decoder pitfalls**: `suffix_meaning` misread `cb-gluk-v` (`-v` -> `Free or unconjugated`) and `fp-gluk-p` (`-p` -> `Upright (standing)`), which were properly overridden by clinical context."
 }

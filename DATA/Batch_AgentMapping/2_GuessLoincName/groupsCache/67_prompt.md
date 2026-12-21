@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,52 +158,19 @@ Here is group 67 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3117 | -cmvvi |  |  | 652 | 333 | 100% | name | 100 |  |  | N[9] |  | -Cytomegalovirus, viljely |  |  |  |
-| 3118 | li-tbeab |  |  | 1090 | 1034 | 100% | name | 100 |  |  | N[182] |  | Li-Puutiaisaivokuumevirus, vasta-aineet |  | Cerebrospinal fluid |  |
-| 3119 | li-tbeabg |  |  | 654 | 613 | 100% | name | 100 |  |  | N[52] | POS 8%, NEG 29%, BELOW 61% | Li-Puutiaisaivokuumevirus, IgG-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3120 | li-tbeabm |  |  | 1361 | 1259 | 100% | name | 100 |  |  | N[162];A[53] | POS 5%, NEG 92% | Li-Puutiaisaivokuumevirus, IgM-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3121 | li-vzvab |  |  | 646 | 570 | 100% | name | 100 |  |  | N[7] |  | Li-Vesirokkovirus, vasta-aineet |  | Cerebrospinal fluid |  |
-| 3122 | li-vzvabg |  |  | 1117 | 1017 | 92% | name | 100 |  |  | N[7] | NEG 22%, ABOVE <1%, BELOW 69% | Li-Vesirokkovirus, IgG-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3123 | li-vzvabm |  |  | 1208 | 1094 | 100% | name | 100 |  |  | N[11] | NEG 95%, BELOW <1% | Li-Vesirokkovirus, IgM-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3124 | s-cmvab |  |  | 16285 | 10934 | 100% | name | 100 |  |  | N[3020];A[32] |  | S -Cytomegalovirus, vasta-aineet |  | Serum |  |
-| 3125 | s-cmvabg | au/ml | au/ml | 3539 | 2763 | 21% | name+unit+values | 0 | [50, 84, 110, 130, 150, 170, 190, 210, 230] |  | N[1222] |  | S -Cytomegalovirus, IgG-vasta-aineet |  | Serum |  |
-| 3126 | s-cmvabg | eiu | eiu | 1666 | 1118 | 10% | name+unit+values | 0 | [21, 29, 35, 41, 48, 54, 63, 74, 103] |  | N[45] |  | S -Cytomegalovirus, IgG-vasta-aineet |  | Serum |  |
-| 3127 | s-cmvabg | u/ml | u/ml | 2900 | 2236 | 17% | name+unit+values | 0 | [58, 80, 93, 102, 112, 122, 132, 144, 160] | AF[0,12] AM[0,12] | N[26];A[896];H[203] |  | S -Cytomegalovirus, IgG-vasta-aineet |  | Serum |  |
-| 3128 | s-cmvabg |  |  | 8606 | 5765 | 51% | name+values | 96.6 | [25.9, 45.6, 65.7, 76.6, 85.4, 94, 100, 130, 180] | AF[0,12] AM[0,12] | N[1898];A[391];H[35] | POS 4%, NEG 6%, ABOVE 33%, BELOW 48% | S -Cytomegalovirus, IgG-vasta-aineet |  | Serum |  |
-| 3129 | s-cmvabm |  |  | 15679 | 10703 | 99% | name+values | 99.04 | [5.28, 6.22, 7.2, 8.45, 9.58, 11.6, 14.4, 20.1, 29.5] | AF[,18] | N[2826];A[532] | POS 7%, NEG 81%, BELOW 5% | S -Cytomegalovirus, IgM-vasta-aineet |  | Serum |  |
-| 3130 | s-ebnaab |  |  | 641 | 565 | 82% | name | 97.66 |  |  | A[95] | POS 14%, NEG 6%, ABOVE 7%, BELOW 3% | S -Epstein-Barrin virus, tuma-antigeeni, vasta-aineet |  | Serum |  |
-| 3131 | s-ebvab |  |  | 14833 | 11324 | 100% | name | 100 |  |  | N[2912] |  | S -Epstein-Barrin virus, vasta-aineet |  | Serum |  |
-| 3132 | s-ebvabg | eiu | eiu | 861 | 712 | 6% | name+unit+values | 0 | [20, 30, 45, 55, 60, 70, 80, 85, 95] |  | N[42] |  | S -Epstein-Barrin virus, IgG-vasta-aineet |  | Serum |  |
-| 3133 | s-ebvabg | u/ml | u/ml | 7912 | 6548 | 54% | name+unit+values | 0 | [66, 100, 130, 152, 180, 210, 280, 387, 565] | AF[0,20] AM[0,20] | N[1696];A[582];H[295] |  | S -Epstein-Barrin virus, IgG-vasta-aineet |  | Serum |  |
-| 3134 | s-ebvabg |  |  | 5864 | 4503 | 40% | name+values | 92.85 | [45, 65, 84, 100, 140, 171, 249, 330, 460] | AF[0,20] AM[0,20] | N[1194];A[480];H[91] | POS 7%, NEG 3%, ABOVE 51%, BELOW 26% | S -Epstein-Barrin virus, IgG-vasta-aineet |  | Serum |  |
-| 3135 | s-ebvabm |  |  | 14577 | 11232 | 99% | name | 99.65 |  | AF[,20] | N[3007];A[177] | POS 4%, NEG 83%, ABOVE <1%, BELOW 6% | S -Epstein-Barrin virus, IgM-vasta-aineet |  | Serum |  |
-| 3136 | s-hhv6ab |  |  | 692 | 547 | 100% | name | 100 |  |  | N[84] |  | S -Human herpes -virus 6, vasta-aineet |  | Serum |  |
-| 3137 | s-hhv6abg | eiu | eiu | 777 | 682 | 73% | name+unit+values | 0 | [26, 40, 52, 65, 79, 91, 103, 123, 149] |  | N[51] |  | S -Human herpesvirus-6, IgG-vasta-aineet |  | Serum |  |
-| 3138 | s-hhv6abm |  |  | 1067 | 900 | 100% | name | 100 |  |  | N[90] | POS 6%, NEG 89% | S -Human herpesvirus-6, IgM-vasta-aineet |  | Serum |  |
-| 3139 | s-jcvab |  |  | 1753 | 649 | 100% | name | 100 |  |  | N[545];A[109] | POS 29%, NEG 62% | S -JC-virus, vasta-aineet |  | Serum |  |
-| 3140 | s-morbab |  |  | 1165 | 1099 | 100% | name | 100 |  |  | N[357] |  | S -Tuhkarokkovirus, vasta-aineet |  | Serum |  |
-| 3141 | s-morbabg |  |  | 1695 | 1602 | 81% | name | 98.53 |  |  | N[662];A[63] | POS 63%, NEG 6%, ABOVE 19%, BELOW 2% | S -Tuhkarokkovirus, IgG-vasta-aineet |  | Serum |  |
-| 3142 | s-morbabm |  |  | 1059 | 1022 | 100% | name | 100 |  |  | N[338] | NEG 92% | S -Tuhkarokkovirus, IgM-vasta-aineet |  | Serum |  |
-| 3143 | s-parvab |  |  | 3284 | 2545 | 100% | name | 100 |  |  | N[452];A[26] |  | S -Parvovirus, vasta-aineet |  | Serum |  |
-| 3144 | s-parvabg | titre | titre | 561 | 470 | 18% | name+unit+values | 0 | [200, 400, 800, 800, 800, 1600, 1600, 1600, 1600] |  | N[59];A[19] |  | S -Parvovirus, IgG-vasta-aineet |  | Serum |  |
-| 3145 | s-parvabg |  |  | 2218 | 1740 | 70% | name+values | 92.11 | [4.6, 10, 27, 46.7, 200, 400, 800, 1600, 1600] | AF[0,0.9] | N[391];A[130];H[44] | POS 13%, NEG 16%, ABOVE 11%, BELOW 48% | S -Parvovirus, IgG-vasta-aineet |  | Serum |  |
-| 3146 | s-parvabm |  |  | 3154 | 2543 | 100% | name | 99.49 |  |  | N[435];A[20] | POS 2%, NEG 92%, BELOW <1% | S -Parvovirus, IgM-vasta-aineet |  | Serum |  |
-| 3147 | s-puumab |  |  | 6059 | 5277 | 100% | name | 100 |  |  | N[891];A[12] | POS <1%, NEG <1% | S -Puumala-virus, vasta-aineet |  | Serum |  |
-| 3148 | s-puumabg |  |  | 5672 | 5147 | 98% | name+values | 93.48 | [0.11, 0.16, 0.19, 0.24, 0.3, 0.37, 0.53, 1.15, 3.05] |  | N[875];A[203];H[61] | POS 12%, NEG 62%, ABOVE <1%, BELOW 15% | S -Puumala-virus, IgG-vasta-aineet |  | Serum |  |
-| 3149 | s-puumabm |  |  | 6048 | 5450 | 100% | name+values | 94.26 | [0.22, 0.28, 0.32, 0.37, 0.4, 0.5, 0.64, 1.08, 3.65] |  | N[822];A[236];AA[9];H[74] | POS 8%, NEG 81% | S -Puumala-virus, IgM-vasta-aineet |  | Serum |  |
-| 3150 | s-puumabo |  |  | 3123 | 2713 | 100% | name | 100 |  |  | N[230];A[142] | POS 9%, NEG 64% | S -Puumala-virus, IgM-vasta-aineet (kval) |  | Serum |  |
-| 3151 | s-sindab |  |  | 1126 | 913 | 100% | name | 100 |  |  | N[135] | POS 2% | S -Sindbis-virus, vasta-aineet |  | Serum |  |
-| 3152 | s-sindabg |  |  | 998 | 860 | 96% | name | 99.2 |  |  | N[127];A[95] | POS 19%, NEG 54%, BELOW 19% | S -Sindbis-virus, IgG-vasta-aineet |  | Serum |  |
-| 3153 | s-sindabm |  |  | 1043 | 892 | 100% | name | 100 |  |  | N[139];A[53] | POS 14%, NEG 75% | S -Sindbis-virus, IgM-vasta-aineet |  | Serum |  |
-| 3154 | s-tbeab |  |  | 2586 | 2277 | 100% | name | 100 |  |  | N[461];A[9] |  | S -Puutiaisaivokuumevirus, vasta-aineet |  | Serum |  |
-| 3155 | s-tbeabg |  |  | 1722 | 1550 | 89% | name | 99.3 |  | AF[,16] AM[,16] | N[483];A[50] | POS 7%, NEG 20%, ABOVE 3%, BELOW 43% | S -Puutiaisaivokuumevirus, IgG-vasta-aineet |  | Serum |  |
-| 3156 | s-tbeabm |  |  | 2649 | 2353 | 99% | name | 98.23 |  |  | N[414];A[114] | POS 7%, NEG 89% | S -Puutiaisaivokuumevirus, IgM-vasta-aineet |  | Serum |  |
-| 3157 | s-virab |  |  | 1327 | 1069 | 100% | name | 100 |  |  | N[51] |  | S -Virus, vasta-aineet |  | Serum |  |
-| 3158 | s-vzvab |  |  | 8817 | 7533 | 100% | name | 100 |  |  | N[1956] |  | S -Vesirokkovirus, vasta-aineet |  | Serum |  |
-| 3159 | s-vzvabg | eiu | eiu | 3821 | 3520 | 39% | name+unit+values | 0 | [26, 39, 50, 58, 66, 72, 78, 85, 95] |  | N[767] |  | S -Vesirokkovirus, IgG-vasta-aineet |  | Serum |  |
-| 3160 | s-vzvabg | index | index | 536 | 508 | 5% | name+unit+values | 0 | [22, 26, 28, 30, 31, 33, 34, 36, 37] |  | N[496] |  | S -Vesirokkovirus, IgG-vasta-aineet |  | Serum |  |
-| 3161 | s-vzvabg | iu/l | iu/l | 1514 | 1360 | 15% | name+unit+values | 0 | [334, 485, 787, 1089, 1454, 1885, 2354, 3025, 3811] |  | N[521] |  | S -Vesirokkovirus, IgG-vasta-aineet |  | Serum |  |
-| 3162 | s-vzvabg | miu/ml | miu/ml | 1567 | 1494 | 16% | name+unit+values | 0 | [366.5, 589, 803.2, 1006, 1290, 1500, 1756, 2018, 2480] | AF[0,150] AM[0,150] | N[123];A[71];H[144] |  | S -Vesirokkovirus, IgG-vasta-aineet |  | Serum |  |
-| 3163 | s-vzvabg |  |  | 2389 | 2249 | 24% | name+values | 79.2 | [16, 31, 48, 63, 78, 122.8, 469, 1231, 2003] | AF[100,150] | N[446];A[16];H[69] | POS 44%, NEG 4%, ABOVE 11%, BELOW 14% | S -Vesirokkovirus, IgG-vasta-aineet |  | Serum |  |
-| 3164 | s-vzvabm |  |  | 8800 | 7855 | 100% | name+values | 98.69 | [0.1, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3, 0.4, 0.5] | AF[0,0.89] | N[1851];A[54] | POS 2%, NEG 93%, BELOW <1% | S -Vesirokkovirus, IgM-vasta-aineet |  | Serum |  |
+| 3060 | -hinfnho |  |  | 311 | 274 | 100% | name | 100 |  |  | N[11] | POS 5%, NEG 93% |  |  |  |  |
+| 3061 | -hinnho |  |  | 3635 | 2441 | 100% | name | 100 |  |  | N[14] | POS 7%, NEG 61% |  |  |  |  |
+| 3062 | -inabnhoho |  |  | 387 | 351 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3063 | -inanho |  |  | 356 | 325 | 100% | name | 100 |  |  |  | NEG 88% |  |  |  |  |
+| 3064 | -inanhoho |  |  | 409 | 369 | 100% | name | 100 |  |  | A[70] | NEG 82% |  |  |  |  |
+| 3065 | -inbnho |  |  | 356 | 325 | 100% | name | 100 |  |  | A[7] | NEG 97% |  |  |  |  |
+| 3066 | -inbnhoho |  |  | 411 | 370 | 100% | name | 100 |  |  | A[30] | NEG 92% |  |  |  |  |
+| 3067 | -pinfnho |  |  | 5039 | 3387 | 100% | name | 100 |  |  | N[17] | POS 2%, NEG 69% |  |  |  |  |
+| 3068 | -tintnho |  |  | 606 | 507 | 100% | name | 100 |  |  | N[105] | POS 4%, NEG 93% |  |  |  |  |
+| 3069 | hinflnho |  |  | 752 | 648 | 100% | name | 100 |  |  | A[20] | POS 8%, NEG 92% |  |  |  |  |
+| 3070 | inanho |  |  | 7498 | 5287 | 100% | name | 100 |  |  |  | POS 3%, NEG 64% |  |  |  |  |
+| 3071 | inbnho |  |  | 7498 | 5287 | 100% | name | 100 |  |  |  | POS <1%, NEG 67% |  |  |  |  |
+| 3072 | infnho |  |  | 766 | 674 | 100% | name | 100 |  |  | A[24] |  |  |  |  |  |
+| 3073 | li-hainnho |  |  | 228 | 214 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Cerebrospinal fluid |  |
+| 3074 | li-hinfnho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
 

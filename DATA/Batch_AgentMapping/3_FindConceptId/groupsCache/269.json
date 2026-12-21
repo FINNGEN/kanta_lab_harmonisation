@@ -1,0 +1,532 @@
+{
+  "rows": [
+    {
+      "row_id": 11675,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs b-lcd34 and LongName B -Leukosyytit, CD34 alaluokka ; [#/volume] bcs unit e6/l and values [3..64] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11676,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs b-lcd34 and LongName B -Leukosyytit, CD34 alaluokka ; [#/volume] bcs unit e9/l and values [0.006..0.131] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11677,
+      "omop_concept_id": "40762156",
+      "omop_concept_name": "Lymphocyte proliferation panel - Blood",
+      "reasoning": "Lymphocyte proliferation panel bcs b-ly-s and LongName B -Lymfosyytit, stimulaatiokoe with no unit or values ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040037",
+          "reason": "Could be the interpretation concept if N[44] flags reflect a single summary interpretation rather than a panel order."
+        },
+        {
+          "omop_concept_id": "4098187",
+          "reason": "SNOMED Lymphocyte proliferation test without restricting to panel vs single result, though it lacks the Blood specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 11678,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs b-lycd4 and LongName B -Lymfosyytti CD4-alaluokka ; [#/volume] bcs standard reporting of lymphocyte CD4 counts in Finnish labs (no unit or values present) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values are present to confirm [#/volume] vs % of lymphocytes, and no plain CD4 cells [#/volume] in Blood concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 11679,
+      "omop_concept_id": "21493690",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood",
+      "reasoning": "Lymphocyte subset panel bcs b-lydiff and LongName B -Lymfosyytit, erittely with no unit or values (clinical Finnish B-LyDiff covers T, B, and NK subsets) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4293725",
+          "reason": "SNOMED Lymphocyte subsets matches the breadth of B -Lymfosyytit, erittely without assuming T/B/NK subsets, though it lacks Blood."
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "T-cell subsets CD4 and CD8 panel - Blood if the local B-LyDiff orders only CD4/CD8 subsets."
+        }
+      ]
+    },
+    {
+      "row_id": 11680,
+      "omop_concept_id": "3004327",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Lymphocytes bcs b-lymfosyytit,3-osa ; [#/volume] bcs unit e9/l, values [1.1..2.8], and ref AF[1.3,3.6] ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs 3-osa (3-part automated differential)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11681,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs b-lymfosyytit,abs ; [#/volume] bcs abs, unit e9/l, values [1.13..3.08], and ref AF[1.3,3.6] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11682,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19-solut in b-lymfosyytit,b-cd19-solut ; [#/volume] bcs unit e6/l and values [16..441] ; in Blood bcs leading prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11683,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19-solut in b-lymfosyytit,b-cd19-solut ; [#/volume] bcs pos_neg_p BELOW 92% and L[37] confirming quantitative count at detection limit, reported in e6/l in Finland ; in Blood bcs leading prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present to rule out a percentage of lymphocytes rather than [#/volume]."
+        }
+      ]
+    },
+    {
+      "row_id": 11684,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3-solut in b-lymfosyytit,t-cd3-solut ; [#/volume] bcs unit e6/l and values [460..2352] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11685,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4-solut (T-lymphocyte CD4 cells) in b-lymfosyytit,t-cd4-solut ; [#/volume] bcs unit e6/l and values [195..1354] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11686,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain CD8 cells [#/volume] in Blood or CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood for b-lymfosyytit,t-cd8-solut (only narrow CD8 sub-subsets such as CD8+CD38+ or CD4/CD8 ratios were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11687,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs b-lymfosyytitsuhde, unit %, values [18..44], and ref AF[20,45] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11688,
+      "omop_concept_id": "21493690",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood",
+      "reasoning": "Lymphocyte subset panel bcs b-lymfosyyttienerittely with no unit or values (clinical Finnish lymphocyte differentiation panel covers T, B, and NK subsets) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4293725",
+          "reason": "SNOMED Lymphocyte subsets matches the unspecific text without assuming T/B/NK subsets, though it lacks Blood."
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "T-cell subsets CD4 and CD8 panel - Blood if the local test orders only CD4/CD8 subsets."
+        }
+      ]
+    },
+    {
+      "row_id": 11689,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs b-monos, LongName B -Monosyytit, unit %, values [5.9..13], and ref AF[1,11] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11690,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs b-monos and LongName B -Monosyytit ; [#/volume] bcs unit e9/l, values [0.33..0.94], and ref AF[0.2,0.8] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11691,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs b-monos and LongName B -Monosyytit ; [#/volume] bcs ref AF[0.2,0.8] AM[0.2,0.8] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11692,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs b-monosyytit ; [#/volume] bcs unit e9/l, values [0.35..0.9], and ref AF[0.2,0.8] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11693,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs b-monosyytit ; [#/volume] bcs ref AF[0.2,0.8] AM[0.2,0.8] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11694,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs b-monosyytitsuhde, unit %, values [6..12], and ref AF[1,11] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11695,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trom and LongName B -Trombosyytit ; [#/volume] bcs standard platelet reporting (unit % has 0% share with no values and is likely spurious) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % with no numeric values or reference ranges to verify whether % is a data-entry error for e9/l or a plateletcrit/ratio."
+        }
+      ]
+    },
+    {
+      "row_id": 11696,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trom and LongName B -Trombosyytit ; [#/volume] bcs unit e9/l, values [153..375], and ref AF[150,360] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11697,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trom and LongName B -Trombosyytit ; [#/volume] bcs ref AF[150,360] AM[150,360] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11698,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trombosyytit ; [#/volume] bcs unit e9/l, values [156..367], and ref AF[150,360] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11699,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trombosyytit ; [#/volume] bcs ref AF[150,360] AM[150,360] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11700,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trombosyytit,sitraattiveri ; [#/volume] bcs unit e9/l and values [24..219] ; in Blood bcs prefix b- and sitraattiveri (citrated blood, though no citrated blood candidate is available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "sitraattiveri specifies citrated blood rather than generic Blood, and no Citrated blood candidate was retrieved."
+        }
+      ]
+    },
+    {
+      "row_id": 11701,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs b-trombosyytit-pvk:nosana ; [#/volume] bcs unit e9/l, values [200..343], and ref AF[150,360] ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11702,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs l-lymfosyytit(l-ly) with prefix l- (Leukocyte), unit %, values [19..45], and ref AF[20,45] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11703,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monos with prefix l- (Leukocyte) and analyte_meaning Monosyytit, unit %, values [5.2..13], and ref AF[3,11] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11704,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs l-monos and analyte_meaning Monosyytit ; [#/volume] bcs unit e9/l, values [0.33..0.87], and ref AF[0.2,0.8] (overriding l- prefix) ; in Blood bcs standard blood leukocyte count convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11705,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monos with prefix l- (Leukocyte), analyte_meaning Monosyytit, and ref AF[4,12] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11706,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monosyytit with prefix l- (Leukocyte), unit %, values [5..13.1], and ref AF[1,11] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11707,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monosyytit with prefix l- (Leukocyte) and ref AF[1,11] AM[1,11] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11708,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monosyytit(l-mono) with prefix l- (Leukocyte), unit %, values [6..12], and ref AF[2,12] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11709,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list lacks a concept for Monocytes+Other cells/Leukocytes in Blood (l-monosyytit+muut with values [5.2..15] and ref AF[1,18]); Lymphocytes+Monocytes and Monocytes+Macrophages do not match.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11710,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monosyytti with prefix l- (Leukocyte), unit %, values [6..13], and ref AF[3,11] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11711,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monosyytti with prefix l- (Leukocyte) and ref AF[3,11] AM[3,11] ; in Blood bcs standard blood leukocyte differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11712,
+      "omop_concept_id": "3037577",
+      "omop_concept_name": "Monocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Monocytes/Leukocytes bcs li-monos, analyte_meaning Monosyytit, unit %, and values [1..30] ; in Cerebral spinal fluid bcs prefix li- and prefix_meaning Cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11713,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells bcs t-cd4/cd8-suhde in ly-lymfosyytit,t-cd4/cd8-suhde ; [# Ratio] bcs suhde and values [0.5..2.8] ; in Blood bcs standard specimen for lymphocyte subset ratio (no explicit blood prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020073",
+          "reason": "in Specimen avoids assuming Blood since the code carries only the ly- (Lymphocyte) prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 11714,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfosyytit,3-osa, unit %, values [16.5..41.8], and ref AF[20,45] ; in Blood bcs CBC blood ref range (no specimen stated in code) ; by Automated count bcs 3-osa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11715,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfosyytit,5-osa, unit %, values [20.1..43.9], and ref AF[20,45] ; in Blood bcs CBC blood ref range (no specimen stated in code) ; by Automated count bcs 5-osa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11716,
+      "omop_concept_id": "4293725",
+      "omop_concept_name": "Lymphocyte subsets",
+      "reasoning": "Lymphocyte subsets bcs lymfosyytit,erittely with no unit, no values, and no specimen prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493690",
+          "reason": "LOINC Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood if this corresponds to the standard blood B-LyDiff panel."
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "T-cell subsets CD4 and CD8 panel - Blood if only CD4/CD8 subsets are ordered."
+        }
+      ]
+    },
+    {
+      "row_id": 11717,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfosyytit-osuus, unit %, values [21..45], and ref AF[20,45] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11718,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfosyytitosuus, unit %, values [20..43], and ref AF[20,45] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11719,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs monos, analyte_meaning Monosyytit, unit %, values [6..12], and ref AF[2,10] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11720,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs monos, analyte_meaning Monosyytit, values [10.2..15], and ref AF[2,10] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11721,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs monosyytit, unit %, values [5..13], and ref AF[3,11] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11722,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs unit e9/l, values [0.29..0.74], and ref AF[0.2,0.8] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11723,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs standard primary monocyte count in Finnish labs (no unit or values) ; in Blood bcs routine hematology convention (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019069",
+          "reason": "Monocytes/Leukocytes in Blood if these records represent % differential monocytes rather than absolute count."
+        }
+      ]
+    },
+    {
+      "row_id": 11724,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs monosyytit,5-osa, unit %, values [5.8..11.4], and ref AF[2,10] ; in Blood bcs CBC blood ref range (no specimen stated in code) ; by Automated count bcs 5-osa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11725,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs monosyytit-osuus, unit %, values [6..12], and ref AF[1,11] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11726,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyytit/tvk ; [#/volume] bcs unit e9/l, values [0.2..0.6], and ref AF[0.2,0.8] ; in Blood bcs tvk (complete blood count)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11727,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs monosyytitosuus, unit %, values [6..12], and ref AF[2,12] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11728,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit ; [#/volume] bcs unit e9/l, values [167..364], and ref AF[150,360] ; in Blood bcs CBC blood ref range (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11729,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit,sitraattiveri ; [#/volume] bcs unit e9/l, values [48..227], and ref AF[150,360] ; in Blood bcs sitraattiveri (citrated blood, though no citrated blood candidate is available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "sitraattiveri specifies citrated blood rather than generic Blood, and no Citrated blood candidate was retrieved."
+        }
+      ]
+    },
+    {
+      "row_id": 11730,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit,verestä ; [#/volume] bcs standard platelet reporting in blood (no unit or values) ; in Blood bcs verestä (from blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11731,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit/pvk ; [#/volume] bcs unit e9/l, values [195..350], and ref AF[150,360] ; in Blood bcs pvk (basic blood count)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 269, 55 of 57 rows were mapped—primarily routine hematology counts/differentials (`Lymphocytes`, `Monocytes`, `Platelets`), CSF monocytes (`li-monos`), and lymphocyte subset counts (`CD34`, `CD19`, `CD3`, `CD3+CD4+`, `CD4/CD8` ratio). Two rows could not be mapped due to missing concepts in the candidate pool: `11686` (`b-lymfosyytit,t-cd8-solut`, because neither `CD8 cells [#/volume] in Blood` nor `CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood` was retrieved despite `CD8 cells [#/volume] in Blood` being the guess) and `11709` (`l-monosyytit+muut`, because no `Monocytes+Other cells/Leukocytes in Blood` concept was present). Additional candidate gaps included `Platelets [#/volume] in Citrated blood` (`11700`, `11729`), `CD4 cells [#/volume] in Blood` (`11678`, mapped to `CD3+CD4+`), and an unspecific LOINC `Lymphocyte subset panel - Blood` (`11679`, `11688`, `11716`). Noticeably, rows like `11704` (`l-monos` with `e9/l` and `[0.2,0.8]`) demonstrate why unit and reference ranges must override the `l-` prefix."
+}

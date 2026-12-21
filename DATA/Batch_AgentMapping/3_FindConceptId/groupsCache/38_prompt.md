@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,247 +142,259 @@ Here is group 38.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 255,264,390 |
-| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 267,035,210 |
-| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 4,637,190 |
-| 3013023 | Jo-1 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 100,380 |
-| 3035004 | Microscopic observation [Identifier] in Urine by Cyto stain | LOINC | TRUE |  | 1.000 | 12,620 |
-| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 263,055,230 |
-| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 276,690,310 |
-| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 9,813,340 |
-| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 1.000 | 85,270 |
-| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,420 |
-| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 36,910 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 1.000 | 2,069,150 |
-| 3004097 | Oxygen content in Capillary blood | LOINC | TRUE | mol/L | 1.000 | 29,550 |
-| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 1.000 | 1,080,290 |
-| 3023328 | Complement C3d [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.990 | 0 |
-| 3045238 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.973 | 1,540 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.955 | 169,163,810 |
-| 3005872 | Hemoglobin [Presence] in Blood | LOINC | TRUE |  | 0.949 | 143,870 |
-| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.948 | 162,710,420 |
-| 3018576 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.948 | 14,630 |
-| 40759850 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.946 | 8,580 |
-| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.944 | 80,500 |
-| 3037429 | Mononuclear cells/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.943 | 26,140 |
-| 3034152 | Mononuclear cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.941 | 16,830 |
-| 3009490 | Mononuclear cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.941 | 33,060 |
-| 3004411 | Monocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.939 | 79,190 |
-| 3006250 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.935 | 0 |
-| 42868549 | Mononuclear cells/Leukocytes in Pleural fluid by Automated count | LOINC | TRUE | % | 0.927 | 0 |
-| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.926 | 1,803,510 |
-| 42868528 | Mononuclear cells/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.920 | 0 |
-| 3017916 | Jo-1 extractable nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.918 | 27,120 |
-| 40766262 | Jo-1 extractable nuclear Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.918 | 0 |
-| 3011136 | Eosinophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.917 | 7,070 |
-| 3016970 | Eosinophils/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.917 | 221,780 |
-| 3038104 | Monocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.917 | 2,797,130 |
-| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.917 | 153,493,630 |
-| 3002521 | Monocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.917 | 0 |
-| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.915 | 137,788,160 |
-| 647285 | Jo-1 extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.915 | 0 |
-| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.914 | 1,283,810 |
-| 3039367 | Monocytes+Macrophages/Leukocytes in Blood | LOINC | TRUE | % | 0.914 | 0 |
-| 3011429 | Monocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.913 | 10,660 |
-| 3020326 | Toxoplasma gondii Ab [Titer] in Serum by Hemagglutination | LOINC | TRUE | 1 | 0.912 | 0 |
-| 3024408 | Eosinophils/Leukocytes in Urine sediment by Manual count | LOINC | TRUE | % | 0.912 | 122,460 |
-| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.912 | 1,650 |
-| 3033043 | Mononuclear cells/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.909 | 2,680 |
-| 3032265 | Toxoplasma gondii Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
-| 3003611 | Monocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.907 | 67,380 |
-| 3030357 | Immature monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.907 | 0 |
-| 3020688 | Eosinophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.906 | 2,130 |
-| 3006803 | Eosinophils/Leukocytes in Nose by Manual count | LOINC | TRUE | % | 0.906 | 3,710 |
-| 40758897 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.905 | 19,000 |
-| 3014505 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.905 | 1,220 |
-| 3022907 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.905 | 88,920 |
-| 42529053 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.902 | 0 |
-| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.901 | 2,504,440 |
-| 4160052 | Capillary oxygen content | SNOMED | TRUE |  | 0.901 | 0 |
-| 3019402 | Monocytes Abnormal/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.899 | 0 |
-| 3040708 | Monocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.898 | 25,350 |
-| 3012055 | Complement C4d [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.896 | 0 |
-| 3011198 | Toxoplasma gondii IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.896 | 0 |
-| 40758898 | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.894 | 0 |
-| 3033173 | Hemoglobin [Presence] in Specimen | LOINC | TRUE |  | 0.894 | 153,620 |
-| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.893 | 58,800 |
-| 3032084 | Eosinophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 1,335,220 |
-| 3037577 | Monocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.892 | 68,730 |
-| 3037855 | Complement C3 fragment [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.888 | 0 |
-| 3006637 | Toxoplasma gondii IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.888 | 0 |
-| 3032917 | Immature eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 0 |
-| 3031141 | Monocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.887 | 1,329,820 |
-| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.887 | 102,610 |
-| 3016825 | Microscopic observation [Identifier] in Body fluid by Cyto stain | LOINC | TRUE |  | 0.885 | 2,530 |
-| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 11,070 |
-| 3043387 | Monocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.885 | 78,870 |
-| 3008905 | Diffusion capacity.carbon monoxide | LOINC | TRUE |  | 0.884 | 69,320 |
-| 3031781 | Immature monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 0 |
-| 3028874 | Hemoglobin [Presence] in Body fluid | LOINC | TRUE |  | 0.884 | 0 |
-| 40758896 | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.883 | 2,180 |
-| 3021940 | Eosinophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.882 | 36,630 |
-| 3033861 | Mononuclear cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.882 | 28,650 |
-| 44787042 | Monocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3029581 | Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.880 | 928,130 |
-| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.878 | 55,160 |
-| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.878 | 48,290 |
-| 3021901 | Oxygen saturation in Capillary blood | LOINC | TRUE |  | 0.878 | 682,180 |
-| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 0.878 | 3,100,570 |
-| 3016123 | Toxoplasma gondii IgG Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.878 | 1,700 |
-| 3010475 | Direct antiglobulin test.complement specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.877 | 21,140 |
-| 40767503 | Oxygen content in Capillary blood by calculation | LOINC | TRUE | % | 0.877 | 0 |
-| 3000121 | Eosinophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.876 | 9,610 |
-| 3013758 | Toxoplasma gondii IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.875 | 4,450 |
-| 3027359 | Monocytes/Leukocytes in Urine | LOINC | TRUE | % | 0.875 | 0 |
-| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.874 | 0 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.873 | 8,120 |
-| 3042424 | Monocytoid cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.873 | 17,060 |
-| 3025986 | Microscopic observation [Identifier] in Specimen by Cyto stain | LOINC | TRUE |  | 0.872 | 43,000 |
-| 3013084 | Monocytes Abnormal/Leukocytes in Blood | LOINC | TRUE | % | 0.872 | 0 |
-| 3012512 | Microscopic observation [Identifier] in Sputum by Cyto stain | LOINC | TRUE |  | 0.872 | 0 |
-| 44787047 | Eosinophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.871 | 0 |
-| 1617445 | Oxygen content in Central venous blood | LOINC | TRUE | mol/L | 0.871 | 0 |
-| 3036563 | Toxoplasma gondii Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.868 | 0 |
-| 3031793 | Immature monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.868 | 0 |
-| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.866 | 11,072,790 |
-| 3019847 | Complement C3b-C4b receptor [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.866 | 0 |
-| 3021855 | Mononuclear cells [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.865 | 4,680 |
-| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 0.865 | 52,179,580 |
-| 3026260 | Monocytes Abnormal [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.865 | 7,850 |
-| 3001893 | Eosinophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.865 | 64,780 |
-| 3026397 | Monocytes+Macrophages/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.865 | 40,970 |
-| 3016719 | Toxoplasma gondii IgM Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.864 | 0 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.864 | 3,880,820 |
-| 42870577 | Diffusion capacity.carbon monoxide/Alveolar volume adjusted for hemoglobin | LOINC | TRUE |  | 0.863 | 0 |
-| 3017620 | Toxoplasma gondii IgM Ab [Titer] in Serum or Plasma by Immunofluorescence | LOINC | TRUE | 1 | 0.862 | 0 |
-| 40762049 | Direct antiglobulin test.complement C3b+C4d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.862 | 6,500 |
-| 3032929 | Immature eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 0 |
-| 3044904 | Oxygen content in Blood | LOINC | TRUE | mol/L | 0.861 | 655,970 |
-| 40763483 | Toxoplasma gondii IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.861 | 0 |
-| 40758895 | Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.860 | 2,280 |
-| 3040034 | Microscopic observation [Identifier] in Urine by Wright stain | LOINC | TRUE |  | 0.860 | 0 |
-| 44787043 | Monocytes/Leukocytes in Cord blood | LOINC | TRUE | % | 0.860 | 0 |
-| 3018975 | Free Hemoglobin [Presence] in Plasma | LOINC | TRUE |  | 0.858 | 0 |
-| 3031805 | Promonocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.858 | 66,730 |
-| 3038224 | Microscopic observation [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.854 | 15,257,480 |
-| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.853 | 0 |
-| 3033354 | Complement C3d [Entitic number] in Red Blood Cells | LOINC | TRUE |  | 0.853 | 0 |
-| 1175791 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.852 | 0 |
-| 40759592 | Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.851 | 0 |
-| 3041888 | Hemoglobin H [Presence] in Blood | LOINC | TRUE |  | 0.849 | 0 |
-| 3020263 | G Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.849 | 0 |
-| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.849 | 682,270 |
-| 3046299 | Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.848 | 952,780 |
-| 3020119 | I Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.848 | 0 |
-| 3003573 | C Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.848 | 4,960 |
-| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,700 |
-| 3003745 | Microscopic observation [Identifier] in Urine by Gram stain | LOINC | TRUE |  | 0.847 | 545,280 |
-| 40762365 | Oxygen content in Arterial blood by calculation | LOINC | TRUE | % | 0.846 | 3,191,940 |
-| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.846 | 252,239,060 |
-| 40763791 | Oxygen content in Venous blood by calculation | LOINC | TRUE | % | 0.846 | 7,280 |
-| 3035351 | Complement+Immunoglobulin [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.845 | 20,820 |
-| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.845 | 0 |
-| 3034776 | A Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.842 | 0 |
-| 40771499 | Rg Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.837 | 0 |
-| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.837 | 2,280,550 |
-| 3032072 | Eosinophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.836 | 1,110 |
-| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.836 | 0 |
-| 40758729 | Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain | LOINC | TRUE |  | 0.835 | 0 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.833 | 30,240,600 |
-| 3005724 | B Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.831 | 0 |
-| 3964978 | Ge3 Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.826 | 0 |
-| 3006400 | Diffusion capacity.carbon monoxide adjusted for hemoglobin | LOINC | TRUE |  | 0.823 | 8,000 |
-| 3017645 | D Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.821 | 11,870 |
-| 40759046 | IgM [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.821 | 0 |
-| 3033593 | V Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.820 | 0 |
-| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.820 | 45,060 |
-| 3035970 | Hemoglobin Denver [Presence] in Blood | LOINC | TRUE |  | 0.815 | 0 |
-| 3037765 | U Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.813 | 0 |
-| 3029379 | Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.809 | 0 |
-| 3040522 | Hemoglobin M [Presence] in Blood | LOINC | TRUE |  | 0.808 | 0 |
-| 1617299 | Diffusion capacity.carbon monoxide/Predicted | LOINC | TRUE |  | 0.805 | 0 |
-| 3045398 | Protein.monoclonal [Units/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.803 | 1,530 |
-| 3035797 | Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.799 | 98,300 |
-| 3017572 | Hemoglobin A2 [Presence] in Blood | LOINC | TRUE |  | 0.799 | 60,970 |
-| 1616654 | Oxygen [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.792 | 0 |
-| 40483539 | Capillary oxygen saturation | SNOMED | TRUE |  | 0.791 | 0 |
-| 40757541 | Direct antiglobulin test.complement C3 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.790 | 18,900 |
-| 3029338 | Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.790 | 59,730 |
-| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.789 | 1,936,440 |
-| 40759043 | IgG [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.789 | 0 |
-| 3046859 | Protein.monoclonal/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.786 | 83,190 |
-| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.786 | 32,190 |
-| 1617225 | Diffusion capacity.carbon monoxide --pre bronchodilation | LOINC | TRUE |  | 0.785 | 0 |
-| 3015145 | Diffusion capacity.carbon monoxide Predicted | LOINC | TRUE |  | 0.782 | 0 |
-| 1616566 | Diffusion capacity.carbon monoxide --post bronchodilation | LOINC | TRUE |  | 0.777 | 0 |
-| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.776 | 417,580 |
-| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.775 | 2,355,980 |
-| 3039818 | Protein.monoclonal [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.771 | 20,630 |
-| 40767504 | Oxygen content in Arterial cord blood by calculation | LOINC | TRUE | % | 0.770 | 0 |
-| 1176181 | Protein electrophoresis and M protein isotype panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
-| 40762366 | Oxygen capacity [Volume Fraction] in Arterial blood | LOINC | TRUE | % | 0.765 | 98,620 |
-| 4265529 | Carbon monoxide diffusing capacity measurement | SNOMED | TRUE |  | 0.763 | 3,013,090 |
-| 3023300 | Diffusion capacity/Alveolar volume by Single breath.carbon monoxide+Helium | LOINC | TRUE |  | 0.753 | 0 |
-| 3029708 | Protein.monoclonal band 4/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.752 | 0 |
-| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.752 | 489,520 |
-| 37471414 | Single breath carbon monoxide diffusing capacity | SNOMED | FALSE |  | 0.752 | 0 |
-| 1988175 | Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.745 | 0 |
-| 3012384 | IgM [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.745 | 0 |
-| 3029713 | Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.744 | 180,750 |
+| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 10,020 |
+| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 14,130 |
+| 3002224 | Coxsackievirus B IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
+| 3021070 | Enterovirus Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 40759836 | Histone Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
+| 40759850 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 8,580 |
+| 40759843 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
+| 40759844 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
+| 40759849 | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 0 |
+| 43055457 | inFLIXimab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.978 | 8,210 |
+| 3011325 | HIV 1+2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.975 | 6,461,530 |
+| 40762107 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.975 | 0 |
+| 3001120 | Coxsackievirus B IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.974 | 0 |
+| 43533928 | HIV 1+2 IgG Ab [Presence] in Blood by Rapid immunoassay | LOINC | TRUE |  | 0.972 | 0 |
+| 3016294 | Coxsackievirus A IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.970 | 0 |
+| 40766175 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.969 | 0 |
+| 3039965 | Coxsackievirus B IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.966 | 0 |
+| 3035962 | HIV 1+2 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.965 | 1,444,800 |
+| 3005666 | Schistosoma sp Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.964 | 0 |
+| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.963 | 117,310 |
+| 44786773 | Adalimumab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.962 | 7,420 |
+| 3023452 | Smith extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.962 | 0 |
+| 3001775 | Smith extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.962 | 1,116,270 |
+| 3026215 | Coxsackievirus B Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 0 |
+| 21492993 | HIV 1+2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.959 | 22,120 |
+| 36304617 | Golimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.956 | 0 |
+| 36305253 | inFLIXimab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.956 | 0 |
+| 3008914 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.954 | 138,580 |
+| 1091714 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.953 | 0 |
+| 3019633 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.952 | 1,523,910 |
+| 3027537 | Coxsackievirus B IgG Ab [Units/volume] in Serum by Neutralization test | LOINC | TRUE | 10*3.[arb'U]/L | 0.952 | 0 |
+| 3000925 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.952 | 4,490 |
+| 36305075 | Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.951 | 2,500 |
+| 42868497 | Enterovirus IgM Ab [Presence] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE |  | 0.950 | 0 |
+| 3015154 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.950 | 166,710 |
+| 3034979 | HIV 1+2 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.950 | 0 |
+| 3019371 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.949 | 2,570 |
+| 1469607 | Coxsackievirus IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.U/L | 0.949 | 0 |
+| 3005307 | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.948 | 1,454,760 |
+| 3039234 | HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.948 | 0 |
+| 3053246 | HIV 1+O+2 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.946 | 1,447,250 |
+| 3000636 | Histone Ab [Presence] in Serum | LOINC | TRUE |  | 0.946 | 20,000 |
+| 3013023 | Jo-1 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.946 | 100,380 |
+| 3025919 | Coxsackievirus B1 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.944 | 0 |
+| 3040263 | Coxsackievirus B IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.944 | 0 |
+| 36303365 | Adalimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.944 | 0 |
+| 3021180 | Histone Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.943 | 2,920 |
+| 3032965 | HIV 1+2 Ab [Presence] in Specimen by Rapid immunoassay | LOINC | TRUE |  | 0.941 | 44,780 |
+| 40761859 | Histone Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.940 | 0 |
+| 3008238 | Coxsackievirus A IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.940 | 0 |
+| 3006250 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.939 | 0 |
+| 40771495 | HIV 1 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.939 | 31,490 |
+| 36306063 | Golimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.938 | 0 |
+| 3013906 | HIV 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.937 | 676,320 |
+| 3001219 | Smith extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.937 | 3,270 |
+| 3018576 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.936 | 14,630 |
+| 36305882 | Vedolizumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.934 | 2,510 |
+| 40766142 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.933 | 9,600 |
+| 3005228 | Sjogrens syndrome-A extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.933 | 16,270 |
+| 36303722 | Certolizumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.933 | 0 |
+| 3006278 | Deoxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.932 | 81,480 |
+| 3017675 | HIV 1 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.932 | 274,610 |
+| 3002398 | Sjogrens syndrome-B extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.932 | 16,210 |
+| 43533927 | HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Rapid immunoassay | LOINC | TRUE |  | 0.931 | 0 |
+| 3021871 | Sjogrens syndrome-A extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.931 | 20,970 |
+| 3022594 | Sjogrens syndrome-B extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.931 | 20,770 |
+| 36304486 | inFLIXimab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.931 | 0 |
+| 3007998 | Deoxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.930 | 0 |
+| 42529053 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.929 | 0 |
+| 42868498 | Enterovirus IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.929 | 0 |
+| 3004839 | Deoxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.928 | 555,650 |
+| 40760007 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.926 | 6,811,540 |
+| 3032287 | HIV 1+2 Ab [Presence] in Specimen | LOINC | TRUE |  | 0.925 | 69,100 |
+| 646337 | Coxsackievirus B IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.925 | 0 |
+| 36304805 | Adalimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3008062 | Schistosoma sp IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
+| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.924 | 0 |
+| 3045238 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.922 | 1,540 |
+| 1092084 | Beta hydroxybutyrate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.918 | 0 |
+| 42868499 | Enterovirus IgG Ab [Presence] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE |  | 0.917 | 0 |
+| 42868350 | 3-Hydroxyisobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.917 | 0 |
+| 3033086 | Enterovirus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.916 | 0 |
+| 36304052 | Adalimumab Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 0 |
+| 3014505 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.914 | 1,220 |
+| 3030101 | HIV 1 Ab [Presence] in Specimen by Rapid immunoassay | LOINC | TRUE |  | 0.914 | 8,700 |
+| 3027392 | Schistosoma mansoni Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.913 | 0 |
+| 3003985 | Beta hydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.913 | 208,010 |
+| 3051553 | Smith extractable nuclear B Ab [Presence] in Serum | LOINC | TRUE |  | 0.913 | 0 |
+| 1175553 | Vedolizumab and Vedolizumab Ab panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.912 | 0 |
+| 3051565 | Smith extractable nuclear D Ab [Presence] in Serum | LOINC | TRUE |  | 0.910 | 0 |
+| 3003055 | Smith extractable nuclear Ab [Presence] in Serum by Counterimmunoelectrophoresis (CIE) | LOINC | TRUE |  | 0.909 | 0 |
+| 3016122 | Echovirus Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.908 | 0 |
+| 40761874 | Coxsackievirus B IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
+| 3030590 | Histone IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.908 | 0 |
+| 3037935 | HIV 1+2 Ab [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.906 | 0 |
+| 36303881 | Smith extractable nuclear D Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.905 | 0 |
+| 40761884 | Coxsackievirus B IgM Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.904 | 0 |
+| 21493867 | HIV 2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.904 | 31,440 |
+| 1617227 | Adalimumab [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.903 | 0 |
+| 3031659 | Enterovirus Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.903 | 0 |
+| 1175847 | Vedolizumab [Mass/volume] in Serum or Plasma by LC/MS/MS --trough | LOINC | TRUE | mg/L | 0.902 | 0 |
+| 3965349 | Certolizumab Ab [Mass/volume] in Serum or Plasma by SPR | LOINC | TRUE | ug/L | 0.902 | 0 |
+| 3014906 | Schistosoma sp IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.901 | 0 |
+| 3011553 | Schistosoma sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 0 |
+| 3031798 | Histone IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.901 | 0 |
+| 646767 | Enterovirus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.899 | 0 |
+| 3036274 | Echovirus 1 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.897 | 0 |
+| 42868500 | Enterovirus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.896 | 0 |
+| 648625 | Coxsackievirus B IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.894 | 0 |
+| 3001460 | Echovirus 30 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.891 | 0 |
+| 42868501 | Coxsackievirus IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.891 | 0 |
+| 3035588 | Schistosoma sp IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.890 | 0 |
+| 3020638 | Echovirus 3 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.890 | 0 |
+| 37161076 | Golimumab mass concentration in serum | SNOMED | TRUE |  | 0.889 | 0 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 21491052 | 3,4-Dihydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.888 | 0 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3015946 | Coxsackievirus B3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.887 | 0 |
+| 3034740 | Histone H2a+H2b Ab [Presence] in Serum | LOINC | TRUE |  | 0.886 | 0 |
+| 3009912 | Coxsackievirus B1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.885 | 0 |
+| 3010449 | Coxsackievirus B2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.885 | 0 |
+| 645481 | Schistosoma sp Ab [Measurement] in Serum | LOINC | FALSE |  | 0.884 | 0 |
+| 3045232 | Coxsackievirus B Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.883 | 0 |
+| 3036911 | Echovirus 4 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.883 | 0 |
+| 3009475 | Histone H2a+H2b Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.882 | 1,180 |
+| 42869591 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood | LOINC | TRUE |  | 0.882 | 12,030 |
+| 42869593 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE |  | 0.882 | 0 |
+| 3017916 | Jo-1 extractable nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.881 | 27,120 |
+| 3015037 | Echovirus 9 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.881 | 0 |
+| 36304315 | Certolizumab Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.881 | 0 |
+| 42869594 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood | LOINC | TRUE |  | 0.880 | 5,200 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3032642 | Schistosoma sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.880 | 0 |
+| 647285 | Jo-1 extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.879 | 0 |
+| 3024317 | Carboxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.872 | 4,530 |
+| 3032654 | Enterovirus IgM Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.871 | 0 |
+| 1175556 | inFLIXimab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.871 | 2,490 |
+| 42868348 | 3-Hydroxyglutarate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.870 | 0 |
+| 40766262 | Jo-1 extractable nuclear Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.870 | 0 |
+| 37166968 | Adalimumab mass concentration in serum | SNOMED | TRUE |  | 0.869 | 0 |
+| 3005808 | Schistosoma japonicum Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.866 | 0 |
+| 3007647 | Enterovirus Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.866 | 0 |
+| 42868340 | Alpha hydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.865 | 0 |
+| 1617410 | Deoxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.865 | 0 |
+| 3022023 | Deoxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 0.864 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3965153 | 2-Ketobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.861 | 0 |
+| 42868344 | 2-Hydroxyisobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.859 | 0 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 42870624 | 2-methyl-3-hydroxybutyrate (C5-OH) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.856 | 0 |
+| 3036242 | Adenovirus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.855 | 0 |
+| 3017897 | Schistosoma sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.854 | 0 |
+| 645787 | Guselkumab [Mass/volume] in Serum or Plasma | LOINC | FALSE |  | 0.853 | 0 |
+| 648568 | Histone Ab [Measurement] in Serum | LOINC | FALSE |  | 0.853 | 0 |
+| 3042324 | Beta hydroxybutyrate + Gamma aminobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.852 | 0 |
+| 3018747 | Beta hydroxybutyrate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.852 | 132,520 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 40765995 | Histone Ab [Presence] in Body fluid by Immunoassay | LOINC | TRUE |  | 0.850 | 0 |
+| 37172360 | Enterovirus IgM antibody in serum qualitative result | SNOMED | TRUE |  | 0.849 | 0 |
+| 3010517 | Carboxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.848 | 328,480 |
+| 3042175 | Mumps virus IgM Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.847 | 0 |
+| 3002222 | Hepatitis E virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.846 | 5,580 |
+| 37172310 | Enterovirus IgM antibody in CSF qualitative result | SNOMED | TRUE |  | 0.846 | 0 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 649422 | Adalimumab Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.845 | 0 |
+| 3000173 | Oxyhemoglobin/Hemoglobin.total (8 hour minimum) in Arterial blood | LOINC | TRUE |  | 0.844 | 0 |
+| 43055437 | Beta hydroxybutyrate + Acetoacetate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.843 | 0 |
+| 3028653 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.842 | 4,826,990 |
+| 3030887 | Echovirus 7 Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.841 | 0 |
+| 42869592 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE |  | 0.840 | 0 |
+| 3030878 | Echovirus 4 Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.840 | 0 |
+| 3014510 | Echovirus+Coxsackievirus IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.840 | 0 |
+| 3017219 | Rubella virus IgM Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.839 | 0 |
+| 37163729 | Vedolizamab mass concentration in serum | SNOMED | TRUE |  | 0.839 | 0 |
+| 3041426 | Ketones [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.838 | 15,450 |
+| 3025543 | Methemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.837 | 4,740 |
+| 3033996 | Cytomegalovirus IgM Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.837 | 0 |
+| 1175645 | Adalimumab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.836 | 2,360 |
+| 36031836 | Tocilizumab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.835 | 0 |
+| 648461 | Schistosoma sp IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.834 | 0 |
+| 3038170 | Oxyhemoglobin/Hemoglobin.total (8 hour maximum) in Arterial blood | LOINC | TRUE |  | 0.832 | 110,050 |
+| 44817196 | Complement lectin pathway actual/normal in Serum by Immunoassay | LOINC | TRUE | % | 0.829 | 0 |
+| 3011689 | Deoxyhemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.829 | 336,840 |
+| 3028166 | Beta hydroxybutyrate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.828 | 6,080 |
+| 3021349 | Rotavirus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.827 | 0 |
+| 42869609 | Deoxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood | LOINC | TRUE |  | 0.827 | 0 |
+| 3006217 | Methemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.826 | 4,375,210 |
+| 648132 | Enterovirus RNA [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.825 | 0 |
+| 1091897 | Risankizumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.823 | 0 |
+| 3024889 | Methemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.821 | 331,590 |
+| 44787074 | Acetoacetate [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.819 | 0 |
+| 37160342 | Infliximab mass concentration in serum | SNOMED | TRUE |  | 0.817 | 0 |
+| 40769111 | Beta hydroxybutyrate [Moles/volume] in Blood by Test strip | LOINC | TRUE | mmol/L | 0.815 | 58,060 |
+| 42869595 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.814 | 149,840 |
+| 3014083 | Enterovirus RNA [Presence] in Cerebral spinal fluid by Probe | LOINC | TRUE |  | 0.813 | 0 |
+| 1175178 | Eculizumab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.809 | 0 |
+| 3026788 | Beta hydroxybutyrate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | mmol/L | 0.807 | 0 |
+| 4020554 | Oxyhemoglobin, total measurement | SNOMED | TRUE |  | 0.806 | 1,080 |
+| 36305790 | Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.805 | 2,400 |
+| 3017157 | Echovirus 4 Ab [Presence] in Serum | LOINC | TRUE |  | 0.798 | 0 |
+| 1616317 | Hemoglobin [Mass/volume] in Capillary blood by Oximetry | LOINC | TRUE | g/L | 0.794 | 0 |
+| 44817193 | Complement activity panel - Serum or Plasma | LOINC | TRUE |  | 0.751 | 0 |
+| 37174451 | Alternative (AP100) complement pathway haemolytic activity percent in serum | SNOMED | TRUE |  | 0.742 | 0 |
+| 3013761 | Complement Activity Cell Surface Induced [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.729 | 0 |
+| 3030970 | Complement C1s actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.720 | 0 |
+| 37173177 | CH100 (100% haemolytic complement) alternative pathway in serum | SNOMED | TRUE |  | 0.708 | 0 |
+| 40761563 | Complement functional activity [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.705 | 0 |
+| 37165215 | CH100 (100% haemolytic complement) classical pathway in serum | SNOMED | TRUE |  | 0.703 | 0 |
+| 645411 | Complement C2 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.698 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1742 | -jo-1 |  |  | 819 | 714 | 100% | name | 100 |  |  | A[17] | NEG 97% |  |  |  |  | Jo-1 extractable nuclear Ab [Presence] in Serum |
-| 1743 | -mono | % | ratio | 1159 | 333 | 100% | name+unit+values | 0 | [0.069, 0.078, 0.084, 0.089, 0.096, 0.102, 0.11, 0.119, 0.139] |  | A[495] |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
-| 1744 | 4078u-syto-1 |  |  | 796 | 340 | 100% | name | 100 |  |  | A[12] |  |  |  |  |  | Microscopic observation [Identifier] in Urine by Cyto stain |
-| 1745 | ab-to2c | ml/dl | ml/dl | 1861 | 616 | 96% | name+unit+values | 3.39 | [11.3, 11.8, 12.3, 12.9, 13.4, 14.1, 14.9, 16, 17.4] | AM[15.8,25] | A[1414] |  |  |  | Arterial blood |  | Oxygen content in Arterial blood |
-| 1746 | b-eosin | e9/l | e9/l | 33276 | 12749 | 100% | name+unit+values | 0 | [0.04, 0.08, 0.11, 0.14, 0.17, 0.21, 0.25, 0.32, 0.44] | AF[0.03,0.44] AM[0.03,0.44] MF[0.03,0.44] MM[0.03,0.44] | N[8];A[5579] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 1747 | b-mon | e9/l | e9/l | 1247 | 521 | 98% | name+unit+values | 0 | [0.37, 0.42, 0.47, 0.51, 0.56, 0.61, 0.66, 0.77, 0.91] |  | N[600];A[89];H[113] |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
-| 1748 | b-mono | % | % | 4619 | 1317 | 6% | name+unit+values | 0 | [6, 7, 8, 9, 9.3, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] | A[625] |  |  |  | Blood |  | Monocytes/100 leukocytes in Blood |
-| 1749 | b-mono | e9/l | e9/l | 69738 | 13435 | 94% | name+unit+values | 0 | [0.33, 0.4, 0.49, 0.5, 0.6, 0.62, 0.7, 0.8, 0.94] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | N[12097];A[10880];L[18];H[737] |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
-| 1750 | cb-to2c | % | % | 7533 | 2851 | 45% | name+unit+values | 0 | [11.8, 13.2, 14.2, 15.1, 15.9, 16.8, 17.7, 18.6, 20] |  |  |  |  |  | Capillary blood |  | Oxygen content in Capillary blood |
-| 1751 | cb-to2c | ml/dl | ml/dl | 8900 | 4949 | 53% | name+unit+values | 2.22 | [12, 13.5, 14.7, 15.6, 16.5, 17.4, 18.1, 19, 20.2] |  |  |  |  |  | Capillary blood |  | Oxygen content in Capillary blood |
-| 1752 | e-coomc3d |  |  | 3676 | 2365 | 100% | name | 100 |  |  | N[1394];A[75] | POS 11%, NEG 15% |  |  | Erythrocyte |  | Complement C3d [Presence] on Red Blood Cells |
-| 1753 | e-coomigg |  |  | 3678 | 2366 | 100% | name | 100 |  |  | N[1391];A[190] | POS 32%, NEG 6% |  |  | Erythrocyte |  | IgG [Presence] on Red Blood Cells |
-| 1754 | eosin | % | % | 18343 | 13259 | 97% | name+unit+values | 0 | [1, 1.5, 1.9, 2.3, 2.7, 3.2, 3.8, 4.5, 5.9] | AF[1,6] AM[1,6] MF[1,6] | L[1633];H[1698] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
-| 1755 | hb-o |  |  | 3796 | 1377 | 100% | name | 100 |  |  | A[1475] | NEG 61% |  |  | Hemoglobin | Qualitative test (also semi-quantitative) | Hemoglobin [Presence] |
-| 1756 | jo-1 |  |  | 1509 | 1322 | 98% | name | 100 |  |  | N[26];A[7] | POS 1%, NEG 85%, BELOW 4% |  | Fonokardiografia, suppea |  |  | Jo-1 extractable nuclear Ab [Presence] in Serum |
-| 1757 | l-eos-m | % | % | 7452 | 2232 | 91% | name+unit+values | 0.01 | [0, 0, 1, 1, 1, 2, 3, 3.5, 5] | AF[1,6] AM[1,6] | N[17];A[2746] |  |  |  | Leukocyte | Supine (lying down) | Eosinophils/100 leukocytes in Blood by Manual count |
-| 1758 | l-eos-m |  |  | 775 | 356 | 9% | name+values | 47.23 | [0, 0, 1, 1, 1, 2, 3, 3, 5] | AF[1,6] AM[1,6] | N[38];A[286] |  |  |  | Leukocyte | Supine (lying down) | Eosinophils/100 leukocytes in Blood by Manual count |
-| 1759 | l-eosin | % | % | 103921 | 22348 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,5] AM[1,5] MF[1,5] MM[1,5] | A[24712] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
-| 1760 | l-mon | % | % | 14839 | 4101 | 90% | name+unit+values | 0 | [5.8, 7, 7.7, 8.1, 9, 9.7, 10.4, 11.4, 13] | AF[1,11] AM[1,11] MF[1,11] | A[1884] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
-| 1761 | l-mon | e9/l | e9/l | 1709 | 614 | 10% | name+unit+values | 0 | [0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.8, 1] | AF[0.2,0.8] AM[0.2,0.8] | A[365] |  |  |  | Leukocyte |  | Monocytes [#/volume] in Blood |
-| 1762 | l-mono | % | % | 65566 | 14530 | 97% | name+unit+values | 0 | [4, 6, 7, 8, 9, 9.2, 10, 11.6, 14] | AF[3,11] AM[3,11] MF[3,10] MM[3,10] | N[7418];A[19187];H[134] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
-| 1763 | l-mono | e9/l | e9/l | 1397 | 432 | 2% | name+unit+values | 0 | [0.38, 0.45, 0.5, 0.55, 0.6, 0.67, 0.76, 0.89, 1.07] | AF[0.2,0.8] AM[0.2,0.8] | A[378] |  |  |  | Leukocyte |  | Monocytes [#/volume] in Blood |
-| 1764 | l-mono+muu | % | % | 1440 | 1221 | 100% | name+unit+values | 0 | [4.6, 5.9, 6.9, 7.9, 8.7, 9.7, 10.7, 11.9, 13.9] | AF[2,12] AM[2,12] MF[2,12] MM[2,12] | L[6];H[279] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
-| 1765 | l-monos-m | % | % | 6557 | 2000 | 89% | name+unit+values | 0 | [1.5, 3, 4, 5, 6, 7, 8, 10, 14] | AF[4,12] AM[4,12] | N[18];A[2701] |  |  |  | Leukocyte | Supine (lying down) | Monocytes/100 leukocytes in Blood by Manual count |
-| 1766 | l-monos-m |  |  | 773 | 354 | 11% | name+values | 47.22 | [1, 2, 3, 4, 5, 6, 8, 10, 15] | AF[4,12] AM[4,12] | N[60];A[363] |  |  |  | Leukocyte | Supine (lying down) | Monocytes/100 leukocytes in Blood by Manual count |
-| 1767 | l:e-coombo |  |  | 663 | 630 | 100% | name | 100 |  |  | N[46] | POS 11%, NEG 85% |  |  |  |  | Direct antiglobulin test [Presence] on Red Blood Cells |
-| 1768 | li-mononuk | % | % | 632 | 489 | 38% | name+unit+values | 63.13 | [19, 33, 42, 60, 73, 90, 97, 99, 100] | AF[94,100] AM[94,100] | A[139] |  |  |  | Cerebrospinal fluid |  | Mononuclear cells/100 leukocytes in Cerebral spinal fluid |
-| 1769 | li-mononuk |  |  | 1049 | 907 | 62% | name | 100 |  | AF[94,100] AM[94,100] |  |  |  |  | Cerebrospinal fluid |  | Mononuclear cells/100 leukocytes in Cerebral spinal fluid |
-| 1770 | m-komp-1 | g/l | g/l | 1119 | 135 | 72% | name+unit+values | 0 | [2.1, 2.9, 4.2, 6.2, 8.1, 10.4, 12.7, 17.3, 26.3] |  |  |  |  |  | Muscle |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1771 | mkomp-1 | g/l | g/l | 785 | 196 | 35% | name+unit+values | 0 | [1.8, 2.4, 3.5, 4.9, 6.7, 8.8, 12.2, 16.8, 23.2] |  |  |  |  |  |  |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1772 | mkomp-1 |  |  | 1475 | 981 | 65% | name | 100 |  |  | N[8] |  |  |  |  |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1773 | mkomp-2 |  |  | 2222 | 1131 | 99% | name | 100 |  |  | N[10] |  |  |  |  |  | M-protein 2 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1774 | mkomp-3 |  |  | 2244 | 1137 | 100% | name | 100 |  |  | N[10] |  |  |  |  |  | M-protein 3 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1775 | mon | % | % | 685 | 113 | 50% | name+unit+values | 0 | [3.7, 4.3, 4.6, 4.9, 5.2, 5.5, 5.8, 6.2, 6.9] |  | A[92] |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
-| 1776 | mon | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5] |  |  |  |  |  |  |  | Monocytes [#/volume] in Blood |
-| 1777 | mono | % | % | 55481 | 16824 | 69% | name+unit+values | 0 | [5.9, 7, 8, 8, 9, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] MM[1,11] | N[610];A[13832];L[11];H[43] |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
-| 1778 | mono | e9/l | e9/l | 24494 | 9206 | 31% | name+unit+values | 0 | [0.38, 0.44, 0.5, 0.55, 0.6, 0.67, 0.73, 0.82, 1] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | A[5586] |  |  |  |  |  | Monocytes [#/volume] in Blood |
-| 1779 | pf-mononuk | % | % | 836 | 618 | 81% | name+unit+values | 5.14 | [23, 45, 63, 74, 82, 89, 93, 96, 98] |  |  |  |  |  | Pleural fluid |  | Mononuclear cells/100 leukocytes in Pleural fluid |
-| 1780 | pt-dcosb-x |  |  | 2245 | 1628 | 100% | name | 100 |  |  | N[10] |  |  |  | Patient |  | Diffusion capacity.carbon monoxide [Volume/time/pressure] |
-| 1781 | s-mkomp-1 | g/l | g/l | 38717 | 15913 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.7, 2.5, 5.9, 12.3] | AF[0,0] AM[0,0] MF[0,0] | N[11199];A[6302];H[7285] |  |  |  | Serum |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1782 | s-mkomp-1 |  |  | 565 | 431 | 1% | name | 100 |  |  | N[19] |  |  |  | Serum |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1783 | s-mkomp-2 | g/l | g/l | 31414 | 13265 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[14617];A[666];H[1077] |  |  |  | Serum |  | M-protein 2 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1784 | s-mkomp-2 |  |  | 761 | 521 | 2% | name | 100 |  |  | N[19] |  |  |  | Serum |  | M-protein 2 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1785 | s-mkomp-3 | g/l | g/l | 29807 | 12419 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15358];A[122];H[205] |  |  |  | Serum |  | M-protein 3 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1786 | s-mkomp-3 |  |  | 1545 | 921 | 5% | name | 100 |  |  | N[19] |  |  |  | Serum |  | M-protein 3 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1787 | s-mkomp-4 | g/l | g/l | 29682 | 12317 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15512] |  |  |  | Serum |  | M-protein 4 [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 1788 | s-toxocf |  |  | 924 | 787 | 88% | name | 99.03 |  |  | N[32] | BELOW 97% |  |  | Serum |  | Toxoplasma gondii Ab [Titer] in Serum by Complement fixation |
-| 1789 | sy-mononuk | % | % | 2080 | 1359 | 55% | name+unit+values | 15.34 | [6, 10, 14, 20, 28, 39, 53, 72, 89] |  | N[12] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
-| 1790 | sy-mononuk |  |  | 1403 | 1113 | 37% | name+values | 85.82 | [0.18, 0.38, 0.75, 4, 11, 18, 27, 50, 66] |  | N[11] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
-| 1791 | u-syto-1 |  |  | 10816 | 4978 | 100% | name | 100 |  |  | N[159];A[72] |  |  |  | Urine |  | Microscopic observation [Identifier] in Urine by Cyto stain |
-| 1792 | vb-to2c | ml/dl | ml/dl | 801 | 113 | 97% | name+unit+values | 3 | [8.1, 9.4, 10.1, 10.9, 12, 13.1, 14.2, 14.9, 16.4] |  | A[343] |  |  |  | Venous blood |  | Oxygen content in Venous blood |
+| 1753 | ab-o2hb | % | % | 1876 | 624 | 96% | name+unit+values | 3.36 | [88.5, 90.9, 92.3, 93.3, 94, 94.7, 95.5, 96.1, 96.8] | AM[95,100] | A[1151] |  |  |  | Arterial blood |  | Oxyhemoglobin/Hemoglobin.total in Arterial blood |
+| 1754 | adalimumabi | mg/l | mg/l | 247 | 172 | 86% | name+unit+values | 0 | [4.06, 5.95, 7.34, 8.72, 10.3, 11.6, 12.7, 14.2, 16.1] |  |  |  |  |  |  |  | Adalimumab [Mass/volume] in Serum or Plasma |
+| 1755 | b-ohbutm | mmol/l | mmol/l | 431 | 183 | 81% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.3, 0.5, 0.9, 1.7, 2.9, 4.5] |  | N[24];A[218];H[53] |  |  |  | Blood |  | 3-hydroxybutyrate [Moles/volume] in Blood |
+| 1756 | c-solubl |  |  | 1121 | 867 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1757 | cb-o2hb | % | % | 8903 | 4951 | 99% | name+unit+values | 2.22 | [82.6, 86.5, 88.6, 90.1, 91.1, 92.1, 93.1, 94, 95.1] |  |  |  |  |  | Capillary blood |  | Oxyhemoglobin/Hemoglobin.total in Capillary blood |
+| 1758 | cp-ohbutlb | mmol/l | mmol/l | 245 | 144 | 100% | name+unit+values | 0 | [0.1, 0.1, 0.2, 0.2, 0.3, 0.6, 1, 1.9, 3.2] |  | A[124] |  |  |  |  |  | 3-hydroxybutyrate [Moles/volume] in Serum or Plasma |
+| 1759 | hoihb |  |  | 410 | 341 | 99% | name+values | 0 | [91, 104, 113, 119, 124, 130, 136, 143, 150] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 1760 | infliksimabi | mg/l | mg/l | 235 | 151 | 68% | name+unit+values | 0 | [3.12, 5.33, 6.93, 8.52, 10.1, 11.3, 13.2, 14.2, 17.3] |  |  |  |  |  |  |  | Infliximab [Mass/volume] in Serum or Plasma |
+| 1761 | infliksimabi |  |  | 112 | 94 | 32% | name | 100 |  |  |  |  |  |  |  |  | Infliximab [Mass/volume] in Serum or Plasma |
+| 1762 | li-evirab |  |  | 140 | 130 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Enterovirus Ab in Cerebral spinal fluid |
+| 1763 | li-evirabm |  |  | 313 | 283 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Cerebrospinal fluid |  | Enterovirus IgM Ab [Presence] in Cerebral spinal fluid |
+| 1764 | päivhivab |  |  | 126 | 122 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | HIV 1+2 Ab [Presence] in Serum or Plasma |
+| 1765 | s-adali | mg/l | mg/l | 1299 | 800 | 68% | name+unit+values | 0.31 | [4.32, 6.32, 8, 9.28, 10.6, 12, 13.4, 15, 17.9] |  | N[40];A[108];H[10] |  | S -Adalimumabi |  | Serum |  | Adalimumab [Mass/volume] in Serum or Plasma |
+| 1766 | s-adali |  |  | 615 | 360 | 32% | name+values | 18.54 | [3.3, 5.12, 6.9, 8.24, 9.36, 11.04, 13.2, 15.04, 17.84] |  |  | ABOVE 7%, BELOW 7% | S -Adalimumabi |  | Serum |  | Adalimumab [Mass/volume] in Serum or Plasma |
+| 1767 | s-ch100mbl | % | % | 143 | 135 | 95% | name+unit+values | 0 | [1, 5, 28, 50, 83, 103, 117, 125, 145] |  |  |  |  |  | Serum |  | Complement lectin pathway [Relative activity] in Serum |
+| 1768 | s-cobuabg |  |  | 159 | 153 | 100% | name | 93.71 |  |  | N[92] | BELOW 93% |  |  | Serum |  | Coxsackievirus B IgG Ab [Units/volume] in Serum |
+| 1769 | s-cobuabm |  |  | 163 | 153 | 100% | name | 100 |  |  | N[95] |  |  |  | Serum |  | Coxsackievirus B IgM Ab in Serum |
+| 1770 | s-evirab |  |  | 156 | 150 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Enterovirus Ab in Serum |
+| 1771 | s-evirabm |  |  | 241 | 227 | 100% | name | 100 |  |  |  | NEG 88% |  |  | Serum |  | Enterovirus IgM Ab [Presence] in Serum |
+| 1772 | s-evircf | titre | titre | 416 | 360 | 39% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 16, 32] |  | N[7] |  |  |  | Serum |  | Enterovirus Ab [Titer] in Serum by Complement fixation |
+| 1773 | s-evircf |  |  | 644 | 562 | 61% | name | 95.81 |  |  | N[31] | BELOW 91% |  |  | Serum |  | Enterovirus Ab [Titer] in Serum by Complement fixation |
+| 1774 | s-golim | mg/l | mg/l | 821 | 466 | 84% | name+unit+values | 0.12 | [0.5, 0.9, 1.1, 1.4, 1.7, 2, 2.4, 3, 4.2] |  | N[121];A[54] |  | S -Golimumabi |  | Serum |  | Golimumab [Mass/volume] in Serum or Plasma |
+| 1775 | s-golim |  |  | 156 | 119 | 16% | name+values | 27.56 | [0.5, 0.8, 0.9, 1.1, 1.4, 1.6, 2.3, 2.8, 3.8] |  | A[22] | BELOW 19% | S -Golimumabi |  | Serum |  | Golimumab [Mass/volume] in Serum or Plasma |
+| 1776 | s-golimumabi | mg/l | mg/l | 133 | 94 | 86% | name+unit+values | 0 | [0.4, 0.7, 1.1, 1.5, 1.8, 2.3, 2.8, 3.4, 4.9] |  | N[21];A[19] |  |  |  | Serum |  | Golimumab [Mass/volume] in Serum or Plasma |
+| 1777 | s-hisabbl |  |  | 4581 | 3899 | 100% | name | 100 |  |  | N[1999] | POS 5%, NEG 94% |  |  | Serum |  | Histone Ab [Presence] in Serum by Immunoblot |
+| 1778 | s-infli | mg/l | mg/l | 4753 | 1454 | 74% | name+unit+values | 0.08 | [2.4, 4.3, 5.88, 7.39, 9, 10.92, 12.84, 15.48, 20.6] |  | N[1365] |  | S -Infliksimabi |  | Serum |  | Infliximab [Mass/volume] in Serum or Plasma |
+| 1779 | s-infli |  |  | 1532 | 694 | 24% | name+values | 34.79 | [2, 3.6, 5.04, 6.2, 7.68, 8.88, 10.92, 13.92, 18] |  | N[113] | ABOVE 17%, BELOW 11% | S -Infliksimabi |  | Serum |  | Infliximab [Mass/volume] in Serum or Plasma |
+| 1780 | s-jo1abbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001] | POS <1%, NEG 99% |  |  | Serum |  | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot |
+| 1781 | s-schiaab | od | od | 215 | 200 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[76] |  |  |  | Serum |  | Schistosoma sp adult Ab [Units/volume] in Serum |
+| 1782 | s-schimab | od | od | 216 | 201 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[75];A[10] |  |  |  | Serum |  | Schistosoma sp soluble egg Ab [Units/volume] in Serum |
+| 1783 | s-serto | mg/l | mg/l | 115 | 97 | 91% | name+unit+values | 0 | [9.5, 18, 23, 26, 28, 30, 35, 38, 53] |  | N[24] |  | S -Sertolitsumabipegoli |  | Serum |  | Certolizumab pegol [Mass/volume] in Serum or Plasma |
+| 1784 | s-smabbl |  |  | 4587 | 3905 | 100% | name | 100 |  |  | N[2001];A[7] | POS 2%, NEG 97% |  |  | Serum |  | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot |
+| 1785 | s-ssaabbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001];A[14] | POS 9%, NEG 91% |  |  | Serum |  | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot |
+| 1786 | s-ssbabbl |  |  | 4644 | 3959 | 100% | name | 99.85 |  |  | N[2001];A[12] | POS 3%, NEG 96% |  |  | Serum |  | Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot |
+| 1787 | s-vedol | mg/l | mg/l | 1630 | 571 | 88% | name+unit+values | 0 | [11, 14, 18, 21, 24, 28, 32, 37, 44] |  | N[552] |  | S -Vedolitsumabi |  | Serum |  | Vedolizumab [Mass/volume] in Serum or Plasma |
+| 1788 | s-vedol |  |  | 223 | 122 | 12% | name+values | 13 | [5.8, 9.1, 13, 17, 21, 26, 29, 33, 39] |  | N[172] | BELOW 4% | S -Vedolitsumabi |  | Serum |  | Vedolizumab [Mass/volume] in Serum or Plasma |
+| 1789 | vb-o2hb | % | % | 802 | 114 | 97% | name+unit+values | 2.99 | [54.6, 58.8, 61.4, 64.4, 67.3, 69.6, 71.5, 74.9, 79.4] |  | A[395] |  |  |  | Venous blood |  | Oxyhemoglobin/Hemoglobin.total in Venous blood |
+| 1790 | vt-phivab |  |  | 516 | 499 | 100% | name | 100 |  |  |  |  |  |  | Point-of-care test |  | HIV 1+2 Ab [Presence] in Blood by Rapid immunoassay |
 

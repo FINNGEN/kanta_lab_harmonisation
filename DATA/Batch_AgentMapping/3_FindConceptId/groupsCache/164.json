@@ -1,0 +1,503 @@
+{
+  "rows": [
+    {
+      "row_id": 7241,
+      "omop_concept_id": "3041623",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adenovirus ; [Presence] bcs nukleiinihaponosoitus and NEG 55% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7242,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs influenssaavirus ; [Presence] bcs nukleiinihaponosoitus, A[49], and NEG 92% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7243,
+      "omop_concept_id": "40765199",
+      "omop_concept_name": "Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A+B RNA bcs influenssavirus without subtype (closest combined human influenza target) ; [Presence] bcs nukleiinihaponosoitus and NEG 95% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states generic influenssavirus without specifying A+B, and a generic Influenza virus RNA concept is absent from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 7244,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs influenssavirusb ; [Presence] bcs (kval) and nukleiinihaponositus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponositus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7245,
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs koronavirus229e ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7246,
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs koronavirusnl63 ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7247,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs koronavirusoc43 ; [Presence] bcs nukleiinihaponosoitus, A[11], and NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7248,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs metapneumovirus ; [Presence] bcs (kval) and nukleiinihaponositus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponositus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7249,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs metapneumovirus ; [Presence] bcs nukleiinihaponosoitus, A[22], and POS 3%/NEG 97% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7250,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs metapneumovirus ; [Presence] bcs (kval), A[17], and NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7251,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs parainfluenssa1virus ; [Presence] bcs (kval) and nukleiinihaponositus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponositus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7252,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs parainfluenssa1virus ; [Presence] bcs (kval) and nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7253,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs parainfluenssa2virus ; [Presence] bcs (kval) and nukleiinihaponositus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponositus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7254,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs parainfluenssa2virus ; [Presence] bcs (kval) and nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7255,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs parainfluenssa3virus ; [Presence] bcs (kval) and nukleiinihaponositus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponositus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7256,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs parainfluenssa3virus ; [Presence] bcs (kval), A[25], and POS 3%/NEG 97% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7257,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs parainfluenssa4virus ; [Presence] bcs (kval) and nukleiinihaponositus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponositus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7258,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs parainfluenssa4virus ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7259,
+      "omop_concept_id": "706162",
+      "omop_concept_name": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection",
+      "reasoning": "Respiratory viral pathogens DNA and RNA panel bcs respiratorisetvirukset ; Qualitative bcs (kval) ; in Respiratory system specimen bcs no specimen prefix in code but viral respiratory panel implies respiratory system specimen ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code has no specimen prefix, whereas 706162 specifies Respiratory system specimen and no Specimen-level viral-only panel is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 7260,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rino-/enterovirus ; [Presence] bcs (kval), A[36], and NEG 89% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7261,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rino/enterovirus ; [Presence] bcs A[53] and NEG 94% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7262,
+      "omop_concept_id": "3041623",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adenovirus ; [Presence] bcs nukleiinihaponosoitus and NEG 97% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7263,
+      "omop_concept_id": "3041623",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adenovirus ; [Presence] bcs nukleiinihappoosoitus and NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7264,
+      "omop_concept_id": "3041623",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adenovirus ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7265,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs bakteeri ; [Presence] bcs (kval) and A[56] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Broad-range bacterial nucleic acid detection in Finnish labs often targets 16S rRNA/rDNA, though the code does not state 16S"
+        }
+      ]
+    },
+    {
+      "row_id": 7266,
+      "omop_concept_id": "40765161",
+      "omop_concept_name": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human bocavirus DNA bcs bokavirus ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7267,
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs coronavirus229e ; [Presence] bcs nukleiinihappoosoitus and NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7268,
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs coronavirushku1 ; [Presence] bcs nukleiinihappoosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7269,
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs coronavirusnl63 ; [Presence] bcs nukleiinihappoosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7270,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs coronavirusoc43 ; [Presence] bcs nukleiinihappoosoitus and NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7271,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel bcs covid-19,influenssaajab,rs-virus ; in Respiratory system specimen bcs no specimen stated in code but implied by respiratory panel ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states no specimen, whereas 36031861 specifies Respiratory system specimen and no Specimen-level 4-virus panel is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 7272,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs influenssaa ; [Presence] bcs (kval), A[42], and NEG 92% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7273,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs influenzaavirus ; [Presence] bcs nukleiinihappoosoitus and NEG 94% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7274,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs influenzabvirus ; [Presence] bcs nukleiinihappoosoitus and NEG 100% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7275,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs inluenssab-virus ; [Presence] bcs nukleiinihaponosoittaminen and NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7276,
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs koronavirus229e ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7277,
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs koronavirushku1 ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7278,
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs koronavirushku1 ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7279,
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs koronavirusnl63 ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7280,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs koronavirusoc43 ; [Presence] bcs nukleiinihaponosoittaminen and NEG 94% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7281,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA bcs mers-koronavirus ; [Presence] bcs nukleiinihaponosoitus ; in Respiratory system specimen bcs no specimen stated in code and Respiratory system specimen is closest in-target probe concept ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "Matches Specimen without narrowing to Respiratory system specimen, but uses non-probe detection and is not in_target"
+        }
+      ]
+    },
+    {
+      "row_id": 7282,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs metapneumovirus ; [Presence] bcs nukleiinihaponosoitus, A[11], and NEG 96% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7283,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs metapneumovirus ; [Presence] bcs nukleiinihaponosoitus and NEG 94% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7284,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs metapneumovirus ; [Presence] bcs nukleiinihappoosoitus and NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7285,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate covers the specific panel of Rhinovirus+Enterovirus and Respiratory syncytial virus RNA in Nasopharynx (np-rino-entero-rs-virus); Rhinovirus+Enterovirus alone (36304423) drops RSV and 21491816 is a broad DNA and RNA pathogens panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7286,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs parainfluenssavirus1 ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7287,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs parainfluenssavirus2 ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7288,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs parainfluenssavirus3 ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7289,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs parainfluenssavirus4 ; [Presence] bcs nukleiinihaponosoittaminen ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7290,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs parainfluenza1 ; [Presence] bcs nukleiinihappoosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7291,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs parainfluenza2 ; [Presence] bcs nukleiinihappoosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7292,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs parainfluenzavirus3 ; [Presence] bcs nukleiinihappoosoitus and NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7293,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratorisetmikrobit ; in Respiratory system specimen bcs no specimen stated in code but respiratory pathogens implies respiratory system specimen ; by NAA with probe detection bcs nukleiinihaponosoittaminen(kval)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647875",
+          "reason": "Uses unspecified Specimen matching the code, but is non-probe detection and not in_target"
+        },
+        {
+          "omop_concept_id": "3029826",
+          "reason": "Uses unspecified Specimen with probe detection, but specifies 12a panel which is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 7294,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rhinovirus/enterovirus ; [Presence] bcs (kval), A[8], and NEG 86% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7295,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rino7enterovirus (7 is keyboard typo for /) ; [Presence] bcs nukleiinihappoosoitus and NEG 90% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7296,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rinovirus/enterovirus ; [Presence] bcs nukleiinihaponosoitus, A[39], and NEG 89% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7297,
+      "omop_concept_id": "40765591",
+      "omop_concept_name": "Rotavirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rotavirus RNA bcs rotavirus ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7298,
+      "omop_concept_id": "42869862",
+      "omop_concept_name": "Sapovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Sapovirus RNA bcs sapovirus ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 164 consists of 58 Finnish-named nucleic acid detection (NAA/PCR) tests, mostly respiratory viruses (plus rotavirus, sapovirus, and broad bacterial DNA). 57 of 58 rows could be mapped, the majority with high certainty to `in_target` LOINC `[Presence] in Specimen by NAA with probe detection` concepts.\n\nKey gaps and ambiguities in the candidate list:\n- **Row 7285 (`np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)`)** was left unmapped because no LOINC panel candidate combines `Rhinovirus+Enterovirus` and `Respiratory syncytial virus` in `Nasopharynx`.\n- **Specimen-unspecified `probe detection` gaps**: For **7259** (`-respiratorisetvirukset`), **7271** (`covid-19,influenssaajab,rs-virus`), **7281** (`mers-koronavirus`), and **7293** (`respiratorisetmikrobit`), the candidate list lacked `in Specimen by NAA with probe detection` concepts (offering only `in Respiratory system specimen` as `in_target` probe-detection options, or `in Specimen` with `non-probe detection` and `in_target = FALSE`).\n- **Row 7243 (`-influenssavirus,nukleiinihaponosoitus.`)**: No generic `Influenza virus RNA [Presence]` concept was returned, so it was mapped with low certainty to `Influenza virus A+B RNA` (`40765199`).\n- **Row 7265 (`bakteeri,nukleiinihaponosoittaminen(kval)`)**: Mapped to `Bacteria DNA` (`1092116`, `record_count = 0`) rather than `Bacterial 16S rRNA` (`46234881`, `record_count = 10,260`) because the code does not state 16S, though in practice broad-range bacterial PCR often targets 16S."
+}

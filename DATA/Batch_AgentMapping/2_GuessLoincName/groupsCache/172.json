@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 7524,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7525,
+      "loinc_name_guess": "Neisseria gonorrhoeae [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7526,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7527,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7528,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7529,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7530,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7531,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7532,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7533,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7534,
+      "loinc_name_guess": "Neisseria meningitidis [Presence] in Blood"
+    },
+    {
+      "row_id": 7535,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7536,
+      "loinc_name_guess": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7537,
+      "loinc_name_guess": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7538,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7539,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7540,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7541,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7542,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7543,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7544,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7545,
+      "loinc_name_guess": "Neisseria gonorrhoeae [Presence] in Urine"
+    },
+    {
+      "row_id": 7546,
+      "loinc_name_guess": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7547,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7548,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7549,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7550,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7551,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7552,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7553,
+      "loinc_name_guess": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection"
+    }
+  ],
+  "reflection": "This group consists of qualitative *Neisseria gonorrhoeae* and *Neisseria meningitidis* tests, dominated by nucleic acid detection (`nukleiinihappo` / `nho`). Key data issues in this batch include spelling variants and typos (`gomorrhoeae`, `gonnorrhoeae`, `gononorrhoeae`, `nukeliinihappo`), local clinic or collection-context tags embedded directly into test names (`/kauklahti`, `kotona`), and sub-test suffixes referencing Kuntaliitto numeric codes (`osatutk.1738` for `-GcNhO`, `osatutk.4816` for `U-GcNhO`). For generic Finnish `nukleiinihappo (kval)` codes, LOINC splits concepts between `DNA` and `rRNA` depending on the underlying assay platform (PCR vs. TMA), so `DNA` is used here as the primary search target with the expectation that candidate selection will verify if a generic `DNA or RNA` or `rRNA` concept is needed. Additionally, two codes (`b-neisseriameningitidis` and `neisseriagonorrhoeaevirtsasta`) omit the assay method in the name, making it ambiguous whether they represent nucleic acid amplification or culture."
+}

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,51 +158,47 @@ Here is group 28 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1246 | -infabnh |  |  | 961 | 769 | 100% | name | 100 |  |  | N[62];A[49] |  |  |  |  |  |
-| 1247 | -infah09 |  |  | 594 | 450 | 100% | name | 100 |  |  | N[8] | NEG 97% |  |  |  |  |
-| 1248 | -infah1 |  |  | 586 | 443 | 100% | name | 100 |  |  | N[10] |  |  |  |  |  |
-| 1249 | -infavt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[347] | POS 10%, NEG 89% |  |  |  |  |
-| 1250 | -infbvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 1251 | -infrpak |  |  | 1338 | 1096 | 100% | name | 100 |  |  | N[944] |  |  |  |  |  |
-| 1252 | -inrc-vt |  |  | 8047 | 5734 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1253 | -inrs-vt |  |  | 661 | 611 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1254 | adenovirus |  |  | 672 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1255 | b-diff-mik |  |  | 5213 | 1828 | 100% | name | 100 |  |  | N[28] |  |  |  | Blood |  |
-| 1256 | b-diffi-kd |  |  | 16103 | 3750 | 100% | name | 100 |  |  | N[113] |  |  |  | Blood |  |
-| 1257 | b-diffi-m |  |  | 8771 | 2642 | 100% | name | 100 |  |  | N[184] |  |  |  | Blood | Supine (lying down) |
-| 1258 | b-diffim |  |  | 1623 | 597 | 100% | name | 100 |  |  | N[292] |  |  |  | Blood |  |
-| 1259 | b-diffmik |  |  | 10901 | 3222 | 100% | name | 100 |  |  | N[176] |  |  |  | Blood |  |
-| 1260 | b-difftark |  |  | 1574 | 822 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1261 | b-inr-pik |  |  | 5531 | 2405 | 100% | name+values | 1.9 | [1, 1, 1.1, 1.4, 1.9, 2.2, 2.4, 2.7, 3.1] |  | N[753];A[11];L[230] | BELOW <1% |  |  | Blood |  |
-| 1262 | b-inr-pika |  |  | 853 | 44 | 100% | name | 0.7 |  |  |  |  |  |  | Blood |  |
-| 1263 | b-konedif,lymph | % | % | 1312 | 591 | 100% | name+unit+values | 0 | [18, 23, 26, 29, 31, 34, 36, 39, 43] |  |  |  |  |  | Blood |  |
-| 1264 | b-konedif,mxd | % | % | 1306 | 588 | 100% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 12, 14] |  |  |  |  |  | Blood |  |
-| 1265 | b-konedif,neut | % | % | 1304 | 587 | 100% | name+unit+values | 0 | [47, 51, 55, 57, 60, 63, 66, 69, 74] |  |  |  |  |  | Blood |  |
-| 1266 | b-konedif,neuttot | e9/l | e9/l | 1301 | 586 | 100% | name+unit+values | 0 | [2.4, 2.8, 3, 3.3, 3.7, 4.1, 4.6, 5.2, 6.3] |  |  |  |  |  | Blood |  |
-| 1267 | cb-inr-hoi | inr | inr | 799 | 96 | 73% | name+unit+values | 0 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Capillary blood |  |
-| 1268 | cb-inr-oma |  |  | 954 | 132 | 100% | name+values | 0.1 | [1.9, 2.1, 2.3, 2.5, 2.7, 2.8, 3, 3.2, 3.6] | AM[2,3] | N[197];A[225] |  |  |  | Capillary blood |  |
-| 1269 | cb-inrc-c |  |  | 4289 | 125 | 100% | name+values | 0.54 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] | AF[2,3] AM[2,3] | N[2979];A[1310] |  |  |  | Capillary blood |  |
-| 1270 | infavirus |  |  | 1507 | 946 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 1271 | infbvirus |  |  | 1507 | 946 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 1272 | inr,tk |  |  | 2984 | 167 | 100% | name+values | 1.34 | [1.8, 2, 2.2, 2.3, 2.4, 2.6, 2.8, 3, 3.4] | AF[2,3] AM[2,3] | N[1875];L[500];H[569] |  |  |  |  |  |
-| 1273 | inr-pika |  |  | 4365 | 126 | 100% | name+values | 0.21 | [1.8, 2, 2.1, 2.3, 2.4, 2.6, 2.8, 3, 3.4] |  | N[249] |  |  |  |  |  |
-| 1274 | inr/hoito |  |  | 1132 | 25 | 100% | name | 0.44 |  |  | A[207] |  |  |  |  |  |
-| 1275 | konediffi,baso | % | % | 2384 | 778 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  |
-| 1276 | konediffi,eos | % | % | 2392 | 779 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] |  |  |  |  |  |  |  |
-| 1277 | konediffi,lym | % | % | 2407 | 780 | 100% | name+unit+values | 0 | [16, 20, 24, 27, 29, 32, 34, 37, 42] |  |  |  |  |  |  |  |
-| 1278 | konediffi,mono | % | % | 2404 | 780 | 100% | name+unit+values | 0 | [6, 7, 8, 9, 9, 10, 10, 11, 12] |  |  |  |  |  |  |  |
-| 1279 | konediffi,neut | % | % | 2399 | 779 | 100% | name+unit+values | 0 | [43, 48, 52, 54, 57, 60, 63, 67, 73] |  |  |  |  |  |  |  |
-| 1280 | konediffi,neuttot | e9/l | e9/l | 2378 | 778 | 100% | name+unit+values | 0 | [2.1, 2.5, 2.9, 3.3, 3.6, 4, 4.6, 5.5, 7.1] |  |  |  |  |  |  |  |
-| 1281 | p-inr+ttr |  |  | 913 | 413 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 1282 | p-inr-hy |  |  | 20586 | 570 | 100% | name+values | 1.7 | [1.9, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.4] |  |  | ABOVE <1% |  |  | Plasma |  |
-| 1283 | p-inr-pi |  |  | 2844 | 114 | 100% | name+values | 0.21 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Plasma |  |
-| 1284 | p-inr-pik |  |  | 1730 | 78 | 100% | name+values | 0.58 | [1.9, 2, 2.2, 2.3, 2.4, 2.6, 2.7, 3, 3.3] |  |  |  |  |  | Plasma |  |
-| 1285 | p-inr-pika | % | % | 3828 | 181 | 100% | name+unit+values | 0 | [1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 2.9, 3.2, 3.5] |  |  |  |  |  | Plasma |  |
-| 1286 | parainfluenzavirus4 |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1287 | s-infacf |  |  | 743 | 648 | 70% | name | 96.1 |  |  | N[32] | BELOW 91% |  |  | Serum |  |
-| 1288 | s-infbcf | titre | titre | 595 | 518 | 57% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 16, 32] |  | N[12] |  |  |  | Serum |  |
-| 1289 | s-infli | mg/l | mg/l | 4753 | 1454 | 74% | name+unit+values | 0.08 | [2.4, 4.3, 5.88, 7.39, 9, 10.92, 12.84, 15.48, 20.6] |  | N[1365] |  | S -Infliksimabi |  | Serum |  |
-| 1290 | s-infli |  |  | 1532 | 694 | 24% | name+values | 34.79 | [2, 3.6, 5.04, 6.2, 7.68, 8.88, 10.92, 13.92, 18] |  | N[113] | ABOVE 17%, BELOW 11% | S -Infliksimabi |  | Serum |  |
-| 1291 | s-infliks | mg/l | mg/l | 951 | 352 | 75% | name+unit+values | 0 | [1.8, 2.9, 4.4, 5.5, 6.6, 8, 10, 13, 19] |  |  |  |  |  | Serum |  |
-| 1292 | s-inflipa |  |  | 4749 | 1430 | 100% | name | 100 |  |  | N[1029] |  |  |  | Serum |  |
+| 1326 | -c3d |  |  | 313 | 259 | 100% | name | 89.14 |  |  |  | NEG 87% |  |  |  |  |
+| 1327 | -ctr-d |  |  | 115 | 69 | 100% | name | 100 |  |  |  |  |  |  |  | DNA test |
+| 1328 | -dpyd |  |  | 3129 | 3024 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
+| 1329 | 4043ts-padgast |  |  | 1256 | 992 | 100% | name | 100 |  |  | A[30] |  |  |  |  |  |
+| 1330 | 4044pt-papa-1 |  |  | 1552 | 920 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1331 | 4049ln-pad |  |  | 152 | 89 | 100% | name | 100 |  |  | A[56] |  |  |  |  |  |
+| 1332 | 4054ts-pad-1 |  |  | 4581 | 2862 | 100% | name | 100 |  |  | A[663] |  |  |  |  |  |
+| 1333 | 4056ts-pad-3 |  |  | 1831 | 1269 | 100% | name | 100 |  |  | A[413] |  |  |  |  |  |
+| 1334 | 4078u-syto-1 |  |  | 796 | 340 | 100% | name | 100 |  |  | A[12] |  |  |  |  |  |
+| 1335 | 4184sk-padihot |  |  | 251 | 173 | 100% | name | 100 |  |  | A[9] |  |  |  |  |  |
+| 1336 | 4191ts-pad-ih |  |  | 1212 | 851 | 100% | name | 100 |  |  | A[626] |  |  |  |  | Immunohistochemical |
+| 1337 | 4194ts-pad-4 |  |  | 386 | 299 | 100% | name | 100 |  |  | A[46] |  |  |  |  |  |
+| 1338 | 4763ts-padpros |  |  | 169 | 138 | 100% | name | 100 |  |  | A[116] |  |  |  |  |  |
+| 1339 | 4764ts-padcolo |  |  | 1519 | 1161 | 100% | name | 100 |  |  | A[49] |  |  |  |  |  |
+| 1340 | 4765ln-padsent |  |  | 133 | 95 | 100% | name | 100 |  |  | A[28] |  |  |  |  |  |
+| 1341 | 6144ts-padbrea |  |  | 133 | 89 | 100% | name | 100 |  |  | A[59] |  |  |  |  |  |
+| 1342 | 6146br-pad-4 |  |  | 239 | 150 | 100% | name | 100 |  |  | A[129] |  |  |  |  |  |
+| 1343 | 6147gi-pad-4 |  |  | 208 | 119 | 100% | name | 100 |  |  | A[124] |  |  |  |  |  |
+| 1344 | 6388ts-padkolp |  |  | 250 | 162 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1345 | 6389ts-padendo |  |  | 450 | 316 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1346 | b-bo3-d |  |  | 1117 | 1109 | 100% | name | 100 |  |  | N[723] |  |  |  | Blood | DNA test |
+| 1347 | b-brcay-d |  |  | 562 | 554 | 100% | name | 100 |  |  | N[97] |  |  |  | Blood | DNA test |
+| 1348 | b-calr-d |  |  | 429 | 418 | 100% | name | 100 |  |  | N[10];A[7] |  |  |  | Blood | DNA test |
+| 1349 | b-dpyd-d | form | form | 211 | 210 | 6% | name+unit | 100 |  |  |  |  |  |  | Blood | DNA test |
+| 1350 | b-dpyd-d |  |  | 3117 | 3029 | 94% | name | 100 |  |  | N[804] |  |  |  | Blood | DNA test |
+| 1351 | b-dpydl-d |  |  | 101 | 97 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test |
+| 1352 | b-exkon-d |  |  | 227 | 226 | 100% | name | 100 |  |  | N[91] |  |  |  | Blood | DNA test |
+| 1353 | b-exseq-d |  |  | 105 | 103 | 100% | name | 100 |  |  | N[57] |  |  |  | Blood | DNA test |
+| 1354 | b-extri-d |  |  | 151 | 150 | 100% | name | 100 |  |  | N[78] |  |  |  | Blood | DNA test |
+| 1355 | b-mut-d |  |  | 262 | 257 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test |
+| 1356 | b-ngs-d |  |  | 279 | 271 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test |
+| 1357 | b-pgx-d |  |  | 3310 | 3203 | 100% | name | 100 |  |  | N[1448] |  |  |  | Blood | DNA test |
+| 1358 | b-sekvy-d |  |  | 1398 | 1383 | 96% | name | 100 |  |  | N[416] |  |  |  | Blood | DNA test |
+| 1359 | b-tp53-d |  |  | 242 | 217 | 100% | name | 100 |  |  | N[110] |  |  |  | Blood | DNA test |
+| 1360 | b-tpmt-d |  |  | 616 | 588 | 95% | name | 100 |  |  | N[40] |  |  |  | Blood | DNA test |
+| 1361 | bm-flt3-d |  |  | 140 | 135 | 94% | name | 100 |  |  | N[18] |  |  |  | Bone marrow | DNA test |
+| 1362 | bm-myd88-d |  |  | 101 | 100 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow | DNA test |
+| 1363 | cpd |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1364 | e-rwd | % | % | 171 | 149 | 100% | name+unit+values | 0 | [12, 12, 12, 13, 13, 13, 13, 13, 14] |  | N[152];H[19] |  |  |  | Erythrocyte |  |
+| 1365 | mpmut-d |  |  | 404 | 278 | 100% | name | 100 |  |  |  |  |  |  |  | DNA test |
+| 1366 | ts-makon-d |  |  | 268 | 228 | 100% | name | 100 |  |  | N[98] |  |  |  | Tissue | DNA test |
+| 1367 | ts.pad-ih |  |  | 224 | 195 | 100% | name | 100 |  |  |  |  |  |  |  | Immunohistochemical |
+| 1368 | tspadbrea |  |  | 128 | 122 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

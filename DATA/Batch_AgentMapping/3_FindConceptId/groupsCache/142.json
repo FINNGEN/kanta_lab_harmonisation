@@ -1,0 +1,536 @@
+{
+  "rows": [
+    {
+      "row_id": 6468,
+      "omop_concept_id": "36306118",
+      "omop_concept_name": "Systemic sclerosis panel - Serum by Immunoassay",
+      "reasoning": "Systemic sclerosis panel bcs TEST_NAME -sklerodermatutkimus ; in Serum bcs no specimen stated in code (only leading hyphen) ; by Immunoassay bcs code states immunoblottaus and no immunoblot panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states immunoblottaus and no specimen, whereas candidate is Serum by Immunoassay; no Systemic sclerosis panel by Immunoblot exists in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6469,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME borrelia,vasta-aineet ; [Presence] bcs no unit, values, or ref range (tie-break by record_count) ; in Serum bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025090",
+          "reason": "If total Borrelia antibodies are reported quantitatively in units/volume"
+        },
+        {
+          "omop_concept_id": "3032587",
+          "reason": "Specimen is not stated in TEST_NAME borrelia,vasta-aineet"
+        }
+      ]
+    },
+    {
+      "row_id": 6470,
+      "omop_concept_id": "3012304",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi Ab bcs LongName Li-Borrelia, vasta-aineet ; [Units/volume] bcs no unit or values (tie-break by record_count) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011166",
+          "reason": "No unit or numeric values are present, so qualitative [Presence] is equally plausible"
+        }
+      ]
+    },
+    {
+      "row_id": 6471,
+      "omop_concept_id": "3010380",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName Li-Borrelia, IgG-vasta-aineet ; [Units/volume] bcs UNIT u and value_deciles 6-2240 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6472,
+      "omop_concept_id": "3010380",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName Li-Borrelia, IgG-vasta-aineet ; [Units/volume] bcs UNIT wme, value_deciles 4-984, and reference_ranges [,3] ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6473,
+      "omop_concept_id": "3010380",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName Li-Borrelia, IgG-vasta-aineet ; [Units/volume] bcs reference_ranges [,3] and BELOW 45% (POS+NEG 50% <80%) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012952",
+          "reason": "50% of records in pos_neg_p are written as POS or NEG"
+        }
+      ]
+    },
+    {
+      "row_id": 6474,
+      "omop_concept_id": "3014973",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName Li-Borrelia, IgM-vasta-aineet ; [Units/volume] bcs UNIT wme, value_deciles 4-358, and reference_ranges [,3] ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6475,
+      "omop_concept_id": "3014973",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName Li-Borrelia, IgM-vasta-aineet ; [Units/volume] bcs reference_ranges [,3] and BELOW 37% (POS+NEG ~58% <80%) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011050",
+          "reason": "58% of records in pos_neg_p are written as POS or NEG"
+        }
+      ]
+    },
+    {
+      "row_id": 6476,
+      "omop_concept_id": "3010380",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME li-borrelia,iggvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 14% with no POS/NEG ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012952",
+          "reason": "No unit or numeric values are recorded, so [Presence] remains possible"
+        }
+      ]
+    },
+    {
+      "row_id": 6477,
+      "omop_concept_id": "3011050",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME li-borrelia,igmvasta-aineet ; [Presence] bcs no unit or ref range and pos_neg_p NEG 13% ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014973",
+          "reason": "NEG 13% is below 80%, so quantitative [Units/volume] is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 6478,
+      "omop_concept_id": "3045806",
+      "omop_concept_name": "Bartonella sp Ab [Presence] in Serum",
+      "reasoning": "Bartonella sp Ab bcs LongName S -Bartonella, vasta-aineet ; [Presence] bcs only Bartonella sp Ab property in candidates although BELOW 96% indicates quantitative titer ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028146",
+          "reason": "BELOW 96% indicates a quantitative [Titer], though this candidate narrows Bartonella sp to Bartonella henselae"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks Bartonella sp Ab [Titer] or [Units/volume] in Serum"
+        }
+      ]
+    },
+    {
+      "row_id": 6479,
+      "omop_concept_id": "3025090",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs LongName S -Borrelia, vasta-aineet ; [Units/volume] bcs reference_ranges [0,2.1] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044883",
+          "reason": "High-use IgG+IgM Ab [Units/volume] concept, though code does not specify IgG+IgM"
+        },
+        {
+          "omop_concept_id": "3004072",
+          "reason": "UNIT is empty and 99.92% of values are missing"
+        }
+      ]
+    },
+    {
+      "row_id": 6480,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName S -Borrelia, IgG-vasta-aineet ; [Units/volume] bcs UNIT au/ml, value_deciles 8.4-140, and reference_ranges [0,10] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6481,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName S -Borrelia, IgG-vasta-aineet ; [Units/volume] bcs UNIT responseequivalent/ml, value_deciles 10-39, and reference_ranges [,9] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6482,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName S -Borrelia, IgG-vasta-aineet ; [Units/volume] bcs UNIT ru/ml, value_deciles 6-118.3, and reference_ranges [,10] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6483,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName S -Borrelia, IgG-vasta-aineet ; [Units/volume] bcs value_deciles 10-47, reference_ranges [0,9], and ABOVE+BELOW 51% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6484,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName S -Borrelia, IgM-vasta-aineet ; [Units/volume] bcs UNIT au/ml, value_deciles 3.2-57.2, and reference_ranges [0,18] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6485,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName S -Borrelia, IgM-vasta-aineet ; [Units/volume] bcs UNIT responseequivalent/ml, value_deciles 10-24, and reference_ranges [,9] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6486,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName S -Borrelia, IgM-vasta-aineet ; [Units/volume] bcs UNIT ru/ml, value_deciles 3.3-34.8, and reference_ranges [,18] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6487,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName S -Borrelia, IgM-vasta-aineet ; [Units/volume] bcs value_deciles 10-31, reference_ranges [0,9], and BELOW 32% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021623",
+          "reason": "60% of records in pos_neg_p are written as POS or NEG and 97.95% lack numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 6488,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME s-borrelia,iggvasta-aineet ; [Units/volume] bcs UNIT au/ml and value_deciles 12-157 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6489,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME s-borrelia,iggvasta-aineet ; [Units/volume] bcs reference_ranges [0,4] and ABOVE+BELOW 43% (NEG 17%) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020518",
+          "reason": "UNIT is empty and 17% of results are reported as NEG"
+        }
+      ]
+    },
+    {
+      "row_id": 6490,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME s-borrelia,igmvasta-aineet ; [Units/volume] bcs UNIT au/ml and value_deciles 6-81 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6491,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME s-borrelia,igmvasta-aineet ; [Units/volume] bcs reference_ranges [0,18] and ABOVE+BELOW 16% (POS+NEG 39% <80%) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021623",
+          "reason": "39% of records are reported as POS or NEG and UNIT is empty"
+        }
+      ]
+    },
+    {
+      "row_id": 6492,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME s-borrelia,vasta-aineet ; [Presence] bcs no unit, values, or ref range (tie-break by record_count) ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025090",
+          "reason": "No unit or values exist to distinguish [Presence] from [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 6493,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME s-borreliaigg,vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 93% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027961",
+          "reason": "BELOW 93% could represent a [Titer] cutoff if not measured in arbitrary units/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 6494,
+      "omop_concept_id": "3021623",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME s-borreliaigm,vasta-aineet ; [Presence] bcs pos_neg_p POS 11% + NEG 76% = 87% (>=80%) ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6495,
+      "omop_concept_id": "3004143",
+      "omop_concept_name": "Legionella sp Ab [Titer] in Serum",
+      "reasoning": "Legionella sp Ab bcs LongName S -Legionella, vasta-aineet ; [Titer] bcs no unit or values (tie-break by record_count) ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050794",
+          "reason": "No unit or values are present, so qualitative [Presence] is also plausible"
+        },
+        {
+          "omop_concept_id": "3011613",
+          "reason": "Could be reported as [Units/volume] if EIA rather than IFA titer"
+        }
+      ]
+    },
+    {
+      "row_id": 6496,
+      "omop_concept_id": "3032743",
+      "omop_concept_name": "Legionella sp IgG Ab [Presence] in Serum",
+      "reasoning": "Legionella sp IgG Ab bcs LongName S -Legionella, IgG-vasta-aineet ; [Presence] bcs pos_neg_p POS 6% + NEG 79% = 85% (>=80%) ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6497,
+      "omop_concept_id": "21494567",
+      "omop_concept_name": "Legionella sp IgM Ab [Presence] in Serum",
+      "reasoning": "Legionella sp IgM Ab bcs LongName S -Legionella, IgM-vasta-aineet ; [Presence] bcs pos_neg_p POS 4% + NEG 86% = 90% (>=80%) ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6498,
+      "omop_concept_id": "3027753",
+      "omop_concept_name": "Salmonella sp Ab [Presence] in Serum",
+      "reasoning": "Salmonella sp Ab bcs LongName S -Salmonella, vasta-aineet ; [Presence] bcs no unit or ref range and POS 2%, NEG 17% ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014708",
+          "reason": "Could be reported quantitatively in [Units/volume] like Finnish Salmonella EIA subclasses"
+        },
+        {
+          "omop_concept_id": "3036071",
+          "reason": "Could be reported as [Titer] if Widal agglutination"
+        }
+      ]
+    },
+    {
+      "row_id": 6499,
+      "omop_concept_id": "3010915",
+      "omop_concept_name": "Salmonella sp IgA Ab [Units/volume] in Serum",
+      "reasoning": "Salmonella sp IgA Ab bcs LongName S -Salmonella, IgA-vasta-aineet ; [Units/volume] bcs reference_ranges [0,4000] and BELOW 52% (>=50%) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6500,
+      "omop_concept_id": "3028544",
+      "omop_concept_name": "Salmonella sp IgG Ab [Units/volume] in Serum",
+      "reasoning": "Salmonella sp IgG Ab bcs LongName S -Salmonella, IgG-vasta-aineet ; [Units/volume] bcs reference_ranges [0,4000] and BELOW 52% (>=50%) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6501,
+      "omop_concept_id": "3009618",
+      "omop_concept_name": "Salmonella sp IgM Ab [Units/volume] in Serum",
+      "reasoning": "Salmonella sp IgM Ab bcs LongName S -Salmonella, IgM-vasta-aineet ; [Units/volume] bcs reference_ranges [0,4000] and BELOW 43% (NEG 51% <80%) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6502,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs LongName S -Skleroderma 70, vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 1-7, and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6503,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs LongName S -Skleroderma 70, vasta-aineet ; [Units/volume] bcs value_deciles 0.8-2.4, reference_ranges [,7], and BELOW 37% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6504,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-skleroderma,vasta-aineet names generic scleroderma antibodies without specifying an antigen (such as SCL-70 or PM-SCL), while BELOW 47% indicates a single quantitative assay rather than a panel; no candidate matches generic scleroderma Ab [Units/volume]",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6505,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs TEST_NAME s-skleroderma70,vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and BELOW 17% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6506,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs TEST_NAME s-skleroderma70,vasta-aineet ; [Presence] bcs immunoblot with no values ; in Serum bcs prefix s- ; by Immunoblot bcs TEST_NAME immunoblotting-te",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6507,
+      "omop_concept_id": "36306118",
+      "omop_concept_name": "Systemic sclerosis panel - Serum by Immunoassay",
+      "reasoning": "Systemic sclerosis panel bcs TEST_NAME s-sklerodermatutkimus ; in Serum bcs prefix s- ; by Immunoassay bcs code states immunoblottaus and no immunoblot panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies immunoblottaus, whereas candidate specifies by Immunoassay; no Systemic sclerosis panel by Immunoblot is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6508,
+      "omop_concept_id": "3011392",
+      "omop_concept_name": "Toxoplasma gondii Ab [Presence] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs LongName S -Toxoplasma, vasta-aineet ; [Presence] bcs no unit or values and NEG <1% (tie-break by record_count) ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008811",
+          "reason": "No unit or values exist to distinguish [Presence] from [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 6509,
+      "omop_concept_id": "3030642",
+      "omop_concept_name": "Toxoplasma gondii IgA Ab [Presence] in Serum",
+      "reasoning": "Toxoplasma gondii IgA Ab bcs LongName S -Toxoplasma, IgA-vasta-aineet ; [Presence] bcs no unit, values, or ref range ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018921",
+          "reason": "Could be quantitative [Units/volume] since no -O suffix or pos_neg_p is present"
+        },
+        {
+          "omop_concept_id": "40763483",
+          "reason": "Could be reported as [Titer]"
+        }
+      ]
+    },
+    {
+      "row_id": 6510,
+      "omop_concept_id": "3014959",
+      "omop_concept_name": "Toxoplasma gondii IgG Ab [Units/volume] in Serum",
+      "reasoning": "Toxoplasma gondii IgG Ab bcs LongName S -Toxoplasma, IgG-vasta-aineet ; [Units/volume] bcs UNIT iu/ml and value_deciles 3.6-56 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6511,
+      "omop_concept_id": "3014959",
+      "omop_concept_name": "Toxoplasma gondii IgG Ab [Units/volume] in Serum",
+      "reasoning": "Toxoplasma gondii IgG Ab bcs LongName S -Toxoplasma, IgG-vasta-aineet ; [Units/volume] bcs value_deciles 3.1-69, reference_ranges [,1.6], and BELOW 64% (>=50%) ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6512,
+      "omop_concept_id": "3034844",
+      "omop_concept_name": "Toxoplasma gondii IgM Ab [Presence] in Serum",
+      "reasoning": "Toxoplasma gondii IgM Ab bcs LongName S -Toxoplasma, IgM-vasta-aineet ; [Presence] bcs pos_neg_p POS <1% + NEG 97% (>=80%) ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6513,
+      "omop_concept_id": "3014959",
+      "omop_concept_name": "Toxoplasma gondii IgG Ab [Units/volume] in Serum",
+      "reasoning": "Toxoplasma gondii IgG Ab bcs TEST_NAME s-toxoplasma,iggvasta-aineet ; [Units/volume] bcs BELOW 6% and NEG 61% (<80%) with Finnish IgG routinely reported in IU/ml ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024995",
+          "reason": "61% NEG with no unit or numeric values makes [Presence] plausible"
+        }
+      ]
+    },
+    {
+      "row_id": 6514,
+      "omop_concept_id": "3034844",
+      "omop_concept_name": "Toxoplasma gondii IgM Ab [Presence] in Serum",
+      "reasoning": "Toxoplasma gondii IgM Ab bcs TEST_NAME s-toxoplasma,igmvasta-aineet ; [Presence] bcs no unit or values and standard qualitative IgM reporting (tie-break by record_count) ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027529",
+          "reason": "Could be quantitative [Units/volume] since no pos_neg_p is recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 6515,
+      "omop_concept_id": "3011392",
+      "omop_concept_name": "Toxoplasma gondii Ab [Presence] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs TEST_NAME s-toxoplasma,vasta-aineet ; [Presence] bcs no unit, values, or ref range (tie-break by record_count) ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008811",
+          "reason": "Could be quantitative [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 6516,
+      "omop_concept_id": "36306118",
+      "omop_concept_name": "Systemic sclerosis panel - Serum by Immunoassay",
+      "reasoning": "Systemic sclerosis panel bcs TEST_NAME sklerodermatutkimus ; in Serum bcs no specimen stated in code ; by Immunoassay bcs code states immunoblottaus and no immunoblot panel is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies immunoblottaus and omits specimen, whereas candidate is Serum by Immunoassay"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 142 (49 rows of infectious and autoimmune serology), 48 rows were mapped and 1 row (6504, `s-skleroderma,vasta-aineet`) was left unmapped because it names generic scleroderma antibodies with `BELOW 47%` (a single quantitative test, not a panel) while row 6505 explicitly specifies `skleroderma70`, leaving the specific antigen unidentifiable. Key candidate gaps were: (1) no `Bartonella sp Ab [Titer] in Serum` or `[Units/volume]` concept for row 6478 (`s-bartab`) despite `BELOW 96%` proving a censored quantitative titer (forced fallback to `Bartonella sp Ab [Presence] in Serum` `3045806`); and (2) no `Systemic sclerosis panel - Serum by Immunoblot` concept for rows 6468, 6507, and 6516 (mapped to `36306118` `by Immunoassay` with low certainty). For several rows without units (`6473`, `6475`, `6479`, `6489`, `6491`, `6499`-`6501`, `6505`), numeric `reference_ranges` and `BELOW` percentages in `pos_neg_p` were essential to override empty units and mixed `NEG` text and identify `[Units/volume]`."
+}

@@ -1,461 +1,685 @@
 {
   "rows": [
     {
+      "row_id": 2387,
+      "omop_concept_id": "3043409",
+      "omop_concept_name": "Potassium [Moles/volume] in Arterial blood",
+      "reasoning": "Potassium bcs -k and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.4-4.8 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2388,
+      "omop_concept_id": "3043409",
+      "omop_concept_name": "Potassium [Moles/volume] in Arterial blood",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.3-5 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2389,
+      "omop_concept_id": "3043706",
+      "omop_concept_name": "Sodium [Moles/volume] in Arterial blood",
+      "reasoning": "Sodium bcs -na and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l and values 131-145 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 2390,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "-respvt indicates a respiratory virus rapid/screening test or panel header (paired with -rsvvt at identical n=3458) but the candidate list has no generic respiratory virus presence, antigen, or panel concept (only a specific DNA+RNA NAA identifier 3030692 whose method and nucleic acid targets are not stated in -respvt).",
-      "certainty": "",
+      "omop_concept_id": "3043706",
+      "omop_concept_name": "Sodium [Moles/volume] in Arterial blood",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs UNIT mmol/l and values 130-143 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2391,
-      "omop_concept_id": "3001684",
-      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
-      "reasoning": "Respiratory syncytial virus Ag bcs rsvvt names RSV rapid/vieritesti (typically antigen) ; [Presence] bcs pos_neg_p POS 3%, NEG 96% and A[92] ; in Specimen bcs no specimen stated in -rsvvt",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.4-4.8 ; in Serum or Plasma bcs ap- prefix denotes arterial plasma and no arterial plasma candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020426",
-          "reason": "RSV Ag by Immunoassay if rapid test method is specifically immunoassay"
-        },
-        {
-          "omop_concept_id": "3044254",
-          "reason": "RSV RNA by NAA if -rsvvt represents a rapid molecular vieritesti"
+          "omop_concept_id": "3043409",
+          "reason": "ap- denotes arterial plasma (often blood-gas plasma-equivalent); Arterial blood matches the arterial specimen if whole-blood arterial collection is preferred over plasma"
         }
       ]
     },
     {
       "row_id": 2392,
-      "omop_concept_id": "3018517",
-      "omop_concept_name": "Mitochondria Ab [Presence] in Serum",
-      "reasoning": "Mitochondria Ab bcs mito in b-mito ; [Presence] bcs no numeric values (value_missing_p 100) and N[12] ; in Serum bcs only Serum candidates exist (b- indicates Blood, likely tube/drawing prefix for serology rather than specimen analyzed in lab, no Serum stated in code; no method stated in b-mito",
-      "certainty": "low",
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs UNIT mmol/l and values 132-143 ; in Serum or Plasma bcs ap- prefix denotes arterial plasma and no arterial plasma candidate exists",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3005277",
-          "reason": "Immunofluorescence is a common method for mitochondrial antibodies"
-        },
-        {
-          "omop_concept_id": "3034770",
-          "reason": "Could be reported as titer if positive"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "b- prefix says Blood while all Mitochondria Ab candidates are in Serum, and mito omits Ab"
+          "omop_concept_id": "3043706",
+          "reason": "ap- denotes arterial plasma (often blood-gas plasma-equivalent); Arterial blood matches the arterial specimen if whole-blood arterial collection is preferred over plasma"
         }
       ]
     },
     {
       "row_id": 2393,
-      "omop_concept_id": "3018517",
-      "omop_concept_name": "Mitochondria Ab [Presence] in Serum",
-      "reasoning": "Mitochondria Ab bcs mito in b-mito. ; [Presence] bcs no numeric values (value_missing_p 100) and N[2343] ; in Serum bcs only Serum candidates exist (b- indicates Blood while Serum is not stated in code); no method stated in b-mito.",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3005277",
-          "reason": "Immunofluorescence is a common method for mitochondrial antibodies"
-        },
-        {
-          "omop_concept_id": "3034770",
-          "reason": "Could be reported as titer if positive"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "b- prefix says Blood while all Mitochondria Ab candidates are in Serum, and mito omits Ab"
-        }
-      ]
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs -k and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.4-4.8 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2394,
-      "omop_concept_id": "3004592",
-      "omop_concept_name": "Major crossmatch [Interpretation]",
-      "reasoning": "Major crossmatch bcs ristaus in b-ristaus (Finnish crossmatch, standardly major RBC crossmatch) ; [Interpretation] bcs pos_neg_p POS 3%, NEG 94% and N[2801] ; no method stated in b-ristaus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3003488",
-          "reason": "Immediate spin crossmatch is a common crossmatch method"
-        },
-        {
-          "omop_concept_id": "3038350",
-          "reason": "Electronic crossmatch is also widely used"
-        }
-      ]
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs -k and analyte_meaning Kalium ; [Moles/volume] bcs values 3.5-4.6 and ref range 3.5-4.8 mmol/l despite missing UNIT ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2395,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte [DistWidth] bcs rdv (variant of RDW) and UNIT % with deciles 12.7-17 and ref AF[0,15] AM[0,14] ; in Red Blood Cells bcs e- prefix (Erythrocyte) and % ratio scale",
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.5-5.1 ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2396,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs fe and LongName fP-Rauta ; [Moles/volume] bcs UNIT umol/l, deciles 5-22, and ref [9,34] ; in Serum or Plasma bcs fp- prefix (Fasting plasma; no --fasting Iron candidate exists in table so plain concept is chosen per rule 3",
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs values 3.6-4.6 and ref range 3.5-4.8 mmol/l despite missing UNIT ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2397,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs fe and LongName fP-Rauta ; [Moles/volume] bcs ref [9,34] umol/l ; in Serum or Plasma bcs fp- prefix (Fasting plasma; no --fasting Iron candidate exists in table",
-      "certainty": "medium",
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs -na and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l and values 133-144 ; in Blood bcs b- prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2398,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs rauta in fp-rauta ; [Moles/volume] bcs UNIT umol/l, deciles 5-22.5, and ref [9,34] ; in Serum or Plasma bcs fp- prefix (Fasting plasma; no --fasting Iron candidate exists in table",
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs -na and analyte_meaning Natrium ; [Moles/volume] bcs values 133-142 and ref range 137-144 mmol/l despite missing UNIT ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2399,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs rauta in fp-rauta ; [Moles/volume] bcs deciles 5-22 and ref [9,34] ; in Serum or Plasma bcs fp- prefix (Fasting plasma; no --fasting Iron candidate exists in table",
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs UNIT mmol/l and values 131-144 ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2400,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs fe and LongName fS-Rauta ; [Moles/volume] bcs UNIT umol/l, deciles 5-24, and ref [9,34] ; in Serum or Plasma bcs fs- prefix (Fasting serum; no --fasting Iron candidate exists in table",
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs values 134-143 and ref range 137-144 mmol/l despite missing UNIT ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2401,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs fe and LongName fS-Rauta ; [Moles/volume] bcs deciles 5-23 and ref [9,34] ; in Serum or Plasma bcs fs- prefix (Fasting serum; no --fasting Iron candidate exists in table",
+      "omop_concept_id": "3002190",
+      "omop_concept_name": "Sodium [Moles/volume] in Dialysis fluid",
+      "reasoning": "Sodium bcs -na and LongName Di-Natrium ; [Moles/volume] bcs UNIT mmol/l ; in Dialysis fluid bcs di- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2402,
-      "omop_concept_id": "3018572",
-      "omop_concept_name": "Chloride [Moles/volume] in Blood",
-      "reasoning": "Chloride bcs cl in i-statcl ; [Moles/volume] bcs deciles 96-107 (mmol/l) ; in Blood bcs i-stat POC whole blood analyzer",
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs -ca and LongName dU-Kalsium ; [Moles/time] bcs UNIT mmol/24h and values 1.77-10.71 ; in 24 hour Urine bcs du- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2403,
-      "omop_concept_id": "40762887",
-      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
-      "reasoning": "Creatinine bcs crea in i-statcrea ; [Moles/volume] bcs UNIT umol/l and deciles 55-162 ; in Blood bcs i-stat POC whole blood analyzer",
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs -ca and LongName dU-Kalsium ; [Moles/time] bcs UNIT mmol/24h and values 1.72-10.8 ; in 24 hour Urine bcs du- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2404,
-      "omop_concept_id": "3020491",
-      "omop_concept_name": "Glucose [Moles/volume] in Blood",
-      "reasoning": "Glucose bcs glu in i-statglu ; [Moles/volume] bcs deciles 5.3-10 (mmol/l) ; in Blood bcs i-stat POC whole blood analyzer",
-      "certainty": "high",
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs -ca and LongName dU-Kalsium ; [Moles/time] bcs ref range 1.2-6.5 matching 24h excretion in mmol/24h despite missing UNIT and values ; in 24 hour Urine bcs du- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2405,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs hct in i-stathct ; [Volume Fraction] bcs deciles 0.34-0.52 (with 9th decile 40 indicating some % entries) ; of Blood bcs i-stat whole blood analyzer ; by calculation bcs no methodless LOINC Blood Hct candidate exists and i-STAT calculates Hct",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3050746",
-          "reason": "Hematocrit by Estimated is an alternative method concept if i-STAT Hct is categorized as estimated"
-        }
-      ]
+      "omop_concept_id": "3016330",
+      "omop_concept_name": "Potassium [Moles/time] in 24 hour Urine",
+      "reasoning": "Potassium bcs -k and LongName dU-Kalium ; [Moles/time] bcs UNIT mmol on 24h collection with values 39-133 and ref range 60-90 mmol/24h ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2406,
-      "omop_concept_id": "3005456",
-      "omop_concept_name": "Potassium [Moles/volume] in Blood",
-      "reasoning": "Potassium bcs k in i-statk ; [Moles/volume] bcs UNIT mmol/l and deciles 3.3-4.5 ; in Blood bcs i-stat POC whole blood analyzer",
+      "omop_concept_id": "3016330",
+      "omop_concept_name": "Potassium [Moles/time] in 24 hour Urine",
+      "reasoning": "Potassium bcs -k and LongName dU-Kalium ; [Moles/time] bcs values 41-132 and ref range 60-90 matching mmol/24h despite missing UNIT ; in 24 hour Urine bcs du- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2407,
-      "omop_concept_id": "3000285",
-      "omop_concept_name": "Sodium [Moles/volume] in Blood",
-      "reasoning": "Sodium bcs na in i-statna ; [Moles/volume] bcs UNIT mmol/l and deciles 133-143 ; in Blood bcs i-stat POC whole blood analyzer",
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs -kalsium ; [Moles/time] bcs UNIT mmol on 24h collection with values 1.67-9.2 and ref range 1.25-7.5 mmol/24h ; in 24 hour Urine bcs du- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2408,
-      "omop_concept_id": "43534077",
-      "omop_concept_name": "Urea [Moles/volume] in Blood",
-      "reasoning": "Urea bcs urea in i-staturea ; [Moles/volume] bcs deciles 3.7-13.5 (mmol/l) ; in Blood bcs i-stat POC whole blood analyzer",
+      "omop_concept_id": "3002079",
+      "omop_concept_name": "Sodium [Moles/time] in 24 hour Urine",
+      "reasoning": "Sodium bcs -na and LongName dU-Natrium ; [Moles/time] bcs UNIT mmol/24h and values 77-274 ; in 24 hour Urine bcs du- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2409,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs deciles 5.7-10.4 with UNIT mmol/l (analyte glucose not stated in string ihopisto) ; [Moles/volume] bcs UNIT mmol/l ; in Capillary blood bcs ihopisto (skin puncture) ; no method stated in ihopisto",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001501",
-          "reason": "Capillary glucose in Finnish care is commonly measured by glucometer though ihopisto does not state the method"
-        }
-      ]
+      "omop_concept_id": "3002079",
+      "omop_concept_name": "Sodium [Moles/time] in 24 hour Urine",
+      "reasoning": "Sodium bcs -na and LongName dU-Natrium ; [Moles/time] bcs values 65-275 and ref range 130-240 matching mmol/24h despite missing UNIT ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2410,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs deciles 5.4-11.5 mmol/l (analyte glucose not stated in string ihopisto) ; [Moles/volume] bcs deciles 5.4-11.5 ; in Capillary blood bcs ihopisto (skin puncture) ; no method stated in ihopisto",
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -ca and LongName fP-Kalsium ; [Moles/volume] bcs UNIT mmol/l and values 2.2-2.51 ; in Serum or Plasma bcs fp- prefix (no --fasting candidate exists so plain concept chosen)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3001501",
-          "reason": "Capillary glucose is commonly measured by glucometer though ihopisto does not state the method"
+          "omop_concept_id": "",
+          "reason": "fp- denotes a fasting plasma sample, which is omitted in the plain concept because no --fasting candidate is available"
         }
       ]
     },
     {
       "row_id": 2411,
-      "omop_concept_id": "44786921",
-      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon ESAT-6 Ag spot count [#] in Blood",
-      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon ESAT-6 Ag spot count bcs tbspota (T-SPOT.TB panel A = ESAT-6) ; [#] bcs UNIT spot/e6lymfos and deciles 0-10 ; in Blood bcs ly- (lymphocytes isolated from blood; LOINC system is Blood",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2412,
-      "omop_concept_id": "44786920",
-      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count [#] in Blood",
-      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count bcs tbspotb (T-SPOT.TB panel B = CFP-10) ; [#] bcs UNIT spot/e6lymfos and deciles 0-16 ; in Blood bcs ly- (lymphocytes isolated from blood; LOINC system is Blood",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2413,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "ly-tbspppd is a quantitative PPD-stimulated ELISPOT spot count (deciles 0-330, value_missing_p 57, N[145];H[83]), but the candidate list contains only ESAT-6/CFP10 spot counts, a PPD [Presence] concept (3046425), and a tuberculin/mitogen ratio (3040373), with no quantitative PPD spot count concept.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2414,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs fe and analyte_meaning Rauta ; [Moles/volume] bcs UNIT umol/l, deciles 5.5-23.3, and ref [9,34] ; in Serum or Plasma bcs p- prefix (Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2415,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs fe and analyte_meaning Rauta ; [Moles/volume] bcs deciles 5.1-23.5 (umol/l) ; in Serum or Plasma bcs p- prefix (Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2416,
-      "omop_concept_id": "3027184",
-      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
-      "reasoning": "Lupus anticoagulant bcs rvvt-l in p-rvvt-l (RVVT lupus anticoagulant) ; [Interpretation] bcs pos_neg_p POS 6%, NEG 76% and N[34] ; in Platelet poor plasma bcs p- prefix (Plasma) and coagulation assay",
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -ca and LongName fP-Kalsium ; [Moles/volume] bcs ref range 2.15-2.51 mmol/l despite missing UNIT and values ; in Serum or Plasma bcs fp- prefix (no --fasting candidate exists)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3017427",
-          "reason": "If p-rvvt-l specifically represents the confirmatory dilute phospholipid neutralization step rather than overall dRVVT lupus interpretation"
+          "omop_concept_id": "",
+          "reason": "fp- denotes fasting plasma (no --fasting candidate) and UNIT/values are missing on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 2412,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -k and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.6-4.5 ; in Serum or Plasma bcs fp- prefix (no --fasting candidate exists so plain concept chosen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp- denotes a fasting plasma sample, which is omitted in the plain concept because no --fasting candidate is available"
+        }
+      ]
+    },
+    {
+      "row_id": 2413,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -na and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l and values 136-143 ; in Serum or Plasma bcs fp- prefix (no --fasting candidate exists so plain concept chosen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp- denotes a fasting plasma sample, which is omitted in the plain concept because no --fasting candidate is available"
+        }
+      ]
+    },
+    {
+      "row_id": 2414,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -ca and analyte_meaning Kalsium ; [Moles/volume] bcs UNIT mmol/l and values 2.25-2.52 ; in Serum or Plasma bcs fs- prefix (no --fasting candidate exists so plain concept chosen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fs- denotes a fasting serum sample, which is omitted in the plain concept because no --fasting candidate is available"
+        }
+      ]
+    },
+    {
+      "row_id": 2415,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.6-4.4 ; in Serum or Plasma bcs no specimen stated in code and ref range 3.3-4.8 matches Finnish plasma potassium",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235078",
+          "reason": "No specimen is stated in the code, so Serum, Plasma or Blood avoids assuming serum/plasma over whole blood"
+        },
+        {
+          "omop_concept_id": "3013098",
+          "reason": "No specimen is stated in the code, so unspecified Specimen could apply"
+        }
+      ]
+    },
+    {
+      "row_id": 2416,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs standard Finnish SI reporting despite missing UNIT and values ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry specimen)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235078",
+          "reason": "No specimen is stated in the code, so Serum, Plasma or Blood covers blood as well as serum/plasma"
+        },
+        {
+          "omop_concept_id": "3013098",
+          "reason": "No specimen is stated in the code, so unspecified Specimen could apply"
         }
       ]
     },
     {
       "row_id": 2417,
-      "omop_concept_id": "40760155",
-      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
-      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs TEST_NAME phadiatop ; [Units/volume] bcs pos_neg_p BELOW 79%, deciles 0.5-35, and ref [,0.35] ; in Serum bcs standard serum IgE assay",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2418,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs rasvat (Finnish for lipids) ; Serum or Plasma bcs standard routine lipid panel specimen (no specimen stated in rasvat",
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs kalsium ; [Moles/volume] bcs UNIT mmol/l and values 2.21-2.49 ; in Serum or Plasma bcs no specimen stated in code and ref range 2.15-2.51 matches serum/plasma calcium",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40760809",
-          "reason": "Lipid panel with direct LDL is widely used in OHDSI if rasvat includes direct LDL"
+          "omop_concept_id": "3013806",
+          "reason": "No specimen is stated in the code, so unspecified Specimen could apply"
+        }
+      ]
+    },
+    {
+      "row_id": 2418,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs kalsium ; [Moles/volume] bcs standard Finnish SI reporting despite missing UNIT and values ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry specimen)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013806",
+          "reason": "No specimen is stated in the code, so unspecified Specimen could apply"
         }
       ]
     },
     {
       "row_id": 2419,
-      "omop_concept_id": "3022948",
-      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
-      "reasoning": "Iron bcs rauta ; [Moles/volume] bcs UNIT umol/l, deciles 5.2-22.9, and ref [9,34] ; in Serum or Plasma bcs routine iron ref [9,34] umol/l (no specimen stated in rauta",
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium(7.4) and values 1.14-1.29 ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry specimen)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Specimen is not explicitly stated in TEST_NAME rauta"
+          "omop_concept_id": "3048816",
+          "reason": "No specimen is stated in the code and ionized calcium adjusted to pH 7.4 is also commonly measured in whole blood"
         }
       ]
     },
     {
       "row_id": 2420,
-      "omop_concept_id": "21491103",
-      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
-      "reasoning": "Multiple drug resistant gram negative organism bcs resgns (resistentit gramnegatiiviset sauvat) ; [Identifier] bcs NEG 11% with organism identification in culture ; in Specimen bcs no specimen prefix ; by Culture bcs vi suffix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and values 136-142 ; in Serum or Plasma bcs no specimen stated in code and ref range 137-144 matches Finnish plasma sodium",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235784",
+          "reason": "No specimen is stated in the code, so Serum, Plasma or Blood covers blood as well as serum/plasma"
+        },
+        {
+          "omop_concept_id": "3026681",
+          "reason": "No specimen is stated in the code, so unspecified Specimen could apply"
+        }
+      ]
     },
     {
       "row_id": 2421,
-      "omop_concept_id": "3001684",
-      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
-      "reasoning": "Respiratory syncytial virus Ag bcs rsv (antigen test is plain non-molecular RSV candidate) ; [Presence] bcs pos_neg_p POS 2%, NEG 98% ; in Specimen bcs no specimen stated in rsv",
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs standard Finnish SI reporting despite missing UNIT and values ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry specimen)",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3044254",
-          "reason": "RSV RNA by NAA if bare rsv code represents a PCR assay"
+          "omop_concept_id": "46235784",
+          "reason": "No specimen is stated in the code, so Serum, Plasma or Blood covers blood as well as serum/plasma"
         },
         {
-          "omop_concept_id": "3020426",
-          "reason": "RSV Ag by Immunoassay if immunoassay method is used"
+          "omop_concept_id": "3026681",
+          "reason": "No specimen is stated in the code, so unspecified Specimen could apply"
         }
       ]
     },
     {
       "row_id": 2422,
-      "omop_concept_id": "3017446",
-      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
-      "reasoning": "Testosterone bcs testo in s-hstesto ; [Moles/volume] bcs UNIT nmol/l and deciles 0.4-22.7 ; in Serum or Plasma bcs s- prefix (Serum); hs (high sensitivity) qualifier has no matching nmol/L method candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "42868713",
-          "reason": "Low detection limit <= 3.47 pmol/L concept matches high-sensitivity intent though target_unit is pmol/L and record_count is 0"
-        }
-      ]
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -ca and LongName P -Kalsium ; [Moles/volume] bcs UNIT mmol/l and values 2.21-2.53 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2423,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "s-pisto1 has no LongName, no unit, no values, and no outcome flags; pisto suggests skin prick test (series 1) which conflicts with the s- (Serum) prefix, and the candidate list contains no LOINC skin prick allergen concept (only SNOMED Test for allergens 4091130 or Allergy skin test positive 4064983).",
-      "certainty": "",
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -ca and LongName P -Kalsium ; [Moles/volume] bcs ref range 2.15-2.51 mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2424,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "s-pisto2 has no LongName, no unit, no values, and no outcome flags; pisto suggests skin prick test (series 2) which conflicts with the s- (Serum) prefix, and the candidate list contains no LOINC skin prick allergen concept (only SNOMED Test for allergens 4091130 or Allergy skin test positive 4064983).",
-      "certainty": "",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -k and LongName P -Kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.5-4.6 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2425,
-      "omop_concept_id": "3035651",
-      "omop_concept_name": "Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation",
-      "reasoning": "Respiratory syncytial virus Ab bcs rsvcf ; [Titer] bcs UNIT titre and deciles 8-32 ; in Serum bcs s- prefix (Serum) ; by Complement fixation bcs cf in rsvcf",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -k and LongName P -Kalium ; [Moles/volume] bcs values 3.3-4.5 and ref range 3.5-4.8 contradict UNIT mmol/mol (0% unit_share, typo for mmol/l) ; in Serum or Plasma bcs p- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2426,
-      "omop_concept_id": "3028479",
-      "omop_concept_name": "European tick borne encephalitis virus Ab [Units/volume] in Serum",
-      "reasoning": "European tick borne encephalitis virus Ab bcs tbetot in s-tbetot (total TBE antibodies) ; [Units/volume] bcs pos_neg_p BELOW 71% (>50% censored numeric values) ; in Serum bcs s- prefix (Serum",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -k and LongName P -Kalium ; [Moles/volume] bcs ref range 3.3-4.8 mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3017588",
-          "reason": "TBE Ab [Titer] in Serum if reported as titers rather than U/ml"
-        },
-        {
-          "omop_concept_id": "1469824",
-          "reason": "TBE Ab [Interpretation] if reported qualitatively (POS 3%, NEG 19%)"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 2427,
-      "omop_concept_id": "36032269",
-      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
-      "reasoning": "Testosterone Free bcs testo-v in s-testo-vl ; [Moles/volume] bcs UNIT pmol/l, deciles 89-334, and ref AM[190,560] ; in Serum or Plasma bcs s- prefix (Serum) ; by calculation bcs l suffix in -vl (laskettu",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.5-4.6 ; in Serum or Plasma bcs p- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2428,
-      "omop_concept_id": "3017446",
-      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
-      "reasoning": "Testosterone bcs testo in s-testoms ; [Moles/volume] bcs UNIT nmol/l, deciles 0.4-15.5, and ref AF[0.4,2] ; in Serum or Plasma bcs s- prefix (Serum); no LOINC [Moles/volume] by LC/MS/MS candidate exists in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "37473899",
-          "reason": "SNOMED Testosterone molar concentration in serum by mass spectrometry captures the ms method, though it is non-LOINC and in_target=FALSE"
-        }
-      ]
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs values 3.3-4.5 and ref range 3.3-4.8 contradict UNIT mmol/mol (0% unit_share, typo for mmol/l) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2429,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "testo/shbg is the Testosterone/SHBG molar ratio (Free Androgen Index, deciles 9.3-592.6, ref AM[410,1400]), which is missing from the candidate list; the only SHBG-related testosterone candidate (3013770) is [Mass/volume] in ng/L (wrong property).",
-      "certainty": "",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs ref range 3.3-4.8 mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2430,
-      "omop_concept_id": "3000481",
-      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
-      "reasoning": "Estrogen+Progesterone receptor Ag bcs resepto in ts-resepto (Finnish pathology code for ER/PR receptor assay) ; [Presence] bcs value_missing_p 100 and A[74] ; in Tissue bcs ts- prefix (Tissue) ; by Immune stain bcs only LOINC ER+PR tissue candidate and standard IHC method",
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs -kalium+natrium and no UNIT or values (order/bundle) ; [Moles/volume] bcs standard Finnish SI reporting ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2431,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -kalsium ; [Moles/volume] bcs UNIT mmol/l and values 2.25-2.55 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2432,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -na and LongName P -Natrium ; [Moles/volume] bcs UNIT mmol/l and values 134-143 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2433,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -na and LongName P -Natrium ; [Moles/volume] bcs ref range 137-144 mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2434,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs UNIT mmol/l and values 135-143 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2435,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs ref range 137-144 mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2436,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs -natrium,kalium and no UNIT or values (order/bundle) ; [Moles/volume] bcs standard Finnish SI reporting ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2437,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs -natriumjakalium (Finnish ja = and) and no UNIT or values (order/bundle) ; [Moles/volume] bcs standard Finnish SI reporting ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2438,
+      "omop_concept_id": "46235078",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.4-4.5 ; in Serum, Plasma or Blood bcs pika- (rapid/POC) states no specimen and no rapid-method candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4173097",
-          "reason": "SNOMED Estrogen-progesterone receptor assay measurement avoids specifying Immune stain"
+          "omop_concept_id": "3005456",
+          "reason": "Point-of-care rapid tests (pika-) are frequently performed on whole blood"
         },
         {
-          "omop_concept_id": "",
-          "reason": "ts-resepto could be an order/panel code rather than a single combined Presence result"
+          "omop_concept_id": "3023103",
+          "reason": "Many blood-gas/POC analyzers report plasma-equivalent potassium and Serum or Plasma is the highest-count concept"
         }
       ]
     },
     {
-      "row_id": 2431,
-      "omop_concept_id": "3020896",
-      "omop_concept_name": "Bacterial susceptibility panel",
-      "reasoning": "Bacterial susceptibility panel bcs resist. in u-resist. (antibiotic resistance/susceptibility panel) and N[931] ; Urine specimen from u- prefix is not represented in the LOINC panel concept",
+      "row_id": 2439,
+      "omop_concept_id": "46235784",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs UNIT mmol/l and values 133-145 ; in Serum, Plasma or Blood bcs pika- (rapid/POC) states no specimen and no rapid-method candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1092060",
-          "reason": "Bacterial resistance panel is a literal match to resist., though 0 records vs 1,810 for 3020896"
+          "omop_concept_id": "3000285",
+          "reason": "Point-of-care rapid tests (pika-) are frequently performed on whole blood"
         },
         {
-          "omop_concept_id": "",
-          "reason": "No Bacterial susceptibility panel - Urine candidate is in the table"
+          "omop_concept_id": "3019550",
+          "reason": "Many blood-gas/POC analyzers report plasma-equivalent sodium and Serum or Plasma is the highest-count concept"
         }
       ]
+    },
+    {
+      "row_id": 2440,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -ca and LongName S -Kalsium ; [Moles/volume] bcs UNIT mmol/l and values 2.22-2.48 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2441,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -ca and LongName S -Kalsium ; [Moles/volume] bcs values 2.11-2.5 and ref range 2.15-2.51 mmol/l despite missing UNIT ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2442,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -k and LongName S -Kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.8-4.6 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2443,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -k and LongName S -Kalium ; [Moles/volume] bcs values 3.6-4.8 and ref range 3.6-5 mmol/l despite missing UNIT ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2444,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs -kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.9-4.6 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2445,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs -kalsium ; [Moles/volume] bcs UNIT mmol/l and values 2.24-2.5 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2446,
+      "omop_concept_id": "3024666",
+      "omop_concept_name": "Lithium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lithium bcs -li and LongName S -Litium ; [Moles/volume] bcs UNIT mmol/l and values 0.4-1 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2447,
+      "omop_concept_id": "3024666",
+      "omop_concept_name": "Lithium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lithium bcs -li and LongName S -Litium ; [Moles/volume] bcs ref range 0.4-1.2 mmol/l and BELOW 53% despite missing UNIT and values ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2448,
+      "omop_concept_id": "3024666",
+      "omop_concept_name": "Lithium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lithium bcs -litium ; [Moles/volume] bcs UNIT mmol/l and values 0.4-1 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2449,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -na and LongName S -Natrium ; [Moles/volume] bcs UNIT mmol/l and values 137-143 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2450,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -na and LongName S -Natrium ; [Moles/volume] bcs values 134-142 and ref range 137-145 mmol/l despite missing UNIT ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2451,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs UNIT mmol/l and values 137-142 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2452,
+      "omop_concept_id": "3018133",
+      "omop_concept_name": "Calcium [Moles/volume] in Urine",
+      "reasoning": "Calcium bcs -ca and LongName U -Kalsium ; [Moles/volume] bcs UNIT mmol/l and values 0.73-6.41 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2453,
+      "omop_concept_id": "3018133",
+      "omop_concept_name": "Calcium [Moles/volume] in Urine",
+      "reasoning": "Calcium bcs -ca and LongName U -Kalsium ; [Moles/volume] bcs values 1.03-5 and BELOW 51% matching mmol/l despite missing UNIT ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2454,
+      "omop_concept_id": "3016038",
+      "omop_concept_name": "Potassium [Moles/volume] in Urine",
+      "reasoning": "Potassium bcs -k and LongName U -Kalium ; [Moles/volume] bcs UNIT mmol/l and values 12-71 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2455,
+      "omop_concept_id": "3016038",
+      "omop_concept_name": "Potassium [Moles/volume] in Urine",
+      "reasoning": "Potassium bcs -k and LongName U -Kalium ; [Moles/volume] bcs values 13-59 matching mmol/l despite missing UNIT ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2456,
+      "omop_concept_id": "3003181",
+      "omop_concept_name": "Sodium [Moles/volume] in Urine",
+      "reasoning": "Sodium bcs -na and LongName U -Natrium ; [Moles/volume] bcs UNIT mmol/l and values 24-128 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2457,
+      "omop_concept_id": "3003181",
+      "omop_concept_name": "Sodium [Moles/volume] in Urine",
+      "reasoning": "Sodium bcs -na and LongName U -Natrium ; [Moles/volume] bcs values 27-111 and BELOW 66% matching mmol/l despite missing UNIT ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2458,
+      "omop_concept_id": "3003181",
+      "omop_concept_name": "Sodium [Moles/volume] in Urine",
+      "reasoning": "Sodium bcs -natrium ; [Moles/volume] bcs UNIT mmol/l and values 25-101 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "Most routine chemistry and i-STAT blood gas/POC rows (`fp-fe`, `fp-rauta`, `fs-fe`, `p-fe`, `rauta`, `i-stat*`, `e-rdv`, `s-testo-vl`, `s-rsvcf`, `ly-tbspota`, `ly-tbspotb`, `phadiatop`, `resgnsvi`) mapped cleanly using their units, value deciles, and reference ranges. Noticeably, `ihopisto` (literally skin puncture) had value deciles `5.4-11.5 mmol/L` proving it is capillary blood glucose rather than an allergy skin prick test, whereas `phadiatop` (`BELOW 79%`, ref `[,0.35]`) and `s-tbetot` (`BELOW 71%`) showed how `pos_neg_p` `BELOW` percentages settle quantitative `[Units/volume]` vs `[Presence]` even when numeric values are largely censored. Five rows could not be mapped because the candidate list lacked the right concept or the code lacked disambiguating evidence: `testo/shbg` lacked `Testosterone/Sex hormone binding globulin [Molar ratio]` (only `[Mass/volume]` `3013770` was returned), `ly-tbspppd` lacked a quantitative PPD spot count `[#]` concept, `-respvt` lacked a generic respiratory virus panel/Ag concept (only NAA DNA+RNA identifier `3030692` was present), and `s-pisto1`/`s-pisto2` had conflicting `s-` (Serum) prefixes with `pisto` (prick) and no LOINC skin prick allergen candidates. Also, no `--fasting` Iron `[Moles/volume]` or LOINC `Testosterone [Moles/volume] ... by LC/MS/MS` concepts were in the candidate pool, forcing fallback to plain concepts for `fp-`/`fs-` iron and `s-testoms`."
+  "reflection": "All 72 rows in group 52 (electrolytes K, Na, Ca, Li, and Na+K panels across blood, arterial blood/plasma, serum/plasma, urine, 24h urine, and dialysis fluid) could be mapped to `in_target = TRUE` LOINC concepts. **Key data and candidate observations:** - **Unit errors:** `p-k` (2425) and `p-kalium` (2428) arrived with `UNIT = mmol/mol` at 0% unit_share, but deciles (3.3-4.5) and reference ranges (3.3-4.8) clearly show they are `mmol/l` typos; similarly `du-k` (2405) and `du-kalsium` (2407) carry `mmol` rather than `mmol/24h` as corrected in `du-ca`/`du-na`. - **Misleading suffix decoder:** For all `-na` codes (e.g. `ab-na`, `b-na`, `p-na`, `s-na`, `u-na`, `di-na`, `du-na`, `fp-na`), the automated suffix parser falsely decoded `-na` as `Native preparation`, which had to be ignored. - **Candidate gaps:** No arterial plasma concepts were present for `ap-kalium` (2391) and `ap-natrium` (2392), no `--fasting` electrolyte concepts were present for `fp-ca`, `fp-k`, `fp-na`, and `fs-ca` (2410-2414), and no rapid/POC method concepts were present for `pika-kalium` (2438) and `pika-natrium` (2439). Plain or broader-specimen candidates (`Serum or Plasma`, or `Serum, Plasma or Blood` for `pika-`) were chosen with lowered certainty."
 }

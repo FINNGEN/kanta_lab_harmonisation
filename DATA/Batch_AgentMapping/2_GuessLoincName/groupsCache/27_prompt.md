@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,64 +158,72 @@ Here is group 27 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1186 | -dnaex |  |  | 2880 | 2661 | 100% | name | 100 |  |  | N[317] |  | -DNA, eristys |  |  |  |
-| 1187 | -h-ind |  | index | 41191 | 12426 | 100% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.03, 0.05, 0.09, 2, 6] |  | N[9267] |  |  |  |  | Index |
-| 1188 | -i-ind |  | index | 9851 | 2548 | 100% | name+unit+values | 0.02 | [0, 0, 0, 1, 1, 1, 1, 1, 2] |  | N[58] |  |  |  |  | Index |
-| 1189 | -inabrsv |  |  | 19140 | 13563 | 100% | name | 100 |  |  | N[1267];A[388] |  |  |  |  |  |
-| 1190 | -l-ind |  | index | 15091 | 4295 | 100% | name+unit+values | 0.01 | [0.01, 0.09, 0.25, 7, 8, 10, 13, 16, 22] |  | N[4749] |  |  |  |  | Index |
-| 1191 | -pakfin1 |  |  | 914 | 818 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1192 | -tunnist |  |  | 812 | 123 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1193 | b-dnaex |  |  | 766 | 731 | 65% | name | 100 |  |  |  |  |  | -DNA, eristys | Blood |  |
-| 1194 | b-nil |  |  | 5239 | 4643 | 100% | name | 100 |  |  | N[2355] |  |  |  | Blood |  |
-| 1195 | b-panel-s |  |  | 1102 | 1070 | 100% | name | 100 |  |  | N[537] |  |  |  | Blood | Stimulation, stimulated |
-| 1196 | b-retind | osuus | % | 11249 | 5142 | 82% | name+unit+values | 0.61 | [0.4, 0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.9] |  | N[165] |  |  |  | Blood |  |
-| 1197 | b-retind |  |  | 2429 | 1626 | 18% | name | 100 |  |  | N[18] |  |  |  | Blood |  |
-| 1198 | bmind | kg/m2 | kg/m2 | 2203 | 2104 | 100% | name+unit+values | 0 | [22.3, 23.9, 25.3, 26.7, 28.1, 29.6, 31.3, 33.6, 37.4] | AF[19,25] AM[19,25] | L[13];H[1600] |  |  |  |  |  |
-| 1199 | cb-inr-o |  |  | 711 | 32 | 100% | name | 0 |  |  |  |  |  |  | Capillary blood | Qualitative test (also semi-quantitative) |
-| 1200 | fp-kol-ind |  | mmol/l | 5096 | 3107 | 100% | name+unit+values | 0.55 | [2.3, 2.6, 2.9, 3.1, 3.4, 3.6, 4, 4.4, 5.2] | AF[,4] AM[,4] MF[,4] MM[,4] | N[1887];A[1486] |  |  |  | Fasting plasma | Index |
-| 1201 | fp-pthint | pmol/l | pmol/l | 1198 | 304 | 98% | name+unit+values | 0 | [4.2, 6, 8.2, 10.4, 13.6, 18.8, 25.6, 37.5, 60.4] | AF[1,6.8] AM[1,6.8] | A[819] |  |  |  | Fasting plasma |  |
-| 1202 | fp-renin-p | mu/l | mu/l | 848 | 648 | 75% | name+unit+values | 0 | [5.6, 9.6, 14, 19.8, 28, 39, 59.4, 100, 218.4] | AF[4.4,46.1] | A[308] |  | fP-Reniini, pysty |  | Fasting plasma | Upright (standing) |
-| 1203 | kannabis(kval) |  |  | 965 | 445 | 100% | name | 100 |  |  |  | POS 8%, NEG 86% |  |  |  |  |
-| 1204 | ln-padsenf |  |  | 1320 | 1273 | 100% | name | 100 |  |  |  |  |  |  | Lymph node |  |
-| 1205 | p-einr | inr | inr | 2709 | 90 | 100% | name+unit+values | 0 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] |  | A[844] |  |  |  | Plasma |  |
-| 1206 | p-inr | inr | inr | 1170946 | 50327 | 99% | name+unit+values | 0 | [1.5, 1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 3, 3.3] | AF[2,3] AM[2,3] MF[2,3] MM[2,3.5] | N[39049];A[230470];AA[45];L[107874];H[77827];HH[968] |  |  |  | Plasma |  |
-| 1207 | p-inr |  |  | 10278 | 6206 | 1% | name | 100 |  | AF[2,3.5] AM[2,3] | N[126];A[1233];L[249];H[46];HH[185] | ABOVE 5%, BELOW 10% |  |  | Plasma |  |
-| 1208 | p-inr-o |  |  | 1061 | 870 | 100% | name+values | 37.13 | [1, 1, 1.1, 1.1, 1.3, 1.6, 1.8, 2.2, 2.8] |  |  |  |  |  | Plasma | Qualitative test (also semi-quantitative) |
-| 1209 | p-tnih | ng/l | ng/l | 1972 | 1012 | 82% | name+unit+values | 0 | [4, 6, 8, 11, 16, 28, 54, 162, 1644] | AM[,57] | A[621] |  |  |  | Plasma |  |
-| 1210 | p-varainr |  |  | 8333 | 4533 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 1211 | paino | kg | kg | 3076 | 459 | 99% | name+unit+values | 0 | [53.1, 60.8, 67, 72.9, 77.6, 81.9, 88.2, 94.3, 105.6] |  |  |  |  |  |  |  |
-| 1212 | painonmitt | kg | kg | 2018 | 1947 | 99% | name+unit+values | 0 | [61, 68, 73, 78, 83, 88, 94, 101, 112] |  |  |  |  |  |  |  |
-| 1213 | painonmuutoskg | kg | kg | 3004 | 383 | 100% | name+unit+values | 0 | [0.4, 0.8, 1.2, 1.4, 1.7, 2, 2.2, 2.5, 3] |  |  |  |  |  |  |  |
-| 1214 | parainf1 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1215 | parainf2 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 1216 | parainf3 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% |  |  |  |  |
-| 1217 | parainf4 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1218 | pt-ada-ind |  |  | 626 | 455 | 100% | name+values | 2.56 | [0.3, 0.5, 0.6, 0.7, 0.9, 1, 1.2, 1.5, 2.3] |  | A[226] |  |  |  | Patient | Index |
-| 1219 | pt-paino | kg | kg | 2695 | 905 | 95% | name+unit+values | 0.19 | [60.7, 67, 72, 75, 80, 83, 87, 93, 102] |  |  |  |  |  | Patient |  |
-| 1220 | pt-ttr+inr | % | % | 1974 | 196 | 76% | name+unit+values | 0 | [36, 52, 60, 68, 73, 78, 83, 91, 99] |  |  |  |  |  | Patient |  |
-| 1221 | pt-ttr+inr |  |  | 609 | 202 | 24% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1222 | pt-ureaind |  |  | 790 | 85 | 100% | name+values | 11.39 | [1.2, 1.3, 1.4, 1.4, 1.5, 1.5, 1.6, 1.6, 1.6] |  |  |  |  |  | Patient |  |
-| 1223 | s-adencf |  |  | 565 | 496 | 54% | name | 92.57 |  |  | N[29] | BELOW 86% |  |  | Serum |  |
-| 1224 | s-albind | g/l | g/l | 815 | 754 | 84% | name+unit+values | 0.12 | [34.4, 37.6, 39.4, 40.8, 42.1, 43.1, 44.1, 45.2, 47.1] |  | A[186] |  |  |  | Serum |  |
-| 1225 | s-anca-t |  |  | 5079 | 4224 | 100% | name | 100 |  |  | N[26] |  |  |  | Serum |  |
-| 1226 | s-ancatut |  |  | 603 | 510 | 100% | name | 100 |  |  | N[6] |  |  |  | Serum |  |
-| 1227 | s-ancif |  |  | 627 | 536 | 89% | name | 100 |  |  | N[271] |  |  |  | Serum |  |
-| 1228 | s-c-anca |  |  | 9249 | 7627 | 97% | name | 99.68 |  | AF[0,20] AM[0,20] MF[0,20] | N[75];A[35] | NEG 16%, ABOVE <1%, BELOW 38% |  |  | Serum |  |
-| 1229 | s-c-ancif |  |  | 4710 | 3901 | 96% | name | 99.81 |  | AF[,20] AM[,20] MF[,20] MM[,20] | N[1608];A[13];H[7] | ABOVE <1%, BELOW 99% |  |  | Serum |  |
-| 1230 | s-evircf |  |  | 644 | 562 | 61% | name | 95.81 |  |  | N[31] | BELOW 91% |  |  | Serum |  |
-| 1231 | s-p-anca | titre | titre | 894 | 558 | 9% | name+unit+values | 0 | [40, 40, 80, 80, 160, 160, 160, 320, 640] | AF[0,20] AM[0,20] | A[821];H[23] |  |  |  | Serum |  |
-| 1232 | s-p-anca |  |  | 8663 | 7281 | 91% | name | 99.17 |  | AF[0,20] AM[0,20] | N[63];A[82];H[13] | NEG 15%, ABOVE <1%, BELOW 36% |  |  | Serum |  |
-| 1233 | s-p-ancif | titre | titre | 1256 | 955 | 26% | name+unit+values | 0 | [20, 20, 50, 50, 50, 80, 200, 200, 320] | AF[,20] AM[,20] MF[,20] MM[,20] | N[328];A[562];H[101] |  |  |  | Serum |  |
-| 1234 | s-p-ancif |  |  | 3652 | 3191 | 74% | name | 99.04 |  | AF[,20] AM[,20] MF[,20] MM[,20] | N[745];A[52];H[21] | ABOVE 2%, BELOW 97% |  |  | Serum |  |
-| 1235 | s-pincf | titre | titre | 711 | 609 | 68% | name+unit+values | 0 | [8, 8, 8, 16, 16, 16, 32, 32, 64] |  | N[11];H[8] |  |  |  | Serum |  |
-| 1236 | sp-anal-s |  |  | 685 | 558 | 100% | name | 100 |  |  |  |  |  |  | Sperm / semen | Stimulation, stimulated |
-| 1237 | ts-padlis1 |  |  | 594 | 574 | 100% | name | 100 |  |  | N[23] |  |  |  | Tissue |  |
-| 1238 | ts-panel-l |  |  | 558 | 451 | 100% | name | 100 |  |  | N[363] |  |  |  | Tissue |  |
-| 1239 | u-annat |  |  | 2048 | 590 | 95% | name | 100 |  |  | N[2048] |  |  |  | Urine |  |
-| 1240 | u-canna-o |  |  | 55784 | 26226 | 100% | name | 100 |  |  | N[8058];A[842] | POS 5%, NEG 91% | U -Kannabis (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 1241 | u-cannact |  |  | 674 | 268 | 99% | name | 100 |  |  | N[28];A[33] | POS 15%, NEG 5% | U -Kannabis, varmistus |  | Urine |  |
-| 1242 | u-inf |  |  | 51643 | 20041 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 1243 | u-kannabis(kval) |  |  | 2227 | 1753 | 100% | name | 100 |  |  | N[1361];A[8] | POS 3%, NEG 91% |  |  | Urine |  |
-| 1244 | u-kreintp | mmol/l | mmol/l | 913 | 606 | 98% | name+unit+values | 0 | [2.4, 3.3, 4, 4.9, 5.9, 6.9, 8.3, 10.3, 13.5] | AF[2.7,19] | N[443];A[42];L[138];H[56] |  |  |  | Urine |  |
-| 1245 | u-manip |  |  | 1799 | 447 | 100% | name | 100 |  |  | N[28] |  |  |  | Urine |  |
+| 1258 | -mda5 |  |  | 874 | 765 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1259 | b-cd16/56 | e9/l | e9/l | 2606 | 1297 | 96% | name+unit+values | 0.65 | [0.06, 0.09, 0.12, 0.15, 0.18, 0.22, 0.26, 0.33, 0.44] | AF[0.07,0.56] AM[0.07,0.56] MM[0.07,0.56] | A[455] |  |  |  | Blood |  |
+| 1260 | b-cd16/56 |  |  | 108 | 95 | 4% | name | 88.89 |  | AF[0.07,0.56] AM[0.07,0.56] |  |  |  |  | Blood |  |
+| 1261 | b-cd16/cd56 | e9/l | e9/l | 427 | 295 | 93% | name+unit+values | 0 | [0.09, 0.11, 0.15, 0.17, 0.21, 0.24, 0.29, 0.36, 0.43] | AF[0.11,0.68] AM[0.11,0.68] | N[135];A[64];L[18] |  |  |  | Blood |  |
+| 1262 | b-cd3 | e6/l | e6/l | 3908 | 1264 | 55% | name+unit+values | 0.03 | [325, 521, 700, 895, 1104, 1348, 1599, 1885, 2337] | AF[690,2540] AM[690,2540] | A[1500] |  |  |  | Blood |  |
+| 1263 | b-cd3 | e9/l | e9/l | 3032 | 1465 | 42% | name+unit+values | 0.56 | [0.33, 0.46, 0.58, 0.7, 0.85, 1.04, 1.29, 1.56, 1.96] | AF[0.86,2.25] AM[0.86,2.25] MF[0.86,2.25] MM[0.86,2.25] | N[65];A[1617];L[47] |  |  |  | Blood |  |
+| 1264 | b-cd3 |  |  | 220 | 182 | 3% | name | 76.36 |  | AF[0.86,2.25] AM[0.86,2.25] | A[29] |  |  |  | Blood |  |
+| 1265 | b-cd34 | e6/l | e6/l | 193 | 118 | 88% | name+unit+values | 0 | [5.5, 13.8, 19.7, 29.4, 37.5, 50, 64.5, 92.9, 156.8] |  |  |  |  |  | Blood |  |
+| 1266 | b-cd4 | e6/l | e6/l | 3909 | 1264 | 55% | name+unit+values | 0 | [134, 214, 283, 383, 505, 648, 821, 1042, 1332] | AF[410,1590] AM[410,1590] | A[1909] |  |  |  | Blood |  |
+| 1267 | b-cd4 | e9/l | e9/l | 3034 | 1466 | 43% | name+unit+values | 0.56 | [0.15, 0.2, 0.26, 0.33, 0.41, 0.51, 0.63, 0.81, 1.08] | AF[0.52,1.47] AM[0.52,1.47] MF[0.52,1.47] MM[0.52,1.47] | N[57];A[1806];L[52] |  |  |  | Blood |  |
+| 1268 | b-cd4 |  |  | 188 | 158 | 3% | name | 72.34 |  | AF[0.52,1.47] AM[0.52,1.47] | A[30] |  |  |  | Blood |  |
+| 1269 | b-cd8 | e6/l | e6/l | 3908 | 1264 | 55% | name+unit+values | 0 | [118, 200, 277, 352, 433, 544, 672, 850, 1213] | AF[190,1140] AM[190,1140] | A[1139] |  |  |  | Blood |  |
+| 1270 | b-cd8 | e9/l | e9/l | 3034 | 1466 | 43% | name+unit+values | 0.56 | [0.11, 0.16, 0.23, 0.29, 0.36, 0.46, 0.57, 0.73, 1.01] | AF[0.21,0.92] AM[0.21,0.92] MF[0.21,0.92] MM[0.21,0.92] | N[126];A[1050];L[16];H[7] |  |  |  | Blood |  |
+| 1271 | b-cd8 |  |  | 188 | 158 | 3% | name | 72.34 |  | AF[0.21,0.92] AM[0.21,0.92] | A[24] |  |  |  | Blood |  |
+| 1272 | b-ldlre-4 |  |  | 136 | 133 | 72% | name | 100 |  |  | N[7] |  |  |  | Blood |  |
+| 1273 | b-t-cd3 | e6/l | e6/l | 1195 | 616 | 28% | name+unit+values | 0 | [368, 548, 733, 932, 1096, 1271, 1486, 1753, 2255] | AF[742,2750] AM[742,2750] MM[742,2750] | A[422] |  |  |  | Blood |  |
+| 1274 | b-t-cd3 | e9/l | e9/l | 2800 | 1226 | 65% | name+unit+values | 0.07 | [0.43, 0.68, 0.87, 1.06, 1.26, 1.47, 1.71, 2.04, 2.61] | AF[0.7,2.1] | N[750];A[377];L[122];H[63] |  |  |  | Blood |  |
+| 1275 | b-t-cd3 |  |  | 304 | 232 | 7% | name | 82.24 |  | AF[742,2750] AM[742,2750] | N[8];A[50] |  |  |  | Blood |  |
+| 1276 | bm-cd138ex |  |  | 345 | 194 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 1277 | bm-mrd-all |  |  | 432 | 61 | 100% | name | 100 |  |  | N[119] |  |  |  | Bone marrow |  |
+| 1278 | bm-mrd-vs |  |  | 666 | 185 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 1279 | cd4 | % | % | 1036 | 473 | 34% | name+unit+values | 0 | [17, 21, 25, 31, 38, 44, 49, 54, 61] |  |  |  |  |  |  |  |
+| 1280 | cd4 | %/lymf | %/lymf | 1920 | 761 | 62% | name+unit+values | 0 | [14, 19, 25, 30, 35, 41, 46, 51, 58] |  | A[136] |  |  |  |  |  |
+| 1281 | cd4 |  |  | 132 | 103 | 4% | name | 67.42 |  |  |  |  |  |  |  |  |
+| 1282 | gt-cdt-ind |  |  | 8713 | 4738 | 100% | name+values | 5.35 | [2.7, 3, 3.3, 3.5, 3.8, 4, 4.3, 4.7, 5.3] | AF[,3.5] AM[,4] | N[63];A[3195];H[682] |  |  |  |  | Index |
+| 1283 | l-cd34 | % | % | 500 | 311 | 92% | name+unit+values | 0 | [0.05, 0.08, 0.1, 0.13, 0.17, 0.2, 0.26, 0.32, 0.65] |  | N[181] |  |  |  | Leukocyte |  |
+| 1284 | l-mdx | % | % | 127 | 120 | 100% | name+unit+values | 0 | [4.3, 6, 7, 8, 9, 10, 11, 12, 15] |  | H[14] |  |  |  | Leukocyte |  |
+| 1285 | la-cd34 | e6/kg | e6/kg | 156 | 72 | 27% | name+unit+values | 0 | [0.6, 0.9, 1.2, 1.4, 1.7, 2.1, 2.5, 3.4, 4.9] |  |  |  |  |  |  |  |
+| 1286 | la-cd34 | e9/l | e9/l | 412 | 304 | 73% | name+unit+values | 0 | [0.352, 0.494, 0.662, 0.816, 1.025, 1.258, 1.498, 2.03, 2.978] |  | N[148] |  |  |  |  |  |
+| 1287 | la-cd34-ks |  |  | 414 | 305 | 100% | name | 100 |  |  | N[148] |  |  |  |  |  |
+| 1288 | la-cd34-os | % | % | 412 | 304 | 100% | name+unit+values | 0 | [0.22, 0.3, 0.39, 0.49, 0.59, 0.7, 0.87, 1.17, 1.75] |  | N[148] |  |  |  |  |  |
+| 1289 | la-t-cd3 | e9/l | e9/l | 167 | 135 | 100% | name+unit+values | 0 | [27.67, 34.96, 38.43, 42.18, 45.58, 48.74, 51.18, 56.11, 60.55] |  | N[68] |  |  |  |  |  |
+| 1290 | la-t-cd4 | e9/l | e9/l | 167 | 135 | 100% | name+unit+values | 0 | [15.35, 18.56, 20.97, 23.41, 26.15, 28.6, 30.72, 33.81, 37.07] |  | N[68] |  |  | Lymfosyytit, T-auttajasolujen osuus |  |  |
+| 1291 | la-t-cd8 | e9/l | e9/l | 167 | 135 | 100% | name+unit+values | 0 | [10.77, 13.29, 14.59, 15.5, 16.78, 17.92, 19.4, 22.17, 25.95] |  | N[68] |  |  | Lymfosyytit, T-estäjäsolujen osuus |  |  |
+| 1292 | ly-cd16/56 | % | % | 3462 | 1700 | 97% | name+unit+values | 0.49 | [5, 8, 10, 12, 15, 18, 22, 26, 33] | AF[4,27] AM[4,27] MM[4,27] | A[788] |  |  |  | Lymphocyte |  |
+| 1293 | ly-cd16/56 |  |  | 107 | 94 | 3% | name | 91.59 |  | AF[4,27] AM[4,27] |  |  |  |  | Lymphocyte |  |
+| 1294 | ly-cd16/cd56 | % | % | 426 | 295 | 93% | name+unit+values | 0 | [5, 8, 10, 13, 15, 18, 21, 27, 36] | AF[5,30] AM[5,30] | N[128];A[78];L[7];H[17] |  |  |  | Lymphocyte |  |
+| 1295 | ly-cd19-b | % | % | 2656 | 1269 | 99% | name+unit+values | 0 | [0, 0, 1, 4, 7, 10, 13, 17, 25] |  | N[714];A[220];L[504];H[36] |  |  |  | Lymphocyte |  |
+| 1296 | ly-cd3 | % | % | 3890 | 1869 | 97% | name+unit+values | 0.44 | [52, 61, 67, 71, 75, 79, 82, 85, 90] | AF[58,84] AM[58,84] MF[58,84] MM[58,84] | N[102];A[1441];L[16];H[26] |  |  |  | Lymphocyte |  |
+| 1297 | ly-cd3 |  |  | 138 | 118 | 3% | name | 93.48 |  | AF[58,84] AM[58,84] |  |  |  |  | Lymphocyte |  |
+| 1298 | ly-cd4 | % | % | 3890 | 1869 | 97% | name+unit+values | 0.44 | [16, 23, 28, 33, 37, 42, 47, 52, 59] | AF[34,65] AM[34,65] MF[34,65] MM[34,65] | N[101];A[1700];L[29] |  |  |  | Lymphocyte |  |
+| 1299 | ly-cd4 |  |  | 138 | 118 | 3% | name | 93.48 |  | AF[34,65] AM[34,65] |  |  |  |  | Lymphocyte |  |
+| 1300 | ly-cd4+cd8+ |  |  | 188 | 156 | 100% | name | 100 |  |  |  |  |  |  | Lymphocyte |  |
+| 1301 | ly-cd4-8- | % | % | 207 | 119 | 73% | name+unit+values | 8.21 | [7, 8, 8, 9, 10, 11, 12, 14, 16] |  | A[189] |  |  |  | Lymphocyte |  |
+| 1302 | ly-cd4-cd8- |  |  | 171 | 144 | 84% | name | 100 |  |  |  |  |  |  | Lymphocyte |  |
+| 1303 | ly-cd4-t | % | % | 4823 | 2126 | 97% | name+unit+values | 0.06 | [15.2, 21.9, 27.3, 31.5, 35.6, 39.3, 43.4, 48.4, 54.8] | AF[33,58] AM[33,58] | N[1251];A[1106];L[742];H[150] |  |  |  | Lymphocyte |  |
+| 1304 | ly-cd4-t |  |  | 171 | 151 | 3% | name+values | 23.39 | [17.6, 21.9, 24.8, 29.1, 33.5, 38.6, 41.6, 47.1, 52.2] | AF[33,58] AM[33,58] | N[21];A[55] |  |  |  | Lymphocyte |  |
+| 1305 | ly-cd4/cd8suhde |  |  | 458 | 303 | 100% | name+values | 6.77 | [0.45, 0.68, 0.9, 1.12, 1.41, 1.73, 2.1, 2.45, 3.69] |  | N[109];A[118];L[22];H[7] |  |  |  | Lymphocyte |  |
+| 1306 | ly-cd8 | % | % | 3889 | 1869 | 97% | name+unit+values | 0.44 | [14, 19, 23, 26, 30, 35, 40, 47, 56] | AF[13,38] AM[13,38] MF[13,38] MM[13,38] | N[117];A[1436];H[30] |  |  |  | Lymphocyte |  |
+| 1307 | ly-cd8 |  |  | 138 | 118 | 3% | name | 93.48 |  | AF[13,38] AM[13,38] |  |  |  |  | Lymphocyte |  |
+| 1308 | ly-t-cd3 | % | % | 4056 | 1868 | 94% | name+unit+values | 0 | [56, 65, 70, 74, 78, 81, 84, 88, 92] | AF[56,86] AM[56,86] MM[56,86] | N[746];A[804];L[36];H[149] |  |  |  | Lymphocyte |  |
+| 1309 | ly-t-cd3 |  |  | 264 | 199 | 6% | name | 100 |  | AF[56,86] AM[56,86] | N[9];A[72] |  |  |  | Lymphocyte |  |
+| 1310 | ly-t-cd4. | % | % | 1461 | 513 | 98% | name+unit+values | 0 | [19, 26, 33, 37, 41, 46, 51, 56, 63] | AF[28,57] AM[28,57] | A[537];L[42];H[8] |  |  |  | Lymphocyte |  |
+| 1311 | ly-t-cd4/8 | ratio | ratio | 1838 | 797 | 89% | name+unit+values | 0 | [0.5, 0.8, 1.1, 1.3, 1.5, 1.8, 2.1, 2.6, 3.6] | AF[0.6,2.8] AM[0.6,2.8] MM[0.6,2.8] | A[518];L[13] |  |  |  | Lymphocyte |  |
+| 1312 | ly-t-cd4/8 |  |  | 224 | 162 | 11% | name | 100 |  | AF[0.6,2.8] AM[0.6,2.8] | A[61] |  |  |  | Lymphocyte |  |
+| 1313 | ly-tcd4/8. |  |  | 2287 | 1113 | 100% | name+values | 0.79 | [0.5, 0.7, 0.9, 1.2, 1.4, 1.6, 1.9, 2.4, 3.2] |  | N[751];A[328];L[123];H[58] |  |  |  | Lymphocyte |  |
+| 1314 | ly-tt-cd8 | % | % | 1219 | 630 | 100% | name+unit+values | 0 | [13, 18, 21, 24, 28, 31, 36, 43, 53] |  | A[218] |  |  |  | Lymphocyte |  |
+| 1315 | mda5 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  |
+| 1316 | mdma |  |  | 253 | 72 | 100% | name | 100 |  |  |  | NEG 93% |  |  |  |  |
+| 1317 | s-gt-cdt |  |  | 2806 | 1288 | 100% | name+values | 3.31 | [2.6, 2.9, 3, 3.2, 3.4, 3.7, 4, 4.3, 4.8] |  | A[649] |  |  |  | Serum |  |
+| 1318 | s-ld-2 | % | % | 200 | 192 | 92% | name+unit+values | 1 | [31.2, 33, 34, 35.1, 36.5, 37.5, 38.6, 39.5, 41.4] | AF[29,42] AM[29,42] | N[33];A[18] |  |  |  | Serum |  |
+| 1319 | s-ld-3 | % | % | 198 | 190 | 91% | name+unit+values | 1.01 | [16.7, 18.6, 20, 20.8, 21.5, 22.4, 23.4, 24.4, 25.8] | AF[17,26] AM[17,26] | N[25];A[28];H[7] |  |  |  | Serum |  |
+| 1320 | s-ld-4 | % | % | 195 | 189 | 91% | name+unit+values | 1.03 | [5.6, 6.8, 7.4, 8.1, 8.5, 9.3, 10, 10.9, 12.2] | AF[6,12] AM[6,12] | N[29];A[33];H[6] |  |  |  | Serum |  |
+| 1321 | s-mda5-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1322 | so-t-cd3 | % | % | 167 | 135 | 100% | name+unit+values | 0 | [17.2, 20, 21.9, 23.5, 24.8, 27.5, 29.2, 32.4, 48.5] |  | N[68] |  |  |  |  |  |
+| 1323 | so-t-cd4 | % | % | 167 | 135 | 100% | name+unit+values | 0 | [9.4, 11.1, 12.3, 13.3, 14.7, 16, 17.2, 19.5, 23.2] |  | N[68] |  |  | Lymfosyytit, T-auttajasolujen osuus |  |  |
+| 1324 | so-t-cd8 | % | % | 167 | 135 | 100% | name+unit+values | 0 | [6.1, 7, 7.9, 8.5, 9.6, 10.6, 12.1, 13.9, 19.9] |  | N[68] |  |  | Lymfosyytit, T-estäjäsolujen osuus |  |  |
+| 1325 | ts-hrd-d |  |  | 137 | 126 | 100% | name | 100 |  |  | N[88] |  |  |  | Tissue | DNA test |
 

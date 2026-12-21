@@ -1,270 +1,456 @@
 {
   "rows": [
     {
-      "row_id": 4427,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erblas in b-erblas ; [#/volume] bcs UNIT e9/l ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4428,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erblas in b-erblas ; [#/volume] bcs standard Finnish reporting for B- erythroblasts despite missing unit and values ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034708",
-          "reason": "Missing unit and values cannot strictly exclude a leukocyte ratio, though B- prefix normally indicates #/volume."
-        }
-      ]
-    },
-    {
-      "row_id": 4429,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erblast in b-erblast ; [#/volume] bcs UNIT e9/l ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4430,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erblast in b-erblast ; [#/volume] bcs BELOW 97% confirms quantitative censored result and B- erythroblasts are standardly 10^9/L in Finland ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034708",
-          "reason": "Unit is missing so a ratio cannot be completely excluded, though B- prefix normally denotes #/volume."
-        }
-      ]
-    },
-    {
-      "row_id": 4431,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erytroblasti in b-erytroblasti ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4432,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erytroblastit in b-erytroblastit ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 4433,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erytroblastit in b-erytroblastit ; [#/volume] bcs reference_ranges [,0.02] matching 10^9/L ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "648729",
+      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
+      "reasoning": "TIF1-gamma Ab bcs tif1y in -tif1y ; [Presence] bcs NEG 98% in pos_neg_p ; in Serum or Plasma bcs no specimen stated in code ; no method stated in code so methodless out-of-target concept chosen over Line blot",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528593",
+          "reason": "in_target=TRUE alternative (by Line blot), if the underlying myositis assay is known to be a line blot"
+        }
+      ]
     },
     {
       "row_id": 4434,
-      "omop_concept_id": "3007238",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood by Automated count",
-      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs absoluuttiset in TEST_NAME and UNIT e9/l ; in Blood bcs b- prefix ; by Automated count bcs automaattidiffi in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs diff in b-diff ; method unspecified bcs no method stated in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4435,
-      "omop_concept_id": "3007238",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood by Automated count",
-      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs absoluuttiset in TEST_NAME and numeric deciles with BELOW 49% ; in Blood bcs b- prefix ; by Automated count bcs automaattidiffi in TEST_NAME",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT is missing and value_deciles are all 0, though absoluuttiset in TEST_NAME directly indicates #/volume."
-        }
-      ]
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Differential panel bcs diff in b-diff-mik ; Manual bcs -mik (microscopic) in code ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4436,
-      "omop_concept_id": "3010479",
-      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
-      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs ekg,24hrekisteröinti denotes a 24-hour EKG recording ; no unit or values present",
-      "certainty": "medium",
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs diffi,bas in b-diffi,bas ; [%] bcs UNIT % and deciles [0..2] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3013512",
-          "reason": "More generic EKG study concept if 24-hour recording is not specifically ambulatory Holter."
+          "omop_concept_id": "3009797",
+          "reason": "Integer deciles [0..2] and sibling band/segmented neutrophil subtests suggest manual microscopy, though the code states no method"
         }
       ]
     },
     {
       "row_id": 4437,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs ekg-te and LongName EKG, telemetria ; no telemetry-specific EKG monitoring concept in candidates",
-      "certainty": "low",
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs diffi,eos in b-diffi,eos ; [%] bcs UNIT % and deciles [0..7] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3010479",
-          "reason": "Telemetry is continuous rhythm monitoring like Holter, though typically inpatient rather than ambulatory."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Candidate list lacks a specific inpatient telemetry EKG study/monitoring concept."
+          "omop_concept_id": "3015956",
+          "reason": "Integer deciles [0..7] and sibling band/segmented neutrophil subtests suggest manual microscopy, though the code states no method"
         }
       ]
     },
     {
       "row_id": 4438,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erblast in TEST_NAME ; [#/volume] bcs value_deciles [0..0] with BELOW 24% detection limit ; in Blood bcs standard specimen for erythroblasts though no specimen stated in code ; no method stated in code",
-      "certainty": "medium",
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs diffi,l-mon in b-diffi,l-mon ; [%] bcs UNIT % and deciles [2..15] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3034708",
-          "reason": "Without a unit or specimen prefix, a leukocyte ratio cannot be ruled out."
+          "omop_concept_id": "3022407",
+          "reason": "Integer deciles [2..15] and sibling band/segmented neutrophil subtests suggest manual microscopy, though the code states no method"
         }
       ]
     },
     {
       "row_id": 4439,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs no specimen stated in code, inferred from [,0.02] reference range ; no method stated in code",
-      "certainty": "medium",
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs diffi,lymf in b-diffi,lymf ; [%] bcs UNIT % and deciles [15..57] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3028129",
-          "reason": "Specimen prefix is omitted from erytroblastit, though [,0.02] matches standard blood reference ranges."
+          "omop_concept_id": "3038058",
+          "reason": "Integer deciles [15..57] and sibling band/segmented neutrophil subtests suggest manual microscopy, though the code states no method"
         }
       ]
     },
     {
       "row_id": 4440,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs reference_ranges [,0.02] ; in Blood bcs no specimen stated in code, inferred from [,0.02] reference range ; no method stated in code",
-      "certainty": "medium",
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs diffi,mon in b-diffi,mon ; [%] bcs UNIT % and deciles [3..13] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3028129",
-          "reason": "Specimen prefix is omitted from erytroblastit, though [,0.02] matches standard blood reference ranges."
+          "omop_concept_id": "3022407",
+          "reason": "Integer deciles [3..13] and sibling band/segmented neutrophil subtests suggest manual microscopy, though the code states no method"
         }
       ]
     },
     {
       "row_id": 4441,
-      "omop_concept_id": "3034708",
-      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
-      "reasoning": "Nucleated erythrocytes/Leukocytes bcs l- prefix and erblast in l-erblast plus UNIT u/100leuk ; [Ratio] bcs UNIT u/100leuk and integer value_deciles [1..9] ; in Blood bcs standard system for blood leukocyte differential ; no method stated in code",
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs diffi,nlt (neutrofiilit liuskatumaiset) in b-diffi,nlt ; [%] bcs UNIT % and deciles [23..72] ; in Blood bcs b- prefix ; no method stated in code",
       "certainty": "high",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "3028108",
+          "reason": "Segmented neutrophils and integer deciles [23..72] typically come from manual microscopy, though the code states no method"
+        }
+      ]
     },
     {
       "row_id": 4442,
-      "omop_concept_id": "3003985",
-      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Serum or Plasma",
-      "reasoning": "Beta hydroxybutyrate bcs ohbutyr and LongName P -Beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and reference_ranges [0,0.3] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs diffi,nst (neutrofiilit sauvatumaiset) in b-diffi,nst ; [%] bcs UNIT % and deciles [0..8] ; in Blood bcs b- prefix ; no method stated in code",
       "certainty": "high",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "3007591",
+          "reason": "Band form neutrophils and integer deciles [0..8] typically come from manual microscopy, though the code states no method"
+        }
+      ]
     },
     {
       "row_id": 4443,
-      "omop_concept_id": "3023530",
-      "omop_concept_name": "17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma",
-      "reasoning": "17-Hydroxyprogesterone bcs 17hprog and LongName S -Hydroksiprogesteroni (17-) ; [Moles/volume] bcs UNIT nmol/l and value_deciles [0.6..81] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Differential panel bcs diffi in b-diffi-k ; Auto bcs -k (koneellinen) in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4444,
-      "omop_concept_id": "3030136",
-      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
-      "reasoning": "5-Hydroxyindoleacetate bcs 5hiaa and LongName S-Hydroksi-indolyyliasetaatti (5-) ; [Moles/volume] bcs UNIT nmol/l and reference_ranges [0,123] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Differential panel bcs diffi in b-diffi-kd ; Auto bcs -kd (koneellinen diffi) in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4445,
-      "omop_concept_id": "3016616",
-      "omop_concept_name": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma",
-      "reasoning": "Dehydroepiandrosterone sulfate (DHEA-S) bcs dheas and LongName S -Dehydroepiandrosteroni, sulfaatti ; [Moles/volume] bcs UNIT umol/l and reference_ranges [1.7,9.2]/[3.5,11.6] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Differential panel bcs diffi in b-diffi-m ; Manual bcs -m (manuaalinen/mikroskooppinen, ignoring spurious Supine suffix_meaning) ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4446,
-      "omop_concept_id": "3024172",
-      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
-      "reasoning": "Erythropoietin (EPO) bcs epo and LongName S -Erytropoietiini ; [Units/volume] bcs UNIT iu/l and reference_ranges [4.3,29] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs diffi in b-diffihy ; method unspecified bcs hy suffix does not state a method ; in Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Local suffix hy in b-diffihy is unclear (likely an institutional code suffix)"
+        }
+      ]
     },
     {
       "row_id": 4447,
-      "omop_concept_id": "3024172",
-      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
-      "reasoning": "Erythropoietin (EPO) bcs epo and LongName S -Erytropoietiini ; [Units/volume] bcs UNIT u/l and reference_ranges [5.4,21.8] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Differential panel bcs diffi in b-diffik ; Auto bcs k (koneellinen) in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4448,
-      "omop_concept_id": "3022756",
-      "omop_concept_name": "Ceruloplasmin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Ceruloplasmin bcs kerulo and LongName S -Keruloplasmiini ; [Mass/volume] bcs UNIT g/l and reference_ranges [0.16,0.45]/[0.22,0.48] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Differential panel bcs diffi in b-diffim ; Manual bcs m (manuaalinen/mikroskooppinen) in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4449,
-      "omop_concept_id": "3022756",
-      "omop_concept_name": "Ceruloplasmin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Ceruloplasmin bcs kerulo and LongName S -Keruloplasmiini ; [Mass/volume] bcs UNIT mg/l and reference_ranges [200,600] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Differential panel bcs diff in b-diffmik ; Manual bcs mik (mikroskooppinen) in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4450,
-      "omop_concept_id": "3017115",
-      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
-      "reasoning": "Methotrexate bcs mtx and LongName S -Metotreksaatti ; [Moles/volume] bcs UNIT umol/l and value_deciles [0.09..6.8] ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4451,
-      "omop_concept_id": "3017115",
-      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
-      "reasoning": "Methotrexate bcs mtx and LongName S -Metotreksaatti ; [Moles/volume] bcs BELOW 53% confirms quantitative censored results and Finnish S-MTX is standardly reported in umol/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Differential panel bcs diff in b-difftark ; Manual bcs tark (tarkistus/microscopic review) in code ; in Blood bcs b- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3004187",
-          "reason": "Unit is absent, so mass concentration (mg/L) cannot be strictly excluded without numeric values."
+          "omop_concept_id": "42870588",
+          "reason": "tark means review/verification rather than explicitly naming manual microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 4451,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Differential panel bcs dif in b-difmorf ; Manual bcs morf (morphology requires microscopy) in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870588",
+          "reason": "Manual method is inferred from morphology (morf) rather than literally named"
         }
       ]
     },
     {
       "row_id": 4452,
-      "omop_concept_id": "3048469",
-      "omop_concept_name": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma",
-      "reasoning": "10-Hydroxycarbazepine bcs ohkarba and LongName S -Hydroksikarbatsepiini (10-) ; [Moles/volume] bcs UNIT umol/l and reference_ranges [30,160] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "omop_concept_id": "3013429",
+      "omop_concept_name": "Basophils [#/volume] in Blood by Automated count",
+      "reasoning": "Basophils bcs baso in b-kdiffi,b-baso ; [#/volume] bcs UNIT e9/l and ref AF[0,0.09] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi (koneellinen diffi)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4453,
-      "omop_concept_id": "3048469",
-      "omop_concept_name": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma",
-      "reasoning": "10-Hydroxycarbazepine bcs ohkarba and LongName S -Hydroksikarbatsepiini (10-) ; [Moles/volume] bcs value_deciles [25..105] and reference_ranges [30,120] matching umol/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "omop_concept_id": "3028615",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
+      "reasoning": "Eosinophils bcs eos in b-kdiffi,b-eos ; [#/volume] bcs UNIT e9/l and ref AF[0.01,0.4] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi (koneellinen diffi)",
       "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 4454,
+      "omop_concept_id": "3004327",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Lymphocytes bcs lymf in b-kdiffi,b-lymf ; [#/volume] bcs UNIT e9/l and ref AF[1.2,3.5] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi (koneellinen diffi)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4455,
+      "omop_concept_id": "3033575",
+      "omop_concept_name": "Monocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Monocytes bcs monos in b-kdiffi,b-monos ; [#/volume] bcs UNIT e9/l and ref AF[0.2,0.8] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi (koneellinen diffi)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4456,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neut in b-kdiffi,b-neut ; [#/volume] bcs UNIT e9/l and ref AF[1.6,6.3] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi (koneellinen diffi)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4457,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs kdiffi,baso in b-kdiffi,baso ; [%] bcs UNIT % and deciles [0.1..0.8] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4458,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs kdiffi,eos in b-kdiffi,eos ; [%] bcs UNIT % and deciles [0..4.6] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4459,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs kdiffi,lymf in b-kdiffi,lymf ; [%] bcs UNIT % and deciles [18.3..40.4] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4460,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs kdiffi,mono in b-kdiffi,mono ; [%] bcs UNIT % and deciles [6.2..11.6] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4461,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs kdiffi,neut in b-kdiffi,neut ; [%] bcs UNIT % and ref AF[35,72] ; in Blood bcs b- prefix ; by Automated count bcs kdiffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4462,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs konedif,baso in b-konedif,baso ; [%] bcs deciles [0.1..0.6] matching percentage (not 10*9/L or pure fraction) ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4463,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs konedif,eos in b-konedif,eos ; [%] bcs deciles [0.2..5.4] matching percentage ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4464,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs konedif,lymf in b-konedif,lymf ; [%] bcs deciles [16.2..37.5] matching percentage ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4465,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs konedif,lymph in b-konedif,lymph ; [%] bcs UNIT % and deciles [18..43] ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4466,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs konedif,monos in b-konedif,monos ; [%] bcs deciles [6..12.4] matching percentage ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4467,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mxd in b-konedif,mxd is mid-sized cells (Basophils+Eosinophils+Monocytes) reported as % of leukocytes (UNIT %, deciles [5..14]); the candidate list only offers Basophils+Eosinophils+Monocytes [#/volume] in Blood by Automated count (3013950, 10*9/L) and lacks the /Leukocytes (%) concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4468,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs konedif,neut in b-konedif,neut ; [%] bcs UNIT % and deciles [47..74] ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4469,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs konedif,neutro in b-konedif,neutro ; [%] bcs deciles [48.6..73.6] matching percentage ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4470,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs konedif,neuttot in b-konedif,neuttot ; [#/volume] bcs UNIT e9/l and deciles [2.4..6.3] ; in Blood bcs b- prefix ; by Automated count bcs konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4471,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs tdif in b-tdif-fc ; method unspecified bcs no Flow cytometry differential panel concept in candidates (-fc specifies Flow cytometry) ; in Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Differential panel - Blood by Flow cytometry candidate is available, and tdif-fc could represent an extended flow cytometric leukocyte differential missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4472,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs konediffi,baso ; [%] bcs UNIT % and deciles [0..1] ; in Blood bcs automated diff is a blood test (no specimen prefix stated in code) ; by Automated count bcs konediffi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4473,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs konediffi,eos ; [%] bcs UNIT % and deciles [1..6] ; in Blood bcs automated diff is a blood test (no specimen prefix stated in code) ; by Automated count bcs konediffi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4474,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs konediffi,lym ; [%] bcs UNIT % and deciles [16..42] ; in Blood bcs automated diff is a blood test (no specimen prefix stated in code) ; by Automated count bcs konediffi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033622",
+          "reason": "Specimen is not explicitly stated in konediffi,lym, though automated differential implies Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4475,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs konediffi,mono ; [%] bcs UNIT % and deciles [6..12] ; in Blood bcs automated diff is a blood test (no specimen prefix stated in code) ; by Automated count bcs konediffi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4476,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs konediffi,neut ; [%] bcs UNIT % and deciles [43..73] ; in Blood bcs automated diff is a blood test (no specimen prefix stated in code) ; by Automated count bcs konediffi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4477,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs konediffi,neuttot ; [#/volume] bcs UNIT e9/l and deciles [2.1..7.1] ; in Blood bcs automated diff is a blood test (no specimen prefix stated in code) ; by Automated count bcs konediffi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4478,
+      "omop_concept_id": "648729",
+      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
+      "reasoning": "TIF1-gamma Ab bcs tif1g in s-tif1g-o ; [Presence] bcs -o suffix and POS <1%, NEG 99% ; in Serum or Plasma bcs s- prefix ; no method stated in code so methodless out-of-target concept chosen over Line blot",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528593",
+          "reason": "in_target=TRUE alternative (by Line blot), if the underlying myositis assay is known to be a line blot"
+        }
+      ]
+    },
+    {
+      "row_id": 4479,
+      "omop_concept_id": "648729",
+      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
+      "reasoning": "TIF1-gamma Ab bcs tif1y ; [Presence] bcs POS <1%, NEG 90% in pos_neg_p ; in Serum or Plasma bcs no specimen stated in code ; no method stated in code so methodless out-of-target concept chosen over Line blot",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528593",
+          "reason": "in_target=TRUE alternative (by Line blot), if the underlying myositis assay is known to be a line blot"
+        }
+      ]
     }
   ],
-  "reflection": "All 27 rows in group 98 were mapped, mostly with high certainty. The erythroblast codes (`b-erblas`, `b-erblast`, `b-erytroblasti*`, `erblast`, `erytroblastit`, `l-erblast`) cleanly separated into `Nucleated erythrocytes [#/volume] in Blood` (plain or `by Automated count` only when `automaattidiffi` appeared in `b-erytroblastit,absoluuttiset,automaattidiffi`) and `Nucleated erythrocytes/Leukocytes [Ratio] in Blood` for `l-erblast` (`u/100leuk`). Chemistry/TDM rows (`p-ohbutyr`, `s-17hprog`, `s-5hiaa`, `s-dheas`, `s-epo`, `s-kerulo`, `s-mtx`, `s-ohkarba`) all had exact `in_target` LOINC matches; for unitless rows (`4430`, `4451`, `4453`), `pos_neg_p` `BELOW` percentages and reference ranges helped confirm quantitative scale and molar units. The main gap was the two EKG procedure rows: `ekg,24hrekisteröinti` mapped well to `Ambulatory cardiac rhythm monitor (Holter) study` despite the earlier pass guessing a panel (`24 hour EKG panel`), whereas `ekg-te` (`EKG, telemetria`) had no telemetry-specific concept in the candidate list and had to fall back to generic `EKG study` with low certainty."
+  "reflection": "Group 98 consists mainly of leukocyte differential panels and subtests (`b-diff*`, `b-diffi*`, `b-kdiffi*`, `b-konedif*`, `konediffi*`) plus three TIF1-gamma antibody tests (`-tif1y`, `s-tif1g-o`, `tif1y`). **Mapped (46/47):** All `b-kdiffi,*`, `b-konedif,*` (except `mxd`), `konediffi,*`, `b-diffi,*`, and most differential panel codes mapped cleanly. For `b-diffi,*`, the methodless `/Leukocytes in Blood` concepts were chosen because the code does not state manual microscopy, even though the presence of band/segmented neutrophils (`nst`, `nlt`) and integer deciles strongly suggests manual counting (noted in alternatives). **Unmapped / gaps:** `b-konedif,mxd` (row 4467) could not be mapped because the candidate list only included the `#/volume` concept (`3013950`, `Basophils+Eosinophils+Monocytes [#/volume] in Blood by Automated count`) and lacked the `%` (`/Leukocytes`) concept. `b-tdif-fc` (row 4471) had no flow-cytometry differential panel candidate and was mapped with low certainty to `42870588` (`Differential panel, method unspecified - Blood`). For the three TIF1-gamma rows (`4433`, `4478`, `4479`), the methodless `TIF1-gamma Ab [Presence] in Serum or Plasma` (`648729`) has `in_target = FALSE`, whereas `42528593` (`in_target = TRUE`) adds an unstated `by Line blot` method; `648729` was chosen and flagged as a target gap. **Process notes:** `suffix_meaning` for `b-diffi-m` (row 4445) decoded `-m` as `Supine (lying down)` instead of manual differential, confirming why suffix decodings must not override the test context."
 }

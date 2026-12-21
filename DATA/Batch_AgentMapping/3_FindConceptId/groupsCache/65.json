@@ -1,583 +1,278 @@
 {
   "rows": [
     {
-      "row_id": 3000,
-      "omop_concept_id": "3041623",
-      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Adenovirus DNA bcs TEST_NAME adennho and LongName -Adenovirus, nukleiinihappo ; [Presence] bcs kval in LongName, -o suffix, and POS <1%, NEG 91% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3001,
-      "omop_concept_id": "3033060",
-      "omop_concept_name": "Aspergillus sp DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Aspergillus sp DNA bcs TEST_NAME aspenho and LongName -Aspergillus, nukleiinihappo ; [Presence] bcs kval in LongName, -o suffix, and POS 4%, NEG 71% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3002,
-      "omop_concept_id": "1092116",
-      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Bacteria DNA bcs TEST_NAME baktnho and LongName -Bakteeri, nukleiinihappo ; [Presence] bcs kval in LongName and -o suffix ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "46234881",
-          "reason": "Broad-range bacterial PCR (-BaktNhO) in Finland often targets 16S rRNA, though the code name does not state 16S rRNA."
-        }
-      ]
-    },
-    {
-      "row_id": 3003,
-      "omop_concept_id": "3050332",
-      "omop_concept_name": "BK virus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "BK virus DNA bcs TEST_NAME bkvnh and LongName -BK-virus, nukleiinihappo ; [Presence] bcs POS 20%, NEG 75% (95% positive/negative reporting) with value_missing_p 100 despite (kvant) in LongName ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3032264",
-          "reason": "LongName includes (kvant), which would point to a quantitative viral load if numeric values were not absent and results were not 95% POS/NEG."
-        }
-      ]
-    },
-    {
-      "row_id": 3004,
-      "omop_concept_id": "40765161",
-      "omop_concept_name": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human bocavirus DNA bcs TEST_NAME bokanho and LongName -Bokavirus, nukleiinihappo ; [Presence] bcs kval in LongName, -o suffix, and POS <1%, NEG 88% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3005,
-      "omop_concept_id": "648686",
-      "omop_concept_name": "Borrelia sp DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Borrelia sp DNA bcs TEST_NAME borrnho and LongName -Borrelia, nukleiinihappo without species restriction (note in_target=FALSE) ; [Presence] bcs kval in LongName, -o suffix, and POS 3%, NEG 64% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3028372",
-          "reason": "In-target concept if the assay specifically targets Borrelia burgdorferi sensu lato."
-        },
-        {
-          "omop_concept_id": "1091135",
-          "reason": "In-target Borreliella sp concept under newer Lyme spirochete taxonomy."
-        }
-      ]
-    },
-    {
-      "row_id": 3006,
-      "omop_concept_id": "3965975",
-      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Dermatophytes DNA bcs TEST_NAME dermnho and LongName -Dermatofyytit, nukleiinihappo ; [Presence] bcs kval in LongName and -o suffix ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3007,
-      "omop_concept_id": "3016881",
-      "omop_concept_name": "Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Enterovirus RNA bcs TEST_NAME evirnho and LongName -Enterovirus, nukleiinihappo ; [Presence] bcs kval in LongName, -o suffix, and POS <1%, NEG 97% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3008,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate has Picornavirus (-piconho, -Pikornavirus) as the component; candidates only offer narrower genera such as Rhinovirus+Enterovirus, Enterovirus, or Parechovirus.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3009,
-      "omop_concept_id": "3025023",
-      "omop_concept_name": "Rhinovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Rhinovirus RNA bcs TEST_NAME rinonho and LongName -Rinovirus, nukleiinihappo ; [Presence] bcs kval in LongName, -o suffix, and POS 9%, NEG 90% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3010,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rs-virus,nukeliinihapon in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukeliinihapon indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 3011,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rs-virus,nukleiinihappo in TEST_NAME ; [Presence] bcs (kav) typo for (kval) in TEST_NAME and NEG 99% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
+      "omop_concept_id": "3964675",
+      "omop_concept_name": "Candida albicans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Candida albicans DNA bcs calb and nh in -calbnho ; [Presence] bcs o in nho and pos_neg_p POS 4%, NEG 94% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 3012,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rs-virus,nukleiinihappo in TEST_NAME ; [Presence] bcs (kva) truncated (kval) in TEST_NAME and NEG 98% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1175462",
+      "omop_concept_name": "Candida sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Candida sp DNA bcs ca and nh in -canho ; [Presence] bcs o in nho and pos_neg_p NEG 73% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ca is a short two-letter analyte code without LongName, so Candida sp is inferred rather than directly confirmed"
+        }
+      ]
     },
     {
       "row_id": 3013,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rs-virus,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 2%, NEG 98% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chpn and nh in -chpnnh ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 3014,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME rsvnho and LongName -RS-virus, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS 2%, NEG 94% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3015,
-      "omop_concept_id": "1091162",
-      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Fungus DNA bcs TEST_NAME siennho and LongName -Sieni, nukleiinihappo without specifying 18S or ITS ; [Presence] bcs (kval) in LongName and -o suffix ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs ct (Chlamydia trachomatis) and jt (ja tippuri, Neisseria gonorrhoeae) with nh in -ctjtnho and empty pos_neg_p ; in Specimen bcs no specimen prefix before hyphen ; no method stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1175636",
-          "reason": "Broad-range fungal PCR (-SienNhO) may target the 18S rRNA gene, though not stated in the code."
+          "omop_concept_id": "40766734",
+          "reason": "Panel with NAA probe method specified, though it narrows nucleic acid to rRNA"
         },
         {
-          "omop_concept_id": "1176217",
-          "reason": "Broad-range fungal PCR (-SienNhO) may target the ITS region, though not stated in the code."
+          "omop_concept_id": "3036736",
+          "reason": "Combined presence concept if reported as a single pooled result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3015,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs ct and ng with nh in -ctngnho and empty pos_neg_p ; in Specimen bcs no specimen prefix before hyphen ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Panel with NAA probe method specified, though it narrows nucleic acid to rRNA"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined presence concept if reported as a single pooled result rather than a panel"
         }
       ]
     },
     {
       "row_id": 3016,
-      "omop_concept_id": "3006695",
-      "omop_concept_name": "Toxoplasma gondii DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Toxoplasma gondii DNA bcs TEST_NAME toxonho and LongName -Toxoplasma, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and NEG 94% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs ct and nh in -ctnho ; [Presence] bcs o in nho ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 3017,
-      "omop_concept_id": "3012202",
-      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Varicella zoster virus DNA bcs TEST_NAME vzvnho and LongName -Vesirokkovirus, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS 12%, NEG 74% ; in Specimen bcs leading - prefix specifies no specimen ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
+      "omop_concept_id": "40764165",
+      "omop_concept_name": "Staphylococcus aureus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Staphylococcus aureus DNA bcs stau and nh in -staunho ; [Presence] bcs o in nho and test_outcome A[33] ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 3018,
-      "omop_concept_id": "3041623",
-      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Adenovirus DNA bcs TEST_NAME adennho and analyte_meaning Adenovirus, nukleiinihappo ; [Presence] bcs -o suffix and NEG 98% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nh indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3019,
-      "omop_concept_id": "3041623",
-      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Adenovirus DNA bcs adenovirus,nukleiinihappo in TEST_NAME ; [Presence] bcs truncated (kv for (kval) and POS 1%, NEG 93% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3020,
-      "omop_concept_id": "3041623",
-      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Adenovirus DNA bcs adenovirus,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 1%, NEG 84% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3021,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate covers qualitative trisomy presence in amniotic fluid by NAA (am-trinho / Am-Trisomia, nukleiinihappo (kval)); candidates only include individual chromosome copy numbers [#] by NAA, FISH aneuploidy, or plasma cfDNA NIPT.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3022,
-      "omop_concept_id": "1092116",
-      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Bacteria DNA bcs bakteerit,nukleiinihappo in TEST_NAME ; [Presence] bcs truncated (kva for (kval) and POS 3%, NEG 77% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs sti (sexually transmitted infection) in -stinho ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "46234881",
-          "reason": "Broad-range bacterial PCR often targets 16S rRNA, though 16S rRNA is not stated in TEST_NAME."
+          "omop_concept_id": "36031325",
+          "reason": "CT+NG+TV panel if this local code covers only those three STI pathogens"
+        }
+      ]
+    },
+    {
+      "row_id": 3019,
+      "omop_concept_id": "40764128",
+      "omop_concept_name": "Clostridioides difficile DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Clostridioides difficile DNA bcs cldi and nh in cldinho ; [Presence] bcs o in nho ; in Specimen bcs no specimen prefix in cldinho ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051552",
+          "reason": "C. difficile toxin genes in Stool if cldinho is locally used for fecal toxin gene PCR despite omitting f- and t"
+        }
+      ]
+    },
+    {
+      "row_id": 3020,
+      "omop_concept_id": "36304745",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adeno and nh in f-adenonho ; [Presence] bcs o in nho and pos_neg_p POS <1%, NEG 99% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021247",
+          "reason": "Adenovirus 40+41 if the stool assay only targets enteric serotypes 40 and 41"
+        }
+      ]
+    },
+    {
+      "row_id": 3021,
+      "omop_concept_id": "37020445",
+      "omop_concept_name": "Astrovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Astrovirus RNA bcs astro and nh in f-astronho ; [Presence] bcs o in nho and pos_neg_p POS <1%, NEG 99% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493478",
+          "reason": "Astrovirus subtypes 1-8 by NAA with non-probe detection if non-probe multiplex assay is used"
+        }
+      ]
+    },
+    {
+      "row_id": 3022,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs cdlt (C. difficile + toxin t) and nh in f-cdltnho without specifying toxin A or B ; [Presence] bcs o in nho ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816714",
+          "reason": "Toxin B tcdB gene if the local assay specifically targets tcdB"
         }
       ]
     },
     {
       "row_id": 3023,
-      "omop_concept_id": "1092116",
-      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Bacteria DNA bcs bakteerit,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs generic specimen used because no Bacteria DNA in Stool candidate exists despite uloste in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs cidt (C. difficile + toxin t) and nh in f-cidtnho without specifying toxin A or B ; [Presence] bcs o in nho and pos_neg_p POS 10%, NEG 90% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME specifies uloste (stool), which is narrower than generic Specimen."
+          "omop_concept_id": "44816714",
+          "reason": "Toxin B tcdB gene if the local assay specifically targets tcdB"
         }
       ]
     },
     {
       "row_id": 3024,
-      "omop_concept_id": "3050332",
-      "omop_concept_name": "BK virus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "BK virus DNA bcs TEST_NAME bkvnh and analyte_meaning BK-virus, nukleiinihappo ; [Presence] bcs POS 31%, NEG 68% (99% positive/negative reporting) with value_missing_p 100 despite (kvant) in analyte_meaning ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nh indicates nucleic acid amplification",
+      "omop_concept_id": "3966351",
+      "omop_concept_name": "Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile DNA bcs cld and nh in f-cldnhok ; [Presence] bcs o in nhok and pos_neg_p NEG 85% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method and trailing k are unstated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3032264",
-          "reason": "analyte_meaning states (kvant), though all records lack numeric values and 99% are POS/NEG."
+          "omop_concept_id": "3051552",
+          "reason": "C. difficile toxin genes in Stool if the assay targets toxin genes despite no t in the code"
         }
       ]
     },
     {
       "row_id": 3025,
-      "omop_concept_id": "36304745",
-      "omop_concept_name": "Adenovirus DNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Adenovirus DNA bcs TEST_NAME f-adennho and LongName F -Adenovirus, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS <1%, NEG 97% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3026,
-      "omop_concept_id": "36304745",
-      "omop_concept_name": "Adenovirus DNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Adenovirus DNA bcs adenovirus,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 98% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3027,
-      "omop_concept_id": "37020445",
-      "omop_concept_name": "Astrovirus RNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Astrovirus RNA bcs TEST_NAME f-astrnho and LongName F -Astrovirus, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS <1%, NEG 98% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3028,
-      "omop_concept_id": "1092116",
-      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Bacteria DNA bcs TEST_NAME f-baktnho and analyte_meaning Bakteeri, nukleiinihappo ; [Presence] bcs (kval) in analyte_meaning and -o suffix ; in Specimen bcs generic specimen used as no Bacteria DNA in Stool candidate exists despite f- prefix ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
+      "omop_concept_id": "36305771",
+      "omop_concept_name": "Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cryptosporidium sp DNA bcs cryp and nh in f-crypnho ; [Presence] bcs o in nho and pos_neg_p POS 3%, NEG 93% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe vs non-probe is unstated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "f- prefix specifies Feces/Stool, which is narrower than generic Specimen."
+          "omop_concept_id": "21493473",
+          "reason": "Same component, property and stool specimen with non-probe NAA detection"
+        }
+      ]
+    },
+    {
+      "row_id": 3026,
+      "omop_concept_id": "1616599",
+      "omop_concept_name": "Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cyclospora cayetanensis DNA bcs cycl and nh in f-cyclnho ; [Presence] bcs o in nho and pos_neg_p NEG 98% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe vs non-probe is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493474",
+          "reason": "Same component, property and stool specimen with non-probe NAA detection"
+        }
+      ]
+    },
+    {
+      "row_id": 3027,
+      "omop_concept_id": "1175408",
+      "omop_concept_name": "Cryptococcus sp rRNA gene [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Cryptococcus sp rRNA gene bcs cryp and nh in li-crypnho (rRNA gene added because plain Cryptococcus sp DNA is absent from candidates) ; [Presence] bcs o in nho ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988916",
+          "reason": "Cryptococcus gattii+neoformans DNA by NAA with probe detection if those two species are targeted"
+        },
+        {
+          "omop_concept_id": "21493347",
+          "reason": "Cryptococcus gattii+neoformans DNA by NAA with non-probe detection if a syndromic meningitis panel is used"
+        }
+      ]
+    },
+    {
+      "row_id": 3028,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chtr and nh in u-chtrnh ; [Presence] bcs pos_neg_p NEG 92% ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "Chlamydia trachomatis rRNA if an rRNA-based TMA assay is used instead of DNA PCR"
         }
       ]
     },
     {
       "row_id": 3029,
-      "omop_concept_id": "3035833",
-      "omop_concept_name": "XXX microorganism DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "XXX microorganism DNA bcs mikrobit,nukleiinihaponosoitus in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs generic specimen used as no Microorganism DNA in Stool candidate exists despite f- prefix and ulosteesta ; by NAA with probe detection bcs nukleiinihaponosoitus indicates nucleic acid amplification",
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chtr and nh in u-chtrnh-o ; [Presence] bcs -o suffix (Qualitative test) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "f- prefix and ulosteesta specify Stool, narrower than generic Specimen."
+          "omop_concept_id": "3031356",
+          "reason": "Chlamydia trachomatis rRNA if an rRNA-based TMA assay is used instead of DNA PCR"
         }
       ]
     },
     {
       "row_id": 3030,
-      "omop_concept_id": "3008909",
-      "omop_concept_name": "Norovirus RNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Norovirus RNA bcs TEST_NAME f-noronho and LongName F -Norovirus, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS 12%, NEG 75% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs ct, ng and nh in u-ctngnh0 (0 typo for o) with empty pos_neg_p (rRNA added because DNA panel - Urine is absent from candidates) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in Specimen if matching DNA is preferred over preserving the Urine specimen"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined CT+NG DNA presence in Urine if reported as a single pooled result rather than a panel"
+        }
+      ]
     },
     {
       "row_id": 3031,
-      "omop_concept_id": "3008909",
-      "omop_concept_name": "Norovirus RNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Norovirus RNA bcs norovirus,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 8%, NEG 75% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3032,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate has Parasite DNA (f-paranho / F -Parasiitit, nukleiinihappo) as the component; candidates only offer individual parasite species or broad XXX microorganism DNA.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3033,
-      "omop_concept_id": "3009161",
-      "omop_concept_name": "Rotavirus dsRNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Rotavirus dsRNA bcs TEST_NAME f-rotanho and LongName F -Rotavirus, nukleiinihappo (rotavirus genome is dsRNA, in-target concept with 75,520 records) ; [Presence] bcs (kval) in LongName, -o suffix, and POS 1%, NEG 97% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "647461",
-          "reason": "Matches Rotavirus RNA literally without dsRNA, but is out of target (in_target=FALSE, record_count=0)."
-        }
-      ]
-    },
-    {
-      "row_id": 3034,
-      "omop_concept_id": "3009161",
-      "omop_concept_name": "Rotavirus dsRNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Rotavirus dsRNA bcs rotavirus,nukleiinihappo in TEST_NAME (rotavirus genome is dsRNA, in-target concept with 75,520 records) ; [Presence] bcs (kval) in TEST_NAME and POS <1%, NEG 97% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "647461",
-          "reason": "Matches Rotavirus RNA literally without dsRNA, but is out of target (in_target=FALSE, record_count=0)."
-        }
-      ]
-    },
-    {
-      "row_id": 3035,
-      "omop_concept_id": "1616933",
-      "omop_concept_name": "Salmonella sp DNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Salmonella sp DNA bcs TEST_NAME f-salmnho and LongName F -Salmonella, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS <1%, NEG 96% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3036,
-      "omop_concept_id": "42869862",
-      "omop_concept_name": "Sapovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Sapovirus RNA bcs TEST_NAME f-saponho and LongName F -Sapovirus, nukleiinihappo without genogroup specification ; [Presence] bcs (kval) in LongName, -o suffix, and POS <1%, NEG 97% ; in Specimen bcs generic specimen used as no Sapovirus RNA in Stool candidate without genogroups exists ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs ct, ng and nh in u-ctngnho with empty pos_neg_p (rRNA added because DNA panel - Urine is absent from candidates) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh indicates nucleic acid amplification though probe method is unstated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "37020957",
-          "reason": "Specifies Stool, but restricts component to genogroups I+II+IV+V which is not stated in the code."
-        }
-      ]
-    },
-    {
-      "row_id": 3037,
-      "omop_concept_id": "42869862",
-      "omop_concept_name": "Sapovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Sapovirus RNA bcs sapovirus,nukleiinihappo in TEST_NAME without genogroup specification ; [Presence] bcs (kval) in TEST_NAME and NEG 98% ; in Specimen bcs generic specimen used as no Sapovirus RNA in Stool candidate without genogroups exists ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "37020957",
-          "reason": "Specifies Stool, but restricts component to genogroups I+II+IV+V which is not stated in TEST_NAME."
-        }
-      ]
-    },
-    {
-      "row_id": 3038,
-      "omop_concept_id": "3966163",
-      "omop_concept_name": "Shigella sp DNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Shigella sp DNA bcs TEST_NAME f-shignho and LongName F -Shigella, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and NEG 98% ; in Stool bcs f- prefix and Feces in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3039,
-      "omop_concept_id": "3050126",
-      "omop_concept_name": "Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection",
-      "reasoning": "Yersinia sp DNA bcs TEST_NAME f-yersnho and LongName F -Yersinia, nukleiinihappo without species restriction ; [Identifier] bcs no Yersinia sp [Presence] candidate exists despite (kval) and POS <1%, NEG 97% ; in Specimen bcs generic specimen used as no Yersinia sp in Stool candidate exists ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "37020818",
-          "reason": "Has [Presence] and Stool, but narrows the component to Yersinia enterocolitica when the code says genus Yersinia."
-        }
-      ]
-    },
-    {
-      "row_id": 3040,
-      "omop_concept_id": "3037636",
-      "omop_concept_name": "JC virus DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "JC virus DNA bcs TEST_NAME jcvnh and analyte_meaning JC-virus, nukleiinihappo ; [Presence] bcs NEG 98% with value_missing_p 100 despite (kvant) in analyte_meaning ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nh indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3031287",
-          "reason": "analyte_meaning states (kvant), though no numeric values are present and 98% of results are NEG."
-        }
-      ]
-    },
-    {
-      "row_id": 3041,
-      "omop_concept_id": "3002433",
-      "omop_concept_name": "Enterovirus RNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
-      "reasoning": "Enterovirus RNA bcs TEST_NAME li-evirnho and LongName Li-Enterovirus, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS <1%, NEG 98% ; in Cerebral spinal fluid bcs li- prefix and Cerebrospinal fluid in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3042,
-      "omop_concept_id": "36204305",
-      "omop_concept_name": "Parechovirus A RNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
-      "reasoning": "Parechovirus A RNA bcs TEST_NAME li-parenho and LongName Li-Parechovirus, nukleiinihappo (Parechovirus A is the human species) ; [Presence] bcs (kval) in LongName, -o suffix, and NEG 99% ; in Cerebral spinal fluid bcs li- prefix and Cerebrospinal fluid in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40763579",
-          "reason": "Matches genus Parechovirus without species A, though it loses the Cerebrospinal fluid system."
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in Specimen if matching DNA is preferred over preserving the Urine specimen"
         },
         {
-          "omop_concept_id": "21493359",
-          "reason": "Same component and CSF system with 8,850 records, differing only in non-probe detection."
-        }
-      ]
-    },
-    {
-      "row_id": 3043,
-      "omop_concept_id": "3016894",
-      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
-      "reasoning": "Varicella zoster virus DNA bcs TEST_NAME li-vzvnho and LongName Li-Vesirokkovirus, nukleiinihappo ; [Presence] bcs (kval) in LongName, -o suffix, and POS 2%, NEG 97% ; in Cerebral spinal fluid bcs li- prefix and Cerebrospinal fluid in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3044,
-      "omop_concept_id": "3000504",
-      "omop_concept_name": "BK virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
-      "reasoning": "BK virus DNA bcs TEST_NAME p-bkvnh and LongName P -BK-virus, nukleiinihappo ; [Units/volume] (viral load) bcs UNIT iu/ml, (kvant) in LongName, and deciles 35-49000 ; in Serum or Plasma bcs p- prefix and Plasma in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3045,
-      "omop_concept_id": "3000504",
-      "omop_concept_name": "BK virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
-      "reasoning": "BK virus DNA bcs TEST_NAME p-bkvnh and LongName P -BK-virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) in LongName and BELOW 97% (censored quantitative values), though UNIT is absent ; in Serum or Plasma bcs p- prefix and Plasma in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033445",
-          "reason": "Without a UNIT on this row, quantitative BK virus viral load could be reported in copies/volume [#/volume] (104,940 records) instead of IU/volume."
-        }
-      ]
-    },
-    {
-      "row_id": 3046,
-      "omop_concept_id": "40765206",
-      "omop_concept_name": "HIV 1 RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
-      "reasoning": "HIV 1 RNA bcs TEST_NAME p-hiv1nh and LongName P -HI-virus 1, nukleiinihappo ; [Units/volume] (viral load) bcs UNIT u/ml, (kvant) in LongName, and deciles 22-690 ; in Serum or Plasma bcs p- prefix and Plasma in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3047,
-      "omop_concept_id": "3010747",
-      "omop_concept_name": "HIV 1 RNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
-      "reasoning": "HIV 1 RNA bcs TEST_NAME p-hiv1nh and LongName P -HI-virus 1, nukleiinihappo ; [#/volume] (viral load) bcs (kvant) in LongName, BELOW 99% (censored quantitative values), and missing UNIT resolved by highest record_count (1,103,050) ; in Serum or Plasma bcs p- prefix and Plasma in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40765206",
-          "reason": "Without a UNIT on this row, HIV-1 viral load could be reported in [Units/volume] (IU/ml or U/ml) rather than copies/ml [#/volume]."
-        }
-      ]
-    },
-    {
-      "row_id": 3048,
-      "omop_concept_id": "3032185",
-      "omop_concept_name": "JC virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
-      "reasoning": "JC virus DNA bcs TEST_NAME p-jcvnh and LongName P -JC-virus, nukleiinihappo ; [#/volume] (viral load) bcs (kvant) in LongName and BELOW 97% (censored quantitative values), though UNIT is absent ; in Serum or Plasma bcs p- prefix and Plasma in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3966373",
-          "reason": "Without a UNIT on this row, plasma JC virus viral load could be reported in [Units/volume] (IU/ml) in Plasma."
-        }
-      ]
-    },
-    {
-      "row_id": 3049,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate has Picornavirus (pikornavirus,nukleiinihappo) as the component; candidates only offer narrower genera such as Rhinovirus+Enterovirus, Enterovirus, or Parechovirus.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3050,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rs-virus,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3051,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME rsvnho and analyte_meaning -RS-virus, nukleiinihappo ; [Presence] bcs -o suffix and POS 2%, NEG 98% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nh indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3052,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rsvnukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 97% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3053,
-      "omop_concept_id": "3032674",
-      "omop_concept_name": "Salmonella sp DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Salmonella sp DNA bcs TEST_NAME salmnho and analyte_meaning Salmonella, nukleiinihappo ; [Presence] bcs (kval) in analyte_meaning, -o suffix, and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nh indicates nucleic acid amplification",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3054,
-      "omop_concept_id": "3034629",
-      "omop_concept_name": "BK virus DNA [#/volume] (viral load) in Urine by NAA with probe detection",
-      "reasoning": "BK virus DNA bcs TEST_NAME u-bkvnh and LongName U -BK-virus, nukleiinihappo ; [#/volume] (viral load) bcs (kvant) in LongName, BELOW 89% (censored quantitative values), and missing UNIT resolved by higher record_count (23,960) ; in Urine bcs u- prefix and Urine in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3003752",
-          "reason": "Without a UNIT on this row, urine BK virus viral load could be reported in [Units/volume] (IU/ml)."
-        }
-      ]
-    },
-    {
-      "row_id": 3055,
-      "omop_concept_id": "3032390",
-      "omop_concept_name": "JC virus DNA [#/volume] (viral load) in Urine by NAA with probe detection",
-      "reasoning": "JC virus DNA bcs TEST_NAME u-jcvnh and LongName U -JC-virus, nukleiinihappo ; [#/volume] (viral load) bcs (kvant) in LongName and BELOW 94% (censored quantitative values), though UNIT is absent ; in Urine bcs u- prefix and Urine in prefix_meaning ; by NAA with probe detection bcs nukleiinihappo (nh) indicates nucleic acid amplification",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3965572",
-          "reason": "Without a UNIT on this row, urine JC virus viral load could be reported in [Units/volume] (IU/ml)."
-        }
-      ]
-    },
-    {
-      "row_id": 3056,
-      "omop_concept_id": "3050126",
-      "omop_concept_name": "Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection",
-      "reasoning": "Yersinia sp DNA bcs TEST_NAME yersnho and analyte_meaning Yersinia, nukleiinihappo without species restriction ; [Identifier] bcs no Yersinia sp [Presence] candidate exists despite (kval) and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nh indicates nucleic acid amplification",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091300",
-          "reason": "Has [Presence] in Specimen, but narrows the component to Yersinia enterocolitica when the code says genus Yersinia."
+          "omop_concept_id": "3045281",
+          "reason": "Combined CT+NG DNA presence in Urine if reported as a single pooled result rather than a panel"
         }
       ]
     }
   ],
-  "reflection": "Most rows in group 65 (53 of 57) mapped cleanly to LOINC NAA with probe detection concepts. Four rows could not be mapped because the candidate list lacked a matching component: `-piconho` (3008) and `pikornavirus,nukleiinihappo(kval)` (3049) require a Picornavirus concept, `f-paranho` (3032) requires a broad stool parasite DNA concept, and `am-trinho` (3021) requires a qualitative amniotic fluid trisomy NAA panel/presence concept rather than single-chromosome copy counts or FISH/cfDNA concepts. One row (`-borrnho`, 3005) mapped to an out-of-target concept (`648686`, `Borrelia sp DNA [Presence] in Specimen by NAA with probe detection`) because the in-target options were either narrower (`Borrelia burgdorferi`) or used `Borreliella sp`. For `f-baktnho` (3028), `bakteerit,nukleiinihappo(kval),uloste` (3023), `f-mikrobit,nukleiinihaponosoitus(kval)ulosteesta` (3029), `f-saponho`/`f-sapovirus` (3036, 3037), and `f-yersnho` (3039), no stool-specific genus-level candidate existed so generic `in Specimen` concepts were chosen with lowered certainty (and `[Identifier]` for `Yersinia sp` in 3039 and 3056). Finally, three `kvant`-named rows without units or numeric values (`-bkvnh` 3003, `bkvnh` 3024, `jcvnh` 3040) had 95-99% POS/NEG text results and were mapped to `[Presence]` per the scale rule, while five other `kvant` rows without units (`p-bkvnh` 3045, `p-hiv1nh` 3047, `p-jcvnh` 3048, `u-bkvnh` 3054, `u-jcvnh` 3055) had 89-99% `BELOW` censored results and were mapped quantitatively with the alternative viral load property (`[Units/volume]` vs `[#/volume]`) noted."
+  "reflection": "All 21 rows in group 65 (nucleic acid amplification tests for bacteria, fungi, parasites, and viruses) could be mapped to standard `in_target` LOINC concepts. Several candidate gaps forced compromises: `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection` and `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection` were absent from the candidates, requiring fallback to `43055688` (`DNA panel - Specimen`) for rows 3014-3015 (`-ctjtnho`, `-ctngnho`) and `42868635` (`rRNA panel - Urine by NAA with probe detection`) for rows 3030-3031 (`u-ctngnh0`, `u-ctngnho`). Similarly, `Cryptococcus sp DNA [Presence] in Cerebral spinal fluid by NAA with probe detection` was missing for row 3027 (`li-crypnho`), requiring `1175408` (`Cryptococcus sp rRNA gene`). For rows 3022 and 3023 (`f-cdltnho`, `f-cidtnho`), the earlier pass guessed `toxin B gene`, whereas the Finnish codes only state toxin (`t`) without specifying A or B, so the broader `3051552` (`toxin genes`) was chosen. Empty `LongName` across all rows reduced certainty on abbreviated codes like `-canho` and `f-cldnhok`."
 }

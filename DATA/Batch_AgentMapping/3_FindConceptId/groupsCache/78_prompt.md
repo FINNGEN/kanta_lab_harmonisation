@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,368 +142,275 @@ Here is group 78.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3035162 | Adenovirus Ag [Presence] in Nasopharynx | LOINC | TRUE |  | 1.000 | 0 |
-| 3003330 | Adenovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 0 |
-| 3020393 | Adenovirus Ag [Presence] in Stool | LOINC | TRUE |  | 1.000 | 13,390 |
-| 3037551 | Cancer Ag 125 [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U] | 1.000 | 1,562,240 |
-| 3006588 | Cancer Ag 15-3 [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U] | 1.000 | 422,700 |
-| 3022914 | Cancer Ag 19-9 [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U] | 1.000 | 1,531,330 |
-| 3009804 | Carcinoembryonic Ag [Mass/volume] in Pleural fluid | LOINC | TRUE | ug/L | 1.000 | 33,930 |
-| 3003785 | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,311,620 |
-| 1091714 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 3002523 | Influenza virus A Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 48,790 |
-| 3003551 | Influenza virus A Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 7,240 |
-| 3000251 | Influenza virus B Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 24,580 |
-| 3003740 | Influenza virus B Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 165,960 |
-| 3003479 | Legionella pneumophila Ag [Presence] in Urine | LOINC | TRUE |  | 1.000 | 44,050 |
-| 3010464 | Parainfluenza virus 1 Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 113,860 |
-| 3021578 | Parainfluenza virus 2 Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 113,860 |
-| 3005880 | Parainfluenza virus 3 Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 113,860 |
-| 3001684 | Respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 15,420 |
-| 3008284 | Rotavirus Ag [Presence] in Stool | LOINC | TRUE |  | 1.000 | 42,410 |
-| 3005411 | Squamous cell carcinoma Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 62,000 |
-| 3011363 | Streptococcus pneumoniae Ag [Presence] in Urine | LOINC | TRUE |  | 1.000 | 153,240 |
-| 3016360 | Urobilinogen [Presence] in Urine | LOINC | TRUE |  | 1.000 | 7,868,940 |
-| 3007246 | Varicella zoster virus Ag [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 0 |
-| 3046861 | Legionella sp Ag [Presence] in Urine | LOINC | TRUE |  | 0.967 | 125,130 |
-| 40760007 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.967 | 6,811,540 |
-| 3022193 | Influenza virus A+B Ag [Presence] in Throat | LOINC | TRUE |  | 0.965 | 0 |
-| 40757371 | Influenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.965 | 0 |
-| 42529200 | Cancer Ag 15-3 [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [arb'U] | 0.964 | 67,130 |
-| 42529199 | Cancer Ag 125 [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [arb'U] | 0.963 | 177,910 |
-| 3036072 | Legionella pneumophila 1 Ag [Presence] in Urine | LOINC | TRUE |  | 0.962 | 22,580 |
-| 3024891 | Influenza virus A+B Ag [Presence] in Specimen | LOINC | TRUE |  | 0.955 | 1,801,930 |
-| 3011688 | Influenza virus B Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.955 | 34,030 |
-| 42529201 | Cancer Ag 19-9 [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [arb'U] | 0.953 | 415,740 |
-| 3018479 | Urobilinogen [Presence] in Stool | LOINC | TRUE |  | 0.952 | 0 |
-| 3003306 | Rotavirus Ag [Presence] in Stool by Agglutination | LOINC | TRUE |  | 0.952 | 0 |
-| 3000425 | Parainfluenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.951 | 0 |
-| 3019247 | Parainfluenza virus 1 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.951 | 1,100 |
-| 3008536 | Aspergillus sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 0 |
-| 3013704 | Influenza virus B Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.949 | 591,390 |
-| 3002368 | Cancer Ag 125 [Units/volume] in Serum or Plasma by Dilution | LOINC | TRUE | [arb'U] | 0.949 | 0 |
-| 3043038 | Influenza virus B Ag [Presence] in Bronchial specimen | LOINC | TRUE |  | 0.948 | 0 |
-| 3010845 | Influenza virus B Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.948 | 2,020 |
-| 3009449 | Parainfluenza virus 3 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.947 | 0 |
-| 3002623 | Legionella pneumophila Ag [Presence] in Urine by Latex agglutination | LOINC | TRUE |  | 0.947 | 0 |
-| 3024400 | Influenza virus A Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.946 | 749,210 |
-| 3033888 | Pepsinogen I [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.946 | 22,490 |
-| 3027146 | Parainfluenza virus 1+2+3 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.946 | 0 |
-| 3024940 | Influenza virus B Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.945 | 12,680 |
-| 3021006 | Varicella zoster virus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.945 | 21,530 |
-| 645470 | Cancer Ag 125 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.945 | 0 |
-| 42529202 | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.945 | 516,400 |
-| 3028459 | Influenza virus A Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.944 | 19,620 |
-| 3021514 | Adenovirus Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.944 | 1,360 |
-| 3021320 | Legionella pneumophila Ag [Presence] in Urine by Immunoassay | LOINC | TRUE |  | 0.943 | 87,590 |
-| 3020426 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.942 | 59,180 |
-| 3028162 | Influenza virus A Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.942 | 0 |
-| 3026121 | Parainfluenza virus 2 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.941 | 0 |
-| 3014762 | Squamous cell carcinoma Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.941 | 0 |
-| 3026784 | Influenza virus A Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.940 | 14,930 |
-| 645908 | Cancer Ag 15-3 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.940 | 0 |
-| 3003733 | Legionella pneumophila Ag [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 0 |
-| 3027089 | Cancer Ag 15-3 [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.938 | 38,870 |
-| 3009488 | Squamous cell carcinoma Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.938 | 0 |
-| 3038258 | Carcinoembryonic Ag [Mass/volume] in Pericardial fluid | LOINC | TRUE | ug/L | 0.936 | 0 |
-| 3005444 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.936 | 459,470 |
-| 3014352 | Rotavirus Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.936 | 29,700 |
-| 3011647 | Adenovirus Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.936 | 0 |
-| 3042038 | Carcinoembryonic Ag [Mass/volume] in Peritoneal fluid | LOINC | TRUE | ug/L | 0.934 | 6,280 |
-| 3033152 | Legionella pneumophila 1 Ag [Presence] in Urine by Immunoassay | LOINC | TRUE |  | 0.933 | 16,770 |
-| 3013735 | Carcinoembryonic Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.933 | 88,120 |
-| 3012107 | Adenovirus Ag [Presence] in Stool by Immunofluorescence | LOINC | TRUE |  | 0.933 | 0 |
-| 3001533 | Legionella pneumophila Ag [Presence] in Urine by Immunofluorescence | LOINC | TRUE |  | 0.932 | 0 |
-| 3047276 | Influenza virus A Ag [Presence] in Bronchial specimen | LOINC | TRUE |  | 0.931 | 0 |
-| 21491012 | Adenovirus Ag [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.930 | 0 |
-| 3024183 | Urobilinogen [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.930 | 12,470 |
-| 3045831 | Influenza virus B Ag [Presence] in Nasopharynx | LOINC | TRUE |  | 0.929 | 572,120 |
-| 3011325 | HIV 1+2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.928 | 6,461,530 |
-| 3002384 | Cancer Ag 125 [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 144,830 |
-| 648118 | Squamous cell carcinoma Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.927 | 0 |
-| 3026979 | Carcinoembryonic Ag [Moles/volume] in Pleural fluid | LOINC | TRUE | umol/L | 0.927 | 0 |
-| 3047101 | Adenovirus Ab [Presence] in Specimen | LOINC | TRUE |  | 0.927 | 4,190 |
-| 43054917 | Rotavirus Ag [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.927 | 0 |
-| 3023210 | Influenza virus A+B+C Ag [Presence] in Throat | LOINC | TRUE |  | 0.925 | 0 |
-| 3013364 | Pepsinogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.924 | 14,780 |
-| 3020472 | Cancer Ag 19-9 [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 39,160 |
-| 3044141 | Influenza virus A Ag [Presence] in Nasopharynx | LOINC | TRUE |  | 0.924 | 403,980 |
-| 3044357 | Adenovirus Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.924 | 0 |
-| 3017396 | Urobilin [Presence] in Urine | LOINC | TRUE |  | 0.923 | 0 |
-| 3026753 | Influenza virus A+B Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.923 | 0 |
-| 3036587 | Legionella pneumophila Ag [Presence] in Sputum | LOINC | TRUE |  | 0.922 | 0 |
-| 647002 | Cancer Ag 19-9 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.922 | 0 |
-| 3016845 | Adenovirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.921 | 325,780 |
-| 3011852 | Influenza virus A+B Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.921 | 0 |
-| 40763479 | Parainfluenza virus 4 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.921 | 0 |
-| 3043318 | Adenovirus Ag [Presence] in Nose | LOINC | TRUE |  | 0.921 | 0 |
-| 3005534 | Adenovirus Ag [Presence] in Throat | LOINC | TRUE |  | 0.920 | 0 |
-| 3035962 | HIV 1+2 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.918 | 1,444,800 |
-| 36304958 | Adenovirus Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.918 | 0 |
-| 3042756 | Influenza virus B Ag [Presence] in Bronchial specimen by Immunofluorescence | LOINC | TRUE |  | 0.918 | 0 |
-| 3020161 | Adenovirus Ag [Presence] in Conjunctival specimen | LOINC | TRUE |  | 0.918 | 0 |
-| 3033106 | HIV 1 p24 Ab [Presence] in Serum | LOINC | TRUE |  | 0.917 | 0 |
-| 3051094 | Squamous cell carcinoma Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.916 | 0 |
-| 3010064 | Influenza virus A+B Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.915 | 18,110 |
-| 3027665 | Carcinoembryonic Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.915 | 0 |
-| 3046663 | Adenovirus Ag [Presence] in Genital specimen | LOINC | TRUE |  | 0.915 | 0 |
-| 3009274 | Carcinoembryonic Ag [Units/volume] in Pleural fluid | LOINC | TRUE | [iU]/L | 0.914 | 0 |
-| 3045856 | Influenza virus B Ag [Presence] in Nose | LOINC | TRUE |  | 0.913 | 79,990 |
-| 46236341 | Streptococcus pneumoniae Ag [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.913 | 4,040 |
-| 46236374 | Legionella pneumophila 1 Ag [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.912 | 16,320 |
-| 3023093 | Urobilinogen [Presence] in Body fluid | LOINC | TRUE |  | 0.912 | 0 |
-| 40757372 | Influenza virus B Ag [Presence] in Isolate | LOINC | TRUE |  | 0.912 | 0 |
-| 648393 | HIV 1+2 Ab+HIV1 p24 Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.912 | 0 |
-| 3043891 | Influenza virus A Ag [Presence] in Nose | LOINC | TRUE |  | 0.911 | 55,960 |
-| 36305893 | Parainfluenza virus 3 Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.911 | 0 |
-| 36304216 | Parainfluenza virus 1 Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.910 | 0 |
-| 3002031 | Adenovirus 40+41 Ag [Presence] in Stool | LOINC | TRUE |  | 0.910 | 75,500 |
-| 3008348 | Varicella zoster virus Ag [Presence] in Skin | LOINC | TRUE |  | 0.910 | 0 |
-| 645157 | Carcinoembryonic Ag [Measurement] in Pleural fluid | LOINC | FALSE |  | 0.909 | 0 |
-| 3012646 | Influenza virus A+B Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.909 | 3,750 |
-| 1091372 | Adenovirus DNA [Presence] in Specimen | LOINC | TRUE |  | 0.909 | 0 |
-| 3022426 | Pepsinogen II [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.909 | 22,490 |
-| 3007835 | Cancer Ag 125 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 19,940 |
-| 3040890 | HIV 1 p24 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.909 | 1,020 |
-| 3042897 | Aspergillus sp IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.909 | 0 |
-| 36304759 | Respiratory syncytial virus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.908 | 0 |
-| 3004484 | Streptococcus pneumoniae Ag [Presence] in Sputum | LOINC | TRUE |  | 0.908 | 0 |
-| 3023444 | Influenza virus A+B+C Ag [Presence] in Specimen | LOINC | TRUE |  | 0.907 | 0 |
-| 3013444 | Carcinoembryonic Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.907 | 37,600 |
-| 3007625 | Streptococcus pneumoniae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.907 | 7,690 |
-| 1092044 | Influenza virus A RNA [Presence] in Specimen | LOINC | TRUE |  | 0.907 | 0 |
-| 3042952 | Aspergillus sp IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.906 | 0 |
-| 3009629 | Parainfluenza virus 1 Ag [Presence] in Throat | LOINC | TRUE |  | 0.906 | 0 |
-| 3053246 | HIV 1+O+2 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.905 | 1,447,250 |
-| 36304243 | Parainfluenza virus 2 Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.904 | 0 |
-| 3000337 | Cancer Ag 15-3 [Units/volume] in Pleural fluid | LOINC | TRUE | [arb'U]/L | 0.903 | 0 |
-| 3002962 | Parainfluenza virus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.903 | 1,360 |
-| 3034979 | HIV 1+2 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.902 | 0 |
-| 1616377 | Carcinoembryonic Ag [Mass/volume] in Aspirate | LOINC | TRUE | ug/L | 0.902 | 0 |
-| 3040380 | Adenovirus+Rotavirus Ag [Presence] in Stool | LOINC | TRUE |  | 0.901 | 0 |
-| 3022602 | Parainfluenza virus 3 Ag [Presence] in Throat | LOINC | TRUE |  | 0.901 | 0 |
-| 1989343 | Cancer Ag 242 [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 0 |
-| 3020647 | HIV 1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.901 | 110,020 |
-| 648260 | Influenza virus B Ag [Measurement] in Throat | LOINC | FALSE |  | 0.900 | 0 |
-| 3045871 | Aspergillus sp IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.899 | 0 |
-| 36303582 | Influenza virus B Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.899 | 0 |
-| 3016196 | Parainfluenza virus 2 Ag [Presence] in Throat | LOINC | TRUE |  | 0.898 | 0 |
-| 3004440 | Adenovirus Ag [Presence] in Urine | LOINC | TRUE |  | 0.898 | 0 |
-| 40770412 | Parainfluenza virus 3 Ag [Presence] in Isolate by Immunofluorescence | LOINC | TRUE |  | 0.898 | 0 |
-| 3021508 | Respiratory syncytial virus Ag [Presence] in Throat | LOINC | TRUE |  | 0.898 | 0 |
-| 647668 | Carcinoembryonic Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.897 | 0 |
-| 1616400 | Cancer Ag 15-3 [Units/volume] in Aspirate | LOINC | TRUE | 10*3.[arb'U]/L | 0.897 | 0 |
-| 3031327 | Cancer Ag 15-3 [Units/volume] in Peritoneal fluid | LOINC | TRUE | [arb'U]/L | 0.897 | 0 |
-| 3046856 | Respiratory syncytial virus Ag [Presence] in Nose | LOINC | TRUE |  | 0.895 | 13,490 |
-| 3044042 | Cancer Ag 50 [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.895 | 0 |
-| 3043163 | Aspergillus glaucus Ab [Presence] in Serum | LOINC | TRUE |  | 0.895 | 0 |
-| 3036278 | Aspergillus fumigatus Ab [Presence] in Serum | LOINC | TRUE |  | 0.895 | 13,870 |
-| 3025610 | Aspergillus clavatus Ab [Presence] in Serum | LOINC | TRUE |  | 0.894 | 0 |
-| 3027160 | Cancer Ag 125 [Units/volume] in Pleural fluid | LOINC | TRUE | [arb'U]/L | 0.893 | 0 |
-| 648021 | Adenovirus Ag [Measurement] in Stool | LOINC | FALSE |  | 0.893 | 0 |
-| 40770411 | Parainfluenza virus 2 Ag [Presence] in Isolate by Immunofluorescence | LOINC | TRUE |  | 0.890 | 0 |
-| 3001090 | Cancer Ag 549 [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.889 | 0 |
-| 40762313 | Squamous cell carcinoma Ag [Mass/volume] in Pleural fluid | LOINC | TRUE | ug/L | 0.887 | 0 |
-| 3023729 | Carcinoembryonic Ag [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ug/L | 0.887 | 0 |
-| 3020782 | Varicella zoster virus Ag [Presence] in Skin by Immunofluorescence | LOINC | TRUE |  | 0.886 | 0 |
-| 3007023 | Streptococcus pneumoniae Ag [Presence] in Serum | LOINC | TRUE |  | 0.886 | 17,890 |
-| 647182 | Rotavirus Ag [Presence] in Specimen by Immunoassay | LOINC | FALSE |  | 0.885 | 0 |
-| 40771500 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.885 | 1,320 |
-| 3023609 | Respiratory syncytial virus Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.884 | 0 |
-| 3009878 | Urobilin [Presence] in Stool | LOINC | TRUE |  | 0.883 | 0 |
-| 3032226 | Cancer Ag 19-9 [Units/volume] in Peritoneal fluid | LOINC | TRUE | [arb'U]/L | 0.883 | 0 |
-| 3004655 | Varicella zoster virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.882 | 131,930 |
-| 3032467 | Bilirubin+Urobilinogen [Presence] in Urine | LOINC | TRUE |  | 0.882 | 6,010 |
-| 3046463 | Aspergillus versicolor Ab [Presence] in Serum | LOINC | TRUE |  | 0.881 | 0 |
-| 40770414 | Varicella zoster virus Ag [Presence] in Isolate by Immunofluorescence | LOINC | TRUE |  | 0.881 | 0 |
-| 43534059 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Rapid immunoassay | LOINC | TRUE |  | 0.881 | 1,340 |
-| 3006742 | Cancer Ag 15-3 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.881 | 9,160 |
-| 3013744 | Bovine respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.880 | 0 |
-| 3024552 | Cancer Ag 19-9 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.879 | 90,820 |
-| 648236 | Rotavirus Ag [Measurement] in Stool | LOINC | FALSE |  | 0.878 | 0 |
-| 3031930 | Cancer Ag 15-3 [Units/volume] in Pericardial fluid | LOINC | TRUE | [arb'U]/L | 0.877 | 0 |
-| 645828 | Adenovirus Ag [Measurement] in Nasopharynx | LOINC | FALSE |  | 0.876 | 0 |
-| 3002261 | Adenovirus 40+41 Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.875 | 2,410 |
-| 3037426 | Urobilinogen [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.875 | 8,153,690 |
-| 36204311 | Varicella zoster virus Ag [Presence] in Tissue by Immunofluorescence | LOINC | TRUE |  | 0.875 | 0 |
-| 3044756 | Aspergillus fumigatus O Ab [Presence] in Serum | LOINC | TRUE |  | 0.874 | 0 |
-| 37020762 | Varicella zoster virus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.874 | 0 |
-| 3025483 | Cancer Ag 19-9 [Units/volume] in Pleural fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.874 | 0 |
-| 40770918 | von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.873 | 6,870 |
-| 3026273 | Aspergillus terreus Ab [Presence] in Serum | LOINC | TRUE |  | 0.871 | 0 |
-| 3046184 | Adenovirus Ag [Presence] in Nose by Immunofluorescence | LOINC | TRUE |  | 0.871 | 0 |
-| 3000531 | Carcinoembryonic Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.871 | 0 |
-| 3038198 | Pepsinogen [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.870 | 0 |
-| 3008787 | Adenovirus Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.869 | 0 |
-| 3015977 | Adenovirus Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.868 | 0 |
-| 37208754 | Fibrinogen mass concentration in plasma | SNOMED | TRUE |  | 0.868 | 0 |
-| 1617235 | Cancer Ag 19-9 [Units/volume] in Aspirate | LOINC | TRUE | 10*3.[arb'U]/L | 0.867 | 0 |
-| 3016065 | Varicella zoster virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.865 | 6,460 |
-| 3036035 | von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.864 | 49,160 |
-| 36305885 | Varicella zoster virus Ag [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.863 | 0 |
-| 40762316 | Squamous cell carcinoma Ag [Mass/volume] in Peritoneal fluid | LOINC | TRUE | ug/L | 0.862 | 0 |
-| 3034423 | Pepsinogen I [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.862 | 0 |
-| 37392231 | von Willebrand factor activity | SNOMED | TRUE |  | 0.861 | 0 |
-| 44816701 | von Willebrand factor (vWf).activity actual/normal in Control Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.855 | 0 |
-| 44816700 | von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay --immediately after 1:1 addition of normal plasma | LOINC | TRUE | % | 0.854 | 0 |
-| 3015080 | Rotavirus [Presence] in Stool by Electron microscopy | LOINC | TRUE |  | 0.853 | 0 |
-| 3009134 | Squamous cell carcinoma Ag [Units/volume] in Pleural fluid | LOINC | TRUE | [arb'U]/L | 0.853 | 0 |
-| 3009873 | Streptococcus pneumoniae Ag [Presence] in Specimen by Latex agglutination | LOINC | TRUE |  | 0.852 | 4,590 |
-| 3020629 | Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.851 | 41,160 |
-| 1092017 | Rotavirus A RNA [Presence] in Specimen | LOINC | TRUE |  | 0.850 | 0 |
-| 3037818 | Astrovirus Ag [Presence] in Stool | LOINC | TRUE |  | 0.850 | 2,560 |
-| 3028484 | HLA-B27 related Ag [Presence] | LOINC | TRUE |  | 0.849 | 5,120 |
-| 40765224 | Urobilinogen [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.847 | 3,678,370 |
-| 3037758 | Squamous cell carcinoma Ag [Moles/volume] in Pleural fluid | LOINC | TRUE | umol/L | 0.847 | 0 |
-| 21492987 | Influenza virus A and B Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.845 | 1,550 |
-| 1616312 | Fibrinogen [Mass/volume] in Blood by calculation | LOINC | TRUE | mg/L | 0.843 | 3,430,800 |
-| 3033060 | Aspergillus sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.843 | 11,700 |
-| 3014286 | Streptococcus pneumoniae Ag [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.842 | 5,680 |
-| 1259807 | Pepsinogen I/Pepsinogen II [Mass Ratio] in Serum | LOINC | TRUE | % | 0.841 | 0 |
-| 646316 | Squamous cell carcinoma Ag [Measurement] in Pleural fluid | LOINC | FALSE |  | 0.841 | 0 |
-| 3021349 | Rotavirus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.839 | 0 |
-| 3027408 | Cryofibrinogen [Mass/volume] in Blood | LOINC | TRUE |  | 0.833 | 2,690 |
-| 3052592 | Norovirus Ag [Presence] in Stool | LOINC | TRUE |  | 0.832 | 7,250 |
-| 649125 | Urobilinogen [Measurement] in Urine | LOINC | FALSE |  | 0.830 | 0 |
-| 3004313 | Fibronectin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.830 | 0 |
-| 3012734 | Streptococcus pneumoniae Ag [Presence] in Sputum by Immunofluorescence | LOINC | TRUE |  | 0.829 | 0 |
-| 44816685 | Influenza virus B Victoria and Yamagata lineage RNA panel - Specimen | LOINC | TRUE |  | 0.829 | 0 |
-| 43533710 | Streptococcus pneumoniae Ag [Presence] in Isolate by Latex agglutination | LOINC | TRUE |  | 0.827 | 0 |
-| 1246792 | Detection of Streptococcus pneumoniae antigen in urine | SNOMED | TRUE |  | 0.826 | 0 |
-| 3051404 | Aspergillus sp Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.821 | 0 |
-| 3008898 | HLA-B27 [Presence] | LOINC | TRUE |  | 0.820 | 218,980 |
-| 3016407 | Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | mg/L | 0.819 | 7,649,810 |
-| 3036669 | Protein S actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.815 | 118,250 |
-| 1469953 | von Willebrand factor activity.ristocetin cofactor (GPIbR) actual/normal in Platelet poor plasma by Turbidimetry | LOINC | TRUE | % | 0.814 | 0 |
-| 37173020 | von Willebrand factor antigen arbitrary concentration in plasma | SNOMED | TRUE |  | 0.812 | 0 |
-| 3024255 | Cryptococcus sp Ag [Presence] in Specimen | LOINC | TRUE |  | 0.812 | 5,510 |
-| 37174131 | von Willebrand factor collagen binding activity arbitrary concentration in plasma | SNOMED | TRUE |  | 0.810 | 0 |
-| 1176455 | Aspergillus sp DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.810 | 0 |
-| 3019250 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.810 | 358,790 |
-| 3031847 | von Willebrand factor (vWf) Ag [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.809 | 3,910 |
-| 3037201 | Protein S Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.808 | 48,140 |
-| 37394397 | von Willebrand factor level | SNOMED | TRUE |  | 0.806 | 1,660 |
-| 3966054 | Aspergillus fumigatus [Presence] in Isolate | LOINC | TRUE |  | 0.805 | 0 |
-| 43534000 | von Willebrand factor (vWf).activity [Units/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.804 | 6,840 |
-| 3045609 | Influenza virus A+B Ag [Presence] in Bronchial specimen | LOINC | TRUE |  | 0.803 | 0 |
-| 3009482 | Gastrin [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | ng/L | 0.803 | 0 |
-| 3023763 | Trypsinogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.802 | 0 |
-| 1091614 | Aspergillus clavatus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.801 | 0 |
-| 40765215 | Aspergillus fumigatus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.800 | 0 |
-| 3005757 | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.797 | 14,530 |
-| 3052964 | Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation.derived | LOINC | TRUE | g/L | 0.797 | 243,480 |
-| 3037202 | Fibrin+Fibrinogen fragments [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.796 | 66,690 |
-| 3013325 | Aspergillus fumigatus Ag [Presence] in Tissue by Immunofluorescence | LOINC | TRUE |  | 0.796 | 0 |
-| 4252203 | von Willebrand factor antigen level | SNOMED | TRUE |  | 0.796 | 308,550 |
-| 37020181 | Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.795 | 0 |
-| 3010568 | Globulin [Mass/volume] in Plasma | LOINC | TRUE | g/L | 0.794 | 5,787,200 |
-| 3037533 | von Willebrand factor (vWf) ristocetin cofactor actual/normal in Platelet poor plasma by Platelet aggregation | LOINC | TRUE | % | 0.793 | 45,690 |
-| 37174018 | von Willebrand factor arbitrary concentration in plasma | SNOMED | TRUE |  | 0.793 | 0 |
-| 37171531 | Free protein S/total protein S ratio in plasma | SNOMED | TRUE |  | 0.792 | 0 |
-| 3000275 | Trypsinogen I Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.790 | 0 |
-| 3035364 | C peptide [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | ug/L | 0.789 | 15,970 |
-| 3019599 | Protein S actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.787 | 19,870 |
-| 3008944 | Bovine diarrhea virus Ag [Presence] in Stool | LOINC | TRUE |  | 0.786 | 0 |
-| 4191853 | Allergy screening test | SNOMED | TRUE |  | 0.783 | 20,870 |
-| 37173307 | Protein S, free arbitrary concentration in plasma | SNOMED | TRUE |  | 0.782 | 0 |
-| 40758310 | Human epididymis protein 4 [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.780 | 52,560 |
-| 37393866 | Plasma free:total protein S ratio | SNOMED | TRUE |  | 0.776 | 0 |
-| 37174108 | Fibrinogen mass concentration in plasma by Clauss technique | SNOMED | TRUE |  | 0.775 | 0 |
-| 3004923 | Protein C [Mass/volume] in Plasma | LOINC | TRUE |  | 0.774 | 58,160 |
-| 3041250 | Core respiratory allergens panel - Serum | LOINC | TRUE |  | 0.771 | 0 |
-| 4064983 | Allergy skin test positive | SNOMED | TRUE |  | 0.771 | 0 |
-| 3033347 | HLA-B27 [Presence] by Flow cytometry (FC) | LOINC | TRUE |  | 0.770 | 94,310 |
-| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.770 | 31,430 |
-| 4274809 | Protein S, free assay | SNOMED | TRUE |  | 0.767 | 999,150 |
-| 3037564 | HLA-B67 [Presence] | LOINC | TRUE |  | 0.766 | 0 |
-| 44791052 | Allergy testing | SNOMED | TRUE |  | 0.764 | 193,020 |
-| 40766216 | Nut allergen panel - Serum | LOINC | TRUE |  | 0.759 | 0 |
-| 3025553 | HLA-B37 [Presence] | LOINC | TRUE |  | 0.758 | 0 |
-| 36031523 | Indoor respiratory allergen IgE panel - Serum | LOINC | TRUE |  | 0.758 | 0 |
-| 3003887 | HLA-B17 [Presence] | LOINC | TRUE |  | 0.757 | 0 |
-| 37161900 | Protein S arbitrary concentration in plasma | SNOMED | TRUE |  | 0.756 | 0 |
-| 3006389 | HLA-B47 [Presence] | LOINC | TRUE |  | 0.755 | 0 |
-| 3002022 | Protein C Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.755 | 40,750 |
-| 3025210 | HLA-B21 [Presence] | LOINC | TRUE |  | 0.746 | 0 |
-| 3004983 | HLA-B22 [Presence] | LOINC | TRUE |  | 0.743 | 0 |
-| 3012051 | HLA-B7 [Presence] | LOINC | TRUE |  | 0.743 | 4,870 |
-| 3045759 | Histamine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.737 | 0 |
-| 36659625 | Delayed hypersensitivity anergy intradermal panel | LOINC | TRUE |  | 0.737 | 0 |
-| 21491058 | 4-Hydroxyvalerate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.736 | 0 |
-| 3006336 | Allergens tested for in Serum | LOINC | TRUE |  | 0.735 | 10,400 |
-| 36031680 | Human epididymis protein 4 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.734 | 0 |
-| 3050426 | Respiratory allergen panel, US - Southern Florida - Serum | LOINC | TRUE |  | 0.732 | 0 |
-| 42868681 | Estrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.729 | 0 |
-| 3043105 | HER2 [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.726 | 1,050 |
-| 3016724 | Homocysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.713 | 1,050,440 |
-| 3007437 | Mercury [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.711 | 0 |
-| 3005082 | Progesterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.710 | 47,990 |
-| 21491408 | 5-Hydroxymethyluracil [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.710 | 0 |
+| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 407,178,970 |
+| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 12,293,620 |
+| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 5,620,990 |
+| 3029859 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 1,502,770 |
+| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 1.000 | 2,714,570 |
+| 3024614 | Yersinia enterocolitica O:3 Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3028504 | Yersinia enterocolitica O:9 Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3040944 | Yersinia pseudotuberculosis 3 Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3040926 | Yersinia pseudotuberculosis 1 Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 0 |
+| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 0.972 | 185,449,030 |
+| 3038981 | Yersinia enterocolitica O:3 Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.967 | 0 |
+| 3052636 | Yersinia enterocolitica O:9 Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.966 | 0 |
+| 1619026 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.966 | 512,980 |
+| 3033701 | Yersinia sp IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.965 | 0 |
+| 1619025 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.962 | 19,297,660 |
+| 3052065 | Yersinia sp IgM Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.962 | 0 |
+| 3011736 | Yersinia pseudotuberculosis Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.961 | 0 |
+| 3034960 | Yersinia sp IgA Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.959 | 1,320 |
+| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.954 | 300,519,620 |
+| 3035630 | Yersinia enterocolitica O:3 Ab [Titer] in Specimen | LOINC | TRUE | 1 | 0.954 | 75,470 |
+| 3023849 | Yersinia enterocolitica Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.952 | 0 |
+| 3040617 | Yersinia pseudotuberculosis 2 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.952 | 0 |
+| 3012866 | Yersinia enterocolitica O:9 Ab [Titer] in Specimen | LOINC | TRUE | 1 | 0.949 | 0 |
+| 3965919 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)/1.73 sq M | LOINC | TRUE | mL/min | 0.948 | 0 |
+| 36303797 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M among non black population | LOINC | TRUE | mL/min | 0.946 | 25,689,800 |
+| 3005709 | Yersinia enterocolitica O:5 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.944 | 0 |
+| 3024226 | Microscopic observation [Identifier] in Specimen by Other stain | LOINC | TRUE |  | 0.940 | 2,881,070 |
+| 3001079 | Blood group antibody screen [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.938 | 2,520,530 |
+| 3027124 | Yersinia enterocolitica O:8 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.931 | 0 |
+| 42869913 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population | LOINC | TRUE | mL/min | 0.928 | 16,400 |
+| 3042033 | Yersinia sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.927 | 0 |
+| 3038714 | Yersinia pseudotuberculosis Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.925 | 0 |
+| 3044519 | Yersinia enterocolitica O:3 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.924 | 0 |
+| 3049187 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among non black population | LOINC | TRUE | mL/min | 0.921 | 119,983,520 |
+| 3034626 | Yersinia enterocolitica O:5,27 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.919 | 0 |
+| 3041488 | Yersinia enterocolitica O:9 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.916 | 0 |
+| 3018156 | Microscopic observation [Identifier] in Specimen by Trichrome stain | LOINC | TRUE |  | 0.909 | 0 |
+| 3003905 | Microscopic observation [Identifier] in Specimen by Smear | LOINC | TRUE |  | 0.906 | 10,540 |
+| 3016351 | Blood group antibody screen [Presence] in Serum or Plasma from Blood product unit | LOINC | TRUE |  | 0.906 | 1,444,220 |
+| 3020963 | Microscopic observation [Identifier] in Specimen by Giemsa stain | LOINC | TRUE |  | 0.906 | 0 |
+| 3027744 | Microscopic observation [Identifier] in Specimen by Acid fast stain | LOINC | TRUE |  | 0.904 | 123,230 |
+| 3037167 | Microscopic observation [Identifier] in Specimen by Gram stain | LOINC | TRUE |  | 0.901 | 9,176,750 |
+| 3964735 | Blood group antibody screen [Presence] in Blood from Newborn | LOINC | TRUE |  | 0.901 | 0 |
+| 40771890 | Blood group antibody screen [Presence] in Cord blood | LOINC | TRUE |  | 0.899 | 1,410 |
+| 3025986 | Microscopic observation [Identifier] in Specimen by Cyto stain | LOINC | TRUE |  | 0.898 | 43,000 |
+| 3037418 | Microscopic observation [Identifier] in Specimen by Carbol-fuchsin stain | LOINC | TRUE |  | 0.897 | 0 |
+| 3040606 | Yersinia sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.896 | 0 |
+| 3020614 | Blood group antibody screen.cell I [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
+| 3037431 | Blood group antibody screen.cell II [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.891 | 10,280 |
+| 3016576 | Blood group antibody screen [Presence] in Serum or Plasma from Donor | LOINC | TRUE |  | 0.889 | 3,570 |
+| 3012236 | Microscopic observation [Identifier] in Specimen by Wet preparation | LOINC | TRUE |  | 0.888 | 175,490 |
+| 3021269 | Microscopic observation [Identifier] in Tissue by Other stain | LOINC | TRUE |  | 0.888 | 0 |
+| 44817152 | Blood group antibody screen [Presence] in Serum or Plasma by GEL | LOINC | TRUE |  | 0.878 | 2,990 |
+| 36660486 | Leukocytes [#/volume] in Stem cell product | LOINC | TRUE | 10*9/L | 0.876 | 0 |
+| 3016836 | Blood group antibody screen [Presence] in Serum or Plasma by Prewarmed | LOINC | TRUE |  | 0.875 | 0 |
+| 3046011 | Blood group antibody screen [Presence] in Serum or Plasma by Saline method | LOINC | TRUE |  | 0.874 | 0 |
+| 36031203 | Mononuclear cells [#] in Blood product unit | LOINC | TRUE | 10*9 | 0.872 | 0 |
+| 3040917 | Yersinia enterocolitica Ab [Presence] in Serum | LOINC | TRUE |  | 0.870 | 0 |
+| 3041202 | Yersinia sp Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.869 | 0 |
+| 618886 | Peak expiratory flow rate after exercise | SNOMED | TRUE |  | 0.865 | 0 |
+| 1616497 | Yersinia outer protein N Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.864 | 0 |
+| 3042341 | Yersinia pseudotuberculosis Ab [Presence] in Serum | LOINC | TRUE |  | 0.863 | 0 |
+| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.863 | 2,900 |
+| 1616919 | Yersinia outer protein P Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.861 | 0 |
+| 1616694 | Yersinia outer protein E Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.855 | 0 |
+| 3028866 | Leukocytes [#/volume] in Blood Product unit.platelet pheresis by Automated count | LOINC | TRUE | 10*9/L | 0.855 | 0 |
+| 3045389 | CD34 cells [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*6/L | 0.855 | 4,080 |
+| 3042668 | Hematocrit [Volume Fraction] of Stem cell product by calculation | LOINC | TRUE | % | 0.840 | 5,140 |
+| 36032071 | CD34 cells [#] in Blood product unit | LOINC | TRUE | 10*6 | 0.830 | 0 |
+| 44816730 | CD34 cells [#/volume] in Specimen | LOINC | TRUE | 10*6/L | 0.821 | 8,440 |
+| 40768546 | Cardiovascular disease 10Y risk [#] SCORE.PC.Conroy 2003 | LOINC | TRUE |  | 0.821 | 0 |
+| 3019724 | CD34 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.821 | 8,190 |
+| 3030044 | CD34 cells/cells in Blood from Blood product unit | LOINC | TRUE | % | 0.819 | 0 |
+| 40768547 | Cardiovascular disease 10Y risk [#] SCORE.Quick.Conroy 2003 | LOINC | TRUE |  | 0.817 | 0 |
+| 4106714 | Peak expiratory flow measurement | SNOMED | TRUE |  | 0.814 | 3,370,090 |
+| 3033688 | Peak flow meter device panel | LOINC | TRUE |  | 0.813 | 0 |
+| 3029829 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among female population | LOINC | TRUE | mL/min | 0.810 | 65,860 |
+| 3026696 | CD34 cells/cells in Specimen | LOINC | TRUE | % | 0.807 | 18,560 |
+| 3032380 | Hexadecenoate (C16:1w9) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.798 | 3,600 |
+| 3048433 | Leukocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.796 | 0 |
+| 3031148 | Octadecanoate (C18:0) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.796 | 3,540 |
+| 3006297 | Platelets [#/volume] in Plasma | LOINC | TRUE | 10*9/L | 0.795 | 55,200 |
+| 3023256 | CD34 cells/cells in Blood | LOINC | TRUE | % | 0.793 | 25,530 |
+| 36659947 | Mononuclear cells/Leukocytes in Stem cell product by Manual count | LOINC | TRUE | % | 0.793 | 0 |
+| 3051232 | Leukocytes [#/volume] in Dialysis fluid | LOINC | TRUE | 10*9/L | 0.791 | 0 |
+| 46236971 | CD34 dose in hematopoietic progenitor cell transfusion [#/mass] per recipient body mass | LOINC | TRUE | 10*6/kg | 0.790 | 0 |
+| 1988260 | Cardiovascular disease 10Y risk [Likelihood] | LOINC | TRUE |  | 0.788 | 0 |
+| 3019794 | Maximum expiratory gas flow Respiratory system airway by Peak flow meter --post therapy | LOINC | TRUE |  | 0.788 | 0 |
+| 35976969 | EGFR gene amplification measurement | OMOP Genomic | FALSE |  | 0.788 | 0 |
+| 3031146 | Palmitate (C16:0) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.786 | 21,570 |
+| 3024674 | Palmitoylcarnitine (C16) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.786 | 4,930 |
+| 4087260 | Peak expiratory flow rate | SNOMED | TRUE |  | 0.786 | 1,465,220 |
+| 3040286 | Dodeicosanoylcarnitine (C22) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.785 | 0 |
+| 3030602 | Arachidate (C20:0) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.785 | 3,610 |
+| 40762285 | Tetradecenoylcarnitine (C14:1)/Dodecenoylcarnitine (C12:1) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.785 | 0 |
+| 647458 | Viable cells.CD34 [#] in Blood product unit | LOINC | FALSE |  | 0.784 | 0 |
+| 3051319 | Platelets [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.784 | 0 |
+| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.783 | 375,926,800 |
+| 3010966 | Palmitoleylcarnitine (C16:1) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.779 | 6,720 |
+| 3050163 | 3-Hydroxydecanoate (3-OH-C10:0) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.779 | 0 |
+| 3005470 | Maximum expiratory gas flow Respiratory system airway --post therapy | LOINC | TRUE |  | 0.778 | 0 |
+| 3049494 | 3-Hydroxydodecanoate (3-OH-C12:0) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.777 | 0 |
+| 3032613 | Myristate (C14:0) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.773 | 3,600 |
+| 37019981 | Leukocytes [#/volume] in Buffy Coat | LOINC | TRUE | 10*3/L | 0.772 | 0 |
+| 3007461 | Platelets [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.772 | 67,064,170 |
+| 3013347 | Stearoylcarnitine (C18) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.772 | 8,340 |
+| 40758994 | Palmitate (C16:0)/Laurate (C12:0) [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.772 | 0 |
+| 36031359 | Mononuclear cell dose in hematopoietic progenitor cell transfusion [#/mass] | LOINC | TRUE |  | 0.771 | 0 |
+| 3032365 | Hexadecadienoate (C16:2) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.771 | 3,580 |
+| 3013342 | Transfuse plateletpheresis [Volume] | LOINC | TRUE | mL | 0.771 | 0 |
+| 3012598 | Dodecenoylcarnitine (C12:1) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.771 | 8,320 |
+| 3031429 | Oleate (C18:1w9) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.771 | 3,540 |
+| 40762287 | 3-Hydroxypalmitoylcarnitine (C16-OH)/Palmitoylcarnitine (C16) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.769 | 0 |
+| 40770957 | Leukocytes [#/volume] in Dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.768 | 0 |
+| 40762295 | Palmitoylcarnitine (C16)+Oleoylcarnitine (C18:1)/Acetylcarnitine (C2) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.768 | 0 |
+| 3004053 | ERBB2 gene duplication [Presence] in Tissue by FISH | LOINC | TRUE |  | 0.768 | 7,920 |
+| 3013947 | Dodecanoylcarnitine (C12) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.768 | 8,340 |
+| 36305043 | Palmitoylcarnitine (C16)/Acetylcarnitine (C2) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.766 | 0 |
+| 21493451 | Spirometry panel | LOINC | TRUE |  | 0.763 | 0 |
+| 609162 | Atherosclerotic cardiovascular disease risk assessment score | SNOMED | TRUE |  | 0.762 | 0 |
+| 44816673 | Platelets [#/volume] in Platelet rich plasma by Automated count | LOINC | TRUE | 10*9/L | 0.761 | 0 |
+| 36659912 | Diabetes risk [Score] Calculated | LOINC | TRUE |  | 0.761 | 0 |
+| 3023199 | Leukocytes [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.761 | 73,380 |
+| 40758909 | Mononuclear cells [#/volume] in Bone marrow | LOINC | TRUE | 10*9/L | 0.760 | 0 |
+| 3029856 | Leukocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.759 | 6,270 |
+| 3016682 | Platelets [#/volume] in Plasma by Automated count | LOINC | TRUE | 10*9/L | 0.759 | 368,958,620 |
+| 3033569 | Plateletpheresis units available [#] | LOINC | TRUE | 1 | 0.758 | 0 |
+| 42868465 | Maximum expiratory gas flow Respiratory system airway --post bronchodilation | LOINC | TRUE |  | 0.757 | 11,080 |
+| 3011394 | Platelets given [Volume] | LOINC | TRUE | mL | 0.756 | 0 |
+| 1001574 | N-Stearoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma | LOINC | TRUE | 1 | 0.756 | 0 |
+| 36304708 | Palmitoylcarnitine (C16)/Carnitine.free (C0) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.755 | 0 |
+| 3022374 | Fatty acids.very long chain C24:0 (Tetracosanoate)/C22:0 (Docosanoate) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.755 | 0 |
+| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.754 | 3,403,090 |
+| 4261794 | Electrocardiogram with exercise test | SNOMED | TRUE |  | 0.751 | 220,900 |
+| 44509509 | Measurement of peak expiratory flow rate | OPCS4 | TRUE |  | 0.751 | 0 |
+| 36305609 | Tetradecenoylcarnitine (C14:1)/Carnitine.free (C0) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.751 | 0 |
+| 37160530 | Human epidermal growth factor receptor 2 gene amplification detected | SNOMED | TRUE |  | 0.750 | 0 |
+| 3005250 | Fatty acids.very long chain C24:0 (Tetracosanoate)/C22:0 (Docosanoate) [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.750 | 0 |
+| 36031970 | Nucleated cells [#] in Blood product unit | LOINC | TRUE | 10*9 | 0.749 | 0 |
+| 21492787 | Cardiovascular disease 10Y risk [Likelihood] ACC-AHA Pooled Cohort by Goff 2013 | LOINC | TRUE |  | 0.749 | 1,430 |
+| 4090330 | Single peak expiratory flow rate | SNOMED | TRUE |  | 0.749 | 0 |
+| 1002011 | N-Palmitoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma | LOINC | TRUE | 1 | 0.747 | 0 |
+| 3001870 | Mononuclear cells [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.747 | 18,830 |
+| 3052678 | Hematocrit [Volume Fraction] of Dialysis fluid by calculation | LOINC | TRUE | % | 0.745 | 0 |
+| 4294876 | Peak expiratory flow rate post steroids | SNOMED | TRUE |  | 0.743 | 0 |
+| 3024929 | Platelets [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.743 | 220,887,590 |
+| 3031467 | Mononuclear cells [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.741 | 0 |
+| 3038563 | Respiratory rate --post exercise | LOINC | TRUE |  | 0.738 | 0 |
+| 44786796 | Mononuclear cells [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.737 | 0 |
+| 21493444 | Maximum expiratory pressure Respiratory system --post bronchodilation | LOINC | TRUE |  | 0.737 | 0 |
+| 3044378 | FEV1 --10 minutes post exercise | LOINC | TRUE |  | 0.737 | 0 |
+| 42869550 | Maximum expiratory gas flow Respiratory system airway by Peak flow meter --pre therapy | LOINC | TRUE |  | 0.737 | 0 |
+| 35621952 | QRISK cardiovascular disease 10 year risk calculator score | SNOMED | TRUE |  | 0.736 | 0 |
+| 602833 | Framingham cardiovascular disease 30 year risk score | SNOMED | TRUE |  | 0.736 | 0 |
+| 3032893 | Mononuclear cells [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.735 | 172,770 |
+| 4208965 | Expected peak expiratory flow rate | SNOMED | TRUE |  | 0.735 | 644,840 |
+| 40491344 | Measurement of pH of serum or plasma of fetal blood specimen | SNOMED | TRUE |  | 0.732 | 0 |
+| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.730 | 0 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.730 | 682,320 |
+| 3040084 | Epidermal growth factor receptor Ag [Presence] in Tissue | LOINC | TRUE |  | 0.729 | 0 |
+| 1469590 | Hematocrit [Volume Fraction] of Peritoneal fluid | LOINC | TRUE | % | 0.729 | 0 |
+| 3661854 | Cough peak expiratory flow measurement | SNOMED | TRUE |  | 0.728 | 0 |
+| 40485069 | Measurement of pH of plasma of arterial blood specimen at 37 degrees Celsius | SNOMED | TRUE |  | 0.728 | 0 |
+| 40758891 | EGFR gene exon 20 insertion [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.726 | 2,430 |
+| 4065416 | Exercise tolerance test | SNOMED | TRUE |  | 0.725 | 15,870 |
+| 44816752 | ERBB2 gene copy number/nucleus in Tissue by FISH | LOINC | TRUE | 1 | 0.725 | 2,080 |
+| 19643368 | EGFR gene rearrangement measurement | OMOP Genomic | FALSE |  | 0.724 | 0 |
+| 36660684 | Lymphocytes/Leukocytes in Stem cell product by Manual count | LOINC | TRUE | % | 0.723 | 0 |
+| 3016231 | Epidermal growth factor receptor Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.722 | 11,360 |
+| 4213739 | Cardiovascular stress test using treadmill | SNOMED | TRUE |  | 0.721 | 270,820 |
+| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.720 | 3,876,790 |
+| 46235438 | Mononuclear cells [#] in Pericardial fluid by Manual count | LOINC | TRUE | 1 | 0.720 | 0 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.720 | 1,537,530 |
+| 3012892 | Hematocrit [Volume Fraction] of Cord blood by calculation | LOINC | TRUE | % | 0.720 | 15,220 |
+| 46235437 | Mononuclear cells [#] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 1 | 0.719 | 0 |
+| 4066034 | Peak expiratory pressure | SNOMED | TRUE |  | 0.719 | 0 |
+| 3039991 | Apheresis available [#] in Blood product unit | LOINC | TRUE | 1 | 0.719 | 0 |
+| 4158619 | Neuropsychological battery | SNOMED | TRUE |  | 0.719 | 0 |
+| 40757544 | Transfuse leukocyte-poor plateletpheresis units [#] | LOINC | TRUE | 1 | 0.718 | 0 |
+| 4091303 | Exercise stress test - endocrine | SNOMED | TRUE |  | 0.717 | 0 |
+| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 0.717 | 394,980,000 |
+| 40758885 | EGFR gene exon 19 deletion [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.714 | 2,430 |
+| 3019225 | pH of Specimen | LOINC | TRUE | [pH] | 0.713 | 881,140 |
+| 3030171 | Hydrogen ion [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.712 | 0 |
+| 40758887 | EGFR gene c.2573T>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.712 | 2,430 |
+| 44792509 | QRISK cardiovascular disease 10 year risk score | SNOMED | TRUE |  | 0.710 | 0 |
+| 40762373 | Cardiac stress echo study | LOINC | TRUE |  | 0.710 | 0 |
+| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.704 | 9,094,230 |
+| 4128423 | Duke's coronary artery disease score | SNOMED | TRUE |  | 0.701 | 0 |
+| 3023314 | Hematocrit [Volume Fraction] of Blood by Automated count | LOINC | TRUE | % | 0.701 | 215,020,860 |
+| 42869588 | Hematocrit [Pure volume fraction] of Blood by Automated count | LOINC | TRUE |  | 0.701 | 1,850 |
+| 600692 | Electrocardiogram with exercise test using Bruce protocol | SNOMED | TRUE |  | 0.699 | 0 |
+| 4053165 | Electrocardiogram with maximal exercise test | SNOMED | TRUE |  | 0.697 | 0 |
+| 4181448 | Pharmacologic and exercise stress test | SNOMED | TRUE |  | 0.691 | 0 |
+| 46235184 | Cardiac stress test EKG study Type | LOINC | TRUE |  | 0.689 | 17,430 |
+| 4150682 | Electrocardiogram with sub-maximal exercise test | SNOMED | TRUE |  | 0.684 | 0 |
+| 21494982 | Neurological assessment panel | LOINC | TRUE |  | 0.652 | 0 |
+| 1260014 | Dementia evaluation panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.646 | 0 |
+| 4169165 | Luria neuropsychological battery | SNOMED | TRUE |  | 0.635 | 0 |
+| 4164974 | Halstead-Reitan battery | SNOMED | TRUE |  | 0.621 | 0 |
+| 4136936 | Luria-Nebraska neuropsychological battery, form 1 | SNOMED | TRUE |  | 0.614 | 0 |
+| 4165290 | Neurobehavioral cognitive status examination | SNOMED | TRUE |  | 0.604 | 0 |
+| 37399379 | Revised Kendrick Battery for detection of dementia in the elderly | SNOMED | TRUE |  | 0.603 | 0 |
+| 44802487 | Repeatable battery for the assessment of neuropsychological status | SNOMED | TRUE |  | 0.597 | 0 |
+| 4126642 | Screening test for the Luria-Nebraska neuropsychological battery | SNOMED | TRUE |  | 0.596 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3594 | -adenag |  |  | 1990 | 1678 | 100% | name | 100 |  |  | N[66] | POS 1%, NEG 93% | -Adenovirus, antigeeni |  |  |  | Adenovirus Ag [Presence] in Specimen |
-| 3595 | -aspeag |  |  | 2490 | 1519 | 98% | name | 100 |  |  | N[555];A[18] | POS 2%, NEG 35%, BELOW 48% | -Aspergillus, antigeenin osoitus |  |  |  | Aspergillus sp Ag [Presence] in Specimen |
-| 3596 | -infaag |  |  | 12118 | 10799 | 100% | name | 100 |  |  | N[58];A[219] | POS 16%, NEG 82% | -Influenssa A -virus, antigeeni |  |  |  | Influenza virus A Ag [Presence] in Specimen |
-| 3597 | -infabag |  |  | 16150 | 14119 | 100% | name | 100 |  |  | N[200];A[14] | POS <1%, NEG 3% | -Influenssa A ja B -virus, antigeeni |  |  |  | Influenza virus A and B Ag panel - Specimen |
-| 3598 | -infbag |  |  | 12106 | 10792 | 100% | name | 100 |  |  | N[64];A[14] | POS 5%, NEG 93% | -Influenssa B -virus, antigeeni |  |  |  | Influenza virus B Ag [Presence] in Specimen |
-| 3599 | -pin1ag |  |  | 1185 | 1031 | 100% | name | 100 |  |  |  | NEG 92% | -Parainfluenssa 1 -virus, antigeeni |  |  |  | Parainfluenza virus 1 Ag [Presence] in Specimen |
-| 3600 | -pin2ag |  |  | 1186 | 1033 | 100% | name | 100 |  |  |  | NEG 92% | -Parainfluenssa 2 -virus, antigeeni |  |  |  | Parainfluenza virus 2 Ag [Presence] in Specimen |
-| 3601 | -pin3ag |  |  | 1186 | 1032 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 92% | -Parainfluenssa 3 -virus, antigeeni |  |  |  | Parainfluenza virus 3 Ag [Presence] in Specimen |
-| 3602 | -rsvag |  |  | 2706 | 2373 | 100% | name | 100 |  |  | N[56];A[10] | POS 2%, NEG 93% | -RS virus, antigeeni |  |  |  | Respiratory syncytial virus Ag [Presence] in Specimen |
-| 3603 | -vzvag |  |  | 1423 | 947 | 100% | name | 100 |  |  | N[11];A[50] | POS 8%, NEG 84% | -Vesirokkovirus, antigeeni |  |  |  | Varicella zoster virus Ag [Presence] in Specimen |
-| 3604 | b-finngen |  |  | 736 | 733 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
-| 3605 | ca12-5antigeeni | u/ml | u/ml | 560 | 296 | 98% | name+unit+values | 0 | [6.5, 9, 11, 12.2, 15.2, 19.9, 26, 36.9, 118.2] | AF[0,35] | N[26];A[56];H[61] |  |  |  |  |  | Cancer Ag 125 [Units/volume] in Serum or Plasma |
-| 3606 | ca19-9antigeeni | u/ml | u/ml | 509 | 298 | 88% | name+unit+values | 0 | [6, 8, 11, 15.7, 24, 39, 84, 216, 1140] |  | A[139];H[94] |  |  |  |  |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
-| 3607 | f-adenag |  |  | 894 | 643 | 100% | name | 100 |  |  | N[161];A[9] | POS 2%, NEG 85% | F -Adenovirus, antigeeni |  | Feces |  | Adenovirus Ag [Presence] in Stool |
-| 3608 | f-rotaag |  |  | 915 | 669 | 100% | name | 100 |  |  | N[170];A[11] | POS 3%, NEG 83% | F -Rotavirus, antigeeni |  | Feces |  | Rotavirus Ag [Presence] in Stool |
-| 3609 | f-virag |  |  | 517 | 322 | 100% | name | 100 |  |  | N[144] |  |  | -Virus, antigeeni | Feces |  | Virus Ag [Presence] in Stool |
-| 3610 | fs-pepsin1 | ug/l | ug/l | 628 | 609 | 86% | name+unit+values | 0 | [43.1, 52.2, 60, 67.3, 75.5, 84.9, 95.4, 112, 134.7] | AF[30,160] AM[30,160] | N[191];A[19];L[19];H[20] |  | fS-Pepsinogeeni I |  | Fasting serum |  | Pepsinogen I [Mass/volume] in Serum or Plasma --fasting |
-| 3611 | karsinoembryonaalinenantigeeni | ug/l | ug/l | 730 | 385 | 70% | name+unit+values | 0 | [2, 2.3, 2.6, 3, 3.4, 4.2, 5.4, 8.7, 34.7] |  | N[7];A[258] |  |  |  |  |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 3612 | ly-hlab27 |  |  | 19452 | 18139 | 100% | name | 100 |  |  | N[3770];A[660] | POS 21%, NEG 76% | Ly-Kudosantigeeni B27 |  | Lymphocyte |  | HLA-B27 Ag [Presence] in Lymphocytes |
-| 3613 | ly-kudosantigeenib27 |  |  | 528 | 520 | 100% | name | 100 |  |  | N[88];A[19] | NEG 77% |  |  | Lymphocyte |  | HLA-B27 Ag [Presence] in Lymphocytes |
-| 3614 | p-ca12-5 | u/ml | u/ml | 30971 | 10013 | 98% | name+unit+values | 0.02 | [8, 11, 13, 17, 22, 31, 52, 110, 319] | AF[0,35] AM[0,35] MF[0,35] | N[1619];A[9982];H[1376];HH[186] |  | P -CA 12-5 antigeeni |  | Plasma |  | Cancer Ag 125 [Units/volume] in Serum or Plasma |
-| 3615 | p-ca12-5 |  |  | 614 | 429 | 2% | name+values | 40.72 | [7, 9, 10, 12, 13, 16, 20, 30, 52] | AF[,35] | N[33];A[60] | ABOVE 1%, BELOW 27% | P -CA 12-5 antigeeni |  | Plasma |  | Cancer Ag 125 [Units/volume] in Serum or Plasma |
-| 3616 | p-ca12-5antigeeni | u/ml | u/ml | 953 | 403 | 99% | name+unit+values | 0 | [7.7, 9.2, 10.7, 13.1, 16, 21.3, 33, 54, 109] | AF[0,35] | N[562];A[266] |  |  |  | Plasma |  | Cancer Ag 125 [Units/volume] in Serum or Plasma |
-| 3617 | p-ca15-3 | u/ml | u/ml | 17779 | 4082 | 99% | name+unit+values | 0.01 | [10, 13, 17, 20, 24.7, 30, 39, 63, 168] | AF[0,26] AM[0,25] | N[824];A[7756];H[546] |  | P -CA 15-3 antigeeni |  | Plasma |  | Cancer Ag 15-3 [Units/volume] in Serum or Plasma |
-| 3618 | p-ca15-3antigeeni | u/ml | u/ml | 648 | 194 | 100% | name+unit+values | 0 | [10.6, 14.7, 19.1, 22.4, 27.1, 34.5, 48.6, 99.6, 297] |  | N[265];A[348] |  |  |  | Plasma |  | Cancer Ag 15-3 [Units/volume] in Serum or Plasma |
-| 3619 | p-ca19-9 | u/ml | u/ml | 29661 | 8435 | 92% | name+unit+values | 1.17 | [5, 7, 9, 12, 18, 27, 46, 109, 488] | AF[0,27] AM[0,27] | N[2429];A[9353];H[2126];HH[27] |  | P -CA 19-9 antigeeni |  | Plasma |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
-| 3620 | p-ca19-9 |  |  | 2472 | 1132 | 8% | name+values | 94.13 | [4, 7, 9, 11, 15, 20, 27, 39, 108] | AF[0,27] AM[0,27] | N[328];A[244] | ABOVE 8%, BELOW 82% | P -CA 19-9 antigeeni |  | Plasma |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
-| 3621 | p-ca19-9antigeeni | u/ml | u/ml | 958 | 435 | 89% | name+unit+values | 0 | [5.5, 7.4, 10.4, 14.5, 22.5, 46.1, 112, 313, 1148] |  | N[458];A[444] |  |  |  | Plasma |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
-| 3622 | p-cea | ug/l | ug/l | 57328 | 13972 | 84% | name+unit+values | 2.65 | [1.6, 2, 2.4, 2.8, 3.4, 4.2, 5.7, 9.3, 30.7] | AF[0,4.7] AM[0,4.7] | N[5605];A[18357];H[2288] |  | P -Karsinoembryonaalinen antigeeni |  | Plasma |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 3623 | p-cea |  |  | 10954 | 4044 | 16% | name | 100 |  | AF[0,4.7] AM[0,4.7] | N[1403] | BELOW 97% | P -Karsinoembryonaalinen antigeeni |  | Plasma |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 3624 | p-fibr | g/l | g/l | 42173 | 15172 | 98% | name+unit+values | 0.04 | [1.7, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5.5] | AF[2,4] AM[2,4] MF[2,4] MM[2,4] | N[10707];A[9880];L[2659];LL[171];H[6023] |  | P -Fibrinogeeni |  | Plasma |  | Fibrinogen [Mass/volume] in Plasma |
-| 3625 | p-fibr |  |  | 747 | 398 | 2% | name | 100 |  | AF[2,4] AM[2,4] MF[2,4] MM[1.7,4] | N[59];A[337];L[14];LL[9];H[32] | ABOVE 7%, BELOW 25% | P -Fibrinogeeni |  | Plasma |  | Fibrinogen [Mass/volume] in Plasma |
-| 3626 | p-he4 | pmol/l | pmol/l | 2658 | 1988 | 100% | name+unit+values | 0.11 | [39, 43, 47, 51, 56, 63, 73, 93, 146] | AF[0,90] | N[184];A[201];H[94] |  | P -Epididymaalinen antigeeni 4 (HE4) |  | Plasma |  | HE4 [Moles/volume] in Serum or Plasma |
-| 3627 | p-ps-agv | % | % | 6028 | 5354 | 93% | name+unit+values | 0 | [65, 77, 84, 90, 96, 102, 109, 118, 131] | AF[56,130] AM[66,150] MF[50,137] MM[66,150] | N[2265];A[374];L[161];H[176] |  | P -Proteiini S, antigeeni, vapaa |  | Plasma |  | Protein S.free Ag actual/normal in Plasma |
-| 3628 | p-vwf-ag | % | % | 3542 | 1785 | 95% | name+unit+values | 0.03 | [48, 69, 91, 108, 131, 155, 190, 221, 249] | AF[50,190] AM[50,190] | N[913];A[712];L[168];H[553] |  | P -von Willebrand-tekijä, antigeeni |  | Plasma | Antigen | von Willebrand factor Ag actual/normal in Plasma |
-| 3629 | p-vwf-akt | % | % | 4679 | 2463 | 93% | name+unit+values | 0.06 | [39, 62, 79.1, 94, 110, 127, 153, 186, 244] | AF[50,190] AM[50,190] | N[1118];A[773];L[238];H[434] |  | P -von Willebrand -tekijä, aktiivisuus (GPIb sitoutuminen) |  | Plasma |  | von Willebrand factor activity actual/normal in Plasma |
-| 3630 | pf-cea | ug/l | ug/l | 816 | 682 | 52% | name+unit+values | 4.66 | [0.7, 1.1, 1.3, 1.5, 2, 2.5, 4.5, 25, 280] |  | N[43] |  | Pf-Karsinoembryonaalinen antigeeni |  | Pleural fluid |  | Carcinoembryonic Ag [Mass/volume] in Pleural fluid |
-| 3631 | pf-cea |  |  | 749 | 594 | 48% | name | 97.06 |  |  | N[43] | BELOW 88% | Pf-Karsinoembryonaalinen antigeeni |  | Pleural fluid |  | Carcinoembryonic Ag [Mass/volume] in Pleural fluid |
-| 3632 | ps-adenag |  |  | 2111 | 1943 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% | Ps-Adenovirus, antigeeni (NPS-näyte) |  | Pharyngeal secretion |  | Adenovirus Ag [Presence] in Nasopharynx |
-| 3633 | ps-infaag |  |  | 11884 | 9057 | 100% | name | 100 |  |  | N[1067];A[255] | POS 6%, NEG 89% |  | -Influenssa A -virus, antigeeni | Pharyngeal secretion |  | Influenza virus A Ag [Presence] in Throat |
-| 3634 | ps-infbag |  |  | 11880 | 9055 | 100% | name | 100 |  |  | N[1080];A[115] | POS 3%, NEG 93% |  | -Influenssa B -virus, antigeeni | Pharyngeal secretion |  | Influenza virus B Ag [Presence] in Throat |
-| 3635 | pt-iho-r3 |  |  | 1245 | 1145 | 100% | name | 100 |  |  | N[245] |  | Pt-Ihokoe 3, laaja, 6-20 antigeenia |  | Patient |  | Allergy skin test panel |
-| 3636 | s-aspeag |  |  | 1992 | 955 | 97% | name | 100 |  |  | N[414] | POS 1%, NEG 50%, BELOW 46% | S -Aspergillus, antigeeni |  | Serum |  | Aspergillus sp Ag [Presence] in Serum |
-| 3637 | s-ca12-5 | u/ml | u/ml | 45637 | 13527 | 95% | name+unit+values | 0 | [7, 9.8, 12, 15, 19, 26, 41, 83, 238] | AF[,35] AM[,35] MF[,35] MM[,35] | N[13344];A[7853];H[7244] |  | S -CA 12-5 antigeeni |  | Serum |  | Cancer Ag 125 [Units/volume] in Serum or Plasma |
-| 3638 | s-ca12-5 |  |  | 2289 | 1070 | 5% | name+values | 83.36 | [8, 10, 12, 14, 17, 21, 30, 61, 100] | AF[,35] | N[1066];A[262];H[35] | ABOVE 1%, BELOW 55% | S -CA 12-5 antigeeni |  | Serum |  | Cancer Ag 125 [Units/volume] in Serum or Plasma |
-| 3639 | s-ca12-5antigeeni | u/ml | u/ml | 570 | 224 | 96% | name+unit+values | 0 | [7, 9, 11, 14, 19, 27, 52, 95, 281] |  | A[205] |  |  |  | Serum |  | Cancer Ag 125 [Units/volume] in Serum or Plasma |
-| 3640 | s-ca15-3 | u/ml | u/ml | 24432 | 6347 | 97% | name+unit+values | 0 | [8, 11, 13, 16, 19, 23, 31, 51, 132] | AF[,35] AM[,35] | N[6885];A[4259];H[2441] |  | S -CA 15-3 antigeeni |  | Serum |  | Cancer Ag 15-3 [Units/volume] in Serum or Plasma |
-| 3641 | s-ca15-3 |  |  | 850 | 507 | 3% | name | 92.47 |  | AF[,35] | N[269];A[82];H[34] | ABOVE 7%, BELOW 67% | S -CA 15-3 antigeeni |  | Serum |  | Cancer Ag 15-3 [Units/volume] in Serum or Plasma |
-| 3642 | s-ca15-3antigeeni | u/ml | u/ml | 998 | 419 | 96% | name+unit+values | 0 | [7, 8, 10, 12, 14, 16, 20, 25, 45] |  | A[135] |  |  |  | Serum |  | Cancer Ag 15-3 [Units/volume] in Serum or Plasma |
-| 3643 | s-ca19-9 | u/ml | u/ml | 47105 | 13156 | 85% | name+unit+values | 0 | [4, 6, 8, 10, 14, 20, 30, 60, 335] | AF[,26] AM[,26] MF[,26] MM[,26] | N[14723];A[7842];H[5991] |  | S -CA 19-9 antigeeni |  | Serum |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
-| 3644 | s-ca19-9 |  |  | 8440 | 3819 | 15% | name+values | 96.03 | [3, 4, 5, 7, 9, 13, 18, 27, 53] | AF[,26] AM[,26] MF[,26] MM[,26] | N[3076];A[242];H[74] | ABOVE 2%, BELOW 89% | S -CA 19-9 antigeeni |  | Serum |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
-| 3645 | s-ca19-9antigeeni | u/ml | u/ml | 853 | 324 | 86% | name+unit+values | 0 | [5, 8, 11, 15, 21, 31, 50, 121, 571] |  | A[302] |  |  |  | Serum |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
-| 3646 | s-cea | ug/l | ug/l | 95573 | 24900 | 79% | name+unit+values | 0 | [1.1, 1.4, 1.7, 2, 2.4, 3, 4, 6.2, 16.7] | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[24265];A[18305];H[8101];HH[21] |  | S -Karsinoembryonaalinen antigeeni |  | Serum |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 3647 | s-cea |  |  | 25748 | 9456 | 21% | name | 100 |  | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[13499];A[200] | ABOVE <1%, BELOW 96% | S -Karsinoembryonaalinen antigeeni |  | Serum |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 3648 | s-he4 | pmol/l | pmol/l | 11330 | 8065 | 96% | name+unit+values | 0 | [32, 37, 42, 47, 53, 61, 73, 98, 180] | AF[,90] | N[1349];A[1193];H[586] |  | S -Epididymaalinen antigeeni 4 (HE4) |  | Serum |  | HE4 [Moles/volume] in Serum or Plasma |
-| 3649 | s-humanimmunodeficiencyvirus,antigeenijavast |  |  | 1823 | 1396 | 100% | name | 100 |  |  |  | NEG 87% |  |  | Serum |  | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma |
-| 3650 | s-karsinoembryonaalinenantigeeni | ug/l | ug/l | 1634 | 647 | 72% | name+unit+values | 0 | [1.2, 1.4, 1.7, 2, 2.4, 2.9, 3.7, 6.3, 15.9] | AF[0,5] AM[0,5] | N[88];A[377];H[12] |  |  |  | Serum |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 3651 | s-karsinoembryonaalinenantigeeni |  |  | 624 | 335 | 28% | name | 100 |  | AF[0,5] AM[0,5] | N[16] | BELOW 18% |  |  | Serum |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
-| 3652 | s-scc-ag | ug/l | ug/l | 1002 | 514 | 67% | name+unit+values | 0 | [0.9, 1, 1.2, 1.4, 1.6, 2, 2.5, 3.6, 6.4] |  | N[242];A[239];H[36] |  | S -Squamous cell carsinoma, antigeeni |  | Serum | Antigen | Squamous cell carcinoma Ag [Mass/volume] in Serum or Plasma |
-| 3653 | u-lepnag |  |  | 4403 | 3877 | 100% | name | 100 |  |  | N[754];A[21] | POS <1%, NEG 91% | U -Legionella pneumophila, antigeeni |  | Urine |  | Legionella pneumophila Ag [Presence] in Urine |
-| 3654 | u-pneumokokki,antigeeninosoitus |  |  | 755 | 609 | 100% | name | 100 |  |  | A[48] | POS 6%, NEG 92% |  |  | Urine |  | Streptococcus pneumoniae Ag [Presence] in Urine |
-| 3655 | u-ubg-o |  |  | 716 | 234 | 100% | name | 100 |  |  | N[110] | POS 4%, NEG 56% | U -Urobilinogeeni (kval) |  | Urine | Qualitative test (also semi-quantitative) | Urobilinogen [Presence] in Urine |
+| 3436 | -ervr |  |  | 185 | 157 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Specimen by Special stain |
+| 3437 | afer-cd34 | e6/kg | e6/kg | 186 | 140 | 90% | name+unit+values | 0.54 | [1.71, 2.45, 3.09, 3.87, 4.72, 5.98, 7.15, 8.54, 10.96] |  |  |  |  |  |  |  | CD34+ cells [#/mass] in Apheresis product |
+| 3438 | afer-hkr | osuus | osuus | 203 | 151 | 100% | name+unit+values | 0 | [0.01, 0.02, 0.04, 0.05, 0.06, 0.08, 0.1, 0.11, 0.13] |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] in Apheresis product |
+| 3439 | afer-leuk | e9/l | e9/l | 182 | 141 | 72% | name+unit+values | 0 | [157.8, 184.2, 203.2, 229.1, 253.3, 282.4, 318.4, 338.8, 388.5] |  |  |  |  |  |  |  | Leukocytes [#/volume] in Apheresis product |
+| 3440 | afer-leukt | e9/tuote | e9/tuote | 191 | 143 | 94% | name+unit+values | 0 | [33.71, 46.74, 58.97, 65.29, 76.32, 84.79, 93.57, 111.5, 130.7] |  |  |  |  |  |  |  | Leukocytes [#] in Apheresis product |
+| 3441 | afer-mns | e8/kg | e8/kg | 185 | 142 | 91% | name+unit+values | 0 | [2.25, 3.02, 3.38, 4.06, 4.41, 5.01, 5.46, 5.88, 6.94] |  |  |  |  |  |  |  | Mononuclear cells [#/mass] in Apheresis product |
+| 3442 | afer-mnst | e9/tuote | e9/tuote | 189 | 143 | 93% | name+unit+values | 0 | [18.17, 23.42, 27.46, 30.98, 35.26, 40.14, 42.75, 47.72, 55.92] |  |  |  |  |  |  |  | Mononuclear cells [#] in Apheresis product |
+| 3443 | afer-trom | e9/l | e9/l | 204 | 152 | 100% | name+unit+values | 0 | [480, 597, 875, 1070, 1218, 1579, 2086, 2500, 3135] |  |  |  |  |  |  |  | Platelets [#/volume] in Apheresis product |
+| 3444 | b-egfr-pt |  |  | 117 | 96 | 100% | name+values | 0.85 | [33, 48, 54, 60, 64, 69, 77, 83, 89] |  | N[117] |  |  |  | Blood |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Blood |
+| 3445 | b-verab-o |  |  | 303 | 82 | 100% | name | 100 |  |  |  | POS 21%, NEG 79% |  |  | Blood | Qualitative test (also semi-quantitative) | Blood group antibody screen [Presence] in Blood |
+| 3446 | cerad |  |  | 268 | 182 | 100% | name | 100 |  |  |  |  |  |  |  |  | CERAD neuropsychologic battery panel |
+| 3447 | p-gfr-kre |  |  | 132 | 62 | 85% | name+values | 1.52 | [46, 55, 67, 74, 82, 89, 94, 101, 109] |  | A[15] |  |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula |
+| 3448 | p-gfreepi | ml/min/173m2 | ml/min/173m2 | 7585 | 1211 | 25% | name+unit+values | 0.03 | [22.7, 36.9, 43.6, 49, 53.4, 56.8, 60.6, 66.5, 74] | AF[69,] AM[59,] | A[7387] |  |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3449 | p-gfreepi |  |  | 22586 | 3417 | 75% | name | 100 |  | AF[69,] AM[69,] | N[13] | ABOVE 98% |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3450 | p-gfrtest |  |  | 1166 | 584 | 100% | name+values | 0.09 | [70.8, 78.4, 82.9, 87.4, 93, 96.4, 99.9, 103.6, 110.5] |  | N[1166] |  |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
+| 3451 | pt-ar-r |  |  | 167 | 112 | 100% | name | 100 |  |  |  |  |  |  | Patient | Exercise / functional test | Exercise stress test |
+| 3452 | pt-cert |  |  | 315 | 302 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cardiovascular disease risk [Score] |
+| 3453 | pt-gfr-arv | ml/min | ml/min | 1247 | 681 | 97% | name+unit+values | 0 | [46.2, 57, 65, 71.3, 76.7, 81.3, 87.4, 94.3, 104.7] |  | L[51] |  |  |  | Patient |  | Glomerular filtration rate.predicted [Volume/time] in Serum, Plasma or Blood |
+| 3454 | pt-gfr-las |  |  | 765 | 230 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
+| 3455 | pt-gfre-3 | ml/min/173m2 | ml/min/173m2 | 1588 | 433 | 71% | name+unit+values | 0 | [11, 13, 18, 23, 29, 37, 49, 62, 77] |  | A[181] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
+| 3456 | pt-gfre-3 |  |  | 661 | 436 | 29% | name+values | 37.52 | [33, 46, 55, 60, 66, 72, 79, 87, 96] | AF[60,] AM[60,] | N[156];A[50];L[156] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
+| 3457 | pt-gfreep | ml/min/173m2 | ml/min/173m2 | 12678 | 2687 | 94% | name+unit+values | 0 | [43, 54, 62, 68, 74, 80, 85, 90, 96] | AF[60,] AM[60,] | N[1506];A[4292] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3458 | pt-gfreep |  |  | 798 | 589 | 6% | name+values | 3.38 | [48, 58, 66, 72, 78, 82, 87, 92, 100] | AF[69,] AM[59,] | N[18];H[214] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3459 | pt-gfreepi | ml/min | ml/min | 5569 | 1047 | 0% | name+unit+values | 0.02 | [34, 45, 54, 61, 68, 74, 81, 86, 93] | AF[60,] AM[60,] | N[4547];A[909] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3460 | pt-gfreepi | ml/min/173m2 | ml/min/173m2 | 2790519 | 286078 | 95% | name+unit+values | 0 | [39, 53, 63, 71, 79, 85, 90, 96, 105] | AF[69,] AM[60,] | N[191547];A[617282];L[160281];H[44330] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3461 | pt-gfreepi | form | ml/min/173m2 | 17022 | 3023 | 1% | name+unit+values | 0 | [41.4, 52.9, 61.2, 68, 74.2, 80.3, 85.6, 90.5, 97.1] | AF[60,] AM[60,] | N[782];A[409] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3462 | pt-gfreepi |  |  | 131365 | 40533 | 4% | name | 100 |  | AF[77,] AM[69,] | N[20019];A[138];L[25884] | ABOVE 87%, BELOW <1% |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3463 | pt-gfreepio1 | ml/min/173m2 | ml/min/173m2 | 680 | 237 | 47% | name+unit+values | 0 | [63, 68, 75, 79, 82, 85, 87, 92, 99] |  | N[27];L[22] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3464 | pt-gfreepio1 |  |  | 768 | 218 | 53% | name+values | 43.49 | [21, 27, 36, 42, 48, 52, 54, 58, 64] |  | A[437] | ABOVE 43% |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) |
+| 3465 | pt-gfrekce | ml/min/173m2 | ml/min/173m2 | 9922 | 3634 | 98% | name+unit+values | 0 | [19, 25, 31, 37, 43, 50, 58, 68, 84] | AF[77,] AM[77,] | N[1228];A[570];L[7972] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI) |
+| 3466 | pt-gfrekce |  |  | 220 | 192 | 2% | name+values | 5.45 | [22, 27, 31, 38, 43, 51, 58, 71, 87] | AF[59,] AM[59,] | N[11];A[59];L[113] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI) |
+| 3467 | pt-gfrekre |  |  | 5274 | 4884 | 100% | name+values | 2.03 | [46, 56, 63, 69, 75, 80, 84, 89, 95] | AF[59,] | A[1384] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula |
+| 3468 | pt-gfrekys | ml/min/173m2 | ml/min/173m2 | 6944 | 2636 | 85% | name+unit+values | 0 | [12, 16, 21, 26, 32, 39, 48, 60, 79] | AF[60,] AM[60,] | N[20];A[1453];L[3488] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula |
+| 3469 | pt-gfrekys |  |  | 1250 | 798 | 15% | name+values | 26.32 | [22, 30, 38, 46, 52, 60, 68, 77, 94] | AF[60,] AM[60,] | N[247];A[77];L[549] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula |
+| 3470 | pt-gfreyhd | ml/min/173m2 | ml/min/173m2 | 283 | 253 | 100% | name+unit+values | 0 | [22, 30, 39, 44, 53, 59, 66, 75, 92] |  | N[61];L[222] |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula |
+| 3471 | pt-pef-ras |  |  | 105 | 103 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Peak expiratory flow [Volume/time] in Respiratory system --post exercise |
+| 3472 | pt-pef-vrk |  |  | 1075 | 865 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Peak expiratory flow panel |
+| 3473 | s-cer1 | umol/l | umol/l | 109 | 108 | 100% | name+unit+values | 0 | [0.196, 0.22, 0.235, 0.247, 0.27, 0.293, 0.306, 0.324, 0.345] |  |  |  |  |  | Serum |  | Ceramide (d18:1/16:0) [Moles/volume] in Serum or Plasma |
+| 3474 | s-cer1/3 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [0.072, 0.082, 0.087, 0.092, 0.1, 0.106, 0.111, 0.116, 0.127] |  |  |  |  |  | Serum |  | Ceramide (d18:1/16:0)/Ceramide (d18:1/24:0) [Molar ratio] in Serum or Plasma |
+| 3475 | s-cer2 | umol/l | umol/l | 110 | 109 | 100% | name+unit+values | 0 | [0.064, 0.072, 0.082, 0.089, 0.1, 0.104, 0.116, 0.13, 0.148] |  |  |  |  |  | Serum |  | Ceramide (d18:1/18:0) [Moles/volume] in Serum or Plasma |
+| 3476 | s-cer2/3 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [0.022, 0.029, 0.032, 0.035, 0.037, 0.039, 0.042, 0.048, 0.053] |  |  |  |  |  | Serum |  | Ceramide (d18:1/18:0)/Ceramide (d18:1/24:0) [Molar ratio] in Serum or Plasma |
+| 3477 | s-cer3 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [1.873, 2.154, 2.296, 2.518, 2.73, 2.947, 3.098, 3.405, 3.794] |  |  |  |  |  | Serum |  | Ceramide (d18:1/24:0) [Moles/volume] in Serum or Plasma |
+| 3478 | s-cer4 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [0.977, 1.126, 1.168, 1.295, 1.392, 1.482, 1.585, 1.781, 1.933] |  |  |  |  |  | Serum |  | Ceramide (d18:1/24:1) [Moles/volume] in Serum or Plasma |
+| 3479 | s-cer4/3 | umol/l | umol/l | 117 | 116 | 100% | name+unit+values | 0 | [0.374, 0.417, 0.443, 0.476, 0.5, 0.546, 0.602, 0.635, 0.702] |  |  |  |  |  | Serum |  | Ceramide (d18:1/24:1)/Ceramide (d18:1/24:0) [Molar ratio] in Serum or Plasma |
+| 3480 | s-seer.tip |  |  | 702 | 40 | 100% | name | 100 |  |  | N[139] |  |  |  | Serum |  |  |
+| 3481 | s-seerumi |  |  | 867 | 597 | 100% | name | 100 |  |  | N[166] |  |  |  | Serum |  |  |
+| 3482 | s-seerumn |  |  | 947 | 564 | 100% | name | 100 |  |  | N[200] |  |  |  | Serum |  |  |
+| 3483 | s-seerutip |  |  | 251 | 16 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 3484 | s-yer3ab | titre | titre | 385 | 352 | 24% | name+unit+values | 0 | [40, 40, 40, 80, 80, 80, 160, 160, 640] | AF[,320] AM[,320] | N[110];A[34] |  |  |  | Serum |  | Yersinia enterocolitica O:3 Ab [Titer] in Serum |
+| 3485 | s-yer3ab |  |  | 1224 | 1173 | 76% | name | 98.45 |  | AF[,320] AM[,320] | N[355] | BELOW 98% |  |  | Serum |  | Yersinia enterocolitica O:3 Ab [Titer] in Serum |
+| 3486 | s-yer9ab | titre | titre | 159 | 142 | 10% | name+unit+values | 0 | [40, 40, 80, 80, 160, 160, 320, 320, 1280] | AF[,160] | N[26];A[40];H[20] |  |  |  | Serum |  | Yersinia enterocolitica O:9 Ab [Titer] in Serum |
+| 3487 | s-yer9ab |  |  | 1451 | 1381 | 90% | name | 98.97 |  | AF[,160] AM[,160] | N[435] | BELOW 99% |  |  | Serum |  | Yersinia enterocolitica O:9 Ab [Titer] in Serum |
+| 3488 | s-yerp1ab | titre | titre | 174 | 172 | 11% | name+unit+values | 0 | [40, 40, 40, 40, 40, 40, 40, 40, 80] | AF[,160] AM[,160] | N[27] |  |  |  | Serum |  | Yersinia pseudotuberculosis 1 Ab [Titer] in Serum |
+| 3489 | s-yerp1ab |  |  | 1435 | 1359 | 89% | name | 99.23 |  | AF[,160] AM[,160] | N[454] | BELOW 99% |  |  | Serum |  | Yersinia pseudotuberculosis 1 Ab [Titer] in Serum |
+| 3490 | s-yerp3ab |  |  | 1524 | 1440 | 95% | name | 99.54 |  | AF[,160] AM[,160] | N[441] | BELOW 99% |  |  | Serum |  | Yersinia pseudotuberculosis 3 Ab [Titer] in Serum |
+| 3491 | s-yersabl |  |  | 385 | 320 | 100% | name | 100 |  |  | N[28] |  |  |  | Serum |  | Yersinia sp Ab [Presence] in Serum by Immunoblot |
+| 3492 | seerumi |  |  | 109 | 104 | 100% | name | 100 |  |  | N[19] |  |  |  |  |  |  |
+| 3493 | seerumi10 |  |  | 116 | 51 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3494 | seeruminph | 1 | 1 | 1027 | 687 | 82% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.43, 7.45] |  |  |  |  |  |  |  | pH of Serum or Plasma |
+| 3495 | seeruminph |  |  | 223 | 168 | 18% | name+values | 5.38 | [7.34, 7.36, 7.38, 7.39, 7.4, 7.41, 7.43, 7.44, 7.46] |  |  |  |  |  |  |  | pH of Serum or Plasma |
+| 3496 | ts-egfrish |  |  | 178 | 163 | 100% | name | 100 |  |  | N[13] |  |  |  | Tissue |  | EGFR gene amplification [Presence] in Tissue by In situ hybridization |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,283 +142,267 @@ Here is group 106.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3006923 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 246,945,240 |
-| 3012516 | Albumin [Mass/volume] in Urine | LOINC | TRUE | g/L | 1.000 | 18,841,060 |
-| 3020682 | Albumin/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 1.000 | 547,330 |
-| 3003191 | Choriogonadotropin [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 3,894,180 |
-| 3018954 | Choriogonadotropin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 18,414,760 |
-| 3018171 | Choriogonadotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 1.000 | 8,059,370 |
-| 3013566 | Clostridioides difficile [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 1.000 | 60,350 |
-| 3032068 | Clostridioides difficile toxin A+B [Presence] in Stool | LOINC | TRUE |  | 1.000 | 4,120,010 |
-| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
-| 42868767 | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 80,210 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3045462 | Protein/Creatinine [Ratio] in Urine | LOINC | TRUE | kg/mol | 1.000 | 225,930 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
-| 42868427 | Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 144,770 |
-| 3019497 | Choriogonadotropin.beta subunit free [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.992 | 2,860 |
-| 3019145 | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.991 | 53,260 |
-| 3051552 | Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.989 | 5,518,630 |
-| 3011372 | Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.986 | 0 |
-| 37020466 | Trichomonas vaginalis DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.976 | 0 |
-| 46236949 | Alanine aminotransferase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.975 | 12,980 |
-| 21493466 | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.969 | 69,620 |
-| 3025892 | Trichomonas vaginalis Ag [Presence] in Genital specimen | LOINC | TRUE |  | 0.967 | 18,720 |
-| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
-| 3011996 | Choriogonadotropin.beta subunit [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.963 | 604,090 |
-| 40758990 | Choriogonadotropin.beta subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.963 | 150,100 |
-| 1469830 | Clostridioides difficile toxin A DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
-| 44816714 | Clostridioides difficile toxin B tcdB gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.963 | 303,690 |
-| 40758989 | Choriogonadotropin.beta subunit [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.960 | 12,870 |
-| 1469781 | Clostridioides difficile toxin B DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
-| 3023270 | Clostridioides difficile toxin B [Presence] in Stool | LOINC | TRUE |  | 0.958 | 264,680 |
-| 3011465 | Choriogonadotropin.beta subunit free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.958 | 17,610 |
-| 1469864 | Clostridioides difficile toxin A+B DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 3034485 | Albumin/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*3 | 0.957 | 18,042,310 |
-| 21493566 | Clostridioides difficile toxin A+B tcdA+tcdB genes [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 42529203 | Choriogonadotropin [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [iU]/L | 0.949 | 2,180 |
-| 3002812 | Albumin/Creatinine [Molar ratio] in Urine | LOINC | TRUE | /10*3 | 0.947 | 77,890 |
-| 40765198 | Trichomonas vaginalis DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.947 | 188,060 |
-| 46235897 | Albumin/Creatinine [Ratio] in 24 hour Urine | LOINC | TRUE | g/mol | 0.946 | 0 |
-| 3010991 | Clostridioides difficile [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.945 | 0 |
-| 3001582 | Protein/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*3 | 0.943 | 6,359,740 |
-| 3966351 | Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
-| 37020981 | Trichomonas vaginalis DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.937 | 3,310 |
-| 3031166 | Choriogonadotropin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.937 | 12,330 |
-| 3036988 | Choriogonadotropin.intact [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.936 | 12,210 |
-| 3032246 | Trichomonas vaginalis Ag [Presence] in Vaginal fluid | LOINC | TRUE |  | 0.934 | 11,020 |
-| 46235106 | Alanine aminotransferase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.933 | 3,050,320 |
-| 3038136 | Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.933 | 602,210 |
-| 1091847 | Trichomonas vaginalis [Presence] in Specimen | LOINC | TRUE |  | 0.931 | 0 |
-| 1761788 | Trichomonas vaginalis DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.931 | 0 |
-| 3010164 | Choriogonadotropin.beta subunit [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.930 | 60,790 |
-| 3038404 | Protein/Creatinine [Ratio] in 24 hour Urine | LOINC | TRUE | kg/mol | 0.930 | 15,480 |
-| 3044936 | Clostridioides difficile toxin A+B [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.929 | 449,910 |
-| 21493465 | Clostridioides difficile toxin A+B tcdA+tcdB genes [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.929 | 41,580 |
-| 649500 | Albumin/Creatinine [Measurement] in Urine | LOINC | FALSE |  | 0.927 | 0 |
-| 647911 | Choriogonadotropin.beta subunit free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.927 | 0 |
-| 1175208 | Trichomonas vaginalis DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
-| 40758988 | Choriogonadotropin.beta subunit free [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.925 | 0 |
-| 3008960 | Albumin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.923 | 25,290 |
-| 3966163 | Shigella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
-| 3004624 | Choriogonadotropin.intact [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.921 | 115,540 |
-| 3002091 | Choriogonadotropin [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.921 | 46,860 |
-| 649062 | Plesiomonas shigelloides and aeromonas sp DNA [Identifier] in Stool by NAA with probe detection | LOINC | FALSE |  | 0.920 | 0 |
-| 3027035 | Albumin [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.920 | 136,390 |
-| 3000819 | Albumin/Creatinine [Mass Ratio] in 24 hour Urine | LOINC | TRUE | /10*3 | 0.918 | 137,720 |
-| 3025307 | Clostridioides difficile toxin A+B [Presence] in Stool by Cytotoxin tissue culture assay | LOINC | TRUE |  | 0.918 | 17,460 |
-| 3045342 | Trichomonas vaginalis rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 1,468,660 |
-| 1469742 | Trichomonas vaginalis DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
-| 1091690 | Plesiomonas shigelloides DNA [Presence] in Specimen | LOINC | TRUE |  | 0.915 | 0 |
-| 3009004 | Clostridioides difficile toxin A [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.914 | 54,420 |
-| 37173623 | Albumin mass concentration in urine | SNOMED | TRUE |  | 0.909 | 0 |
-| 3004998 | Trichomonas vaginalis Ag [Presence] in Genital specimen by Immunoassay | LOINC | TRUE |  | 0.909 | 2,270 |
-| 1002102 | Choriogonadotropin.intact+Beta subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.908 | 0 |
-| 3052018 | Alanine aminotransferase.macromolecular [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.908 | 0 |
-| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
-| 3005755 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by With P-5'-P | LOINC | TRUE | U/L | 0.907 | 5,494,120 |
-| 21492990 | Choriogonadotropin [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.907 | 1,240 |
-| 1091171 | Clostridioides difficile toxin A+B tcdA+tcdB genes [Presence] in Stool | LOINC | TRUE |  | 0.906 | 0 |
-| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
-| 3050449 | Albumin [Mass/time] in Urine collected for unspecified duration | LOINC | TRUE |  | 0.905 | 108,160 |
-| 3048762 | Shigella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.904 | 87,540 |
-| 3046743 | Choriogonadotropin [Presence] in Control Serum | LOINC | TRUE |  | 0.904 | 0 |
-| 645803 | Choriogonadotropin.beta subunit [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.903 | 0 |
-| 3013721 | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.903 | 244,847,400 |
-| 1617136 | Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.902 | 0 |
-| 1092427 | Trichomonas vaginalis DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 648716 | Choriogonadotropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 3009417 | Choriogonadotropin.beta subunit [Presence] in Urine | LOINC | TRUE |  | 0.898 | 1,099,750 |
-| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.898 | 0 |
-| 3022826 | Microalbumin/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 0.897 | 527,850 |
-| 3011149 | Choriogonadotropin.beta subunit [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 560,590 |
-| 37020653 | Trichomonas vaginalis DNA [Presence] in Vaginal fluid by Probe | LOINC | TRUE |  | 0.895 | 0 |
-| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 3046198 | Clostridioides difficile toxin B [Presence] in Stool by Cytotoxin tissue culture assay | LOINC | TRUE |  | 0.894 | 34,040 |
-| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.894 | 192,550 |
-| 3966671 | Aeromonas sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.892 | 0 |
-| 40764128 | Clostridioides difficile DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.892 | 13,720 |
-| 3037791 | Protein/Creatinine [Mass Ratio] in 24 hour Urine | LOINC | TRUE | /10*3 | 0.892 | 161,310 |
-| 1469633 | Shigella species+EIEC DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
-| 648034 | Choriogonadotropin [Measurement] in Urine | LOINC | FALSE |  | 0.891 | 0 |
-| 3023155 | Clostridioides difficile [Presence] in Stool by Aerobe culture | LOINC | TRUE |  | 0.891 | 29,070 |
-| 3007473 | Trichomonas vaginalis Ag [Presence] in Genital specimen by Immunofluorescence | LOINC | TRUE |  | 0.891 | 0 |
-| 3005901 | Choriogonadotropin.beta subunit free [Moles/volume] in Amniotic fluid | LOINC | TRUE | umol/L | 0.891 | 0 |
-| 3004536 | Choriogonadotropin [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.890 | 1,610 |
-| 21492991 | Choriogonadotropin [Presence] in Serum by Rapid immunoassay | LOINC | TRUE |  | 0.890 | 0 |
-| 3047204 | Trichomonas vaginalis [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.890 | 81,010 |
-| 3019056 | Alanine aminotransferase/Aspartate aminotransferase [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.890 | 20,710 |
-| 3038624 | Choriogonadotropin.tumor marker [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.889 | 33,120 |
-| 3032057 | Clostridioides difficile [Presence] in Stool | LOINC | TRUE |  | 0.888 | 64,100 |
-| 3046071 | Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.887 | 977,420 |
-| 3004376 | Choriogonadotropin [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.887 | 23,990 |
-| 3037641 | Choriogonadotropin [Units/volume] in Body fluid | LOINC | TRUE | [iU]/L | 0.885 | 134,890 |
-| 1469822 | Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.885 | 0 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
-| 647267 | Clostridioides difficile toxin A+B [Measurement] in Stool | LOINC | FALSE |  | 0.884 | 0 |
-| 3019257 | Choriogonadotropin.beta subunit [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.884 | 35,470 |
-| 3000784 | Alanine aminotransferase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.884 | 6,111,260 |
-| 1616933 | Salmonella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.884 | 0 |
-| 3023191 | Choriogonadotropin.alpha subunit [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.884 | 0 |
-| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
-| 3008392 | Creatinine/Protein [Mass Ratio] in Urine | LOINC | TRUE |  | 0.884 | 64,610 |
-| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.884 | 17,660 |
-| 645672 | Alanine aminotransferase [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.883 | 0 |
-| 3035363 | Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.882 | 61,170 |
-| 3966738 | Aeromonas hydrophila DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
-| 36304170 | Clostridioides difficile BI-NAP1-027 strain DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.881 | 154,290 |
-| 37173201 | Albumin/creatinine mass concentration ratio in urine | SNOMED | TRUE |  | 0.880 | 0 |
-| 3042983 | Choriogonadotropin.beta subunit free [Multiple of the median] in Amniotic fluid | LOINC | TRUE | 1 | 0.878 | 0 |
-| 40758434 | Fungus [Presence] in Specimen by KOH preparation | LOINC | TRUE |  | 0.878 | 48,660 |
-| 3031357 | Vibrio parahaemolyticus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.878 | 0 |
-| 3027388 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by No addition of P-5'-P | LOINC | TRUE | U/L | 0.878 | 3,425,910 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
-| 646827 | Protein/Creatinine [Measurement] in Urine | LOINC | FALSE |  | 0.877 | 0 |
-| 36303984 | Clostridium botulinum [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.877 | 0 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.876 | 880,220 |
-| 3014506 | Trichomonas vaginalis [Presence] in Genital specimen by Wet preparation | LOINC | TRUE |  | 0.876 | 5,610 |
-| 40763957 | Albumin [Mass/volume] in Urine from Fetus | LOINC | TRUE | mg/L | 0.876 | 0 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
-| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.873 | 0 |
-| 3015760 | Choriogonadotropin [Presence] in Body fluid | LOINC | TRUE |  | 0.871 | 5,250 |
-| 3033268 | Albumin [Mass/time] in Urine collected for unspecified duration --supine | LOINC | TRUE |  | 0.871 | 0 |
-| 3043871 | Choriogonadotropin.intact [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.871 | 0 |
-| 3035595 | Trichomonas vaginalis [Presence] in Urethra by Wet preparation | LOINC | TRUE |  | 0.870 | 0 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
-| 1091634 | Fungus [Presence] in Specimen | LOINC | TRUE |  | 0.869 | 0 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
-| 3034835 | Trichomonas vaginalis [Presence] in Cervix by Wet preparation | LOINC | TRUE |  | 0.866 | 25,230 |
-| 40763732 | Protein/Creatinine [Mass Ratio] in 12 hour Urine | LOINC | TRUE | /10*3 | 0.864 | 26,180 |
-| 3008512 | Albumin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.864 | 111,620 |
-| 3002000 | Albumin [Mass/volume] in Specimen | LOINC | TRUE | g/L | 0.863 | 20,960 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 3000837 | Albumin/Creatinine [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.863 | 19,700 |
-| 4108431 | Albumin/creatinine ratio measurement | SNOMED | TRUE |  | 0.861 | 2,174,500 |
-| 37173249 | Protein/creatinine mass concentration ratio in urine | SNOMED | TRUE |  | 0.861 | 0 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 3023511 | Choriogonadotropin [Units/volume] in Urine | LOINC | TRUE | [iU]/L | 0.859 | 54,630 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
-| 1989578 | Choriogonadotropin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.858 | 0 |
-| 3000955 | Protein/Creatinine [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.857 | 110,860 |
-| 40764159 | Escherichia coli DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.856 | 231,800 |
-| 40764162 | Pseudomonas aeruginosa DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.856 | 17,060 |
-| 3038276 | Urea/Creatinine [Ratio] in Urine | LOINC | TRUE | mol/kg | 0.855 | 4,370 |
-| 3046121 | Yeast.hyphae [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.854 | 0 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
-| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.851 | 1,355,120 |
-| 37172388 | Albumin mass concentration in 24 hr urine | SNOMED | TRUE |  | 0.850 | 0 |
-| 1761492 | Campylobacter sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.850 | 0 |
-| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
-| 646199 | Trichomonas vaginalis Ag [Measurement] in Genital specimen | LOINC | FALSE |  | 0.846 | 0 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
-| 46235279 | Trichomonas vaginalis [Presence] in Specimen by Gram stain | LOINC | TRUE |  | 0.841 | 0 |
-| 42529410 | Plesiomonas shigelloides [Presence] in Stool by Culture | LOINC | TRUE |  | 0.841 | 0 |
-| 3047178 | Yeast [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.835 | 93,320 |
-| 1091271 | Trichomonas vaginalis rRNA [Presence] in Specimen | LOINC | TRUE |  | 0.835 | 0 |
-| 1091400 | Fungus [Presence] in Tissue by KOH preparation | LOINC | TRUE |  | 0.831 | 0 |
-| 3046905 | Bacteria [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.829 | 1,030 |
-| 36304847 | Helicobacter pylori [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.825 | 0 |
-| 3023207 | Escherichia coli O157:H7 [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.825 | 29,610 |
-| 3018097 | Albumin [Mass/time] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/(24.h) | 0.822 | 20,000 |
-| 3013754 | Clostridioides difficile [Presence] in Stool by Agglutination | LOINC | TRUE |  | 0.820 | 27,050 |
-| 3006284 | Serpulina hyodysenteria [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.820 | 0 |
-| 46236875 | Albumin [Mass/volume] by Electrophoresis in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.812 | 0 |
-| 3028897 | Trichomonas sp [Presence] in Urine by Light microscopy | LOINC | TRUE |  | 0.811 | 2,941,920 |
-| 4045646 | Clostridium difficile culture | SNOMED | TRUE |  | 0.806 | 13,360 |
-| 36659872 | Clostridioides difficile toxin and BI-NAP1-027 strain DNA panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.805 | 7,670 |
-| 40758433 | Fungus [Presence] in Sputum by KOH preparation | LOINC | TRUE |  | 0.803 | 55,230 |
-| 37020440 | Trichomonas vaginalis [Presence] in Genital specimen by Light microscopy | LOINC | TRUE |  | 0.802 | 0 |
-| 40758447 | Fungus [Presence] in Bronchial specimen by KOH preparation | LOINC | TRUE |  | 0.798 | 24,540 |
-| 40758432 | Fungus [Presence] in Skin by KOH preparation | LOINC | TRUE |  | 0.797 | 0 |
-| 3050675 | Wet mount panel - Vaginal fluid | LOINC | TRUE |  | 0.795 | 4,990 |
-| 3001496 | Yeast [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.790 | 15,520 |
-| 1176102 | Trichomonas vaginalis [Presence] in Vaginal fluid by Light microscopy | LOINC | TRUE |  | 0.788 | 0 |
-| 42868608 | Yeast.hyphae [Presence] in Specimen by KOH preparation | LOINC | TRUE |  | 0.786 | 0 |
-| 3022184 | Cyclospora cayetanensis [Presence] in Specimen | LOINC | TRUE |  | 0.784 | 3,540 |
-| 4327663 | Clostridium difficile toxin assay | SNOMED | TRUE |  | 0.782 | 32,270 |
-| 4133765 | Clostridium difficile toxin detection | SNOMED | TRUE |  | 0.774 | 7,340 |
-| 3045665 | Trichomonas vaginalis [#/area] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.773 | 0 |
-| 4047059 | Clostridium difficile toxin A assay | SNOMED | TRUE |  | 0.765 | 0 |
-| 3051608 | Shigella sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.764 | 0 |
-| 3042736 | Bacteria [Presence] in Specimen | LOINC | TRUE |  | 0.762 | 0 |
-| 4304972 | Clostridium difficile toxin A AND B assay | SNOMED | TRUE |  | 0.759 | 0 |
-| 37021285 | Candida sp and Gardnerella vaginalis and Trichomonas vaginalis DNA panel - Vaginal fluid by Probe | LOINC | TRUE |  | 0.748 | 0 |
-| 4005673 | Clostridium difficile toxin B assay | SNOMED | TRUE |  | 0.747 | 0 |
-| 1091817 | Yersinia enterocolitica DNA [Presence] in Specimen | LOINC | TRUE |  | 0.740 | 0 |
-| 3032857 | Shigella dysenteriae Ag [Presence] in Isolate | LOINC | TRUE |  | 0.740 | 0 |
-| 3025093 | Yeast [Presence] in Genital specimen by Wet preparation | LOINC | TRUE |  | 0.738 | 24,710 |
-| 3009949 | Aeromonas salmonicida [Presence] in Specimen | LOINC | TRUE |  | 0.737 | 0 |
-| 1091428 | Vibrio cholerae DNA [Presence] in Specimen | LOINC | TRUE |  | 0.736 | 0 |
+| 3032641 | Amino acids panel - Urine | LOINC | TRUE |  | 1.000 | 0 |
+| 3038553 | Body mass index (BMI) [Ratio] | LOINC | TRUE |  | 1.000 | 1,359,599,690 |
+| 3041082 | Glomerular basement membrane Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 1.000 | 1,490 |
+| 3002482 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 170,740 |
+| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 1.000 | 88,370 |
+| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 48,290 |
+| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,120 |
+| 4147583 | Specific gravity of urine | SNOMED | TRUE |  | 1.000 | 0 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
+| 40761889 | Glomerular basement membrane IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.975 | 0 |
+| 3051385 | Mycobacterium tuberculosis complex rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 647393 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.972 | 0 |
+| 1469765 | Mycoplasma pneumoniae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.967 | 0 |
+| 37019690 | Mycoplasma pneumoniae DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 16,980 |
+| 36304237 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
+| 37019853 | Mycoplasma pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 89,710 |
+| 3027467 | Mycoplasma sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 43,790 |
+| 3023099 | Granulocytes/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.947 | 28,640 |
+| 37020896 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.942 | 180,010 |
+| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 25,690 |
+| 36305584 | Mycoplasma pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.937 | 314,170 |
+| 3024652 | Mycobacterium tuberculosis rRNA [Presence] in Specimen by Probe | LOINC | TRUE |  | 0.936 | 0 |
+| 3036468 | Granulocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.932 | 19,520 |
+| 42868526 | Granulocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
+| 3026478 | Mycobacterium tuberculosis DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.931 | 0 |
+| 42868525 | Granulocytes/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.931 | 0 |
+| 37208852 | Thiopurine methyltransferase enzyme activity in blood | SNOMED | TRUE |  | 0.925 | 0 |
+| 42868550 | Granulocytes/Leukocytes in Pleural fluid by Automated count | LOINC | TRUE | % | 0.923 | 0 |
+| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
+| 40761895 | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.919 | 23,920 |
+| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.918 | 27,380 |
+| 3031478 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 170,410 |
+| 3036070 | Mycobacterium tuberculosis complex rRNA [Presence] in Specimen by Probe | LOINC | TRUE |  | 0.915 | 6,710 |
+| 3014162 | Mycobacterium tuberculosis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.913 | 32,500 |
+| 40763307 | MGMT gene methylation [Presence] in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.907 | 0 |
+| 3000919 | Neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.906 | 79,580 |
+| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.901 | 58,800 |
+| 3041655 | Glomerular basement membrane Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.899 | 1,600 |
+| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.899 | 3,280 |
+| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.897 | 20,710 |
+| 3046812 | Mycobacterium kansasii rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
+| 40761890 | Glomerular basement membrane IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.895 | 0 |
+| 3033861 | Mononuclear cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.895 | 28,650 |
+| 3046051 | Mycobacterium sp rRNA [Presence] in Specimen by Probe | LOINC | TRUE |  | 0.895 | 4,620 |
+| 3015893 | Mycobacterium sp DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
+| 3046673 | Mycobacterium gordonae rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
+| 3025450 | Polymorphonuclear cells/100 leukocytes in Body fluid | LOINC | FALSE |  | 0.890 | 67,960 |
+| 44817188 | Amino acids panel [Moles/volume] - Urine | LOINC | TRUE |  | 0.890 | 0 |
+| 3031004 | Mononuclear cells/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.889 | 1,488,010 |
+| 3048086 | Mycobacterium tuberculosis complex DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.889 | 38,380 |
+| 40765994 | Glomerular basement membrane Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.887 | 1,540 |
+| 36304833 | Body mass index (BMI) [Ratio] Estimated | LOINC | TRUE |  | 0.884 | 6,565,270 |
+| 3019798 | Mycobacterium avium complex rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 37021065 | Mycobacterium tuberculosis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.882 | 13,205,110 |
+| 40760847 | Basement membrane Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.881 | 0 |
+| 40759667 | Tubular basement membrane IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.881 | 0 |
+| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.879 | 102,610 |
+| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.878 | 36,910 |
+| 1091464 | Basement membrane IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.876 | 0 |
+| 3036402 | Amino acids panel [Moles/time] - 24 hour Urine | LOINC | TRUE |  | 0.876 | 0 |
+| 40770974 | Glomerular basement membrane IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.873 | 0 |
+| 40760772 | Tubular basement membrane Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.873 | 0 |
+| 44816882 | Amino acids panel [Molar ratio] - Urine | LOINC | TRUE |  | 0.871 | 0 |
+| 3027813 | Mycobacterium tuberculosis DNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.868 | 6,650 |
+| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.866 | 85,270 |
+| 40762024 | Mycobacterium tuberculosis DNA [Presence] in Body fluid by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
+| 3038882 | Thiopurine methyltransferase [Enzymatic activity/volume] in Blood | LOINC | TRUE | 10*3.U/L | 0.866 | 3,230 |
+| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.864 | 8,420 |
+| 3015081 | Mycobacterium tuberculosis DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.862 | 0 |
+| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.861 | 0 |
+| 4309120 | Blood thiopurine methyltransferase level | SNOMED | TRUE |  | 0.859 | 0 |
+| 37172897 | Thiopurine methyltransferase arbitrary concentration in blood | SNOMED | TRUE |  | 0.857 | 0 |
+| 37171177 | Thiopurine methyltransferase phenotype in whole blood | SNOMED | TRUE |  | 0.857 | 0 |
+| 3032376 | Amino acids panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.856 | 47,690 |
+| 4006683 | Thiopurine methyltransferase measurement | SNOMED | TRUE |  | 0.853 | 8,930 |
+| 37021476 | Mycobacterium tuberculosis DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.850 | 0 |
+| 42869454 | Mononuclear cells/Leukocytes in Body fluid by Automated count | LOINC | TRUE | % | 0.849 | 1,800 |
+| 3020707 | Mononuclear cells/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.848 | 370,630 |
+| 3017165 | Sweet Vernal grass IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.846 | 66,120 |
+| 37397820 | Whole blood thiopurine methyltransferase level | SNOMED | TRUE |  | 0.841 | 0 |
+| 40487495 | Measurement of thiopurine methyltransferase in whole blood specimen | SNOMED | TRUE |  | 0.840 | 0 |
+| 3013640 | Mononuclear cells/Leukocytes in Semen | LOINC | TRUE | % | 0.838 | 0 |
+| 3022675 | Perennial rye grass IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.836 | 93,370 |
+| 646191 | Thiopurine methyltransferase [Measurement] in Red Blood Cells | LOINC | FALSE |  | 0.835 | 0 |
+| 3011528 | Phoma herbarum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.835 | 0 |
+| 42868528 | Mononuclear cells/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.833 | 0 |
+| 3006420 | Alfalfa Pollen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.832 | 0 |
+| 1616512 | Necrotizing myopathy autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.830 | 0 |
+| 44808372 | Thiopurine methyltransferase activity measurement | SNOMED | TRUE |  | 0.828 | 0 |
+| 3009208 | Meadow Fescue IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.824 | 24,120 |
+| 3034076 | Specific gravity of 24 hour Urine | LOINC | TRUE |  | 0.823 | 8,130 |
+| 3008865 | Alfalfa IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.822 | 2,300 |
+| 3010301 | Wild rye grass IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.821 | 0 |
+| 3011751 | Canary grass IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.821 | 0 |
+| 3028226 | Brome IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.820 | 5,740 |
+| 3017812 | Koehlers grass IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.820 | 0 |
+| 35609595 | Urine specific gravity | SNOMED | TRUE |  | 0.820 | 0 |
+| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.819 | 3,768,370 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
+| 1092231 | Aminoacylase-1 deficiency panel - Urine | LOINC | TRUE |  | 0.807 | 0 |
+| 1761427 | Amino Acids Urea Cycle Panel - Serum or Plasma by LC/MS/MS | LOINC | TRUE |  | 0.806 | 0 |
+| 1092400 | Other cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.803 | 0 |
+| 21494600 | Amino acid intake panel | LOINC | TRUE |  | 0.802 | 0 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 0.801 | 125,016,930 |
+| 4175470 | Specific gravity | SNOMED | TRUE |  | 0.801 | 108,390 |
+| 40483602 | Measurement of amino acid in urine | SNOMED | TRUE |  | 0.793 | 0 |
+| 1176291 | B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.788 | 0 |
+| 3041543 | Other cells/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.787 | 4,215,980 |
+| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.786 | 0 |
+| 40758562 | Immature cells/Leukocytes in Blood | LOINC | TRUE | % | 0.784 | 7,261,480 |
+| 40761510 | Other cells/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.783 | 4,060 |
+| 40766799 | MGMT gene methylation score in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.782 | 0 |
+| 4197593 | Plasma amino acid measurement | SNOMED | TRUE |  | 0.781 | 0 |
+| 4260893 | Urine amino acid chromatography | SNOMED | TRUE |  | 0.780 | 0 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.775 | 130,388,900 |
+| 3020389 | Ova and parasites identified in Stool by Concentration | LOINC | TRUE |  | 0.775 | 1,962,380 |
+| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.773 | 43,730 |
+| 3005518 | Ova and parasites identified in Stool by Immune stain | LOINC | TRUE |  | 0.772 | 0 |
+| 40762636 | Body mass index (BMI) [Percentile] | LOINC | TRUE |  | 0.771 | 7,757,210 |
+| 3046619 | Specific gravity of Specimen | LOINC | TRUE |  | 0.771 | 396,160 |
+| 3001298 | Ova and parasites identified in Stool by McMaster concentration | LOINC | TRUE |  | 0.771 | 0 |
+| 3002388 | Ova and parasites identified in Stool by Parasite sedimentation | LOINC | TRUE |  | 0.770 | 1,320 |
+| 3003327 | Ova and parasites identified in Stool by Light microscopy | LOINC | TRUE |  | 0.769 | 197,340 |
+| 3019733 | Toxoplasma gondii [Presence] in Stool | LOINC | TRUE |  | 0.769 | 0 |
+| 647280 | Myositis specific Ab panel - Serum or Plasma | LOINC | FALSE |  | 0.769 | 0 |
+| 3034065 | Myeloid cells/cells in Blood | LOINC | TRUE | % | 0.767 | 0 |
+| 36660106 | Myelopathy autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.766 | 0 |
+| 1988361 | Dysautonomia autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.764 | 0 |
+| 3005448 | Ova and parasites identified in Stool by Iron hematoxylin stain | LOINC | TRUE |  | 0.764 | 0 |
+| 3037850 | Specific gravity of Body fluid | LOINC | TRUE |  | 0.763 | 217,740 |
+| 4135539 | Plasma amino acid chromatography | SNOMED | TRUE |  | 0.761 | 0 |
+| 3004361 | Ova and parasites identified in Stool by Kinyoun iron hematoxylin stain | LOINC | TRUE |  | 0.759 | 0 |
+| 3035477 | Amino acids panel [Moles/volume] - Amniotic fluid | LOINC | TRUE |  | 0.758 | 0 |
+| 46235833 | Other cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.757 | 4,090 |
+| 3019383 | Ova and parasites identified in Stool by Baermann concentration | LOINC | TRUE |  | 0.757 | 0 |
+| 4245997 | Body mass index | SNOMED | TRUE |  | 0.756 | 10,684,780 |
+| 1450894 | Mini-Addenbrooke's Cognitive Examination total score | SNOMED | TRUE |  | 0.756 | 0 |
+| 1091149 | Ova and parasites identified in Specimen | LOINC | TRUE |  | 0.756 | 0 |
+| 1616798 | Myasthenia gravis and Lambert-Eaton syndrome autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.755 | 0 |
+| 3041806 | Other cells [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.751 | 13,490 |
+| 3042649 | Unidentified cells/Leukocytes in Blood | LOINC | TRUE | % | 0.751 | 10,500 |
+| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.749 | 267,765,170 |
+| 36303714 | Connective tissue autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.749 | 0 |
+| 3001362 | Plasma cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.749 | 45,610 |
+| 3031964 | Paraneoplastic Ab panel - Serum | LOINC | TRUE |  | 0.749 | 1,370 |
+| 40761544 | Other cells [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.747 | 8,500 |
+| 40761517 | MLH1 gene methylation [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.746 | 0 |
+| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 0.746 | 3,040 |
+| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.744 | 362,010,460 |
+| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.744 | 280,827,340 |
+| 3040005 | Erythroid cells [#/volume] in Blood or Marrow | LOINC | TRUE | 10*9/L | 0.743 | 0 |
+| 40758561 | Immature cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.743 | 9,080 |
+| 3023993 | Large unstained cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.741 | 14,851,800 |
+| 3010224 | Large unstained cells/Leukocytes in Blood | LOINC | TRUE | % | 0.740 | 14,851,780 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.738 | 4,910 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.736 | 83,500 |
+| 36660028 | Movement disorder autoimmune Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.734 | 0 |
+| 40762647 | GSTP1 gene+APC gene methylation [Presence] in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.732 | 0 |
+| 4216459 | Immunocytochemistry test | SNOMED | TRUE |  | 0.731 | 0 |
+| 40762637 | Body mass index (BMI) [Percentile] Per age | LOINC | TRUE |  | 0.729 | 0 |
+| 44816438 | MGMT (O-6-methylguanine-DNA methyltransferase) (eg, glioblastoma multiforme) promoter methylation analysis | CPT4 | TRUE |  | 0.727 | 21,580 |
+| 40758359 | Immunophenotyping study | LOINC | TRUE |  | 0.726 | 31,640 |
+| 4035726 | Immunohistochemistry procedure | SNOMED | TRUE |  | 0.725 | 764,800 |
+| 36306118 | Systemic sclerosis panel - Serum by Immunoassay | LOINC | TRUE |  | 0.723 | 0 |
+| 649445 | Total score Reported.MNA-SF | LOINC | FALSE |  | 0.719 | 0 |
+| 1450896 | Mini-Addenbrooke's Cognitive Examination memory score | SNOMED | TRUE |  | 0.717 | 0 |
+| 1175673 | Myeloperoxidase Ab.IgG and Proteinase 3 Ab.IgG Panel - Serum | LOINC | TRUE |  | 0.716 | 0 |
+| 44786878 | Immunohistochemical stains in Bone marrow Narrative | LOINC | TRUE |  | 0.711 | 0 |
+| 36203127 | Promoter methylation testing method [Type] in Cancer specimen | LOINC | TRUE |  | 0.709 | 0 |
+| 1175938 | Lymphocyte subset and B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.708 | 0 |
+| 37160500 | Body mass index prime ratio | SNOMED | TRUE |  | 0.705 | 0 |
+| 4214425 | Immunophenotyping | SNOMED | TRUE |  | 0.703 | 0 |
+| 4169175 | Mini-mental state examination | SNOMED | TRUE |  | 0.698 | 1,615,960 |
+| 40762638 | Body mass index (BMI) [Percentile] Per age and sex | LOINC | TRUE |  | 0.696 | 55,780 |
+| 44789053 | Blast cell panel | SNOMED | TRUE |  | 0.696 | 0 |
+| 3029944 | CD15 Ag [Presence] in Bone marrow by Immune stain | LOINC | TRUE |  | 0.691 | 0 |
+| 44783982 | Measurement of body mass index | SNOMED | TRUE |  | 0.691 | 564,169,340 |
+| 36684970 | Memory impairment screen score | SNOMED | TRUE |  | 0.686 | 0 |
+| 44786782 | Mesothelin Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.686 | 0 |
+| 40758358 | Immune stain study | LOINC | TRUE |  | 0.683 | 0 |
+| 1450888 | Addenbrooke's Cognitive Examination-III total score | SNOMED | TRUE |  | 0.682 | 0 |
+| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.679 | 2,250 |
+| 1988902 | Total score age adjusted | LOINC | TRUE |  | 0.678 | 0 |
+| 1450890 | Addenbrooke's Cognitive Examination-III memory score | SNOMED | TRUE |  | 0.678 | 0 |
+| 4157409 | Mental test score | SNOMED | TRUE |  | 0.673 | 0 |
+| 3029966 | CD117 Ag [Presence] in Bone marrow by Immune stain | LOINC | TRUE |  | 0.673 | 0 |
+| 45888155 | Immunofluorescent study, each antibody | CPT4 | FALSE |  | 0.670 | 0 |
+| 40768498 | SEPT9 gene methylation [Presence] in Plasma by Molecular genetics method | LOINC | TRUE |  | 0.670 | 137,060 |
+| 40758474 | VIM gene methylation [Presence] in Stool by Molecular genetics method | LOINC | TRUE |  | 0.669 | 0 |
+| 35947488 | MSLN (mesothelin) gene variant measurement | OMOP Genomic | FALSE |  | 0.667 | 0 |
+| 3965290 | Total score (0 to 7) | LOINC | TRUE |  | 0.665 | 0 |
+| 19643766 | MGMT protein expression measurement | OMOP Genomic | FALSE |  | 0.658 | 0 |
+| 43533733 | Body fat [Mass] Calculated | LOINC | TRUE |  | 0.653 | 709,200 |
+| 44806082 | Immunoglobulin heavy chain gene study | SNOMED | TRUE |  | 0.643 | 0 |
+| 2213302 | Immunofluorescent study of antibody using indirect method (Deprecated) | CPT4 | TRUE |  | 0.643 | 167,760 |
+| 3046857 | Flow cytometry study | LOINC | TRUE |  | 0.641 | 125,960 |
+| 44807883 | Baseline body mass index | SNOMED | TRUE |  | 0.639 | 0 |
+| 37164895 | Type of antibody used in immunohistochemistry technique | SNOMED | TRUE |  | 0.630 | 0 |
+| 3031281 | Soluble mesothelin related proteins [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.627 | 3,990 |
+| 40761516 | BRAF gene p.Val600Glu [Presence] in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.616 | 9,250 |
+| 36768392 | Lymph nodes | Cancer Modifier | TRUE |  | 0.569 | 0 |
+| 3002258 | Mucin-like carcinoma associated Ag [Units/volume] in Pleural fluid | LOINC | TRUE | [arb'U]/L | 0.563 | 0 |
+| 36769587 | Epitheliod Mesothelioma | Cancer Modifier | TRUE |  | 0.560 | 0 |
+| 3012253 | Mucin-like carcinoma associated Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.528 | 0 |
+| 3026979 | Carcinoembryonic Ag [Moles/volume] in Pleural fluid | LOINC | TRUE | umol/L | 0.525 | 0 |
+| 3037758 | Squamous cell carcinoma Ag [Moles/volume] in Pleural fluid | LOINC | TRUE | umol/L | 0.522 | 0 |
+| 646316 | Squamous cell carcinoma Ag [Measurement] in Pleural fluid | LOINC | FALSE |  | 0.516 | 0 |
+| 4039857 | Mesothelial cell count | SNOMED | TRUE |  | 0.514 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4764 | -sienna |  |  | 1334 | 1250 | 100% | name | 100 |  |  | N[27];A[52] | NEG 42% | -Sieni, natiivivalmiste |  |  |  | Fungi [Presence] in Specimen by Wet preparation |
-| 4765 | -trvaag |  |  | 774 | 696 | 100% | name | 100 |  |  | N[134];A[10] | POS 2%, NEG 92% | -Trichomonas vaginalis, antigeeni |  |  |  | Trichomonas vaginalis Ag [Presence] in Specimen |
-| 4766 | -trvanho |  |  | 960 | 817 | 100% | name | 100 |  |  | N[225] | NEG 93% | -Trichomonas vaginalis, nukleiinihappo (kval) |  |  |  | Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection |
-| 4767 | albumiininjakreatiininsuhde(virtsa) | mg/mmol | mg/mmol | 693 | 440 | 60% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1, 1.6, 4.1] | AF[0,2.3] AM[0,2.3] | N[591];A[102] |  |  |  |  |  | Albumin/Creatinine [Ratio] in Urine |
-| 4768 | albumiininjakreatiniininsuhde |  |  | 797 | 533 | 67% | name | 100 |  | AF[0,2.3] AM[0,2.3] | N[483] | BELOW 26% |  |  |  |  | Albumin/Creatinine [Ratio] in Urine |
-| 4769 | clostridiumdifficile,toksiinigeeni,nukleiinihappo |  |  | 850 | 640 | 100% | name | 100 |  |  | N[16];A[91] | NEG 56% |  |  |  |  | Clostridioides difficile toxin gene [Presence] in Stool by NAA with probe detection |
-| 4770 | clostridiumdifficile,toksiinigeeni,nukleiinihappo(kval),␤ulosteesta |  |  | 627 | 458 | 100% | name | 100 |  |  | A[65] | POS 10%, NEG 89% |  |  |  |  | Clostridioides difficile toxin gene [Presence] in Stool by NAA with probe detection |
-| 4771 | cu-alb-mi | ug/min | ug/min | 7267 | 3631 | 80% | name+unit+values | 0 | [2, 3, 5, 7, 12, 22, 45.3, 98, 247.6] | AF[,20] AM[,20] | N[789];A[2757];H[234] |  | cU-Albumiini, mikroalbuminuria |  | Collected urine | Micro | Albumin [Mass/time] in Timed Urine |
-| 4772 | cu-alb-mi |  |  | 1840 | 1256 | 20% | name | 100 |  | AF[,20] AM[,20] | N[187] | BELOW 62% | cU-Albumiini, mikroalbuminuria |  | Collected urine | Micro | Albumin [Mass/time] in Timed Urine |
-| 4773 | f-clditox |  |  | 1085 | 902 | 100% | name | 100 |  |  | N[9];A[29] | NEG 7% | F -Clostridium difficile -toksiini |  | Feces |  | Clostridioides difficile toxin A+B [Presence] in Stool |
-| 4774 | f-cldivi |  |  | 1848 | 1539 | 100% | name | 100 |  |  | N[19];A[71] | NEG 9% | F -Clostridium difficile, viljely |  | Feces |  | Clostridioides difficile [Presence] in Stool by Organism specific culture |
-| 4775 | f-cldivit |  |  | 992 | 791 | 100% | name | 100 |  |  | N[114];A[68] | NEG 15% | F -Clostridium difficile, viljely ja toksiinin osoittaminen |  | Feces |  | Clostridioides difficile culture and toxin panel - Stool |
-| 4776 | f-cldtnho |  |  | 58410 | 34926 | 100% | name | 100 |  |  | N[8027];A[3482] | POS 10%, NEG 78% | F -Clostridium difficile, toksiinigeeni, nukleiinihappo (kval); F -Clostridioides difficile, nukleiinihappo (kval) |  | Feces |  | Clostridioides difficile toxin gene [Presence] in Stool by NAA with probe detection |
-| 4777 | f-clostridiumdifficile,toksiinigeeni,nukleiinihappo(kval) |  |  | 597 | 499 | 100% | name | 100 |  |  | N[116];A[63] | POS 10%, NEG 77% |  |  | Feces |  | Clostridioides difficile toxin gene [Presence] in Stool by NAA with probe detection |
-| 4778 | f-plesiomonasshigelloidesnukl.haponos. |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection |
-| 4779 | f-plesnho |  |  | 3800 | 2908 | 100% | name | 100 |  |  | N[179];A[6] | NEG 98% | F -Plesiomonas shigelloides, nukleiinihappo (kval) |  | Feces |  | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection |
-| 4780 | f-tricna |  |  | 552 | 464 | 100% | name | 100 |  |  | N[256] | NEG 98% | F -Trichomonas, natiivivalmiste |  | Feces |  | Trichomonas sp [Presence] in Stool by Wet preparation |
-| 4781 | fl-trihina |  |  | 1691 | 1161 | 100% | name | 98.58 |  |  | N[998];A[37] |  | Fl-Trichomonas ja hiiva, natiivivalmiste |  | Vaginal discharge |  | Trichomonas and Yeast panel - Vaginal fluid by Wet preparation |
-| 4782 | koriongonadotropiini | u/l | u/l | 593 | 300 | 45% | name+unit+values | 0 | [1.5, 3.4, 16, 65, 183, 391, 1070, 3381, 19820] | AF[0,1] | N[67];A[462] |  |  |  |  |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4783 | koriongonadotropiini |  |  | 732 | 483 | 55% | name | 100 |  | AF[0,1] | N[82] | BELOW 96% |  |  |  |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4784 | nu-albkre |  |  | 2493 | 1336 | 85% | name+values | 64.54 | [0.4, 0.5, 0.7, 0.9, 1.2, 1.7, 2.8, 6.2, 19] | AF[,3] AM[,3] | N[1267];A[8];H[248] | BELOW 44% |  | Albumiinin ja kreatiniinin suhde | Night (morning) urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4785 | p-alaniiniaminotransferaasi,paikallisanalytiikka,kuivakemia | u/l | u/l | 647 | 532 | 93% | name+unit+values | 0 | [13, 15, 16, 19, 22, 25, 30, 34, 49] | AF[,35] AM[,50] | N[322];A[9];H[78] |  |  |  | Plasma |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4786 | p-hcg | iu/l | iu/l | 932 | 406 | 3% | name+unit+values | 0 | [3.6, 10.3, 26.6, 65.5, 184.8, 467.6, 1384, 5083, 14820] | AF[,5] | N[21];A[652] |  | P -Koriongonadotropiini |  | Plasma |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4787 | p-hcg | u/l | u/l | 13836 | 6252 | 44% | name+unit+values | 11.13 | [0, 1.8, 5.4, 25, 103, 348, 1115, 3737, 18600] | AF[0,5] AM[0,5] MF[,1] | N[374];A[3640];H[2020] |  | P -Koriongonadotropiini |  | Plasma |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4788 | p-hcg |  |  | 16479 | 8931 | 53% | name+values | 94.95 | [2, 12, 34, 96, 269, 806, 2791, 7190, 31360] | AF[0,5] AM[0,5] MF[0,5] | N[2063];A[96];H[264] | BELOW 91% | P -Koriongonadotropiini |  | Plasma |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4789 | p-hcg-tot | iu/l | iu/l | 9807 | 4263 | 42% | name+unit+values | 0 | [4.1, 10.3, 31.1, 84.5, 207.8, 494.4, 1176, 3478, 15170] | AF[,5] MF[,5] | N[624];A[3177];H[5333] |  | P -Koriongonadotropiini, totaali |  | Plasma |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4790 | p-hcg-tot |  |  | 13512 | 8283 | 58% | name | 100 |  | AF[,5] MF[,5] | N[8289];H[12] | ABOVE <1%, BELOW 98% | P -Koriongonadotropiini, totaali |  | Plasma |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4791 | p-kalium,paikallisanalytiikka,kuivakemia | mmol/l | mmol/l | 2880 | 1560 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.4, 4.7] | AF[3.4,4.7] AM[3.4,4.7] | N[1176];A[47];L[161];H[213] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 4792 | p-koriongonadotropiini |  |  | 1169 | 729 | 76% | name | 96.75 |  | AF[0,5] | N[924] | BELOW 96% |  |  | Plasma |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4793 | p-koriongonadotropiini,ihmisen |  |  | 568 | 415 | 62% | name | 100 |  | AF[0,1] | N[165] |  |  |  | Plasma |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4794 | p-kreatiniini,paikallisanalytiikka,kuivakemia | umol/l | umol/l | 1756 | 1026 | 100% | name+unit+values | 0 | [48, 54, 59, 64, 69, 75, 84, 97, 120] | AF[50,90] AM[60,100] | N[813];A[184];L[244];H[269] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4795 | p-kreatiniini,paikallisanalytiikka,kuivakemiap-kreatiniini,paikallisanalytiikka,kuivakemia | umol/l | umol/l | 936 | 482 | 100% | name+unit+values | 0 | [47, 55, 60, 66, 72, 83, 96, 119, 170] |  | L[178];H[276] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4796 | p-natrium,paikallisanalytiikka,kuivakemia | mmol/l | mmol/l | 2848 | 1551 | 100% | name+unit+values | 0 | [134, 137, 139, 140, 141, 142, 143, 144, 145] | AF[137,144] AM[137,144] | N[992];A[124];L[463];H[290] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 4797 | plesiomonasshigelloides |  |  | 1909 | 1542 | 100% | name | 100 |  |  | N[432] | NEG 99% |  |  |  |  | Plesiomonas shigelloides [Presence] in Specimen |
-| 4798 | plesnho |  |  | 7819 | 5522 | 100% | name | 100 |  |  | N[248];A[6] | POS <1%, NEG 99% |  | Plesiomonas shigelloides, nukleiinihappo (kval) |  |  | Plesiomonas shigelloides DNA [Presence] in Specimen by NAA with probe detection |
-| 4799 | s-hcg | iu/l | iu/l | 2282 | 1179 | 9% | name+unit+values | 0 | [2, 4, 11.1, 40.8, 137, 385, 942, 3009, 13610] | AF[0,5] AM[0,1] | N[168];A[733];H[485] |  | S -Koriongonadotropiini |  | Serum |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4800 | s-hcg | u/l | u/l | 6048 | 2835 | 24% | name+unit+values | 0.08 | [6, 20.6, 67, 173, 360, 659, 1450, 4172, 16210] | AF[,5] | N[72];A[305];H[967] |  | S -Koriongonadotropiini |  | Serum |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4801 | s-hcg |  |  | 17084 | 9468 | 67% | name+values | 96.34 | [8.2, 18.4, 41, 113, 308.3, 899, 3196, 10000, 38880] | AF[0,5] AM[0,1] MF[,5] MM[0,1] | N[2809];A[204];H[11] | ABOVE <1%, BELOW 89% | S -Koriongonadotropiini |  | Serum |  | Choriogonadotropin [Units/volume] in Serum or Plasma |
-| 4802 | s-hcg-b-v | pmol/l | pmol/l | 1175 | 464 | 5% | name+unit+values | 1.45 | [1.1, 1.4, 1.9, 3, 5.5, 18, 51.6, 138, 1485] | AF[,2] AM[,2] | N[245];A[392];H[273] |  | S -Koriongonadotropiini-B-alayksikkö, vapaa |  | Serum | Free or unconjugated | Choriogonadotropin.beta subunit.free [Moles/volume] in Serum or Plasma |
-| 4803 | s-hcg-b-v | ug/l | ug/l | 18797 | 11787 | 84% | name+unit+values | 0 | [22, 30.4, 38, 45, 53.82, 63.4, 75.84, 93, 123.8] | AF[0,2] AM[0,2] | N[443];A[10] |  | S -Koriongonadotropiini-B-alayksikkö, vapaa |  | Serum | Free or unconjugated | Choriogonadotropin.beta subunit.free [Mass/volume] in Serum or Plasma |
-| 4804 | s-hcg-b-v |  |  | 2338 | 655 | 10% | name | 100 |  | AF[,2] AM[,2] | N[674] | BELOW 92% | S -Koriongonadotropiini-B-alayksikkö, vapaa |  | Serum | Free or unconjugated | Choriogonadotropin.beta subunit.free [Mass/volume] in Serum or Plasma |
-| 4805 | s-hcg-o |  |  | 11307 | 7397 | 100% | name | 100 |  |  | N[1243];A[173] | POS 5%, NEG 72%, BELOW <1% | S -Koriongonadotropiini (kval) |  | Serum | Qualitative test (also semi-quantitative) | Choriogonadotropin [Presence] in Serum or Plasma |
-| 4806 | s-koriongonadotropiini-b-alayksikkö,ihmisen,vapaa | ug/l | ug/l | 630 | 565 | 96% | name+unit+values | 0 | [21, 28, 35, 42, 51, 62, 73, 92, 121] |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit.free [Mass/volume] in Serum or Plasma |
-| 4807 | s-koriongonadotropiini-b-alayksikkö,vapaa1.trimesterinseula | ug/l | ug/l | 593 | 563 | 100% | name+unit+values | 0 | [21.6, 29.7, 36.8, 43.6, 51.3, 59, 69.8, 89.8, 119.5] |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit.free [Mass/volume] in Serum or Plasma |
-| 4808 | s-koriongonadotropiini-b-alayksikkö,vapaaxmom,down-seulassa | mom | mom | 526 | 503 | 100% | name+unit+values | 0 | [0.45, 0.56, 0.69, 0.81, 0.97, 1.11, 1.3, 1.53, 2.03] |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit.free [Multiple of the median] in Serum or Plasma |
-| 4809 | u-alb-mi | mg/l | mg/l | 7488 | 2787 | 71% | name+unit+values | 0 | [3, 4, 5.1, 7, 10.6, 17, 32, 75.2, 290] | AF[,25] AM[,25] | N[1299];A[89] |  |  | Albumiini, mikroalbuminuria | Urine | Micro | Albumin [Mass/volume] in Urine |
-| 4810 | u-alb-mi |  |  | 3032 | 1676 | 29% | name | 100 |  | AF[,25] AM[,25] | N[542] | ABOVE <1%, BELOW 96% |  | Albumiini, mikroalbuminuria | Urine | Micro | Albumin [Mass/volume] in Urine |
-| 4811 | u-albkre | mg/mmol | mg/mmol | 328695 | 101566 | 59% | name+unit+values | 0.23 | [0.3, 0.5, 0.7, 1, 1.6, 2.7, 5.5, 13.5, 49.7] | AF[0,3] AM[0,3] MF[0,3] MM[0,3] | N[56186];A[90988];H[36846] |  | U -Albumiinin ja kreatiniinin suhde |  | Urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4812 | u-albkre |  |  | 224218 | 86223 | 41% | name | 100 |  | AF[,3] AM[0,3] MF[,3] MM[,3] | N[40212];A[688];H[51] | ABOVE <1%, BELOW 55% | U -Albumiinin ja kreatiniinin suhde |  | Urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4813 | u-albumiini-kreatiniini-suhde,osatutk. |  |  | 716 | 534 | 100% | name+values | 44.97 | [0.3, 0.5, 0.6, 0.8, 1, 1.7, 2.7, 4.9, 19.1] | AF[,3] AM[,3] | N[605];A[111] | BELOW 23% |  |  | Urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4814 | u-albumiinimikroalbuminuriamg/l(u-albkre) | mg/l | mg/l | 1114 | 762 | 68% | name+unit+values | 0 | [3.7, 4.7, 6.2, 8.3, 11.5, 18.5, 32.5, 72.3, 245.3] |  | N[20];A[412] |  |  |  | Urine |  | Albumin [Mass/volume] in Urine |
-| 4815 | u-albumiinimikroalbuminuriamg/l(u-albkre) |  |  | 529 | 445 | 32% | name | 100 |  |  | N[9] | BELOW 96% |  |  | Urine |  | Albumin [Mass/volume] in Urine |
-| 4816 | u-albumiininjakreatiniininsuhde | mg/mmol | mg/mmol | 9337 | 6231 | 58% | name+unit+values | 0 | [0.4, 0.5, 0.7, 1, 1.4, 2.2, 3.7, 7.8, 24.5] | AF[,3] AM[,3] | N[285];A[3152];H[7] |  |  |  | Urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4817 | u-albumiininjakreatiniininsuhde |  |  | 6865 | 5106 | 42% | name | 100 |  | AF[,3] AM[,3] | N[251];A[9] | BELOW 96% |  |  | Urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4818 | u-albumiininjakreatiniininsuhde(mikroalbumiini) |  |  | 518 | 403 | 96% | name | 100 |  |  | N[117] |  |  |  | Urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4819 | u-albumiininjakreatiniininsuhde,klooni |  |  | 3513 | 3371 | 100% | name+values | 41.87 | [0.4, 0.5, 0.7, 1, 1.4, 2, 3.2, 5.4, 12.3] | AF[,3] AM[,3] | N[2866];A[634] | BELOW 42% |  |  | Urine |  | Albumin/Creatinine [Ratio] in Urine |
-| 4820 | u-hcg-o |  |  | 15372 | 11258 | 100% | name | 99.95 |  |  | N[2127];A[447] | POS 8%, NEG 83% | U -Koriongonadotropiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Choriogonadotropin [Presence] in Urine |
-| 4821 | u-prokre | g/mol | g/mol | 1078 | 237 | 26% | name+unit+values | 0.37 | [5, 7, 9, 11, 14, 19, 26.7, 48.1, 143] | AF[0,20] AM[0,20] | N[98];A[181];H[142] |  | U -Proteiinin ja kreatiniinin suhde |  | Urine |  | Protein/Creatinine [Ratio] in Urine |
-| 4822 | u-prokre | mg/mmol | mg/mmol | 2295 | 652 | 56% | name+unit+values | 0 | [9, 12, 15, 18, 25, 36, 64, 185, 758] |  | N[686];A[433];H[923] |  | U -Proteiinin ja kreatiniinin suhde |  | Urine |  | Protein/Creatinine [Ratio] in Urine |
-| 4823 | u-prokre |  |  | 703 | 254 | 17% | name | 100 |  |  | N[117];A[56] | BELOW 33% | U -Proteiinin ja kreatiniinin suhde |  | Urine |  | Protein/Creatinine [Ratio] in Urine |
+| 4780 | -tpmt |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | Thiopurine methyltransferase in Blood |
+| 4781 | as-pmn | % | % | 152 | 97 | 81% | name+unit+values | 0 | [4, 7, 10, 14, 17, 23, 27, 41, 57] |  |  |  |  |  | Ascitic fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal fluid |
+| 4782 | b-mxd | % | % | 479 | 189 | 12% | name+unit+values | 0 | [0.077, 0.091, 0.098, 0.106, 0.118, 0.133, 6, 9, 11] |  | N[411] |  |  |  | Blood |  | Mid-range cells/100 leukocytes in Blood |
+| 4783 | b-mxd | e9/l | e9/l | 3612 | 938 | 88% | name+unit+values | 0 | [0.5, 0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.2] |  |  |  |  |  | Blood |  | Mid-range cells [#/volume] in Blood |
+| 4784 | b-mxdp | % | % | 183 | 161 | 100% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 12, 14] |  | H[45] |  |  |  | Blood |  | Mid-range cells/100 leukocytes in Blood |
+| 4785 | bm-mm-ift |  |  | 703 | 572 | 100% | name | 100 |  |  | N[247] |  |  |  | Bone marrow |  | Immunophenotyping panel - Bone marrow |
+| 4786 | bmind | kg/m2 | kg/m2 | 2203 | 2104 | 100% | name+unit+values | 0 | [22.3, 23.9, 25.3, 26.7, 28.1, 29.6, 31.3, 33.6, 37.4] | AF[19,25] AM[19,25] | L[13];H[1600] |  |  |  |  |  | Body mass index (BMI) [Ratio] |
+| 4787 | f-mm-o |  |  | 138 | 91 | 100% | name | 100 |  |  | N[54] |  |  |  | Feces | Qualitative test (also semi-quantitative) | Ova and parasites [Presence] in Stool |
+| 4788 | fp-aminohh |  |  | 127 | 26 | 100% | name | 100 |  |  | N[82] |  |  |  | Fasting plasma |  | Amino acids panel - Plasma --fasting |
+| 4789 | immi |  |  | 183 | 156 | 100% | name | 100 |  |  |  |  |  |  |  |  | Immunohistochemistry study |
+| 4790 | immii |  |  | 118 | 101 | 100% | name | 100 |  |  |  |  |  |  |  |  | Immunohistochemistry study |
+| 4791 | immuno |  |  | 385 | 274 | 100% | name | 100 |  |  |  |  |  |  |  |  | Immunohistochemistry study |
+| 4792 | l-mid | % | % | 1929 | 1326 | 100% | name+unit+values | 0 | [4, 5, 5, 6, 6, 7, 8, 9, 11] |  | L[20];H[17] |  |  |  | Leukocyte |  | Mid-range cells/100 leukocytes in Blood |
+| 4793 | l-mxd | % | % | 901 | 522 | 59% | name+unit+values | 0 | [5.8, 7, 8, 9, 9.9, 10.7, 11.9, 13.2, 15.2] | AF[1,18] AM[1,18] MF[0,9] MM[0,9] | N[124];H[35] |  |  |  | Leukocyte |  | Mid-range cells/100 leukocytes in Blood |
+| 4794 | l-mxd | e9/l | e9/l | 634 | 292 | 41% | name+unit+values | 0 | [0.4, 0.5, 0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1.1] |  |  |  |  |  | Leukocyte |  | Mid-range cells [#/volume] in Blood |
+| 4795 | mes |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  | Mesothelin |
+| 4796 | mmse |  |  | 524 | 255 | 100% | name | 94.66 |  |  |  |  |  |  |  |  | Total score [MMSE] |
+| 4797 | mns | % | % | 204 | 151 | 100% | name+unit+values | 0 | [28, 33, 39, 44, 49, 54, 58, 67, 74] |  |  |  |  |  |  |  | Mononuclear cells/100 leukocytes |
+| 4798 | mpd |  |  | 386 | 78 | 100% | name | 100 |  |  |  | NEG 89% |  |  |  |  | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
+| 4799 | mtd |  |  | 218 | 70 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  | Mycobacterium tuberculosis rRNA [Presence] in Specimen by NAA with probe detection |
+| 4800 | mxd | % | % | 14327 | 2926 | 100% | name+unit+values | 0 | [6.7, 8.1, 9.3, 10.2, 11.1, 12, 13.1, 14.5, 16.7] | AF[1,18] AM[1,18] | N[10056];A[1150] |  |  |  |  |  | Mid-range cells/100 leukocytes in Blood |
+| 4801 | p-aminoh |  |  | 534 | 197 | 97% | name | 100 |  |  | N[70] |  | P -Aminohapot |  | Plasma |  | Amino acids panel - Plasma |
+| 4802 | pf-pmn | % | % | 562 | 398 | 92% | name+unit+values | 0 | [2, 3, 5, 8, 11, 16, 25, 39, 64] |  |  |  |  |  | Pleural fluid |  | Polymorphonuclear cells/100 leukocytes in Pleural fluid |
+| 4803 | pt-bmi | kg/m2 | kg/m2 | 325 | 317 | 100% | name+unit+values | 0 | [22.1, 23.5, 25.5, 26.7, 28.2, 29.7, 31.3, 33.4, 35.9] |  | H[237] |  |  |  | Patient |  | Body mass index (BMI) [Ratio] |
+| 4804 | pt-imutieg |  |  | 198 | 133 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | NM Lymphatic system |
+| 4805 | pt-miesl |  |  | 890 | 682 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4806 | pt-miesp |  |  | 260 | 225 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4807 | pt-miestp |  |  | 153 | 135 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4808 | s-gbmif |  |  | 286 | 247 | 95% | name | 100 |  | AM[,10] | N[31] | BELOW 98% |  |  | Serum |  | Glomerular basement membrane Ab [Titer] in Serum by Immunofluorescence |
+| 4809 | s-pmdm-t |  |  | 313 | 297 | 100% | name | 100 |  |  |  | NEG 5% |  |  | Serum |  | Polymyositis and dermatomyositis Ab panel - Serum |
+| 4810 | s-timospe | u/ml | u/ml | 739 | 706 | 73% | name+unit+values | 6.36 | [0.02, 0.1, 0.27, 0.6, 1.32, 2.72, 5.11, 9.11, 21.8] |  | A[349] |  |  |  | Serum |  | Phleum pratense IgE Ab [Units/volume] in Serum |
+| 4811 | s-timospe |  |  | 273 | 250 | 27% | name+values | 73.99 | [0.12, 0.25, 0.4, 0.89, 1.97, 3.68, 5.18, 8.76, 18.5] |  | A[17] | BELOW 67% |  |  | Serum |  | Phleum pratense IgE Ab [Units/volume] in Serum |
+| 4812 | sy-pmn | % | % | 1206 | 793 | 78% | name+unit+values | 0 | [8, 19, 33, 49, 62, 73, 81, 88, 92] |  |  |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
+| 4813 | sy-pmn |  |  | 334 | 302 | 22% | name+values | 75.45 | [5, 19, 36, 50, 61, 79, 82, 86, 93] |  |  |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
+| 4814 | timotei | u/ml | u/ml | 221 | 213 | 28% | name+unit+values | 0 | [0.46, 0.78, 1.2, 2.2, 3.3, 4.7, 7.5, 12, 30] |  | A[212] |  |  |  |  |  | Phleum pratense IgE Ab [Units/volume] in Serum |
+| 4815 | timotei |  |  | 541 | 521 | 67% | name+values | 61.74 | [0.46, 0.72, 1.1, 1.8, 3.2, 5.3, 8, 15, 30] | AF[,0.35] AM[,0.35] | N[12];A[204] | ABOVE 2%, BELOW 60% |  |  |  |  | Phleum pratense IgE Ab [Units/volume] in Serum |
+| 4816 | toimitusdg |  |  | 194 | 185 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4817 | ts-mgmtmet |  |  | 297 | 281 | 95% | name | 100 |  |  | N[84] |  |  |  | Tissue |  | MGMT gene promoter methylation [Presence] in Tissue |
+| 4818 | u-aminoh |  |  | 109 | 87 | 100% | name | 100 |  |  | N[14] |  | U -Aminohapot |  | Urine |  | Amino acids panel - Urine |
+| 4819 | u-huum-10,ominaispaino |  |  | 392 | 13 | 100% | name | 21.68 |  |  |  | BELOW 11% |  |  | Urine |  | Specific gravity of Urine |
+| 4820 | u-huum-7,ominaispaino |  |  | 325 | 6 | 100% | name | 20.92 |  |  |  |  |  |  | Urine |  | Specific gravity of Urine |
+| 4821 | u-mtd |  |  | 144 | 11 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Urine |  | Mycobacterium tuberculosis rRNA [Presence] in Urine by NAA with probe detection |
+| 4822 | u-omin.p- |  |  | 421 | 273 | 100% | name+values | 14.25 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 2%, BELOW 1% |  |  | Urine |  | Specific gravity of Urine |
+| 4823 | u-omin.p-pika |  |  | 247 | 185 | 100% | name+values | 11.74 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  | Urine |  | Specific gravity of Urine by Test strip |
+| 4824 | u-ominaisp |  |  | 325 | 234 | 100% | name+values | 8.31 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  | Urine |  | Specific gravity of Urine |
+| 4825 | u-ominaispaino |  |  | 50834 | 22254 | 100% | name+values | 82.85 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  | N[10388] | ABOVE 2%, BELOW <1% |  |  | Urine |  | Specific gravity of Urine |
+| 4826 | u-ominaispainovv65 |  |  | 122 | 118 | 100% | name+values | 15.57 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 12% |  |  | Urine |  | Specific gravity of Urine |
+| 4827 | u-ominp-h |  |  | 13503 | 5153 | 100% | name+values | 3.5 | [1.005, 1.007, 1.01, 1.012, 1.015, 1.017, 1.02, 1.022, 1.026] |  | N[3961] | ABOVE <1%, BELOW <1% |  |  | Urine |  | Specific gravity of Urine |
 

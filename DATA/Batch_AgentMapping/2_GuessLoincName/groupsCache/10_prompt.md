@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,32 +158,62 @@ Here is group 10 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 345 | 8119 |  |  | 769 | 732 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 346 | 8316 |  |  | 1235 | 858 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 347 | 8633 |  |  | 1745 | 1195 | 100% | name | 100 |  |  | A[66] | NEG 78% |  |  |  |  |
-| 348 | 8634 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 349 | 8635 |  |  | 1744 | 1195 | 100% | name | 100 |  |  | A[53] | POS 3%, NEG 94% |  |  |  |  |
-| 350 | 8636 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 351 | 8637 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 352 | 8638 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 353 | 8639 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 354 | 8640 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 355 | 8641 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 356 | 8653 |  |  | 948 | 610 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 357 | 8656 |  |  | 1790 | 1203 | 100% | name | 100 |  |  | A[59] | POS 4%, NEG 95% |  |  |  |  |
-| 358 | 8657 |  |  | 1762 | 1186 | 100% | name | 100 |  |  | A[9] | POS <1%, NEG 98% |  |  |  |  |
-| 359 | 8658 |  |  | 1762 | 1186 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 360 | 8659 |  |  | 1762 | 1186 | 100% | name | 100 |  |  | A[12] | POS <1%, NEG 98% |  |  |  |  |
-| 361 | 8679 |  |  | 535 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 362 | 8680 |  |  | 534 | 483 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 363 | 8681 |  |  | 534 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 364 | 8682 |  |  | 534 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 365 | 8818 |  |  | 1203 | 843 | 100% | name | 100 |  |  | A[203] | NEG <1% |  |  |  |  |
-| 366 | 8819 |  |  | 1711 | 1204 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 99% |  |  |  |  |
-| 367 | 8821 |  |  | 1217 | 846 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 368 | 8822 |  |  | 1217 | 846 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 369 | 8824 |  |  | 1711 | 1204 | 100% | name | 100 |  |  | A[151] | POS 9%, NEG 91% |  |  |  |  |
-| 370 | 8826 |  |  | 1791 | 1203 | 100% | name | 100 |  |  | A[93] | POS 5%, NEG 1% |  |  |  |  |
-| 371 | 8828 |  |  | 1198 | 831 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 372 | 8836 |  |  | 6806 | 4187 | 100% | name | 100 |  |  | A[1132] | POS <1%, NEG 2% |  |  |  |  |
+| 440 | -kefaleksiimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 441 | -kefuroksiimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 442 | b-hemocue | g/l | g/l | 414 | 283 | 85% | name+unit+values | 0 | [100, 110, 116, 120, 127, 131, 136, 141, 150] |  |  |  |  |  | Blood |  |
+| 443 | b-kem1-vt |  |  | 135 | 97 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 444 | b-keto/pik |  | mmol/l | 442 | 313 | 72% | name+unit+values | 0.45 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] |  |  |  |  |  | Blood |  |
+| 445 | b-keto/pik | mmol/l | mmol/l | 173 | 133 | 28% | name+unit+values | 0 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.6] |  |  |  |  |  | Blood |  |
+| 446 | cu-kesto | min | min | 2609 | 1064 | 72% | name+unit+values | 0 | [417, 447, 473, 491, 510, 532, 548, 575, 619] |  | N[14] |  |  |  | Collected urine |  |
+| 447 | cu-kesto |  |  | 1037 | 716 | 28% | name+values | 24.3 | [399, 435, 460, 479, 498, 517, 540, 567, 614] |  |  |  |  |  | Collected urine |  |
+| 448 | f-heli-ag |  |  | 165 | 139 | 100% | name | 100 |  |  |  | NEG 91% |  |  | Feces | Antigen |
+| 449 | kef |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 450 | kefaleks |  |  | 601 | 291 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 451 | kefuksoks |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 452 | kefuroks |  |  | 108 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 453 | kemiachem8 |  |  | 899 | 725 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 454 | p-k. | mmol/l | mmol/l | 1513 | 743 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.3,4.9] | A[87] |  |  |  | Plasma |  |
+| 455 | p-k: | mmol/l | mmol/l | 625 | 280 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.1, 4.3, 4.5, 4.6, 4.9] |  | A[85] |  |  |  | Plasma |  |
+| 456 | p-keto-o |  |  | 569 | 466 | 100% | name | 100 |  |  | N[164];A[21] | POS 37%, NEG 61% |  | Asetoniaineet (kval) | Plasma | Qualitative test (also semi-quantitative) |
+| 457 | p-kp | mmol/l | mmol/l | 346 | 110 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.6] | AF[3.5,4.8] AM[3.5,4.8] | N[299];L[37];H[10] |  |  |  | Plasma |  |
+| 458 | pt-keli-la |  |  | 312 | 299 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 459 | pt-keli-su |  |  | 1886 | 1771 | 100% | name | 100 |  |  |  | BELOW 4% |  |  | Patient |  |
+| 460 | pt-keli-xl |  |  | 692 | 685 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 461 | pt-kelia-m |  |  | 229 | 225 | 100% | name | 100 |  |  |  |  |  |  | Patient | Supine (lying down) |
+| 462 | pt-kelilaa |  |  | 133 | 133 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 463 | pt-keliseu |  |  | 1388 | 1350 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 464 | s-keli-s |  |  | 506 | 502 | 100% | name | 100 |  |  |  |  |  |  | Serum | Stimulation, stimulated |
+| 465 | s-keli-t |  |  | 433 | 360 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 466 | s-keli-tl |  |  | 134 | 134 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 467 | s-kelia-l |  |  | 546 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 468 | s-kelia-m |  |  | 1699 | 1667 | 100% | name | 100 |  |  |  |  |  |  | Serum | Supine (lying down) |
+| 469 | s-kelia-se |  |  | 464 | 461 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 470 | s-keliab |  |  | 9351 | 6608 | 100% | name | 100 |  |  | N[418] |  |  |  | Serum |  |
+| 471 | s-keliat1 |  |  | 535 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 472 | s-kelila |  |  | 1465 | 1334 | 100% | name | 100 |  |  | N[89] |  |  |  | Serum |  |
+| 473 | s-keliseu |  |  | 30985 | 26396 | 100% | name | 100 |  |  | N[9044] |  |  |  | Serum |  |
+| 474 | s-keliseul |  |  | 10249 | 8340 | 100% | name | 100 |  |  | N[770] |  |  |  | Serum |  |
+| 475 | s-kelisu |  |  | 3374 | 2870 | 100% | name | 100 |  |  | N[729] |  |  |  | Serum |  |
+| 476 | s-kem |  |  | 1500 | 467 | 100% | name | 100 |  |  | N[347] |  |  |  | Serum |  |
+| 477 | s-kem10.1 |  |  | 113 | 26 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 478 | s-keto,tk |  |  | 129 | 108 | 100% | name+values | 2.33 | [0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] |  |  |  |  |  | Serum |  |
+| 479 | u-kemvt,blo |  |  | 222 | 138 | 100% | name | 68.02 |  |  |  | POS 47%, NEG 24% |  |  | Urine |  |
+| 480 | u-kemvt,glu |  |  | 219 | 136 | 100% | name | 92.69 |  |  |  | POS 8%, NEG 51% |  |  | Urine |  |
+| 481 | u-kemvt,ket |  |  | 225 | 139 | 100% | name | 95.56 |  |  |  | POS 7%, NEG 51% |  |  | Urine |  |
+| 482 | u-kemvt,leu |  |  | 220 | 138 | 100% | name | 74.55 |  |  |  | POS 39%, NEG 34% |  |  | Urine |  |
+| 483 | u-kemvt,nit |  |  | 223 | 138 | 100% | name | 100 |  |  |  | POS 17%, NEG 47% |  |  | Urine |  |
+| 484 | u-kemvt,pro |  |  | 225 | 139 | 100% | name | 83.11 |  |  |  | POS 24%, NEG 42% |  |  | Urine |  |
+| 485 | u-kemvt,sg |  |  | 225 | 139 | 100% | name+values | 16 | [1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  |
+| 486 | u-ket |  |  | 821 | 466 | 100% | name | 94.4 |  |  |  | POS 8%, NEG 90% |  |  | Urine |  |
+| 487 | u-ket-o |  |  | 212 | 149 | 100% | name+values | 65.09 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[16] | POS 9%, NEG 56% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 488 | u-keto |  |  | 3886 | 2166 | 100% | name | 98.58 |  |  | N[120] | POS 9%, NEG 63% |  |  | Urine |  |
+| 489 | u-keto,tk |  |  | 165 | 151 | 100% | name+values | 41.21 | [0, 0, 0, 0, 0, 0, 0, 0, 0.1] | AF[,0] AM[,0] |  | NEG 31% |  |  | Urine |  |
+| 490 | u-keto-0 |  |  | 2647 | 875 | 100% | name | 97.73 |  |  | N[1478];A[115] | POS 7%, NEG 44% |  |  | Urine |  |
+| 491 | u-keto-de |  |  | 153 | 150 | 100% | name+values | 0 | [1174, 1244, 1318, 1347, 1383, 1420, 1478, 1521, 1673] |  |  |  |  |  | Urine |  |
+| 492 | u-keto-hy |  |  | 2642 | 1400 | 100% | name | 100 |  |  | A[298] | NEG 89% |  |  | Urine |  |
+| 493 | u-keto-o. |  |  | 25732 | 11462 | 100% | name | 99.96 |  |  | N[6956] | POS 2%, NEG 97% |  |  | Urine |  |
+| 494 | u-keto-ov |  |  | 813 | 547 | 100% | name | 99.02 |  |  |  | POS 12%, NEG 88% |  |  | Urine |  |
+| 495 | u-keto-pi |  |  | 421 | 273 | 100% | name | 86.94 |  |  |  | POS 15%, NEG 83% |  |  | Urine |  |
+| 496 | u-keto-pika |  |  | 247 | 185 | 100% | name | 86.23 |  |  |  | POS 17%, NEG 80% |  |  | Urine |  |
+| 497 | u-ketostix |  |  | 1046 | 767 | 100% | name | 94.84 |  |  |  | POS 8%, NEG 72% |  |  | Urine |  |
 

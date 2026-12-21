@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,178 +142,173 @@ Here is group 83.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3027946 | Carbon dioxide [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 1.000 | 30,284,470 |
-| 3013290 | Carbon dioxide [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 1.000 | 14,704,950 |
-| 3023024 | Carbon dioxide [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 1.000 | 1,363,370 |
-| 3021447 | Carbon dioxide [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 1,584,440 |
-| 1616989 | Carbon dioxide [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 0 |
-| 1616654 | Oxygen [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 0 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 3,880,820 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 1.000 | 30,240,600 |
-| 3027315 | Oxygen [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 1.000 | 2,596,140 |
-| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 1.000 | 682,270 |
-| 3004097 | Oxygen content in Capillary blood | LOINC | TRUE | mol/L | 1.000 | 29,550 |
-| 3021901 | Oxygen saturation in Capillary blood | LOINC | TRUE |  | 1.000 | 682,180 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 1.000 | 682,320 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 1.000 | 1,537,530 |
-| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.922 | 0 |
-| 3021513 | Carbon dioxide [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.921 | 278,560 |
-| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.920 | 1,178,870 |
-| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.918 | 0 |
-| 40762366 | Oxygen capacity [Volume Fraction] in Arterial blood | LOINC | TRUE | % | 0.904 | 98,620 |
-| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.903 | 1,080,290 |
-| 4160052 | Capillary oxygen content | SNOMED | TRUE |  | 0.901 | 0 |
-| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.899 | 24,690 |
-| 3038071 | Oxygen [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.898 | 416,130 |
-| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.897 | 232,970 |
-| 3027480 | Carbon dioxide [Partial pressure] in Body fluid | LOINC | TRUE | mm[Hg] | 0.895 | 1,440 |
-| 3007696 | Carbon dioxide [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.893 | 149,390 |
-| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.890 | 0 |
-| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.888 | 0 |
-| 1617445 | Oxygen content in Central venous blood | LOINC | TRUE | mol/L | 0.887 | 0 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.886 | 0 |
-| 3003932 | Carbon dioxide [Partial pressure] in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.884 | 103,860 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.883 | 409,190 |
-| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.879 | 0 |
-| 40483539 | Capillary oxygen saturation | SNOMED | TRUE |  | 0.879 | 0 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.877 | 2,069,150 |
-| 40767503 | Oxygen content in Capillary blood by calculation | LOINC | TRUE | % | 0.877 | 0 |
-| 3026677 | Oxygen [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.877 | 117,690 |
-| 3010251 | Oxygen [Partial pressure] in Body fluid | LOINC | TRUE | mm[Hg] | 0.874 | 0 |
-| 3029797 | Carbon dioxide [Partial pressure] in Capillary blood by Transcutaneous CO2 monitor | LOINC | TRUE |  | 0.874 | 0 |
-| 3002142 | Oxygen [Partial pressure] in Gas | LOINC | TRUE | mm[Hg] | 0.874 | 0 |
-| 3001938 | Carbon dioxide [Partial pressure] (8 hour minimum) in Capillary blood | LOINC | TRUE |  | 0.874 | 0 |
-| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.873 | 0 |
-| 1616289 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.872 | 0 |
-| 3025516 | Carbon dioxide [Partial pressure] in Capillary blood --pre XXX treatment | LOINC | TRUE |  | 0.871 | 0 |
-| 3013932 | Carbon dioxide [Partial pressure] in Blood Postductal | LOINC | TRUE |  | 0.870 | 0 |
-| 21490848 | Carbon dioxide [Partial pressure] in Pulmonary artery | LOINC | TRUE |  | 0.869 | 0 |
-| 3036839 | Oxygen [Partial pressure] in Capillary blood --pre treatment | LOINC | TRUE |  | 0.867 | 0 |
-| 3003892 | Carbon dioxide [Partial pressure] in Capillary blood --pre bronchodilation | LOINC | TRUE |  | 0.865 | 0 |
-| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.861 | 32,190 |
-| 3044904 | Oxygen content in Blood | LOINC | TRUE | mol/L | 0.861 | 655,970 |
-| 3034758 | Carbon dioxide [Partial pressure] in Blood Preductal | LOINC | TRUE |  | 0.859 | 0 |
-| 3011972 | Carbon dioxide [Partial pressure] in Cord blood | LOINC | TRUE | mm[Hg] | 0.855 | 86,160 |
-| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.851 | 0 |
-| 3035968 | Oxygen [Partial pressure] in Capillary blood --post treatment | LOINC | TRUE |  | 0.850 | 0 |
-| 3021706 | Oxygen [Partial pressure] in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.850 | 151,370 |
-| 42869606 | Oxygen saturation [Pure mass fraction] in Capillary blood | LOINC | TRUE | % | 0.847 | 1,070 |
-| 3030327 | pH of Capillary blood from Fetus | LOINC | TRUE | [pH] | 0.845 | 0 |
-| 1616373 | Oxygen saturation in Central venous blood | LOINC | TRUE | % | 0.844 | 0 |
-| 3017553 | Oxygen [Partial pressure] (8 hour minimum) in Capillary blood | LOINC | TRUE |  | 0.844 | 0 |
-| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.843 | 417,580 |
-| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.841 | 114,270 |
-| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.840 | 275,340 |
-| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.840 | 114,250 |
-| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.839 | 404,140 |
-| 3045156 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.838 | 3,062,850 |
-| 4048220 | Blood oxygen pressure | SNOMED | TRUE |  | 0.837 | 0 |
-| 37175121 | PO2 (partial pressure of oxygen) in arterial blood | SNOMED | TRUE |  | 0.835 | 0 |
-| 3028646 | Oxygen [Partial pressure] in Cord blood | LOINC | TRUE | mm[Hg] | 0.834 | 111,720 |
-| 3021002 | Oxygen [Partial pressure] in Inhaled gas | LOINC | TRUE | mm[Hg] | 0.834 | 0 |
-| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
-| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.830 | 0 |
-| 3016798 | Oxygen [Partial pressure] saturation adjusted to 0.5 in Venous blood | LOINC | TRUE | mm[Hg] | 0.829 | 187,720 |
-| 3010329 | Base excess standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.827 | 0 |
-| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.824 | 207,270 |
-| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 0.824 | 3,100,570 |
-| 1617274 | Carbon dioxide, total [Moles/volume] in Central venous blood | LOINC | TRUE | mmol/L | 0.820 | 0 |
-| 3013502 | Oxygen saturation in Blood | LOINC | TRUE |  | 0.819 | 2,836,020,740 |
-| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.818 | 55,160 |
-| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.817 | 7,160 |
-| 1617238 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.814 | 0 |
-| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.811 | 0 |
-| 40763791 | Oxygen content in Venous blood by calculation | LOINC | TRUE | % | 0.807 | 7,280 |
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.806 | 3,403,090 |
-| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.805 | 554,540 |
-| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.805 | 3,170,000 |
-| 3040135 | pH of Capillary blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.804 | 0 |
-| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.802 | 232,970 |
-| 4095045 | Capillary oxygen saturation measurement | SNOMED | TRUE |  | 0.801 | 7,127,730 |
-| 3019230 | Fractional oxyhemoglobin in Venous blood | LOINC | TRUE | % | 0.798 | 855,820 |
-| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.796 | 544,310 |
-| 42869601 | Oxygen saturation [Pure mass fraction] in Mixed venous blood | LOINC | TRUE | % | 0.796 | 0 |
-| 3039986 | Oxygen saturation Calculated from oxygen partial pressure in Capillary blood | LOINC | TRUE | % | 0.793 | 544,030 |
-| 3022806 | Fractional oxyhemoglobin in Capillary blood | LOINC | TRUE | % | 0.791 | 50,250 |
-| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.791 | 28,990,570 |
-| 40762365 | Oxygen content in Arterial blood by calculation | LOINC | TRUE | % | 0.789 | 3,191,940 |
-| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.787 | 0 |
-| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.786 | 0 |
-| 42869587 | Hematocrit [Pure volume fraction] of Arterial blood by calculation | LOINC | TRUE |  | 0.784 | 0 |
-| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.784 | 0 |
-| 3014007 | Fractional oxyhemoglobin in Arterial blood | LOINC | TRUE | % | 0.783 | 6,721,360 |
-| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.782 | 0 |
-| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.779 | 0 |
-| 40762495 | Oxygen capacity [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.777 | 28,970 |
-| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.776 | 2,080,280 |
-| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.769 | 0 |
-| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.763 | 37,530 |
-| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.762 | 0 |
-| 606776 | Finding of venous blood pH | SNOMED | TRUE |  | 0.756 | 0 |
-| 3006598 | pH of Arterial cord blood | LOINC | TRUE | [pH] | 0.755 | 1,096,240 |
-| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.752 | 1,655,540 |
-| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.748 | 1,095,870 |
-| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.747 | 2,300,850 |
-| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.747 | 0 |
-| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.743 | 404,160 |
-| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.731 | 5,934,010 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 1.000 | 6,953,000 |
+| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 1.000 | 394,980,000 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 1.000 | 220,360 |
+| 3024731 | MCV [Entitic mean volume] in Red Blood Cells | LOINC | TRUE | fL | 1.000 | 360,858,490 |
+| 3020630 | Protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 233,663,530 |
+| 3964626 | Phosphatidylethanol panel - Blood | LOINC | TRUE |  | 0.967 | 0 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
+| 3003338 | MCHC [Entitic Mass/volume] in Red Blood Cells | LOINC | TRUE | g/L | 0.936 | 412,003,450 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.931 | 2,422,920 |
+| 46234771 | C reactive protein [Moles/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | nmol/L | 0.921 | 1,340 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.915 | 9,094,230 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.892 | 3,170,000 |
+| 3023599 | MCV [Entitic mean volume] in Red Blood Cells by Automated count | LOINC | TRUE | fL | 0.889 | 221,833,740 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3035941 | MCH [Entitic mass] | LOINC | TRUE | pg | 0.886 | 347,881,280 |
+| 1469680 | Protein [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.885 | 0 |
+| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 3040026 | Transferrin.carbohydrate deficient panel - Serum or Plasma | LOINC | TRUE |  | 0.879 | 0 |
+| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.872 | 544,310 |
+| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
+| 40762530 | MCHC [Entitic Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.870 | 0 |
+| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.869 | 232,970 |
+| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.867 | 64,470 |
+| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.867 | 0 |
+| 3033229 | Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.865 | 14,980 |
+| 3018676 | Antithrombin [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[iU]/L | 0.865 | 34,400 |
+| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.864 | 0 |
+| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.862 | 487,640 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.854 | 72,776,170 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.854 | 1,518,890 |
+| 3008009 | Antithrombin Ag [Units/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.846 | 25,090 |
+| 3027984 | Protein [Mass/volume] in Specimen | LOINC | TRUE | g/L | 0.845 | 26,960 |
+| 46235199 | Phosphatidylethanol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.844 | 1,050 |
+| 37208676 | Protein mass concentration in serum | SNOMED | TRUE |  | 0.842 | 0 |
+| 3034254 | C reactive protein [Quintile] in Serum or Plasma by High sensitivity method | LOINC | TRUE |  | 0.840 | 5,440 |
+| 3033658 | Prothrombin time (PT) actual/Normal | LOINC | TRUE | % | 0.837 | 8,572,880 |
+| 3041381 | Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.837 | 0 |
+| 40762274 | C reactive protein [Mass/volume] in Cerebral spinal fluid by High sensitivity method | LOINC | TRUE | mg/L | 0.837 | 0 |
+| 1175924 | Transferrin.carbohydrate deficient and Apolipoprotein C-III panel - Serum or Plasma | LOINC | TRUE |  | 0.835 | 0 |
+| 3005029 | Protein [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.834 | 485,620 |
+| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.832 | 246,772,240 |
+| 3051341 | MCH [Entitic mass] in Cord blood | LOINC | TRUE | pg | 0.831 | 11,720 |
+| 40766285 | Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma by Immunoblot | LOINC | TRUE |  | 0.830 | 8,410 |
+| 3009744 | MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count | LOINC | TRUE | g/L | 0.829 | 210,549,670 |
+| 37208675 | Protein mass concentration in plasma | SNOMED | TRUE |  | 0.825 | 0 |
+| 3051314 | MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood | LOINC | TRUE | g/L | 0.825 | 1,350 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.822 | 192,170 |
+| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
+| 3004923 | Protein C [Mass/volume] in Plasma | LOINC | TRUE |  | 0.821 | 58,160 |
+| 648514 | Signal Recognition Particle (SRP) Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.817 | 0 |
+| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 3012030 | MCH [Entitic mass] by Automated count | LOINC | TRUE | pg | 0.814 | 223,843,360 |
+| 1091125 | Protein.monoclonal [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.811 | 0 |
+| 42529067 | Signal Recognition Particle (SRP) IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.810 | 0 |
+| 40762531 | MCH [Entitic substance] | LOINC | TRUE | fmol | 0.810 | 71,840 |
+| 1616762 | Signal Recognition Particle (SRP) IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.809 | 0 |
+| 1092447 | Signal Recognition Particle (SRP) Ab [Units/volume] in Serum Qualitative | LOINC | TRUE |  | 0.806 | 0 |
+| 3037121 | Protein [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.803 | 18,259,490 |
+| 3016005 | Antithrombin Ag [Mass/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | mg/L | 0.800 | 15,100 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.798 | 7,019,740 |
+| 4004235 | Carbohydrate deficient transferrin measurement | SNOMED | TRUE |  | 0.797 | 16,300 |
+| 3014914 | Antithrombin [Moles/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE |  | 0.794 | 5,490 |
+| 3023542 | Prothrombin index in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.790 | 2,580 |
+| 3051950 | MCV [Entitic mean volume] in Cord blood | LOINC | TRUE | fL | 0.790 | 5,060 |
+| 3040824 | Signal Recognition Particle (SRP) Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.790 | 0 |
+| 3049858 | Reticulocyte mean volume [Entitic volume] in Reticulocytes | LOINC | TRUE | fL | 0.788 | 17,080 |
+| 3039385 | Mean sphered cell volume [Entitic volume] in Red Blood Cells | LOINC | TRUE | fL | 0.788 | 0 |
+| 1091858 | Prothrombin time (PT) factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.787 | 0 |
+| 44805829 | Signal recognition particle IgG antibody measurement | SNOMED | TRUE |  | 0.786 | 0 |
+| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.785 | 0 |
+| 3040469 | Prothrombin Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.784 | 0 |
+| 46285118 | Prothrombin time ratio | SNOMED | TRUE |  | 0.784 | 818,670 |
+| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.783 | 359,320 |
+| 3050937 | sp100 Ab [Presence] in Serum | LOINC | TRUE |  | 0.781 | 0 |
+| 37169101 | Erythrocytes MCV (mean corpuscular volume) in blood | SNOMED | TRUE |  | 0.779 | 0 |
+| 40765004 | MCH [Entitic mass] in Fetus by Automated count | LOINC | TRUE | pg | 0.776 | 0 |
+| 3015449 | Antithrombin Ag [Moles/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE |  | 0.775 | 0 |
+| 646647 | Antithrombin Ag [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.775 | 0 |
+| 3002681 | Prothrombin Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.774 | 0 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.772 | 3,020 |
+| 44816559 | Phosphatidylethanol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.771 | 15,780 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 0 |
+| 37393851 | MCV - Mean corpuscular volume | SNOMED | TRUE |  | 0.768 | 10,899,750 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
+| 3052708 | Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.768 | 5,860 |
+| 40765003 | MCV [Entitic mean volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | fL | 0.766 | 4,570 |
+| 3041133 | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.766 | 0 |
+| 3003031 | Transferrin.carbohydrate deficient.disialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.765 | 10,830 |
+| 37393850 | MCHC - Mean corpuscular haemoglobin concentration | SNOMED | TRUE |  | 0.763 | 0 |
+| 37020917 | Transferrin.carbohydrate deficient.disialo/Transferrin.total standardized per IFCC-RMP for CDT in Serum or Plasma | LOINC | TRUE | % | 0.760 | 0 |
+| 40765007 | MCHC [Entitic Mass/volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | g/L | 0.760 | 0 |
+| 3034154 | Transferrin.carbohydrate deficient.trisialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.759 | 0 |
+| 3038215 | Transferrin.carbohydrate deficient.tetrasialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.757 | 0 |
+| 3022519 | Antithrombin [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.756 | 5,430 |
+| 4268295 | Plasma antithrombin III activity | SNOMED | TRUE |  | 0.750 | 1,162,770 |
+| 3009608 | Thromboglobulin [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.749 | 0 |
+| 37170975 | Carbohydrate deficient transferrin arbitrary concentration in plasma | SNOMED | TRUE |  | 0.743 | 0 |
+| 3005268 | Transferrin.carbohydrate deficient [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.742 | 17,440 |
+| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.740 | 0 |
+| 4021133 | Phosphoethanolamine measurement | SNOMED | TRUE |  | 0.726 | 0 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
+| 3046629 | Coagulation factor II inhibitor [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.716 | 1,050 |
+| 4260903 | Plasma phosphoethanolamine measurement | SNOMED | TRUE |  | 0.715 | 0 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.713 | 30,113,660 |
+| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.710 | 795,060 |
+| 3041830 | Prothrombin time (PT) PIVKA sensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.699 | 0 |
+| 3042392 | Prothrombin time (PT) PIVKA insensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.698 | 0 |
+| 645943 | Phosphatidylethanolamine Ab [Measurement] in Serum | LOINC | FALSE |  | 0.691 | 0 |
+| 3017142 | Phosphoethanolamine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.690 | 0 |
+| 4039199 | Measurement of phosphatidylethanolamine antibody | SNOMED | TRUE |  | 0.689 | 0 |
+| 21493275 | Clotting time of Capillary blood by Sukharev method | LOINC | TRUE | min | 0.683 | 0 |
+| 1001913 | Ethyl sulfate and Ethyl glucuronide panel - Urine | LOINC | TRUE |  | 0.681 | 0 |
+| 3017324 | Toxicology panel - Blood | LOINC | TRUE |  | 0.677 | 4,180 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3815 | ab-happiosapaine | kpa | kpa | 503 | 360 | 99% | name+unit+values | 0 | [6.5, 7.3, 8, 8.6, 9.2, 10.2, 11.1, 12.8, 18.1] | AF[10,13] AM[10,13] | N[27];A[336];L[19];H[6] |  |  |  | Arterial blood |  | Oxygen [Partial pressure] in Arterial blood |
-| 3816 | ab-happoemästase,laajapaketti |  |  | 663 | 403 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolytes panel - Arterial blood |
-| 3817 | ab-het-ion |  |  | 4940 | 2728 | 100% | name | 100 |  |  | N[1064];A[8] |  |  | Happoemästase ja elektrolyytit | Arterial blood | Ionized | Blood gas and electrolytes panel - Arterial blood |
-| 3818 | ab-hiilidioksidiosapaine | kpa | kpa | 503 | 360 | 99% | name+unit+values | 0 | [4.2, 4.6, 4.9, 5.1, 5.3, 5.6, 5.8, 6.3, 7] | AF[4.5,6] AM[4.5,6] | N[81];A[193];L[15];H[8] |  |  |  | Arterial blood |  | Carbon dioxide [Partial pressure] in Arterial blood |
-| 3819 | ab-o2-sis | % | % | 5629 | 2464 | 84% | name+unit+values | 0 | [11.6, 12.6, 13.5, 14.4, 15.4, 16.3, 17.3, 18.5, 19.9] | AF[18,23] AM[18,23] | N[185];A[2560];L[419] |  | aB-Happisisältö |  | Arterial blood | Content | Oxygen content [Volume Fraction] in Arterial blood |
-| 3820 | ab-o2-sis |  |  | 697 | 584 | 10% | name | 100 |  | AF[18,23] AM[18,23] |  |  | aB-Happisisältö |  | Arterial blood | Content | Oxygen content [Volume Fraction] in Arterial blood |
-| 3821 | ab-pco2 | kpa | kpa | 429283 | 52761 | 98% | name+unit+values | 0 | [4.1, 4.5, 4.7, 5, 5.2, 5.4, 5.6, 5.9, 6.5] | AF[4.5,6] AM[4.5,6] MF[4.6,6] MM[4.6,6] | N[181931];A[51222];L[57712];LL[190];H[49515];HH[1490] |  | aB-Hiilidioksidiosapaine |  | Arterial blood |  | Carbon dioxide [Partial pressure] in Arterial blood |
-| 3822 | ab-pco2 |  |  | 10305 | 2806 | 2% | name | 100 |  | AF[4.5,6] AM[4.5,6] MM[4.5,6] | N[50];A[3180] | ABOVE <1% | aB-Hiilidioksidiosapaine |  | Arterial blood |  | Carbon dioxide [Partial pressure] in Arterial blood |
-| 3823 | ab-po2 | kpa | kpa | 428650 | 52730 | 98% | name+unit+values | 0 | [8.1, 9.1, 9.9, 10.6, 11.4, 12.5, 13.8, 16.2, 21.6] | AF[9.7,12.7] AM[9.7,12.7] MF[12,14] MM[12,14] | N[105565];A[91960];L[63015];LL[1531];H[121832];HH[387] |  | aB-Happiosapaine |  | Arterial blood |  | Oxygen [Partial pressure] in Arterial blood |
-| 3824 | ab-po2 |  |  | 10304 | 2816 | 2% | name | 100 |  | AF[11,13] AM[11,13] MM[11,13] | N[56];A[7019] | BELOW <1% | aB-Happiosapaine |  | Arterial blood |  | Oxygen [Partial pressure] in Arterial blood |
-| 3825 | b-pco2 | kpa | kpa | 35552 | 9169 | 97% | name+unit+values | 1.79 | [4.2, 4.5, 4.7, 4.9, 5.1, 5.3, 5.6, 5.9, 6.6] | AF[4.5,6] AM[4.5,6] MF[4.5,6] | A[12569] |  |  | Hiilidioksidiosapaine | Blood |  | Carbon dioxide [Partial pressure] in Blood |
-| 3826 | b-pco2 |  |  | 1250 | 797 | 3% | name+values | 53.44 | [4.2, 4.5, 4.7, 4.9, 5.1, 5.4, 5.7, 6.2, 6.9] | AF[4.5,6] AM[4.5,6] MM[4.5,6] | A[251] |  |  | Hiilidioksidiosapaine | Blood |  | Carbon dioxide [Partial pressure] in Blood |
-| 3827 | b-po2 | kpa | kpa | 35845 | 9220 | 97% | name+unit+values | 1.78 | [6.2, 7, 7.6, 8, 8.5, 8.9, 9.5, 10.2, 11.3] | AF[10,14.7] AM[10,14.7] MF[10,14.7] MM[10,14.7] | A[27367] |  |  | Happiosapaine | Blood |  | Oxygen [Partial pressure] in Blood |
-| 3828 | b-po2 |  |  | 1253 | 797 | 3% | name+values | 53.63 | [6.2, 6.8, 7.2, 7.6, 8, 8.4, 8.9, 9.5, 10.3] | AF[10,14.7] AM[10,14.7] MM[10,14.7] | A[526] |  |  | Happiosapaine | Blood |  | Oxygen [Partial pressure] in Blood |
-| 3829 | cb-het-ion |  |  | 18714 | 1915 | 100% | name | 100 |  |  | N[4152] |  | cB-Happoemästase ja elektrolyytit |  | Capillary blood | Ionized | Blood gas and electrolytes panel - Capillary blood |
-| 3830 | cb-o2-sis | % | % | 7736 | 3214 | 90% | name+unit+values | 0 | [11.8, 13.2, 14.3, 15.2, 16, 16.9, 17.8, 18.8, 20.2] |  |  |  | cB-Happisisältö |  | Capillary blood | Content | Oxygen content [Volume Fraction] in Capillary blood |
-| 3831 | cb-pco2 | kpa | kpa | 124716 | 31008 | 99% | name+unit+values | 0 | [4.2, 4.5, 4.8, 4.93, 5.1, 5.3, 5.6, 5.9, 6.6] | AF[4.5,6] AM[4.5,6] MF[4.6,6] MM[4.6,6] | N[16884];A[39372];L[3064];H[2640] |  | cB-Hiilidioksidiosapaine |  | Capillary blood |  | Carbon dioxide [Partial pressure] in Capillary blood |
-| 3832 | cb-pco2 |  |  | 1672 | 1330 | 1% | name | 100 |  | AF[4.5,6] AM[4.5,6] MF[4.5,6] MM[4.5,6] | N[68];A[87] |  | cB-Hiilidioksidiosapaine |  | Capillary blood |  | Carbon dioxide [Partial pressure] in Capillary blood |
-| 3833 | cb-po2 | kpa | kpa | 51879 | 12604 | 98% | name+unit+values | 0 | [6.3, 7, 7.6, 8.2, 8.7, 9.3, 9.9, 10.7, 11.9] | AF[9,14] AM[9,14] MF[11.3,13.3] MM[11.3,13.3] | N[5757];A[5097];L[89];LL[93];H[10] |  | cB-Happiosapaine |  | Capillary blood |  | Oxygen [Partial pressure] in Capillary blood |
-| 3834 | cb-po2 |  |  | 1063 | 892 | 2% | name | 100 |  | AF[9,14] AM[9,14] | N[12];A[57] | BELOW 5% | cB-Happiosapaine |  | Capillary blood |  | Oxygen [Partial pressure] in Capillary blood |
-| 3835 | emäsylimäärä,laskimoverestä,pikatesti | mmol/l | mmol/l | 528 | 386 | 53% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 5, 8] |  | A[251] |  |  |  |  |  | Base excess in Venous blood |
-| 3836 | happamusaste,kapillaariverestä,pikatesti |  |  | 1506 | 614 | 100% | name+values | 0.4 | [7.35, 7.37, 7.39, 7.4, 7.41, 7.42, 7.44, 7.45, 7.47] | AF[7.35,7.45] AM[7.35,7.45] | A[419] |  |  |  |  |  | pH of Capillary blood |
-| 3837 | happamuusaste,kapillaariveri | ph | ph | 2142 | 908 | 97% | name+unit+values | 0.05 | [7.34, 7.36, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46] | AF[7.35,7.45] AM[7.35,7.45] MF[7.35,7.45] MM[7.35,7.45] | N[16];A[470];L[66];H[35] |  |  |  |  |  | pH of Capillary blood |
-| 3838 | happamuusaste,laskimoverestä,pikatesti |  |  | 999 | 660 | 100% | name+values | 1.4 | [7.3, 7.34, 7.36, 7.37, 7.39, 7.4, 7.41, 7.43, 7.45] |  | A[354] |  |  |  |  |  | pH of Venous blood |
-| 3839 | happikyllästeisyys(hemoglobiini),kapillaariverestä,pikatesti | % | % | 1501 | 612 | 100% | name+unit+values | 0 | [76, 81, 85, 87, 89, 90, 91, 93, 95] |  |  |  |  |  |  |  | Oxygen saturation in Capillary blood |
-| 3840 | happiosapaine,kapillaariverestä,pikatesti | kpa | kpa | 1501 | 612 | 100% | name+unit+values | 0 | [6, 6, 7, 7, 7, 8, 8, 9, 10] |  |  |  |  |  |  |  | Oxygen [Partial pressure] in Capillary blood |
-| 3841 | happiosapaine,kapillaariveri | kpa | kpa | 596 | 296 | 96% | name+unit+values | 0 | [6, 6.5, 7, 7.5, 7.9, 8.4, 8.8, 9.4, 10.5] |  | N[8] |  |  |  |  |  | Oxygen [Partial pressure] in Capillary blood |
-| 3842 | happiosapaine,koneveri | kpa | kpa | 501 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Oxygen [Partial pressure] in Blood |
-| 3843 | happiosapaine,laskimoveri | kpa | kpa | 3165 | 1600 | 95% | name+unit+values | 0 | [2.7, 3.1, 3.5, 3.8, 4.2, 4.7, 5.2, 6, 7.4] | AF[4,6.7] AM[4,6.7] | A[1774] |  |  |  |  |  | Oxygen [Partial pressure] in Venous blood |
-| 3844 | happisisältö,kapillaariveri | % | % | 7457 | 2836 | 94% | name+unit+values | 0 | [11.8, 13.1, 14.2, 15.1, 16, 16.9, 17.8, 18.9, 20.3] |  | N[21] |  |  |  |  |  | Oxygen content [Volume Fraction] in Capillary blood |
-| 3845 | happisisältö,kapillaariveri |  |  | 507 | 371 | 6% | name | 100 |  |  |  |  |  |  |  |  | Oxygen content in Capillary blood |
-| 3846 | happisisältö,laskimoveri | % | % | 7621 | 3786 | 95% | name+unit+values | 0 | [4.2, 5.6, 6.9, 8.3, 9.5, 10.8, 12.2, 13.8, 15.8] | AF[13,18] AM[13,18] MM[13,18] | A[5880] |  |  |  |  |  | Oxygen content [Volume Fraction] in Venous blood |
-| 3847 | happisisältö,valtimoveri | % | % | 1009 | 556 | 92% | name+unit+values | 0 | [12.2, 13.5, 14.6, 15.5, 16.2, 17, 17.8, 18.7, 19.8] |  | A[592] |  |  |  |  |  | Oxygen content [Volume Fraction] in Arterial blood |
-| 3848 | happoemästase,laskimoverestä |  |  | 2250 | 545 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas panel - Venous blood |
-| 3849 | happoemästasejahappi,kapillaariverestä |  |  | 1899 | 697 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas panel - Capillary blood |
-| 3850 | happoemästasejahappi,laskimoverestä,pikatesti |  |  | 872 | 603 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas panel - Venous blood |
-| 3851 | hiilidioksidiosapaine,kapillaariveri | kpa | kpa | 596 | 296 | 96% | name+unit+values | 0 | [4.2, 4.5, 4.8, 4.9, 5.1, 5.3, 5.6, 5.9, 6.7] |  | A[207] |  |  |  |  |  | Carbon dioxide [Partial pressure] in Capillary blood |
-| 3852 | hiilidioksidiosapaine,koneveri | kpa | kpa | 503 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Carbon dioxide [Partial pressure] in Blood |
-| 3853 | hiilidioksidiosapaine,laskimoverestä,pikatesti | kpa | kpa | 985 | 653 | 99% | name+unit+values | 0 | [4.3, 4.7, 5, 5.2, 5.5, 5.7, 6, 6.4, 7] |  | A[595] |  |  |  |  |  | Carbon dioxide [Partial pressure] in Venous blood |
-| 3854 | hiilidioksidiosapaine,laskimoveri | kpa | kpa | 3171 | 1602 | 95% | name+unit+values | 0 | [4.6, 5, 5.2, 5.5, 5.7, 5.9, 6.2, 6.4, 6.8] | AF[5.3,7.3] AM[5.3,7.3] | A[1103] |  |  |  |  |  | Carbon dioxide [Partial pressure] in Venous blood |
-| 3855 | vb-happiosapaine | kpa | kpa | 2124 | 1064 | 100% | name+unit+values | 0 | [2.5, 3, 3.4, 3.8, 4.3, 4.8, 5.4, 6.2, 7.6] | AF[4,6.7] AM[4,6.7] MF[4,6.7] | N[75];A[1114];L[106];H[31] |  |  |  | Venous blood |  | Oxygen [Partial pressure] in Venous blood |
-| 3856 | vb-het-ion |  |  | 16881 | 3596 | 100% | name | 100 |  |  | N[4225] |  | vB-Happoemästase ja elektrolyytit |  | Venous blood | Ionized | Blood gas and electrolytes panel - Venous blood |
-| 3857 | vb-hiilidioksidiosapaine | kpa | kpa | 2384 | 1099 | 100% | name+unit+values | 0 | [4.8, 5.1, 5.4, 5.7, 5.9, 6.1, 6.4, 6.8, 7.4] | AF[5.3,7.3] AM[5.3,7.3] MF[5.3,7.3] | N[112];A[806];L[81];H[20] |  |  |  | Venous blood |  | Carbon dioxide [Partial pressure] in Venous blood |
-| 3858 | vb-o2-sis | % | % | 15043 | 5549 | 47% | name+unit+values | 0 | [4.7, 6.3, 7.6, 8.8, 10, 11.2, 12.6, 14, 15.8] | AF[13,18] AM[13,18] MF[13,18] MM[13,18] | N[103];A[2458];L[119] |  | vB-Happisisältö |  | Venous blood | Content | Oxygen content [Volume Fraction] in Venous blood |
-| 3859 | vb-o2-sis | ml/l | ml/l | 15632 | 5642 | 49% | name+unit+values | 0 | [8.1, 12, 18.5, 56, 77, 94, 111, 130, 152] |  |  |  | vB-Happisisältö |  | Venous blood | Content | Oxygen content [Volume Fraction] in Venous blood |
-| 3860 | vb-o2-sis |  |  | 1037 | 857 | 3% | name | 98.46 |  | AF[13,18] AM[13,18] |  |  | vB-Happisisältö |  | Venous blood | Content | Oxygen content [Volume Fraction] in Venous blood |
-| 3861 | vb-pco2 | kpa | kpa | 208104 | 49733 | 99% | name+unit+values | 0 | [4.7, 5.1, 5.3, 5.6, 5.8, 6, 6.3, 6.6, 7.1] | AF[5.3,7.3] AM[5.3,7.3] MF[5.3,7.3] MM[5.3,7.3] | N[53439];A[45267];L[24878];LL[10];H[6062];HH[312] |  | vB-Hiilidioksidiosapaine |  | Venous blood |  | Carbon dioxide [Partial pressure] in Venous blood |
-| 3862 | vb-pco2 |  |  | 2660 | 1801 | 1% | name | 100 |  | AF[5.3,7.3] AM[5.3,7.3] MF[5.3,7.3] MM[5.3,7.3] | N[148];A[26] | ABOVE <1% | vB-Hiilidioksidiosapaine |  | Venous blood |  | Carbon dioxide [Partial pressure] in Venous blood |
-| 3863 | vb-po2 | kpa | kpa | 151068 | 41887 | 99% | name+unit+values | 0 | [2.8, 3.4, 3.8, 4.3, 4.7, 5.1, 5.7, 6.5, 8.2] | AF[4,6.7] AM[4,6.7] MF[4,6.7] MM[4,6.7] | N[28928];A[45794];L[17651];LL[376];H[12199];HH[78] |  | vB-Happiosapaine |  | Venous blood |  | Oxygen [Partial pressure] in Venous blood |
-| 3864 | vb-po2 |  |  | 1543 | 1290 | 1% | name | 100 |  | AF[4,6.7] AM[4,6.7] MF[4,6.7] MM[4,6.7] | N[67];A[41] | BELOW 2% | vB-Happiosapaine |  | Venous blood |  | Oxygen [Partial pressure] in Venous blood |
-| 3865 | zb-pco2 | kpa | kpa | 4840 | 734 | 82% | name+unit+values | 0 | [5.1, 5.5, 5.7, 5.9, 6.1, 6.3, 6.5, 6.8, 7.1] | AF[5,6.7] AM[5,6.7] | N[125];A[1152];H[32] |  | zB-Hiilidioksidiosapaine |  | Central blood |  | Carbon dioxide [Partial pressure] in Central venous blood |
-| 3866 | zb-pco2 |  |  | 1066 | 143 | 18% | name | 100 |  |  |  |  | zB-Hiilidioksidiosapaine |  | Central blood |  | Carbon dioxide [Partial pressure] in Central venous blood |
-| 3867 | zb-po2 | kpa | kpa | 4857 | 734 | 82% | name+unit+values | 0 | [3.8, 4.2, 4.4, 4.7, 4.9, 5.2, 5.4, 5.8, 6.4] | AF[4,6.1] AM[4,6.1] | N[72];A[1147];H[87] |  | zB-Happiosapaine |  | Central blood |  | Oxygen [Partial pressure] in Central venous blood |
-| 3868 | zb-po2 |  |  | 1066 | 144 | 18% | name | 100 |  |  |  |  | zB-Happiosapaine |  | Central blood |  | Oxygen [Partial pressure] in Central venous blood |
+| 3697 | -srp |  |  | 819 | 714 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 98% |  |  |  |  | Signal recognition particle Ab [Presence] in Serum |
+| 3698 | b-hkrp | % | % | 1281 | 200 | 99% | name+unit+values | 0 | [35.4, 37.8, 39.4, 40.5, 41.5, 42.6, 43.7, 45, 46.8] | AF[35,46] AM[39,50] | N[1004];L[206] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
+| 3699 | b-qr-crp | mg/l | mg/l | 1925 | 790 | 51% | name+unit+values | 0 | [7, 10, 13, 17, 23, 33, 46, 64, 90] |  | H[29] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 3700 | b-qr-crp |  |  | 1846 | 816 | 49% | name+values | 78.87 | [9, 11, 13, 17, 24, 32, 45, 64, 90] |  |  | ABOVE <1%, BELOW 77% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 3701 | b-tt-inrv |  |  | 3466 | 162 | 100% | name+values | 0.35 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 3.3] | AF[2,3] AM[2,3] | A[914] |  |  |  | Blood |  | INR in Blood by Coagulation assay |
+| 3702 | cb-tt-inrp |  |  | 7496 | 219 | 100% | name+values | 0.15 | [1.8, 2, 2.2, 2.4, 2.5, 2.7, 2.8, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 3703 | cb-ttinrvt |  |  | 105 | 39 | 100% | name | 1.9 |  |  | A[59] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 3704 | cp-crp | mg/l | mg/l | 2412 | 889 | 75% | name+unit+values | 0 | [6, 9.4, 14, 19, 27, 38, 52, 72, 108] | AF[0,10] AM[0,10] | N[540];A[1872] |  |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 3705 | cp-crp |  |  | 820 | 543 | 25% | name | 100 |  | AF[0,10] AM[0,10] | N[773];A[47] | ABOVE 5%, BELOW 90% |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 3706 | e-mchcp | g/l | g/l | 1281 | 194 | 99% | name+unit+values | 0 | [315, 319, 322, 324, 327, 329, 333, 336, 340] | AF[320,355] AM[320,355] | N[1004];L[266];H[11] |  |  |  | Erythrocyte |  | MCHC [Mass/volume] in Red Blood Cells |
+| 3707 | e-mchp | pg | pg | 1279 | 194 | 99% | name+unit+values | 0 | [27.5, 28.5, 28.9, 29.4, 29.8, 30.3, 30.7, 31.3, 32.1] | AF[27,33] AM[27,33] | N[1146];L[92];H[41] |  |  |  | Erythrocyte |  | MCH [Entitic mass] in Red Blood Cells |
+| 3708 | e-mcvp | fl | fl | 1282 | 194 | 99% | name+unit+values | 0 | [85, 86.9, 88.4, 89.5, 90.6, 92, 93.2, 94.5, 97.2] | AF[82,98] AM[82,98] | N[1126];L[56];H[100] |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] in Red Blood Cells |
+| 3709 | oma-crp | mg/l | mg/l | 23782 | 11341 | 63% | name+unit+values | 0 | [6, 8, 11, 16, 22, 30, 42, 61, 96] | AF[8,10] AM[8,10] | N[274];L[380];H[1565] |  |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 3710 | oma-crp |  |  | 13954 | 8690 | 37% | name | 100 |  | AF[8,10] AM[8,10] | N[151];L[1219];H[24] | ABOVE 2%, BELOW 93% |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 3711 | oma-p-crp |  | mg/l | 14773 | 6234 | 100% | name+unit+values | 38.72 | [6, 8, 11, 15, 21, 30, 43, 63, 96] |  |  | ABOVE 1%, BELOW 35% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 3712 | p-at3-spr | % | % | 329 | 313 | 73% | name+unit+values | 0 | [87, 91, 95, 98, 100, 103, 107, 110, 116] | AF[87,111] | A[88] |  |  |  | Plasma |  | Antithrombin [Units/volume] in Plasma |
+| 3713 | p-at3-spr |  |  | 124 | 118 | 27% | name+values | 5.65 | [91, 95, 99, 101, 104, 106, 108, 112, 116] | AF[87,111] AM[87,111] | A[32] |  |  |  | Plasma |  | Antithrombin [Units/volume] in Plasma |
+| 3714 | p-hs-crp | mg/l | mg/l | 1316 | 502 | 95% | name+unit+values | 0 | [0.3, 0.5, 0.7, 1, 1.3, 1.8, 2.55, 3.8, 6.2] | AF[0,3] AM[0,3] | A[287];H[54] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3715 | p-tt-inrp |  |  | 182 | 33 | 92% | name | 0.55 |  |  | N[158] |  |  |  | Plasma |  | INR in Plasma by Coagulation assay |
+| 3716 | p-tt-inrqc | inr | inr | 767 | 157 | 71% | name+unit+values | 0 | [1.9, 2, 2.2, 2.4, 2.5, 2.6, 2.8, 3.1, 3.5] | AF[0.9,1.2] AM[0.9,1.2] | A[759] |  |  |  | Plasma |  | INR in Plasma by Coagulation assay |
+| 3717 | p-tt-inrqc |  |  | 311 | 103 | 29% | name+values | 18.01 | [1.9, 2.1, 2.3, 2.4, 2.5, 2.7, 2.8, 3, 3.4] | AF[0.9,1.2] AM[0.9,1.2] | A[176];H[80] |  |  |  | Plasma |  | INR in Plasma by Coagulation assay |
+| 3718 | p-tt-spa | % | % | 450 | 400 | 78% | name+unit+values | 0.22 | [62, 74, 80, 87, 92, 97, 102, 110, 122] | AF[72,130] AM[70,130] | N[12];A[120] |  |  |  | Plasma |  | Prothrombin time (PT).actual/normal [Ratio] in Plasma by Coagulation assay |
+| 3719 | p-tt-spa |  |  | 124 | 120 | 22% | name+values | 12.9 | [77, 84, 89, 96, 101, 107, 113, 120, 128] | AF[75,123] AM[75,123] | A[28] | ABOVE 6% |  |  | Plasma |  | Prothrombin time (PT).actual/normal [Ratio] in Plasma by Coagulation assay |
+| 3720 | p-tt-spr | % | % | 512 | 464 | 84% | name+unit+values | 0.2 | [72, 81, 86, 90, 95, 100, 107, 112, 124] | AF[75,123] AM[75,123] | A[115] |  |  |  | Plasma |  | Prothrombin time (PT).actual/normal [Ratio] in Plasma by Coagulation assay |
+| 3721 | p-ttinrsp | inr | inr | 478 | 443 | 83% | name+unit+values | 0.21 | [0.9, 0.9, 0.9, 1, 1, 1, 1, 1.1, 1.1] |  |  |  |  |  | Plasma |  | INR in Plasma by Coagulation assay |
+| 3722 | pt-tthscr1 |  |  | 145 | 112 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 3723 | s-hcrp | mg/l | mg/l | 6473 | 5098 | 52% | name+unit+values | 0 | [0.5, 0.7, 1, 1.4, 1.8, 2.3, 3.1, 4.4, 7.3] | AF[,3] | H[1975] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3724 | s-hcrp |  |  | 5999 | 4767 | 48% | name | 100 |  | AF[,3] AM[,3] MF[,3] |  | ABOVE <1%, BELOW 99% |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3725 | s-hs-crp | mg/l | mg/l | 8813 | 3829 | 94% | name+unit+values | 0.05 | [0.31, 0.5, 0.73, 1, 1.38, 1.93, 2.79, 4.47, 8.13] | AF[0.05,3] AM[0.05,2.5] | N[1986];A[1035];H[1555] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3726 | s-hs-crp |  |  | 537 | 384 | 6% | name+values | 75.98 | [0.3, 0.5, 0.81, 1.04, 1.4, 1.79, 2.79, 4.35, 9.6] | AF[0.05,3] AM[0.05,2.5] | N[38];A[46] | ABOVE 1%, BELOW 71% |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3727 | s-seerp |  |  | 167 | 61 | 100% | name | 100 |  |  | N[55] |  |  |  | Serum |  | Protein [Mass/volume] in Serum or Plasma |
+| 3728 | s-ucrp | mg/l | mg/l | 3231 | 1928 | 88% | name+unit+values | 0 | [0.4, 0.6, 1, 1.4, 1.9, 2.8, 4.2, 6.4, 10] | AF[,3] | A[1278] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3729 | s-ucrp |  |  | 422 | 361 | 12% | name+values | 45.97 | [1, 1, 1, 2, 2, 3, 4, 5, 7] | AF[,3] | A[81] | BELOW 45% |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3730 | srp |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 91% |  |  |  |  | Signal recognition particle Ab [Presence] in Serum |
+| 3731 | tth-scng |  |  | 143 | 143 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3732 | tth-scrcdt |  |  | 6584 | 5855 | 100% | name | 100 |  |  |  |  |  |  |  |  | Carbohydrate-deficient transferrin screening panel - Serum or Plasma |
+| 3733 | tth-screen |  |  | 64145 | 47720 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3734 | tth-screenlaajapethnextgen |  |  | 598 | 549 | 100% | name | 100 |  |  |  |  |  |  |  |  | Phosphatidylethanol screening panel - Blood |
+| 3735 | tth-screennextgen |  |  | 19213 | 17571 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3736 | tth-screenpethnextgen |  |  | 3291 | 3101 | 100% | name | 100 |  |  |  |  |  |  |  |  | Phosphatidylethanol screening panel - Blood |
+| 3737 | tth-screensuppea |  |  | 315 | 300 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3738 | tth-scrlaa |  |  | 2683 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3739 | tth-scrpet |  |  | 748 | 737 | 100% | name | 100 |  |  |  |  |  |  |  |  | Phosphatidylethanol screening panel - Blood |
+| 3740 | tth-scrsup |  |  | 3842 | 3599 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
 

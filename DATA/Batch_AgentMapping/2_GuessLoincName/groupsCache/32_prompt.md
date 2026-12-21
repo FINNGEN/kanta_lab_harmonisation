@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,57 +158,48 @@ Here is group 32 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1441 | -väri |  |  | 1757 | 1266 | 100% | name | 100 |  |  | N[801] |  |  |  |  |  |
-| 1442 | ab-veion |  |  | 1783 | 564 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 1443 | ab-vekaasl |  |  | 48521 | 10011 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 1444 | ab-vekaion |  |  | 2435 | 1071 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 1445 | ab-vekapkt |  |  | 1226 | 582 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 1446 | b-edta |  |  | 1443 | 1380 | 100% | name | 100 |  |  | N[1102] |  |  |  | Blood |  |
-| 1447 | b-vervi1 |  |  | 514 | 328 | 100% | name | 100 |  |  | A[14] | NEG 93% |  |  | Blood |  |
-| 1448 | b-vervi2 |  |  | 575 | 363 | 100% | name | 100 |  |  | A[9] | NEG 95% |  |  | Blood |  |
-| 1449 | b-vr+vrab |  |  | 11938 | 11015 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1450 | b-xveri |  |  | 896 | 442 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1451 | cb-veion |  |  | 8955 | 4963 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
-| 1452 | cb-vekapak |  |  | 3149 | 1982 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
-| 1453 | e-aborh |  |  | 186551 | 137978 | 100% | name | 100 |  |  | N[31392] | NEG <1% | E -Veriryhmä, ABO ja Rh |  | Erythrocyte |  |
-| 1454 | e-veriryhmä,abojarh |  |  | 1170 | 1138 | 100% | name | 100 |  |  | N[24] |  |  |  | Erythrocyte |  |
-| 1455 | e-veriryhmä,abojarh(neuvola) |  |  | 1326 | 972 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
-| 1456 | e-veriryhmä,tarkistus |  |  | 19537 | 11735 | 100% | name | 100 |  |  | N[4813] |  |  |  | Erythrocyte |  |
-| 1457 | e-veriryhmäjarh |  |  | 4787 | 3589 | 100% | name | 100 |  |  | N[258] | NEG <1% |  |  | Erythrocyte |  |
-| 1458 | e-vrtark |  |  | 285513 | 116230 | 100% | name | 100 |  |  | N[75863] |  |  |  | Erythrocyte |  |
-| 1459 | li-vara |  |  | 2916 | 2349 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 1460 | mb-vekaion |  |  | 2607 | 51 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1461 | pt-diascr |  |  | 527 | 460 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1462 | pt-vitascr |  |  | 522 | 422 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1463 | pt-vscr |  |  | 832 | 623 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1464 | rr |  |  | 7446 | 4591 | 100% | name | 100 |  |  | N[8] |  | Verenpaine |  |  |  |
-| 1465 | s-aitma |  |  | 2064 | 1741 | 100% | name | 100 |  |  | N[861] |  |  |  | Serum |  |
-| 1466 | s-aitpara |  |  | 897 | 789 | 100% | name | 100 |  |  | N[304];A[23] | POS 6%, NEG 71% |  |  | Serum |  |
-| 1467 | s-extra |  |  | 1550 | 1484 | 100% | name | 100 |  |  | N[1129] |  |  |  | Serum |  |
-| 1468 | s-vedolpa |  |  | 1670 | 541 | 100% | name | 100 |  |  | N[677] |  |  |  | Serum |  |
-| 1469 | s-verikoh |  |  | 793 | 452 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1470 | s-veriläh |  |  | 936 | 824 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1471 | s-vet-koh |  |  | 875 | 475 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1472 | sy-väri |  |  | 507 | 309 | 100% | name | 100 |  |  | N[9] |  |  |  | Synovial fluid |  |
-| 1473 | ts-värj |  |  | 4902 | 3986 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 1474 | u-veri-ou |  |  | 1081 | 562 | 100% | name | 100 |  |  | A[295] | NEG 72% |  |  | Urine |  |
-| 1475 | vb-veionos |  |  | 959 | 712 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
-| 1476 | vb-vekaasl |  |  | 20214 | 6708 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
-| 1477 | vb-vekaast |  |  | 10980 | 4562 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
-| 1478 | vb-vekacg4 |  |  | 929 | 723 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
-| 1479 | vb-vekaion |  |  | 16754 | 5393 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
-| 1480 | vb-vekapkt |  |  | 1489 | 752 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
-| 1481 | vekapak1 |  |  | 306782 | 25977 | 100% | name | 100 |  |  | N[216700] |  |  |  |  |  |
-| 1482 | vekapak4 |  |  | 1936 | 51 | 100% | name | 100 |  |  | N[946] |  |  |  |  |  |
-| 1483 | veriryh+va |  |  | 512 | 499 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1484 | veriryhmä,abojarh,punasoluista |  |  | 1590 | 1363 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1485 | veriryhmäjarh |  |  | 8261 | 6480 | 100% | name | 100 |  |  | N[37] | NEG 1% |  |  |  |  |
-| 1486 | veriryhmäjarh,spr |  |  | 2043 | 1404 | 100% | name | 100 |  |  | N[82] |  |  |  |  |  |
-| 1487 | veriryhmätarkistus/sopivuuskoe |  |  | 985 | 641 | 100% | name | 100 |  |  |  | NEG <1% |  |  |  |  |
-| 1488 | vieri-crp |  |  | 624 | 228 | 100% | name+values | 11.86 | [2, 3.1, 5.2, 7.8, 11, 16, 27, 45, 77] |  |  | BELOW 11% |  |  |  |  |
-| 1489 | vieri-inr | inr | inr | 564 | 534 | 93% | name+unit+values | 1.6 | [0.9, 1, 1, 1, 1, 1.1, 1.1, 1.1, 1.4] |  | A[65] |  |  |  |  |  |
-| 1490 | virtsam. | ml | ml | 1044 | 503 | 75% | name+unit+values | 0.48 | [460, 650, 900, 1100, 1500, 1700, 2000, 2400, 2900] |  | N[11] |  |  |  |  |  |
-| 1491 | virtsamärä? | ml | ml | 710 | 375 | 100% | name+unit+values | 0 | [1050, 1400, 1600, 1800, 2000, 2200, 2450, 2660, 3000] |  |  |  |  |  |  |  |
-| 1492 | virtsamäärä | ml | ml | 5138 | 3021 | 100% | name+unit+values | 0 | [1100, 1400, 1600, 1800, 2000, 2200, 2410, 2700, 3160] |  |  |  |  |  |  |  |
-| 1493 | vitascreen |  |  | 850 | 620 | 100% | name | 100 |  |  | N[514];A[6] |  |  |  |  |  |
+| 1484 | b-hb-co. | % | % | 1009 | 238 | 99% | name+unit+values | 0 | [1, 1.4, 1.6, 1.8, 1.9, 2.1, 2.3, 2.5, 2.9] |  | A[74] |  |  |  | Blood |  |
+| 1485 | b-hb-hoi |  |  | 230 | 94 | 100% | name+values | 3.91 | [104, 112, 118, 123, 127, 132, 136, 143, 149] |  |  |  |  |  | Blood |  |
+| 1486 | b-hb-met. | % | % | 1016 | 242 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1.1, 1.1, 1.2, 1.3, 1.4, 1.6] |  | A[111] |  |  |  | Blood |  |
+| 1487 | b-hb-poc |  |  | 106 | 68 | 80% | name+values | 0.94 | [109, 115, 121, 126, 128, 131, 135, 137, 145] |  |  |  |  |  | Blood |  |
+| 1488 | b-hb-pt | g/l | g/l | 651 | 540 | 80% | name+unit+values | 0 | [100, 115, 122, 129, 134, 139, 144, 149, 155] | AF[117,155] AM[134,167] | N[274];A[228] |  |  |  | Blood |  |
+| 1489 | b-hb-pt |  |  | 166 | 136 | 20% | name+values | 5.42 | [102, 109, 120, 127, 134, 138, 144, 152, 161] | AF[117,155] AM[134,167] | N[86];A[60] |  |  |  | Blood |  |
+| 1490 | b-hb: | g/l | g/l | 625 | 280 | 100% | name+unit+values | 0 | [92, 100, 109, 115, 120, 125, 132, 139, 148] |  | A[385] |  |  |  | Blood |  |
+| 1491 | b-hbhoi | g/l | g/l | 496 | 377 | 88% | name+unit+values | 0 | [98, 111, 120, 125, 130, 136, 144, 151, 159] |  | A[205] |  |  |  | Blood |  |
+| 1492 | b-hbhplc |  |  | 323 | 314 | 100% | name | 100 |  |  | N[75] |  |  |  | Blood |  |
+| 1493 | b-hbp | g/l | g/l | 6698 | 4247 | 100% | name+unit+values | 0 | [122, 129, 133, 136, 140, 143, 147, 151, 158] | AF[117,155] AM[134,167] MF[117,155] | N[928];L[703];H[277] |  |  |  | Blood |  |
+| 1494 | b-hbpoc | g/l | g/l | 639 | 342 | 100% | name+unit+values | 0 | [98, 107, 113, 118, 123, 127, 132, 139, 147] |  |  |  |  |  | Blood |  |
+| 1495 | cb-hb-hy | g/l | g/l | 1578 | 939 | 100% | name+unit+values | 0.19 | [99, 112, 119, 124, 129, 133, 138, 144, 153] |  | A[649] |  |  |  | Capillary blood |  |
+| 1496 | cb-hb-v |  |  | 312 | 233 | 100% | name+values | 0 | [96, 108, 116, 122, 130, 135, 139, 146, 153] |  | A[127] |  |  |  | Capillary blood | Free or unconjugated |
+| 1497 | f-hb-hum |  |  | 457 | 157 | 100% | name | 100 |  |  | A[202] | NEG 55% |  |  | Feces |  |
+| 1498 | f-hb-o2 |  |  | 146 | 130 | 100% | name | 100 |  |  | A[26] | POS 18%, NEG 82% |  |  | Feces |  |
+| 1499 | f-hb-o3 |  |  | 125 | 113 | 100% | name | 100 |  |  | A[31] | NEG 73% |  |  | Feces |  |
+| 1500 | f-hhb-1 |  |  | 400 | 320 | 100% | name | 100 |  |  | N[400] | POS 11%, NEG 62% |  |  | Feces |  |
+| 1501 | f-hhb-2 |  |  | 400 | 320 | 100% | name | 100 |  |  | N[400] | POS 12%, NEG 58% |  |  | Feces |  |
+| 1502 | f-hhb-ox3 |  |  | 141 | 127 | 100% | name | 100 |  |  |  |  |  |  | Feces |  |
+| 1503 | mb-ahco3 | mmol/l | mmol/l | 2772 | 161 | 96% | name+unit+values | 0 | [20.5, 22.1, 23, 23.7, 24.5, 25.1, 25.8, 26.5, 27.7] | AF[22,27] AM[22,27] | A[388] |  |  |  |  |  |
+| 1504 | mb-ahco3 |  |  | 122 | 45 | 4% | name | 100 |  | AF[22,27] AM[22,27] |  |  |  |  |  |  |
+| 1505 | mb-be | mmol/l | mmol/l | 2349 | 150 | 75% | name+unit+values | 0 | [-4.6, -3.1, -1.9, -0.8, 0.2, 0.7, 1.3, 2.2, 3.6] |  | N[153] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä |  |  |
+| 1506 | mb-be |  |  | 794 | 78 | 25% | name+values | 12.97 | [-5.1, -3.5, -2.7, -2.2, -1.7, -1.3, -1, -0.7, -0.4] |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä |  |  |
+| 1507 | mb-cl | mmol/l | mmol/l | 2506 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Kloridi |  | Clearance |
+| 1508 | mb-cl |  |  | 105 | 29 | 4% | name | 100 |  |  |  |  |  | Kloridi |  | Clearance |
+| 1509 | mb-hb | g/l | g/l | 3102 | 268 | 97% | name+unit+values | 0 | [90, 95, 100, 104, 107, 110, 114, 119, 127] |  | N[82];L[510] |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  |
+| 1510 | mb-hb |  |  | 105 | 31 | 3% | name | 100 |  |  |  |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  |
+| 1511 | mb-hb-co | % | % | 594 | 218 | 100% | name+unit+values | 0 | [0.8, 0.9, 1.1, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  | N[551] |  |  | Hemoglobiini, hiilimonoksidi |  |  |
+| 1512 | mb-hb-met | % | % | 594 | 218 | 100% | name+unit+values | 0 | [0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.1, 1.3] |  | N[576] |  |  | Methemoglobiini |  |  |
+| 1513 | mb-hbo2 | % | % | 594 | 218 | 100% | name+unit+values | 0 | [52.5, 58.1, 61.5, 63.4, 65.6, 68, 69.6, 72.2, 75.6] |  | N[472] |  |  | Oksihemoglobiini |  |  |
+| 1514 | mb-pco2 | kpa | kpa | 3447 | 316 | 96% | name+unit+values | 0 | [4.7, 5, 5.2, 5.4, 5.6, 5.88, 6.2, 6.5, 6.74] |  | N[268];A[63];L[12];H[310] |  |  | Hiilidioksidiosapaine |  |  |
+| 1515 | mb-pco2 |  |  | 141 | 48 | 4% | name | 74.47 |  |  |  |  |  | Hiilidioksidiosapaine |  |  |
+| 1516 | mb-ph | ph | ph | 3745 | 426 | 97% | name+unit+values | 0 | [7.29, 7.32, 7.34, 7.36, 7.375, 7.39, 7.402, 7.419, 7.437] |  | N[474] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  |
+| 1517 | mb-ph |  |  | 124 | 46 | 3% | name | 100 |  |  |  |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  |
+| 1518 | mb-phhco3 |  |  | 1010 | 240 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1519 | mb-po2 | kpa | kpa | 3444 | 314 | 96% | name+unit+values | 0 | [4.4, 4.8, 5.3, 6, 9.1, 10.5, 11.5, 12.5, 13.8] |  | A[237];L[591] |  |  | Happiosapaine |  |  |
+| 1520 | mb-po2 |  |  | 142 | 49 | 4% | name | 74.65 |  |  | A[27] |  |  | Happiosapaine |  |  |
+| 1521 | p-hae |  |  | 465 | 326 | 100% | name | 100 |  |  | N[24] |  |  |  | Plasma |  |
+| 1522 | s-hae |  |  | 779 | 657 | 100% | name | 100 |  |  | N[220] |  |  |  | Serum |  |
+| 1523 | s-hbe |  |  | 371 | 197 | 100% | name | 100 |  |  | N[80] |  |  |  | Serum |  |
+| 1524 | ts-hnpcc |  |  | 112 | 102 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 1525 | ts-hnpccih |  |  | 1515 | 1419 | 100% | name | 100 |  |  | N[84];A[25];AA[641] |  |  |  | Tissue |  |
+| 1526 | u-hb-dec |  |  | 152 | 150 | 100% | name+values | 0 | [1035, 1048, 1065, 1082, 1117, 1183, 1369, 1697, 1914] |  |  |  |  |  | Urine |  |
+| 1527 | u-hb-o. |  |  | 24394 | 10983 | 100% | name | 99.96 |  |  | N[6982] | POS 32%, NEG 67% |  |  | Urine |  |
 

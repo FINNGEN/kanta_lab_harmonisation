@@ -1,0 +1,694 @@
+{
+  "rows": [
+    {
+      "row_id": 9488,
+      "omop_concept_id": "40765161",
+      "omop_concept_name": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human bocavirus DNA bcs bocavirus and nho ; [Presence] bcs nho (qualitative) and NEG 100% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9489,
+      "omop_concept_id": "3048542",
+      "omop_concept_name": "Hepatitis C virus genotype [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Hepatitis C virus genotype bcs hcvnhty and LongName Hepatiitti C -virus, genotyypitys ; [Identifier] bcs genotyypitys (ty) ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in hcvnhty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9490,
+      "omop_concept_id": "3035069",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs herpessimplex-virus1 and nukleiinihappo ; [Presence] bcs NEG 86% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9491,
+      "omop_concept_id": "3019978",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs herpessimplex2 and nukleiinihappo ; [Presence] bcs NEG 95% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9492,
+      "omop_concept_id": "3007543",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs herpessimplexvirus and nukleiinihappo ; [Presence] bcs (kval) and POS/NEG ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028369",
+          "reason": "Generic HSV PCR assays often detect HSV 1+2, though 1+2 is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 9493,
+      "omop_concept_id": "3049514",
+      "omop_concept_name": "Human papilloma virus genotype [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus genotype bcs hpvnhty and LongName genotyypin maaritys ; [Identifier] bcs ty and genotyypin maaritys ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in hpvnhty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9494,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpvseul and LongName Papilloomavirus, seulonta ; [Presence] bcs seulonta (screening) and POS/NEG ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs only method offered for HPV DNA screening",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9495,
+      "omop_concept_id": "3035069",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs hsv1nho ; [Presence] bcs o in nho and POS 18%, NEG 79% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in hsv1nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9496,
+      "omop_concept_id": "3019978",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs hsv2nho ; [Presence] bcs o in nho and POS 9%, NEG 87% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in hsv2nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9497,
+      "omop_concept_id": "3001964",
+      "omop_concept_name": "Herpes simplex virus Ag [Presence] in Specimen",
+      "reasoning": "Herpes simplex virus Ag bcs hsvag and LongName antigeeni ; [Presence] bcs POS 12%, NEG 80% ; in Specimen bcs leading hyphen prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9498,
+      "omop_concept_id": "3007543",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs hsvnho and LongName ; [Presence] bcs (kval) and o in nho ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028369",
+          "reason": "HSV nucleic acid qualitative assays commonly target HSV 1+2, though 1+2 is not stated in LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 9499,
+      "omop_concept_id": "3045634",
+      "omop_concept_name": "Herpes simplex virus identified in Specimen by Shell vial culture",
+      "reasoning": "Herpes simplex virus identified bcs hsvpvi and LongName ; in Specimen bcs leading hyphen prefix ; by Shell vial culture bcs pvi and LongName pikaviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9500,
+      "omop_concept_id": "3010254",
+      "omop_concept_name": "Herpes simplex virus identified in Specimen by Organism specific culture",
+      "reasoning": "Herpes simplex virus identified bcs hsvvi and LongName ; in Specimen bcs leading hyphen prefix ; by Organism specific culture bcs vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9501,
+      "omop_concept_id": "40764133",
+      "omop_concept_name": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 DNA bcs humanpapillomavirusgenotyyppi16 ; [Presence] bcs NEG 93% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs only method offered for HPV 16",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9502,
+      "omop_concept_id": "40764134",
+      "omop_concept_name": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18 DNA bcs humanpapillomavirusgenotyyppi18 ; [Presence] bcs NEG 98% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs only method offered for HPV 18",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9503,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies other pathogenic HPV (muupatogeeninenhpv, i.e. pooled non-16/18 high-risk HPV); no high-risk or other-high-risk HPV DNA concept is in the candidate list, and generic HPV DNA would misrepresent negative results when HPV 16 or 18 is positive.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9504,
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs koronavirus229e and nho ; [Presence] bcs o in nho and NEG 100% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9505,
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs koronavirushku1 and nho ; [Presence] bcs o in nho and NEG 99% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9506,
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs koronavirusnl63 and nho ; [Presence] bcs o in nho and NEG 99% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9507,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs koronavirusoc34 (clear digit-transposition typo for OC43) and nho ; [Presence] bcs o in nho ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9508,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs koronavirusoc43 and nho ; [Presence] bcs o in nho and NEG 98% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9509,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies high-risk HPV DNA detection (suurenriskin,dna-osoitus), which is a distinct LOINC component not present in the candidate list (only generic HPV DNA or individual genotypes were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9510,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies other high-risk HPV type (muukorkeanriskintyyppi, pooled non-16/18 high-risk HPV); no high-risk or other-high-risk HPV DNA concept is in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9511,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies other high-risk HPV type nucleic acid (muusuurenriskintyyppi,nuklei); no high-risk or other-high-risk HPV DNA concept is in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9512,
+      "omop_concept_id": "40764133",
+      "omop_concept_name": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 DNA bcs papilloomavirus,tyyppi16 ; [Presence] bcs POS 3%, NEG 97% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs only method offered for HPV 16",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9513,
+      "omop_concept_id": "40764134",
+      "omop_concept_name": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18 DNA bcs papilloomavirus,tyyppi18 ; [Presence] bcs HPV type detection ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs only method offered for HPV 18",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9514,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rino/enterovirus and nho ; [Presence] bcs o in nho and NEG 92% ; in Specimen bcs leading hyphen prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9515,
+      "omop_concept_id": "3041623",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adenovirus (assay type not stated, NAA is most common by record_count) ; [Presence] bcs qualitative virus detection ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs no method stated in code, highest record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003330",
+          "reason": "Could be Adenovirus antigen detection without specified method if this code is from an antigen test."
+        },
+        {
+          "omop_concept_id": "3016845",
+          "reason": "Respiratory adenovirus antigen by immunofluorescence is also widely used (325,780 records)."
+        },
+        {
+          "omop_concept_id": "1091372",
+          "reason": "Methodless Adenovirus DNA [Presence] in Specimen if PCR without probe assumption is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 9516,
+      "omop_concept_id": "42868428",
+      "omop_concept_name": "Astrovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Astrovirus RNA bcs astrivirus (typo for astrovirus) ; [Presence] bcs NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs no method stated in code, highest record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4046132",
+          "reason": "SNOMED Astrovirus detection avoids assuming RNA/NAA when the code gives only the virus name."
+        },
+        {
+          "omop_concept_id": "37020445",
+          "reason": "Astrovirus PCR is typically performed on stool."
+        },
+        {
+          "omop_concept_id": "3037818",
+          "reason": "Could be Astrovirus antigen in stool if not a nucleic acid test."
+        }
+      ]
+    },
+    {
+      "row_id": 9517,
+      "omop_concept_id": "3007543",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs herpessimplex-virus and nhosoitus ; [Presence] bcs nhosoitus (qualitative NAA detection) ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nhosoitus",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028369",
+          "reason": "HSV PCR assays often target 1+2, though 1+2 is not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 9518,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpvseul and analyte_meaning Papilloomavirus, seulonta ; [Presence] bcs POS 6%, NEG 92% ; in Specimen bcs no specimen prefix ; by NAA with probe detection bcs only method offered for HPV DNA screening",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9519,
+      "omop_concept_id": "3007543",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs hsvnho and analyte_meaning ; [Presence] bcs o in nho and (kval) ; in Specimen bcs no specimen prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028369",
+          "reason": "HSV PCR assays often target 1+2, though 1+2 is not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 9520,
+      "omop_concept_id": "3045634",
+      "omop_concept_name": "Herpes simplex virus identified in Specimen by Shell vial culture",
+      "reasoning": "Herpes simplex virus identified bcs hsvpvi and analyte_meaning ; in Specimen bcs no specimen prefix ; by Shell vial culture bcs pvi and pikaviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9521,
+      "omop_concept_id": "3002523",
+      "omop_concept_name": "Influenza virus A Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus A Ag bcs infavirus (method not stated, methodless Ag has 48,790 records) ; [Presence] bcs NEG 97% ; in Specimen bcs no specimen stated in code ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092044",
+          "reason": "Code may represent Influenza A RNA [Presence] in Specimen from a multiplex PCR panel rather than antigen."
+        },
+        {
+          "omop_concept_id": "3024400",
+          "reason": "Influenza A Ag by Immunofluorescence has very high usage (749,210 records) if IF was used."
+        }
+      ]
+    },
+    {
+      "row_id": 9522,
+      "omop_concept_id": "3003740",
+      "omop_concept_name": "Influenza virus B Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus B Ag bcs infbvirus (method not stated, methodless Ag has 165,960 records) ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen stated in code ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038288",
+          "reason": "Code may represent Influenza B RNA [Presence] in Specimen by NAA with probe detection (706,020 records) if from a multiplex PCR."
+        },
+        {
+          "omop_concept_id": "3013704",
+          "reason": "Influenza B Ag by Immunofluorescence has 591,390 records if IF was used."
+        }
+      ]
+    },
+    {
+      "row_id": 9523,
+      "omop_concept_id": "3023671",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs herpessimplex1 and nukl.haponos. ; [Presence] bcs qualitative CSF viral NAA ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9524,
+      "omop_concept_id": "3033564",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs herpessimplex2 and nukl.haponos. ; [Presence] bcs qualitative CSF viral NAA ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9525,
+      "omop_concept_id": "3037155",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs hsv1abg and LongName ; [Units/volume] bcs BELOW 41% showing censored numeric limits typical of Finnish EIU serology ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031072",
+          "reason": "51% of results are reported as NEG, so some labs may report this qualitatively as [Presence]."
+        },
+        {
+          "omop_concept_id": "3008190",
+          "reason": "Could be [Titer] if the BELOW values represent dilution titers rather than EIU."
+        }
+      ]
+    },
+    {
+      "row_id": 9526,
+      "omop_concept_id": "3023671",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs hsv1nho and LongName ; [Presence] bcs (kval) and NEG 98% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9527,
+      "omop_concept_id": "3021791",
+      "omop_concept_name": "Herpes simplex virus 2 IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus 2 IgG Ab bcs hsv2abg and LongName ; [Units/volume] bcs BELOW 43% showing censored numeric limits typical of Finnish EIU serology ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007695",
+          "reason": "55% of results are reported as NEG, so it could be reported qualitatively as [Presence]."
+        },
+        {
+          "omop_concept_id": "3027552",
+          "reason": "Could be [Titer] if the BELOW values represent dilution titers rather than EIU."
+        }
+      ]
+    },
+    {
+      "row_id": 9528,
+      "omop_concept_id": "3033564",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs hsv2nho and LongName ; [Presence] bcs (kval) and NEG 98% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9529,
+      "omop_concept_id": "3002760",
+      "omop_concept_name": "Herpes simplex virus Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus Ab bcs hsvab and LongName ; [Units/volume] bcs Finnish HSV antibody assays are typically reported in EIU, though no unit or values are present ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043525",
+          "reason": "No unit or numeric values are present, so this could be reported qualitatively as [Presence]."
+        },
+        {
+          "omop_concept_id": "3007298",
+          "reason": "Older total HSV antibody assays in CSF were sometimes reported as [Titer]."
+        }
+      ]
+    },
+    {
+      "row_id": 9530,
+      "omop_concept_id": "3003400",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus IgG Ab bcs hsvabg and LongName ; [Units/volume] bcs UNIT eiu and values [1..5] ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9531,
+      "omop_concept_id": "3003400",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus IgG Ab bcs hsvabg and LongName ; [Units/volume] bcs BELOW 88% (numeric detection limit cutoff) ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045300",
+          "reason": "7% are NEG and unit is missing, though 88% BELOW strongly indicates a censored quantitative assay."
+        },
+        {
+          "omop_concept_id": "3003237",
+          "reason": "HSV IgG assays often detect 1+2, though 1+2 is not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 9532,
+      "omop_concept_id": "3044212",
+      "omop_concept_name": "Herpes simplex virus 1+2 IgM Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus 1+2 IgM Ab bcs hsvabm and LongName (closest CSF IgM [Presence] concept, as generic HSV IgM [Presence] in CSF is absent from candidates) ; [Presence] bcs NEG 97% ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly specify 1+2; generic Herpes simplex virus IgM Ab [Presence] in Cerebral spinal fluid was not in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 9533,
+      "omop_concept_id": "3008733",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs hsvnho and LongName ; [Presence] bcs (kval) and POS 2%, NEG 94% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002781",
+          "reason": "CSF HSV PCR typically targets 1+2, though 1+2 is not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 9534,
+      "omop_concept_id": "40759867",
+      "omop_concept_name": "Norovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Norovirus RNA bcs norovirus (method not stated, NAA is standard in Finnish labs) ; [Presence] bcs POS 6%, NEG 90% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008909",
+          "reason": "Norovirus RNA in Stool has much higher usage (87,530 records) and clinically stool is the specimen, though not stated in code."
+        },
+        {
+          "omop_concept_id": "1259627",
+          "reason": "Could be Norovirus antigen [Presence] in Specimen if not an RNA assay."
+        }
+      ]
+    },
+    {
+      "row_id": 9535,
+      "omop_concept_id": "3002653",
+      "omop_concept_name": "Hepatitis C virus genotype [Identifier] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus genotype bcs hcvnhty and analyte_meaning ; [Identifier] bcs ty and deciles [1..3] ; in Serum or Plasma bcs p- prefix ; by NAA with probe detection bcs nh in hcvnhty",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021073",
+          "reason": "HCV genotyping can also be performed by sequencing (455,660 records), though nhty stands for nucleic acid typing."
+        }
+      ]
+    },
+    {
+      "row_id": 9536,
+      "omop_concept_id": "36660114",
+      "omop_concept_name": "Human papilloma virus E6+E7 mRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus E6+E7 mRNA bcs papilloomavirus(hpv),suurenriskin,mrna-osoitus (high-risk HPV mRNA tests target E6+E7 mRNA) ; [Presence] bcs osoitus and A[241] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs mrna-osoitus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9537,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papilloomavirus,seulonta ; [Presence] bcs POS 10%, NEG 88% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs only method offered for HPV DNA screening",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9538,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papiloomavirusseulonta (typo for papilloomavirusseulonta) ; [Presence] bcs POS 9%, NEG 90% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs only method offered for HPV DNA screening",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9539,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs parainfluenzavirus4 (PIV-4 is routinely tested by multiplex RNA PCR) ; [Presence] bcs qualitative virus test ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs no method stated in code, highest record_count (328,080)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763479",
+          "reason": "Could be Parainfluenza virus 4 Ag [Presence] in Specimen if tested by antigen rather than PCR."
+        }
+      ]
+    },
+    {
+      "row_id": 9540,
+      "omop_concept_id": "3002653",
+      "omop_concept_name": "Hepatitis C virus genotype [Identifier] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus genotype bcs hcvnhty and LongName ; [Identifier] bcs ty and deciles [1..4] ; in Serum or Plasma bcs s- prefix ; by NAA with probe detection bcs nh in hcvnhty",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021073",
+          "reason": "HCV genotyping can also be performed by sequencing (455,660 records), though nhty stands for nucleic acid typing."
+        }
+      ]
+    },
+    {
+      "row_id": 9541,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs hsv1abg and LongName ; [Units/volume] bcs UNIT eiu and values [38..154] ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001038",
+          "reason": "Same concept with by Immunoassay has much higher record_count (725,630), and eiu implies enzyme immunoassay, though code does not state method."
+        }
+      ]
+    },
+    {
+      "row_id": 9542,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs hsv1abg and LongName ; [Units/volume] bcs UNIT index and values [0.09..45.4] with ref range [,0.9] (LOINC maps single-serum index to [Units/volume]; candidate [Ratio] concepts are 1st/2nd specimen only) ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028799",
+          "reason": "Has target_unit 1 matching index (3012208 has target_unit 10*3.[arb'U]/L) and type-specific HSV-1 IgG index assays are usually gG-based, though glycoprotein G is not stated in code."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Doubt: target_unit of 3012208 is 10*3.[arb'U]/L which does not match dimensionless index."
+        }
+      ]
+    },
+    {
+      "row_id": 9543,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs hsv1abg and LongName ; [Units/volume] bcs deciles [0.1..54], H[120], and ABOVE/BELOW 44% indicating quantitative index/units ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009088",
+          "reason": "41% of records are POS/NEG and 86.56% lack numeric values, so some labs report this qualitatively as [Presence]."
+        },
+        {
+          "omop_concept_id": "3028799",
+          "reason": "Type-specific HSV-1 IgG assays with index values [0.1..54] are commonly glycoprotein G IgG (target_unit 1)."
+        }
+      ]
+    },
+    {
+      "row_id": 9544,
+      "omop_concept_id": "3025146",
+      "omop_concept_name": "Herpes simplex virus 2 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 2 IgG Ab bcs hsv2abg and LongName ; [Units/volume] bcs UNIT eiu and values [34..152] matching target_unit 10*3.[arb'U]/L ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9545,
+      "omop_concept_id": "3025146",
+      "omop_concept_name": "Herpes simplex virus 2 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 2 IgG Ab bcs hsv2abg and LongName ; [Units/volume] bcs ABOVE/BELOW 56% (>=50%), H[51], and deciles [0.84..84] ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031952",
+          "reason": "Type-specific HSV-2 IgG assays with index values [0.84..84] are commonly glycoprotein G IgG (target_unit 1)."
+        },
+        {
+          "omop_concept_id": "3015864",
+          "reason": "40% of records are POS/NEG, so some labs may report qualitatively."
+        }
+      ]
+    },
+    {
+      "row_id": 9546,
+      "omop_concept_id": "3025369",
+      "omop_concept_name": "Herpes simplex virus Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus Ab bcs hsvab and LongName ; [Units/volume] bcs Finnish HSVAb EIA is typically reported in EIU and NEG is <1%, though no unit or values are present ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028679",
+          "reason": "Has higher record_count (3,430 vs 1,020) and no numeric values are present in this extract."
+        },
+        {
+          "omop_concept_id": "3006197",
+          "reason": "Older total HSV antibody assays were sometimes reported as [Titer]."
+        }
+      ]
+    },
+    {
+      "row_id": 9547,
+      "omop_concept_id": "3017951",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus IgG Ab bcs hsvabg and LongName ; [Units/volume] bcs UNIT eiu and values [23..98] ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9548,
+      "omop_concept_id": "3017951",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus IgG Ab bcs hsvabg and LongName ; [Units/volume] bcs ABOVE/BELOW 47% indicating censored numeric assay limits ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020134",
+          "reason": "36% of records are POS/NEG and unit is absent."
+        },
+        {
+          "omop_concept_id": "3005517",
+          "reason": "Generic HSV IgG assays typically detect 1+2, though 1+2 is not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 9549,
+      "omop_concept_id": "3010761",
+      "omop_concept_name": "Herpes simplex virus IgM Ab [Presence] in Serum",
+      "reasoning": "Herpes simplex virus IgM Ab bcs hsvabm and LongName ; [Presence] bcs POS 6% + NEG 74% = 80% and value_missing_p 97.78 ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002236",
+          "reason": "2.2% of records carry numeric values [0.585..2.15] and 8% are BELOW, with 64,800 records in OHDSI."
+        },
+        {
+          "omop_concept_id": "3038964",
+          "reason": "HSV IgM assays often detect 1+2 (182,470 records), though 1+2 is not stated in code."
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows (58 of 62) in group 214 could be mapped cleanly to LOINC concepts covering respiratory/enteric viruses, HCV genotyping, HPV typing/screening, and HSV serology/PCR/culture. Four HPV rows (`9503`, `9509`, `9510`, `9511`) were left unmapped because the candidate table lacked `Human papilloma virus high risk DNA [Presence] in Specimen by NAA with probe detection` and any pooled non-16/18 high-risk HPV DNA concepts, even though the earlier pass guessed high-risk HPV DNA; mapping pooled other high-risk HPV (`muu korkean/suuren riskin`) to generic HPV DNA would be clinically inaccurate. Also, `3044212` (`Herpes simplex virus 1+2 IgM Ab [Presence] in Cerebral spinal fluid`) had to be used for `li-hsvabm` (`9532`) because a plain HSV IgM `[Presence]` concept in CSF was absent from the candidates. Six bare virus-name codes (`9515`, `9516`, `9521`, `9522`, `9534`, `9539`) lacked specimen and method qualifiers in `TEST_NAME`, requiring `low` certainty choices between NAA and antigen concepts, and `9507` (`-koronavirusoc34,nho`) was mapped to OC43 after recognizing a clear digit-transposition typo."
+}

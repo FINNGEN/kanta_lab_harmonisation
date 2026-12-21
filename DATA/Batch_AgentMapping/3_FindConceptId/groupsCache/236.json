@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 10208,
+      "omop_concept_id": "40768439",
+      "omop_concept_name": "Drugs of abuse 5 panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse 5 panel bcs TEST_NAME lists 5 drug groups (amfet,bents,opiaat,kannab,koka) ; in Urine bcs no specimen stated in code, Urine inferred as standard for huumeseula ; by Screen method bcs huumeseula",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "LOINC 5-panel typically includes phencyclidine rather than benzodiazepines, so the generic Drugs of abuse panel avoids component mismatch"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen is stated in TEST_NAME; Urine is inferred rather than observed"
+        }
+      ]
+    },
+    {
+      "row_id": 10209,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs TEST_NAME lists 6 drug groups (amfet.,bents.,opiaatit,kannabis,kokaiini,buprenorfiini) ; in Urine bcs no specimen stated in code, Urine inferred as standard for huumeseulonta ; by Screen method bcs huumeseulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen is stated in TEST_NAME; Urine is inferred from standard drug screening practice"
+        }
+      ]
+    },
+    {
+      "row_id": 10210,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs TEST_NAME specifies 6a with 6 drug groups (amfetamiini,bentsodiatsepiinit,buprenorfiini,kannabis,kokaiini,opi) ; in Urine bcs no specimen stated in code, Urine inferred for Finnish workplace drug testing ; by Screen method bcs no method stated in code, Screen method inferred for workplace drug test panel and no un-methoded general panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "neither Urine specimen nor Screen method is explicitly stated in TEST_NAME; both are inferred from Finnish workplace drug testing practice"
+        }
+      ]
+    },
+    {
+      "row_id": 10211,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs TEST_NAME specifies huum6a and lists 6 drug groups (amfetamiinit,bentsodiatsepiinit,buprenorfiini,kannabis,kokaiini,opiaatit) ; in Urine bcs u- prefix ; by Screen method bcs standard 6-drug urine screen panel and no un-methoded general panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "pos_neg_p shows NEG 92%, suggesting a single summary result under this code rather than separate component rows; no [Presence] LOINC candidate for overall drugs of abuse in Urine is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 10212,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs TEST_NAME lists 6 drug groups (amfet.,bents.,opiaatit,kannabis,kokaiini,buprenorfiini) ; in Urine bcs u- prefix ; by Screen method bcs huumeseulonta",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All five rows in group 236 are Finnish multi-drug abuse screening panels (5- or 6-analyte panels) and all five could be mapped to LOINC `in_target` concepts (`42870589` for the 6-drug panels and `40768439` for the 5-drug panel). Rows `10208`, `10209`, and `10210` lack an explicit specimen prefix (`u-`) in `TEST_NAME`, and `10210` (`työpaikanhuumetutkimus6a`) also lacks an explicit screening word (`seula`/`seulonta`), so their mappings carry `medium` certainty due to inferring Urine (and Screen method for `10210`). Row `10211` (`u-huum6a:...`) is notable because `pos_neg_p` shows `NEG 92%`, indicating laboratories report a single summary negative result under the panel code; the earlier pass guessed `Drugs of abuse [Presence] in Urine by Screen method`, which is not in the candidate list, leaving `Drugs of abuse panel - Urine by Screen method` (`42870589`) vs `Drugs identified in Urine by Screen method Nominal` (`3011288`) as the closest options. Overall, the candidate list lacked a specimen-free drug screen panel and a `[Presence]` summary concept for overall drugs of abuse in urine, while the earlier pass's drug-by-drug panel guesses retrieved appropriate drug-of-abuse panel concepts via semantic search."
+}

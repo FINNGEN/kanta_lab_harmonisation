@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,225 +142,69 @@ Here is group 3.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3020416 | Erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*12/L | 1.000 | 220,404,730 |
-| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 140,363,950 |
-| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 164,852,120 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 143,776,910 |
-| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 153,493,630 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 1.000 | 613,875,770 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 169,163,810 |
-| 3023314 | Hematocrit [Volume Fraction] of Blood by Automated count | LOINC | TRUE | % | 1.000 | 215,020,860 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 213,920,280 |
-| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 158,057,640 |
-| 3037511 | Lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 184,384,600 |
-| 3012030 | MCH [Entitic mass] by Automated count | LOINC | TRUE | pg | 1.000 | 223,843,360 |
-| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 137,788,160 |
-| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 162,710,420 |
-| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 142,440,150 |
-| 3024929 | Platelets [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 220,887,590 |
-| 3023599 | MCV [Entitic mean volume] in Red Blood Cells by Automated count | LOINC | TRUE | fL | 0.982 | 221,833,740 |
-| 3009744 | MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count | LOINC | TRUE | g/L | 0.974 | 210,549,670 |
-| 42869588 | Hematocrit [Pure volume fraction] of Blood by Automated count | LOINC | TRUE |  | 0.963 | 1,850 |
-| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.955 | 4,637,190 |
-| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.952 | 16,728,500 |
-| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.948 | 9,813,340 |
-| 3016682 | Platelets [#/volume] in Plasma by Automated count | LOINC | TRUE | 10*9/L | 0.945 | 368,958,620 |
-| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.940 | 1,283,810 |
-| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.938 | 5,629,740 |
-| 1616298 | Platelets [#/volume] in Blood by Automated count.optical | LOINC | TRUE | 10*9/L | 0.937 | 0 |
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 0.936 | 361,155,380 |
-| 3041084 | Immature granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.935 | 24,510,690 |
-| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.933 | 2,504,440 |
-| 3003159 | Erythrocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.929 | 80,110 |
-| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.927 | 1,878,280 |
-| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.925 | 1,990,990 |
-| 3006696 | Leukocytes [#/volume] in Specimen by Automated count | LOINC | TRUE | 10*9/L | 0.924 | 11,291,410 |
-| 3028022 | Lymphocytes [#/volume] in Specimen by Automated count | LOINC | TRUE | 10*9/L | 0.923 | 13,629,720 |
-| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.921 | 252,239,060 |
-| 3033622 | Lymphocytes/Leukocytes in Specimen by Automated count | LOINC | TRUE | % | 0.920 | 353,140 |
-| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.920 | 267,035,210 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.919 | 3,885,950 |
-| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.917 | 255,264,390 |
-| 3038058 | Lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.917 | 5,701,050 |
-| 3030232 | Leukocytes other [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.916 | 0 |
-| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.915 | 263,055,230 |
-| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.913 | 276,690,310 |
-| 3010834 | Platelets [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.912 | 296,530 |
-| 42869452 | Immature granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.910 | 23,015,120 |
-| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 0.910 | 262,177,290 |
-| 3002864 | Erythrocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.907 | 4,886,040 |
-| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.907 | 5,093,210 |
-| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.906 | 1,900 |
-| 40760954 | Leukocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 57,400 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.906 | 278,180,760 |
-| 42528762 | Erythrocytes [#/volume] in Bone marrow by Automated count | LOINC | TRUE | 10*12/L | 0.905 | 0 |
-| 3027017 | Erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*12/L | 0.905 | 83,150 |
-| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.904 | 17,330 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.903 | 1,890 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.903 | 267,765,170 |
-| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.902 | 80,500 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.901 | 282,512,310 |
-| 42870592 | CBC W Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.901 | 15,180,960 |
-| 3039827 | Platelets [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.900 | 11,552,610 |
-| 3034531 | Granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.899 | 26,001,190 |
-| 3007238 | Nucleated erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.896 | 20,005,040 |
-| 3046553 | Variant lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.895 | 4,030 |
-| 3029315 | Leukocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.892 | 2,363,030 |
-| 3040168 | Immature granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.892 | 22,683,030 |
-| 3004411 | Monocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.892 | 79,190 |
-| 3046900 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.891 | 6,687,880 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 3009923 | Basophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.887 | 8,390 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 375,926,800 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 3014886 | Neutrophils [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.887 | 0 |
-| 40765001 | Erythrocytes [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*15/L | 0.886 | 5,240 |
-| 3007461 | Platelets [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.886 | 67,064,170 |
-| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.885 | 7,427,620 |
-| 3021904 | Hematocrit [Volume Fraction] of Cord blood by Automated count | LOINC | TRUE | % | 0.885 | 1,970 |
-| 42528761 | Leukocytes [#/volume] in Bone marrow by Automated count | LOINC | TRUE | 10*9/L | 0.884 | 0 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.884 | 0 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.883 | 39,847,170 |
-| 3011136 | Eosinophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.882 | 7,070 |
-| 3010748 | Hematocrit/Hemoglobin [Ratio] of Blood by Automated count | LOINC | TRUE |  | 0.882 | 0 |
-| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.881 | 2,670 |
-| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.881 | 1,650 |
-| 1469714 | Platelets [#/volume] in Blood by Automated count --in presence of EDTA to detect possible clumping | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
-| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.879 | 362,010,460 |
-| 40765004 | MCH [Entitic mass] in Fetus by Automated count | LOINC | TRUE | pg | 0.879 | 0 |
-| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.878 | 108,200 |
-| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.877 | 280,827,340 |
-| 40768826 | Monocytes [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.876 | 0 |
-| 40765002 | Hematocrit [Volume Fraction] of Blood from Fetus by Automated count | LOINC | TRUE | 1 | 0.876 | 5,240 |
-| 40760950 | Erythrocytes [#/volume] in Dialysis fluid by Automated count | LOINC | TRUE | 10*12/L | 0.876 | 0 |
-| 43055373 | Basophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.875 | 2,740 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.875 | 237,200 |
-| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.874 | 0 |
-| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.874 | 19,828,660 |
-| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.873 | 9,500 |
-| 3016970 | Eosinophils/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.872 | 221,780 |
-| 40765007 | MCHC [Entitic Mass/volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | g/L | 0.872 | 0 |
-| 3020775 | Erythrocytes [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.872 | 17,540 |
-| 40765005 | Platelets [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*9/L | 0.871 | 0 |
-| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.871 | 1,803,510 |
-| 43055371 | Lymphocytes/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.870 | 1,670 |
-| 3005940 | Basophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.870 | 2,500 |
-| 3002521 | Monocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.869 | 0 |
-| 3019402 | Monocytes Abnormal/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.869 | 0 |
-| 3030332 | Immature monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.868 | 0 |
-| 44816673 | Platelets [#/volume] in Platelet rich plasma by Automated count | LOINC | TRUE | 10*9/L | 0.868 | 0 |
-| 3013942 | Lymphocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.868 | 11,050 |
-| 3026710 | Lymphocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*6/L | 0.866 | 14,860 |
-| 3030357 | Immature monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.866 | 0 |
-| 3042527 | Neutrophils.immature/Leukocytes in Blood | LOINC | TRUE | % | 0.865 | 5,527,820 |
-| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.865 | 0 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.865 | 1,963,280 |
-| 43055372 | Eosinophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.864 | 1,670 |
-| 3010332 | Basophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.864 | 0 |
-| 3031639 | Reticulocytes panel - Blood | LOINC | TRUE |  | 0.864 | 79,990 |
-| 1988081 | Hematocrit [Pure volume fraction] of Cord blood by Automated count | LOINC | TRUE | % | 0.863 | 0 |
-| 3001465 | Band form neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.863 | 325,080 |
-| 3011429 | Monocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.863 | 10,660 |
-| 42869449 | Platelets reticulated [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.862 | 130,690 |
-| 3031368 | Variant lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.862 | 287,160 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 3028920 | Lymphocytes Immunoblastic [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.861 | 0 |
-| 3013950 | Basophils+Eosinophils+Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.860 | 55,330 |
-| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.860 | 0 |
-| 3003611 | Monocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.859 | 67,380 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
-| 40768824 | Eosinophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.858 | 0 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.858 | 211,920 |
-| 3003540 | Lymphocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.856 | 88,370 |
-| 3050479 | Immature granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.856 | 33,833,080 |
-| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.855 | 25,700 |
-| 3022919 | MCV [Entitic mean volume] in Cord blood by Automated count | LOINC | TRUE | fL | 0.855 | 66,530 |
-| 43055369 | Neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.854 | 5,500 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.853 | 0 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
-| 3003338 | MCHC [Entitic Mass/volume] in Red Blood Cells | LOINC | TRUE | g/L | 0.851 | 412,003,450 |
-| 3014528 | Neutrophils [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.851 | 0 |
-| 3029798 | Monocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,760 |
-| 43055370 | Monocytes/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.846 | 1,670 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 3023468 | Monocytes Abnormal [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
-| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.844 | 10,781,090 |
-| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.835 | 325,230 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.833 | 0 |
-| 3044916 | Immature granulocytes [Presence] in Blood by Automated count | LOINC | TRUE |  | 0.832 | 8,166,690 |
-| 40765003 | MCV [Entitic mean volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | fL | 0.832 | 4,570 |
-| 3028895 | Lymphoblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.830 | 1,750 |
-| 3038784 | Granulocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.827 | 5,830 |
-| 40771529 | Immature granulocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.826 | 0 |
-| 40761511 | CBC panel - Blood by Automated count | LOINC | TRUE |  | 0.821 | 5,911,060 |
-| 40758561 | Immature cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.818 | 9,080 |
-| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.817 | 487,640 |
-| 3035941 | MCH [Entitic mass] | LOINC | TRUE | pg | 0.817 | 347,881,280 |
-| 3024731 | MCV [Entitic mean volume] in Red Blood Cells | LOINC | TRUE | fL | 0.814 | 360,858,490 |
-| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 0.811 | 394,980,000 |
-| 40762877 | Neutrophils.immature/Leukocytes in Body fluid | LOINC | TRUE | % | 0.808 | 0 |
-| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.808 | 64,470 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.808 | 2,932,900 |
-| 37474072 | Immature granulocyte count in blood | SNOMED | FALSE |  | 0.805 | 0 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.802 | 0 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.799 | 11,134,140 |
-| 40762530 | MCHC [Entitic Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.797 | 0 |
-| 3051314 | MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood | LOINC | TRUE | g/L | 0.797 | 1,350 |
-| 36660656 | CBC W Differential panel - Stem cell product | LOINC | TRUE |  | 0.788 | 0 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.786 | 18,125,380 |
-| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.785 | 1,185,480 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.780 | 5,390,340 |
-| 3002736 | Platelet distribution width [Entitic volume] in Blood by Automated count | LOINC | TRUE | fL | 0.774 | 15,706,740 |
-| 3051341 | MCH [Entitic mass] in Cord blood | LOINC | TRUE | pg | 0.767 | 11,720 |
-| 3019897 | Erythrocyte [DistWidth] in Red Blood Cells by Automated count | LOINC | TRUE | % | 0.762 | 187,023,820 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.741 | 684,850 |
-| 40761509 | Erythrocyte morphology panel - Blood | LOINC | TRUE |  | 0.702 | 87,200 |
-| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.645 | 0 |
+| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 407,178,970 |
+| 3026782 | Osmolality of Urine | LOINC | TRUE | mmol/kg | 1.000 | 1,849,520 |
+| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.932 | 12,293,620 |
+| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 0.930 | 185,449,030 |
+| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.922 | 5,620,990 |
+| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.917 | 300,519,620 |
+| 3029859 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M | LOINC | TRUE | mL/min | 0.909 | 1,502,770 |
+| 3965919 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)/1.73 sq M | LOINC | TRUE | mL/min | 0.899 | 0 |
+| 1619025 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.895 | 19,297,660 |
+| 42869913 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population | LOINC | TRUE | mL/min | 0.893 | 16,400 |
+| 3006147 | Osmolality of 24 hour Urine | LOINC | TRUE | mmol/kg | 0.859 | 10,800 |
+| 40758490 | Osmolality of Urine--baseline | LOINC | TRUE | mmol/kg | 0.855 | 0 |
+| 37398646 | Urine osmolality | SNOMED | TRUE |  | 0.851 | 0 |
+| 3051698 | Osmolality of Urine by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.845 | 18,180 |
+| 4193226 | Osmolality measurement, urine | SNOMED | TRUE |  | 0.834 | 5,086,180 |
+| 40760486 | Osmolality of 12 hour Urine | LOINC | TRUE | mmol/kg | 0.806 | 0 |
+| 3028160 | Osmolality of Specimen | LOINC | TRUE | mmol/kg | 0.800 | 30,430 |
+| 36659836 | Osmolality of Urine from Fetus | LOINC | TRUE | mmol/kg | 0.795 | 0 |
+| 4237146 | Osmolality | SNOMED | TRUE |  | 0.792 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 81 | b-pvk(pi) |  |  | 995 | 596 | 100% | name | 100 |  |  | N[995] |  |  |  | Blood |  | CBC panel - Blood |
-| 82 | b-pvk+eo |  |  | 1366 | 987 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 83 | b-pvk+ne |  |  | 301722 | 44680 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 84 | b-pvk+ner |  |  | 560 | 233 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC and Reticulocytes panel - Blood |
-| 85 | b-pvk+t+e |  |  | 1492 | 977 | 100% | name | 100 |  |  | N[85] |  |  |  | Blood |  | CBC W Differential panel - Blood |
-| 86 | b-pvk+t+n |  |  | 20015 | 2353 | 100% | name | 100 |  |  | N[211] |  |  |  | Blood |  | CBC panel - Blood |
-| 87 | b-pvk+t+ne |  |  | 1150 | 244 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 88 | b-pvk+t+r |  |  | 713 | 521 | 100% | name | 100 |  |  | N[172] |  |  |  | Blood |  | CBC and Reticulocytes panel - Blood |
-| 89 | b-pvk+tkd,baso | % | % | 4387 | 573 | 50% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9] | AF[0,1] AM[0,1] MF[0,1] | N[4097];H[290] |  |  |  | Blood |  | Basophils/100 leukocytes in Blood by Automated count |
-| 90 | b-pvk+tkd,baso | e9/l | e9/l | 4346 | 573 | 50% | name+unit+values | 0 | [0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06] | AF[0,0.09] AM[0,0.09] MF[0,0.09] | N[4219];H[127] |  |  |  | Blood |  | Basophils [#/volume] in Blood by Automated count |
-| 91 | b-pvk+tkd,eo | % | % | 4389 | 573 | 50% | name+unit+values | 0 | [0.3, 1, 1.4, 1.9, 2.4, 2.9, 3.5, 4.3, 5.7] | AF[1,6] AM[1,6] MF[1,6] | N[3127];L[873];H[389] |  |  |  | Blood |  | Eosinophils/100 leukocytes in Blood by Automated count |
-| 92 | b-pvk+tkd,eo | e9/l | e9/l | 4356 | 573 | 50% | name+unit+values | 0 | [0.02, 0.07, 0.1, 0.13, 0.16, 0.2, 0.24, 0.3, 0.39] | AF[0.01,0.4] AM[0.01,0.4] MF[0.01,0.4] | N[3682];L[292];H[382] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood by Automated count |
-| 93 | b-pvk+tkd,eryt | e12/l | e12/l | 4432 | 574 | 99% | name+unit+values | 0 | [3.7, 4, 4.2, 4.3, 4.5, 4.6, 4.7, 4.88, 5.1] | AF[3.9,5.2] AM[4.2,5.7] MF[3.9,5.2] | N[3388];L[917];H[127] |  |  |  | Blood |  | Erythrocytes [#/volume] in Blood by Automated count |
-| 94 | b-pvk+tkd,hb | g/l | g/l | 4432 | 574 | 99% | name+unit+values | 0 | [110, 120, 126, 130, 134, 138, 141, 145, 152] | AF[117,155] AM[134,167] MF[117,155] | N[3118];L[1177];H[137] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 95 | b-pvk+tkd,hkr | osuus | ratio | 4431 | 574 | 99% | name+unit+values | 0 | [0.34, 0.365, 0.38, 0.39, 0.401, 0.41, 0.42, 0.43, 0.445] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] | N[3396];L[919];H[116] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood by Automated count |
-| 96 | b-pvk+tkd,ig | % | % | 4380 | 572 | 50% | name+unit+values | 0 | [0, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3, 0.4, 0.7] |  |  |  |  |  | Blood |  | Granulocytes.immature/100 leukocytes in Blood by Automated count |
-| 97 | b-pvk+tkd,ig | e9/l | e9/l | 4330 | 572 | 50% | name+unit+values | 0 | [0, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.03, 0.06] |  |  |  |  |  | Blood |  | Granulocytes.immature [#/volume] in Blood by Automated count |
-| 98 | b-pvk+tkd,leuk | e9/l | e9/l | 4441 | 574 | 99% | name+unit+values | 0 | [4.6, 5.2, 5.8, 6.4, 7, 7.6, 8.3, 9.2, 10.7] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] | N[3025];L[58];H[1358] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood by Automated count |
-| 99 | b-pvk+tkd,lymph | % | % | 4402 | 573 | 50% | name+unit+values | 0 | [14.6, 18.8, 22.2, 24.9, 27.9, 30.8, 33.8, 37.6, 42.6] | AF[18,52] AM[18,52] MF[18,52] | N[3535];L[788];H[79] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood by Automated count |
-| 100 | b-pvk+tkd,lymph | e9/l | e9/l | 4367 | 573 | 50% | name+unit+values | 0 | [1.07, 1.3, 1.5, 1.67, 1.87, 2.05, 2.27, 2.58, 3.02] | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[3502];L[662];H[203] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood by Automated count |
-| 101 | b-pvk+tkd,mch | pg | pg | 4427 | 573 | 99% | name+unit+values | 0 | [27, 29, 29, 30, 30, 31, 31, 32, 32] | AF[27,33] AM[27,33] MF[27,33] | N[4004];L[265];H[158] |  |  |  | Blood |  | MCH [Entitic mass] by Automated count |
-| 102 | b-pvk+tkd,mchc | g/l | g/l | 4422 | 573 | 99% | name+unit+values | 0 | [317, 323, 327, 330, 333, 336, 340, 344, 349] | AF[320,355] AM[320,355] MF[320,355] | N[3651];L[608];H[163] |  |  |  | Blood |  | MCHC [Entitic Mass/volume] by Automated count |
-| 103 | b-pvk+tkd,mcv | fl | fl | 4433 | 574 | 99% | name+unit+values | 0 | [84, 86, 88, 89, 90, 92, 93, 94, 96] | AF[82,98] AM[82,98] MF[82,98] | N[4013];L[231];H[189] |  |  |  | Blood |  | MCV [Entitic mean volume] by Automated count |
-| 104 | b-pvk+tkd,mono | % | % | 4397 | 572 | 50% | name+unit+values | 0 | [6.4, 7.5, 8.2, 8.8, 9.4, 10, 10.7, 11.6, 13.1] | AF[4,12] AM[4,12] MF[4,12] | N[3640];L[41];H[716] |  |  |  | Blood |  | Monocytes/100 leukocytes in Blood by Automated count |
-| 105 | b-pvk+tkd,mono | e9/l | e9/l | 4365 | 573 | 50% | name+unit+values | 0 | [0.41, 0.48, 0.54, 0.59, 0.65, 0.7, 0.78, 0.87, 1.03] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] | N[3168];L[10];H[1187] |  |  |  | Blood |  | Monocytes [#/volume] in Blood by Automated count |
-| 106 | b-pvk+tkd,neut | % | % | 4407 | 573 | 50% | name+unit+values | 0 | [43.3, 48, 51.8, 55.3, 58.5, 61.7, 65.4, 69.3, 74.3] | AF[35,72] AM[35,72] MF[35,72] | N[3684];L[112];H[611] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 107 | b-pvk+tkd,neut | e9/l | e9/l | 4373 | 573 | 50% | name+unit+values | 0 | [2.18, 2.66, 3.1, 3.54, 4, 4.52, 5.12, 5.92, 7.36] | AF[1.6,6.3] AM[1.6,6.3] MF[1.6,6.3] | N[3534];L[106];H[733] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood by Automated count |
-| 108 | b-pvk+tkd,rdw | % | % | 4300 | 568 | 99% | name+unit+values | 0.02 | [12.5, 12.8, 13.2, 13.5, 13.8, 14.1, 14.6, 15.1, 16.5] | AF[0,15] AM[0,14] MF[0,15] | N[2998] |  |  |  | Blood |  | Erythrocyte distribution width [Ratio] by Automated count |
-| 109 | b-pvk+tkd,trom | e9/l | e9/l | 4413 | 573 | 99% | name+unit+values | 0 | [164, 191, 210, 228, 247, 268, 293, 327, 371] | AF[150,360] AM[150,360] MF[150,360] | N[3610];L[282];H[521] |  |  |  | Blood |  | Platelets [#/volume] in Blood by Automated count |
-| 110 | b-pvk-t |  |  | 1651 | 579 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 111 | b-pvk-tkd |  |  | 5226 | 1045 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC W Auto Differential panel - Blood |
-| 112 | b-pvkt |  |  | 543141 | 99400 | 100% | name | 100 |  |  | A[46] |  |  |  | Blood |  | CBC panel - Blood |
-| 113 | b-pvkt+re |  |  | 3049 | 2179 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC and Reticulocytes panel - Blood |
-| 114 | b-pvktkdr |  |  | 6464 | 1616 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC W Auto Differential and Reticulocytes panel - Blood |
-| 115 | b-pvktmdp |  |  | 1012 | 857 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC W Differential panel - Blood |
-| 116 | b-pvktnee |  |  | 9809 | 610 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 117 | b-pvktp |  |  | 5212 | 3895 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 118 | pvk+neut |  |  | 535 | 221 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC panel - Blood |
+| 115 | 11736 |  |  | 267 | 255 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 116 | 11737 |  |  | 157 | 139 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 117 | 11821 | mosm/kgh2o | mosm/kgh2o | 465 | 259 | 97% | name+unit+values | 0 | [295, 346, 388, 420, 453, 489, 528, 602, 670] |  | A[52] |  |  |  |  |  | Osmolality of Urine |
+| 118 | 21318 |  |  | 793 | 642 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 119 | 21550 |  |  | 2882 | 346 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |  |
+| 120 | 21585 | ug/l | ug/l | 1430 | 276 | 81% | name+unit+values | 0 | [0.09, 0.14, 0.25, 0.51, 1.4, 3.24, 5.53, 7.58, 10.4] |  | A[444] |  |  |  |  |  |  |
+| 121 | 21585 |  |  | 333 | 85 | 19% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 122 | 21586 |  |  | 2059 | 2045 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 123 | 21594 |  |  | 422 | 248 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 124 | 21595 |  |  | 775 | 350 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 125 | 21610 |  |  | 707 | 695 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 126 | 21622 | ug/l | ug/l | 16261 | 821 | 99% | name+unit+values | 0 | [4.8, 5.8, 6.6, 7.4, 8.1, 9, 9.9, 11.1, 12.9] |  |  |  |  |  |  |  |  |
+| 127 | 21622 |  |  | 198 | 138 | 1% | name | 100 |  |  |  | BELOW 86% |  |  |  |  |  |
+| 128 | 21623 | ug/l | ug/l | 378 | 43 | 94% | name+unit | 0 |  |  |  |  |  |  |  |  |  |
+| 129 | 21665 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 130 | 21666 |  |  | 134 | 126 | 100% | name | 100 |  |  |  | NEG 93% |  |  |  |  |  |
+| 131 | 21667 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 132 | 21668 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 133 | 21669 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 134 | 21674 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 135 | 21736 |  |  | 122 | 106 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 136 | 21741 | u/ml | u/ml | 135 | 120 | 100% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.02, 0.03, 0.1, 0.45, 16.9] |  | A[31] |  |  |  |  |  |  |
+| 137 | 21743 |  |  | 103 | 102 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 138 | 21767 | u/ml | u/ml | 220 | 218 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.06, 0.08, 0.11, 0.14, 0.3, 0.9] |  | A[37] |  |  |  |  |  |  |
+| 139 | 21773 |  |  | 2660 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 140 | 21777 | mg/l | mg/l | 246 | 242 | 100% | name+unit+values | 0 | [16, 20, 25, 31, 37, 42, 49, 60.44, 85] |  | A[140] |  |  |  |  |  |  |
+| 141 | 21792 | mg | mg | 353 | 232 | 71% | name+unit+values | 0 | [98, 137, 172, 220, 317, 531, 981, 1710, 3100] |  | A[315] |  |  |  |  |  |  |
+| 142 | 21792 |  |  | 142 | 105 | 29% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 143 | 21794 |  |  | 149 | 144 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 144 | 21795 |  |  | 2962 | 2484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 145 | 21808 |  |  | 845 | 844 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 146 | 21816 | u/l | u/l | 256 | 206 | 94% | name+unit+values | 0 | [0, 0, 0, 0, 1, 3, 5, 9, 20] |  |  |  |  |  |  |  |  |
+| 147 | 21819 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 148 | 21820 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 149 | 21821 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 150 | 21822 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 151 | 21904 | ml/min/173m2 | ml/min/173m2 | 889 | 521 | 100% | name+unit+values | 0 | [19, 26, 32, 38, 45, 52, 62, 72, 87] |  | A[718] |  |  |  |  |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
+| 152 | 21905 |  |  | 1603 | 578 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 153 | 21909 |  |  | 1415 | 1186 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |  |
+| 154 | 23581 |  |  | 105 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 155 | 23583 |  |  | 390 | 383 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
 

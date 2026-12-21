@@ -1,670 +1,462 @@
 {
   "rows": [
     {
-      "row_id": 3902,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs c-resktiivinenproteiini (typo for C-reaktiivinen proteiini) ; [Mass/volume] bcs UNIT mg/l and value_deciles 6..91 ; in Serum, Plasma or Blood bcs prefix b- (Blood) and no plain Blood-only candidate exists",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood CRP is calibrated and reported as plasma-equivalent, and has 19.5M records vs 0 for 1091617"
-        }
-      ]
-    },
-    {
-      "row_id": 3903,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs c-resktiivinenproteiini (typo for C-reaktiivinen proteiini) ; [Mass/volume] bcs pos_neg_p ABOVE 2%, BELOW 90% indicating censored quantitative values in standard Finnish mg/l ; in Serum, Plasma or Blood bcs prefix b- (Blood)",
+      "row_id": 3791,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae bcs ct and gc in -ctgcnh,tk ; DNA panel bcs nh (nucleic acid) and combined code matching n=154 with individual -ctnh,tk and -gcnh,tk rows ; in Specimen bcs no specimen prefix before hyphen",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood CRP is calibrated and reported as plasma-equivalent"
-        }
-      ]
-    },
-    {
-      "row_id": 3904,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 5..89 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood CRP is reported as plasma-equivalent"
-        }
-      ]
-    },
-    {
-      "row_id": 3905,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p ABOVE 2%, BELOW 96% and reference_ranges [0,10] indicating censored quantitative mg/l values ; in Serum, Plasma or Blood bcs prefix b- (Blood)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood CRP is reported as plasma-equivalent"
-        }
-      ]
-    },
-    {
-      "row_id": 3906,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs value_missing_p 0, UNIT mg/l, value_deciles 7..96 and reference_ranges [0,10] overriding -o suffix ; in Serum, Plasma or Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood CRP is reported as plasma-equivalent"
-        }
-      ]
-    },
-    {
-      "row_id": 3907,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p ABOVE 2%, BELOW 96% and reference_ranges [0,10] showing censored quantitative mg/l values overriding -o suffix ; in Serum, Plasma or Blood bcs prefix b- (Blood)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood CRP is reported as plasma-equivalent"
-        }
-      ]
-    },
-    {
-      "row_id": 3908,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 6..88 and reference_ranges [0,5]/[0,10] ; in Serum, Plasma or Blood bcs prefix b- (Blood) ; no method bcs -vt (vieritutkimus) indicates point-of-care setting rather than specifically Rapid immunoassay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care CRP (-vt / vieritutkimus) is typically performed using a rapid immunoassay device"
+          "omop_concept_id": "40766734",
+          "reason": "nh means nucleic acid and could represent rRNA panel by NAA with probe detection rather than DNA panel"
         },
         {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood POCT CRP is reported as plasma-equivalent without method"
+          "omop_concept_id": "3036736",
+          "reason": "If -ctgcnh,tk reports a single combined presence result rather than ordering a panel"
         }
       ]
     },
     {
-      "row_id": 3909,
-      "omop_concept_id": "1091617",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p ABOVE 1%, BELOW 98% and reference_ranges [,10] indicating censored quantitative mg/l ; in Serum, Plasma or Blood bcs prefix b- (Blood) ; no method bcs -vt (vieritutkimus) states POCT setting rather than immunoassay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care CRP (-vt / vieritutkimus) is typically performed using a rapid immunoassay device"
-        },
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Used if whole-blood POCT CRP is reported as plasma-equivalent without method"
-        }
-      ]
-    },
-    {
-      "row_id": 3910,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 6..109 indicate mg/l and contradict low-share (8%) UNIT 1 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT is recorded as 1 (unit_share 8%), which conflicts with deciles 6..109 indicating mg/l"
-        },
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen is stated in the name, so Blood could also be included"
-        }
-      ]
-    },
-    {
-      "row_id": 3911,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 4..125 and reference_ranges [0,3] ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen is stated in the name, so Serum, Plasma or Blood could also fit"
-        }
-      ]
-    },
-    {
-      "row_id": 3912,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 6..106, reference_ranges [0,3] and pos_neg_p BELOW 86% indicating mg/l ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen is stated in the name, so Serum, Plasma or Blood could also fit"
-        }
-      ]
-    },
-    {
-      "row_id": 3913,
-      "omop_concept_id": "3010156",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 0.3..4.5 ; in Serum or Plasma bcs seerumista (serum) ; by High sensitivity method bcs herkkä and low deciles 0.3..4.5",
+      "row_id": 3792,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs ct and nh in -ctnh,tk ; [Presence] bcs pos_neg_p is POS 5%, NEG 95% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh (nucleic acid)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3914,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 5..52 ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika (rapid test)",
+      "row_id": 3793,
+      "omop_concept_id": "3011371",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs gc and nh in -gcnh,tk ; [Presence] bcs pos_neg_p is NEG 100% ; in Specimen bcs no specimen prefix before hyphen ; by NAA with probe detection bcs nh (nucleic acid)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020460",
-          "reason": "Plainer Serum or Plasma concept without method, in case rapid test is not an immunoassay"
-        },
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Plainer Serum, Plasma or Blood concept without method"
+          "omop_concept_id": "3045028",
+          "reason": "nh stands for nucleic acid and could represent rRNA rather than DNA"
         }
       ]
     },
     {
-      "row_id": 3915,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs pos_neg_p BELOW 97% confirming censored quantitative values in standard Finnish mg/l ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika (rapid test)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Plainer Serum or Plasma concept without method and missing unit"
-        },
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Plainer Serum, Plasma or Blood concept without method"
-        }
-      ]
-    },
-    {
-      "row_id": 3916,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 6.4..108 and pos_neg_p ABOVE 1%, BELOW 41% indicating mg/l ; in Serum, Plasma or Blood bcs veri (blood) ; by Rapid immunoassay bcs pikatesti (rapid test)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Plainer Serum, Plasma or Blood concept without Rapid immunoassay method"
-        }
-      ]
-    },
-    {
-      "row_id": 3917,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 5..75 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs veri and b-crp-pt (blood) ; by Rapid immunoassay bcs pikatesti and -pt (rapid test)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Plainer Serum, Plasma or Blood concept without Rapid immunoassay method"
-        }
-      ]
-    },
-    {
-      "row_id": 3918,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 5..100 and reference_ranges [0,10] ; in Serum or Plasma bcs plasmasta (from plasma) ; no method bcs vieritesti indicates POCT setting rather than specifically Rapid immunoassay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care plasma CRP (vieritesti) is typically performed by a rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 3919,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 1.8..92 indicating mg/l ; in Serum or Plasma bcs no specimen stated in code (tk:ntekemä means done by health center)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen is stated in the name, so Blood could also be included"
-        }
-      ]
-    },
-    {
-      "row_id": 3920,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 2.1..78 indicating mg/l ; in Serum or Plasma bcs no specimen stated in code ; no method bcs vieritesti states POCT setting",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen is stated in the name, so Serum, Plasma or Blood could also fit"
-        },
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care CRP (vieritesti) is commonly performed by a rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 3921,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 5..85 and reference_ranges [0,10] ; in Serum or Plasma bcs no specimen stated in code ; no method bcs vieritutkimus states POCT setting",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen is stated in the name, so Serum, Plasma or Blood could also fit"
-        },
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care CRP (vieritutkimus) is commonly performed by a rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 3922,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 6..112, reference_ranges [0,10] and pos_neg_p ABOVE 2%, BELOW 56% indicating mg/l ; in Serum or Plasma bcs no specimen stated in code ; no method bcs vieritutkimus states POCT setting",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen is stated in the name, so Serum, Plasma or Blood could also fit"
-        },
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care CRP (vieritutkimus) is commonly performed by a rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 3923,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 3.1..97 ; in Serum or Plasma bcs plasmasta (from plasma) ; no method bcs vieritutkimus states POCT setting",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care plasma CRP (vieritutkimus) is commonly performed by a rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 3924,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 5..53 and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika (rapid test)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Plainer Serum or Plasma concept without method"
-        },
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Plainer Serum, Plasma or Blood concept without method"
-        }
-      ]
-    },
-    {
-      "row_id": 3925,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs pos_neg_p BELOW 96% and reference_ranges [0,10] indicating censored quantitative mg/l ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika (rapid test)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Plainer Serum or Plasma concept without method"
-        },
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Plainer Serum, Plasma or Blood concept without method"
-        }
-      ]
-    },
-    {
-      "row_id": 3926,
-      "omop_concept_id": "3051387",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Capillary blood",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 6..95 ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "row_id": 3794,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hb,tk ; [Mass/volume] bcs value_deciles 99-150 fit g/L ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3927,
-      "omop_concept_id": "3051387",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Capillary blood",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 1.7..89 and reference_ranges [,5] ; in Capillary blood bcs cp- (capillary plasma) and ihopiston (skin puncture)",
+      "row_id": 3795,
+      "omop_concept_id": "1469723",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin I.cardiac bcs tni in b-tnipika ; [Mass/volume] bcs UNIT ug/l and value_deciles 0-0.02 ; in Serum, Plasma or Blood bcs b- prefix (Blood) ; by Rapid immunoassay bcs pika (rapid test)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020460",
-          "reason": "Prefix cp- specifically denotes capillary plasma rather than whole capillary blood"
+          "omop_concept_id": "3033745",
+          "reason": "Exact Blood specimen and 38.6M record_count if rapid immunoassay method is omitted"
         }
       ]
     },
     {
-      "row_id": 3928,
-      "omop_concept_id": "3051387",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Capillary blood",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 1.2..9, reference_ranges [,5] and pos_neg_p ABOVE 6%, BELOW 38% indicating mg/l ; in Capillary blood bcs cp- (capillary plasma) and ihopiston (skin puncture)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020460",
-          "reason": "Prefix cp- specifically denotes capillary plasma rather than whole capillary blood"
-        }
-      ]
-    },
-    {
-      "row_id": 3929,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 6..90 and reference_ranges [0,10] ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen prefix is present, so Serum, Plasma or Blood could also apply"
-        }
-      ]
-    },
-    {
-      "row_id": 3930,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p ABOVE 2%, BELOW 96% and reference_ranges [0,10] indicating censored quantitative mg/l ; in Serum or Plasma bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "No specimen prefix is present, so Serum, Plasma or Blood could also apply"
-        }
-      ]
-    },
-    {
-      "row_id": 3931,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 14..154 and reference_ranges [,10] ; in Serum or Plasma bcs prefix fp- (Fasting plasma) and no fasting CRP candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Prefix fp- specifies a fasting sample, which is not represented among the CRP candidates"
-        }
-      ]
-    },
-    {
-      "row_id": 3932,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p BELOW 100% and reference_ranges [,10] indicating censored quantitative mg/l ; in Serum or Plasma bcs prefix fp- (Fasting plasma) and no fasting CRP candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Prefix fp- specifies a fasting sample (not in candidates) and UNIT is missing"
-        }
-      ]
-    },
-    {
-      "row_id": 3933,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 3..138 and reference_ranges [,4] ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3934,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs pos_neg_p BELOW 98% and reference_ranges [,4] indicating censored quantitative mg/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "row_id": 3796,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt,tk ; [Mass/volume] bcs pos_neg_p BELOW 89% shows quantitative censored numbers ; in Blood bcs b- prefix",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 3935,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 6..97 and pos_neg_p ABOVE 1%, BELOW 36% indicating mg/l ; in Serum, Plasma or Blood bcs prefix p- (Plasma) ; by Rapid immunoassay bcs pikatesti (rapid test)",
+      "row_id": 3797,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt- ; [Mass/volume] bcs standard quantitative form when no -o suffix or POS/NEG is present ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3798,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-hy ; [Mass/volume] bcs pos_neg_p BELOW 92% (>=50% threshold) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3799,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-o-p ; [Mass/volume] bcs pos_neg_p BELOW 70% (>=50%) and reference_ranges AF[0,2000] override -o ; in Blood bcs b- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020460",
-          "reason": "Narrower Serum or Plasma specimen without Rapid immunoassay method"
+          "omop_concept_id": "1469858",
+          "reason": "Trailing -p may be truncated pika (rapid immunoassay), consistent with the [0,2000] ng/L POC range"
         }
       ]
     },
     {
-      "row_id": 3936,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 2.1..105 indicating mg/l ; in Serum, Plasma or Blood bcs prefix p- (Plasma) ; by Rapid immunoassay bcs pika (rapid test)",
+      "row_id": 3800,
+      "omop_concept_id": "3052931",
+      "omop_concept_name": "Troponin T.cardiac [Presence] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-o-pika ; [Presence] bcs -o suffix with value_missing_p 95.45 and pos_neg_p POS 1%, NEG 52%, BELOW 32% (ABOVE+BELOW <50%) ; in Blood bcs b- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020460",
-          "reason": "Narrower Serum or Plasma specimen without Rapid immunoassay method"
+          "omop_concept_id": "1469858",
+          "reason": "pika indicates rapid immunoassay and reference_ranges AF[0,2000] plus BELOW 32% show quantitative POC values in part of the data"
         }
       ]
     },
     {
-      "row_id": 3937,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 5..114 and reference_ranges [,8] ; in Serum, Plasma or Blood bcs prefix p- (Plasma) ; by Rapid immunoassay bcs pika (rapid test)",
+      "row_id": 3801,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-oho ; [Mass/volume] bcs pos_neg_p BELOW 69% (>=50% threshold) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3802,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-os ; [Mass/volume] bcs pos_neg_p BELOW 79% (>=50%) overrides -o ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3803,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-ospkl ; [Mass/volume] bcs pos_neg_p BELOW 80% (>=50%) overrides -o ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3804,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-pika ; [Mass/volume] bcs pos_neg_p BELOW 65% (>=50%) ; in Serum, Plasma or Blood bcs b- prefix (Blood) ; by Rapid immunoassay bcs pika (rapid test)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020460",
-          "reason": "Narrower Serum or Plasma specimen without Rapid immunoassay method"
+          "omop_concept_id": "3048529",
+          "reason": "Exact Blood specimen and 11.4M record_count if rapid immunoassay method is omitted"
         }
       ]
     },
     {
-      "row_id": 3938,
-      "omop_concept_id": "1469985",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs value_deciles 1.2..8.3, reference_ranges [,8] and pos_neg_p ABOVE 4%, BELOW 72% indicating mg/l ; in Serum, Plasma or Blood bcs prefix p- (Plasma) ; by Rapid immunoassay bcs pika (rapid test)",
+      "row_id": 3805,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-pt ; [Mass/volume] bcs UNIT ng/l and value_deciles 42-239 ; in Blood bcs b- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3020460",
-          "reason": "Narrower Serum or Plasma specimen without Rapid immunoassay method"
+          "omop_concept_id": "1469858",
+          "reason": "-pt may denote pikatesti/POCT, consistent with the AF[0,50] ng/L cutoff"
         }
       ]
     },
     {
-      "row_id": 3939,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 3..131 and reference_ranges [0,4] ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3940,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p BELOW 97% and reference_ranges [0,4] indicating censored quantitative mg/l ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3941,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs value_missing_p 0, UNIT mg/l, value_deciles 6..93 and reference_ranges [0,10] overriding -o suffix ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3942,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p ABOVE 2%, BELOW 94% and reference_ranges [0,10] showing censored quantitative mg/l overriding -o suffix ; in Serum or Plasma bcs prefix p- (Plasma)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3943,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 5..93 and reference_ranges [0,10] ; in Serum or Plasma bcs prefix p- (Plasma) ; no method bcs -vt (vieritutkimus) states POCT setting",
+      "row_id": 3806,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt-pt ; [Mass/volume] bcs pos_neg_p BELOW 92% and reference_ranges AF[0,50] ; in Blood bcs b- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care plasma CRP (-vt / vieritutkimus) is typically performed by a rapid immunoassay"
+          "omop_concept_id": "1469858",
+          "reason": "-pt may denote pikatesti/POCT, consistent with the AF[0,50] ng/L cutoff"
         }
       ]
     },
     {
-      "row_id": 3944,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p ABOVE 3%, BELOW 94% and reference_ranges [0,10] indicating censored quantitative mg/l ; in Serum or Plasma bcs prefix p- (Plasma) ; no method bcs -vt (vieritutkimus) states POCT setting",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469985",
-          "reason": "Point-of-care plasma CRP (-vt / vieritutkimus) is typically performed by a rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 3945,
-      "omop_concept_id": "3010156",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
-      "reasoning": "C reactive protein bcs hscrp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 0.5..4.9 and reference_ranges [,3] ; in Serum or Plasma bcs prefix p- (Plasma) ; by High sensitivity method bcs hs and LongName herkkä menetelmä",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3946,
-      "omop_concept_id": "3010156",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
-      "reasoning": "C reactive protein bcs hscrp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p BELOW 99% confirming censored quantitative values in standard Finnish mg/l ; in Serum or Plasma bcs prefix p- (Plasma) ; by High sensitivity method bcs hs and LongName herkkä menetelmä",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3947,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiiniosoitus ; [Mass/volume] bcs value_missing_p 0, UNIT mg/l, value_deciles 6..106 and reference_ranges [0,10] overriding osoitus ; in Serum or Plasma bcs plasman (plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3948,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiiniosoitus ; [Mass/volume] bcs pos_neg_p ABOVE 3%, BELOW 92% and reference_ranges [0,10] confirming quantitative mg/l overriding osoitus ; in Serum or Plasma bcs plasman (plasma)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3949,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs value_deciles 2.8..71 and pos_neg_p BELOW 26% indicating mg/l ; in Serum or Plasma bcs prefix ps- likely represents Plasma/Serum locally rather than Pharyngeal secretion given systemic CRP values 2.8..71 and ~5.4 tests per subject",
+      "row_id": 3807,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt/pik ; [Mass/volume] bcs no -o suffix and POS+NEG 74% is below 80% ; in Serum, Plasma or Blood bcs b- prefix ; by Rapid immunoassay bcs pik (truncated pika)",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "prefix_meaning decodes ps- as Pharyngeal secretion, which is clinically implausible for systemic CRP deciles 2.8..71; likely local Plasma/Serum abbreviation"
+          "omop_concept_id": "3052931",
+          "reason": "pos_neg_p has 74% POS+NEG and 100% missing numeric values, suggesting qualitative reporting despite being under 80%"
+        },
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Exact Blood specimen if rapid immunoassay method is omitted"
         }
       ]
     },
     {
-      "row_id": 3950,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 0.4..17.1 ; in Serum or Plasma bcs prefix s- (Serum) ; no method bcs code does not state herkkä or high sensitivity",
+      "row_id": 3808,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt/pika ; [Mass/volume] bcs pos_neg_p BELOW 67% (>=50%) ; in Serum, Plasma or Blood bcs b- prefix ; by Rapid immunoassay bcs pika",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3010156",
-          "reason": "Low deciles starting at 0.4 mg/l and reference_ranges [0,3] could reflect a high-sensitivity assay even though not stated in the name"
+          "omop_concept_id": "3048529",
+          "reason": "Exact Blood specimen and 11.4M record_count if rapid immunoassay method is omitted"
         }
       ]
     },
     {
-      "row_id": 3951,
-      "omop_concept_id": "3010156",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
-      "reasoning": "C reactive protein bcs c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 0.4..8.3 and reference_ranges [0,3]/[0,5] ; in Serum or Plasma bcs prefix s- (Serum) ; by High sensitivity method bcs herkkä and low deciles",
+      "row_id": 3809,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tntp ; [Mass/volume] bcs pos_neg_p BELOW 96% and reference_ranges AF[,50] ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Trailing p in b-tntp may be truncated pika (rapid immunoassay), consistent with AF[,50]"
+        }
+      ]
+    },
+    {
+      "row_id": 3810,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp,tk ; [Mass/volume] bcs UNIT mg/l and value_deciles 2-73 ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "No specimen is stated in crp,tk and health center (tk) CRP is often whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3811,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs anti-c3d in e-anti-c3d ; [Presence] bcs pos_neg_p POS 14%, NEG 3% and qualitative Coombs test ; on Red Blood Cells bcs e- (Erythrocyte) prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3952,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 1..57 and reference_ranges [0,10] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 3812,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs anti-igg in e-anti-igg ; [Presence] bcs pos_neg_p POS 90% (>=80%) ; on Red Blood Cells bcs e- (Erythrocyte) prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3953,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p BELOW 99% and reference_ranges [0,10] confirming censored quantitative mg/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 3813,
+      "omop_concept_id": "3042605",
+      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
+      "reasoning": "INR bcs inr in inr,tk and value_deciles 1.8-3.4 matching reference_ranges [2,3] ; in Platelet poor plasma or blood bcs no specimen stated in code ; by Coagulation assay bcs INR is a coagulation assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032080",
+          "reason": "116M record_count if health center (tk) INR is whole blood/capillary POCT"
+        },
+        {
+          "omop_concept_id": "3022217",
+          "reason": "72M record_count if health center (tk) INR is performed on plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3814,
+      "omop_concept_id": "3030960",
+      "omop_concept_name": "Fetal nuchal translucency measured by US",
+      "reasoning": "Fetal nuchal translucency bcs nt- (niskaturvotus) and value_deciles 0.8-1.8 mm matching first-trimester NT ; by US bcs nuchal translucency is an ultrasound measurement",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3815,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-hy ; [Mass/volume] bcs pos_neg_p BELOW 91% (>=50%) and reference_ranges AF[0,40] ; in Serum or Plasma bcs p- (Plasma) prefix",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 3954,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs value_missing_p 0, UNIT mg/l, value_deciles 5..76 and reference_ranges [0,10] overriding -o suffix ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 3816,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-lb ; [Mass/volume] bcs UNIT ng/l and value_deciles 44-425 with AF[,50] ; in Serum or Plasma bcs p- (Plasma) prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3955,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs pos_neg_p ABOVE 1%, BELOW 91% and reference_ranges [0,10] confirming censored quantitative mg/l overriding -o suffix ; in Serum or Plasma bcs prefix s- (Serum)",
+      "row_id": 3817,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-lb ; [Mass/volume] bcs pos_neg_p BELOW 93% and reference_ranges AF[,50] ; in Serum or Plasma bcs p- (Plasma) prefix",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 3956,
-      "omop_concept_id": "3010156",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
-      "reasoning": "C reactive protein bcs hscrp and LongName C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, value_deciles 0.3..5.9 and reference_ranges [0,3]/[0,2.5] ; in Serum or Plasma bcs prefix s- (Serum) ; by High sensitivity method bcs hs and LongName herkkä menetelmä",
-      "certainty": "high",
-      "alternatives": []
+      "row_id": 3818,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-pt ; [Mass/volume] bcs UNIT ng/l and value_deciles 42-327 ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "-pt may denote pikatesti/POCT, consistent with the AF[,50] ng/L cutoff"
+        }
+      ]
+    },
+    {
+      "row_id": 3819,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-pt ; [Mass/volume] bcs pos_neg_p BELOW 97% and reference_ranges AF[,50] ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "-pt may denote pikatesti/POCT, consistent with the AF[,50] ng/L cutoff"
+        }
+      ]
+    },
+    {
+      "row_id": 3820,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt/pik ; [Mass/volume] bcs pos_neg_p BELOW 89% (>=50%) ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs pik (truncated pika)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Exact Serum or Plasma specimen and 2.5M record_count if rapid immunoassay method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 3821,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt/pika ; [Mass/volume] bcs pos_neg_p BELOW 90% (>=50%) ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs pika",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Exact Serum or Plasma specimen and 2.5M record_count if rapid immunoassay method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 3822,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in p-tntpika ; [Mass/volume] bcs pos_neg_p BELOW 97% (>=50%) ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs pika",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Exact Serum or Plasma specimen and 2.5M record_count if rapid immunoassay method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 3823,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tt (tromboplastiiniaika / Owren PT%), UNIT % and reference_ranges [70,130] ; in Platelet poor plasma bcs p- (Plasma) prefix ; by Coagulation assay bcs TT is a coagulation test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033658",
+          "reason": "Prothrombin time (PT) actual/Normal has 8.57M record_count and matches TT literally, though it lacks the plasma specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 3824,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs srtep (typo for strep) and ,tk primary care context where Strep A antigen tests are routine ; [Presence] bcs pos_neg_p NEG 83% (>=80%) ; in Throat bcs ps- (Pharyngeal secretion) prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Could be throat culture if ,tk test is cultured rather than antigen detection"
+        },
+        {
+          "omop_concept_id": "21491660",
+          "reason": "If primary care ,tk implies rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 3825,
+      "omop_concept_id": "3050388",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells bcs tb1antigen-putki (QuantiFERON TB1 tube stimulates CD4+ T-cells) ; [Units/volume] bcs pos_neg_p BELOW 96% (>=50%) ; in Blood bcs IGRA tube test on whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "TB1 tube results in QuantiFERON-TB Gold Plus are typically reported background-corrected (TB1 minus Nil)"
+        }
+      ]
+    },
+    {
+      "row_id": 3826,
+      "omop_concept_id": "36304997",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs tb2antigen-putki (QuantiFERON TB2 tube stimulates CD4+ and CD8+ T-cells) ; [Units/volume] bcs pos_neg_p BELOW 96% (>=50%) ; in Blood bcs IGRA tube test on whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305335",
+          "reason": "TB2 tube results in QuantiFERON-TB Gold Plus are typically reported background-corrected (TB2 minus Nil)"
+        }
+      ]
+    },
+    {
+      "row_id": 3827,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs ctgcnh (CT+NG nucleic acid panel, n=172 paired with u-ctnho,tk and u-gcnho,tk) ; Urine bcs u- prefix ; by NAA with probe detection bcs nh (nucleic acid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen matches DNA rather than rRNA, though it loses the Urine specimen (DNA panel - Urine not in candidate table)"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "If u-ctgcnh,tk is a single combined presence result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3828,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs ct and nh in u-ctnho,tk ; [Presence] bcs o suffix and pos_neg_p POS 5%, NEG 95% ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh (nucleic acid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "nh stands for nucleic acid and could represent rRNA rather than DNA"
+        }
+      ]
+    },
+    {
+      "row_id": 3829,
+      "omop_concept_id": "3003510",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs gc and nh in u-gcnho,tk ; [Presence] bcs o suffix ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh (nucleic acid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763311",
+          "reason": "nh stands for nucleic acid and could represent rRNA rather than DNA"
+        }
+      ]
     }
   ],
-  "reflection": "All 55 rows in group 85 represent C-reactive protein (CRP) tests and could be mapped to `in_target` LOINC concepts, though several candidate-list and data quirks required careful handling:\n\n- **Missing plain Blood and Fasting CRP candidates:** No plain `in Blood` concept (such as LOINC `76485-2`, only the High sensitivity `42870365`) or `--fasting` concept was returned in the candidate list. Consequently, whole-blood codes (`b-crp`, `b-crp-o`, `b-crp-vt`, `b-c-resktiivinenproteiini`) were mapped to `1091617` (`in Serum, Plasma or Blood`), and fasting plasma (`fp-crp`, rows 3931–3932) fell back to plain `3020460` (`in Serum or Plasma`).\n- **Qualitative suffixes (`-o`, `osoitus`) with quantitative data:** Rows 3906–3907 (`b-crp-o`), 3941–3942 (`p-crp-o`), 3954–3955 (`s-crp-o`), and 3947–3948 (`plasmanc-reaktiivinenproteiiniosoitus`) carry qualitative naming, yet either 0% missing numeric values or >90% `ABOVE`/`BELOW` censored reporting (`<5`, `<10`) with `[0,10]` mg/l reference ranges clearly show they are quantitative.\n- **Rapid (`pika`) vs. point-of-care (`vieritutkimus`/`-vt`):** Rows explicitly stating `pika`/`pikatesti` were mapped to `1469985` (`in Serum, Plasma or Blood by Rapid immunoassay`), whereas `vieritutkimus`/`-vt` rows (setting rather than assay method) were mapped to the plainer `1091617` or `3020460` with `1469985` noted as an alternative.\n- **Data anomalies:** Row 3910 (`c-reaktiivinenproteiini`) has `UNIT = 1` (8% share), which is contradicted by deciles `6..109` matching `mg/l`. Row 3949 (`ps-crp`) has `prefix_meaning = Pharyngeal secretion`, which is clinically implausible for systemic CRP deciles `2.8..71` and ~5.4 tests per patient, indicating `ps-` is a local abbreviation for Plasma/Serum."
+  "reflection": "All 39 rows in group 85 could be mapped to standard `in_target` LOINC concepts, though several rows required careful use of `pos_neg_p` and local suffix clues. **Troponin T variants** (`3796`-`3809`, `3815`-`3822`) showed strong `BELOW` censoring (`65%-97%`) even on `-o` codes (`b-tnt-o-p`, `b-tnt-os`, `b-tnt-ospkl`), confirming quantitative reporting; `b-tnt-o-pika` (`3800`) and `b-tnt/pik` (`3807`) sit in a grey zone with mixed `POS/NEG` and `BELOW` results, and trailing `-pt` (`3805`, `3806`, `3818`, `3819`) or `-p` (`3799`, `3809`) may represent POCT rapid tests (`1469858`) but were not explicit enough to assert `by Rapid immunoassay`. **Candidate list gaps**: for `u-ctgcnh,tk` (`3827`), `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection` was missing from the candidate table (only the `rRNA panel - Urine` `42868635` and `DNA panel - Specimen` `43055688` were available), and for `ps-srtep,tk` (`3824`, misspelled `strep`), there was no plain `Streptococcus pyogenes [Presence] in Throat` concept without an `Ag` or `culture` qualifier, forcing a low-certainty choice. Finally, `tb1antigen-putki` (`3825`) and `tb2antigen-putki` (`3826`) cleanly mapped to CD4+ vs CD4+ and CD8+ T-cell IFN-gamma release, though whether Finnish LIS values are background-corrected (`40766800`/`36305335`) remains an alternative to verify."
 }

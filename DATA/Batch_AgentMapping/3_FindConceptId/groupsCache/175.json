@@ -1,0 +1,594 @@
+{
+  "rows": [
+    {
+      "row_id": 7618,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs LongName -Bordetella pertussis, nukleiinihappo and TEST_NAME -bopenho ; [Presence] bcs (kval) in LongName and pos_neg_p POS <1%, NEG 80% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed as standard PCR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7619,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bordetellaparapertussis,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7620,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bordetellapertussis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 63% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7621,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bordetellapertussis,nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7622,
+      "omop_concept_id": "3965975",
+      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Dermatophytes DNA bcs dermatofyytti(silsasieni),nukleiinihappo ; [Presence] bcs standard qualitative reporting of dermatophyte NAA ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7623,
+      "omop_concept_id": "42868426",
+      "omop_concept_name": "Gardnerella vaginalis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Gardnerella vaginalis DNA bcs gardnerellavaginalis,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 52% and value_missing_p 100 ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7624,
+      "omop_concept_id": "44816533",
+      "omop_concept_name": "Bacterial vaginosis DNA panel - Vaginal fluid by NAA with probe detection",
+      "reasoning": "Bacterial vaginosis DNA panel bcs bakteerivaginoosi,nukleiinihappo ; in Vaginal fluid bcs inferred from bacterial vaginosis condition, no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870563",
+          "reason": "Code may represent a single qualitative bacterial vaginosis score result rather than a panel order."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Vaginal fluid specimen is not explicitly stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7625,
+      "omop_concept_id": "42868763",
+      "omop_concept_name": "Blastocystis hominis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Blastocystis hominis DNA bcs blastocystishominis,nukleiinihappo ; [Presence] bcs pos_neg_p POS 11%, NEG 78% ; in Stool bcs only Stool candidate exists, though no specimen is stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, though Blastocystis hominis is an enteric organism and only an in Stool concept is available."
+        }
+      ]
+    },
+    {
+      "row_id": 7626,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs analyte_meaning -Bordetella pertussis, nukleiinihappo (kval) and bopenho ; [Presence] bcs (kval) in analyte_meaning ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7627,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bordetellaparapertussis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 98% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7628,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bordetellaparapertussis,nukleiinihappoosoitus ; [Presence] bcs osoitus (detection) ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7629,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bordetellaparapertussisnukle (truncated nukleiinihappo) ; [Presence] bcs pos_neg_p NEG 74% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukle indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7630,
+      "omop_concept_id": "3037875",
+      "omop_concept_name": "Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella parapertussis DNA bcs bordetellaparapertussisnukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 35% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7631,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bordetellapertussis,nukleiin (truncated nukleiinihappo) ; [Presence] bcs value_missing_p 100 and standard qualitative NAA ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiin indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7632,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bordetellapertussis,nukleiinihaponos. ; [Presence] bcs os. (osoitus, detection) ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihapon indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7633,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bordetellapertussis,nukleiinihaponosoit. ; [Presence] bcs (kval), osoit. and pos_neg_p NEG 35% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihapon indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7634,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bordetellapertussis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 77% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7635,
+      "omop_concept_id": "3012477",
+      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bordetella pertussis DNA bcs bordetellapertussis,nukleiinihappoosoitus ; [Presence] bcs osoitus (detection) ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7636,
+      "omop_concept_id": "3029077",
+      "omop_concept_name": "Cyclospora cayetanensis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cyclospora cayetanensis DNA bcs cyclosporacayetanensis,nukleiinihappo ; [Presence] bcs value_missing_p 100 and standard qualitative NAA ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616599",
+          "reason": "Cyclospora cayetanensis NAA is typically performed on stool, though TEST_NAME does not state stool."
+        }
+      ]
+    },
+    {
+      "row_id": 7637,
+      "omop_concept_id": "3029077",
+      "omop_concept_name": "Cyclospora cayetanensis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cyclospora cayetanensis DNA bcs cyclosporacayetanensis,nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs no specimen prefix or word stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616599",
+          "reason": "osatutk.8905 refers to subtest of national code 8905 (F-ParaNhO, stool parasites), though stool is not explicitly written in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7638,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dientamoebafragilis,nukleiinihappo ; [Presence] bcs pos_neg_p POS 7%, NEG 85% ; in Stool bcs only Stool candidate exists, though no specimen is stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, though Dientamoeba fragilis is an enteric organism and only an in Stool concept is available."
+        }
+      ]
+    },
+    {
+      "row_id": 7639,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dientamoebafragilis,nukleiinihappo-osoitus ; [Presence] bcs osoitus and pos_neg_p NEG 94% ; in Stool bcs only Stool candidate exists, though no specimen is stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, though only an in Stool concept is available."
+        }
+      ]
+    },
+    {
+      "row_id": 7640,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dientamoebafragilisnukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 7%, NEG 73% ; in Stool bcs only Stool candidate exists, though no specimen is stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, though only an in Stool concept is available."
+        }
+      ]
+    },
+    {
+      "row_id": 7641,
+      "omop_concept_id": "3036500",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolytica,nukleiinihappo ; [Presence] bcs value_missing_p 100 and standard qualitative NAA ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020300",
+          "reason": "Entamoeba histolytica NAA is usually performed on stool, though TEST_NAME states no specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 7642,
+      "omop_concept_id": "3036500",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolytica,nukleiinihappo-osoitus ; [Presence] bcs osoitus (detection) ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020300",
+          "reason": "Entamoeba histolytica NAA is usually performed on stool, though TEST_NAME states no specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 7643,
+      "omop_concept_id": "3036500",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolyticanukl.haponos. ; [Presence] bcs os. (osoitus, detection) ; in Specimen bcs no specimen prefix or word stated in TEST_NAME ; by NAA with probe detection bcs nukl.hapon indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020300",
+          "reason": "osatutk8905 refers to subtest of national code 8905 (F-ParaNhO, stool parasites), though stool is not explicitly written in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7644,
+      "omop_concept_id": "3036500",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolyticanukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 82% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020300",
+          "reason": "Entamoeba histolytica NAA is usually performed on stool, though TEST_NAME states no specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 7645,
+      "omop_concept_id": "37019628",
+      "omop_concept_name": "Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal bacterial pathogens panel bcs bakteeripatogeenit (plural bacterial pathogens) in fecal code f- ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr) indicates NAA PCR, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091245",
+          "reason": "Enteric bacteria panel - Stool by NAA with probe detection is an equivalent panel concept."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p NEG 91% indicates laboratories sometimes report a summary negative string under this panel code."
+        }
+      ]
+    },
+    {
+      "row_id": 7646,
+      "omop_concept_id": "37019628",
+      "omop_concept_name": "Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal bacterial pathogens panel bcs bakteeripatogeenit (plural bacterial pathogens) in fecal code f- ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091245",
+          "reason": "Enteric bacteria panel - Stool by NAA with probe detection is an equivalent panel concept."
+        }
+      ]
+    },
+    {
+      "row_id": 7647,
+      "omop_concept_id": "1616599",
+      "omop_concept_name": "Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Cyclospora cayetanensis DNA bcs cyclosporacayetanensis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 98% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493474",
+          "reason": "NAA with non-probe detection cannot be ruled out from nukleiinihappo alone and has 69,620 records."
+        },
+        {
+          "omop_concept_id": "1091854",
+          "reason": "Plain Cyclospora cayetanensis DNA [Presence] in Stool omits unstated probe vs non-probe distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 7648,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dientamoebafragilis,nukleiinihappo ; [Presence] bcs pos_neg_p POS 4%, NEG 77% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7649,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dientamoebafragilisnukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 10%, NEG 85% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7650,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolytica,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 99% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "NAA with non-probe detection cannot be ruled out from nukleiinihappo alone and has 69,620 records."
+        },
+        {
+          "omop_concept_id": "1092180",
+          "reason": "Plain Entamoeba histolytica DNA [Presence] in Stool omits unstated probe vs non-probe distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 7651,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolytica,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 99% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "NAA with non-probe detection cannot be ruled out from nukleiinihappo alone."
+        },
+        {
+          "omop_concept_id": "1092180",
+          "reason": "Plain Entamoeba histolytica DNA [Presence] in Stool omits unstated probe vs non-probe distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 7652,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolytica,nukleiinihappo-osoitus ; [Presence] bcs osoitus (detection) ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "NAA with non-probe detection cannot be ruled out from nukleiinihappo alone."
+        },
+        {
+          "omop_concept_id": "1092180",
+          "reason": "Plain Entamoeba histolytica DNA [Presence] in Stool omits unstated probe vs non-probe distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 7653,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolyticanukl.haponos. ; [Presence] bcs os. (osoitus, detection) ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukl.hapon indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "NAA with non-probe detection cannot be ruled out from nukl.hapon alone."
+        },
+        {
+          "omop_concept_id": "1092180",
+          "reason": "Plain Entamoeba histolytica DNA [Presence] in Stool omits unstated probe vs non-probe distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 7654,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolyticanukl.haponosoitus ; [Presence] bcs osoitus and pos_neg_p NEG 98% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukl.hapon indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "NAA with non-probe detection cannot be ruled out from nukl.hapon alone."
+        },
+        {
+          "omop_concept_id": "1092180",
+          "reason": "Plain Entamoeba histolytica DNA [Presence] in Stool omits unstated probe vs non-probe distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 7655,
+      "omop_concept_id": "37020300",
+      "omop_concept_name": "Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Entamoeba histolytica DNA bcs entamoebahistolyticanukleiinihappo ; [Presence] bcs (kval) ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493475",
+          "reason": "NAA with non-probe detection cannot be ruled out from nukleiinihappo alone."
+        },
+        {
+          "omop_concept_id": "1092180",
+          "reason": "Plain Entamoeba histolytica DNA [Presence] in Stool omits unstated probe vs non-probe distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 7656,
+      "omop_concept_id": "37019628",
+      "omop_concept_name": "Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal bacterial pathogens panel bcs ulosteenbakteeripatogeenit (plural stool bacterial pathogens) ; in Stool bcs f- prefix, prefix_meaning Feces, and ulosteen ; by NAA with probe detection bcs nukleiinihaponosoitus indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091245",
+          "reason": "Enteric bacteria panel - Stool by NAA with probe detection is an equivalent panel concept."
+        }
+      ]
+    },
+    {
+      "row_id": 7657,
+      "omop_concept_id": "37021149",
+      "omop_concept_name": "Gastrointestinal parasitic pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal parasitic pathogens panel bcs ulosteenparasiitit (plural stool parasites) ; in Stool bcs f- prefix, prefix_meaning Feces, and ulosteen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092353",
+          "reason": "Enteric parasite panel - Stool by NAA with probe detection fits equally well."
+        }
+      ]
+    },
+    {
+      "row_id": 7658,
+      "omop_concept_id": "36304745",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs adenovirus,nukleiinihappo ; [Presence] bcs value_missing_p 100 and standard qualitative NAA ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021247",
+          "reason": "Stool viral PCR panels often target Adenovirus 40+41 specifically, though 40+41 is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7659,
+      "omop_concept_id": "37020445",
+      "omop_concept_name": "Astrovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Astrovirus RNA bcs astrovirus,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 98% ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493478",
+          "reason": "Astrovirus subtypes 1-8 by non-probe detection cannot be ruled out if performed via a multiplex panel."
+        }
+      ]
+    },
+    {
+      "row_id": 7660,
+      "omop_concept_id": "37019628",
+      "omop_concept_name": "Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal bacterial pathogens panel bcs ulosteenbakteeripatogeenit (plural stool bacterial pathogens) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihaponosoitus indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091245",
+          "reason": "Enteric bacteria panel - Stool by NAA with probe detection is an equivalent panel concept."
+        }
+      ]
+    },
+    {
+      "row_id": 7661,
+      "omop_concept_id": "37019628",
+      "omop_concept_name": "Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal bacterial pathogens panel bcs ulosteenbakteeripatogeenit (plural stool bacterial pathogens) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr) indicates NAA PCR, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091245",
+          "reason": "Enteric bacteria panel - Stool by NAA with probe detection is an equivalent panel concept."
+        }
+      ]
+    },
+    {
+      "row_id": 7662,
+      "omop_concept_id": "37021149",
+      "omop_concept_name": "Gastrointestinal parasitic pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal parasitic pathogens panel bcs ulosteenparasiitit (plural stool parasites) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092353",
+          "reason": "Enteric parasite panel - Stool by NAA with probe detection fits equally well."
+        }
+      ]
+    },
+    {
+      "row_id": 7663,
+      "omop_concept_id": "37021149",
+      "omop_concept_name": "Gastrointestinal parasitic pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal parasitic pathogens panel bcs ulosteenparasiitit (plural stool parasites) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihappo-osoitus indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092353",
+          "reason": "Enteric parasite panel - Stool by NAA with probe detection fits equally well."
+        }
+      ]
+    },
+    {
+      "row_id": 7664,
+      "omop_concept_id": "37021229",
+      "omop_concept_name": "Gastrointestinal viral pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal viral pathogens panel bcs ulosteenripulivirukset (plural stool diarrhea viruses) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukle (truncated nukleiinihappo) indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7665,
+      "omop_concept_id": "37021229",
+      "omop_concept_name": "Gastrointestinal viral pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal viral pathogens panel bcs ulosteenripulivirukset (plural stool diarrhea viruses) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihaponosoittaminen indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7666,
+      "omop_concept_id": "37021229",
+      "omop_concept_name": "Gastrointestinal viral pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal viral pathogens panel bcs ulosteenripulivirukset (plural stool diarrhea viruses) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7667,
+      "omop_concept_id": "37021229",
+      "omop_concept_name": "Gastrointestinal viral pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal viral pathogens panel bcs ulosteenripulivirukset (plural stool diarrhea viruses) ; in Stool bcs ulosteen (of stool) ; by NAA with probe detection bcs nukleiinihappo-osoitus indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7668,
+      "omop_concept_id": "42869862",
+      "omop_concept_name": "Sapovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Sapovirus RNA bcs sapovirus,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 98% ; in Specimen bcs no plain Sapovirus RNA [Presence] in Stool candidate was offered despite ulosteen in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020957",
+          "reason": "Specifies in Stool matching ulosteen in TEST_NAME, but adds genogroups I+II+IV+V not stated in TEST_NAME and has 0 record_count."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 51 rows in group 175 could be mapped, covering qualitative nucleic acid amplification tests (`nukleiinihappo`) and GI pathogen panels (`bakteeripatogeenit`, `parasiitit`, `ripulivirukset`). Several candidate gaps were visible: no plain `Sapovirus RNA [Presence] in Stool by NAA with probe detection` concept was retrieved for row 7668 (`ulosteensapovirus,nukleiinihappo`), forcing a choice between `in Specimen` (`42869862`) and genogroup-qualified `in Stool` (`37020957`); and for `Blastocystis hominis` (7625) and `Dientamoeba fragilis` (7638-7640) only `in Stool` candidates were offered even when `TEST_NAME` stated no specimen. Conversely, for `Cyclospora cayetanensis` (7636-7637) and `Entamoeba histolytica` (7641-7644) without an `f-` prefix, the earlier pass guessed `in Stool` even though the row names stated no specimen, whereas `in Specimen` candidates (`3029077`, `3036500`) were available and better fit the literal codes. Finally, row 7624 (`bakteerivaginoosi,nukleiinihappo`) is ambiguous between a BV DNA panel (`44816533`) and a qualitative BV score (`42870563`), and Finnish `nukleiinihappo` does not distinguish probe vs non-probe NAA detection."
+}

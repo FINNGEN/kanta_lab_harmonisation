@@ -1,371 +1,648 @@
 {
   "rows": [
     {
-      "row_id": 1630,
-      "omop_concept_id": "3017840",
-      "omop_concept_name": "Spermatozoa Motile/Spermatozoa in Semen",
-      "reasoning": "Spermatozoa Motile/Spermatozoa bcs -pr+np (progressive + non-progressive motile sperm) and AM[40,] matches WHO total motility cutoff ; [%] bcs UNIT % and deciles 21-74 ; in Semen bcs no specimen stated in code, implied by analyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1631,
-      "omop_concept_id": "3025577",
-      "omop_concept_name": "Chromium [Mass/volume] in Blood",
-      "reasoning": "Chromium bcs -cr and LongName B -Kromi ; [Mass/volume] bcs UNIT ug/l and deciles 0.7-5.6 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1632,
-      "omop_concept_id": "3025577",
-      "omop_concept_name": "Chromium [Mass/volume] in Blood",
-      "reasoning": "Chromium bcs -cr and LongName B -Kromi ; [Mass/volume] bcs deciles 1-3.6 and BELOW 84% match ug/l rather than nmol/l ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3005962",
-          "reason": "UNIT is missing and some Finnish laboratories report B-Cr in nmol/L, though numeric values 1-3.6 fit ug/L better"
-        }
-      ]
-    },
-    {
-      "row_id": 1633,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs -erybla ; [#/volume] bcs UNIT e9/l and ref [,0.02] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1634,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs -erybla ; [#/volume] bcs UNIT is missing, inferred from ref [,0.02] matching 10*9/L ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1635,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs -erytbl ; [#/volume] bcs UNIT e9/l and ref [,0.02] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1636,
-      "omop_concept_id": "3034708",
-      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
-      "reasoning": "Nucleated erythrocytes/Leukocytes bcs -erytbl and UNIT u/100l ; [Ratio] bcs UNIT u/100l and deciles 0-6 with ref [,0] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1637,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs -erytbl ; [#/volume] bcs UNIT is missing, deciles all 0 fit 10*9/L better than /100 leukocytes ; in Blood bcs b- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034708",
-          "reason": "UNIT is missing and b-erytbl can also be reported as a ratio per 100 leukocytes"
-        }
-      ]
-    },
-    {
-      "row_id": 1638,
-      "omop_concept_id": "3026361",
-      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
-      "reasoning": "Erythrocytes bcs -erytp ; [#/volume] bcs UNIT e12/l and deciles 4.07-5.29 with ref 3.85-5.7 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1639,
-      "omop_concept_id": "3030703",
-      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
-      "reasoning": "Everolimus bcs -evero- ; [Mass/volume] bcs UNIT ug/l and deciles 2.7-8.3 ; in Blood bcs b- prefix ; no method chosen because the only LC/MS/MS candidate adds an unstated --trough qualifier",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "46236054",
-          "reason": "Matches the ms (LC/MS/MS) suffix in b-everoms, though --trough is not stated in the code"
-        }
-      ]
-    },
-    {
-      "row_id": 1640,
-      "omop_concept_id": "42870364",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs -ntprobnp ; [Mass/volume] bcs UNIT ng/l and ref [,125] ; in Blood bcs b- prefix ; by Immunoassay bcs only in Blood candidate includes this standard method",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469712",
-          "reason": "Whole blood NT-proBNP is often a point-of-care rapid immunoassay, though b-ntprobnp does not state rapid"
-        }
-      ]
-    },
-    {
-      "row_id": 1641,
-      "omop_concept_id": "3021374",
-      "omop_concept_name": "Sirolimus [Mass/volume] in Blood",
-      "reasoning": "Sirolimus bcs -siro- ; [Mass/volume] bcs UNIT ug/l and deciles 3.4-12.6 ; in Blood bcs b- prefix ; no LC/MS/MS candidate in Blood available for ms",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1642,
-      "omop_concept_id": "3026250",
-      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
-      "reasoning": "Tacrolimus bcs -tacro and LongName B -Tacrolimus ; [Mass/volume] bcs UNIT ug/l and ref [5,15] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1643,
-      "omop_concept_id": "3026250",
-      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
-      "reasoning": "Tacrolimus bcs -tacro and LongName B -Tacrolimus ; [Mass/volume] bcs UNIT is missing, ref [5,15] and BELOW 42% fit ug/l ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1644,
-      "omop_concept_id": "3026250",
-      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
-      "reasoning": "Tacrolimus bcs -tacrolimus ; [Mass/volume] bcs UNIT ug/l and ref [5,15] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1645,
-      "omop_concept_id": "44786754",
-      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
-      "reasoning": "Tacrolimus bcs -tacro- ; [Mass/volume] bcs UNIT ug/l and deciles 4.5-12 ; in Blood bcs b- prefix ; by LC/MS/MS bcs -ms suffix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1646,
-      "omop_concept_id": "44786754",
-      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
-      "reasoning": "Tacrolimus bcs -tacro- ; [Mass/volume] bcs UNIT is missing, BELOW 67% confirms quantitative and tacrolimus in Finland is reported in ug/l ; in Blood bcs b- prefix ; by LC/MS/MS bcs -ms suffix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
       "row_id": 1647,
-      "omop_concept_id": "3007461",
-      "omop_concept_name": "Platelets [#/volume] in Blood",
-      "reasoning": "Platelets bcs -trom- ; [#/volume] bcs UNIT e9/l and deciles 23-256 ; in Blood bcs b- prefix (-s likely citrate blood rather than stimulation)",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; -kiire is a Finnish administrative urgency/stat request modifier",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1648,
-      "omop_concept_id": "3007461",
-      "omop_concept_name": "Platelets [#/volume] in Blood",
-      "reasoning": "Platelets bcs -tromb ; [#/volume] bcs UNIT e9/l and ref [150,360] ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; -kiiretutk is a Finnish administrative code for an urgent examination (kiireellinen tutkimus)",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1649,
-      "omop_concept_id": "3007461",
-      "omop_concept_name": "Platelets [#/volume] in Blood",
-      "reasoning": "Platelets bcs -tromb ; [#/volume] bcs UNIT is missing, ref [150,360] confirms 10*9/L ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs kor229e ; [Presence] bcs POS <1%, NEG 99% in pos_neg_p ; in Specimen bcs no specimen prefix in -kor229e ; by NAA with probe detection bcs only NAA method candidates available for viral RNA detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965970",
+          "reason": "Human coronavirus 229E is typically tested in a respiratory specimen, though the code itself has no specimen prefix"
+        }
+      ]
     },
     {
       "row_id": 1650,
-      "omop_concept_id": "3007461",
-      "omop_concept_name": "Platelets [#/volume] in Blood",
-      "reasoning": "Platelets bcs -trombos ; [#/volume] bcs UNIT e9/l and ref [150,360] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs korhku1 ; [Presence] bcs NEG 99% in pos_neg_p ; in Specimen bcs no specimen prefix in -korhku1 ; by NAA with probe detection bcs only NAA method candidates available for viral RNA detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964787",
+          "reason": "HKU1 coronavirus is typically tested in a respiratory specimen, though the code itself has no specimen prefix"
+        }
+      ]
     },
     {
       "row_id": 1651,
-      "omop_concept_id": "3007461",
-      "omop_concept_name": "Platelets [#/volume] in Blood",
-      "reasoning": "Platelets bcs -tromp ; [#/volume] bcs UNIT e9/l and ref [150,360] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs kornl63 ; [Presence] bcs POS <1%, NEG 99% in pos_neg_p ; in Specimen bcs no specimen prefix in -kornl63 ; by NAA with probe detection bcs only NAA method candidates available for viral RNA detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965395",
+          "reason": "NL63 coronavirus is typically tested in a respiratory specimen, though the code itself has no specimen prefix"
+        }
+      ]
     },
     {
       "row_id": 1652,
-      "omop_concept_id": "3020876",
-      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
-      "reasoning": "Protein bcs -prot. ; [Mass/time] bcs UNIT mg/24h and ref [0,150] ; in 24 hour Urine bcs du- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs koroc43 ; [Presence] bcs POS <1%, NEG 99% in pos_neg_p ; in Specimen bcs no specimen prefix in -koroc43 ; by NAA with probe detection bcs only NAA method candidates available for viral RNA detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966673",
+          "reason": "OC43 coronavirus is typically tested in a respiratory specimen, though the code itself has no specimen prefix"
+        }
+      ]
     },
     {
       "row_id": 1653,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs -erytbla ; [#/volume] bcs UNIT e9/l and ref [,0.02] ; in Blood bcs e9/l and ref [,0.02] fit whole blood despite e- prefix",
-      "certainty": "medium",
-      "alternatives": []
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs kvhku1 (kv = koronavirus, hku1 = HKU1) ; [Presence] bcs standard qualitative viral RNA reporting (no values or unit) ; in Specimen bcs no specimen prefix in -kvhku1 ; by NAA with probe detection bcs only NAA method candidates available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964787",
+          "reason": "HKU1 coronavirus is typically tested in a respiratory specimen, though no specimen is stated in -kvhku1"
+        }
+      ]
     },
     {
       "row_id": 1654,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs -erytbla ; [#/volume] bcs UNIT is missing, ref [,0.02] matches 10*9/L ; in Blood bcs ref [,0.02] fits whole blood despite e- prefix",
-      "certainty": "medium",
-      "alternatives": []
+      "omop_concept_id": "3964652",
+      "omop_concept_name": "VKORC1 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "VKORC1 gene allele bcs vkorc1 ; [Genotype] Nominal bcs pharmacogenetic VKORC1 testing reports allele/genotype and test_outcome N[1450] without POS/NEG ; in Blood or Tissue bcs no specimen stated in -vkorc1 ; by Molecular genetics method bcs genetic test",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055139",
+          "reason": "VKORC1 targeted mutation analysis is an alternative if the test reports mutation analysis rather than allele genotype; the specific c.-1639G>A concept is missing from candidates"
+        }
+      ]
     },
     {
       "row_id": 1655,
-      "omop_concept_id": "3021440",
-      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
-      "reasoning": "Promyelocytes/Leukocytes bcs l-prom ; [%] bcs UNIT % and ref [,0] ; in Blood bcs l- prefix represents leukocytes in blood differential",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the code -xkoenäy (koenäyte = test/trial sample) is a local administrative or quality sample code rather than an identifiable laboratory analyte",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1656,
-      "omop_concept_id": "3011587",
-      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Promyelocytes/Leukocytes bcs l-prom-m ; [%] bcs UNIT % and deciles 0-1 ; in Blood bcs l- prefix ; by Manual count bcs -m suffix in hematology differential means manual count (not supine)",
+      "omop_concept_id": "3027391",
+      "omop_concept_name": "Platelet function (closure time) collagen+ADP induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+ADP induced bcs ko/adp1 (kollageeni + ADP) ; [Time] bcs UNIT s, deciles 73-151 s, and AF[62,100] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1657,
-      "omop_concept_id": "3011587",
-      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Promyelocytes/Leukocytes bcs l-prom-m ; [%] bcs UNIT is missing, inferred from l- prefix and deciles 0-0 ; in Blood bcs l- prefix ; by Manual count bcs -m suffix",
-      "certainty": "medium",
+      "omop_concept_id": "3027391",
+      "omop_concept_name": "Platelet function (closure time) collagen+ADP induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+ADP induced bcs ko/adp2 (kollageeni + ADP, second measurement) ; [Time] bcs UNIT s, deciles 75-154 s, and AF[62,100] ; in Blood bcs b- prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1658,
-      "omop_concept_id": "3021440",
-      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
-      "reasoning": "Promyelocytes/Leukocytes bcs l-promyel ; [%] bcs UNIT % and ref [0,0] ; in Blood bcs l- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the code b-xkoespr (koenäyte SPR) is a local administrative or trial sample code in blood rather than an identifiable laboratory analyte",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1659,
-      "omop_concept_id": "3021440",
-      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
-      "reasoning": "Promyelocytes/Leukocytes bcs l-promyel ; [%] bcs UNIT is missing, inferred from l- prefix and ref [0,0] ; in Blood bcs l- prefix",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the code b-xkoever (koenäyte veri) is a local administrative or trial sample code in blood rather than an identifiable laboratory analyte",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1660,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs -ntprobnp ; [Mass/volume] bcs UNIT ng/l and ref [0,300] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40758436",
+      "omop_concept_name": "Fungus [Presence] in Vaginal fluid by KOH preparation",
+      "reasoning": "Fungus bcs KOH preparation in vaginal discharge examines fungal elements/hyphae/yeast ; [Presence] bcs POS 13%, NEG 53% in pos_neg_p ; in Vaginal fluid bcs fl- prefix (Fluor vaginalis) ; by KOH preparation bcs koh in fl-koh",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758442",
+          "reason": "Yeast [Presence] in Vaginal fluid by KOH preparation is more commonly used across OHDSI if the KOH prep only reports yeast"
+        }
+      ]
     },
     {
       "row_id": 1661,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs -pro-bnp (Finnish P-ProBNP is NT-proBNP) and ref AF[0,738] AM[0,486] ; [Mass/volume] bcs UNIT ng/l ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; kiire is a Finnish administrative urgency/stat request modifier",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1662,
-      "omop_concept_id": "3021440",
-      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
-      "reasoning": "Promyelocytes/Leukocytes bcs prom ; [%] bcs UNIT % and ref [,0] ; in Blood bcs no specimen stated in code, ref [,0] and deciles 0-0 fit blood rather than bone marrow",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023316",
-          "reason": "No specimen prefix in prom, so body fluid differential is possible if not blood"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; kiirelisä is a Finnish administrative billing/surcharge code for urgent testing",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1663,
-      "omop_concept_id": "3045424",
-      "omop_concept_name": "Erythrocytes [Presence] in Urine",
-      "reasoning": "Erythrocytes bcs -ery ; [Presence] bcs value_missing_p 97.65, POS 41% NEG 31%, and deciles 1-3 (ordinal pluses) ; in Urine bcs u- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; kiirgenlab is an administrative/routing code for urgent genetics laboratory handling",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1664,
-      "omop_concept_id": "3045424",
-      "omop_concept_name": "Erythrocytes [Presence] in Urine",
-      "reasoning": "Erythrocytes bcs -eryt- ; [Presence] bcs -0 suffix and POS 14% NEG 85% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1665,
-      "omop_concept_id": "3045424",
-      "omop_concept_name": "Erythrocytes [Presence] in Urine",
-      "reasoning": "Erythrocytes bcs -eryt- ; [Presence] bcs value_missing_p 100 and POS 50% NEG 48% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1666,
-      "omop_concept_id": "3045424",
-      "omop_concept_name": "Erythrocytes [Presence] in Urine",
-      "reasoning": "Erythrocytes bcs -eryt- ; [Presence] bcs -ov suffix, value_missing_p 97.54, and POS 43% NEG 41% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1667,
-      "omop_concept_id": "3002582",
-      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
-      "reasoning": "Erythrocytes bcs -erytla ; [#/volume] bcs UNIT e6/l and ref [,20] ; in Urine bcs u- prefix",
-      "certainty": "high",
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs koirae (koira = dog, e = IgE) ; [Units/volume] bcs UNIT u/ml and AF[,0.35] ; in Serum bcs no specimen stated in code, standard specimen for allergen IgE",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3002864",
-          "reason": "In Finland U-Eryt in e6/L with ref [,20] is usually automated particle count, though -la only denotes count without specifying automated"
+          "omop_concept_id": "3008136",
+          "reason": "Dog epithelium IgE Ab is an alternative allergen source if not standard e5 dog dander"
         }
       ]
     },
     {
-      "row_id": 1668,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs -prot- ; [Presence] bcs value_missing_p 100 and POS 35% NEG 65% ; in Urine bcs u- prefix",
-      "certainty": "high",
+      "row_id": 1665,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivu (Finnish native birch Betula verrucosa/pendula allergen t3) and low u/ml values 0.44-29 typical of IgE ; [Units/volume] bcs UNIT u/ml ; in Serum bcs no specimen stated in code, standard specimen for allergen IgE",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "White Birch IgE Ab if mapped to Betula alba/populifolia rather than Betula verrucosa (Silver Birch)"
+        }
+      ]
+    },
+    {
+      "row_id": 1666,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivu (Finnish native birch Betula verrucosa/pendula allergen t3) and IgE cutoff 0.35 ; [Units/volume] bcs deciles 0.4-37, ABOVE 4%, BELOW 64%, and AF[,0.35] ; in Serum bcs no specimen stated in code, standard specimen for allergen IgE",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "White Birch IgE Ab if mapped to Betula alba/populifolia rather than Betula verrucosa (Silver Birch)"
+        }
+      ]
+    },
+    {
+      "row_id": 1667,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs kortisoli ; [Moles/volume] bcs UNIT nmol/l, deciles 63-589, and AF[133,537] ; in Serum or Plasma bcs no specimen stated in code, inferred from morning serum/plasma reference range 133-537 nmol/l",
+      "certainty": "medium",
       "alternatives": []
+    },
+    {
+      "row_id": 1668,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs m-komp-1 (M-komponentti 1; decoded prefix Muscle is a false match on m-) ; [Mass/volume] bcs UNIT g/l and deciles 2.1-26.3 ; in Serum or Plasma bcs no specimen stated in code, inferred from g/l values ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046299",
+          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if -1 is treated as the single/primary M-protein rather than numbered band 1"
+        }
+      ]
     },
     {
       "row_id": 1669,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs -prot- ; [Presence] bcs -o. suffix and POS 22% NEG 77% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs m-komp-1 (M-komponentti 1; decoded prefix Muscle is a false match on m-) ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs no specimen stated in code ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039818",
+          "reason": "Protein.monoclonal [Mass/volume] in Urine by Electrophoresis has target_unit mg/L and could fit if m-komp-1 in mg/l came from urine electrophoresis"
+        },
+        {
+          "omop_concept_id": "3046299",
+          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if -1 is not meant as numbered band 1"
+        }
+      ]
     },
     {
       "row_id": 1670,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs -prot- ; [Presence] bcs -ou suffix and NEG 83% ; in Urine bcs u- prefix",
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs m-komp-1 (M-komponentti 1; decoded prefix Muscle is a false match on m-) ; [Mass/volume] bcs no unit or values, standard quantitative mass concentration reporting ; in Serum or Plasma bcs no specimen stated in code ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046299",
+          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if -1 is not meant as numbered band 1"
+        },
+        {
+          "omop_concept_id": "3039818",
+          "reason": "Protein.monoclonal [Mass/volume] in Urine by Electrophoresis if this unprefixed code was used for urine"
+        }
+      ]
+    },
+    {
+      "row_id": 1671,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs m-komp1 (M-komponentti 1; decoded prefix Muscle is a false match on m-) ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma bcs no specimen stated in code, g/l fits serum ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046299",
+          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if 1 is treated as primary M-protein rather than band 1"
+        }
+      ]
+    },
+    {
+      "row_id": 1672,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 (M-komponentti 1) ; [Mass/volume] bcs UNIT g/l and deciles 1.8-23.2 ; in Serum or Plasma bcs no specimen stated in code, inferred from g/l values ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046299",
+          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if -1 is treated as primary M-protein rather than band 1"
+        }
+      ]
+    },
+    {
+      "row_id": 1673,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 (M-komponentti 1) ; [Mass/volume] bcs no unit or values, standard quantitative reporting ; in Serum or Plasma bcs no specimen stated in code ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046299",
+          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if -1 is not meant as numbered band 1"
+        }
+      ]
+    },
+    {
+      "row_id": 1674,
+      "omop_concept_id": "3035797",
+      "omop_concept_name": "Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 2 bcs mkomp-2 (M-komponentti 2) ; [Mass/volume] bcs no unit or values, standard quantitative reporting ; in Serum or Plasma bcs no specimen stated in code ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 1675,
+      "omop_concept_id": "3029338",
+      "omop_concept_name": "Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 3 bcs mkomp-3 (M-komponentti 3) ; [Mass/volume] bcs no unit or values, standard quantitative reporting ; in Serum or Plasma bcs no specimen stated in code ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 1676,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the candidates were all the wrong specimen; p-akorsol is inferior vena cava plasma cortisol (alaonttolaskimo, paired with adrenal vein sampling p-okorsol and p-vkorsol, deciles 472-1035 nmol/l) and no Inferior vena cava candidate was returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1677,
+      "omop_concept_id": "3042973",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone",
+      "reasoning": "Cortisol bcs kor in p-kor/dxm ; [Moles/volume] bcs UNIT nmol/l and suppressed deciles 22-160 ; in Serum or Plasma bcs p- prefix ; --post dose dexamethasone bcs /dxm in p-kor/dxm",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1671,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs -prot- ; [Presence] bcs -ov suffix and POS 32% NEG 60% ; in Urine bcs u- prefix",
+      "row_id": 1678,
+      "omop_concept_id": "3042973",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone",
+      "reasoning": "Cortisol bcs kors in p-kors-9h ; [Moles/volume] bcs UNIT nmol/l and suppressed deciles 19-115 ; in Serum or Plasma bcs p- prefix ; --post dose dexamethasone bcs -9h (9 hours/9 AM post overnight dexamethasone) supported by suppressed deciles 19-115 nmol/l",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036481",
+          "reason": "Cortisol [Moles/volume] in Serum or Plasma if -9h only indicates 09:00 AM collection time, though the suppressed values (median 38 nmol/l) strongly indicate dexamethasone suppression"
+        },
+        {
+          "omop_concept_id": "3048821",
+          "reason": "Cortisol [Moles/volume] in Serum or Plasma --post 1 mg dexamethasone PO overnight if confirmed as the 1 mg overnight dexamethasone test"
+        }
+      ]
+    },
+    {
+      "row_id": 1679,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs korsol and LongName P -Kortisoli ; [Moles/volume] bcs UNIT nmol/l, deciles 86-570, and AF[133,537] ; in Serum or Plasma bcs p- prefix",
       "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1680,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs korsol and LongName P -Kortisoli ; [Moles/volume] bcs BELOW 38% in pos_neg_p and AF[140,420] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1681,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs korsol in p-korsol. ; [Moles/volume] bcs UNIT nmol/l and deciles 17-129 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042973",
+          "reason": "The low value deciles (17-129 nmol/l, median 32) suggest a dexamethasone-suppressed or late-night cortisol, though no timing/challenge is stated in p-korsol."
+        },
+        {
+          "omop_concept_id": "3018725",
+          "reason": "Cortisol [Moles/volume] in Serum or Plasma --PM trough specimen is another possibility for low cortisol values if collected at midnight"
+        }
+      ]
+    },
+    {
+      "row_id": 1682,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs kortisoli in p-kortisoli ; [Moles/volume] bcs UNIT nmol/l, deciles 209-554, and AF[133,537] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1683,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the candidates were all the wrong specimen; p-okorsol is right adrenal vein plasma cortisol (oikea lisämunuaislaskimo, deciles 681-33440 nmol/l) and no Right adrenal vein candidate was returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1684,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the candidates were all the wrong specimen; p-vkorsol is left adrenal vein plasma cortisol (vasen lisämunuaislaskimo, deciles 2880-30600 nmol/l) and no Left adrenal vein candidate was returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1685,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; pt-kiire is a Finnish administrative urgency/stat request modifier",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1686,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; pt-kons-1 is a clinical consultation code (konsultaatio 1)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1687,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; pt-konsul is a clinical consultation code (konsultaatio)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1688,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the search did not return an unqualified EEG or home video-EEG concept; pt-koveeg1 is a patient EEG (koti-video-EEG 1), whereas all EEG candidates are SNOMED concepts requiring awake and asleep with stimulation",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1689,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the search did not return an unqualified EEG or home video-EEG concept; pt-koveegj is a patient EEG (koti-video-EEG jatko), whereas all EEG candidates are SNOMED concepts requiring awake and asleep with stimulation",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1690,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "the code pt-skoorah is too truncated/opaque to identify as a laboratory analyte (appears to be a patient scoring/administrative code)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1691,
+      "omop_concept_id": "3032700",
+      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
+      "reasoning": "Glomerular basement membrane Ab bcs goodpk (Goodpasture-vasta-aineet) ; [Units/volume] bcs UNIT u/ml ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1692,
+      "omop_concept_id": "3032700",
+      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
+      "reasoning": "Glomerular basement membrane Ab bcs goodpk (Goodpasture-vasta-aineet) ; [Units/volume] bcs BELOW 92% in pos_neg_p and AF[,7] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1693,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs koirae (koira = dog, e = IgE) ; [Units/volume] bcs UNIT u/ml, deciles 0.01-8.9, and AF[,0.35] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1694,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs koirae (koira = dog, e = IgE) ; [Units/volume] bcs deciles 0.02-11.7 and AF[0,0.35] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1695,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivspe (koivu = Finnish native birch Betula verrucosa/pendula allergen t3, spe = specific IgE) ; [Units/volume] bcs UNIT u/ml and deciles 0.01-40.9 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "White Birch IgE Ab if mapped to Betula alba/populifolia rather than Betula verrucosa (Silver Birch)"
+        }
+      ]
+    },
+    {
+      "row_id": 1696,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivspe (koivu = Finnish native birch Betula verrucosa/pendula allergen t3, spe = specific IgE) ; [Units/volume] bcs deciles 0.15-44.4 and ABOVE 5%, BELOW 62% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "White Birch IgE Ab if mapped to Betula alba/populifolia rather than Betula verrucosa (Silver Birch)"
+        }
+      ]
+    },
+    {
+      "row_id": 1697,
+      "omop_concept_id": "3042973",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone",
+      "reasoning": "Cortisol bcs kors in s-kors/r ; [Moles/volume] bcs UNIT nmol/l and suppressed deciles 25-208 ; in Serum or Plasma bcs s- prefix ; --post dose dexamethasone bcs /r (jarrutuskoe/rasitus) confirmed by suppressed deciles (median 49 nmol/l)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036481",
+          "reason": "Cortisol [Moles/volume] in Serum or Plasma if /r is a generic provocation/test suffix rather than specifically dexamethasone"
+        }
+      ]
+    },
+    {
+      "row_id": 1698,
+      "omop_concept_id": "3042973",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone",
+      "reasoning": "Cortisol bcs kors in s-kors/r ; [Moles/volume] bcs BELOW 42% in pos_neg_p (standard nmol/l reporting cut at detection limit) ; in Serum or Plasma bcs s- prefix ; --post dose dexamethasone bcs /r (deksametasonijarrutuskoe)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036481",
+          "reason": "Cortisol [Moles/volume] in Serum or Plasma if /r cannot be confirmed as dexamethasone without value distributions"
+        }
+      ]
+    },
+    {
+      "row_id": 1699,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs korsol and LongName S -Kortisoli ; [Moles/volume] bcs UNIT nmol/l, deciles 139-693, and AF[150,650] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1700,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs korsol and LongName S -Kortisoli ; [Moles/volume] bcs ABOVE <1%, BELOW 53% in pos_neg_p and AF[150,650] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1701,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs kortisoli in s-kortisoli ; [Moles/volume] bcs UNIT nmol/l, deciles 189-778, and AF[150,650] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1702,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs m-komp1 ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046299",
+          "reason": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis if 1 is not used as a numbered band slot"
+        }
+      ]
+    },
+    {
+      "row_id": 1703,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 ; [Mass/volume] bcs UNIT g/l, deciles 0-12.3, and AF[0,0] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1704,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs mkomp-1 ; [Mass/volume] bcs no unit or values, standard quantitative g/l reporting for serum M-protein ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1705,
+      "omop_concept_id": "3035797",
+      "omop_concept_name": "Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 2 bcs mkomp-2 ; [Mass/volume] bcs UNIT g/l and AF[0,0] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1706,
+      "omop_concept_id": "3035797",
+      "omop_concept_name": "Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 2 bcs mkomp-2 ; [Mass/volume] bcs no unit or values, standard quantitative g/l reporting for serum M-protein ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1707,
+      "omop_concept_id": "3029338",
+      "omop_concept_name": "Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 3 bcs mkomp-3 ; [Mass/volume] bcs UNIT g/l and AF[0,0] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1708,
+      "omop_concept_id": "3029338",
+      "omop_concept_name": "Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 3 bcs mkomp-3 ; [Mass/volume] bcs no unit or values, standard quantitative g/l reporting for serum M-protein ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1709,
+      "omop_concept_id": "3029379",
+      "omop_concept_name": "Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 4 bcs mkomp-4 ; [Mass/volume] bcs UNIT g/l and AF[0,0] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs standard method for M-protein bands",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1710,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; ts-kiire is a Finnish administrative urgency/stat modifier for a tissue specimen",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "All 42 rows in group 36 could be mapped to standard in-target LOINC concepts. Candidate gaps were noted for mass-spectrometry immunosuppressants: `Everolimus [Mass/volume] in Blood by LC/MS/MS` without `--trough` (for `b-everoms`) and `Sirolimus [Mass/volume] in Blood by LC/MS/MS` (for `b-siroms`) were absent, requiring fallback to the plain Blood concepts `3030703` and `3021374` rather than inventing `--trough`. Similarly, `Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood` without a method was absent, so `42870364` (`by Immunoassay`) was chosen for `b-ntprobnp`. Automatic suffix/prefix decoding produced misleading hints on `l-prom-m` (`Supine`), `b-trom-s` (`Stimulation`), and `e-erytbla` (`Erythrocyte`), which were overridden using domain context, reference ranges, and units."
+  "reflection": "Mapped 47 of 64 rows in group 36 covering coronaviruses, VKORC1, platelet closure time, vaginal KOH, dog dander and birch IgE, GBM antibodies, M-proteins, and peripheral/dexamethasone-suppressed cortisol. Seventeen rows were left unmapped: 11 administrative/urgency/consultation/sample codes (`-kiire`, `-kiiretutk`, `-xkoenäy`, `b-xkoespr`, `b-xkoever`, `kiire`, `kiirelisä`, `kiirgenlab`, `pt-kiire`, `pt-kons-1`, `pt-konsul`, `pt-skoorah`, `ts-kiire`), 3 adrenal vein sampling cortisol rows (`p-akorsol`, `p-okorsol`, `p-vkorsol`) because the candidate pool lacked Inferior vena cava / Right adrenal vein / Left adrenal vein concepts, and 2 EEG rows (`pt-koveeg1`, `pt-koveegj`) because only stimulation-qualified SNOMED EEG concepts were returned. Two process issues stand out: (1) prefix decoding falsely parsed `m-komp-1` as `Muscle` and the earlier pass guessed plain `M-protein` for `mkomp-1` despite `mkomp-2`/`3`/`4` making clear it is `band 1`; (2) the earlier pass guessed `Respiratory specimen` for `-kor*` codes that carry no specimen prefix, `White birch` for Finnish `koivu` (`Silver Birch` / *Betula verrucosa*), and `VKORC1 gene c.-1639G>A` which was absent from the candidate table."
 }

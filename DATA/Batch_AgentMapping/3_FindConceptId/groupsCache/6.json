@@ -1,561 +1,473 @@
 {
   "rows": [
     {
-      "row_id": 179,
-      "omop_concept_id": "3014429",
-      "omop_concept_name": "Appearance of Body fluid",
-      "reasoning": "Appearance bcs 'unäkö' (ulkonäkö) ; in Body fluid bcs no specimen prefix before '-' in '-unäkö-n'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Specimen prefix before '-' is missing or truncated, so the exact fluid cannot be determined."
-        }
-      ]
-    },
-    {
-      "row_id": 180,
-      "omop_concept_id": "3015421",
-      "omop_concept_name": "Appearance of Peritoneal fluid",
-      "reasoning": "Appearance bcs 'unäkö' and LongName 'Ulkonäkö (kval)' ; in Peritoneal fluid bcs prefix 'as-' (Ascitic fluid)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 181,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "no Sodium, Potassium and Creatinine panel in Blood in candidates; Sodium and Potassium panel (44786996) omits creatinine and Renal function 2000 panel (3037839) is wrong specimen and much broader",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 182,
-      "omop_concept_id": "3966204",
-      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
-      "reasoning": "Leukemia and lymphoma immunophenotyping bcs 'lmark-h' (leukemia/lymphoma markers, hematology) ; in Specimen bcs no Bone marrow immunophenotyping panel in candidates (prefix 'bm-' is Bone marrow) ; by Flow cytometry bcs standard method for immunophenotyping though not stated in code",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40757357",
-          "reason": "Lymphoma panel by Flow cytometry if limited to lymphoma rather than leukemia and lymphoma."
-        },
-        {
-          "omop_concept_id": "37020002",
-          "reason": "Matches Bone marrow specimen and Flow cytometry if restricted to myeloma MRD, though 'lmark' is broader."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "No Bone marrow leukemia and lymphoma immunophenotyping panel exists in candidates; 3966204 uses generic Specimen and Document."
-        }
-      ]
-    },
-    {
-      "row_id": 183,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'ekg' in 'digiekgmak' with no lead count stated",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "12 lead EKG panel if this represents a standard 12-lead digital ECG."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Suffix 'mak' is ambiguous (possibly maksu/billing or makuu/supine), so this could be an administrative billing code."
-        }
-      ]
-    },
-    {
-      "row_id": 184,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'ekg' with no lead count stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "Routine clinical ECGs in Finland are standardly 12-lead, though '12' is not in 'ekg'."
-        }
-      ]
-    },
-    {
-      "row_id": 185,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'ekg' in 'hoiekg' with no lead count stated",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "Could be 12 lead EKG panel if standard 12-lead nurse-recorded ECG."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Prefix 'hoi' (hoitaja/hoito) and POS 3% suggest a possible non-standard or nurse procedure record."
-        }
-      ]
-    },
-    {
-      "row_id": 186,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 'jäku' is too short and opaque to identify any laboratory analyte or clinical test and no matching candidate exists",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 187,
-      "omop_concept_id": "3047181",
-      "omop_concept_name": "Lactate [Moles/volume] in Blood",
-      "reasoning": "Lactate bcs 'lakt' in 'laktpika' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 0.6-3 / ref AM[0.6,2.4] ; in Blood bcs 'pika' (POCT rapid lactate typically whole blood, no specimen prefix stated)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3014111",
-          "reason": "No specimen prefix in 'laktpika', so Serum or Plasma is possible if POCT analyzer reports plasma-calibrated or centrifuged samples."
-        },
-        {
-          "omop_concept_id": "3028271",
-          "reason": "Rapid lactate is frequently performed on capillary blood, though 'capillary' is not stated."
-        }
-      ]
-    },
-    {
-      "row_id": 188,
-      "omop_concept_id": "3966204",
-      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
-      "reasoning": "Leukemia and lymphoma immunophenotyping bcs 'lmark-h' (leukemia/lymphoma markers) ; in Specimen bcs no CSF leukemia/lymphoma panel in candidates (prefix 'li-' is CSF) ; by Flow cytometry bcs standard immunophenotyping method",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3965374",
-          "reason": "Matches Cerebral spinal fluid specimen if 'lmark' denotes lymphocyte T/B/NK subsets rather than leukemia/lymphoma markers."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "No CSF leukemia and lymphoma immunophenotyping panel concept is in the candidate list."
-        }
-      ]
-    },
-    {
-      "row_id": 189,
-      "omop_concept_id": "3023410",
-      "omop_concept_name": "Appearance of Cerebral spinal fluid",
-      "reasoning": "Appearance bcs 'unäkö' (ulkonäkö) ; in Cerebral spinal fluid bcs prefix 'li-'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 190,
-      "omop_concept_id": "3023410",
-      "omop_concept_name": "Appearance of Cerebral spinal fluid",
-      "reasoning": "Appearance bcs 'unäkö' and LongName 'Li-Ulkonäkö (kval)' ; in Cerebral spinal fluid bcs prefix 'li-'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 191,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 'lääkmää' (likely lääkemäärä / medication count or unspecified drug determination) does not identify a specific laboratory analyte and no candidate matches",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 192,
-      "omop_concept_id": "3035062",
-      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.liver 1 bcs 'maksa-1-is' (standard Finnish subcomponent of AFOS isoenzymes) ; [Enzymatic activity/volume] bcs UNIT 'u/l' and deciles 35-158 / ref [,68] ; in Serum or Plasma bcs standard specimen for AFOS isoenzymes though no specimen prefix stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Neither 'AFOS' nor a specimen prefix appears explicitly in 'maksa-1-is'."
-        }
-      ]
-    },
-    {
-      "row_id": 193,
-      "omop_concept_id": "3036185",
-      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.liver 2 bcs 'maksa-2-is' (standard Finnish subcomponent of AFOS isoenzymes) ; [Enzymatic activity/volume] bcs UNIT 'u/l' and deciles 4-56 / ref [,12] ; in Serum or Plasma bcs standard specimen for AFOS isoenzymes though no specimen prefix stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Neither 'AFOS' nor a specimen prefix appears explicitly in 'maksa-2-is'."
-        }
-      ]
-    },
-    {
-      "row_id": 194,
-      "omop_concept_id": "3005456",
-      "omop_concept_name": "Potassium [Moles/volume] in Blood",
-      "reasoning": "Potassium bcs '-k-' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'mb-' (micro/mixed blood) and '-veka' (verikaasu/blood gas)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3040893",
-          "reason": "Prefix 'mb-' often denotes microsample capillary blood in neonatal/ICU testing, though not a standard national prefix."
-        }
-      ]
-    },
-    {
-      "row_id": 195,
-      "omop_concept_id": "3000285",
-      "omop_concept_name": "Sodium [Moles/volume] in Blood",
-      "reasoning": "Sodium bcs '-na-' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'mb-' (micro/mixed blood) and '-veka' (verikaasu/blood gas)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3038702",
-          "reason": "Prefix 'mb-' often denotes microsample capillary blood in neonatal/ICU testing, though not a standard national prefix."
-        }
-      ]
-    },
-    {
-      "row_id": 196,
-      "omop_concept_id": "3023103",
-      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Potassium bcs '-k-' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 3.5-4.8 / ref [3.3,4.8] ; in Serum or Plasma bcs prefix 'p-' (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 197,
-      "omop_concept_id": "3023103",
-      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Potassium bcs '-k-' ; [Moles/volume] bcs deciles 3.5-4.7 and ref [3.3,4.8] ; in Serum or Plasma bcs prefix 'p-' (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 198,
-      "omop_concept_id": "3023103",
-      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Potassium bcs '-k.' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 3.5-4.6 / ref AF[3.3,4.9] ; in Serum or Plasma bcs prefix 'p-' (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 199,
-      "omop_concept_id": "3023103",
-      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Potassium bcs '-k:' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 3.5-4.9 ; in Serum or Plasma bcs prefix 'p-' (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 200,
-      "omop_concept_id": "3014111",
-      "omop_concept_name": "Lactate [Moles/volume] in Serum or Plasma",
-      "reasoning": "Lactate bcs 'lak' in 'p-lakveka' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 0.9-2.8 ; in Serum or Plasma bcs prefix 'p-' (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 201,
-      "omop_concept_id": "3019550",
-      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Sodium bcs '-na-' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 133-144 / ref [137,144] ; in Serum or Plasma bcs prefix 'p-' (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 202,
-      "omop_concept_id": "3019550",
-      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Sodium bcs '-na-' ; [Moles/volume] bcs deciles 132-144 and ref [137,144] ; in Serum or Plasma bcs prefix 'p-' (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 203,
-      "omop_concept_id": "3014891",
-      "omop_concept_name": "Appearance of Pleural fluid",
-      "reasoning": "Appearance bcs 'unäkö' and LongName 'Pf-Ulkonäkö (kval)' ; in Pleural fluid bcs prefix 'pf-'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 204,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'ekg' in 'pika-ekg' with no lead count stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "12 lead EKG panel if rapid STAT ECG is still recorded as a 12-lead ECG."
-        }
-      ]
-    },
-    {
-      "row_id": 205,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg' with no lead count stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "Finnish Pt-EKG is standardly 12-lead, though '12' is not stated in 'pt-ekg'."
-        }
-      ]
-    },
-    {
-      "row_id": 206,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'ekg' in 'pt-tk-ekg' with no lead count stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "Could be 12 lead EKG panel if routine 12-lead primary care ('tk') ECG."
-        }
-      ]
-    },
-    {
-      "row_id": 207,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'ekg' in 'pt-tko-ekg' with no lead count stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "Could be 12 lead EKG panel if routine 12-lead ECG."
-        }
-      ]
-    },
-    {
-      "row_id": 208,
-      "omop_concept_id": "4088671",
-      "omop_concept_name": "Time since previous micturition",
-      "reasoning": "Time since previous micturition bcs 'rakkoaika' (bladder holding time), UNIT 'h', and deciles 2-8 hours (no matching LOINC concept in candidates)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 209,
-      "omop_concept_id": "4088671",
-      "omop_concept_name": "Time since previous micturition",
-      "reasoning": "Time since previous micturition bcs 'rakkoaika' (bladder holding time; no matching LOINC concept in candidates)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 210,
-      "omop_concept_id": "4091285",
-      "omop_concept_name": "Total exercise time",
-      "reasoning": "Total exercise time bcs 'ras.aika' (rasitusaika, clinical exercise stress test duration; SNOMED concept fits stress test duration better than LOINC physical activity duration)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3964859",
-          "reason": "LOINC concept for Duration of physical activity if a LOINC concept is preferred over SNOMED."
-        },
-        {
-          "omop_concept_id": "1988480",
-          "reason": "LOINC concept Duration of muscle exercise if preferred over SNOMED."
-        }
-      ]
-    },
-    {
-      "row_id": 211,
-      "omop_concept_id": "3009731",
-      "omop_concept_name": "Liver kidney microsomal Ab [Presence] in Serum",
-      "reasoning": "Liver kidney microsomal Ab bcs 'maksaab' (liver autoantibodies) ; [Presence] bcs pos_neg_p NEG and no numeric values ; in Serum bcs prefix 's-'",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020458",
-          "reason": "Could be Soluble liver Ab [Presence] in Serum if 'maksaab' refers to SLA rather than LKM."
-        },
-        {
-          "omop_concept_id": "3004595",
-          "reason": "Could be Liver cytosol Ab [Presence] in Serum if 'maksaab' refers to LC1."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Code 's-maksaab' does not specify the exact hepatic autoantibody antigen (LKM, SLA, LC1) or whether it is a panel."
-        }
-      ]
-    },
-    {
-      "row_id": 212,
-      "omop_concept_id": "3013094",
-      "omop_concept_name": "Hepatic function 2000 panel - Serum or Plasma",
-      "reasoning": "Hepatic function panel bcs 'makspak' (maksapaketti) ; in Serum or Plasma bcs prefix 's-'",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4098135",
-          "reason": "Generic SNOMED Hepatic function panel without the US 2000 panel component specification."
-        },
-        {
-          "omop_concept_id": "3026863",
-          "reason": "Older Hepatic function 1996 panel in Serum or Plasma."
-        }
-      ]
-    },
-    {
-      "row_id": 213,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 's-pakkas' cannot be identified as a laboratory analyte (possibly frozen serum or local code) and no matching candidate exists",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 214,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 's-pakkask' cannot be identified as a laboratory analyte and no matching candidate exists",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 215,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 's-pakkasl' cannot be identified as a laboratory analyte and no matching candidate exists",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 216,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 's-pakkasn' cannot be identified as a laboratory analyte and no matching candidate exists",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 217,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 's-tk-äpkl' refers to maternity outpatient clinic ('äpkl') rather than an identifiable laboratory analyte and no matching candidate exists",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
       "row_id": 218,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 'satks,haj' (Satakunta hospital / odor or local code) does not clearly identify a reportable analyte and no matching candidate exists",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs glukr in cb-glukr ; [Moles/volume] bcs UNIT mmol/l and deciles 4.4-6.7 ; in Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "if trailing r in cb-glukr denotes rapid test by glucometer rather than tolerance"
+        }
+      ]
     },
     {
       "row_id": 219,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 'sjukhus' (Swedish for hospital) is an administrative code, not a laboratory test",
-      "certainty": "",
+      "omop_concept_id": "46235168",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Blood",
+      "reasoning": "Fasting glucose bcs f prefix and gluc in fb-gluc ; [Moles/volume] bcs UNIT mmol/l and reference_ranges 3.3-5.6 ; in Blood bcs prefix fb-",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 220,
-      "omop_concept_id": "3024263",
-      "omop_concept_name": "Appearance of Synovial fluid",
-      "reasoning": "Appearance bcs 'unäkö' (ulkonäkö) ; in Synovial fluid bcs prefix 'sy-'",
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in fp-gluk-2h ; [Moles/volume] bcs UNIT mmol/l and deciles 4.3-10.8 ; in Serum or Plasma bcs prefix fp- (fasting plasma) ; --2 hours post dose glucose bcs suffix -2h",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 221,
-      "omop_concept_id": "3024263",
-      "omop_concept_name": "Appearance of Synovial fluid",
-      "reasoning": "Appearance bcs 'unäkö' and LongName 'Sy-Ulkonäkö (kval)' ; in Synovial fluid bcs prefix 'sy-'",
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in fp-gluk/0 ; [Moles/volume] bcs UNIT mmol/l and deciles 4.5-6.9 ; in Serum or Plasma bcs prefix fp- (fasting plasma) ; --baseline bcs /0 timepoint",
       "certainty": "high",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "3018251",
+          "reason": "if coded simply as fasting glucose without OGTT baseline timepoint"
+        }
+      ]
     },
     {
       "row_id": 222,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 'tark1' (tarkistus/check) is an opaque local or administrative code, not an identifiable laboratory test",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in fp-gluk0 ; [Moles/volume] bcs UNIT mmol/l, deciles 4.6-6.5 and reference_ranges 4-6 ; in Serum or Plasma bcs prefix fp- ; --baseline bcs 0 timepoint",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018251",
+          "reason": "if coded simply as fasting glucose without OGTT baseline timepoint"
+        }
+      ]
     },
     {
       "row_id": 223,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 'tark2' (tarkistus/check) is an opaque local or administrative code, not an identifiable laboratory test",
-      "certainty": "",
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in fp-gluk0 ; [Moles/volume] bcs deciles 5-7.1 and reference_ranges 4-6 ; in Serum or Plasma bcs prefix fp- ; --baseline bcs 0 timepoint",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 224,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code 'tark2b' (tarkistus/check) is an opaque local or administrative code, not an identifiable laboratory test",
-      "certainty": "",
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in fp-glukr0 ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6-7.1 ; in Serum or Plasma bcs prefix fp- ; --baseline bcs r0 (tolerance 0h)",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 225,
-      "omop_concept_id": "3966204",
-      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
-      "reasoning": "Leukemia and lymphoma immunophenotyping bcs 'lmark' ; in Specimen bcs no Tissue leukemia/lymphoma panel in candidates (prefix 'ts-' is Tissue) ; by Flow cytometry bcs suffix 'fc'",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40757357",
-          "reason": "Lymphoma panel by Flow cytometry if limited to lymphoma, high usage in OHDSI."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "3966204 uses generic Specimen Document rather than a Tissue panel."
-        }
-      ]
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in fp-glukr0h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.4-7.2 ; in Serum or Plasma bcs prefix fp- ; --baseline bcs r0h (tolerance 0h)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 226,
-      "omop_concept_id": "3022113",
-      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
-      "reasoning": "Urinalysis microscopic panel - Urine sediment bcs 'u-sakka' (Kuntaliitto urine sediment microscopy panel) and analyte_meaning 'Sakka'",
-      "certainty": "high",
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in gluk0 ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6-6.7 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --baseline bcs 0 timepoint",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 227,
-      "omop_concept_id": "3010189",
-      "omop_concept_name": "Epithelial cells [#/area] in Urine sediment by Microscopy high power field",
-      "reasoning": "Epithelial cells bcs 'epit' ; [#/area] bcs quantitative deciles 0-2 (value_missing_p 71.35) ; in Urine sediment bcs 'u-sakka' ; by Microscopy high power field bcs 'sakka' denotes sediment microscopy and deciles 0-2 fit HPF",
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in gluk1h ; [Moles/volume] bcs UNIT mmol/l, deciles 5.4-11.4 and reference_ranges AF[0,9.9] ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --1 hour post dose glucose bcs 1h",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091601",
-          "reason": "Methodless Epithelial cells [#/area] in Urine sediment, though 0 OHDSI records and target_unit /[LPF]."
-        },
-        {
-          "omop_concept_id": "3043366",
-          "reason": "Epithelial cells are sometimes counted per low power field, though deciles 0-2 are typical of HPF."
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 228,
-      "omop_concept_id": "3035124",
-      "omop_concept_name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
-      "reasoning": "Erythrocytes bcs 'eryt' ; [#/area] bcs UNIT 'u/field' and deciles 0-7 ; in Urine sediment bcs 'u-sakka' ; by Microscopy high power field bcs 'u/field' and ref [0,2] fit HPF microscopy",
-      "certainty": "high",
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in gluk2h ; [Moles/volume] bcs UNIT mmol/l, deciles 4.5-9.4 and reference_ranges AF[0,8.5] ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --2 hours post dose glucose bcs 2h",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 229,
-      "omop_concept_id": "3035583",
-      "omop_concept_name": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
-      "reasoning": "Leukocytes bcs 'leuk' ; [#/area] bcs UNIT 'u/field' and deciles 0-10 ; in Urine sediment bcs 'u-sakka' ; by Microscopy high power field bcs 'u/field' and ref [0,4] fit HPF microscopy",
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in glukr-0 ; [Moles/volume] bcs UNIT mmol/l and deciles 4.8-7.2 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --baseline bcs r-0 (tolerance 0h)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 230,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukr-1h ; [Moles/volume] bcs UNIT mmol/l and deciles 6.7-14.5 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --1 hour post dose glucose bcs r-1h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 231,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukr-2h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.3-11.7 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --2 hours post dose glucose bcs r-2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 232,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in glukr0 ; [Moles/volume] bcs UNIT mmol/l and deciles 4.5-6.9 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --baseline bcs r0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 233,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in glukr0-n ; [Moles/volume] bcs UNIT mmol/l and deciles 4.7-6.7 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --baseline bcs r0-n",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 234,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukr1h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.7-10.3 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --1 hour post dose glucose bcs r1h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 235,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukr2h ; [Moles/volume] bcs UNIT mmol/l and deciles 4.8-9.8 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --2 hours post dose glucose bcs r2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 236,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukras120 ; [Moles/volume] bcs UNIT mmol/l and deciles 5.1-9.2 ; in Serum or Plasma bcs no specimen stated in the code, Serum or Plasma assumed for routine Finnish OGTT ; --2 hours post dose glucose bcs ras120 (120 min)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 237,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs glu in p-glu/0 ; [Moles/volume] bcs UNIT mmol/l, deciles 4.4-6.7 and reference_ranges AF[,5.3] AM[,6.1] ; in Serum or Plasma bcs prefix p- ; --baseline bcs /0",
       "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 238,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs glu in p-glu/1h ; [Moles/volume] bcs UNIT mmol/l, deciles 5.2-9.7 and reference_ranges AF[,10] ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs /1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 239,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glu in p-glu/2h ; [Moles/volume] bcs UNIT mmol/l, deciles 4.5-11 and reference_ranges AF[,8.6] AM[,7.8] ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs /2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 240,
+      "omop_concept_id": "3008799",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose",
+      "reasoning": "Glucose bcs glu in p-glu/30m ; [Moles/volume] bcs UNIT mmol/l and deciles 6.53-10.96 ; in Serum or Plasma bcs prefix p- ; --30 minutes post dose glucose bcs /30m",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 241,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluc in p-gluc ; [Moles/volume] bcs UNIT mmol/l, deciles 5.7-10.5 and reference_ranges 4-6 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 242,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluc in p-gluc ; [Moles/volume] bcs reference_ranges AF[4,6] AM[4,6] ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 243,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk-1h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.6-9.9 ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs -1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 244,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk-1h ; [Moles/volume] bcs deciles 5.8-10.1 ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs -1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 245,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk-2h ; [Moles/volume] bcs UNIT mmol/l, deciles 4.8-10 and reference_ranges [,7.8] ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs -2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 246,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk-2h ; [Moles/volume] bcs deciles 4.8-8.9 ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs -2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 247,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-gluk. ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6-8.6 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 248,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk/2h ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6-11.9 ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs /2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 249,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in p-gluk0 ; [Moles/volume] bcs UNIT mmol/l, deciles 4.7-6.4 and reference_ranges AF[4,6] ; in Serum or Plasma bcs prefix p- ; --baseline bcs 0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 250,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in p-gluk0 ; [Moles/volume] bcs deciles 4.9-7.2 ; in Serum or Plasma bcs prefix p- ; --baseline bcs 0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 251,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk120 ; [Moles/volume] bcs UNIT mmol/l and deciles 4.8-10 ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs 120 (120 min)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 252,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk1h ; [Moles/volume] bcs UNIT mmol/l, deciles 5.5-12.6 and reference_ranges AF[0,11.1] ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs 1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 253,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk2h ; [Moles/volume] bcs UNIT mmol/l, deciles 4.6-10 and reference_ranges [0,7.8] ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs 2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 254,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk2h ; [Moles/volume] bcs deciles 5.4-11.9 ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs 2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 255,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk60 ; [Moles/volume] bcs UNIT mmol/l and deciles 5.6-10.2 ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs 60 (60 min)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 256,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-gluk: ; [Moles/volume] bcs UNIT mmol/l and deciles 5.4-11.8 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 257,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-glukp ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6-13.1 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018251",
+          "reason": "if trailing p in p-glukp stands for paasto (fasting) rather than pika/paivystys"
+        }
+      ]
+    },
+    {
+      "row_id": 258,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in p-glukr0h ; [Moles/volume] bcs UNIT mmol/l and deciles 4.5-6.2 ; in Serum or Plasma bcs prefix p- ; --baseline bcs r0h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 259,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-glukr1h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5-9.9 ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs r1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 260,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-glukr2h ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6-10.5 ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs r2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 261,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in pt-gluk,0 ; [Moles/volume] bcs standard Finnish glucose reporting in mmol/l (no unit or values in extract) ; in Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT ; --baseline bcs ,0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 262,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in pt-gluk-1h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.2-10.4 ; in Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT ; --1 hour post dose glucose bcs -1h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 263,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in pt-gluk-2h ; [Moles/volume] bcs UNIT mmol/l and deciles 4.5-9.8 ; in Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT ; --2 hours post dose glucose bcs -2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 264,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in pt-gluk-2h ; [Moles/volume] bcs deciles 4-9.4 ; in Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT ; --2 hours post dose glucose bcs -2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 265,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in pt-glukr-0 ; [Moles/volume] bcs UNIT mmol/l and deciles 5.4-7.2 ; in Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT ; --baseline bcs r-0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 266,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukr1 in pt-glukr1p (no unit/values; R1 is standard 0/1/2h OGTT order) ; Serum or Plasma bcs trailing p (plasma)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4012477",
+          "reason": "SNOMED Glucose tolerance test avoids assuming 2 hours when 2h is not written in pt-glukr1p"
+        },
+        {
+          "omop_concept_id": "21492888",
+          "reason": "if R1 specifically denotes the gestational 2-hour OGTT panel"
+        }
+      ]
+    },
+    {
+      "row_id": 267,
+      "omop_concept_id": "4012477",
+      "omop_concept_name": "Glucose tolerance test",
+      "reasoning": "Glucose tolerance test bcs glukr1 in pt-glukr1v (no unit/values; trailing v indicates Blood, and no LOINC glucose tolerance panel candidate exists for Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054914",
+          "reason": "LOINC 2h Serum or Plasma panel if blood vs plasma specimen distinction is disregarded"
+        }
+      ]
+    },
+    {
+      "row_id": 268,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukr2h in pt-glukr2h (no unit/values) ; Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492888",
+          "reason": "if pt-glukr2h is specifically a gestational OGTT panel"
+        }
+      ]
+    },
+    {
+      "row_id": 269,
+      "omop_concept_id": "3030997",
+      "omop_concept_name": "Glucose tolerance 3 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 3 hours panel bcs glur3-g in pt-glur3-g (no unit/values; 3-hour tolerance glucose order paired with pt-glur3-i) ; Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4012477",
+          "reason": "if 3 in pt-glur3-g is a local variant number rather than 3 hours"
+        }
+      ]
+    },
+    {
+      "row_id": 270,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list contains no Insulin post dose glucose panel concept; pt-glur3-i (paired with pt-glur3-g) is the insulin part of a 3h glucose tolerance test, while available insulin-related panels are only meal-stimulation insulin panels, cortisol/somatotropin post insulin IV panels, or a 2h combined glucose tolerance and insulin sensitivity panel",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "In group 6, routine electrolytes, lactate, urine sediment microscopy (`u-sakka*`), fluid appearances (`*-unäkö-*`), AFOS liver isoenzymes (`maksa-1-is`, `maksa-2-is`), and bladder holding time (`rakkoaika`) mapped cleanly. Twelve rows were left unmapped: `b-nakkrea` lacked a Sodium+Potassium+Creatinine panel in the candidates, while eleven rows (`jäku`, `lääkmää`, `s-pakkas*`, `s-tk-äpkl`, `satks,haj`, `sjukhus`, `tark*`) appear to be administrative, local, or opaque codes with no identifiable analyte and empty guesses. Key candidate gaps included specimen-specific leukemia/lymphoma immunophenotyping panels for `bm-lmark-h`, `li-lmark-h`, and `ts-lmarkfc` (only the generic `Specimen Document` concept `3966204` or narrower panels were returned) and a generic hepatic autoantibody concept for `s-maksaab`. For the EKG codes (`ekg`, `pt-ekg`, `pika-ekg`, etc.), the earlier pass guessed `12 lead EKG panel`, whereas `EKG study` (`3013512`) avoids inventing an unstated lead count and matches the code strings better."
+  "reflection": "Mapped 52 of 53 rows in this glucose/OGTT group, leaving only row 270 (`pt-glur3-i`) unmapped. Most rows are straightforward `mmol/l` plasma or unprefixed OGTT timepoints (`0`/`baseline`, `30m`, `1h`/`60`, `2h`/`120`), including rows with missing `UNIT` whose `value_deciles` or `reference_ranges` still cleanly confirmed `[Moles/volume]`. Notable gaps in the LOINC candidate pool: (1) there is no un-timed `Glucose tolerance panel - Serum or Plasma` or `Glucose tolerance panel - Blood` in the candidates, forcing `pt-glukr1v` (blood) to SNOMED `4012477` and leaving `pt-glukr1p` with low certainty between `43054914` and `4012477`; and (2) for row 270 (`pt-glur3-i`), the earlier guess (`Insulin post dose glucose panel - Serum or Plasma`) was reasonable, yet the semantic search returned no insulin post-glucose-load panel concept. Also, several `TEST_NAME` codes lacked a specimen prefix (`gluk0`, `gluk1h`, `gluk2h`, `glukr-*`, `pt-gluk*`), and `p-glukp` had an ambiguous `p` suffix (likely rapid/POC vs fasting)."
 }

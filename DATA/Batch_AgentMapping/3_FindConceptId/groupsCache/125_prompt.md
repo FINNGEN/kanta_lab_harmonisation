@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,76 +142,174 @@ Here is group 125.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 1.000 | 361,155,380 |
-| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 1.000 | 3,170,000 |
-| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 1.000 | 394,980,000 |
-| 3024731 | MCV [Entitic mean volume] in Red Blood Cells | LOINC | TRUE | fL | 0.963 | 360,858,490 |
-| 42869587 | Hematocrit [Pure volume fraction] of Arterial blood by calculation | LOINC | TRUE |  | 0.945 | 0 |
-| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.915 | 9,094,230 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.896 | 1,963,280 |
-| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.872 | 544,310 |
-| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.869 | 232,970 |
-| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.867 | 64,470 |
-| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.867 | 0 |
-| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.864 | 0 |
-| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.862 | 487,640 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.839 | 11,134,140 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.834 | 0 |
-| 3023599 | MCV [Entitic mean volume] in Red Blood Cells by Automated count | LOINC | TRUE | fL | 0.833 | 221,833,740 |
-| 3034037 | Hematocrit [Volume Fraction] of Mixed venous blood by calculation | LOINC | TRUE | % | 0.827 | 2,510 |
-| 42869584 | Hematocrit [Pure volume fraction] of Venous blood by calculation | LOINC | TRUE |  | 0.824 | 5,970 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.818 | 18,125,380 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.810 | 39,847,170 |
-| 3051950 | MCV [Entitic mean volume] in Cord blood | LOINC | TRUE | fL | 0.791 | 5,060 |
-| 37393851 | MCV - Mean corpuscular volume | SNOMED | TRUE |  | 0.768 | 10,899,750 |
-| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.761 | 59,584,140 |
-| 3049858 | Reticulocyte mean volume [Entitic volume] in Reticulocytes | LOINC | TRUE | fL | 0.761 | 17,080 |
-| 40765003 | MCV [Entitic mean volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | fL | 0.726 | 4,570 |
-| 3022919 | MCV [Entitic mean volume] in Cord blood by Automated count | LOINC | TRUE | fL | 0.725 | 66,530 |
-| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.721 | 2,795,540 |
+| 3011897 | Casein IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 41,530 |
+| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 667,050 |
+| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 4,188,400 |
+| 3003479 | Legionella pneumophila Ag [Presence] in Urine | LOINC | TRUE |  | 1.000 | 44,050 |
+| 3044943 | Nickel [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3010015 | Selenium [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3046861 | Legionella sp Ag [Presence] in Urine | LOINC | TRUE |  | 0.967 | 125,130 |
+| 3036072 | Legionella pneumophila 1 Ag [Presence] in Urine | LOINC | TRUE |  | 0.962 | 22,580 |
+| 36305790 | Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.954 | 2,400 |
+| 3005272 | Casein IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.949 | 0 |
+| 3027464 | Nickel [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.948 | 0 |
+| 3014117 | Lycopene [Moles/volume] in Plasma | LOINC | TRUE | umol/L | 0.948 | 0 |
+| 3002623 | Legionella pneumophila Ag [Presence] in Urine by Latex agglutination | LOINC | TRUE |  | 0.947 | 0 |
+| 3017242 | Casein IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.944 | 0 |
+| 3021320 | Legionella pneumophila Ag [Presence] in Urine by Immunoassay | LOINC | TRUE |  | 0.943 | 87,590 |
+| 3036271 | Casein IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.940 | 0 |
+| 3025942 | Nickel [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.940 | 0 |
+| 3003733 | Legionella pneumophila Ag [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 0 |
+| 3017626 | IgA.secretory [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.936 | 0 |
+| 3033152 | Legionella pneumophila 1 Ag [Presence] in Urine by Immunoassay | LOINC | TRUE |  | 0.933 | 16,770 |
+| 3001533 | Legionella pneumophila Ag [Presence] in Urine by Immunofluorescence | LOINC | TRUE |  | 0.932 | 0 |
+| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.928 | 0 |
+| 3036587 | Legionella pneumophila Ag [Presence] in Sputum | LOINC | TRUE |  | 0.922 | 0 |
+| 46234772 | IgA [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.922 | 0 |
+| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.919 | 211,150 |
+| 44816756 | IgA.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.918 | 2,270 |
+| 3019652 | Selenium [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.918 | 47,590 |
+| 36305389 | Ustekinumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.918 | 2,010 |
+| 3020874 | Milk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.916 | 229,430 |
+| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.915 | 139,050 |
+| 40759242 | IgA [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.912 | 0 |
+| 46236374 | Legionella pneumophila 1 Ag [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.912 | 16,320 |
+| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 0.909 | 1,972,810 |
+| 21491252 | Selenium [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.909 | 0 |
+| 3007110 | Nickel [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 0.908 | 0 |
+| 645377 | Casein IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.906 | 0 |
+| 3021479 | IgA [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.906 | 14,020 |
+| 648579 | Nickel [Measurement] in Urine | LOINC | FALSE |  | 0.905 | 0 |
+| 3001488 | Cow milk IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.904 | 280,480 |
+| 3003738 | Nickel [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.904 | 0 |
+| 3047166 | Epithelial cells [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.902 | 162,840 |
+| 44816757 | IgA.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.901 | 2,270 |
+| 40764002 | Casein IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.899 | 0 |
+| 3965878 | Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay --trough | LOINC | TRUE | mg/L | 0.896 | 0 |
+| 3043366 | Epithelial cells [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.893 | 463,900 |
+| 3044286 | Opiates [Presence] in Specimen | LOINC | TRUE |  | 0.891 | 59,780 |
+| 3045741 | Immune complex IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.890 | 0 |
+| 3038357 | Casein IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.889 | 12,210 |
+| 40759328 | Casein IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.886 | 1,140 |
+| 3010189 | Epithelial cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.886 | 71,435,870 |
+| 3047712 | IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.881 | 9,720 |
+| 3005807 | Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood | LOINC | TRUE | s | 0.880 | 59,850 |
+| 1091897 | Risankizumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.875 | 0 |
+| 37169155 | Nickel molar concentration in urine | SNOMED | TRUE |  | 0.875 | 0 |
+| 3009220 | Epithelial cells.squamous [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.874 | 4,177,890 |
+| 3025467 | IgA.secretory [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.872 | 0 |
+| 3014513 | IgA [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | mg/L | 0.871 | 15,580 |
+| 3019376 | IgA [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.871 | 0 |
+| 3020297 | Epithelial cells.renal [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.870 | 71,820 |
+| 3032482 | Selenium [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.868 | 0 |
+| 3023920 | Nickel [Presence] in Urine | LOINC | TRUE |  | 0.868 | 0 |
+| 3013666 | Nickel [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | ug/L | 0.867 | 0 |
+| 3024145 | Nickel [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.867 | 0 |
+| 645787 | Guselkumab [Mass/volume] in Serum or Plasma | LOINC | FALSE |  | 0.866 | 0 |
+| 3029879 | Epithelial cells.squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.866 | 208,750 |
+| 36305036 | Ustekinumab Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.863 | 0 |
+| 3012479 | Opiates [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.858 | 62,320 |
+| 3046825 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.856 | 0 |
+| 36032342 | Epithelial cells [#/area] in Prostatic fluid by Light microscopy | LOINC | TRUE | 1 | 0.854 | 0 |
+| 3030306 | Epithelial cells.non-squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.854 | 33,740 |
+| 3046491 | IgA.secretory [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.853 | 0 |
+| 1091888 | Epithelial cells.renal [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.852 | 0 |
+| 3035336 | Opiates [Presence] in Unknown substance | LOINC | TRUE |  | 0.852 | 0 |
+| 1092204 | Epithelial cells.squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.851 | 0 |
+| 3029162 | Epithelial cells.squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.851 | 6,848,910 |
+| 3003483 | IgA.secretory [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | mg/L | 0.850 | 0 |
+| 3027391 | Platelet function (closure time) collagen+ADP induced [Time] in Blood | LOINC | TRUE | s | 0.846 | 34,980 |
+| 3039627 | Selenium [Moles/volume] in Red Blood Cells | LOINC | TRUE | umol/L | 0.846 | 0 |
+| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.843 | 10,020 |
+| 3026895 | Opiates [Presence] in Stool | LOINC | TRUE |  | 0.838 | 0 |
+| 3001858 | Opiates [Presence] in Meconium | LOINC | TRUE |  | 0.838 | 5,960 |
+| 37155453 | Selenium molar concentration in serum | SNOMED | TRUE |  | 0.837 | 0 |
+| 3050765 | Latex IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.837 | 0 |
+| 647537 | Epithelial cells [Measurement] in Urine sediment | LOINC | FALSE |  | 0.833 | 0 |
+| 36304617 | Golimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.822 | 0 |
+| 36031836 | Tocilizumab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.822 | 0 |
+| 3011306 | Selenium [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.822 | 10,440 |
+| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.821 | 14,130 |
+| 3011592 | Carotene [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.820 | 1,140 |
+| 3040934 | Opiates [Presence] in Hair | LOINC | TRUE |  | 0.819 | 0 |
+| 37151686 | Selenium molar concentration in plasma | SNOMED | TRUE |  | 0.816 | 0 |
+| 3021022 | Opiates [Presence] in Gastric fluid | LOINC | TRUE |  | 0.810 | 0 |
+| 3001560 | Silver [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.797 | 0 |
+| 3035428 | Opiates [Presence] in Vitreous fluid | LOINC | TRUE |  | 0.796 | 0 |
+| 3035138 | Selenium [Mass/volume] in Specimen | LOINC | TRUE | ug/L | 0.794 | 0 |
+| 4188768 | Latex specific IgE antibody measurement | SNOMED | TRUE |  | 0.792 | 0 |
+| 3023562 | Opiates [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.792 | 1,023,680 |
+| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.789 | 1,005,460 |
+| 3009841 | Latex IgE Ab [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.781 | 0 |
+| 3019406 | Latex IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.781 | 42,290 |
+| 43055222 | Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood | LOINC | TRUE |  | 0.778 | 2,340 |
+| 3966284 | Latex IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.774 | 4,050 |
+| 3965128 | Latex recombinant (rHev b) 11 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.772 | 0 |
+| 3966434 | Latex recombinant (rHev b) 8 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.768 | 0 |
+| 3965700 | Latex recombinant (rHev b) 9 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.767 | 0 |
+| 3965651 | Latex recombinant (rHev b) 1 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.767 | 0 |
+| 3965167 | Latex glove extract buffered IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.765 | 0 |
+| 3001599 | Carotene [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.758 | 17,750 |
+| 3013005 | Retinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.757 | 13,370 |
+| 3006398 | Tocopherols [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.752 | 11,050 |
+| 3000208 | Alpha tocopherol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.752 | 1,000 |
+| 46236078 | Lathosterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.751 | 0 |
+| 40758348 | Antioxidants [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.748 | 0 |
+| 40761565 | Campesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.745 | 0 |
+| 3016088 | Carotene.alpha [Moles/volume] in Plasma | LOINC | TRUE | umol/L | 0.744 | 0 |
+| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.743 | 540,620 |
+| 3046625 | Platelet aggregation collagen induced lag [Time] in Platelet rich plasma --High dose | LOINC | TRUE | s | 0.718 | 0 |
+| 4190575 | Collagen/epinephrine platelet function test | SNOMED | TRUE |  | 0.713 | 10,610 |
+| 3046290 | Platelet aggregation collagen induced lag [Time] in Control Platelet rich plasma --High dose | LOINC | TRUE | s | 0.708 | 0 |
+| 40759135 | Platelet aggregation collagen induced ATP secretion in Blood --5 ug/mL | LOINC | TRUE |  | 0.682 | 0 |
+| 3026893 | Collection duration of Specimen | LOINC | TRUE | h | 0.680 | 47,710 |
+| 40759130 | Platelet aggregation collagen induced in Blood --5 ug/mL | LOINC | TRUE |  | 0.680 | 0 |
+| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.679 | 0 |
+| 40759136 | Platelet aggregation collagen induced ATP secretion in Blood --1 ug/mL | LOINC | TRUE |  | 0.677 | 0 |
+| 3037052 | Creatinine [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.677 | 299,840 |
+| 3017817 | Protein [Mass] in Urine collected for unspecified duration | LOINC | TRUE | g | 0.674 | 7,700 |
+| 3027455 | Urate [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.672 | 0 |
+| 3052350 | Collection duration of Dialysis fluid | LOINC | TRUE | h | 0.671 | 0 |
+| 3050449 | Albumin [Mass/time] in Urine collected for unspecified duration | LOINC | TRUE |  | 0.671 | 108,160 |
+| 3015872 | Creatinine [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.670 | 4,320 |
+| 21492887 | Urine collection associated observations panel - 24 hour Urine | LOINC | TRUE |  | 0.667 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5449 | ab-erytrosyytit,tilavuusosuus | osuus | osuus | 652 | 403 | 98% | name+unit+values | 0 | [0.3, 0.33, 0.35, 0.37, 0.38, 0.4, 0.42, 0.45, 0.47] |  | A[20];L[268];H[41] |  |  |  | Arterial blood |  | Hematocrit [Volume Fraction] of Arterial blood |
-| 5450 | ab-hkr | osuus | osuus | 864 | 535 | 77% | name+unit+values | 0 | [0.3, 0.32, 0.35, 0.37, 0.39, 0.41, 0.42, 0.45, 0.47] |  | A[338] |  |  | Erytrosyytit, tilavuusosuus | Arterial blood |  | Hematocrit [Volume Fraction] of Arterial blood |
-| 5451 | b-erytrosyytit(tilavuusosuus) | osuus | osuus | 1808 | 665 | 100% | name+unit+values | 0 | [0.32, 0.35, 0.37, 0.39, 0.4, 0.42, 0.43, 0.44, 0.47] | AF[0.35,0.46] | L[459];H[91] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5452 | b-erytrosyytit,kokojakaumaprosentti | % | % | 616 | 398 | 100% | name+unit+values | 0 | [11.9, 12.2, 12.5, 12.7, 12.8, 13, 13.2, 13.4, 14.2] | AF[,15] AM[,14] | N[590];A[14];H[12] |  |  |  | Blood |  | Erythrocyte distribution width [Ratio] |
-| 5453 | b-erytrosyytit,tilavuusosuus | % | % | 123949 | 20807 | 22% | name+unit+values | 0 | [31, 35, 37, 38, 40, 41, 42, 44, 46] | AF[35,46] AM[39,50] MF[35,46] MM[39,50] | N[10925];A[39542];L[789];H[108] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5454 | b-erytrosyytit,tilavuusosuus | osuus | ratio | 433951 | 85573 | 78% | name+unit+values | 0 | [0.31, 0.35, 0.37, 0.39, 0.4, 0.41, 0.42, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] MM[0.39,0.5] | N[93341];A[88509];L[36586];H[4492] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5455 | b-erytrosyytit,tilavuusosuus |  |  | 1983 | 1488 | 0% | name | 100 |  | AF[0.35,0.46] AM[0.39,0.5] | N[108];A[43] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5456 | b-erytrosyytit,tilavuusosuuspoc-tutkimus | % | % | 584 | 151 | 100% | name+unit+values | 0 | [35.2, 38.4, 40, 40.7, 41.5, 42.4, 43.2, 44.2, 45.9] | AF[35,46] AM[39,50] | N[476];L[85];H[23] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5457 | b-erytrosyyttientilavuusosuus | % | % | 7609 | 3811 | 55% | name+unit+values | 0 | [37.5, 38.7, 39.6, 40.4, 41.1, 41.8, 42.6, 43.6, 45] | AF[35,46] AM[39,50] | N[7364];A[245] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5458 | b-erytrosyyttientilavuusosuus | osuus | % | 6321 | 3290 | 45% | name+unit+values | 0 | [38, 39, 40, 41, 42, 42, 43, 44, 46] | AF[35,46] AM[39,] | N[6098];A[223] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5459 | b-hkr | % | % | 5489471 | 332953 | 47% | name+unit+values | 0 | [30, 33, 36, 38, 39, 41, 42, 43, 45] | AF[35,46] AM[39,50] MF[35,45] MM[35,45] | N[1713334];A[728265];L[904553];H[94863] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5460 | b-hkr | fl | fl | 9436 | 6419 | 0% | name+unit+values | 0 | [85, 86, 87, 88, 89, 90, 91, 93, 95] | AF[82,98] AM[82,98] MF[76,92] MM[76,92] | N[5953];L[288];H[179] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  | MCV [Entitic mean volume] |
-| 5461 | b-hkr | l/l | l/l | 3621 | 1451 | 0% | name+unit+values | 0 | [0.36, 0.38, 0.39, 0.4, 0.41, 0.42, 0.43, 0.442, 0.46] | AF[0.35,0.46] AM[0.39,0.5] | N[1015];A[48];L[421];H[95] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5462 | b-hkr | osuus | ratio | 6118946 | 299418 | 52% | name+unit+values | 0.04 | [0.31, 0.34, 0.36, 0.38, 0.4, 0.41, 0.42, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] MM[0.36,0.48] | N[640197];A[1695813];AA[165];L[277718];H[31449] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5463 | b-hkr |  |  | 125713 | 49779 | 1% | name | 100 |  | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] MM[0.39,0.5] | N[2758];A[35142];AA[8];L[298];H[25] |  | B -Erytrosyytit, tilavuusosuus |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5464 | b-hkr(erytrosyytit,tilavuusosuus) | osuus | ratio | 81224 | 15051 | 99% | name+unit+values | 0 | [0.3, 0.34, 0.36, 0.38, 0.39, 0.41, 0.42, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] | A[25409];L[3092];H[301] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5465 | b-hkr(erytrosyytit,tilavuusosuus) |  |  | 699 | 540 | 1% | name | 100 |  | AF[0.35,0.46] AM[0.39,0.5] | A[21] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
-| 5466 | b-mcv | fl | fl | 1253 | 819 | 100% | name+unit+values | 0 | [85, 86, 88, 89, 90, 91, 92, 93, 95] | AF[82,98] AM[82,98] | L[35];H[28] |  |  | Erytrosyytit, keskitilavuus | Blood |  | MCV [Entitic mean volume] |
-| 5467 | e-erytrosyytiit,kokojakaumaprosentti | % | % | 2057 | 1182 | 100% | name+unit+values | 0 | [12, 12.3, 12.8, 13, 13, 13, 13.4, 14, 14.1] |  | N[1888];A[169] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5468 | e-erytrosyytit,keskitilavuus | fl | fl | 171940 | 51123 | 100% | name+unit+values | 0 | [86, 88, 89.2, 91, 92, 93, 95, 96, 99] | AF[82,98] AM[82,98] MF[82,98] MM[82,98] | N[88246];A[15150];L[1669];H[7680] |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5469 | e-erytrosyytit,keskitilavuus,poc-tutkimus | fl | fl | 584 | 151 | 100% | name+unit+values | 0 | [86.4, 88.4, 89.4, 90.7, 91.8, 92.8, 94, 95.1, 97.2] | AF[82,98] AM[82,98] | N[531] |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5470 | e-erytrosyytit,kokojakauma | % | % | 179386 | 27460 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 16, 17] | AF[,15] AM[,14] MM[,14] | N[42101];A[39867];H[15444] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5471 | e-erytrosyytit,kokojakauma |  |  | 1225 | 905 | 1% | name | 100 |  | AF[,15] | N[82] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5472 | e-erytrosyytit,kokojakaumaindeksi | % | % | 92965 | 9344 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 16, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,15] | N[600];A[14700];H[10337] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5473 | e-erytrosyytit,kokojakaumaindeksi |  |  | 1065 | 691 | 1% | name | 100 |  | AF[0,15] AM[0,14] |  |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5474 | e-erytrosyytit,kokojakaumaprosentti | % | % | 37253 | 5197 | 100% | name+unit+values | 0 | [12.5, 12.8, 13.1, 13.4, 13.7, 14.2, 14.6, 15.5, 17] | AF[,15] AM[,14] | N[19];A[646];H[12013] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5475 | e-erytrosyytit,kokojakumaprosentti | % | % | 749 | 41 | 100% | name+unit | 0 |  |  | A[86] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5476 | e-erytrosyytit,tilavuus | fl | fl | 45313 | 7875 | 100% | name+unit+values | 0 | [86, 88, 90, 91, 92, 93, 95, 97, 99] | AF[82,98] AM[82,98] | N[4014];A[7686] |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5477 | e-erytrosyyttienkeskitilavuus | fl | fl | 7549 | 3786 | 100% | name+unit+values | 0 | [84.5, 86.4, 87.8, 88.8, 89.9, 91, 92.1, 93.4, 95.3] | AF[82,98] AM[82,98] | N[7045];A[504] |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5478 | e-mcv | % | % | 3171 | 1399 | 0% | name+unit+values | 0 | [12.2, 12.6, 12.8, 13, 13.2, 13.3, 13.6, 14, 14.6] | AF[0,15] AM[0,14] | N[3102];A[62] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 5479 | e-mcv | fl | fl | 11731011 | 477102 | 99% | name+unit+values | 0.02 | [85, 87, 89, 90, 91, 93, 94, 96, 99] | AF[82,98] AM[82,98] MF[78,92] MM[75,90] | N[2834921];A[1102854];L[150400];H[507067] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5480 | e-mcv | pg | pg | 773 | 637 | 0% | name+unit+values | 0 | [87, 88, 89, 91, 91, 92, 93, 95, 97] |  | N[725] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5481 | e-mcv |  |  | 96667 | 43996 | 1% | name | 100 |  | AF[82,98] AM[82,98] MF[82,98] MM[76,98] | N[2783];A[7383];L[210];H[51] |  | E -Erytrosyytit, keskitilavuus |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5482 | e-mcv(erytrosyytit,keskitilavuus) | fl | fl | 68488 | 14243 | 99% | name+unit+values | 0 | [85, 87, 89, 90, 92, 93, 95, 97, 99] | AF[82,98] AM[82,98] | A[11277] |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5483 | e-mcv(erytrosyytit,keskitilavuus) |  |  | 599 | 471 | 1% | name | 100 |  | AF[82,98] AM[82,98] |  |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] |
-| 5484 | erytrosyytit,keskitilavuus | fl | fl | 1360 | 1054 | 100% | name+unit+values | 0 | [87, 88, 90, 91, 92, 93, 94, 96, 98] | AF[82,98] | N[1232];A[128] |  |  |  |  |  | MCV [Entitic mean volume] |
-| 5485 | erytrosyytit,kokojakaumaindeksi,osatutk.2474 | % | % | 18679 | 2997 | 99% | name+unit+values | 0 | [12.3, 12.8, 13, 13.2, 13.5, 14, 14.3, 15, 16.6] | AF[,15] AM[,14] | A[663] |  |  |  |  |  | Erythrocyte distribution width [Ratio] |
-| 5486 | erytrosyytit,tilavuusosuus | osuus | ratio | 16907 | 4697 | 100% | name+unit+values | 0 | [0.33, 0.36, 0.38, 0.4, 0.41, 0.42, 0.43, 0.45, 0.47] | AF[0.35,0.46] | N[3400];A[4027] |  |  |  |  |  | Hematocrit [Volume Fraction] of Blood |
+| 5697 | -generik |  |  | 131 | 101 | 69% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5698 | -kemerik |  |  | 327 | 251 | 87% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5699 | -mikerik |  |  | 317 | 260 | 92% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5700 | aika/ed.virt | h | h | 4668 | 3309 | 96% | name+unit+values | 0.04 | [2, 3, 3, 4, 4, 5, 5, 6.5, 8] |  | N[1621] |  |  |  |  |  | Collection duration [Time] of Urine |
+| 5701 | aika/ed.virt |  |  | 178 | 169 | 4% | name | 100 |  |  |  |  |  |  |  |  | Collection duration [Time] of Urine |
+| 5702 | b-c/epi | s | s | 148 | 128 | 94% | name+unit+values | 0 | [88, 95, 111, 116, 122, 132, 143, 156, 177] |  | N[13];A[29];H[8] |  |  |  | Blood |  | Platelet function.collagen+epinephrine induced [Time] in Blood |
+| 5703 | b-genesik |  |  | 219 | 192 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 5704 | b-ko/epi1 | s | s | 555 | 430 | 81% | name+unit+values | 0 | [90, 101, 110, 120, 129, 141, 157, 173, 201] | AF[82,150] | N[158];A[142];L[10];H[66] |  |  |  | Blood |  | Platelet function.collagen+epinephrine induced [Time] in Blood |
+| 5705 | b-ko/epi1 |  |  | 129 | 98 | 19% | name | 86.05 |  | AF[82,150] | N[10];A[66];H[35] | ABOVE 77% |  |  | Blood |  | Platelet function.collagen+epinephrine induced [Time] in Blood |
+| 5706 | b-ko/epi2 | s | s | 556 | 431 | 82% | name+unit+values | 0 | [89, 102, 112, 122, 132, 143, 154, 172, 208] | AF[82,150] | N[152];A[129];L[16];H[71] |  |  |  | Blood |  | Platelet function.collagen+epinephrine induced [Time] in Blood |
+| 5707 | b-ko/epi2 |  |  | 126 | 95 | 18% | name | 85.71 |  | AF[82,150] | N[10];A[65];H[31] | ABOVE 76% |  |  | Blood |  | Platelet function.collagen+epinephrine induced [Time] in Blood |
+| 5708 | bm-genesik |  |  | 387 | 213 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |  |
+| 5709 | f-projekti |  |  | 476 | 149 | 100% | name | 100 |  |  | N[47] |  |  |  | Feces |  |  |
+| 5710 | igakeli |  |  | 200 | 193 | 100% | name | 100 |  |  | N[36] | ABOVE 18% |  |  |  |  | IgA [Mass/volume] |
+| 5711 | lateksi |  |  | 159 | 156 | 94% | name | 100 |  |  |  |  |  |  |  |  | Latex IgE Ab |
+| 5712 | linkkiweblabiin |  |  | 35766 | 19363 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5713 | lykopeeni | umol/l | umol/l | 305 | 249 | 100% | name+unit+values | 0 | [0.14, 0.24, 0.33, 0.43, 0.51, 0.57, 0.67, 0.75, 0.95] |  | N[305] |  |  |  |  |  | Lycopene [Moles/volume] in Serum or Plasma |
+| 5714 | opi |  |  | 135 | 53 | 100% | name | 100 |  |  |  |  |  |  |  |  | Opiates [Presence] |
+| 5715 | p-hyyerik |  |  | 156 | 118 | 92% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
+| 5716 | p-se | umol/l | umol/l | 1210 | 608 | 95% | name+unit+values | 0.08 | [0.92, 1.06, 1.16, 1.24, 1.31, 1.38, 1.46, 1.55, 1.7] | AF[0.64,1.52] AM[0.64,1.52] | N[293];A[198];H[219] |  | P -Seleeni |  | Plasma |  | Selenium [Moles/volume] in Serum or Plasma |
+| 5717 | projekti1 |  |  | 160 | 30 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5718 | pt-neni |  |  | 146 | 127 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 5719 | s-igakeli |  |  | 45286 | 37030 | 100% | name | 100 |  | AF[0.07,] AM[0.07,] MF[0.07,] MM[0.07,] | N[11440];A[49] | ABOVE 21%, BELOW <1% |  |  | Serum |  | IgA [Mass/volume] in Serum or Plasma |
+| 5720 | s-kaseiie | u/ml | u/ml | 251 | 199 | 93% | name+unit+values | 0.8 | [0.01, 0.01, 0.02, 0.05, 0.14, 0.52, 1.2, 3.62, 23.4] |  | N[14];A[94];H[17] |  |  |  | Serum |  | Casein IgE Ab [Units/volume] in Serum |
+| 5721 | s-usteki | mg/l | mg/l | 820 | 349 | 90% | name+unit+values | 0.12 | [1, 1.6, 2.1, 2.7, 3.3, 4.1, 4.7, 6, 8.5] |  | N[236] |  |  |  | Serum |  | Ustekinumab [Mass/volume] in Serum or Plasma |
+| 5722 | u-epi | e6/l | e6/l | 8723 | 2678 | 98% | name+unit+values | 0 | [0.2, 0.8, 1, 1.7, 2.2, 3.4, 5, 8.8, 18.4] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] |  |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5723 | u-epi |  |  | 199 | 183 | 2% | name | 100 |  | AF[0,10] |  |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5724 | u-epit | e6/l | e6/l | 189498 | 74467 | 94% | name+unit+values | 0.13 | [0.2, 1, 1, 1.8, 2, 3.1, 5, 8, 16.3] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3511];A[19793];H[2070] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5725 | u-epit | u/field | u/field | 324 | 235 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 2, 4] |  | A[47] |  |  |  | Urine |  | Epithelial cells [#/area] in Urine by Light microscopy |
+| 5726 | u-epit |  |  | 10746 | 7848 | 5% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[0,10] | N[1072];A[112];H[18] | NEG <1%, ABOVE 1% |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5727 | u-legi-o |  |  | 123 | 115 | 100% | name | 100 |  |  |  |  |  | -Legionella (kval) | Urine | Qualitative test (also semi-quantitative) | Legionella pneumophila Ag [Presence] in Urine |
+| 5728 | u-ni | umol/l | umol/l | 785 | 359 | 60% | name+unit+values | 0.89 | [0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.06] | AF[,0.05] AM[,0.05] | N[132];H[51] |  | U -Nikkeli |  | Urine |  | Nickel [Moles/volume] in Urine |
+| 5729 | u-ni |  |  | 365 | 265 | 28% | name | 92.6 |  |  | N[50] | BELOW 43% | U -Nikkeli |  | Urine |  | Nickel [Moles/volume] in Urine |
+| 5730 | uvb,kapeakaistainen |  |  | 172 | 10 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
 

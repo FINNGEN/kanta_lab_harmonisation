@@ -1,491 +1,512 @@
 {
   "rows": [
     {
-      "row_id": 4633,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code -genläh is too truncated/administrative (likely genetics referral/source) with no LongName, unit, values, or matching candidate",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4634,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "code -genpyy is too truncated/administrative (likely genetics test request) with no LongName, unit, values, or matching candidate",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4635,
-      "omop_concept_id": "3011423",
-      "omop_concept_name": "Mycobacterium sp identified in Isolate",
-      "reasoning": "Mycobacterium sp identified bcs LongName -Mycobacterium, tyypitys ; in Isolate bcs leading hyphen without specimen prefix and tyypitys (typing) is performed on an isolate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3042631",
-          "reason": "Isolate is not explicitly spelled out in -mycoty, so Specimen could fit if typing is ordered directly on a clinical specimen"
-        }
-      ]
-    },
-    {
-      "row_id": 4636,
-      "omop_concept_id": "3029473",
-      "omop_concept_name": "pH of Arterial blood adjusted to patient's actual temperature",
-      "reasoning": "pH bcs happamuusaste and value_deciles [7.32..7.49] ; of Arterial blood bcs prefix ab- ; adjusted to patient's actual temperature bcs lämpötilakorjattu",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4637,
-      "omop_concept_id": "3022803",
-      "omop_concept_name": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
-      "reasoning": "Oxygen bcs happi ; [Partial pressure] bcs osapaine, UNIT kpa, and value_deciles [7.4..14.4] ; adjusted to patient's actual temperature bcs lämpötilakorjattu ; in Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4638,
-      "omop_concept_id": "3045156",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
-      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, UNIT kpa, and value_deciles [3.73..6.65] ; adjusted to patient's actual temperature bcs lämpötilakorjattu ; in Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4639,
-      "omop_concept_id": "21490587",
-      "omop_concept_name": "Arterial blood temperature",
-      "reasoning": "temperature bcs lämpö, UNIT °c, and value_deciles [36.8..37.7] ; Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4640,
-      "omop_concept_id": "21490587",
-      "omop_concept_name": "Arterial blood temperature",
-      "reasoning": "temperature bcs lämpöti, UNIT °c, and value_deciles [36.4..37.4] ; Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4641,
-      "omop_concept_id": "4293725",
-      "omop_concept_name": "Lymphocyte subsets",
-      "reasoning": "Lymphocyte subsets bcs ly-tyyps (lymphocyte typing/subtyping) and no LOINC candidate matches without adding unstated subset details ; Blood bcs prefix b- (implicit in SNOMED concept)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "21493690",
-          "reason": "LOINC concept for standard T, B, and NK lymphocyte subsets panel in Blood if tyyps corresponds to that routine panel"
-        },
-        {
-          "omop_concept_id": "40768448",
-          "reason": "LOINC T-cell CD4/CD8 panel in Blood if tyyps (limited typing) measures only CD4 and CD8"
-        }
-      ]
-    },
-    {
       "row_id": 4642,
-      "omop_concept_id": "4293725",
-      "omop_concept_name": "Lymphocyte subsets",
-      "reasoning": "Lymphocyte subsets bcs lydiff-t (lymphocyte differential/typing) and no generic LOINC lymphocyte subsets panel is in candidates ; Blood bcs prefix b-",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768448",
-          "reason": "Suffix -t may indicate T-cell subsets (CD4 and CD8) in Blood"
-        },
-        {
-          "omop_concept_id": "21493690",
-          "reason": "LOINC panel for T, B, and NK lymphocyte subsets in Blood"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test; '-diagn.' is a local administrative/clinical code for diagnosis (diagnoosi) with no analyte or measurement.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4643,
-      "omop_concept_id": "3047142",
-      "omop_concept_name": "Chronic leukemia panel - Specimen by Flow cytometry (FC)",
-      "reasoning": "Chronic leukemia panel bcs lydikll (KLL = chronic lymphocytic leukemia immunophenotyping) ; in Specimen bcs prefix b- (Blood) is narrower than available Specimen concept ; by Flow cytometry (FC) bcs only available LOINC candidate for chronic leukemia panel",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "44806458",
-          "reason": "Broader SNOMED concept without assuming Flow cytometry"
-        },
-        {
-          "omop_concept_id": "3966204",
-          "reason": "General leukemia and lymphoma immunophenotyping if not restricted to chronic leukemia, though it is a Document concept"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test; '-diagn..' is a local administrative/clinical code for diagnosis (diagnoosi) with no analyte or measurement.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4644,
-      "omop_concept_id": "3047142",
-      "omop_concept_name": "Chronic leukemia panel - Specimen by Flow cytometry (FC)",
-      "reasoning": "Chronic leukemia panel bcs lydikll (KLL = chronic lymphocytic leukemia immunophenotyping) ; in Specimen bcs prefix bm- (Bone marrow) is covered by Specimen when no Bone marrow CLL panel exists in candidates ; by Flow cytometry (FC) bcs only available LOINC chronic leukemia panel",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "44806458",
-          "reason": "Broader SNOMED concept for leukaemia/lymphoma cell marker test without assuming Flow cytometry"
-        },
-        {
-          "omop_concept_id": "3051861",
-          "reason": "Matches Bone marrow specimen, though it is a general morphological differential panel rather than KLL immunophenotyping"
-        }
-      ]
+      "omop_concept_id": "1469793",
+      "omop_concept_name": "Spermatozoa [#] in Semen",
+      "reasoning": "Spermatozoa total count bcs '-s.yht.' (siittiöt yhteensä) ; [#] bcs UNIT 'e6' and AM/MM reference lower limit 39 matching WHO total sperm count ; in Semen bcs male-only reference range AM[39,] MM[39,] and sperm analyte",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4645,
-      "omop_concept_id": "4089853",
-      "omop_concept_name": "kt/V",
-      "reasoning": "kt/V bcs dialysointiteho (dialysis adequacy) and value_deciles [1.2..1.5] ; no LOINC Kt/V concept is in the candidate list",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "37208932",
-          "reason": "Values [1.2..1.5] match per-session hemodialysis Kt/V, though hemodialysis is not explicitly stated in dialysointiteho"
-        }
-      ]
+      "omop_concept_id": "3000606",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen",
+      "reasoning": "Spermatozoa bcs '-siitt.' (siittiöt) ; [#/volume] bcs UNIT 'e6/ml' and AM/MM reference lower limit 15 matching WHO sperm concentration ; in Semen bcs male-only reference range AM[15,] MM[15,] and sperm analyte",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4646,
-      "omop_concept_id": "3039815",
-      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
-      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- ; --pre dialysis bcs dialyysiaedeltävä",
+      "omop_concept_id": "3000606",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen",
+      "reasoning": "Spermatozoa bcs '-siitt.' (siittiöt) ; [#/volume] bcs pos_neg_p 'BELOW 76%' (>50% censored numeric) and AM[15,] matching WHO sperm concentration 15e6/ml ; in Semen bcs male-only reference range AM[15,] and sperm analyte",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4647,
-      "omop_concept_id": "3042602",
-      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
-      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- ; --post dialysis bcs dialyysinjälkeinen",
+      "omop_concept_id": "3001894",
+      "omop_concept_name": "Volume of Semen",
+      "reasoning": "Volume bcs '-tilav.' (tilavuus) and UNIT 'ml' ; in Semen bcs male-only reference range AM[1.5,] MM[1.5,] and deciles 1-4.8 ml matching WHO semen volume reference limit 1.5 ml",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4648,
-      "omop_concept_id": "3017937",
-      "omop_concept_name": "Magnesium [Moles/time] in 24 hour Urine",
-      "reasoning": "Magnesium bcs mg and LongName dU-Magnesium ; [Moles/time] bcs UNIT mmol with value_deciles [2.1..7] and reference_ranges [1,12] representing 24h excretion ; in 24 hour Urine bcs prefix du-",
-      "certainty": "high",
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs 'artkaas' (arteria-kaasu / blood gas) and empty unit/values indicating a panel order ; in Arterial blood bcs prefix 'ab-' and 'art' in 'artkaas'",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4649,
-      "omop_concept_id": "1001526",
-      "omop_concept_name": "Blood group antigens panel - Red Blood Cells",
-      "reasoning": "Blood group antigens panel bcs fenoty and LongName E -Fenotyypitys ; in Red Blood Cells bcs prefix e-",
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs 'dif' in 'b-diflave' and empty unit/values indicating a panel ; method unspecified bcs no automated or manual method stated in 'b-diflave' ; in Blood bcs prefix 'b-'",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "44806758",
-          "reason": "SNOMED concept matching Red cell phenotyping lexically"
+          "omop_concept_id": "40760142",
+          "reason": "Could be an automated WBC differential if 'lave' refers to an analyzer/automated count rather than venous blood (laskimoveri)."
         },
         {
-          "omop_concept_id": "1001651",
-          "reason": "If E-Fenotyypitys specifically denotes only Rh and Kell antigen phenotyping"
+          "omop_concept_id": "3050452",
+          "reason": "Alternative blood leukogram panel if 'b-diflave' bundles broader leukocyte parameters."
         }
       ]
     },
     {
       "row_id": 4650,
-      "omop_concept_id": "1001526",
-      "omop_concept_name": "Blood group antigens panel - Red Blood Cells",
-      "reasoning": "Blood group antigens panel bcs fenotyypitys ; in Red Blood Cells bcs prefix e-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "44806758",
-          "reason": "SNOMED concept matching Red cell phenotyping lexically"
-        },
-        {
-          "omop_concept_id": "1001651",
-          "reason": "If e-fenotyypitys specifically denotes only Rh and Kell antigen phenotyping"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no matching general concept for 'b-mito' (likely blood mitochondrial DNA analysis); candidates only contain four specific single mtDNA point-mutation assays (m.3243A>G, m.3271T>C, m.11696G>A, c.G15257A) or serum mitochondrial antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4651,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs lymängd (Swedish lymfocytmängd) ; [#/volume] bcs UNIT e9/l, value_deciles [1..3.01], and reference_ranges [1.3,3.6] ; in Blood bcs reference_ranges [1.3,3.6] x10^9/L typical of blood (no specimen stated in code) ; no method bcs none stated in code",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no matching general concept for 'b-mito.' (likely blood mitochondrial DNA analysis); candidates only contain four specific single mtDNA point-mutation assays (m.3243A>G, m.3271T>C, m.11696G>A, c.G15257A) or serum mitochondrial antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4652,
-      "omop_concept_id": "3012095",
-      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Magnesium bcs magnesium ; [Moles/volume] bcs UNIT mmol/l, value_deciles [0.63..0.93], and reference_ranges [0.71,0.94] ; in Serum or Plasma bcs prefix p-",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "43533989",
+      "omop_concept_name": "Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA",
+      "reasoning": "Noninvasive prenatal fetal aneuploidy panel bcs 'niptseu' (NIPT-seulonta, noninvasive prenatal screening) and empty unit/values ; in Plasma cell-free DNA bcs NIPT analyzes maternal plasma cfDNA even though sampling prefix is 'b-' (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236732",
+          "reason": "Routine NIPT screening in Finland often targets trisomies 13, 18, and 21 by sequencing, though the code does not state specific chromosomes or method."
+        }
+      ]
     },
     {
       "row_id": 4653,
-      "omop_concept_id": "3012095",
-      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Magnesium bcs mg and LongName P -Magnesium ; [Moles/volume] bcs UNIT mmol/l, value_deciles [0.64..0.94], and reference_ranges [0.71,0.94] ; in Serum or Plasma bcs prefix p-",
+      "omop_concept_id": "3004775",
+      "omop_concept_name": "Volume in Urine collected for unspecified duration",
+      "reasoning": "Volume bcs 'tilav' (tilavuus) and UNIT 'ml' with deciles 340-1350 ; in Urine collected for unspecified duration bcs prefix 'cu-' (Collected urine / keräysvirtsa without fixed 24h duration)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4654,
-      "omop_concept_id": "3012095",
-      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Magnesium bcs mg and LongName P -Magnesium ; [Moles/volume] bcs reference_ranges [0.71,0.94] (mmol/L) ; in Serum or Plasma bcs prefix p-",
+      "omop_concept_id": "3004775",
+      "omop_concept_name": "Volume in Urine collected for unspecified duration",
+      "reasoning": "Volume bcs 'tilav' (tilavuus) and deciles 320-1260 matching mL ; in Urine collected for unspecified duration bcs prefix 'cu-' (Collected urine / keräysvirtsa without fixed 24h duration)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4655,
-      "omop_concept_id": "3013603",
-      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
-      "reasoning": "Prostate specific Ag bcs psa ; [Mass/volume] bcs UNIT ug/l and value_deciles [0.007..0.046] ; in Serum or Plasma bcs prefix p- ; no method bcs none stated in code",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement or no candidate matches; 'diabetes' with UNIT 'form' and values 3-17 appears to be a diabetes risk/assessment questionnaire form score.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4656,
-      "omop_concept_id": "3013603",
-      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
-      "reasoning": "Prostate specific Ag bcs psa ; [Mass/volume] bcs pos_neg_p BELOW 100% indicating quantitative limit-censored PSA reported in ug/L in Finland ; in Serum or Plasma bcs prefix p- ; no method bcs none stated in code",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unidentifiable as a laboratory analyte and no diabetes-related concept in candidates; 'diabetes-p' has no unit or values.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4657,
-      "omop_concept_id": "3013603",
-      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
-      "reasoning": "Prostate specific Ag bcs psa ; [Mass/volume] bcs value_deciles [0.016..0.47] and pos_neg_p BELOW 20% fitting ug/L ; in Serum or Plasma bcs prefix p- ; no method bcs none stated in code",
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs 'tilav' (tilavuus), UNIT 'ml', and deciles 800-3150 ; of 24 hour Urine bcs prefix 'du-' (24-hour urine / vuorokausivirtsa)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4658,
-      "omop_concept_id": "3020891",
-      "omop_concept_name": "Body temperature",
-      "reasoning": "Body temperature bcs poikkeavalämpötila, UNIT °c, and value_deciles [37..37]",
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs 'tilav' (tilavuus) and deciles 1150-3500 matching mL ; of 24 hour Urine bcs prefix 'du-' (24-hour urine / vuorokausivirtsa)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4659,
-      "omop_concept_id": "3020891",
-      "omop_concept_name": "Body temperature",
-      "reasoning": "Body temperature bcs potilaanlämpötila, UNIT °c, and value_deciles [37..37]",
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs 'tilavu' (tilavuus), UNIT 'ml', and deciles 1200-3200 ; of 24 hour Urine bcs prefix 'du-' (24-hour urine / vuorokausivirtsa)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4660,
-      "omop_concept_id": "3020891",
-      "omop_concept_name": "Body temperature",
-      "reasoning": "Body temperature bcs potilaanlämpötila (no unit or values in row)",
-      "certainty": "medium",
+      "omop_concept_id": "3006804",
+      "omop_concept_name": "Neuronal Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Neuronal Ab bcs 'aitneu' (autoimmuuni neuronaalivasta-aineet) ; [Presence] bcs pos_neg_p 'POS 6%, NEG 91%' (>=80%) ; in Cerebral spinal fluid bcs prefix 'li-' (likvori)",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4661,
-      "omop_concept_id": "3020891",
-      "omop_concept_name": "Body temperature",
-      "reasoning": "Body temperature bcs prefix pt- and lämpöt, UNIT °c, and value_deciles [36.3..37.7]",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4662,
-      "omop_concept_id": "3020891",
-      "omop_concept_name": "Body temperature",
-      "reasoning": "Body temperature bcs prefix pt- and lämpötila, UNIT °c, and value_deciles [36.8..37]",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4663,
-      "omop_concept_id": "40762372",
-      "omop_concept_name": "US Heart Transthoracic",
-      "reasoning": "US Heart bcs prefix pt- and sydänuä (sydän = heart, uä = ultrasound) ; Transthoracic bcs standard cardiac ultrasound modality and no unqualified US Heart concept is in candidates",
+      "omop_concept_id": "3051230",
+      "omop_concept_name": "Paraneoplastic Ab [Presence] in Cerebral spinal fluid by Immunoblot",
+      "reasoning": "Paraneoplastic Ab bcs 'aitpara' (autoimmuuni paraneoplastiset vasta-aineet) ; [Presence] bcs pos_neg_p 'POS 6%, NEG 70%' and value_missing_p 100 ; in Cerebral spinal fluid bcs prefix 'li-' ; by Immunoblot bcs only CSF paraneoplastic Ab candidate available",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Transthoracic is not explicitly stated in pt-sydänuä, but plain US Heart is missing from the candidate list"
-        },
-        {
-          "omop_concept_id": "36203319",
-          "reason": "Transesophageal US Heart, though TEE usually has its own code"
+          "reason": "The method 'by Immunoblot' is not stated in 'li-aitpara' and POS+NEG is 76%, though no methodless CSF paraneoplastic Ab concept is in the candidate list."
         }
       ]
     },
     {
-      "row_id": 4664,
-      "omop_concept_id": "3005136",
-      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
-      "reasoning": "Cladosporium herbarum IgE Ab bcs allige and cladosporiumherbarum ; [Units/volume] bcs pos_neg_p BELOW 82% indicating quantitative limit-censored result ; in Serum bcs prefix s-",
-      "certainty": "high",
+      "row_id": 4662,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte cannot be identified; 'mittaustulos(mg/l)' literally means generic 'measurement result (mg/l)' with no analyte or specimen.",
+      "certainty": "",
       "alternatives": []
     },
     {
+      "row_id": 4663,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte cannot be identified; 'mittaustulos(mmol/l)' literally means generic 'measurement result (mmol/l)' with no analyte or specimen.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4664,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs 'aptt-l' (lupus-antikoagulantti APTT) ; [Interpretation] bcs qualitative pos_neg_p 'POS 3%, NEG 88%' (>=80%) and no seconds unit/values ; in Platelet poor plasma bcs prefix 'p-' (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044009",
+          "reason": "If 'p-aptt-l' is specifically the LA-sensitive APTT screen reported qualitatively rather than overall LA interpretation."
+        }
+      ]
+    },
+    {
       "row_id": 4665,
-      "omop_concept_id": "3010726",
-      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Horse dander IgE Ab bcs allige and hevonen(hilse)/häst(mjäll) ; [Units/volume] bcs pos_neg_p BELOW 81% indicating quantitative limit-censored result ; in Serum bcs prefix s-",
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs 'aptt.' with UNIT 's' and AF[28,37] ; in Platelet poor plasma bcs prefix 'p-' (Plasma) ; by Coagulation assay bcs only plasma aPTT LOINC concept",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4666,
-      "omop_concept_id": "3023430",
-      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Cat dander IgE Ab bcs allige and kissa(hilse)/katt(mjäll) ; [Units/volume] bcs specific IgE assay (POS+NEG 75% < 80%, BELOW 6%, and no Presence candidate exists) ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 4667,
-      "omop_concept_id": "3014133",
-      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Dog dander IgE Ab bcs allige and koira(hilse)/hund(mjäl) ; [Units/volume] bcs specific IgE assay (POS+NEG 75% < 80%, BELOW 6%, and no Presence candidate exists) ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 4668,
-      "omop_concept_id": "3027300",
-      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
-      "reasoning": "Silver Birch IgE Ab bcs allige and koivu/björk (Betula verrucosa) ; [Units/volume] bcs pos_neg_p ABOVE 1%, BELOW 79% (80% censored quantitative) ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4669,
-      "omop_concept_id": "3008401",
-      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
-      "reasoning": "Mugwort IgE Ab bcs allige and pujo/grabo ; [Units/volume] bcs pos_neg_p BELOW 81% indicating quantitative limit-censored result ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4670,
-      "omop_concept_id": "3003888",
-      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
-      "reasoning": "Timothy IgE Ab bcs allige and timotei/timotej ; [Units/volume] bcs pos_neg_p BELOW 80% indicating quantitative limit-censored result ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4671,
-      "omop_concept_id": "3004616",
-      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
-      "reasoning": "Nuclear Ab bcs ana and LongName S -Tuma, vasta-aineet, tyypitys ; [Presence] bcs value_missing_p 100, ty/tyypitys, test_outcome N/A only, and pos_neg_p POS 17%, NEG 62% ; in Serum bcs prefix s- ; no method bcs none stated in code",
-      "certainty": "medium",
+      "omop_concept_id": "40766287",
+      "omop_concept_name": "aPTT actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT actual/normal bcs 'apttm/m' with deciles 0.9-1.11 centered at 1.0 (dimensionless ratio) ; in Platelet poor plasma bcs prefix 'p-' (Plasma) ; by Coagulation assay bcs only plasma aPTT ratio LOINC concept",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3013293",
-          "reason": "If S-ANA-Ty refers specifically to extractable nuclear antigen (ENA) typing"
+          "omop_concept_id": "3013176",
+          "reason": "If 'm/m' represents normal/actual rather than actual/normal."
         },
         {
-          "omop_concept_id": "3037522",
-          "reason": "If ANA typing is reported as a titer rather than presence"
+          "omop_concept_id": "46235122",
+          "reason": "If 'apttm/m' is specifically a 1:1 mix normalized lupus-sensitive APTT ratio (though target_unit is % whereas deciles here are around 1.0)."
         }
       ]
     },
     {
-      "row_id": 4672,
-      "omop_concept_id": "3002670",
-      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
-      "reasoning": "Multiple inhalant allergen IgE Ab bcs ige2pöl (IgE inhalant/pollen/dust allergen mix 2) ; [Units/volume] bcs UNIT u/ml and value_deciles [0.01..10] ; in Serum bcs prefix s-",
-      "certainty": "low",
+      "row_id": 4667,
+      "omop_concept_id": "3044009",
+      "omop_concept_name": "aPTT.lupus sensitive (LA screen)",
+      "reasoning": "aPTT.lupus sensitive bcs 'apttspr' (APTT spesiaalireagenssi / lupus-sensitive APTT) with UNIT 's', deciles 31.4-43.4, and AF[32,39] slightly longer than standard APTT",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "21492784",
-          "reason": "If ige2pöl represents a non-inhalant or general miscellaneous allergen mix"
+          "omop_concept_id": "3038606",
+          "reason": "Could be a lupus-insensitive APTT special reagent if 'spr' designates a confirmatory insensitive reagent."
+        },
+        {
+          "omop_concept_id": "3018677",
+          "reason": "Standard plasma APTT if 'spr' is a local reagent code for routine APTT."
+        }
+      ]
+    },
+    {
+      "row_id": 4668,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs 'at3.' (antitrombiini III) ; actual/normal bcs UNIT '%' and ref 85-125 ; in Platelet poor plasma bcs prefix 'p-' (Plasma) ; by Chromogenic method bcs standard functional AT3 assay and no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4268295",
+          "reason": "SNOMED concept 'Plasma antithrombin III activity' does not assume Chromogenic method, which is not stated in 'p-at3.'."
+        },
+        {
+          "omop_concept_id": "3003771",
+          "reason": "Antithrombin antigen immunoassay if 'p-at3.' were ever used for antigen rather than functional activity."
+        }
+      ]
+    },
+    {
+      "row_id": 4669,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs 'at3.' (antitrombiini III) ; actual/normal bcs deciles 88-123 and ref AF[84,108] AM[85,125] matching % activity ; in Platelet poor plasma bcs prefix 'p-' ; by Chromogenic method bcs standard functional AT3 assay and no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4268295",
+          "reason": "SNOMED concept 'Plasma antithrombin III activity' does not assume Chromogenic method, which is not stated in 'p-at3.'."
+        },
+        {
+          "omop_concept_id": "3003771",
+          "reason": "Antithrombin antigen immunoassay if 'p-at3.' were ever used for antigen rather than functional activity."
+        }
+      ]
+    },
+    {
+      "row_id": 4670,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory analyte; 'p-sit3.1' denotes 3.1% sodium citrate plasma/tube specimen type.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4671,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory analyte; 'p-sitr3.8' denotes 3.8% sodium citrate plasma/tube specimen type.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4672,
+      "omop_concept_id": "607590",
+      "omop_concept_name": "Body height",
+      "reasoning": "Body height bcs 'pituus' (Finnish for height), UNIT 'cm', and deciles 160-183 ; plain concept chosen over LOINC 'Measured'/'Stated' bcs code states neither",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023540",
+          "reason": "LOINC 'Body height Measured' (10M records) if LOINC is preferred and values represent measured height."
+        },
+        {
+          "omop_concept_id": "3019171",
+          "reason": "LOINC 'Body height Stated' if height for lab orders is patient-reported."
         }
       ]
     },
     {
       "row_id": 4673,
-      "omop_concept_id": "43533584",
-      "omop_concept_name": "Insulin-like growth factor-I [Z-score] in Serum or Plasma",
-      "reasoning": "Insulin-like growth factor-I bcs igf1 ; [Z-score] bcs sds, value_deciles [-2.3..2.3], and reference_ranges [-2,2] (contradicting erroneous UNIT nmol/l) ; in Serum or Plasma bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4674,
-      "omop_concept_id": "3005719",
-      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgG bcs igg-sum ; [Mass/volume] bcs UNIT g/l and value_deciles [7.06..17.39] ; in Serum or Plasma bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4675,
-      "omop_concept_id": "3012110",
-      "omop_concept_name": "Lysozyme [Mass/volume] in Serum or Plasma",
-      "reasoning": "Lysozyme bcs lzm and LongName S -Lysotsyymi ; [Mass/volume] bcs UNIT mg/l, value_deciles [1.9..20], and reference_ranges [0,12] ; in Serum or Plasma bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4676,
-      "omop_concept_id": "3012095",
-      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
-      "reasoning": "Magnesium bcs mg and LongName S -Magnesium ; [Moles/volume] bcs UNIT mmol/l, value_deciles [0.77..0.95], and reference_ranges [0.71,0.94] ; in Serum or Plasma bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4677,
-      "omop_concept_id": "3002670",
-      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
-      "reasoning": "Multiple inhalant allergen IgE Ab bcs pölyerittely (dust/pollen allergen differentiation/mix) ; [Units/volume] bcs reference_ranges [0,0.35] and pos_neg_p BELOW 98% ; in Serum bcs prefix s-",
+      "omop_concept_id": "607590",
+      "omop_concept_name": "Body height",
+      "reasoning": "Body height bcs 'pituus(cm)' (Finnish for height in cm) and deciles 158-174.5 ; plain concept chosen over LOINC 'Measured'/'Stated' bcs code states neither",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "21492784",
-          "reason": "If s-pölyerittely includes non-inhalant allergens or is mapped as a miscellaneous allergen mix"
+          "omop_concept_id": "3023540",
+          "reason": "LOINC 'Body height Measured' (10M records) if LOINC is preferred and values represent measured height."
+        },
+        {
+          "omop_concept_id": "3019171",
+          "reason": "LOINC 'Body height Stated' if height for lab orders is patient-reported."
         }
       ]
     },
     {
-      "row_id": 4678,
-      "omop_concept_id": "3050388",
-      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood",
-      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells bcs tb1antigen-putki (QuantiFERON-TB Gold Plus TB1 tube stimulates CD4+ T-cells) ; [Units/volume] bcs pos_neg_p BELOW 96% ; in Blood bcs standard IGRA specimen (no prefix in code) ; uncorrected bcs background subtraction not stated in code",
+      "row_id": 4674,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unidentifiable as a laboratory analyte and no diabetes concept in candidates; 'pt-diabet' has no unit or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4675,
+      "omop_concept_id": "607590",
+      "omop_concept_name": "Body height",
+      "reasoning": "Body height bcs 'pt-pituus' (Patient height), UNIT 'cm', and deciles 160-183 ; plain concept chosen over LOINC 'Measured'/'Stated' bcs code states neither",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40766800",
-          "reason": "If the LIS reports Nil-subtracted (background-corrected) TB1 results under tb1antigen-putki"
+          "omop_concept_id": "3023540",
+          "reason": "LOINC 'Body height Measured' (10M records) if LOINC is preferred and values represent measured height."
+        },
+        {
+          "omop_concept_id": "3019171",
+          "reason": "LOINC 'Body height Stated' if height for lab orders is patient-reported."
+        }
+      ]
+    },
+    {
+      "row_id": 4676,
+      "omop_concept_id": "36659620",
+      "omop_concept_name": "Liver diseases autoimmune Ab panel - Serum or Plasma",
+      "reasoning": "Liver diseases autoimmune Ab panel bcs 'aitma' (autoimmuuni maksavasta-aineet) and empty unit/values indicating a panel ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527969",
+          "reason": "If 's-aitma' is specifically an IgG line-blot autoimmune liver panel, though neither IgG nor line blot is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 4677,
+      "omop_concept_id": "3024869",
+      "omop_concept_name": "Neuronal Ab [Presence] in Serum",
+      "reasoning": "Neuronal Ab bcs 'aitneu' (autoimmuuni neuronaalivasta-aineet) ; [Presence] bcs pos_neg_p 'POS 9%, NEG 85%' (>=80%) ; in Serum bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4678,
+      "omop_concept_id": "3044609",
+      "omop_concept_name": "Paraneoplastic Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Paraneoplastic Ab bcs 'aitpara' (autoimmuuni paraneoplastiset vasta-aineet) ; [Presence] bcs pos_neg_p 'POS 6%, NEG 71%' ; in Serum bcs prefix 's-' ; by Immunoblot bcs standard blot screening and no methodless Serum paraneoplastic Ab [Presence] candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763938",
+          "reason": "Could be by Immunofluorescence if 's-aitpara' represents an IIF screen rather than immunoblot."
+        },
+        {
+          "omop_concept_id": "3031964",
+          "reason": "Could be 'Paraneoplastic Ab panel - Serum' if used as an overall panel rather than a single presence screening result."
         }
       ]
     },
     {
       "row_id": 4679,
-      "omop_concept_id": "36304997",
-      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood",
-      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs tb2antigen-putki (QuantiFERON-TB Gold Plus TB2 tube stimulates CD4+ and CD8+ T-cells) ; [Units/volume] bcs pos_neg_p BELOW 96% ; in Blood bcs standard IGRA specimen (no prefix in code) ; uncorrected bcs background subtraction not stated in code",
-      "certainty": "medium",
+      "omop_concept_id": "1617607",
+      "omop_concept_name": "Gastrointestinal dysmotility autoimmune Ab panel - Serum",
+      "reasoning": "Gastrointestinal autoimmune Ab panel bcs 'aitsu' (autoimmuuni suolistovasta-aineet) and empty unit/values indicating a panel ; in Serum bcs prefix 's-'",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "36305335",
-          "reason": "If the LIS reports Nil-subtracted (background-corrected) TB2 results under tb2antigen-putki"
+          "omop_concept_id": "3031705",
+          "reason": "Could be 'Inflammatory bowel disease Ab panel - Serum' if 's-aitsu' targets IBD antibodies (e.g. ASCA/pANCA)."
+        },
+        {
+          "omop_concept_id": "40771561",
+          "reason": "Could be 'Enterocyte Ab panel - Serum' if 's-aitsu' targets intestinal epithelial/enterocyte antibodies."
         }
       ]
     },
     {
       "row_id": 4680,
-      "omop_concept_id": "21490769",
-      "omop_concept_name": "Venous blood temperature",
-      "reasoning": "temperature bcs lämpöti, UNIT °c, and value_deciles [37..37] ; Venous blood bcs prefix vb-",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for active moiety sum 'ARIPiprazole+Dehydroaripiprazole' ('s-aridhas'); candidates only include parent ARIPiprazole alone or Dehydroaripiprazole alone.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4681,
+      "omop_concept_id": "3052944",
+      "omop_concept_name": "ARIPiprazole [Moles/volume] in Serum or Plasma",
+      "reasoning": "ARIPiprazole bcs 's-aripi' and LongName 'S -Aripipratsoli' ; [Moles/volume] bcs UNIT 'nmol/l' and ref AF[340,1100] ; in Serum or Plasma bcs prefix 's-' (Serum)",
       "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4682,
+      "omop_concept_id": "3041293",
+      "omop_concept_name": "ARIPiprazole [Mass/volume] in Serum or Plasma",
+      "reasoning": "ARIPiprazole bcs 's-aripi' and LongName 'S -Aripipratsoli' ; [Mass/volume] bcs UNIT 'ug/l' and deciles 75.9-475 ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4683,
+      "omop_concept_id": "3052944",
+      "omop_concept_name": "ARIPiprazole [Moles/volume] in Serum or Plasma",
+      "reasoning": "ARIPiprazole bcs 's-aripi' and LongName 'S -Aripipratsoli' ; [Moles/volume] bcs deciles 162-1220 and ref 340-1100 matching nmol/l ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4684,
+      "omop_concept_id": "3052944",
+      "omop_concept_name": "ARIPiprazole [Moles/volume] in Serum or Plasma",
+      "reasoning": "ARIPiprazole bcs 's-aripipr' ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 234-1170 ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4685,
+      "omop_concept_id": "3041293",
+      "omop_concept_name": "ARIPiprazole [Mass/volume] in Serum or Plasma",
+      "reasoning": "ARIPiprazole bcs 's-aripipr' ; [Mass/volume] bcs UNIT 'ug/l' and deciles 79.3-580 ; in Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4686,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No suitable candidate for 's-pisto1' (occupational needlestick injury bloodborne pathogen exposure panel 1, typically HIV/HBV/HCV); closest candidate 646145 is out-of-target (in_target=FALSE) and specifies sexually transmitted infections by immunoassay.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4687,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No suitable candidate for 's-pisto2' (occupational needlestick injury bloodborne pathogen exposure follow-up panel 2, typically HIV/HBV/HCV); closest candidate 646145 is out-of-target (in_target=FALSE) and specifies sexually transmitted infections by immunoassay.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4688,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory analyte; 'sitrver3.8' denotes 3.8% citrated blood (sitraattiveri 3.8%) specimen/tube code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4689,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals [Presence] bcs 'alitsvr' (alitsariinipunavärjäys, Alizarin red stain for calcium crystals) ; in Synovial fluid bcs prefix 'sy-' ; by Light microscopy bcs Alizarin red stained crystals are read microscopically and no Alizarin-red-specific LOINC candidate is present",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The candidate list lacks a specific Alizarin red stain or basic calcium phosphate/hydroxyapatite crystal concept in synovial fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 4690,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test; 'til.yks.' is an administrative ordering unit/organization identifier (tilausyksikkö) with numeric facility OIDs (e.g. 7835000).",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "Of the 48 rows in group 103, 46 could be mapped and 2 (`-genläh` and `-genpyy`) were left unmapped as unidentifiable/administrative genetics referral or request codes. The quantitative chemistry, blood gas, temperature, PSA, urea dialysis, and specific allergen IgE rows mapped cleanly, including `s-igf1sds` where the `[-2.3..2.3]` values and `[-2,2]` reference ranges exposed an erroneous `nmol/l` unit. Notable candidate gaps were the absence of a generic LOINC `Lymphocyte subsets panel - Blood` (forcing reliance on SNOMED `4293725` for `b-ly-tyyps` and `b-lydiff-t`), no LOINC `Kt/V` concept for `dialysointiteho` (mapped to SNOMED `4089853`), no bone marrow CLL panel for `bm-lydikll`, and no unqualified `US Heart` LOINC concept for `pt-sydänuä` (requiring `US Heart Transthoracic`). In `tb1antigen-putki` and `tb2antigen-putki`, the candidate list lacked plain guesses matching `TB1`/`TB2`, but the pooled IGRA concepts cleanly distinguished CD4+ (TB1) from CD4+ and CD8+ (TB2) stimulation."
+  "reflection": "In group 103, 33 of 49 rows were mapped cleanly, including semen analysis parameters (`-s.yht.`, `-siitt.`, `-tilav.`), timed and 24-hour urine volumes (`cu-tilav`, `du-tilav`, `du-tilavu`), aripiprazole mass and molar measurements (`s-aripi`, `s-aripipr`), coagulation tests (`p-aptt.`, `p-aptt-l`, `p-apttm/m`, `p-apttspr`, `p-at3.`), CSF/serum autoimmune panels and antibodies (`li-aitneu`, `li-aitpara`, `s-aitma`, `s-aitneu`, `s-aitpara`, `s-aitsu`), body height (`pituus`, `pituus(cm)`, `pt-pituus`), `ab-artkaas`, `b-diflave`, `b-niptseu`, and `sy-alitsvr`. The remaining 16 unmapped rows fall into two clear groups: non-laboratory/administrative or specimen codes (`-diagn.`, `-diagn..`, `diabetes`, `diabetes-p`, `pt-diabet`, `mittaustulos(mg/l)`, `mittaustulos(mmol/l)`, `p-sit3.1`, `p-sitr3.8`, `sitrver3.8`, `til.yks.`), and genuine laboratory tests missing the right concept in the candidate list: `s-aridhas` (aripiprazole + dehydroaripiprazole sum, where only the separate parent and metabolite concepts were retrieved), `b-mito` / `b-mito.` (general blood mitochondrial DNA test, whereas only 4 specific single-point mutations were retrieved), and `s-pisto1` / `s-pisto2` (occupational needlestick exposure panels). Also notable was the absence of plain LOINC `Body height` (8302-2), requiring either SNOMED `607590` (`Body height`) or LOINC `Body height Measured`, and the absence of methodless LOINC concepts for paraneoplastic antibodies and antithrombin activity."
 }

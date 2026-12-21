@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 6794,
+      "loinc_name_guess": "Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 6795,
+      "loinc_name_guess": "Chlamydia pneumoniae [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 6796,
+      "loinc_name_guess": "Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 6797,
+      "loinc_name_guess": "Mycoplasma pneumoniae Ab in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 6798,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 6799,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgM Ab [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 6800,
+      "loinc_name_guess": "Chlamydia pneumoniae IgM Ab in Serum"
+    },
+    {
+      "row_id": 6801,
+      "loinc_name_guess": "Chlamydia pneumoniae Ab in Serum"
+    },
+    {
+      "row_id": 6802,
+      "loinc_name_guess": "Chlamydia pneumoniae Ab in Serum"
+    },
+    {
+      "row_id": 6803,
+      "loinc_name_guess": "Chlamydia pneumoniae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6804,
+      "loinc_name_guess": "Chlamydia pneumoniae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6805,
+      "loinc_name_guess": "Chlamydia pneumoniae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6806,
+      "loinc_name_guess": "Chlamydia pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6807,
+      "loinc_name_guess": "Chlamydia pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6808,
+      "loinc_name_guess": "Chlamydia pneumoniae IgG Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 6809,
+      "loinc_name_guess": "Chlamydia pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6810,
+      "loinc_name_guess": "Chlamydia pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6811,
+      "loinc_name_guess": "Chlamydia pneumoniae IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6812,
+      "loinc_name_guess": "Chlamydia pneumoniae IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6813,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6814,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6815,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgM Ab in Serum"
+    },
+    {
+      "row_id": 6816,
+      "loinc_name_guess": "Mycoplasma pneumoniae Ab in Serum"
+    },
+    {
+      "row_id": 6817,
+      "loinc_name_guess": "Mycoplasma pneumoniae Ab [Interpretation] in Serum"
+    },
+    {
+      "row_id": 6818,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgM Ab in Serum"
+    },
+    {
+      "row_id": 6819,
+      "loinc_name_guess": "Mycoplasma pneumoniae Ab in Serum"
+    },
+    {
+      "row_id": 6820,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6821,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6822,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6823,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6824,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6825,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6826,
+      "loinc_name_guess": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "This group consists of Chlamydia pneumoniae and Mycoplasma pneumoniae nucleic acid, culture, and serology tests, with several notable ambiguities. First, row 6795 (-chpnvi, LongName '-Chlamydia pneumoniae, viljely') unexpectedly carries numeric deciles [5..21] and reference range [,21] despite naming a culture; this likely reflects local misuse of the code for a quantitative serology or inclusion count, so the name follows the national LongName as a culture. Second, serology rows with UNIT 'index' or 's/co' (6811, 6824, 6825) were mapped to [Units/volume] because LOINC typically models quantitative ELISA index/cutoff serology as arbitrary concentration rather than [Ratio]. Third, several IgM rows with empty units (6800, 6815, 6818) sit just below the 80% POS/NEG threshold (73-77% NEG) while also showing quantitative reference ranges (e.g. AF[0,1.04] in 6815) or ~12-19% numeric records, indicating mixed reporting across laboratories; leaving the property brackets off keeps both qualitative and quantitative LOINC candidates open. Finally, the generic antibody codes (s-chpnab, s-mypnab, li-mypnab) may represent order panels in some Finnish EHRs when IgG/IgM/IgA subtests are reported separately, so inspecting whether child results exist under the same order would disambiguate panel vs. total antibody."
+}

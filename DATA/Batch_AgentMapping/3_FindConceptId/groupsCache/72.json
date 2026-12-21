@@ -1,202 +1,528 @@
 {
   "rows": [
     {
-      "row_id": 3391,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [0.2..1.6] ; in Serum bcs no specimen stated in the code, inferred as Serum",
+      "row_id": 3206,
+      "omop_concept_id": "40763480",
+      "omop_concept_name": "Human metapneumovirus Ag [Presence] in Specimen",
+      "reasoning": "Human metapneumovirus Ag bcs metpnag in -metpnag ; [Presence] bcs antigen test with no unit or numeric values ; in Specimen bcs no specimen stated in the code (leading - without prefix) ; no method bcs none stated in code",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Specimen is not stated in TEST_NAME, though serum is standard for this assay."
-        }
-      ]
-    },
-    {
-      "row_id": 3392,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs no unit or values in extract and standard quantitative reporting without -O suffix ; in Serum bcs seerumista in TEST_NAME",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No unit or numeric values are present in this extract to verify quantitative [Units/volume] reporting."
-        }
-      ]
-    },
-    {
-      "row_id": 3393,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs no unit or values in extract and standard quantitative reporting without -O suffix ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No unit or numeric values are present in this extract to confirm [Units/volume]."
-        }
-      ]
-    },
-    {
-      "row_id": 3394,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.2..1.5], and reference_ranges [0,7] ; in Serum bcs prefix s-",
-      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3395,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 90% and reference_ranges [,7] ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3396,
-      "omop_concept_id": "3046870",
-      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME kudostransglutaminaasi,iggvasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 4% ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Unit and numeric values are missing in this extract, though reference_ranges [,7] supports [Units/volume]."
-        }
-      ]
-    },
-    {
-      "row_id": 3397,
-      "omop_concept_id": "3023939",
-      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME sjögreninsyndroma,a(ro)-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 2%, BELOW 21% and standard quantitative reporting without -O suffix ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Unit and numeric values are missing in this extract."
-        }
-      ]
-    },
-    {
-      "row_id": 3398,
-      "omop_concept_id": "3041067",
-      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs TEST_NAME sjögreninsyndroma,a(ro52)-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 3%, BELOW 16% and no -O suffix ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Unit and numeric values are missing in this extract."
-        }
-      ]
-    },
-    {
-      "row_id": 3399,
-      "omop_concept_id": "3041423",
-      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs TEST_NAME sjögreninsyndroma,a(ro60)-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 3%, BELOW 18% and no -O suffix ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Unit and numeric values are missing in this extract."
-        }
-      ]
-    },
-    {
-      "row_id": 3400,
-      "omop_concept_id": "3027450",
-      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME sjögreninsyndroma,b(la)-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 22% and no -O suffix ; in Serum bcs prefix s-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Unit and numeric values are missing in this extract."
-        }
-      ]
-    },
-    {
-      "row_id": 3401,
-      "omop_concept_id": "3023939",
-      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME s-ssaab and LongName S -Sjögrenin syndroma, A (Ro)-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.6..149], and reference_ranges [,7] ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3402,
-      "omop_concept_id": "3023939",
-      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME s-ssaab and LongName S -Sjögrenin syndroma, A (Ro)-vasta-aineet ; [Units/volume] bcs value_deciles [0.4..105], pos_neg_p ABOVE 10%, BELOW 44%, and reference_ranges [,7] ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3403,
-      "omop_concept_id": "3027450",
-      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME s-ssbab and LongName S -Sjögrenin syndroma, B (La)-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.5..150], and reference_ranges [,7] ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3404,
-      "omop_concept_id": "3027450",
-      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
-      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME s-ssbab and LongName S -Sjögrenin syndroma, B (La)-vasta-aineet ; [Units/volume] bcs value_deciles [0.4..71], pos_neg_p ABOVE 2%, BELOW 47%, and reference_ranges [,7] ; in Serum bcs prefix s-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3405,
+      "row_id": 3207,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "TEST_NAME s-transglutaminaasivasta-aineet does not specify IgA or IgG isotype while reference_ranges [,7] indicates quantitative [Units/volume] reporting; candidate list contains no [Units/volume] concept for un-isotyped Tissue transglutaminase Ab (only [Presence] 3041414 and [Titer] by Immunofluorescence 40758059, plus isotype-specific IgA/IgG/IgM concepts).",
+      "reasoning": "ab-hetiogl represents a point-of-care arterial blood gas and glucose panel (aB-HeTiOGl), and the candidate list contains no arterial blood gas panel that includes glucose (mapping to Gas panel or Gas and electrolytes panel would drop glucose).",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3406,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs UNIT eliau/ml, value_deciles [0.6..2.1], and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "row_id": 3208,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka+el (verikaasut + elektrolyytit) with no unit or values indicating a bundle order ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
       "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3209,
+      "omop_concept_id": "3007771",
+      "omop_concept_name": "Amphetamines [Presence] in Specimen",
+      "reasoning": "Amphetamines bcs amfetam in TEST_NAME ; [Presence] bcs pos_neg_p shows POS 20%, NEG 58% with 100% missing numeric values ; in Specimen bcs no specimen prefix stated in the code",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3046538",
-          "reason": "UNIT eliau/ml reflects an EliA immunoassay method, though TEST_NAME and LongName do not state a method."
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines drug screens are most commonly performed in urine, though no u- prefix is present in amfetam."
+        },
+        {
+          "omop_concept_id": "1091049",
+          "reason": "amfetam may specifically target amphetamine rather than the amphetamines class in urine."
         }
       ]
     },
     {
-      "row_id": 3407,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.2..1.9], and reference_ranges [0,7] ; in Serum bcs prefix s-",
+      "row_id": 3210,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-meca/cjamrej tests for mecA, mecC and mreJ resistance genes in Blood by nucleic acid amplification, but all mecA/mecC/SCCmec candidates in the list are restricted to Nose and none include mreJ in Blood.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3211,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs rethe (reticulocyte hemoglobin) in b-rethe ; [Entitic mass] bcs UNIT pg, value_deciles 26-37 and reference_ranges 28-35 ; in Reticulocytes bcs Ret-He measures hemoglobin content per reticulocyte in a blood sample (b- prefix) ; no method bcs none stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3408,
-      "omop_concept_id": "3019050",
-      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 96% and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "row_id": 3212,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs rethe (reticulocyte hemoglobin) in b-rethe ; [Entitic mass] bcs value_deciles 24-38 and reference_ranges 28-35 match pg ; in Reticulocytes bcs Ret-He measures hemoglobin content per reticulocyte in blood (b- prefix) ; no method bcs none stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3409,
-      "omop_concept_id": "3046870",
-      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
-      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME s-ttgabg and LongName S -Kudostransglutaminaasi, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [0.7..3.8], reference_ranges [0,7] and [0,10], and pos_neg_p BELOW 10% ; in Serum bcs prefix s-",
+      "row_id": 3213,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "cb-heta+el orders a capillary blood point-of-care gas and electrolytes panel, and no capillary candidate in the list includes electrolytes (only Gas panel and Gas and Carbon monoxide panel in capillary blood were retrieved).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3214,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "cb-hetaypk orders a capillary blood point-of-care panel whose ypk component abbreviation is ambiguous and lacks a matching comprehensive capillary panel in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3215,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "cb-hetiong orders a capillary blood point-of-care gas, ionized calcium and glucose panel, and no capillary candidate in the list covers ionized calcium or glucose.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3216,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs rethe (reticulocyte hemoglobin) in e-rethe ; [Entitic mass] bcs UNIT pg, value_deciles 28-38 and reference_ranges 32-39 ; in Reticulocytes bcs e- (erythrocyte) prefix and rethe ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3217,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs rethe (reticulocyte hemoglobin) in e-rethe ; [Entitic mass] bcs reference_ranges 32-39 fit pg ; in Reticulocytes bcs e- (erythrocyte) prefix and rethe ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3218,
+      "omop_concept_id": "3661627",
+      "omop_concept_name": "Serum metabolic panel",
+      "reasoning": "metabolic panel bcs metabol in fs-metabol with 100% missing values and no unit ; in Serum bcs fs- (fasting serum) prefix, though fasting qualifier is not represented in this SNOMED concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022035",
+          "reason": "If fs-metabol corresponds to a standard basic metabolic panel in serum or plasma."
+        },
+        {
+          "omop_concept_id": "3026023",
+          "reason": "If fs-metabol corresponds to a comprehensive metabolic panel in serum or plasma."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Without LongName or components, fs-metabol could be a local metabolic screen or metabolomics panel not covered by US metabolic panel definitions."
+        }
+      ]
+    },
+    {
+      "row_id": 3219,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-meta (L- prefix for leukocyte differential, meta for metamyelocytes) and UNIT % with value_deciles 0-4 and reference_ranges 0-0 ; in Blood bcs standard L- leukocyte differential in blood ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3220,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-meta (L- leukocyte differential, meta metamyelocytes) and value_deciles 0-5 matching % ; in Blood bcs standard L- leukocyte differential in blood ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3221,
+      "omop_concept_id": "3000666",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-meta-m (L- leukocyte differential, meta metamyelocytes) and UNIT % with value_deciles 0-4 ; in Blood bcs standard L- leukocyte differential ; by Manual count bcs -m suffix in leukocyte differential denotes manual microscopic count (misdecoded as Supine by automated lookup) ",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002179",
+          "reason": "If -m in l-meta-m does not denote manual count or the plain concept without method is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 3222,
+      "omop_concept_id": "3000666",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-meta-m (L- leukocyte differential, meta metamyelocytes) and value_deciles 0-1 matching % with reference_ranges [,0] ; in Blood bcs standard L- leukocyte differential ; by Manual count bcs -m suffix denotes manual count (automated Supine decoding is erroneous for leukocytes) ",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002179",
+          "reason": "If -m in l-meta-m does not denote manual count."
+        }
+      ]
+    },
+    {
+      "row_id": 3223,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metam (L- leukocyte differential, metam metamyelocytes) and UNIT % with value_deciles 0-3 and reference_ranges [,0] ; in Blood bcs standard L- leukocyte differential ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3224,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metamy (L- leukocyte differential, metamy metamyelocytes) and UNIT % with value_deciles 0-1 ; in Blood bcs standard L- leukocyte differential ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3225,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metamye (L- leukocyte differential, metamye metamyelocytes) and UNIT % with value_deciles 0-3 and reference_ranges 0-0 ; in Blood bcs standard L- leukocyte differential ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3226,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metamye (L- leukocyte differential, metamye metamyelocytes) with value_deciles 0-1 and reference_ranges 0-0 matching % ; in Blood bcs standard L- leukocyte differential ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3227,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metamyel (L- leukocyte differential, metamyel metamyelocytes) and UNIT % with value_deciles 0-2 and reference_ranges [,0] ; in Blood bcs standard L- leukocyte differential ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3228,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metmye (L- leukocyte differential, metmye metamyelocytes) and UNIT % with value_deciles 0-2 and reference_ranges 0-0 ; in Blood bcs standard L- leukocyte differential ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3229,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metmye (L- leukocyte differential, metmye metamyelocytes) and reference_ranges 0-0 consistent with % ; in Blood bcs standard L- leukocyte differential ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024507",
+          "reason": "Without a unit or values, an absolute count in blood cannot be fully ruled out, though L- denotes leukocyte percentage."
+        }
+      ]
+    },
+    {
+      "row_id": 3230,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The 3-letter code met has no specimen prefix, LongName, unit, values, or reference ranges and is too truncated and ambiguous to identify the analyte (could be metamyelocytes, methadone, methanol, methionine, or metanephrine).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3231,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs meta with UNIT % and value_deciles 0-2 ; in Blood bcs no specimen stated in code but % differential 0-2 is standard in blood ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024936",
+          "reason": "No specimen prefix in meta, so body fluid differential is possible if ordered on fluid rather than blood."
+        }
+      ]
+    },
+    {
+      "row_id": 3232,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "metabolinenika (metabolic age, values 35-69 years) is a body-composition/wellness metric with no corresponding concept in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3233,
+      "omop_concept_id": "3015116",
+      "omop_concept_name": "Methadone [Presence] in Specimen",
+      "reasoning": "Methadone bcs metadoni in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 73% ; in Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036180",
+          "reason": "Qualitative methadone screening is typically performed in urine, though no u- prefix is stated in metadoni."
+        }
+      ]
+    },
+    {
+      "row_id": 3234,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metam with UNIT % and value_deciles 0-3 and reference_ranges [,0] ; in Blood bcs no specimen stated in code but % differential 0-3 with [,0] ref range is standard in blood ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024936",
+          "reason": "No specimen prefix in metam, so body fluid differential is possible if ordered on fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 3235,
+      "omop_concept_id": "3012920",
+      "omop_concept_name": "Ethanol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs etanoli in p-etanoli ; [Mass/volume] bcs UNIT promille (g/L) and value_deciles 0.23-3.8 ; in Serum or Plasma bcs p- (Plasma) prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3236,
+      "omop_concept_id": "3012920",
+      "omop_concept_name": "Ethanol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs etanoli in p-etanoli ; [Mass/volume] bcs pos_neg_p BELOW 78% confirms quantitative thresholded assay and promille (mass/volume) is the most common Finnish clinical unit for plasma ethanol ; in Serum or Plasma bcs p- (Plasma) prefix ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020191",
+          "reason": "Without a unit or numeric values, substance concentration (mmol/L) is also used by some Finnish laboratories for plasma ethanol."
+        }
+      ]
+    },
+    {
+      "row_id": 3237,
+      "omop_concept_id": "3020191",
+      "omop_concept_name": "Ethanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs LongName P -Etanoli and p-etoh ; [Moles/volume] bcs UNIT mmol/l and value_deciles 18.8-88.7 ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3238,
+      "omop_concept_id": "3012920",
+      "omop_concept_name": "Ethanol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs LongName P -Etanoli and p-etoh ; [Mass/volume] bcs UNIT promille (g/L) and value_deciles 0-3.7 ; in Serum or Plasma bcs p- (Plasma) prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3239,
+      "omop_concept_id": "3012920",
+      "omop_concept_name": "Ethanol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs LongName P -Etanoli and p-etoh ; [Mass/volume] bcs UNIT promillea (g/L) and value_deciles 1-4 ; in Serum or Plasma bcs p- (Plasma) prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3240,
+      "omop_concept_id": "3012920",
+      "omop_concept_name": "Ethanol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs LongName P -Etanoli and p-etoh ; [Mass/volume] bcs pos_neg_p BELOW 87% confirms quantitative assay and reference_ranges AM[,0.11] fits promille (g/L) rather than mmol/L ; in Serum or Plasma bcs p- (Plasma) prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3241,
+      "omop_concept_id": "3008402",
+      "omop_concept_name": "Methanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methanol bcs LongName P -Metanoli and p-meoh ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3242,
+      "omop_concept_id": "3008402",
+      "omop_concept_name": "Methanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methanol bcs LongName P -Metanoli and p-meoh ; [Moles/volume] bcs SI substance concentration (mmol/L) is standard in Finnish clinical chemistry when unit is absent ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018173",
+          "reason": "Mass concentration (mg/L) is an alternative if reported in mass units rather than mmol/L."
+        },
+        {
+          "omop_concept_id": "3017633",
+          "reason": "Without values or unit (only BELOW 12%), qualitative screening cannot be completely excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 3243,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-meet2 has no LongName, unit, or values and is an unidentifiable local Pt- code with no matching candidate in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3244,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-meetin has no LongName, unit, or values and is an unidentifiable local Pt- code with no matching candidate in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3245,
+      "omop_concept_id": "3012920",
+      "omop_concept_name": "Ethanol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs LongName S -Etanoli and s-etoh ; [Mass/volume] bcs UNIT promille (g/L) and value_deciles 0-3.6 ; in Serum or Plasma bcs s- (Serum) prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3246,
+      "omop_concept_id": "3012920",
+      "omop_concept_name": "Ethanol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ethanol bcs LongName S -Etanoli and s-etoh ; [Mass/volume] bcs value_deciles 0-1 and BELOW 45% indicate quantitative ethanol in promille (g/L) rather than mmol/L ; in Serum or Plasma bcs s- (Serum) prefix ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020191",
+          "reason": "If some records without a unit represent low-level mmol/L results."
+        }
+      ]
+    },
+    {
+      "row_id": 3247,
+      "omop_concept_id": "3008402",
+      "omop_concept_name": "Methanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methanol bcs LongName S -Metanoli and s-meoh ; [Moles/volume] bcs pos_neg_p BELOW 77% confirms quantitative thresholded assay and Finnish labs report serum methanol in SI mmol/L ; in Serum or Plasma bcs s- (Serum) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018173",
+          "reason": "If serum methanol without a unit was reported in mass concentration (mg/L)."
+        }
+      ]
+    },
+    {
+      "row_id": 3248,
+      "omop_concept_id": "3035055",
+      "omop_concept_name": "Methadone [Mass/volume] in Serum or Plasma",
+      "reasoning": "Methadone bcs LongName S -Metadoni and s-metad ; [Mass/volume] bcs UNIT mg/l and value_deciles 0.13-0.46 ; in Serum or Plasma bcs s- (Serum) prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3249,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs metanef in s-metanef (no free/-V qualifier in code) ; [Moles/volume] bcs UNIT nmol/l, value_deciles 0.1-0.3 and reference_ranges [,0.5] ; in Serum or Plasma bcs s- (Serum) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Value deciles 0.1-0.3 nmol/L and upper reference limit 0.5 nmol/L specifically match free metanephrine assays, though s-metanef does not state Free."
+        }
+      ]
+    },
+    {
+      "row_id": 3250,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-menetel (urine sampling/test method) is a non-analyte administrative/method descriptor with no corresponding concept in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3251,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-met has no LongName, unit, values, or pos_neg_p, and the 3-letter stem met in urine is too truncated to distinguish methadone, metanephrine, methamphetamine, methanol, or methionine.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3252,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs metaf in u-metaf-o ; [Presence] bcs -o suffix (qualitative) with 100% missing numeric values ; in Urine bcs u- prefix ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011402",
+          "reason": "If -o represents an initial immunoassay screen rather than unspecified qualitative detection."
+        }
+      ]
+    },
+    {
+      "row_id": 3253,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs metamf in u-metamf-o ; [Presence] bcs -o suffix (qualitative) with 100% missing numeric values ; in Urine bcs u- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3254,
+      "omop_concept_id": "3011069",
+      "omop_concept_name": "Methylphenidate [Presence] in Urine",
+      "reasoning": "Methylphenidate bcs metfe in u-metfe-o ; [Presence] bcs -o suffix (qualitative) and pos_neg_p POS 4%, NEG 89% ; in Urine bcs u- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3255,
+      "omop_concept_id": "3034147",
+      "omop_concept_name": "Methylphenidate [Presence] in Urine by Confirmatory method",
+      "reasoning": "Methylphenidate bcs metfe in u-metfect ; [Presence] bcs 100% missing values and pos_neg_p NEG 25% ; in Urine bcs u- prefix ; by Confirmatory method bcs ct (confirmation test) suffix in u-metfect",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034169",
+          "reason": "Confirmatory urine drug testing is sometimes reported quantitatively in mass/volume, though no unit or numeric values appear here."
+        }
+      ]
+    },
+    {
+      "row_id": 3256,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ua-hetashb orders an umbilical artery blood point-of-care panel including both blood gases and hemoglobin, and no candidate panel covers both gases and hemoglobin in arterial cord blood.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3257,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "vb-hetiogl orders a venous blood point-of-care blood gas and glucose panel, and no venous blood candidate panel in the list includes glucose.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3258,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "vb-hetiong orders a venous blood point-of-care blood gas, ionized calcium and glucose panel, and no venous blood candidate panel in the list includes glucose.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3259,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs veka+el (verikaasut + elektrolyytit) with no unit or values indicating a bundle order ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "In group 72, 18 of 19 rows could be mapped to LOINC autoantibody `[Units/volume]` concepts in Serum (`3019050` for tTG IgA, `3046870` for tTG IgG, `3023939` for SS-A/Ro, `3041067` for SS-A Ro52, `3041423` for SS-A Ro60, and `3027450` for SS-B/La). One row (`3405`, `s-transglutaminaasivasta-aineet`) was left unmapped because the name does not specify an antibody isotype (IgA vs IgG) while its reference range `[,7]` shows quantitative `[Units/volume]` reporting, and the candidate list lacked a quantitative un-isotyped `Tissue transglutaminase Ab [Units/volume] in Serum` concept (offering only `[Presence]` or `[Titer]` without isotype). Notice also a likely target-unit metadata discrepancy in the candidate table for `3046870` (`[arb'U]` instead of `[arb'U]/L`)."
+  "reflection": "In group 72, 41 of 54 rows were mapped and 13 were left unmapped. Mapped rows covered metamyelocyte differentials (`L-Meta*` / `Meta*`), reticulocyte hemoglobin (`B-RetHe`, `E-RetHe`), ethanol (`P-EtOH`, `S-EtOH`, `P-Etanoli` in `promille` and `mmol/l`), methanol (`P-MeOH`, `S-MeOH`), methadone (`S-Metad`, `metadoni`), metanephrine (`S-Metanef`), urine drug screens/confirmations (`U-Metaf-O`, `U-Metamf-O`, `U-Metfe-O`, `U-MetfeCt`, `amfetam`), metapneumovirus Ag (`-MetpnAg`), arterial/venous gas and electrolytes panels (`aB-VeKa+El`, `vB-VeKa+El`), and `fS-Metabol` (low-certainty SNOMED `Serum metabolic panel`). Key gaps and issues: (1) Point-of-care blood gas panels that bundle glucose, ionized calcium, or hemoglobin (`aB-HeTiOGl`, `cB-HeTa+El`, `cB-HeTaYpk`, `cB-HeTiONg`, `uA-HeTaSHb`, `vB-HeTiOGl`, `vB-HeTiONg`) could not be mapped because the candidate list lacked corresponding LOINC panels including glucose/electrolytes/Hb for those specimens; (2) `b-meca/cjamrej` had only nasal `mecA+mecC` candidates and no blood `mecA/mecC/mreJ` concept; (3) `metabolinenikä` (metabolic age), `u-menetel` (urine collection/test method), `pt-meet2`, `pt-meetin`, and overly truncated 3-letter `met` / `u-met` had no identifiable lab analyte or matching candidate; (4) `suffix_meaning` misdecoded `-m` on `l-meta-m` as `Supine (lying down)` instead of manual microscopic count, and `loinc_name_guess` over-guessed `met` as metamyelocytes and `u-met` as methadone without evidence."
 }

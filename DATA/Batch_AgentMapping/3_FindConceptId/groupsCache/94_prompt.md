@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,250 +142,158 @@ Here is group 94.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 1091200 | Bacteria [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 0 |
-| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 73,560,830 |
-| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
-| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
-| 3001079 | Blood group antibody screen [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 2,520,530 |
-| 3015208 | Opiates [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 25,430,930 |
-| 3028707 | Methadone [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 6,580,830 |
-| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
-| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 1,687,850 |
-| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
-| 3013184 | Phencyclidine [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 3,066,730 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 3034662 | Methadone+Metabolite [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.958 | 7,670 |
-| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
-| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
-| 3016281 | Phencyclidine [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.943 | 0 |
-| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.943 | 1,410 |
-| 3037431 | Blood group antibody screen.cell II [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.942 | 10,280 |
-| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
-| 1175961 | Phencyclidine [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.942 | 0 |
-| 3019121 | Opiates [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.939 | 0 |
-| 36660697 | Celiac disease serology panel - Serum | LOINC | TRUE |  | 0.939 | 0 |
-| 3020614 | Blood group antibody screen.cell I [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.938 | 0 |
-| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.935 | 3,715,660 |
-| 3014929 | Phencyclidine [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.935 | 38,830 |
-| 3016351 | Blood group antibody screen [Presence] in Serum or Plasma from Blood product unit | LOINC | TRUE |  | 0.934 | 1,444,220 |
-| 3041837 | Phencyclidine [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.930 | 37,550 |
-| 3016576 | Blood group antibody screen [Presence] in Serum or Plasma from Donor | LOINC | TRUE |  | 0.928 | 3,570 |
-| 3040237 | Opiates [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.922 | 41,420 |
-| 44817152 | Blood group antibody screen [Presence] in Serum or Plasma by GEL | LOINC | TRUE |  | 0.922 | 2,990 |
-| 43055031 | Methadone [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.920 | 31,380 |
-| 3016836 | Blood group antibody screen [Presence] in Serum or Plasma by Prewarmed | LOINC | TRUE |  | 0.920 | 0 |
-| 3012592 | Phencyclidine [Presence] in Urine by Screen method >25 ng/mL | LOINC | TRUE |  | 0.918 | 989,990 |
-| 1175711 | Opiates [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.917 | 0 |
-| 1761482 | Bacteria [#/volume] in Urine by Culture | LOINC | TRUE | 10*6/L | 0.913 | 0 |
-| 43533390 | Methadone [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.913 | 45,780 |
-| 3008953 | Blood group antibody screen [Presence] in Serum or Plasma by Warm absorption | LOINC | TRUE |  | 0.913 | 0 |
-| 3046011 | Blood group antibody screen [Presence] in Serum or Plasma by Saline method | LOINC | TRUE |  | 0.913 | 0 |
-| 3014715 | Blood group antibody screen [Presence] in Serum or Plasma by Elution | LOINC | TRUE |  | 0.912 | 1,610 |
-| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
-| 3029315 | Leukocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.911 | 2,363,030 |
-| 3015819 | Phencyclidine [Presence] in Unknown substance by Screen method | LOINC | TRUE |  | 0.911 | 0 |
-| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
-| 1176213 | Phencyclidine [Presence] in Tissue by Screen method | LOINC | TRUE |  | 0.910 | 0 |
-| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
-| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
-| 3022738 | Opiates [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.909 | 48,310 |
-| 3005489 | Leukocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.908 | 1,484,820 |
-| 43055685 | Phencyclidine [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.907 | 91,740 |
-| 3018748 | Phencyclidine [Presence] in Meconium by Screen method | LOINC | TRUE |  | 0.906 | 3,690 |
-| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
-| 40762766 | Methadone [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.903 | 19,450 |
-| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
-| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
-| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
-| 3031040 | Bacteria [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.895 | 2,363,030 |
-| 3011402 | Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.894 | 246,110 |
-| 43533392 | Opiates [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.894 | 58,480 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.894 | 71,900 |
-| 3038226 | Opiates [Presence] in Meconium by Screen method | LOINC | TRUE |  | 0.894 | 4,790 |
-| 42868627 | Methadone [Presence] in Urine by Screen method >300 ng/mL | LOINC | TRUE |  | 0.892 | 214,870 |
-| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 0.892 | 1,972,810 |
-| 4310351 | Celiac disease screen | SNOMED | TRUE |  | 0.891 | 83,730 |
-| 3009377 | Opiates [Presence] in Unknown substance by Screen method | LOINC | TRUE |  | 0.891 | 0 |
-| 3013830 | Methadone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.891 | 770,660 |
-| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.889 | 4,275,810 |
-| 43533391 | Methadone [Presence] in Urine by Screen method >150 ng/mL | LOINC | TRUE |  | 0.888 | 0 |
-| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.888 | 0 |
-| 3036180 | Methadone [Presence] in Urine | LOINC | TRUE |  | 0.887 | 9,729,720 |
-| 3005897 | Protein [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.886 | 129,934,090 |
-| 3021016 | oxyCODONE [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.886 | 3,753,820 |
-| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
-| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
-| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
-| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 0.883 | 38,093,470 |
-| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
-| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
-| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.880 | 94,940 |
-| 1092452 | Blood [Presence] in Urine | LOINC | TRUE |  | 0.878 | 0 |
-| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
-| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
-| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
-| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
-| 3051227 | Blood [Presence] in Urine by Visual | LOINC | TRUE |  | 0.868 | 772,800 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.868 | 375,926,800 |
-| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
-| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
-| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
-| 43533989 | Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA | LOINC | TRUE |  | 0.861 | 11,590 |
-| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
-| 1091309 | Bacteria [#/area] in Urine sediment | LOINC | TRUE | 10*6/L | 0.859 | 0 |
-| 4232336 | Drug of abuse screen | SNOMED | TRUE |  | 0.857 | 0 |
-| 1091922 | Leukocytes [#/volume] in Urethra by Wet preparation | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3011288 | Drugs identified in Urine by Screen method Nominal | LOINC | TRUE |  | 0.854 | 817,190 |
-| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
-| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
-| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.852 | 11,507,800 |
-| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
-| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
-| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.849 | 0 |
-| 1469937 | Drugs tested for in Urine by Screen method | LOINC | TRUE |  | 0.849 | 0 |
-| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 535,060 |
-| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.848 | 13,290 |
-| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
-| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.846 | 83,690 |
-| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.846 | 0 |
-| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.845 | 39,235,080 |
-| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
-| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
-| 3023596 | Amphetamines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.839 | 8,191,070 |
-| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.839 | 295,160 |
-| 3018060 | Cocaine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.837 | 5,203,540 |
-| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
-| 645382 | Bacteria [Measurement] in Urine | LOINC | FALSE |  | 0.836 | 0 |
-| 1092248 | Bacteria [#/area] in Urine sediment by Microscopy | LOINC | TRUE | /[HPF] | 0.834 | 0 |
-| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
-| 3029872 | Protein [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.828 | 1,383,240 |
-| 37397947 | Coeliac disease screen | SNOMED | TRUE |  | 0.825 | 0 |
-| 1616736 | Protein/Creatinine Qualitative in Urine by Test strip | LOINC | TRUE |  | 0.824 | 0 |
-| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.822 | 44,370 |
-| 46236733 | Noninvasive prenatal fetal 18 and 21 aneuploidy panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.821 | 0 |
-| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
-| 40760886 | Gliadin peptide IgA and IgG panel - Serum | LOINC | TRUE |  | 0.819 | 2,060 |
-| 3050129 | First trimester maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.818 | 7,160 |
-| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.817 | 0 |
-| 1617363 | Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE |  | 0.816 | 0 |
-| 3028923 | Bacteria [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.816 | 6,735,360 |
-| 37020081 | Noninvasive prenatal fetal aneuploidy and microdeletion panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.815 | 0 |
-| 46257465 | Fetal chromosomal aneuploidy (eg, trisomy 21, monosomy X) genomic sequence analysis panel, circulating cell-free fetal DNA in maternal blood, must include analysis of chromosomes 13, 18, and 21 | CPT4 | TRUE |  | 0.814 | 1,998,680 |
-| 3032628 | Second trimester triple maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.814 | 4,420 |
-| 4238668 | Drug of abuse, qualitative screen | SNOMED | TRUE |  | 0.814 | 0 |
-| 3034157 | Drugs identified in Blood by Screen method Nominal | LOINC | TRUE |  | 0.811 | 306,530 |
-| 36304419 | Bacteria [Presence] in Urine | LOINC | TRUE |  | 0.809 | 560,830 |
-| 46236732 | Noninvasive prenatal fetal 13 and 18 and 21 aneuploidy panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.809 | 3,640 |
-| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.807 | 0 |
-| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.806 | 0 |
-| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.805 | 0 |
-| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 0.805 | 125,271,600 |
-| 1989355 | Bacilliform bacteria [#/volume] in Urine sediment by Automated count | LOINC | TRUE | 10*6/L | 0.800 | 0 |
-| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
-| 42870586 | Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum | LOINC | TRUE |  | 0.800 | 3,540 |
-| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
-| 3012534 | Drugs identified in Specimen by Screen method | LOINC | TRUE |  | 0.798 | 80,280 |
-| 3022036 | Colony count [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.795 | 131,340 |
-| 1617152 | Noninvasive prenatal fetal aneuploidy and 22q11.2 deletion panel - Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE |  | 0.795 | 0 |
-| 40758856 | Tissue transglutaminase IgA and IgG panel - Serum | LOINC | TRUE |  | 0.792 | 0 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
-| 44817131 | Antipsychotics [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.792 | 10,310 |
-| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
-| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.789 | 754,820 |
-| 3050402 | First trimester maternal screen with nuchal translucency panel | LOINC | TRUE |  | 0.787 | 0 |
-| 3049518 | Second trimester penta maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.787 | 1,300 |
-| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
-| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
-| 46235160 | Noninvasive prenatal fetal aneuploidy and microdeletion panel based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific circulating cell free (ccf) DNA | LOINC | TRUE |  | 0.783 | 0 |
-| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.783 | 0 |
-| 36660558 | Celiac disease IgA and HLA typing and serology panel - Blood or Tissue | LOINC | TRUE |  | 0.782 | 0 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 3053322 | Second trimester quad maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.780 | 4,920 |
-| 46236725 | Fetal Chromosome 21 trisomy [Presence] based on Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.776 | 0 |
-| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.772 | 10,660 |
-| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
-| 3032802 | Second trimester triple maternal screen [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.769 | 9,020 |
-| 3049557 | Second trimester penta maternal screen [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.769 | 7,280 |
-| 37168531 | Presence of blood in urine | SNOMED | TRUE |  | 0.769 | 0 |
-| 3048886 | First and Second trimester integrated maternal screen panel | LOINC | TRUE |  | 0.769 | 0 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
-| 46235498 | Fetal Chromosome 13+18+21+X+Y aneuploidy [Presence] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE |  | 0.760 | 66,720 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
-| 3049229 | Second trimester quad maternal screen [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.752 | 162,700 |
-| 4087235 | Antenatal screening | SNOMED | TRUE |  | 0.743 | 1,026,420 |
-| 3051560 | Endocrine newborn screening panel | LOINC | TRUE |  | 0.743 | 0 |
-| 3049207 | Fetal Trisomy 21 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.741 | 248,480 |
-| 3050953 | Thyroid newborn screening panel | LOINC | TRUE |  | 0.737 | 3,260 |
-| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.737 | 0 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 3050957 | Infectious diseases newborn screening panel | LOINC | TRUE |  | 0.733 | 0 |
-| 709875 | Fetal congenital abnormalities, biochemical assays of 3 analytes (free beta-hCG, PAPP-A, AFP), time-resolved fluorescence immunoassay, maternal dried-blood spot, algorithm reported as risk scores for fetal trisomies 13/18 and 21 (Deprecated) | CPT4 | TRUE |  | 0.730 | 0 |
-| 46235244 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.730 | 0 |
-| 4339534 | Obstetric panel | SNOMED | TRUE |  | 0.729 | 0 |
-| 646145 | Sexually transmitted blood borne infections panel - Serum by Immunoassay | LOINC | FALSE |  | 0.728 | 0 |
-| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.728 | 31,430 |
-| 43533828 | CCHD newborn screening panel | LOINC | TRUE |  | 0.727 | 0 |
-| 40760205 | Congenital adrenal hyperplasia newborn screening panel | LOINC | TRUE |  | 0.725 | 104,510 |
-| 46235246 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.723 | 1,960 |
-| 3052868 | Fetal Trisomy 18 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.722 | 205,910 |
-| 46235238 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.719 | 0 |
-| 40771561 | Enterocyte Ab panel - Serum | LOINC | TRUE |  | 0.713 | 0 |
-| 3006773 | TORCH 1996 panel - Serum | LOINC | TRUE |  | 0.707 | 0 |
-| 46235240 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.705 | 1,920 |
-| 46235250 | Fetal Monosomy X prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.702 | 0 |
-| 46235159 | Fetal Trisomy 13 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.701 | 0 |
-| 3030893 | Treponema pallidum IgG and IgM panel - Serum | LOINC | TRUE |  | 0.700 | 0 |
-| 46235163 | Fetal Trisomy 13 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.689 | 1,920 |
-| 3045683 | HLA typing for celiac disease panel - Blood or Tissue | LOINC | TRUE |  | 0.686 | 32,760 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
-| 46235252 | Fetal Monosomy X prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.684 | 1,920 |
-| 4220047 | Gliadin specific IgA antibody measurement | SNOMED | TRUE |  | 0.637 | 0 |
+| 3035637 | Corticotropin [Mass/volume] in Plasma | LOINC | TRUE | ng/L | 1.000 | 444,180 |
+| 3010375 | cycloSPORINE [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 293,940 |
+| 3046279 | Procalcitonin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 3,378,780 |
+| 42870560 | Thyrotropin [Units/volume] in Cord blood | LOINC | TRUE | 10*-6.[iU]/L | 1.000 | 0 |
+| 3009201 | Thyrotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 78,070,970 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 16,525,740 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 11,465,700 |
+| 3018950 | cycloSPORINE [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.954 | 31,440 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.952 | 38,655,570 |
+| 3042505 | cycloSPORINE [Mass/volume] in Blood --trough | LOINC | TRUE | ug/L | 0.946 | 157,500 |
+| 3010612 | cycloSPORINE [Mass/volume] in Serum | LOINC | TRUE |  | 0.944 | 7,920 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.942 | 562,590 |
+| 3020219 | cycloSPORINE+Metabolites [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.942 | 8,390 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.934 | 1,614,860 |
+| 1001790 | Cortisol post CRH stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.934 | 0 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 3018840 | Calcitonin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.933 | 0 |
+| 3023399 | Thyrotropin [Units/volume] in Blood | LOINC | TRUE | 10*-3.[iU]/L | 0.933 | 103,253,800 |
+| 3040003 | cycloSPORINE [Mass/volume] in Blood --post dose | LOINC | TRUE | ug/L | 0.932 | 0 |
+| 3019462 | cycloSPORINE [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.932 | 0 |
+| 3966709 | Cortisol and 17-Hydroxyprogesterone post corticotropin stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
+| 44817130 | Procalcitonin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.929 | 412,750 |
+| 1988947 | Procalcitonin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.927 | 0 |
+| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.925 | 0 |
+| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.925 | 0 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3013480 | cycloSPORINE [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ug/L | 0.924 | 57,870 |
+| 40758926 | cycloSPORINE [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 0.923 | 18,700 |
+| 648404 | Procalcitonin [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.922 | 0 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 3965511 | Cortisol post arginine stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.918 | 0 |
+| 46237011 | cycloSPORINE [Mass/volume] in Blood --1 hour post dose | LOINC | TRUE | ug/L | 0.917 | 0 |
+| 3031076 | Corticotropin [Mass/volume] in Plasma --baseline | LOINC | TRUE | ng/L | 0.916 | 19,350 |
+| 40766096 | Thyrotropin receptor Ab [Units/volume] in Cord blood | LOINC | TRUE | [iU]/L | 0.915 | 0 |
+| 3035963 | Corticotropin [Moles/volume] in Plasma | LOINC | TRUE | pmol/L | 0.914 | 5,670 |
+| 649327 | Procalcitonin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.905 | 0 |
+| 36659744 | Cortisol.free post corticotropin stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.900 | 0 |
+| 3016735 | Thyrotropin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.898 | 2,990 |
+| 3031315 | Corticotropin [Mass/volume] in Plasma --3 PM specimen | LOINC | TRUE | ng/L | 0.897 | 0 |
+| 3964981 | Cortisol post dose insulin IV panel - Serum or Plasma | LOINC | TRUE |  | 0.897 | 0 |
+| 3032992 | Corticotropin [Mass/volume] in Plasma --6 PM specimen | LOINC | TRUE | ng/L | 0.896 | 0 |
+| 40761661 | Corticotropin [Mass/volume] in Plasma --2 PM specimen | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 40759999 | TCRB gene+TCRD gene+TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.895 | 0 |
+| 3027206 | Corticotropin [Mass/volume] in Plasma by Radioimmunoassay (RIA) | LOINC | TRUE | ng/L | 0.894 | 58,370 |
+| 3052667 | Corticotropin [Mass/volume] in Plasma --12 PM specimen | LOINC | TRUE | ng/L | 0.893 | 0 |
+| 3027700 | Thyrotropin [Units/volume] in Serum or Plasma --baseline | LOINC | TRUE | 10*-3.[iU]/L | 0.893 | 0 |
+| 40761634 | Corticotropin [Mass/volume] in Plasma --10 PM specimen | LOINC | TRUE | ng/L | 0.893 | 0 |
+| 3051361 | Corticotropin [Mass/volume] in Plasma --4 PM specimen | LOINC | TRUE | ng/L | 0.893 | 0 |
+| 3008423 | TCRB gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.891 | 3,550 |
+| 647250 | Thyrotropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
+| 3019025 | Thyrotropin.long acting [Units/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.884 | 0 |
+| 3017425 | TCRD gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.881 | 0 |
+| 3017962 | TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.876 | 7,120 |
+| 37161966 | Procalcitonin mass concentration in serum | SNOMED | TRUE |  | 0.874 | 0 |
+| 40761986 | Calcitonin [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.873 | 0 |
+| 3029985 | Thyrotropin [Units/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.872 | 0 |
+| 36305994 | Cortisol AM and PM panel - Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
+| 40762631 | Calcitonin [Moles/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | pmol/L | 0.869 | 0 |
+| 3010989 | Calcitonin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.869 | 111,180 |
+| 3030198 | Thyrotropin [Units/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.869 | 0 |
+| 1761659 | Cortisol free and total panel - Serum or Plasma | LOINC | TRUE |  | 0.868 | 0 |
+| 3047203 | Thyrotropin [Units/volume] in Serum or Plasma --1 hour post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
+| 37168951 | Procalcitonin mass concentration in plasma | SNOMED | TRUE |  | 0.866 | 0 |
+| 3030538 | Thyrotropin [Units/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
+| 3966551 | Cortisol, glucose and somatotropin post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.861 | 0 |
+| 46236276 | Calcitonin [Moles/volume] in Serum or Plasma --1 minute post XXX challenge | LOINC | TRUE | pmol/L | 0.857 | 0 |
+| 1616470 | Cortisol, glucose, and somatotropin post arginine stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.855 | 0 |
+| 3966140 | 17-Hydroxyprogesterone post corticotropin stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.855 | 0 |
+| 46236277 | Calcitonin [Moles/volume] in Serum or Plasma --10 minutes post XXX challenge | LOINC | TRUE | pmol/L | 0.854 | 0 |
+| 46236322 | Calcitonin [Moles/volume] in Serum or Plasma --2 minutes post XXX challenge | LOINC | TRUE | pmol/L | 0.853 | 0 |
+| 46236365 | Calcitonin [Moles/volume] in Serum or Plasma --30 minutes post XXX challenge | LOINC | TRUE | pmol/L | 0.852 | 0 |
+| 40763637 | TCRB gene rearrangements [Presence] in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.848 | 0 |
+| 46236364 | Calcitonin [Moles/volume] in Serum or Plasma --5 minutes post XXX challenge | LOINC | TRUE | pmol/L | 0.846 | 0 |
+| 3030197 | Calcitonin [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ng/L | 0.844 | 0 |
+| 3017312 | HC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.842 | 2,600 |
+| 3004674 | Lambda LC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.842 | 0 |
+| 3966516 | TCRB gene and TCRG gene rearrangements in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.840 | 0 |
+| 43533580 | Thyroxine (T4) free [Mass/volume] in Cord blood | LOINC | TRUE | ng/L | 0.835 | 0 |
+| 40763635 | TCRB gene rearrangements [Presence] in Body fluid by Molecular genetics method | LOINC | TRUE |  | 0.835 | 0 |
+| 40763634 | TCRG gene rearrangements [Presence] in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.834 | 2,390 |
+| 40758991 | Choriogonadotropin [Units/volume] in Cord blood | LOINC | TRUE | [iU]/L | 0.829 | 0 |
+| 3965517 | TCRB gene and TCRG gene rearrangements in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.826 | 0 |
+| 40766095 | Thyrotropin receptor Ab [Units/volume] in Blood from Fetus | LOINC | TRUE | [iU]/L | 0.819 | 0 |
+| 1616488 | Thyroxine (T4) free [Moles/volume] in Cord blood | LOINC | TRUE | pmol/L | 0.815 | 0 |
+| 40763632 | TCRG gene rearrangements [Presence] in Body fluid by Molecular genetics method | LOINC | TRUE |  | 0.810 | 0 |
+| 3037142 | Thyrotropin [Units/volume] in DBS | LOINC | TRUE | 10*-3.[iU]/L | 0.804 | 45,520 |
+| 3965143 | Calprotectin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.795 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4270 | (alv)huumeseulonta6a |  |  | 821 | 752 | 100% | name | 100 |  |  | N[388] |  |  |  |  |  | Drugs of abuse screen panel |
-| 4271 | b-non-invasiivinenprenataalitutkimus,seulonta |  |  | 1324 | 1220 | 100% | name | 100 |  |  | N[142];A[41] | POS <1% |  |  | Blood |  | Fetal chromosomal aneuploidy cell-free DNA panel - Blood |
-| 4272 | huumeseulonta(kval) |  |  | 969 | 315 | 100% | name | 100 |  |  |  |  |  |  |  |  | Drugs of abuse [Presence] by Screen method |
-| 4273 | ikäriski/sikiönkehityshäiriöidenseulonta |  |  | 603 | 584 | 100% | name | 100 |  |  |  |  |  |  |  |  | Maternal age related risk for fetal chromosomal aneuploidy |
-| 4274 | keliakiatutkimus,seulonta |  |  | 672 | 661 | 100% | name | 100 |  |  | N[99] |  |  |  |  |  | Celiac disease screening panel |
-| 4275 | kemiallinenseulonta |  |  | 6151 | 3658 | 100% | name | 100 |  |  | N[749] |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
-| 4276 | kemiallinenseulonta,virtsasta |  |  | 21131 | 6176 | 100% | name | 100 |  |  |  |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
-| 4277 | p-vrab-o | estimate | estimate | 10637 | 8201 | 3% | name+unit | 100 |  |  |  |  | P -Punasoluvasta-aineet, seulonta (kval) |  | Plasma | Qualitative test (also semi-quantitative) | Blood group antibody screen [Presence] in Serum or Plasma |
-| 4278 | p-vrab-o |  |  | 302881 | 120027 | 97% | name | 100 |  |  | N[3510];A[4048] | POS 3%, NEG 65% | P -Punasoluvasta-aineet, seulonta (kval) |  | Plasma | Qualitative test (also semi-quantitative) | Blood group antibody screen [Presence] in Serum or Plasma |
-| 4279 | s-keliakia,seulonta |  |  | 883 | 860 | 100% | name | 100 |  |  | N[99] |  |  |  | Serum |  | Celiac disease screening panel - Serum |
-| 4280 | s-keliakiapakseulonta |  |  | 1411 | 1398 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease screening panel - Serum |
-| 4281 | s-keliakiaseulonta |  |  | 3501 | 3253 | 100% | name | 100 |  |  | N[1096] |  |  |  | Serum |  | Celiac disease screening panel - Serum |
-| 4282 | s-s-keliakia,seulonta |  |  | 1411 | 1350 | 100% | name | 100 |  |  | N[235] |  |  |  | Serum |  | Celiac disease screening panel - Serum |
-| 4283 | s-sikiönkehityshäiriäidenseulonta,ensimmäinen |  |  | 504 | 450 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | First trimester fetal aneuploidy maternal serum screen panel - Serum |
-| 4284 | s-sikiönkehityshäiriöidenseulonta,1.trimesteri |  |  | 706 | 625 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | First trimester fetal aneuploidy maternal serum screen panel - Serum |
-| 4285 | s-sikiönkehityshäiriöidenseulonta,ensim.trimesteri |  |  | 608 | 563 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | First trimester fetal aneuploidy maternal serum screen panel - Serum |
-| 4286 | s-tr1seul |  |  | 27216 | 18496 | 100% | name | 100 |  |  | N[553] |  | S -Sikiön kehityshäiriöiden seulonta, ensimmäinen trimesteri |  | Serum |  | First trimester fetal aneuploidy maternal serum screen panel - Serum |
-| 4287 | s-tr2seul |  |  | 528 | 451 | 100% | name | 100 |  |  | N[79];A[8] |  | S -Sikiön kehityshäiriöiden seulonta, toinen trimesteri |  | Serum |  | Second trimester fetal aneuploidy maternal serum screen panel - Serum |
-| 4288 | s-äitiysneuvoloideninfektioseulontapaketti |  |  | 973 | 919 | 100% | name | 100 |  |  | N[47] |  |  |  | Serum |  | Prenatal infection screening panel - Serum |
-| 4289 | u-bakteerit,virtsatieinfektionseulonta | e6/l | e6/l | 1610 | 932 | 95% | name+unit+values | 0 | [1, 2, 5, 7, 15, 40, 154, 1564, 16370] |  | N[6] |  |  |  | Urine |  | Bacteria [#/volume] in Urine |
-| 4290 | u-fensy-o |  |  | 1152 | 638 | 100% | name | 100 |  |  | N[26] | NEG 89% | U -Fensyklidiini, seulonta (kval) |  | Urine | Qualitative test (also semi-quantitative) | Phencyclidine [Presence] in Urine by Screen method |
-| 4291 | u-huum-o |  |  | 38099 | 15889 | 100% | name | 100 |  |  | N[3504];A[391] | POS <1%, NEG 5% | U -Huumeseulonta (kval) |  | Urine | Qualitative test (also semi-quantitative) | Drugs of abuse [Presence] in Urine by Screen method |
-| 4292 | u-huuml-o |  |  | 1814 | 614 | 100% | name | 100 |  |  | N[270] | POS <1%, NEG 15% | U -Huume- ja lääkeaineseulonta (kval) |  | Urine | Qualitative test (also semi-quantitative) | Drugs of abuse and therapeutic drugs [Presence] in Urine by Screen method |
-| 4293 | u-kemiallinenseulonta |  |  | 54048 | 24478 | 100% | name | 100 |  |  | N[5072] |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 4294 | u-kemseul | form | form | 1659 | 458 | 0% | name+unit+values | 0 | [0, 0, 1, 1.015, 1.02, 2, 5, 6, 6.5] |  | N[122];A[37];L[48];H[15] | POS 17% | U -Kemiallinen seulonta |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 4295 | u-kemseul |  |  | 1411145 | 307918 | 100% | name | 100 |  |  | N[162994];A[9117];L[98];IND[23] | POS <1%, NEG <1%, ABOVE <1%, BELOW <1% | U -Kemiallinen seulonta |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 4296 | u-leukosyytit,virtsatieinfektionseulonta | e6/l | e6/l | 1619 | 937 | 95% | name+unit+values | 0 | [1, 1, 2, 4, 8, 18, 46, 154, 818] |  | N[6] |  |  |  | Urine |  | Leukocytes [#/volume] in Urine |
-| 4297 | u-metad-o |  |  | 32513 | 10853 | 100% | name | 100 |  |  | N[5386];A[532] | POS 6%, NEG 91% | U -Metadoni, seulonta (kval); U -Metadoni (kval) |  | Urine | Qualitative test (also semi-quantitative) | Methadone [Presence] in Urine by Screen method |
-| 4298 | u-opiaa-o |  |  | 55113 | 26154 | 100% | name | 100 |  |  | N[7550];A[319] | POS 2%, NEG 95% | U -Opiaatit, seulonta (kval); U -Opiaatit (kval) |  | Urine | Qualitative test (also semi-quantitative) | Opiates [Presence] in Urine by Screen method |
-| 4299 | u-seulonta |  |  | 6348 | 2029 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 4300 | u-seulonta,bld |  |  | 782 | 420 | 100% | name+values | 67.39 | [1, 1, 2, 2, 2, 3, 3, 3, 3] |  |  | POS 35%, NEG 45% |  |  | Urine |  | Blood [Presence] in Urine by Test strip |
-| 4301 | u-seulonta,glu |  |  | 791 | 426 | 100% | name | 92.92 |  |  |  | POS 7%, NEG 92% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
-| 4302 | u-seulonta,ket |  |  | 790 | 425 | 100% | name+values | 85.7 | [1, 1, 1, 1, 1, 2, 2, 2, 3] |  |  | POS 15%, NEG 82% |  |  | Urine |  | Ketones [Presence] in Urine by Test strip |
-| 4303 | u-seulonta,leu |  |  | 779 | 419 | 100% | name+values | 58.92 | [1, 1, 2, 2, 2, 2, 3, 3, 4] |  |  | POS 43%, NEG 52% |  |  | Urine |  | Leukocytes [Presence] in Urine by Test strip |
-| 4304 | u-seulonta,nit |  |  | 783 | 420 | 100% | name | 100 |  |  |  | POS 12%, NEG 87% |  |  | Urine |  | Nitrite [Presence] in Urine by Test strip |
-| 4305 | u-seulonta,ph |  |  | 789 | 425 | 100% | name+values | 0.63 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  | pH of Urine by Test strip |
-| 4306 | u-seulonta,pro |  |  | 786 | 423 | 100% | name+values | 74.68 | [1, 1, 1, 1, 2, 2, 2, 2, 3] |  |  | POS 27%, NEG 65% |  |  | Urine |  | Protein [Presence] in Urine by Test strip |
-| 4307 | virtsankemiallinenseulonta |  |  | 19343 | 8530 | 100% | name | 100 |  |  | N[66] |  |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
-| 4308 | äitiysneuvoloidenseulontatutkimus |  |  | 1073 | 988 | 100% | name | 100 |  |  |  |  |  |  |  |  | Prenatal screening panel |
+| 4279 | b-cya | ug/l | ug/l | 26833 | 1238 | 95% | name+unit+values | 0.15 | [61, 72, 82, 90, 99, 111, 129, 162, 223] |  | N[241] |  | B -Syklosporiini A |  | Blood |  | Cyclosporine [Mass/volume] in Blood |
+| 4280 | b-cya |  |  | 1532 | 509 | 5% | name+values | 78.59 | [62, 73, 79, 87, 95, 105, 118, 152, 199] |  |  | BELOW 38% | B -Syklosporiini A |  | Blood |  | Cyclosporine [Mass/volume] in Blood |
+| 4281 | b-syklosporiinia | ug/l | ug/l | 108 | 21 | 86% | name+unit | 0 |  |  |  |  |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood |
+| 4282 | b-tcr-d |  |  | 187 | 158 | 100% | name | 100 |  |  | N[26] |  | B -T-solureseptorigeenit |  | Blood | DNA test | T-cell receptor gene rearrangement [Presence] in Blood by Molecular genetics method |
+| 4283 | b-tnt |  |  | 2359 | 1306 | 96% | name+values | 94.4 | [42, 46, 49, 57, 66, 84, 144, 246, 439] | AF[0,50] AM[0,50] | N[407];A[81] | BELOW 91% |  | Troponiini T | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
+| 4284 | b-tnt-o | ng/l | ng/l | 1257 | 822 | 8% | name+unit+values | 0.4 | [0, 41, 45, 50, 56, 65, 85, 129, 225] | AF[0,50] AM[0,50] | N[75];A[313];H[11] |  |  | Troponiini T (kval) | Blood | Qualitative test (also semi-quantitative) | Troponin T.cardiac [Mass/volume] in Blood |
+| 4285 | b-tnt-o |  |  | 14295 | 8892 | 92% | name+values | 97.34 | [40, 40, 40, 42, 50, 56, 70, 106, 161] | AF[0,50] AM[0,50] | N[2468];A[172] | POS <1%, NEG 5%, ABOVE <1%, BELOW 86% |  | Troponiini T (kval) | Blood | Qualitative test (also semi-quantitative) | Troponin T.cardiac [Mass/volume] in Blood |
+| 4286 | fs-ct | pmol/l | pmol/l | 660 | 116 | 60% | name+unit+values | 2.42 | [1.5, 3.8, 8.6, 18.8, 38.9, 80, 173.1, 298, 1121] |  | N[16];A[409];H[112] |  | fS-Kalsitoniini |  | Fasting serum | Confirmation, confirmatory test | Calcitonin [Moles/volume] in Serum or Plasma --fasting |
+| 4287 | fs-ct |  |  | 444 | 243 | 40% | name | 94.37 |  | AF[,1.5] | N[82];A[24] | BELOW 90% | fS-Kalsitoniini |  | Fasting serum | Confirmation, confirmatory test | Calcitonin [Moles/volume] in Serum or Plasma --fasting |
+| 4288 | oma-troponiini |  |  | 213 | 163 | 100% | name | 87.32 |  |  |  | BELOW 86% |  |  |  |  | Troponin [Mass/volume] in Serum or Plasma |
+| 4289 | omap-troponiinit |  |  | 866 | 642 | 100% | name+values | 86.03 | [41, 43, 44, 46, 49, 49, 54, 63, 91] |  |  | BELOW 86% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4290 | p-acth | ng/l | ng/l | 10871 | 6800 | 87% | name+unit+values | 0.39 | [8, 11, 14, 17, 21, 25, 31, 40, 66] | AF[7,46] AM[7,46] MF[,46] MM[,46] | N[2706];A[1189];L[14];H[447] |  | P -Adrenokortikotropiini |  | Plasma |  | Corticotropin [Mass/volume] in Plasma |
+| 4291 | p-acth |  |  | 1593 | 1219 | 13% | name+values | 78.84 | [9.5, 12.6, 16, 19, 24, 27, 32, 39, 59] | AF[7,46] AM[7,46] MF[,46] MM[,46] | N[292];A[194];L[25];H[21] | ABOVE 1%, BELOW 64% | P -Adrenokortikotropiini |  | Plasma |  | Corticotropin [Mass/volume] in Plasma |
+| 4292 | p-adrenokortikotropiini | ng/l | ng/l | 575 | 452 | 87% | name+unit+values | 0 | [9, 12, 14, 18, 21, 25, 31, 40, 59] | AF[0,46] AM[0,46] | N[37];A[72];H[6] |  |  |  | Plasma |  | Corticotropin [Mass/volume] in Plasma |
+| 4293 | p-pct | ng/ml | ng/ml | 1499 | 842 | 5% | name+unit+values | 0 | [0.1, 0.1, 0.2, 0.3, 0.4, 0.6, 1.2, 2.7, 9.2] | AF[0,0.5] AM[0,0.5] | A[563] |  | P -Prokalsitoniini |  | Plasma |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 4294 | p-pct | ug/l | ug/l | 27026 | 14028 | 91% | name+unit+values | 0.87 | [0.07, 0.1, 0.13, 0.18, 0.26, 0.39, 0.66, 1.35, 4.91] | AF[0,0.05] AM[0,0.05] MF[0,0.05] MM[,0.05] | N[184];A[16846];H[5003] |  | P -Prokalsitoniini |  | Plasma |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 4295 | p-pct |  |  | 1156 | 925 | 4% | name | 100 |  | AF[0,0.05] AM[0,0.05] | N[100];A[61];H[65] | ABOVE 2%, BELOW 76% | P -Prokalsitoniini |  | Plasma |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 4296 | p-prokalsitoniini | ng/ml | ng/ml | 158 | 112 | 6% | name+unit+values | 0 | [0.09, 0.12, 0.2, 0.3, 0.6, 1.49, 2.93, 9.62, 25.07] |  | A[66];H[16] |  |  |  | Plasma |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 4297 | p-prokalsitoniini | ug/l | ug/l | 2400 | 1480 | 93% | name+unit+values | 0 | [0.07, 0.1, 0.14, 0.19, 0.27, 0.42, 0.68, 1.38, 4.48] | AF[0,0.05] AM[0,0.05] | N[26];A[1470];H[812] |  |  |  | Plasma |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 4298 | p-tni | ng/l | ng/l | 237473 | 59301 | 70% | name+unit+values | 0 | [4, 5, 7, 10, 15, 24, 45, 114, 706] | AF[,45] AM[,45] MF[,45] MM[,45] | N[76977];A[38699];H[37294] |  | P -Troponiini I |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 4299 | p-tni | ug/l | ug/l | 26726 | 8120 | 8% | name+unit+values | 0 | [0.01, 0.013, 0.02, 0.024, 0.031, 0.05, 0.077, 0.156, 0.68] | AF[,0.04] AM[,0.04] | N[239];A[13396] |  | P -Troponiini I |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 4300 | p-tni |  |  | 75603 | 35446 | 22% | name | 100 |  | AF[,25] AM[,0.04] MF[,25] MM[,45] | N[19176];A[2058];H[10] | NEG <1%, ABOVE <1%, BELOW 94% | P -Troponiini I |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 4301 | p-tnt | ng/l | ng/l | 462943 | 114713 | 85% | name+unit+values | 0.91 | [7, 9, 12, 15, 19, 25, 34, 50, 102] | AF[0,15] AM[0,15] MF[0,15] MM[0,15] | N[27048];A[228280];H[40907] |  | P -Troponiini T |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4302 | p-tnt |  |  | 83057 | 50186 | 15% | name | 100 |  | AF[0,15] AM[0,15] MF[0,15] MM[0,15] | N[8716];A[153] | NEG <1%, ABOVE <1%, BELOW 93% | P -Troponiini T |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4303 | p-troponiinii | ng/l | ng/l | 10955 | 4699 | 77% | name+unit+values | 0 | [4, 6, 8, 10, 14, 20, 33, 69, 234] | AF[,45] AM[,45] | A[2917] |  |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 4304 | p-troponiinii |  |  | 3236 | 2151 | 23% | name | 99.38 |  | AF[,45] AM[,34] | N[16];H[8] | BELOW 79% |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 4305 | p-troponiinit | ng/l | ng/l | 13376 | 5980 | 90% | name+unit+values | 0 | [8, 10, 13, 16, 21, 26, 35, 51, 95] | AF[0,14] AM[0,14] | N[568];A[8212];H[163] |  |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4306 | p-troponiinit |  |  | 1544 | 1242 | 10% | name | 100 |  | AF[0,14] AM[0,15] | N[265];A[160] | BELOW 91% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4307 | p-tsh | miu/l | miu/l | 32583 | 9284 | 2% | name+unit+values | 0 | [0.71, 1.13, 1.46, 1.75, 2.07, 2.43, 2.87, 3.47, 4.56] | AF[0.3,4.2] AM[0.3,4.2] MM[0.5,3.6] | N[15259];A[5448] |  | P -Tyreotropiini |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4308 | p-tsh | mlu/l | miu/l | 4706 | 1285 | 0% | name+unit+values | 0 | [0.58, 1.02, 1.39, 1.7, 2.08, 2.5, 3, 3.67, 4.91] | AF[0.3,4.2] | N[3762];A[944] |  | P -Tyreotropiini |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4309 | p-tsh | mu/l | mu/l | 1802992 | 354755 | 95% | name+unit+values | 0.06 | [0.52, 0.92, 1.21, 1.5, 1.8, 2.11, 2.53, 3.11, 4.23] | AF[0.4,4.2] AM[0.4,4.2] MF[0.5,4.3] MM[0.5,5] | N[438341];A[199756];L[53017];LL[24];H[58583];HH[85] |  | P -Tyreotropiini |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4310 | p-tsh |  |  | 59520 | 29725 | 3% | name | 100 |  | AF[0.4,4.2] AM[0.5,4.2] MF[0.5,4.2] MM[0.4,5] | N[918];A[18199];L[7341];LL[69];H[6] | ABOVE <1%, BELOW 40% | P -Tyreotropiini |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4311 | p-tyreotropiini | miu/l | miu/l | 328 | 189 | 1% | name+unit+values | 0 | [0.62, 0.99, 1.21, 1.46, 1.72, 1.94, 2.33, 2.81, 3.58] | AF[0.3,4.2] AM[0.3,4.2] | N[298];A[30] |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4312 | p-tyreotropiini | mu/l | mu/l | 52250 | 28486 | 98% | name+unit+values | 0 | [0.61, 0.98, 1.27, 1.53, 1.82, 2.16, 2.58, 3.16, 4.3] | AF[0.5,4.4] AM[0.5,4.5] MF[0.5,4] MM[0.5,4] | N[16278];A[5445];L[818];H[1397] |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4313 | p-tyreotropiini |  |  | 940 | 520 | 2% | name+values | 62.98 | [0.069, 0.19, 0.37, 4.4, 4.9, 5.3, 5.9, 6.8, 9.6] | AF[0.4,4.2] AM[0.5,4.2] | A[674];L[99] | BELOW 45% |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4314 | p-tyreotropiini(ko) | mu/l | mu/l | 236 | 172 | 100% | name+unit+values | 0 | [0.48, 0.92, 1.16, 1.41, 1.59, 1.9, 2.21, 2.67, 3.42] | AF[0.3,4.5] AM[0.3,4.5] | N[208];A[28] |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4315 | p-tyreotropiini(pi) | mu/l | mu/l | 170 | 132 | 100% | name+unit+values | 0 | [0.64, 0.98, 1.21, 1.44, 1.73, 1.96, 2.44, 2.89, 3.64] | AF[0.4,4] AM[0.4,4] | N[143];A[27] |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4316 | poliklinikkatroponiinit |  |  | 392 | 262 | 100% | name | 88.27 |  |  |  | BELOW 88% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4317 | pt-acth-r1 |  |  | 741 | 387 | 100% | name | 100 |  |  | N[14] |  | Pt-Adrenokortikotropiini-koe, lyhyt |  | Patient |  | Cortisol post corticotropin panel - Serum or Plasma |
+| 4318 | s-pct | ug/l | ug/l | 4513 | 2740 | 77% | name+unit+values | 0 | [0.06, 0.09, 0.12, 0.17, 0.23, 0.34, 0.54, 1, 3.05] | AF[,0.05] AM[,0.05] MF[,0.05] | N[8];A[3267];H[655] |  | S -Prokalsitoniini |  | Serum |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 4319 | s-pct |  |  | 1382 | 588 | 23% | name+values | 91.53 | [1.4, 2, 10.1, 11.9, 16, 23.7, 28.7, 42.9, 69.5] | AF[,0.05] AM[,0.05] | N[42];A[544] | ABOVE 1%, BELOW 25% | S -Prokalsitoniini |  | Serum |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 4320 | s-tni |  |  | 171 | 164 | 70% | name | 100 |  |  | N[35] | NEG 15%, BELOW 82% | S -Troponiini I |  | Serum |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 4321 | s-tnt | ng/l | ng/l | 164 | 150 | 2% | name+unit+values | 0 | [40, 42, 46, 52, 67, 91, 131, 206, 383] | AF[0,40] AM[0,40] | N[6];H[148] |  | S -Troponiini T |  | Serum |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4322 | s-tnt |  |  | 8477 | 6963 | 98% | name | 99.46 |  | AF[0,40] AM[0,40] MF[,40] | N[630];H[18] | NEG <1%, BELOW 98% | S -Troponiini T |  | Serum |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4323 | s-tsh | miu/l | miu/l | 95437 | 51397 | 23% | name+unit+values | 0 | [0.57, 0.91, 1.16, 1.38, 1.62, 1.89, 2.23, 2.71, 3.6] | AF[0.4,4] AM[0.4,4] | N[4431];A[1328];L[6343];H[6670] |  | S -Tyreotropiini |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4324 | s-tsh | mu/l | mu/l | 305661 | 151981 | 75% | name+unit+values | 0 | [0.61, 0.91, 1.13, 1.39, 1.6, 1.852, 2.2, 2.66, 3.5] | AF[0.4,4] AM[0.5,4] MF[0.4,4.5] MM[0.4,4.5] | N[114633];A[13834];L[15016];LL[36];H[12739];HH[22] |  | S -Tyreotropiini |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4325 | s-tsh | mlu/l | mu/l | 113 | 87 | 0% | name+unit+values | 0 | [0.33, 0.69, 1, 1.2, 1.4, 1.6, 2, 2.3, 2.9] | AF[0.4,4] AM[0.4,4] | N[51];A[14] |  | S -Tyreotropiini |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4326 | s-tsh | u/l | u/l | 142 | 86 | 0% | name+unit+values | 0 | [0.46, 0.88, 1.18, 1.48, 1.7, 2, 2.2, 2.58, 3.74] |  | N[57] |  | S -Tyreotropiini |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4327 | s-tsh |  |  | 5350 | 3571 | 1% | name | 100 |  | AF[0.4,4] AM[0.4,4] | N[122];A[842];L[2164];LL[85] | ABOVE <1%, BELOW 57% | S -Tyreotropiini |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4328 | s-tyreotropiini | miu/l | miu/l | 403 | 302 | 38% | name+unit+values | 0 | [0.62, 0.97, 1.18, 1.32, 1.59, 1.82, 2.09, 2.5, 3.51] | AF[0.4,4] | N[346] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4329 | s-tyreotropiini | mu/l | mu/l | 643 | 471 | 61% | name+unit+values | 0.31 | [0.7, 0.97, 1.21, 1.46, 1.7, 2, 2.31, 2.98, 4] | AF[0.4,4] AM[0.4,4] | N[552];A[91] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4330 | troponiini | ng/l | ng/l | 2933 | 1961 | 91% | name+unit+values | 0 | [7, 8, 10, 12, 14, 17, 22, 31, 46] | AF[0,15] AM[0,15] | N[1615];H[1318] |  |  |  |  |  | Troponin [Mass/volume] in Serum or Plasma |
+| 4331 | troponiini |  |  | 273 | 228 | 9% | name | 100 |  | AF[0,15] AM[0,15] | N[266] |  |  |  |  |  | Troponin [Mass/volume] in Serum or Plasma |
+| 4332 | troponiinit | ng/l | ng/l | 7766 | 3544 | 90% | name+unit+values | 0 | [7, 9, 12, 15, 18, 24, 32, 47, 88] | AF[0,14] AM[0,14] | N[33];A[4700] |  |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4333 | troponiinit |  |  | 904 | 667 | 10% | name | 100 |  | AF[0,14] AM[0,14] | N[10] | BELOW 80% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 4334 | ts-tcr-d |  |  | 276 | 223 | 95% | name | 100 |  |  | N[25] |  | Ts-T-solureseptorigeenit |  | Tissue | DNA test | T-cell receptor gene rearrangement [Presence] in Tissue by Molecular genetics method |
+| 4335 | tyreotropiini | mu/l | mu/l | 852 | 751 | 54% | name+unit+values | 0 | [0.47, 0.84, 1.2, 1.4, 1.6, 1.9, 2.2, 2.7, 3.4] | AF[0.27,4.2] AM[0.27,4.2] | N[751];A[101] |  |  |  |  |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4336 | tyreotropiini |  |  | 721 | 277 | 46% | name | 100 |  | AF[0.27,4.2] | N[307];A[15] | BELOW 2% |  |  |  |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4337 | tyreotropiini(tsh) | mu/l | mu/l | 614 | 515 | 91% | name+unit+values | 0 | [0.56, 0.95, 1.2, 1.5, 1.7, 1.9, 2.2, 2.7, 3.6] | AF[0.27,4.2] AM[0.27,4.2] | N[536];A[78] |  |  |  |  |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 4338 | us-tsh | mu/l | mu/l | 417 | 417 | 84% | name+unit+values | 0.72 | [3.6, 4.7, 5.5, 6.3, 7.09, 7.9, 9.5, 12, 17] |  | N[66] |  | uS-Tyreotropiini |  | Umbilical (blood) serum |  | Thyrotropin [Units/volume] in Cord blood |
 

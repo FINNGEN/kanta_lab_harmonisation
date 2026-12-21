@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,249 +142,308 @@ Here is group 64.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3011927 | Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 5,260 |
-| 3008733 | Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 8,210 |
-| 3023671 | Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 12,870 |
-| 3020229 | Cytomegalovirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 15,780 |
-| 43055120 | Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 141,110 |
-| 3030558 | Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 34,700 |
-| 3043849 | Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 6,480 |
-| 648911 | Epstein Barr virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | FALSE |  | 1.000 | 0 |
-| 3022058 | Hepatitis B virus DNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 1.000 | 18,100 |
-| 3032567 | Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 944,520 |
-| 3021125 | Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 1.000 | 723,080 |
-| 3018447 | Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*6.[iU]/L | 1.000 | 2,322,600 |
-| 3033564 | Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 12,340 |
-| 3035069 | Herpes simplex virus 1 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 174,160 |
-| 3007543 | Herpes simplex virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 6,550 |
-| 3019978 | Herpes simplex virus 2 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 174,040 |
-| 3042194 | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 330,480 |
-| 3029511 | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 170,440 |
-| 3020565 | Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 214,260 |
-| 40770421 | Human metapneumovirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.988 | 0 |
-| 649459 | Epstein Barr virus DNA [log units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | FALSE |  | 0.986 | 0 |
-| 649109 | Epstein Barr virus DNA [log units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.982 | 0 |
-| 37020352 | Herpes simplex virus 2 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.982 | 4,590 |
-| 3002781 | Herpes simplex virus 1+2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.981 | 4,340 |
-| 3966625 | Legionella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.981 | 0 |
-| 36660536 | Herpes simplex virus 2 DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.979 | 0 |
-| 3048505 | Hepatitis B virus DNA [log units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.978 | 150,150 |
-| 21493357 | Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.978 | 8,850 |
-| 36031666 | Cytomegalovirus DNA [log units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.977 | 15,560 |
-| 3034868 | Hepatitis C virus RNA [log units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.977 | 931,260 |
-| 43055121 | Cytomegalovirus DNA [log units/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.976 | 59,880 |
-| 36660681 | Herpes simplex virus 1 DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.974 | 0 |
-| 3028369 | Herpes simplex virus 1+2 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 52,990 |
-| 647029 | Human metapneumovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.974 | 0 |
-| 40770422 | Human metapneumovirus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 21493356 | Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.972 | 8,850 |
-| 1001833 | Epstein Barr virus DNA [Units/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.971 | 0 |
-| 3050079 | Epstein Barr virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.969 | 86,920 |
-| 37020813 | Herpes simplex virus DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
-| 3031625 | Herpes virus 6 DNA [#/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.965 | 0 |
-| 21493355 | Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.965 | 8,860 |
-| 1761722 | Cytomegalovirus DNA [Units/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.965 | 10,980 |
-| 3012381 | Cytomegalovirus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.963 | 114,420 |
-| 3000453 | Epstein Barr virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.963 | 365,840 |
-| 37019579 | Human papilloma virus DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
-| 3027346 | Hepatitis B virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.962 | 131,840 |
-| 37020750 | Herpes simplex virus 1 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 4,590 |
-| 3046896 | Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.960 | 1,200 |
-| 37020808 | Human metapneumovirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 1761893 | Epstein Barr virus DNA [Log #/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.959 | 0 |
-| 40765218 | Herpes virus 6A DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 1469833 | Legionella pneumophila DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 3033230 | Cytomegalovirus DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.956 | 237,200 |
-| 40765219 | Herpes virus 6B DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 1091752 | Human metapneumovirus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 37020057 | Human metapneumovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 19,790 |
-| 1001594 | Epstein Barr virus DNA [log units/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.953 | 0 |
-| 1469726 | Herpes virus 7 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 3033240 | Hepatitis B virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.952 | 81,480 |
-| 40764157 | Human papilloma virus 56 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 3046542 | Hepatitis B virus DNA [Log #/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.952 | 17,980 |
-| 3016770 | Hepatitis C virus RNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.951 | 63,740 |
-| 3008075 | Hepatitis C virus RNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.951 | 765,570 |
-| 40764136 | Human papilloma virus 31 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.951 | 0 |
-| 37020902 | Legionella pneumophila DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 1,350 |
-| 3049680 | Hepatitis C virus RNA [Log #/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.949 | 51,110 |
-| 3003955 | Hepatitis B virus DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.949 | 47,380 |
-| 3029536 | Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.949 | 11,770 |
-| 40757337 | Cytomegalovirus DNA [Log #/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.949 | 22,160 |
-| 36303340 | Legionella pneumophila DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
-| 40764154 | Human papilloma virus 6 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
-| 3022489 | Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by Probe with signal amplification | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 69,910 |
-| 3050637 | Epstein Barr virus DNA [Log #/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.948 | 24,690 |
-| 40764139 | Human papilloma virus 39 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 40764155 | Human papilloma virus 11 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 40764133 | Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 332,100 |
-| 40770181 | Legionella micdadei DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 1091652 | Human metapneumovirus RNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
-| 1761538 | Legionella spp [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 3038616 | Cytomegalovirus DNA [Log #/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.944 | 69,890 |
-| 40764135 | Human papilloma virus 26 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 40764156 | Human papilloma virus 42 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 1176113 | Human metapneumovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 3024429 | Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by Probe with amplification | LOINC | TRUE | 10*3.[iU]/L | 0.943 | 91,000 |
-| 1761336 | Cytomegalovirus DNA [log units/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.942 | 0 |
-| 1259474 | Hepatitis B virus RNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.940 | 0 |
-| 1761324 | Herpes virus 6 DNA [Log #/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.940 | 0 |
-| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.940 | 4,132,310 |
-| 3965815 | Herpes virus 6 DNA [Units/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.939 | 0 |
-| 1091275 | Cytomegalovirus DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.939 | 0 |
-| 46236734 | Human metapneumovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.938 | 44,490 |
-| 21493358 | Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.938 | 8,850 |
-| 3037329 | Epstein Barr virus DNA [#/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.938 | 101,270 |
-| 43534011 | Herpes simplex virus DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
-| 3032976 | Hepatitis B virus DNA [Units/volume] (viral load) in Tissue by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.935 | 0 |
-| 37019632 | Legionella pneumophila DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.934 | 7,490 |
-| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 109,410 |
-| 3032151 | Hepatitis B virus DNA [log units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.933 | 0 |
-| 3964883 | Cytomegalovirus DNA [Units/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.932 | 0 |
-| 3030141 | Hepatitis C virus RNA panel (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.932 | 13,080 |
-| 3029564 | Herpes virus 6 DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.930 | 22,460 |
-| 3006559 | Hepatitis B virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 1761344 | Epstein Barr virus DNA [Log #/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.930 | 0 |
-| 3015451 | Hepatitis C virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 20,130 |
-| 1176257 | Herpes simplex virus 1 DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 0 |
-| 3042596 | Human coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 1,730 |
-| 1259858 | Legionella pneumophila DNA [Presence] in Upper respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.928 | 0 |
-| 3026432 | Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by Probe with signal amplification | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 120,570 |
-| 1176450 | Herpes simplex virus 2 DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
-| 3021884 | Cytomegalovirus DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.927 | 97,540 |
-| 3966472 | Herpes simplex virus 2 DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
-| 723472 | SARS-related coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
-| 36305704 | Legionella pneumophila DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
-| 3023434 | Cytomegalovirus DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 3029015 | Hepatitis C virus RNA [log units/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.924 | 2,650 |
-| 3024974 | Cytomegalovirus DNA [#/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.924 | 380,060 |
-| 3050934 | HIV 1+Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
-| 3031301 | Hepatitis C virus RNA [Units/volume] (viral load) in Tissue by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.922 | 0 |
-| 3047596 | Herpes virus 6 DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.919 | 56,160 |
-| 3032770 | Hepatitis B virus DNA [log units/volume] (viral load) in Tissue by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.919 | 0 |
-| 3033027 | Herpes virus 6 DNA [#/volume] (viral load) in Bone marrow by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.919 | 0 |
-| 3036097 | Cytomegalovirus DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 3,860 |
-| 3032691 | Herpes virus 6 DNA [#/volume] (viral load) in Tissue by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.917 | 0 |
-| 3022900 | Hepatitis B virus polymerase DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
-| 3029562 | Herpes virus 8 DNA [#/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.916 | 0 |
-| 3966532 | Herpes virus 6 DNA [Units/volume] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.916 | 0 |
-| 3033110 | Human papilloma virus high and Low risk DNA panel - Cervix | LOINC | TRUE |  | 0.914 | 2,410 |
-| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.913 | 0 |
-| 3021488 | Cytomegalovirus DNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.912 | 49,050 |
-| 3000409 | Cytomegalovirus DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.911 | 3,940 |
-| 3030394 | Hepatitis B virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.911 | 1,440 |
-| 40764143 | Human papilloma virus 52 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.909 | 0 |
-| 42868547 | Human papilloma virus 16 and 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 5,960 |
-| 1260069 | Herpes virus 6A DNA [#/volume] (viral load) in Serum or Plasma by NAA with non-probe detection | LOINC | TRUE | 10*3/L | 0.908 | 0 |
-| 40764144 | Human papilloma virus 53 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
-| 1761862 | Herpes virus 6 DNA [Log #/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.906 | 0 |
-| 3965191 | Cytomegalovirus DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 3966445 | Human papilloma virus cytology and high-risk genotypes panel - Cervix | LOINC | TRUE |  | 0.901 | 0 |
-| 3006735 | Hepatitis A virus RNA [Presence] in Serum by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 3043907 | Cytomegalovirus DNA [#/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.900 | 5,380 |
-| 36303912 | Cytomegalovirus DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 3031287 | JC virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.896 | 0 |
-| 3007514 | Hepatitis B virus DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
-| 3039401 | Hepatitis C virus RNA [Presence] in Body fluid by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
-| 3032233 | Herpes virus 6 DNA [#/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.894 | 4,550 |
-| 648359 | Cytomegalovirus DNA [Log #/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection | LOINC | FALSE |  | 0.894 | 0 |
-| 647508 | Cytomegalovirus DNA [log units/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection | LOINC | FALSE |  | 0.894 | 0 |
-| 3965246 | Cytomegalovirus DNA [Units/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 0 |
-| 3031469 | Cytomegalovirus DNA [Presence] in Amniotic fluid by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
-| 1175245 | Hepatitis E virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 3043396 | SARS coronavirus Urbani RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 36204254 | Human papilloma virus DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 3032390 | JC virus DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.890 | 0 |
-| 1092389 | Cytomegalovirus DNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.888 | 0 |
-| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.886 | 16,821,960 |
-| 3044784 | Hepatitis B Virus YMDD [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.885 | 1,010 |
-| 36304988 | Human coronavirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.885 | 0 |
-| 42528658 | Hepatitis C virus genotype 3 [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.884 | 0 |
-| 706173 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
-| 43055439 | Cytomegalovirus glycoprotein genotype in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
-| 3037947 | Hepatitis B virus S+pol gene [Identifier] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.881 | 0 |
-| 706175 | SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.880 | 10,470 |
-| 3032962 | Cytomegalovirus DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.879 | 13,260 |
-| 3050099 | BK virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.870 | 42,540 |
-| 3031613 | Papova virus SV 40 DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.870 | 0 |
-| 3034629 | BK virus DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*6/L | 0.870 | 23,960 |
-| 36204250 | Human papilloma virus 16 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.868 | 0 |
-| 3032179 | Herpes virus 6 DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.868 | 0 |
-| 3049223 | Adenovirus DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.868 | 1,840 |
-| 3030415 | Papova virus SV 40 DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.866 | 0 |
-| 36031212 | Human papilloma virus 31 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.865 | 0 |
-| 3028958 | Herpes virus 8 DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.865 | 0 |
-| 46236100 | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.864 | 1,887,370 |
-| 1761690 | JC virus DNA [Log #/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.858 | 0 |
-| 3032682 | Adenovirus DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.855 | 30,470 |
-| 3030407 | Herpes virus 8 DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.855 | 0 |
-| 3965572 | JC virus DNA [Units/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3.[iU]/L | 0.854 | 0 |
-| 3028937 | Parvovirus B19 DNA [#/volume] (viral load) in Urine by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.853 | 0 |
-| 3033278 | JC virus DNA [#/volume] (viral load) in Blood by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.844 | 0 |
-| 3029227 | Varicella zoster virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.842 | 17,420 |
-| 3032185 | JC virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection | LOINC | TRUE | 10*3/L | 0.841 | 0 |
-| 3037636 | JC virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.834 | 4,570 |
-| 1176173 | BK virus + JC virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.833 | 0 |
-| 36031337 | Human papilloma virus high-risk genotypes panel - Cervix by NAA with probe detection | LOINC | TRUE |  | 0.820 | 0 |
-| 3034914 | Vaccinia virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.805 | 0 |
-| 3050332 | BK virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.801 | 31,780 |
-| 1761732 | Parapoxvirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.801 | 0 |
-| 1761346 | Orf virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.799 | 0 |
-| 3035401 | Herpes virus 6 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.798 | 9,070 |
-| 3034305 | Orthopoxvirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.796 | 5,790 |
-| 3041623 | Adenovirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.796 | 722,170 |
-| 42528602 | Human papilloma virus 16 and 18+45 E6+E7 mRNA panel - Cervix by NAA with probe detection | LOINC | TRUE |  | 0.762 | 0 |
-| 1259531 | Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.728 | 0 |
-| 36032027 | Human papilloma virus 56+59+66 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.727 | 0 |
-| 646357 | Human papilloma virus 16 panel - Plasma cell-free DNA | LOINC | FALSE |  | 0.727 | 0 |
-| 42870371 | Human papilloma virus 16 and 18 and 31+33+35+39+45+51+52+56+58+59+66+68 DNA - Cervix | LOINC | TRUE |  | 0.725 | 59,200 |
-| 42870370 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.723 | 412,320 |
-| 745758 | Infectious agent detection by nucleic acid (DNA or RNA); Human Papillomavirus (HPV), separately reported high-risk types (eg, 16, 18, 31, 45, 51, 52) and high-risk pooled result(s) | CPT4 | TRUE |  | 0.721 | 0 |
+| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 246,772,240 |
+| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,355,120 |
+| 3001467 | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 17,390 |
+| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 16,160 |
+| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 11,270 |
+| 42870305 | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 0 |
+| 42870306 | Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 0 |
+| 3035062 | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 2,690 |
+| 3036185 | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 44,200 |
+| 1091762 | Alpha 1 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
+| 1092292 | Alpha 2 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
+| 3048689 | Calprotectin [Mass/mass] in Stool | LOINC | TRUE | /10*6 | 1.000 | 327,940 |
+| 3016087 | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 1,334,960 |
+| 3021367 | Citalopram [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 1.000 | 83,690 |
+| 43533860 | Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 24,840 |
+| 3009466 | Valproate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 22,610 |
+| 3022915 | Valproate Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.970 | 0 |
+| 42529010 | Calprotectin [Mass/volume] in Stool | LOINC | TRUE | mg/L | 0.949 | 11,860 |
+| 3045684 | Alkaline phosphatase.other fractions [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.938 | 2,740 |
+| 3016201 | Valproate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.938 | 2,305,500 |
+| 3011163 | Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.938 | 75,064,970 |
+| 3030552 | Citalopram [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.935 | 0 |
+| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.933 | 233,686,740 |
+| 42868674 | Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma | LOINC | TRUE | /10*3 | 0.930 | 0 |
+| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.925 | 13,290 |
+| 3021600 | Valproate Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.923 | 38,110 |
+| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.922 | 2,246,980 |
+| 3008200 | HTLV I+II Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.919 | 8,310 |
+| 3005229 | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.919 | 2,244,770 |
+| 3018910 | Alkaline phosphatase.bone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.912 | 55,160 |
+| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.909 | 0 |
+| 3049783 | Cholesterol in HDL/Cholesterol in HDL+VLDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 0 |
+| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.907 | 64,100 |
+| 40763350 | Citalopram [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.902 | 0 |
+| 3045001 | Cholesterol in LDL/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.900 | 71,410 |
+| 3043909 | HTLV I+II IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.899 | 0 |
+| 3012178 | Ethanol [Mass/volume] in Exhaled gas | LOINC | TRUE | mg/L | 0.899 | 25,840 |
+| 40757478 | Albumin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.898 | 613,550 |
+| 3028622 | Alkaline phosphatase.lung [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.897 | 0 |
+| 1091801 | Beta-Amyloid 1-42 and 1-40 panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.896 | 0 |
+| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.896 | 535,060 |
+| 3965752 | Albumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.893 | 0 |
+| 42870307 | Alkaline phosphatase.placental 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.890 | 0 |
+| 3024244 | HTLV I Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.889 | 0 |
+| 3002000 | Albumin [Mass/volume] in Specimen | LOINC | TRUE | g/L | 0.889 | 20,960 |
+| 645900 | Alkaline phosphatase.bone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.888 | 0 |
+| 646542 | Albumin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.888 | 0 |
+| 3025643 | Ethanol [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.887 | 464,420 |
+| 3007079 | HTLV I+II p26 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.887 | 0 |
+| 3046756 | HTLV I+II p21 env Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.886 | 0 |
+| 3003279 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma by Heat stability | LOINC | TRUE | U/L | 0.885 | 0 |
+| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.884 | 0 |
+| 3022620 | Valproate [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.883 | 0 |
+| 3002214 | Alkaline phosphatase.renal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.883 | 0 |
+| 1260115 | Albumin [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | g/L | 0.882 | 0 |
+| 3039730 | Alkaline phosphatase.intestinal 3/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.882 | 0 |
+| 3009827 | Alpha-2-Macroglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.882 | 117,980 |
+| 3023456 | Valproate Free/Valproate.total in Serum or Plasma | LOINC | TRUE | % | 0.880 | 6,870 |
+| 3039488 | Alkaline phosphatase.intestinal 2/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.880 | 0 |
+| 3013104 | Cholesterol.total/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.880 | 9,710 |
+| 3008253 | HTLV I+II p24 Ab [Presence] in Serum or Plasma by Immunoblot | LOINC | TRUE |  | 0.878 | 1,680 |
+| 3005982 | HTLV I+II p28 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.877 | 0 |
+| 36305571 | Albumin goal [Mass/volume] Serum or Plasma | LOINC | TRUE |  | 0.877 | 0 |
+| 3003860 | Alkaline phosphatase.regan [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U | 0.876 | 0 |
+| 3026649 | HTLV I+II gp46 Ab [Presence] in Serum or Plasma by Immunoblot | LOINC | TRUE |  | 0.876 | 0 |
+| 3027538 | HTLV I+II p36 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.875 | 0 |
+| 3005166 | Alpha 1 globulin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.875 | 55,930 |
+| 3036255 | Didesmethylcitalopram [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.875 | 0 |
+| 3026285 | Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.873 | 522,450 |
+| 3049125 | Alpha-1-Microglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.873 | 0 |
+| 3000235 | Alkaline phosphatase.placental [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.872 | 11,240 |
+| 3038812 | Alkaline phosphatase.liver 1 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
+| 3010541 | Alpha 2 globulin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.871 | 55,520 |
+| 3023884 | Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.871 | 5,105,590 |
+| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.871 | 0 |
+| 3016296 | HTLV I+II p19 Ab [Presence] in Serum or Plasma by Immunoblot | LOINC | TRUE |  | 0.871 | 3,020 |
+| 40762946 | Citalopram [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.871 | 0 |
+| 3028286 | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.869 | 1,860,420 |
+| 3043798 | Albumin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 15,160 |
+| 3042572 | Alkaline phosphatase.liver 2 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.867 | 0 |
+| 3026942 | Alkaline phosphatase.liver 2/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.865 | 2,620 |
+| 3021434 | Alkaline phosphatase.liver 1/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.864 | 2,710 |
+| 3028993 | Alkaline phosphatase.macro/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.862 | 0 |
+| 3044052 | Escitalopram [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.861 | 0 |
+| 3025313 | Albumin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.861 | 529,700 |
+| 3008877 | Alpha-1-acid glycoprotein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.859 | 0 |
+| 40763956 | Albumin [Mass/volume] in Serum or Plasma from Fetus | LOINC | TRUE | g/L | 0.859 | 5,520 |
+| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.858 | 71,900 |
+| 37169939 | Calprotectin mass content in faeces | SNOMED | TRUE |  | 0.858 | 0 |
+| 3027939 | Cholesterol in HDL/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 142,360 |
+| 43533702 | Valproate [Mass/volume] in Serum or Plasma --peak | LOINC | TRUE | mg/L | 0.853 | 0 |
+| 3012516 | Albumin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.851 | 18,841,060 |
+| 3013676 | Sertraline [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.850 | 0 |
+| 3012326 | Beta galactosidase IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
+| 3026848 | Alpha subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.848 | 10,230 |
+| 1091804 | Beta globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.847 | 0 |
+| 3020043 | Norcitalopram [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.846 | 0 |
+| 40758736 | Triglyceride/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.844 | 13,170 |
+| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.844 | 4,188,400 |
+| 40762947 | Citalopram [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.842 | 0 |
+| 3002109 | Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.839 | 11,690,630 |
+| 40760885 | Valproate.free and Valproate panel - Serum or Plasma | LOINC | TRUE |  | 0.837 | 0 |
+| 3020155 | Valproate Free [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | mg/L | 0.835 | 92,940 |
+| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.833 | 29,280 |
+| 3010043 | Alpha 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.833 | 146,640 |
+| 3965135 | Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) | LOINC | TRUE |  | 0.833 | 0 |
+| 44786752 | Didesmethylcitalopram [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.832 | 0 |
+| 3019460 | Gelatin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.830 | 2,260 |
+| 40759599 | Ethanol [Mass/volume] in Blood by Gas chromatography | LOINC | TRUE | mg/L | 0.828 | 11,300 |
+| 1616462 | Apolipoprotein E and beta amyloid Alzheimer's risk panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.827 | 0 |
+| 3026229 | Ethanol [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.825 | 3,190 |
+| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.825 | 0 |
+| 37172550 | Valproate mass concentration in serum | SNOMED | TRUE |  | 0.824 | 0 |
+| 3029759 | Cold agglutinin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.823 | 15,800 |
+| 3033893 | Apple IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.823 | 68,200 |
+| 3008227 | Lactalbumin alpha IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.822 | 29,340 |
+| 3014599 | Egg white IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.821 | 414,710 |
+| 3965143 | Calprotectin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.819 | 0 |
+| 3004541 | Aldosterone [Moles/volume] in Urine | LOINC | TRUE | pmol/L | 0.819 | 0 |
+| 3028471 | Vanilla IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.819 | 6,330 |
+| 3018352 | Whole Egg IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.818 | 112,440 |
+| 3018279 | Valproate.protein bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.817 | 63,240 |
+| 3025393 | Cold agglutinin [Presence] in Serum or Plasma by Agglutination | LOINC | TRUE |  | 0.817 | 1,340 |
+| 37173294 | nGal-alpha-1,3-Gal (alpha-Gal) thyroglobulin, bovine specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.817 | 0 |
+| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.817 | 295,160 |
+| 3019923 | Valproate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.816 | 0 |
+| 44816761 | IgA.kappa/IgA.lambda [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.815 | 2,270 |
+| 3001788 | Aldosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.815 | 3,460 |
+| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.814 | 0 |
+| 3021492 | IgG/Albumin [Mass Ratio] in Serum | LOINC | TRUE | 1 | 0.813 | 7,700 |
+| 4057873 | Ethanol measurement, breath | SNOMED | TRUE |  | 0.813 | 958,530 |
+| 3010641 | Ethanol [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.813 | 7,633,380 |
+| 3011531 | Valproate [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.811 | 3,750 |
+| 3030889 | Ethanol [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | mg/L | 0.810 | 1,270 |
+| 3019985 | Aldosterone [Moles/volume] in 24 hour Urine | LOINC | TRUE | pmol/L | 0.809 | 0 |
+| 3004280 | Aldosterone [Moles/volume] in Serum or Plasma --supine | LOINC | TRUE | pmol/L | 0.809 | 0 |
+| 3003171 | Aldosterone [Moles/volume] in Serum or Plasma --upright | LOINC | TRUE | pmol/L | 0.807 | 0 |
+| 3036275 | Valproate.bound/Valproate.total in Serum or Plasma | LOINC | TRUE | % | 0.804 | 0 |
+| 37172779 | Ethanol mass concentration in blood | SNOMED | TRUE |  | 0.802 | 0 |
+| 3017626 | IgA.secretory [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.800 | 0 |
+| 40758600 | Aldosterone [Moles/volume] in Serum or Plasma --1 hour post dose corticotropin | LOINC | TRUE | pmol/L | 0.799 | 0 |
+| 3008960 | Albumin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.798 | 25,290 |
+| 3024291 | Alpha 1 globulin [Presence] in Urine | LOINC | TRUE |  | 0.796 | 24,700 |
+| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.794 | 0 |
+| 3016106 | Ethanol [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.792 | 26,390 |
+| 42869135 | Cold agglutinin [Presence] in Serum by 28 degree C incubation | LOINC | TRUE |  | 0.790 | 0 |
+| 3028997 | Aldosterone [Moles/volume] in Serum or Plasma --1 hour post 250 ug corticotropin IM | LOINC | TRUE | pmol/L | 0.789 | 0 |
+| 3033031 | Aldosterone [Moles/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | pmol/L | 0.788 | 0 |
+| 3032983 | Aldosterone [Moles/volume] in Serum or Plasma --30 minutes post 250 ug corticotropin IM | LOINC | TRUE | pmol/L | 0.788 | 0 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.787 | 0 |
+| 42869133 | Cold agglutinin [Presence] in Serum by 18 degree C incubation | LOINC | TRUE |  | 0.786 | 0 |
+| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.785 | 0 |
+| 3029851 | Aldosterone [Moles/volume] in Serum or Plasma --pre 250 ug corticotropin IM | LOINC | TRUE | pmol/L | 0.785 | 0 |
+| 3029396 | Erythrocyte agglutination [Presence] in Blood | LOINC | TRUE |  | 0.785 | 477,140 |
+| 42869134 | Cold agglutinin [Presence] in Serum by 22 degree C incubation | LOINC | TRUE |  | 0.784 | 0 |
+| 37173623 | Albumin mass concentration in urine | SNOMED | TRUE |  | 0.784 | 0 |
+| 3052990 | Drugs of abuse panel - Meconium | LOINC | TRUE |  | 0.783 | 0 |
+| 3034356 | Lactoferrin [Mass/volume] in Stool | LOINC | TRUE | kg/L | 0.780 | 29,140 |
+| 44816756 | IgA.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.780 | 2,270 |
+| 21494480 | Alcohol intake panel | LOINC | TRUE |  | 0.779 | 0 |
+| 46234772 | IgA [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.778 | 0 |
+| 3013742 | Prealbumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.778 | 2,829,810 |
+| 645410 | Ethanol [Measurement] in Blood | LOINC | FALSE |  | 0.777 | 0 |
+| 3013915 | Aldosterone [Mass/volume] in Blood | LOINC | TRUE | ng/L | 0.775 | 2,300 |
+| 1175815 | Drugs of abuse panel - Tissue | LOINC | TRUE |  | 0.774 | 0 |
+| 3015759 | IgM [Presence] in Serum | LOINC | TRUE |  | 0.773 | 0 |
+| 44816757 | IgA.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.771 | 2,270 |
+| 3000690 | Aldosterone [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 0.770 | 0 |
+| 1617650 | Phosphorylated tau 181/Amyloid beta 42 peptide [Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.769 | 0 |
+| 3011337 | Aldosterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.763 | 319,330 |
+| 3008143 | IgG [Presence] in Serum | LOINC | TRUE |  | 0.763 | 1,210 |
+| 745477 | -amyloid (Abeta42) and phospho tau (181P) (pTau181), electrochemiluminescent immunoassay (ECLIA), cerebral spinal fluid, ratio reported as positive or negative for amyloid pathology | CPT4 | TRUE |  | 0.762 | 0 |
+| 3045741 | Immune complex IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.762 | 0 |
+| 1001530 | Calprotectin [Mass/volume] in Synovial fluid | LOINC | TRUE | mg/L | 0.759 | 0 |
+| 3020509 | Albumin/Globulin [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.758 | 91,473,850 |
+| 646220 | Cold agglutinin [Measurement] in Serum | LOINC | FALSE |  | 0.757 | 0 |
+| 36659857 | Dementia autoimmune Ab panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.756 | 0 |
+| 3051607 | IgM Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.755 | 0 |
+| 745491 | -amyloid (Abeta42) and total tau (tTau), electrochemiluminescent immunoassay (ECLIA), cerebral spinal fluid, ratio reported as positive or negative for amyloid pathology | CPT4 | TRUE |  | 0.753 | 0 |
+| 3005294 | Aldosterone [Mass/volume] in Serum or Plasma --supine | LOINC | TRUE | ng/L | 0.753 | 2,930 |
+| 3042044 | Coproporphyrin [Mass/mass] in Stool | LOINC | TRUE |  | 0.751 | 0 |
+| 3000831 | Aldosterone [Mass/volume] in Serum or Plasma --upright | LOINC | TRUE | ng/L | 0.750 | 5,470 |
+| 40759632 | Porphyrins [Mass/mass] in Stool | LOINC | TRUE | /10*6 | 0.750 | 0 |
+| 40484574 | Quantitative measurement of calprotectin in stool specimen | SNOMED | TRUE |  | 0.749 | 15,820 |
+| 3051707 | Protein [Mass/volume] in Stool | LOINC | TRUE | g/L | 0.747 | 0 |
+| 3042151 | Tau protein/Amyloid beta 42 peptide [Ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.733 | 1,850 |
+| 1260014 | Dementia evaluation panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.732 | 0 |
+| 3031986 | Acetaldehyde and Paraldehyde panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.728 | 0 |
+| 1617702 | Prion disease biomarker panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.727 | 0 |
+| 3004268 | Protein electrophoresis panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.725 | 1,280 |
+| 21494646 | Bile alcohols panel - Urine | LOINC | TRUE |  | 0.711 | 0 |
+| 3016879 | Cocaine [Presence] in Urine | LOINC | TRUE |  | 0.710 | 14,571,980 |
+| 44806202 | Alcohol and glycol screening test | SNOMED | TRUE |  | 0.699 | 0 |
+| 3032166 | Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.698 | 0 |
+| 4197836 | Serum ethanol measurement | SNOMED | TRUE |  | 0.690 | 0 |
+| 3040639 | Cocaine [Presence] in Specimen | LOINC | TRUE |  | 0.685 | 35,110 |
+| 3037023 | Hydrocarbon and Oxygenated Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.682 | 0 |
+| 36032166 | Retinol and Alpha tocopherol panel - Serum or Plasma | LOINC | TRUE |  | 0.674 | 0 |
+| 3025571 | Allyl alcohol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.673 | 0 |
+| 3026400 | Ethanol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.667 | 50,870 |
+| 3028300 | Cannabinoids [Presence] in Urine | LOINC | TRUE |  | 0.666 | 647,870 |
+| 3036180 | Methadone [Presence] in Urine | LOINC | TRUE |  | 0.665 | 9,729,720 |
+| 3964626 | Phosphatidylethanol panel - Blood | LOINC | TRUE |  | 0.665 | 0 |
+| 645949 | Ethanol [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.664 | 0 |
+| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.663 | 0 |
+| 3035722 | Cocaine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.663 | 617,240 |
+| 3011416 | Codeine [Presence] in Urine | LOINC | TRUE |  | 0.663 | 189,180 |
+| 4252196 | Plasma ethanol level | SNOMED | TRUE |  | 0.661 | 0 |
+| 3018060 | Cocaine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.660 | 5,203,540 |
+| 1002013 | Ceramide panel - Plasma | LOINC | TRUE |  | 0.657 | 0 |
+| 3040671 | Codeine [Presence] in Specimen | LOINC | TRUE |  | 0.656 | 18,760 |
+| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 0.655 | 1,972,810 |
+| 36031458 | Eutylone [Presence] in Urine | LOINC | TRUE |  | 0.654 | 0 |
+| 4062656 | Alcohol consumption screening | SNOMED | TRUE |  | 0.630 | 4,185,180 |
+| 4269350 | Alcohol measurement | SNOMED | TRUE |  | 0.598 | 2,970,260 |
+| 2618148 | Alcohol and/or drug screening | HCPCS | TRUE |  | 0.595 | 1,650,830 |
+| 40763830 | Ethanol [Presence] in Specimen by Screen method | LOINC | TRUE |  | 0.594 | 3,670 |
+| 21493011 | Fluid intake panel | LOINC | TRUE |  | 0.589 | 0 |
+| 3005668 | Ethanol [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.588 | 1,020 |
+| 3000051 | Isopropanol [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.583 | 3,360 |
+| 3031290 | Ethanol+Methanol+Isopropyl alcohol+Acetone [Presence] in Serum, Plasma or Blood | LOINC | TRUE |  | 0.574 | 0 |
+| 3044286 | Opiates [Presence] in Specimen | LOINC | TRUE |  | 0.515 | 59,780 |
+| 3022890 | Cocaine [Presence] in Blood | LOINC | TRUE |  | 0.515 | 21,010 |
+| 3052961 | Cannabinoids [Presence] in Specimen by Confirmatory method | LOINC | TRUE |  | 0.511 | 25,500 |
+| 37174817 | Finding of presence of substance | SNOMED | TRUE |  | 0.507 | 0 |
+| 40763827 | Carboxy tetrahydrocannabinol [Presence] in Specimen | LOINC | TRUE |  | 0.506 | 16,330 |
+| 3010687 | Cocaine [Presence] in Unknown substance | LOINC | TRUE |  | 0.505 | 0 |
+| 40763841 | Flunitrazepam [Presence] in Specimen | LOINC | TRUE |  | 0.504 | 1,070 |
+| 3004527 | Acetone [Presence] in Specimen | LOINC | TRUE |  | 0.501 | 1,870 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2958 | -cmvnh |  |  | 2595 | 1638 | 84% | name | 100 |  |  | N[211];A[64] | POS 3%, NEG 14%, BELOW 59% | -Cytomegalovirus, nukleiinihappo (kvant) |  |  |  | Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection |
-| 2959 | -cmvnho |  |  | 1724 | 1417 | 100% | name | 99.59 |  |  | N[18];A[41] | POS 10%, NEG 58%, BELOW 2% | -Cytomegalovirus, nukleiinihappo (kval) |  |  |  | Cytomegalovirus DNA [Presence] in Specimen by NAA with probe detection |
-| 2960 | -ebvnh |  |  | 1078 | 798 | 88% | name | 100 |  |  | N[68];A[34] | POS 6%, NEG 8%, BELOW 57% | -Epstein-Barrin virus, nukleiinihappo (kvant) |  |  |  | Epstein Barr virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection |
-| 2961 | -hhpvnho |  |  | 16728 | 8817 | 100% | name | 100 |  |  | N[3688];A[4225] | POS 33%, NEG 59% | -Papilloomavirus, nukleiinihappo, suuren riskin (kval) |  |  |  | Human papilloma virus high risk DNA [Presence] in Specimen by NAA with probe detection |
-| 2962 | -hmpvnho |  |  | 15805 | 10305 | 100% | name | 100 |  |  | N[970];A[95] | POS 1%, NEG 89% | -Humaani metapneumovirus, nukleiinihappo (kval) |  |  |  | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2963 | -hpvnho |  |  | 25295 | 16952 | 100% | name | 100 |  |  | N[948];A[1367] | POS 10%, NEG 47% | -Papilloomavirus, nukleiinihappo (kval) |  |  |  | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection |
-| 2964 | -hsv1nho |  |  | 817 | 697 | 100% | name | 100 |  |  | N[13];A[16] | POS 18%, NEG 79% |  |  |  |  | Herpes simplex virus 1 DNA [Presence] in Specimen by NAA with probe detection |
-| 2965 | -hsv2nho |  |  | 816 | 697 | 100% | name | 100 |  |  | N[12];A[11] | POS 9%, NEG 87% |  |  |  |  | Herpes simplex virus 2 DNA [Presence] in Specimen by NAA with probe detection |
-| 2966 | -hsvnho |  |  | 7973 | 6600 | 100% | name | 100 |  |  | N[1289];A[921] | POS 20%, NEG 49% | -Herpes simplex -virus, nukleiinihappo (kval) |  |  |  | Herpes simplex virus DNA [Presence] in Specimen by NAA with probe detection |
-| 2967 | -koronho |  |  | 9912 | 6346 | 100% | name | 100 |  |  | N[942];A[58] | POS 2%, NEG 82% | -Humaani koronavirus (muu kuin SARS-koronavirus-2), nukleiinihappo (kval) |  |  |  | Coronavirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2968 | -lepnnho |  |  | 10305 | 7270 | 100% | name | 100 |  |  | N[155] | POS <1%, NEG 86% | -Legionella pneumophila, nukleiinihappo (kval) |  |  |  | Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection |
-| 2969 | -papilloomavirus(hpv),nukleiinihappo(kval),suu |  |  | 551 | 392 | 100% | name | 100 |  |  | A[193] |  |  |  |  |  | Human papilloma virus DNA [Presence] in Mouth by NAA with probe detection |
-| 2970 | -povnh |  |  | 1656 | 360 | 94% | name | 100 |  |  | A[73] | POS 7%, NEG 16% |  |  |  |  | Polyomavirus DNA [#/volume] (viral load) in Specimen by NAA with probe detection |
-| 2971 | b-hhv6nh |  |  | 1034 | 379 | 69% | name | 100 |  |  | N[263] | BELOW 94% | B -Human herpesvirus-6 (HHV-6), nukleiinihappo (kvant) |  | Blood |  | Human herpesvirus 6 DNA [#/volume] (viral load) in Blood by NAA with probe detection |
-| 2972 | cytomegalovirus,nukleiinihappo |  |  | 534 | 121 | 95% | name | 100 |  |  | N[7];A[34] | NEG 1% |  |  |  |  | Cytomegalovirus DNA in Specimen by NAA with probe detection |
-| 2973 | cytomegalovirus,nukleiinihappo(kvant),plasmasta |  |  | 720 | 174 | 85% | name | 100 |  |  |  |  |  |  |  |  | Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2974 | hhpvnho |  |  | 3412 | 1786 | 100% | name | 100 |  |  | A[967] | POS 23%, NEG 49% |  | -Papilloomavirus, nukleiinihappo, suuren riskin (kval) |  |  | Human papilloma virus high risk DNA [Presence] in Specimen by NAA with probe detection |
-| 2975 | hmpvnho |  |  | 3742 | 2020 | 100% | name | 100 |  |  | A[50] | POS 1%, NEG 98% |  | -Humaani metapneumovirus, nukleiinihappo (kval) |  |  | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2976 | li-cmvnho |  |  | 886 | 771 | 100% | name | 100 |  |  |  | NEG 98% | Li-Cytomegalovirus, nukleiinihappo (kval) |  | Cerebrospinal fluid |  | Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 2977 | li-hhv6nh |  |  | 696 | 640 | 100% | name | 100 |  |  | N[224] | NEG 99% | Li -Human herpesvirus-6 (HHV-6), nukleiinihappo (kvant) |  | Cerebrospinal fluid |  | Human herpesvirus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 2978 | li-hhv6nho |  |  | 1139 | 983 | 100% | name | 100 |  |  |  | NEG 98% | Li-Human herpesvirus-6, nukleiinihappo (kval) |  | Cerebrospinal fluid |  | Human herpesvirus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 2979 | li-hsv1nho |  |  | 1066 | 892 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 98% | Li-Herpes simplex -virus 1, nukleiinihappo (kval) |  | Cerebrospinal fluid |  | Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 2980 | li-hsv2nho |  |  | 1034 | 905 | 100% | name | 100 |  |  |  | POS <1%, NEG 98% | Li-Herpes simplex -virus 2, nukleiinihappo (kval) |  | Cerebrospinal fluid |  | Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 2981 | li-hsvnho |  |  | 3115 | 2775 | 100% | name | 100 |  |  | N[576];A[22] | POS 2%, NEG 94% | Li-Herpes simplex -virus, nukleiinihappo (kval) |  | Cerebrospinal fluid |  | Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 2982 | p-cmvnh | iu/ml | iu/ml | 10470 | 1760 | 16% | name+unit+values | 0.55 | [42, 56, 76, 110, 160, 245, 440, 918, 3100] | AF[,20] AM[,20] | N[195];A[5892];H[39] |  | P -Cytomegalovirus, nukleiinihappo (kvant) |  | Plasma |  | Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2983 | p-cmvnh | u/ml | u/ml | 1466 | 268 | 2% | name+unit+values | 0 | [100, 150, 200, 250, 400, 600, 900, 1700, 4700] |  |  |  | P -Cytomegalovirus, nukleiinihappo (kvant) |  | Plasma |  | Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2984 | p-cmvnh |  |  | 52104 | 10294 | 81% | name | 99.91 |  | AF[,20] AM[,20] | N[9578];A[338] | POS 1%, NEG 8%, BELOW 83% | P -Cytomegalovirus, nukleiinihappo (kvant) |  | Plasma |  | Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2985 | p-ebvnh | iu/ml | iu/ml | 1536 | 454 | 6% | name+unit+values | 0 | [43, 59, 81, 120, 200, 330, 640, 1409, 5827] |  | N[21];A[1037] |  | P -Epstein-Barrin virus, nukleiinihappo (kvant) |  | Plasma |  | Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2986 | p-ebvnh | u/ml | u/ml | 738 | 265 | 3% | name+unit+values | 8.81 | [50, 50, 100, 200, 300, 600, 1700, 5300, 35000] |  |  |  | P -Epstein-Barrin virus, nukleiinihappo (kvant) |  | Plasma |  | Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2987 | p-ebvnh |  |  | 24349 | 7985 | 90% | name | 100 |  |  | N[5880];A[26] | NEG <1%, BELOW 94% | P -Epstein-Barrin virus, nukleiinihappo (kvant) |  | Plasma |  | Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2988 | p-hcvnh |  |  | 1245 | 967 | 85% | name | 98.15 |  | AF[,12] AM[,12] | N[319];A[18] | NEG <1%, BELOW 89% | P -Hepatiitti C -virus, nukleiinihappo (kvant) |  | Plasma |  | Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2989 | p-hcvnho |  |  | 1024 | 732 | 100% | name | 100 |  |  | A[35] | POS 13%, NEG 85% | P -Hepatiitti C-virus, nukleiinihappo (kval) |  | Plasma |  | Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection |
-| 2990 | papillomavirus,nukleiinihappo(kval) |  |  | 757 | 434 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection |
-| 2991 | papilloomavirus(hpv),nukleiinihappo(kval) |  |  | 897 | 460 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection |
-| 2992 | polyoomavirus,nukleiinihappo |  |  | 600 | 176 | 100% | name | 100 |  |  |  |  |  |  |  |  | Polyomavirus DNA in Specimen by NAA with probe detection |
-| 2993 | povnh |  |  | 1238 | 240 | 100% | name | 100 |  |  | A[224] | POS 12%, NEG 32% |  | Polyoomavirus, nukleiinihappo (kvant) |  |  | Polyomavirus DNA [#/volume] (viral load) in Specimen by NAA with probe detection |
-| 2994 | pt-papahpv |  |  | 8850 | 4517 | 100% | name | 100 |  |  | N[2293];AA[3160] |  | Pt-Gynekologinen irtosolututkimus ja papilloomavirus, nukleiinihappo, suuren riskin (kval) |  | Patient |  | Cytology and Human papilloma virus high risk DNA panel - Cervix |
-| 2995 | s-hbvnh |  |  | 2044 | 1246 | 93% | name | 100 |  |  | N[520];A[94] | NEG <1%, BELOW 77% | S -Hepatiitti B -virus, nukleiinihappo (kvant) |  | Serum |  | Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2996 | s-hbvnho |  |  | 1384 | 1102 | 100% | name | 100 |  |  | N[121];A[12] | POS 2%, NEG 95%, BELOW 2% | S -Hepatiitti B -virus, nukleiinihappo (kval) |  | Serum |  | Hepatitis B virus DNA [Presence] in Serum or Plasma by NAA with probe detection |
-| 2997 | s-hcvnh |  |  | 2853 | 1827 | 93% | name | 98.88 |  |  | N[187];A[62] | POS 7%, NEG 38%, BELOW 30% | S -Hepatiitti C -virus, nukleiinihappo (kvant) |  | Serum |  | Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection |
-| 2998 | s-hcvnho |  |  | 5371 | 3556 | 100% | name | 100 |  |  | N[1416];A[617] | POS 15%, NEG 71% | S -Hepatiitti C -virus, nukleiinihappo (kval) |  | Serum |  | Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection |
-| 2999 | u-povnh |  |  | 1014 | 227 | 100% | name | 100 |  |  | N[336] |  | U -Polyoomavirus, nukleiinihappo (kvant) |  | Urine |  | Polyomavirus DNA [#/volume] (viral load) in Urine by NAA with probe detection |
+| 2942 | -agglut |  |  | 1534 | 1124 | 100% | name | 100 |  |  | N[693] |  |  |  |  |  | Agglutinin [Presence] in Serum |
+| 2943 | -alk-pak |  |  | 101 | 76 | 100% | name | 100 |  |  | N[52] |  |  |  |  |  | Alcohols panel |
+| 2944 | -alk-sul |  |  | 147 | 115 | 100% | name | 100 |  |  | N[110] |  |  |  |  |  | Alcohols screen panel |
+| 2945 | afosluusto | u/l | u/l | 630 | 555 | 74% | name+unit+values | 0 | [25, 33, 39, 47, 56, 63, 73, 83, 115] | AF[0,66] | N[28] |  |  |  |  |  | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
+| 2946 | afosluusto |  |  | 217 | 203 | 26% | name+values | 4.15 | [24, 33, 38, 43, 51, 58, 62, 77, 102] | AF[0,66] AM[0,77] | N[18];H[9] |  |  |  |  |  | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
+| 2947 | afosmaksa1 | u/l | u/l | 673 | 589 | 75% | name+unit+values | 0 | [31, 42, 53, 61, 69, 78, 93, 112, 156] | AF[0,68] | N[27] |  |  |  |  |  | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma |
+| 2948 | afosmaksa1 |  |  | 221 | 207 | 25% | name+values | 5.43 | [32, 44, 54, 62, 70, 77, 87, 98, 123] | AF[0,68] AM[0,67] | N[14];H[13] |  |  |  |  |  | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma |
+| 2949 | afosmaksa2 | u/l | u/l | 604 | 532 | 74% | name+unit+values | 0.17 | [4, 5, 7, 8, 10, 13, 21, 32, 65] | AF[0,12] | N[28] |  |  |  |  |  | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma |
+| 2950 | afosmaksa2 |  |  | 216 | 202 | 26% | name+values | 4.17 | [4, 5, 6, 7, 9, 11, 14, 24, 43] | AF[0,12] AM[0,12] | N[16];H[10] |  |  |  |  |  | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma |
+| 2951 | afossuoli | u/l | u/l | 478 | 420 | 53% | name+unit+values | 18.2 | [2, 3, 5, 6, 8, 11, 14, 20, 30] | AF[0,12] | N[20] |  |  |  |  |  | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma |
+| 2952 | afossuoli |  |  | 428 | 392 | 47% | name+values | 69.16 | [2, 3, 4, 6, 8, 10, 14, 17, 25] | AF[0,12] AM[0,12] | N[16];H[11] | NEG 63%, BELOW 1% |  |  |  |  | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma |
+| 2953 | album | g/l | g/l | 346 | 112 | 71% | name+unit+values | 0 | [35.2, 38.2, 39.1, 40.4, 41.4, 42.8, 43.9, 45.8, 47.3] |  | A[159] |  |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma |
+| 2954 | album | mg/l | mg/l | 113 | 31 | 23% | name+unit | 0 |  |  |  |  |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma |
+| 2955 | alfa-1 | g/l | g/l | 1630 | 744 | 100% | name+unit+values | 0 | [1.5, 2, 2.3, 2.5, 2.7, 2.8, 3, 3.3, 3.8] |  | A[59] |  |  |  |  |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
+| 2956 | alfa-2 | g/l | g/l | 1634 | 745 | 100% | name+unit+values | 0 | [5.2, 5.8, 6.2, 6.5, 6.8, 7.1, 7.5, 8, 8.8] |  | A[177] |  |  |  |  |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
+| 2957 | alkopuhall |  |  | 327 | 18 | 100% | name | 0.31 |  |  |  |  |  |  |  |  | Ethanol [Mass/volume] in Breath |
+| 2958 | alvhuumott |  |  | 120 | 118 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chain of custody [Presence] |
+| 2959 | f-calpro2 | ug/g | ug/g | 395 | 228 | 80% | name+unit+values | 0 | [29, 40, 55, 85, 128, 220, 333, 587, 1258] |  | A[219] |  |  |  | Feces |  | Calprotectin [Mass/mass] in Stool |
+| 2960 | iga/prealb |  |  | 2064 | 1776 | 100% | name+values | 0.78 | [5, 6, 8, 9, 11, 13, 16, 22, 39] | AF[,50] AM[,50] MF[,50] MM[,50] | N[1174];A[59];H[89] |  |  |  |  |  | IgA/Prealbumin [Mass Ratio] in Serum or Plasma |
+| 2961 | kol.kvot |  |  | 179 | 124 | 100% | name+values | 0 | [2.3, 2.6, 2.87, 3.06, 3.29, 3.6, 4.11, 4.42, 5.37] | AF[0.4,6.6] AM[0.4,6.6] | N[163];A[16] |  |  |  |  |  | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma |
+| 2962 | li-alz |  |  | 137 | 127 | 100% | name | 100 |  |  | N[15] |  |  |  | Cerebrospinal fluid |  | Amyloid beta 42 and Tau protein and Phospho-tau panel - Cerebral spinal fluid |
+| 2963 | li-alzheim |  |  | 552 | 538 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Amyloid beta 42 and Tau protein and Phospho-tau panel - Cerebral spinal fluid |
+| 2964 | p-alko |  |  | 611 | 456 | 100% | name | 100 |  |  | A[66] |  |  | Alkoholit | Plasma |  | Alcohols panel - Plasma |
+| 2965 | pt-valvot |  |  | 494 | 115 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Chain of custody [Presence] |
+| 2966 | s-aaldos | pmol/l | pmol/l | 125 | 115 | 100% | name+unit+values | 0.8 | [507, 660, 768, 840, 900, 1080, 1140, 1450, 2210] |  |  |  |  |  | Serum |  | Aldosterone [Moles/volume] in Inferior vena cava |
+| 2967 | s-afluust | u/l | u/l | 3154 | 2531 | 85% | name+unit+values | 0 | [24, 31, 37, 43, 50, 57, 66, 81, 110] | AF[,69] AM[,69] | N[905];A[407];H[445] |  |  |  | Serum |  | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
+| 2968 | s-afluust |  |  | 553 | 520 | 15% | name+values | 67.81 | [23, 29, 36, 42, 49, 58, 65, 77, 92] | AF[,69] AM[,69] | N[139];A[17];H[31] |  |  |  | Serum |  | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
+| 2969 | s-afmakro | u/l | u/l | 2960 | 2368 | 83% | name+unit+values | 0 | [4, 5, 6, 8, 10, 14, 22, 34, 65] | AF[,13] AM[,13] | N[634];A[504];H[754] |  |  |  | Serum |  | Alkaline phosphatase.macro [Enzymatic activity/volume] in Serum or Plasma |
+| 2970 | s-afmakro |  |  | 588 | 551 | 17% | name+values | 64.12 | [4, 5, 6, 8, 10, 15, 22, 31, 48] | AF[,13] AM[,13] | N[138];A[32];H[58] |  |  |  | Serum |  | Alkaline phosphatase.macro [Enzymatic activity/volume] in Serum or Plasma |
+| 2971 | s-afmaks1 | u/l | u/l | 199 | 173 | 94% | name+unit+values | 0 | [24, 33, 41, 49, 56, 64, 72, 84, 114] |  | A[69] |  |  |  | Serum |  | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma |
+| 2972 | s-afmaks2 | u/l | u/l | 205 | 180 | 97% | name+unit+values | 0 | [3, 5, 5, 6, 7, 8, 11, 16, 36] |  | A[58] |  |  |  | Serum |  | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma |
+| 2973 | s-afmaksa | u/l | u/l | 3077 | 2464 | 83% | name+unit+values | 0 | [25, 38, 47, 57, 68, 81, 96, 128, 204] | AF[,71] AM[,71] | N[608];A[621];H[841] |  |  |  | Serum |  | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma |
+| 2974 | s-afmaksa |  |  | 553 | 522 | 15% | name+values | 69.44 | [33, 46, 58, 72, 80, 84, 95, 123, 240] | AF[,71] AM[,71] | N[130];A[41];H[63] |  |  |  | Serum |  | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma |
+| 2975 | s-afmuut | u/l | u/l | 1680 | 1421 | 81% | name+unit+values | 0 | [0, 0, 0, 0, 2, 4, 8, 15, 30] |  | N[968] |  |  |  | Serum |  | Alkaline phosphatase.other [Enzymatic activity/volume] in Serum or Plasma |
+| 2976 | s-afmuut |  |  | 384 | 368 | 19% | name | 96.88 |  |  | N[132] |  |  |  | Serum |  | Alkaline phosphatase.other [Enzymatic activity/volume] in Serum or Plasma |
+| 2977 | s-afsuol1 | u/l | u/l | 1064 | 914 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 11] | AF[,13] AM[,13] | N[12];A[78];H[19] |  |  |  | Serum |  | Alkaline phosphatase.intestinal 1 [Enzymatic activity/volume] in Serum or Plasma |
+| 2978 | s-afsuol1 |  |  | 158 | 148 | 13% | name+values | 1.27 | [0, 0, 0, 0, 0, 1, 3, 6, 17] | AF[,13] | A[6];H[17] |  |  |  | Serum |  | Alkaline phosphatase.intestinal 1 [Enzymatic activity/volume] in Serum or Plasma |
+| 2979 | s-afsuol2 | u/l | u/l | 1070 | 918 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 4, 9] | AF[,13] AM[,13] | N[12];A[44];H[12] |  |  |  | Serum |  | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma |
+| 2980 | s-afsuol2 |  |  | 156 | 145 | 13% | name+values | 0.64 | [0, 0, 0, 0, 0, 1, 3, 4, 8] | AF[,13] |  |  |  |  | Serum |  | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma |
+| 2981 | s-afsuol3 | u/l | u/l | 1075 | 923 | 87% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[,13] AM[,13] | N[12];A[9] |  |  |  | Serum |  | Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma |
+| 2982 | s-afsuol3 |  |  | 157 | 146 | 13% | name+values | 0.64 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[,13] |  |  |  |  | Serum |  | Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma |
+| 2983 | s-afsuoli | u/l | u/l | 189 | 160 | 44% | name+unit+values | 0 | [1, 2, 4, 6, 7, 9, 13, 24, 36] | AF[,13] AM[,13] | A[52];H[8] |  |  |  | Serum |  | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma |
+| 2984 | s-afsuoli |  |  | 182 | 167 | 43% | name | 100 |  |  |  | NEG 49%, BELOW 40% |  |  | Serum |  | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma |
+| 2985 | s-albu | g/l | g/l | 617 | 171 | 98% | name+unit+values | 0 | [35, 36.9, 38.5, 39.9, 40.8, 41.9, 43.2, 44.8, 46.8] | AF[39,46] AM[39,46] | N[26];A[312] |  |  |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma |
+| 2986 | s-album | g/l | g/l | 30234 | 13147 | 100% | name+unit+values | 0 | [31.1, 34.4, 36.3, 37.7, 38.9, 40, 41.1, 42.3, 44] | AF[31,46.5] AM[31,46.5] MF[31,46.5] | N[13715];A[2052];L[1701];H[307] |  |  |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma |
+| 2987 | s-alfa-1 | g/l | g/l | 32809 | 14291 | 100% | name+unit+values | 0 | [2.1, 2.4, 2.6, 2.7, 2.9, 3, 3.2, 3.5, 4.1] | AF[2.1,5] AM[2.1,5] MF[2.1,5] | N[14715];A[1297];L[404];H[629] |  |  |  | Serum |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
+| 2988 | s-alfa-2 | g/l | g/l | 32747 | 14235 | 100% | name+unit+values | 0 | [5.5, 6, 6.3, 6.7, 7, 7.4, 7.8, 8.4, 9.3] | AF[4.7,10.5] AM[4.7,10.5] MF[4.7,10.5] | N[14567];A[1348];L[381];H[730] |  |  |  | Serum |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
+| 2989 | s-alfa1 | g/l | g/l | 1779 | 978 | 95% | name+unit+values | 0 | [1.5, 1.6, 1.7, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1,3] AM[1,3] | N[291];A[168] |  |  |  | Serum |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
+| 2990 | s-alfa2 | g/l | g/l | 1839 | 1023 | 95% | name+unit+values | 0 | [5.7, 6.3, 6.7, 7, 7.3, 7.6, 8.1, 8.6, 9.4] | AF[2,8] AM[2,8] | N[216];A[644] |  |  |  | Serum |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
+| 2991 | s-alfgale | u/ml | u/ml | 583 | 557 | 68% | name+unit+values | 11.49 | [0, 0, 0, 0, 0, 0, 0.01, 0.01, 0.07] |  | N[249];A[14];H[16] |  |  |  | Serum |  | Galactose-alpha-1,3-galactose (alpha-Gal) IgE Ab [Units/volume] in Serum |
+| 2992 | s-alfgale |  |  | 269 | 253 | 32% | name+values | 59.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | BELOW 43% |  |  | Serum |  | Galactose-alpha-1,3-galactose (alpha-Gal) IgE Ab [Units/volume] in Serum |
+| 2993 | s-alko |  |  | 530 | 406 | 100% | name | 100 |  |  | N[89] |  | S -Alkoholit |  | Serum |  | Alcohols panel - Serum |
+| 2994 | s-htlvjt |  |  | 397 | 350 | 100% | name | 100 |  |  | N[186] |  |  |  | Serum |  | Human T-cell lymphotropic virus 1+2 Ab [Presence] in Serum by Immunoblot |
+| 2995 | s-ngmuut |  |  | 23270 | 20988 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2996 | s-oaldos | pmol/l | pmol/l | 200 | 112 | 100% | name+unit+values | 1.5 | [617, 2070, 7570, 14900, 32300, 62000, 83000, 125000, 200000] |  |  |  |  |  | Serum |  | Aldosterone [Moles/volume] in Adrenal vein.right |
+| 2997 | s-sital | nmol/l | nmol/l | 117 | 94 | 68% | name+unit+values | 0 | [34, 54, 68, 78, 103, 131, 169, 225, 370] |  | N[17];A[11] |  | S -Sitalopraami |  | Serum |  | Citalopram [Moles/volume] in Serum or Plasma |
+| 2998 | s-valdos | pmol/l | pmol/l | 157 | 112 | 100% | name+unit+values | 0.64 | [3420, 10100, 18900, 27800, 42200, 61900, 85900, 108000, 194000] |  |  |  |  |  | Serum |  | Aldosterone [Moles/volume] in Adrenal vein.left |
+| 2999 | s-valpr | umol/l | umol/l | 38022 | 6715 | 96% | name+unit+values | 0.07 | [217, 280, 328, 368, 405, 443, 484, 530, 598] | AF[340,700] AM[350,700] MF[300,600] MM[300,600] | N[5830];A[8111];L[4056];H[894] |  | S -Valproaatti |  | Serum |  | Valproate [Moles/volume] in Serum or Plasma |
+| 3000 | s-valpr |  |  | 1685 | 1223 | 4% | name | 100 |  | AF[300,700] AM[300,700] MM[300,600] | N[10];A[562];L[320] | BELOW 50% | S -Valproaatti |  | Serum |  | Valproate [Moles/volume] in Serum or Plasma |
+| 3001 | s-valpr-v | umol/l | umol/l | 887 | 510 | 78% | name+unit+values | 0 | [26, 30, 35, 40, 45, 50, 57, 68, 86] | AF[30,60] AM[30,60] | N[294];A[135];L[149];H[121] |  | S -Valproaatti, vapaa |  | Serum | Free or unconjugated | Valproate.free [Moles/volume] in Serum or Plasma |
+| 3002 | s-valpr-v |  |  | 243 | 188 | 22% | name | 83.54 |  | AF[30,60] | A[70];L[141] | BELOW 77% | S -Valproaatti, vapaa |  | Serum | Free or unconjugated | Valproate.free [Moles/volume] in Serum or Plasma |
+| 3003 | s-valpro | umol/l | umol/l | 171 | 44 | 100% | name+unit | 0 |  |  | A[31] |  |  |  | Serum |  | Valproate [Moles/volume] in Serum or Plasma |
+| 3004 | s-valproaatti | umol/l | umol/l | 758 | 316 | 97% | name+unit+values | 0 | [215, 292, 347, 390, 418, 456, 494, 543, 622] | AF[350,700] AM[350,700] | N[138];A[202];L[52];H[8] |  |  |  | Serum |  | Valproate [Moles/volume] in Serum or Plasma |
+| 3005 | u-alb-0 |  |  | 992 | 423 | 100% | name | 100 |  |  | A[100] | POS 10%, NEG 90% |  |  | Urine |  | Albumin [Presence] in Urine |
+| 3006 | u-alvhu4a |  |  | 760 | 672 | 100% | name | 100 |  |  |  | NEG 74% |  |  | Urine |  | Drugs of abuse 4 panel - Urine |
+| 3007 | u-alvhu5b |  |  | 912 | 833 | 100% | name | 100 |  |  |  | NEG 58% |  |  | Urine |  | Drugs of abuse 5 panel - Urine |
+| 3008 | u-alvhu6a |  |  | 1275 | 1199 | 100% | name | 100 |  |  | N[7] | POS <1%, NEG 45% |  |  | Urine |  | Drugs of abuse 6 panel - Urine |
+| 3009 | u-valvott |  |  | 1377 | 1004 | 100% | name | 100 |  |  | N[680] |  |  |  | Urine |  | Chain of custody [Presence] in Urine |
+| 3010 | valv.notto |  |  | 535 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chain of custody [Presence] |
 

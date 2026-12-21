@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,55 @@ Here is group 99 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4454 | alb-o |  |  | 8369 | 2076 | 100% | name | 100 |  |  | A[1004] | POS 12%, NEG 88% |  |  |  | Qualitative test (also semi-quantitative) |
-| 4455 | albumiini | g/l | g/l | 9082 | 4675 | 86% | name+unit+values | 0 | [30, 33, 35, 36, 37, 38, 39.4, 41, 43] | AF[34,45] AM[34,45] | N[4335];A[1625];L[1817];H[20] |  |  |  |  |  |
-| 4456 | albumiini | mg/l | mg/l | 539 | 203 | 5% | name+unit+values | 0 | [3, 6, 9, 13, 23, 38, 58, 110, 413] | AF[0,] AM[0,] | N[40];A[7] |  |  |  |  |  |
-| 4457 | albumiini |  |  | 757 | 374 | 7% | name | 100 |  | AF[39,46] AM[39,46] | N[27];A[139] | BELOW 2% |  |  |  |  |
-| 4458 | as-alb | g/l | g/l | 1254 | 910 | 74% | name+unit+values | 1.2 | [4, 5.8, 7.2, 9.5, 13, 16, 18, 21, 23.8] |  | N[105] |  | As-Albumiini |  | Ascitic fluid |  |
-| 4459 | bilirubiini | umol/l | umol/l | 3763 | 2568 | 95% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 12, 16, 24] | AF[5,25] | N[3126];A[15];L[302];H[320] |  |  |  |  |  |
-| 4460 | cb-bil |  |  | 4257 | 1921 | 93% | name | 100 |  |  | N[6] | BELOW 20% | cB-Bilirubiini |  | Capillary blood |  |
-| 4461 | cu-alb | ug/min | ug/min | 7306 | 3815 | 52% | name+unit+values | 0 | [4, 6, 10, 17, 28, 48, 83, 161, 425] | AF[0,20] AM[0,20] | N[181];A[2522];H[1743] |  | cU-Albumiini |  | Collected urine |  |
-| 4462 | cu-alb |  |  | 6833 | 3459 | 48% | name | 100 |  | AF[0,20] AM[0,20] | N[215];A[7] | BELOW 16% | cU-Albumiini |  | Collected urine |  |
-| 4463 | du-alb | mg | mg/24h | 1272 | 650 | 70% | name+unit+values | 0 | [7, 10, 17, 35, 59, 108, 185, 416, 1311] | AF[0,29] AM[0,29] | N[62];A[686];H[43];HH[18] |  | dU-Albumiini |  | 24-hour urine |  |
-| 4464 | fp-insu | mu/l | mu/l | 1965 | 1261 | 93% | name+unit+values | 0.46 | [4, 5, 7, 9, 12, 14.4, 19, 24, 36] | AF[2.6,25] AM[3,25] | N[247];A[362];H[11] |  | fP-Insuliini |  | Fasting plasma |  |
-| 4465 | fp-nh4-ion | umol/l | umol/l | 24289 | 8931 | 90% | name+unit+values | 0.13 | [17, 22, 27, 32, 38, 45, 55, 69, 93] | AF[0,50] AM[0,50] MF[,50] MM[,50] | N[4036];A[5943];H[2323] |  | fP-Ammonium-ioni |  | Fasting plasma | Ionized |
-| 4466 | fp-nh4-ion |  |  | 2639 | 1871 | 10% | name+values | 69.65 | [18, 24, 30, 37, 46, 56, 65, 79, 103] | AF[0,50] AM[0,50] MF[,50] MM[,50] | N[761];A[285];H[134] | BELOW 46% | fP-Ammonium-ioni |  | Fasting plasma | Ionized |
-| 4467 | fs-insu | mu/l | mu/l | 611 | 338 | 93% | name+unit+values | 0 | [4.8, 6.2, 7.7, 9.3, 10.9, 12.9, 15.5, 18.1, 22.9] | AF[2,20] AM[2,20] | N[56];A[147] |  | fS-Insuliini |  | Fasting serum |  |
-| 4468 | li-alb | mg/l | mg/l | 3942 | 3628 | 88% | name+unit+values | 0 | [118, 145, 166, 188, 211, 241, 275, 330, 439] | AF[85,302] | N[636];A[693];L[16];H[109] |  | Li-Albumiini |  | Cerebrospinal fluid |  |
-| 4469 | li-alb |  |  | 522 | 486 | 12% | name+values | 34.1 | [0.142, 0.171, 0.203, 0.23, 0.267, 0.328, 0.433, 125, 238] | AF[90,290] AM[90,390] | A[98] | ABOVE 1% | Li-Albumiini |  | Cerebrospinal fluid |  |
-| 4470 | nu-alb | ug/min | ug/min | 1957 | 1277 | 52% | name+unit+values | 0 | [2, 3, 6, 10, 17, 28, 51, 96, 217] | AF[,20] AM[0,20] | N[41];A[735];H[168] |  |  | Albumiini | Night (morning) urine |  |
-| 4471 | nu-alb |  |  | 1810 | 1224 | 48% | name | 100 |  | AF[0,20] AM[0,20] | N[57] | BELOW 21% |  | Albumiini | Night (morning) urine |  |
-| 4472 | p-alb | g/l | g/l | 978643 | 190356 | 97% | name+unit+values | 0.01 | [25, 29, 32, 34, 36, 37, 38, 39.7, 41] | AF[36,45] AM[36,45] MF[37,51] MM[37,51] | N[155134];A[336626];L[114110];LL[17];H[3886] |  | P -Albumiini |  | Plasma |  |
-| 4473 | p-alb |  |  | 27050 | 11631 | 3% | name | 100 |  | AF[36,45] AM[36,45] MM[36,48] | N[87];A[11048];L[10] |  | P -Albumiini |  | Plasma |  |
-| 4474 | p-albumiini | g/l | g/l | 12207 | 5745 | 99% | name+unit+values | 0.01 | [27, 32, 34, 35, 37, 38, 39, 40, 41] | AF[36,45] AM[34,45] | N[781];A[4452];L[27] |  |  |  | Plasma |  |
-| 4475 | p-bil | umol/l | umol/l | 1529325 | 232829 | 97% | name+unit+values | 0.08 | [5, 6, 7, 8, 9, 11, 13, 17, 25] | AF[4,21] AM[4,21] MF[0,20] MM[0,20] | N[365773];A[158974];L[7781];H[69073];HH[556] |  | P -Bilirubiini |  | Plasma |  |
-| 4476 | p-bil |  |  | 52876 | 22435 | 3% | name | 100 |  | AF[5,21] AM[5,21] MF[4,20] MM[0,20] | N[10122];A[4713];L[328] | BELOW 69% | P -Bilirubiini |  | Plasma |  |
-| 4477 | p-bil-kj | umol/l | umol/l | 137438 | 48001 | 91% | name+unit+values | 0.13 | [3, 3, 4, 4, 5, 6, 8, 11, 25] | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[25541];A[38675];H[25057] |  | P -Bilirubiinikonjugaatit |  | Plasma | Conjugated |
-| 4478 | p-bil-kj |  |  | 13749 | 7950 | 9% | name | 100 |  | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[4772];A[468];H[65] | ABOVE <1%, BELOW 86% | P -Bilirubiinikonjugaatit |  | Plasma | Conjugated |
-| 4479 | p-bilirubiini | umol/l | umol/l | 25741 | 7795 | 99% | name+unit+values | 0 | [5, 7, 8, 9, 10, 12, 14, 17, 26] | AF[0,20] AM[0,20] MF[,20] MM[,20] | N[344];A[3708];H[32] |  |  |  | Plasma |  |
-| 4480 | p-bilirubiinikonjugaatit | umol/l | umol/l | 2738 | 1360 | 90% | name+unit+values | 0 | [3, 3, 4, 4, 5, 6, 8, 11, 28] | AF[0,5] AM[0,5] | N[45];A[1304];H[13] |  |  |  | Plasma |  |
-| 4481 | p-il6 | ng/l | ng/l | 652 | 467 | 65% | name+unit+values | 0.31 | [3.1, 4.9, 7.9, 13, 19.8, 28.6, 48.6, 84.5, 197] |  | N[31];A[131];H[69] |  | P -Interleukiini 6 |  | Plasma |  |
-| 4482 | p-insu | mu/l | mu/l | 574 | 175 | 88% | name+unit+values | 1.39 | [4, 6, 8.7, 12, 17, 26, 41, 73, 153] |  | N[68];A[18] |  | P -Insuliini |  | Plasma |  |
-| 4483 | p-nh4-ion | umol/l | umol/l | 1298 | 450 | 86% | name+unit+values | 0.62 | [24, 30, 35, 41, 47, 55, 66, 83, 111] | AF[0,50] AM[0,50] | A[581] |  |  | Ammonium-ioni | Plasma | Ionized |
-| 4484 | p-prealb | g/l | g/l | 20603 | 11517 | 97% | name+unit+values | 0.22 | [0.09, 0.13, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.3] | AF[0.23,0.37] AM[0.24,0.42] MF[0.18,0.39] | N[1057];A[8832];L[3182];LL[44];H[30] |  | P -Prealbumiini |  | Plasma |  |
-| 4485 | p-prealbumiini | g/l | g/l | 1856 | 1306 | 98% | name+unit+values | 0 | [0.1, 0.13, 0.16, 0.17, 0.19, 0.21, 0.22, 0.24, 0.26] | AF[0.23,0.37] | N[7];A[1343] |  |  |  | Plasma |  |
-| 4486 | prealb | g/l | g/l | 2003 | 1727 | 97% | name+unit+values | 0 | [0.11, 0.15, 0.18, 0.2, 0.22, 0.24, 0.26, 0.28, 0.31] | AF[0.1,0.4] AM[0.1,0.4] MF[0.1,0.4] MM[0.1,0.4] | N[1121];A[84];L[103];H[11] |  |  | Prealbumiini |  |  |
-| 4487 | s-alb | g/l | g/l | 27699 | 19421 | 99% | name+unit+values | 0 | [34, 37, 38, 39, 40, 41, 42, 43, 45] | AF[36,45] AM[36,45] MF[36,48] | N[9358];A[1899];L[1954];H[597] |  | S -Albumiini |  | Serum |  |
-| 4488 | s-albumiini | g/l | g/l | 817 | 749 | 99% | name+unit+values | 0 | [38, 40, 41, 41, 42, 43, 44, 45, 46] | AF[36,47.6] AM[36,48] | N[673];A[81];L[16] |  |  |  | Serum |  |
-| 4489 | s-bil | umol/l | umol/l | 17836 | 13504 | 99% | name+unit+values | 0 | [5.6, 7, 8, 9, 10, 11.5, 13.1, 16, 22.3] | AF[5,25] AM[5,25] MF[5,25] | N[6198];A[354];L[822];H[1077] |  | S -Bilirubiini |  | Serum |  |
-| 4490 | s-bil-kj | umol/l | umol/l | 4825 | 3815 | 93% | name+unit+values | 0 | [2.2, 3, 3, 3.7, 4, 4.8, 5.4, 6.8, 9] | AF[,5] AM[,5] MF[,5] | N[1074];A[139];H[1390] |  | S -Bilirubiinikonjugaatit |  | Serum | Conjugated |
-| 4491 | s-inhibb | ng/l | ng/l | 1710 | 716 | 53% | name+unit+values | 4.74 | [18, 26.5, 39, 54, 72, 94, 123, 168, 237] |  | N[377];A[67];L[44];H[102] |  | S -Inhibiini B |  | Serum |  |
-| 4492 | s-inhibb |  |  | 1528 | 592 | 47% | name | 100 |  |  | N[441];A[31] | ABOVE 1%, BELOW 93% | S -Inhibiini B |  | Serum |  |
-| 4493 | s-insu | mu/l | mu/l | 8592 | 2370 | 97% | name+unit+values | 0 | [4, 7, 10.1, 14.2, 20.6, 31, 52, 79, 131] | AF[2,20] AM[2,20] MF[2,20] MM[2,20] | N[977];A[1418];L[112];H[471] |  | S -Insuliini |  | Serum |  |
-| 4494 | s-prealb | g/l | g/l | 38178 | 14810 | 46% | name+unit+values | 0 | [0.09, 0.12, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.29] | AF[0.2,0.4] AM[0.2,0.4] MF[0.23,0.37] MM[0.24,0.42] | N[3999];A[18369];L[356];H[6] |  | S -Prealbumiini |  | Serum |  |
-| 4495 | s-prealb | mg/l | mg/l | 41223 | 17176 | 50% | name+unit+values | 0 | [120, 155, 182, 203, 222, 239, 258, 279, 310] | AF[170,350] AM[200,390] MF[170,350] MM[200,390] | N[11483];A[6615];L[5698];H[448] |  | S -Prealbumiini |  | Serum |  |
-| 4496 | s-prealb |  |  | 3819 | 2209 | 5% | name | 100 |  | AF[170,350] AM[200,390] MF[0.23,0.37] | N[106];A[1196];L[2136] | BELOW 84% | S -Prealbumiini |  | Serum |  |
-| 4497 | s-prealbumiini | g/l | g/l | 597 | 463 | 48% | name+unit+values | 0 | [0.12, 0.15, 0.17, 0.19, 0.21, 0.23, 0.24, 0.26, 0.29] |  | N[67];A[258];L[23] |  |  |  | Serum |  |
-| 4498 | s-prealbumiini | mg/l | mg/l | 593 | 314 | 48% | name+unit+values | 0 | [116, 143, 162, 184, 200, 216, 234, 253, 295] |  | A[240] |  |  |  | Serum |  |
-| 4499 | se-bil | umol/l | umol/l | 526 | 266 | 84% | name+unit+values | 1.33 | [9, 13, 16, 20, 26, 36, 57, 118, 329] |  |  |  |  | Bilirubiini; -Bilirubiini | Secretion |  |
-| 4500 | u-alb | mg/l | mg/l | 333366 | 104603 | 65% | name+unit+values | 0.23 | [3.4, 5, 6, 8, 12, 19.7, 36.6, 84, 276] | AF[0,25] AM[0,25] MF[0,25] MM[0,25] | N[46372];A[50064];H[38978] |  | U -Albumiini |  | Urine |  |
-| 4501 | u-alb |  |  | 178361 | 80898 | 35% | name | 100 |  | AF[0,25] AM[0,25] MF[0,25] MM[0,25] | N[41951];A[572];AA[11];H[25] | NEG <1%, ABOVE <1%, BELOW 97% | U -Albumiini |  | Urine |  |
-| 4502 | u-albumiini | mg/l | mg/l | 28827 | 17423 | 64% | name+unit+values | 0 | [4, 5, 6, 9, 12, 19, 32, 67, 199.5] | AF[0,25] AM[0,25] | N[8092];A[2713];H[1627] |  |  |  | Urine |  |
-| 4503 | u-albumiini |  |  | 16275 | 12214 | 36% | name | 100 |  | AF[0,25] AM[0,25] | N[5091] | ABOVE <1%, BELOW 98% |  |  | Urine |  |
-| 4504 | u-bil-o |  |  | 842 | 262 | 79% | name | 100 |  |  | N[126] | POS 2%, NEG 93% | U -Bilirubiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
+| 4480 | -fibrc |  |  | 132 | 132 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4481 | -fibrillarin(ib) |  |  | 126 | 123 | 100% | name | 100 |  |  | N[30] |  |  |  |  |  |
+| 4482 | -fishhyb |  |  | 174 | 164 | 78% | name | 100 |  |  |  |  |  |  |  |  |
+| 4483 | b-fidd-pt | mg/l | mg/l | 187 | 167 | 76% | name+unit+values | 0 | [0.19, 0.2, 0.3, 0.39, 0.5, 0.6, 0.82, 1.15, 2.16] | AF[0,0.49] AM[0,0.5] | N[33];A[87] |  |  |  | Blood |  |
+| 4484 | b-fiddp | mg/l | mg/l | 777 | 704 | 86% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 1] |  | H[151] |  |  |  | Blood |  |
+| 4485 | b-fiddp |  |  | 122 | 110 | 14% | name | 100 |  |  |  | NEG 18%, BELOW 70% |  |  | Blood |  |
+| 4486 | b-fvfii-d |  |  | 765 | 704 | 94% | name | 100 |  |  | N[8] | POS 9%, NEG 71% |  |  | Blood | DNA test |
+| 4487 | bm-fish-mm |  |  | 127 | 110 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 4488 | bm-fishmm |  |  | 147 | 130 | 84% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 4489 | bm-fishvar |  |  | 149 | 141 | 100% | name | 100 |  |  | N[61] |  |  |  | Bone marrow |  |
+| 4490 | fb-folat | nmol/l | nmol/l | 247 | 218 | 96% | name+unit+values | 0 | [116, 141, 164, 203, 256, 338, 384, 444, 579] | AF[150,] AM[150,] | N[247] |  |  |  | Fasting blood; Foreign body / implant |  |
+| 4491 | fev |  |  | 178 | 148 | 100% | name+values | 41.01 | [55, 62, 69, 72, 74, 75, 78, 80, 84] |  |  |  |  |  |  |  |
+| 4492 | fev/brdil |  |  | 163 | 138 | 100% | name+values | 36.2 | [56, 64, 71, 75, 77, 79, 81, 83, 86] |  |  |  |  |  |  |  |
+| 4493 | fev1 |  |  | 217 | 170 | 80% | name+values | 51.61 | [49, 59, 70, 74, 79, 84, 87, 93, 103] |  | N[37] |  |  |  |  |  |
+| 4494 | fev1/brdil |  |  | 163 | 138 | 100% | name+values | 36.2 | [54, 61, 73, 76, 82, 88, 91, 97, 106] |  |  |  |  |  |  |  |
+| 4495 | fibrillar |  |  | 466 | 436 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
+| 4496 | fish-dg |  |  | 519 | 421 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4497 | fish-i-kll |  |  | 124 | 88 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4498 | fish-i-mm |  |  | 220 | 192 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4499 | fish-mrd |  |  | 229 | 54 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4500 | fl-flag |  |  | 134 | 85 | 100% | name | 100 |  |  | A[24] | NEG 83% |  |  | Vaginal discharge |  |
+| 4501 | fvc |  |  | 198 | 167 | 89% | name+values | 46.46 | [63, 73, 78, 82, 86, 91, 96, 101, 107] |  | N[20] |  |  |  |  |  |
+| 4502 | fvc/brdil |  |  | 163 | 138 | 100% | name+values | 36.2 | [68, 75, 81, 84, 87, 93, 96, 101, 106] |  |  |  |  |  |  |  |
+| 4503 | fyl |  |  | 297 | 74 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 4504 | fyl10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4505 | p-fibr. | g/l | g/l | 813 | 745 | 95% | name+unit+values | 0 | [2.1, 2.4, 2.7, 2.9, 3.2, 3.4, 3.7, 4.2, 5] | AF[2,4] | N[217];A[131];L[24];H[75] |  |  |  | Plasma |  |
+| 4506 | p-fibrspr | g/l | g/l | 138 | 132 | 77% | name+unit+values | 0.72 | [2.7, 3.1, 3.4, 3.6, 3.8, 4, 4.2, 4.6, 5.3] | AF[1.8,4] | A[54] |  |  |  | Plasma |  |
+| 4507 | p-fidd,tk |  |  | 296 | 261 | 100% | name+values | 5.07 | [0.15, 0.22, 0.27, 0.32, 0.4, 0.52, 0.68, 0.98, 1.56] |  |  | BELOW 4% |  |  | Plasma |  |
+| 4508 | p-fidd-hy | mg/l | mg/l | 119 | 114 | 66% | name+unit+values | 0 | [0.2, 0.22, 0.3, 0.36, 0.48, 0.6, 0.8, 1.1, 2.1] |  | A[33];H[12] |  |  |  | Plasma |  |
+| 4509 | p-fidd-lb | mg/l | mg/l | 808 | 613 | 93% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 1, 1.7] |  | A[305] |  |  |  | Plasma |  |
+| 4510 | p-fiddpik | mg/l | mg/l | 310 | 275 | 70% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.33, 0.4, 0.49, 0.63, 0.84, 1.32] |  | N[6];A[92];H[29] |  |  |  | Plasma |  |
+| 4511 | p-fiddpik |  |  | 130 | 122 | 30% | name | 100 |  |  | N[14];A[7] | ABOVE 5%, BELOW 88% |  |  | Plasma |  |
+| 4512 | p-fs | s | s | 319 | 270 | 17% | name+unit+values | 0 | [28, 29, 31, 32, 33, 35, 37, 39, 46] |  |  |  |  |  | Plasma |  |
+| 4513 | p-fs |  |  | 1596 | 1324 | 83% | name | 100 |  |  | N[32] |  |  |  | Plasma |  |
+| 4514 | p-fsl | s | s | 1808 | 1477 | 95% | name+unit+values | 0 | [24, 25, 26, 26, 27, 28, 29, 31, 34] |  | N[9] |  |  |  | Plasma |  |
+| 4515 | p-fsl/fs |  |  | 1900 | 1514 | 100% | name+values | 83.42 | [0.93, 0.98, 1.01, 1.03, 1.06, 1.1, 1.14, 1.19, 1.27] |  | N[33] |  |  |  | Plasma |  |
+| 4516 | p-fviii. | % | % | 28772 | 11058 | 93% | name+unit+values | 0 | [100, 128, 149, 171, 193, 217, 246, 283, 344] | AF[60,160] AM[60,160] MF[60,160] MM[60,160] | N[3856];A[9842];L[238];H[9486] |  |  |  | Plasma |  |
+| 4517 | p-fviii. |  |  | 2054 | 1133 | 7% | name+values | 76.24 | [102, 122, 137, 154, 170, 188, 206, 229, 275] | AF[60,160] AM[60,160] MF[60,160] | N[575];A[195];L[6];H[342] | ABOVE 10%, BELOW <1% |  |  | Plasma |  |
+| 4518 | p-fviiikr | % | % | 123 | 28 | 71% | name+unit | 0 |  |  | N[106] |  |  |  | Plasma |  |
+| 4519 | p-fviiit | % | % | 361 | 145 | 90% | name+unit+values | 0 | [17, 39, 57, 87, 109, 132, 147, 189, 227] |  | A[207] |  |  |  | Plasma |  |
+| 4520 | p-fxiii. | % | % | 814 | 746 | 97% | name+unit+values | 0 | [69, 81, 90, 100, 110, 120, 130, 139, 147] | AF[76,156] | N[250];A[88];L[44];H[17] |  |  |  | Plasma |  |
+| 4521 | pt-fib-4 |  |  | 12780 | 9829 | 100% | name+values | 2.62 | [0.55, 0.75, 0.91, 1.06, 1.21, 1.39, 1.6, 1.9, 2.38] | AF[,2.67] AM[,2.67] | N[5297];A[256];H[426] |  |  |  | Patient |  |
+| 4522 | pt-fibrosis-4 |  |  | 198 | 158 | 100% | name+values | 1.01 | [0.6, 0.76, 0.86, 0.98, 1.2, 1.39, 1.71, 2.22, 3.27] |  | A[17];H[12] |  |  |  | Patient |  |
+| 4523 | pt-fvsirod |  |  | 441 | 332 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4524 | pt-fvspdo6 |  |  | 226 | 150 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4525 | pt-fvspid |  |  | 451 | 244 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4526 | pt-fvspidl |  |  | 4655 | 3420 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4527 | s-fibrilla | u/ml | u/ml | 150 | 147 | 55% | name+unit+values | 0 | [1, 1, 1, 1, 1, 2, 2, 2, 3] | AF[,7] | A[6] |  |  |  | Serum |  |
+| 4528 | s-fibrilla |  |  | 124 | 122 | 45% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4529 | s-qfevcf |  |  | 211 | 191 | 100% | name | 100 |  |  |  | BELOW 97% |  |  | Serum |  |
+| 4530 | u-fyl |  |  | 145 | 12 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Urine |  |
 

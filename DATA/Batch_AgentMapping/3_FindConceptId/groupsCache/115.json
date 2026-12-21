@@ -1,188 +1,704 @@
 {
   "rows": [
     {
-      "row_id": 5108,
-      "omop_concept_id": "3020073",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen",
-      "reasoning": "CD3+CD4+/CD3+CD8+ bcs cd4-solujensuhdecd8-soluihin ; [# Ratio] bcs suhde and value_deciles [0.27..2.9] ; in Specimen bcs no specimen stated in the code",
+      "row_id": 5164,
+      "omop_concept_id": "3052851",
+      "omop_concept_name": "Hemolysis interference index of Serum or Plasma",
+      "reasoning": "Hemolysis interference index bcs '-h-ind' ('h' = hemolysis, '-ind' = index) and UNIT 'index' ; in Serum or Plasma bcs no specimen stated in code, inferred from standard chemistry interference index",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40757349",
-          "reason": "Peripheral blood is the most common specimen for CD4/CD8 immunophenotyping if the missing prefix was B- or Ly-, though BAL is also possible."
+          "omop_concept_id": "37174475",
+          "reason": "SNOMED 'Haemolysis index' has no specimen restriction, since '-h-ind' states no specimen"
         }
       ]
     },
     {
-      "row_id": 5109,
+      "row_id": 5165,
+      "omop_concept_id": "3051651",
+      "omop_concept_name": "Icteric interference index of Serum or Plasma",
+      "reasoning": "Icteric interference index bcs '-i-ind' ('i' = icterus, '-ind' = index) and UNIT 'index' ; in Serum or Plasma bcs no specimen stated in code, inferred from standard chemistry interference index",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174452",
+          "reason": "SNOMED 'Icterus index ordinal value in serum' fits small integer deciles 0-2 if ordinal"
+        }
+      ]
+    },
+    {
+      "row_id": 5166,
+      "omop_concept_id": "3024536",
+      "omop_concept_name": "Nuclear Ab pattern [Interpretation] in Serum by Immunofluorescence",
+      "reasoning": "Nuclear Ab pattern bcs '-ifkuvio' ('kuvio' = pattern), though specific autoantibody target is not stated ; [Interpretation] bcs pattern is qualitative/interpretive ; in Serum bcs no specimen stated in code ; by Immunofluorescence bcs 'if' in '-ifkuvio'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "'-ifkuvio' does not specify ANA vs ANCA or other immunofluorescence target, nor specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5167,
+      "omop_concept_id": "3051611",
+      "omop_concept_name": "Lipemic interference index of Serum or Plasma",
+      "reasoning": "Lipemic interference index bcs '-l-ind' ('l' = lipemia, '-ind' = index) and UNIT 'index' ; in Serum or Plasma bcs no specimen stated in code, inferred from standard chemistry interference index",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5168,
+      "omop_concept_id": "3031248",
+      "omop_concept_name": "Chloride [Moles/volume] in Arterial blood",
+      "reasoning": "Chloride bcs 'cl' and analyte_meaning 'Kloridi' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 97-111, and ref AM[96,111] ; in Arterial blood bcs 'ab-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5169,
+      "omop_concept_id": "3031248",
+      "omop_concept_name": "Chloride [Moles/volume] in Arterial blood",
+      "reasoning": "Chloride bcs 'kloridi' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 95-111 ; in Arterial blood bcs 'ab-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5170,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code bl-bal and LongName state a hospital-specific bronchoalveolar lavage panel whose content varies, and no generic BAL panel concept exists in the candidate list (only narrower cell count, cytology, or pathogen panels).",
+      "reasoning": "Search returned no cell count and differential panel for an apheresis product ('afer-diffi'); 'CBC W Differential panel - Stem cell product' (36660656) adds full CBC and restricts to stem cells, while blood/body fluid panels have the wrong specimen",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5110,
-      "omop_concept_id": "3044045",
-      "omop_concept_name": "Cell count and Differential panel - Body fluid",
-      "reasoning": "Cell count and Differential panel bcs solututkimus in LongName and value_missing_p 100 ; in Body fluid bcs bl- prefix and Bronkoalveolaarinen huuhtelunayte in LongName",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21493850",
-          "reason": "Closer respiratory specimen (Bronchial specimen), though it omits cell count from the panel name and has 0 record_count."
-        }
-      ]
+      "row_id": 5171,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'akustrhino' is acoustic rhinometry, a non-laboratory physiological ENT measurement, and no matching candidate is in the list",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 5111,
-      "omop_concept_id": "3020073",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen",
-      "reasoning": "CD3+CD4+/CD3+CD8+ bcs cd4/cd8 and analyte_meaning Auttaja- ja tappajasolujen suhde ; [# Ratio] bcs UNIT ratio and value_deciles [0.3..3.29] ; in Specimen bcs no specimen stated in the code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40757349",
-          "reason": "Peripheral blood is the standard specimen for lymphocyte immunophenotyping CD4/CD8 ratio and has higher record_count."
-        }
-      ]
+      "row_id": 5172,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'asat/trombosyytit-indeksi' is the AST-to-platelet ratio index (APRI, deciles 0.17-0.8), and no APRI candidate is in the list (only AST/ALT ratio and FIB-4/other fibrosis scores were retrieved)",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 5112,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles [5..42] ; in Serum or Plasma bcs no specimen or rapid method stated in crp(vo:nyhteydessaotettu),tth",
+      "row_id": 5173,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs 'cl' and analyte_meaning 'Kloridi' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 99-112, and ref [99,109] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5174,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs 'cl' and analyte_meaning 'Kloridi' ; [Moles/volume] bcs ref [99,109] mmol/l ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5175,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs 'd-dimer' ; [Mass/volume] bcs UNIT 'mg/l', deciles 0.16-1.67, and ref [,0.5] ; in Blood bcs 'b-' prefix ; by Rapid immunoassay bcs only in_target mg/L whole-blood D-dimer LOINC candidate",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1091617",
-          "reason": "Serum, Plasma or Blood covers whole/capillary blood if consultation-taken CRP is a point-of-care blood sample."
+          "omop_concept_id": "37021210",
+          "reason": "Whole blood D-dimer by Immunoassay.DDU if the assay reports DDU rather than FEU, though ref [,0.5] mg/L fits FEU"
         },
         {
-          "omop_concept_id": "1469985",
-          "reason": "Rapid immunoassay in Serum, Plasma or Blood if vo:n yhteydessa otettu implies a point-of-care rapid test."
+          "omop_concept_id": "647499",
+          "reason": "Out-of-target LOINC 'Fibrin D-dimer [Mass/volume] in Serum, Plasma or Blood by Immunoassay.FEU' if non-rapid FEU assay"
         }
       ]
     },
     {
-      "row_id": 5113,
-      "omop_concept_id": "21493468",
-      "omop_concept_name": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection",
-      "reasoning": "Vibrio cholerae+parahaemolyticus+vulnificus DNA bcs vibriospp.(vulnificus/parahaemolyticus/cholerae)nukl.haponos ; [Presence] bcs pos_neg_p NEG 97% ; in Stool bcs f- prefix ; by NAA bcs nukl.haponos (non-probe chosen by higher record_count)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "37021202",
-          "reason": "Probe-based NAA is equally plausible for Finnish multiplex stool PCR assays since nukl.haponos does not specify probe vs non-probe."
-        }
-      ]
-    },
-    {
-      "row_id": 5114,
-      "omop_concept_id": "3966445",
-      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
-      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvnhojarefnestepapa (HPV nucleic acid and reflex liquid-based Pap) and value_missing_p 100 ; in Cervix bcs nestepapa (cervical cytology)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5115,
-      "omop_concept_id": "3053209",
-      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
-      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa-lambda-suhde,kevytketju and reference_ranges [0.31,1.56] specific to free light chains ; [Mass Ratio] bcs UNIT ratio and value_deciles [0.12..6.39] ; in Serum bcs no specimen in code but reference_ranges [0.31,1.56] matches serum assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091281",
-          "reason": "Serum or Plasma avoids assuming serum over plasma when no specimen prefix is present in the code."
-        }
-      ]
-    },
-    {
-      "row_id": 5116,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leukosyytit ; [Presence] bcs osoitus and pos_neg_p POS 25%, NEG 73% ; in Urine bcs virtsasta ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000348",
-          "reason": "Urine screening subtests (osatutk.) in Finland are usually performed by test strip measuring leukocyte esterase."
-        }
-      ]
-    },
-    {
-      "row_id": 5117,
-      "omop_concept_id": "40757349",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
-      "reasoning": "CD3+CD4+/CD3+CD8+ bcs cd4/cd8 and LongName Auttaja- ja tappajasolujen suhde, immunofenotyypitys ; [# Ratio] bcs UNIT ratio and value_deciles [0.37..3.21] ; in Blood bcs ly- prefix and reference_ranges [0.8,3.7] matching peripheral blood lymphocyte immunophenotyping",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020073",
-          "reason": "in Specimen if the ly- code is occasionally applied to non-blood specimens such as BAL."
-        }
-      ]
-    },
-    {
-      "row_id": 5118,
-      "omop_concept_id": "3018418",
-      "omop_concept_name": "pH of Serum or Plasma",
-      "reasoning": "pH bcs ph in TEST_NAME, value_deciles [7.37..7.47] and reference_ranges [7.35,7.45] ; in Serum or Plasma bcs seerumista",
+      "row_id": 5176,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs 'kloridi' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 97-110, and ref [99,109] ; in Blood bcs 'b-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5119,
-      "omop_concept_id": "738874",
-      "omop_concept_name": "Bronchodilatation test",
-      "reasoning": "Bronchodilatation test bcs pt-brdil and analyte_meaning Bronkodilaatiokoe, spirometria tai PEF and value_missing_p 100 ; OMOP Extension chosen because no LOINC candidate represents a bronchodilation test or panel",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21493451",
-          "reason": "LOINC Spirometry panel if the bronchodilation test is exclusively spirometry, though analyte_meaning also allows PEF."
-        }
-      ]
-    },
-    {
-      "row_id": 5120,
-      "omop_concept_id": "3053209",
-      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
-      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa-lambda-suhde,kevytketjut,vapaa ; [Mass Ratio] bcs UNIT ratio and value_deciles [0.06..17.11] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5121,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs veri in urine chemistry screening ; [Presence] bcs osoitus and pos_neg_p POS 29%, NEG 69% ; in Urine bcs virtsasta ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011397",
-          "reason": "by Test strip if the urine blood subtest (osatutk.) is strictly a dipstick assay."
-        }
-      ]
-    },
-    {
-      "row_id": 5122,
-      "omop_concept_id": "1091779",
-      "omop_concept_name": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Specimen",
-      "reasoning": "Vibrio cholerae+parahaemolyticus+vulnificus DNA bcs vibriospp.(vulnificus/parahaemolyticus/cholerae) (DNA assumed from this 3-species panel) ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code",
+      "row_id": 5177,
+      "omop_concept_id": "42742320",
+      "omop_concept_name": "Chimerism (engraftment) analysis, post transplantation specimen (eg, hematopoietic stem cell), includes comparison to previously performed baseline analyses; without cell selection",
+      "reasoning": "Chimerism analysis bcs 'mkimer' ('molekyylikimerismi') ; without cell selection bcs bare 'b-mkimer' without cell-subset qualifier ; no LOINC blood chimerism concept in candidates",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3005988",
-          "reason": "Culture identification in Specimen if this code represents Vibrio culture rather than a 3-species multiplex PCR."
-        },
-        {
-          "omop_concept_id": "21493468",
-          "reason": "Stool NAA if the unprefixed code is specifically a stool PCR assay."
+          "omop_concept_id": "42742321",
+          "reason": "If 'b-mkimer' includes sorted cell selection (e.g., CD3/CD33)"
         }
       ]
+    },
+    {
+      "row_id": 5178,
+      "omop_concept_id": "3044045",
+      "omop_concept_name": "Cell count and Differential panel - Body fluid",
+      "reasoning": "Cell count and Differential panel bcs 'diffi' and analyte_meaning 'Solut, erittelylaskenta; Leukosyytit, erittelylaskenta' ; Body fluid bcs uncertain specimen prefix 'bu-' (possibly bursal or other body fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050452",
+          "reason": "Leukogram panel - Blood if 'bu-' represents a blood/buffy-coat variant"
+        },
+        {
+          "omop_concept_id": "37393316",
+          "reason": "SNOMED 'Differential white cell count' has no specimen restriction, since 'bu-' is unclear"
+        }
+      ]
+    },
+    {
+      "row_id": 5179,
+      "omop_concept_id": "3031270",
+      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi C6 Ab bcs 'c6-indeksi' and ref [,1.09] (C6 Lyme index cutoff) ; [Units/volume] bcs closest available property for C6 index ; in Serum bcs no specimen stated in code, standard specimen for bare C6 index",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033987",
+          "reason": "Has target_unit '[arb'U]' matching dimensionless index and 19,200 records, though adds 'by Immunoassay' not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 5180,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' ; in Capillary blood bcs 'cb-' prefix ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5181,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate /1.73 sq M bcs 'ckd-epi-yhtälö', UNIT 'ml/min/173m2', deciles 38-99, and ref [59,] ; Creatinine-based formula (CKD-EPI) bcs 'ckd-epi' without Cystatin C or 2021 qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 formula if the laboratory switched to the 2021 equation"
+        },
+        {
+          "omop_concept_id": "36660257",
+          "reason": "Creatinine and Cystatin C-based CKD-EPI formula if cystatin C is included"
+        }
+      ]
+    },
+    {
+      "row_id": 5182,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs 'covid-19ag' ; [Presence] bcs pos_neg_p NEG 97% ; in Respiratory system specimen bcs no specific respiratory sub-site in code ; by Rapid immunoassay bcs 'hoi' ('hoitotesti' / POC rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Upper respiratory specimen if collected exclusively as nasopharyngeal/nasal swab"
+        },
+        {
+          "omop_concept_id": "757685",
+          "reason": "SARS-CoV+SARS-CoV-2 Ag if the rapid assay does not distinguish SARS-CoV from SARS-CoV-2"
+        }
+      ]
+    },
+    {
+      "row_id": 5183,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs 'd-dimer' and ref [0,0.5] mg/l (FEU cutoff) ; [Mass/volume] bcs UNIT 'mg/l' and deciles 0.16-1.6 ; in Platelet poor plasma bcs no specimen stated in code, standard plasma D-dimer specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048530",
+          "reason": "DDU form if DDU units were used, though 0.5 mg/L cutoff indicates FEU"
+        },
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Whole blood rapid immunoassay if 'd-dimer' includes whole-blood POC tests"
+        }
+      ]
+    },
+    {
+      "row_id": 5184,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs 'd-dimer' and ref [0,0.5] (FEU cutoff) ; [Mass/volume] bcs pos_neg_p ABOVE/BELOW censored numeric results and ref [0,0.5] ; in Platelet poor plasma bcs no specimen stated in code, standard plasma D-dimer specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048530",
+          "reason": "DDU form if DDU units were used"
+        }
+      ]
+    },
+    {
+      "row_id": 5185,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk [Likelihood] bcs 'down-riskisuhde' (Down syndrome risk ratio) ; in Fetus bcs ',2.-sikiö' (2nd fetus)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5186,
+      "omop_concept_id": "3006567",
+      "omop_concept_name": "Chloride [Moles/time] in 24 hour Urine",
+      "reasoning": "Chloride bcs 'cl' and LongName 'dU-Kloridi' ; [Moles/time] bcs UNIT 'mmol' for 24h collection, deciles 82-309, and ref [85,260] ; in 24 hour Urine bcs 'du-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5187,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score Calculated by FIB4 bcs 'fibrosis-4-indeksi' and deciles 0.74-2.55 ; in Serum bcs no specimen stated in code (FIB-4 uses serum transaminases plus blood platelets)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED 'Fibrosis-4 index' does not assume 'in Serum'"
+        }
+      ]
+    },
+    {
+      "row_id": 5188,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score Calculated by FIB4 bcs 'fibrosis-4indeksi' and deciles 0.54-2.53 ; in Serum bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED 'Fibrosis-4 index' does not assume 'in Serum'"
+        }
+      ]
+    },
+    {
+      "row_id": 5189,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score Calculated by FIB4 bcs 'fibrosis-4indeksi,klooni', deciles 0.73-2.47, and ref [,2.67] (FIB-4 high-risk cutoff) ; in Serum bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED 'Fibrosis-4 index' does not assume 'in Serum'"
+        }
+      ]
+    },
+    {
+      "row_id": 5190,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'fp-kol-ind' ('Kolesteroli-indeksi', suffix_meaning 'Index', blank MEASUREMENT_UNIT, hand-entered UNIT 'mmol/l') is a cholesterol ratio/index (typically Total/HDL cholesterol, ref <4), not Non-HDL cholesterol; no cholesterol ratio concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5191,
+      "omop_concept_id": "3010566",
+      "omop_concept_name": "Parathyrin.intact [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs 'pthint' ; [Moles/volume] bcs UNIT 'pmol/l', deciles 4.2-60.4, and ref [1,6.8] ; in Serum or Plasma bcs 'fp-' fasting plasma prefix (no --fasting PTH candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5192,
+      "omop_concept_id": "3044045",
+      "omop_concept_name": "Cell count and Differential panel - Body fluid",
+      "reasoning": "Cell count and Differential panel bcs 'diffi' and analyte_meaning 'Solut, erittelylaskenta; Leukosyytit, erittelylaskenta' ; Body fluid bcs uncertain local specimen prefix 'hc-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050452",
+          "reason": "Leukogram panel - Blood if 'hc-' denotes a blood specimen"
+        },
+        {
+          "omop_concept_id": "37393316",
+          "reason": "SNOMED 'Differential white cell count' has no specimen restriction, since 'hc-' is unclear"
+        }
+      ]
+    },
+    {
+      "row_id": 5193,
+      "omop_concept_id": "3052851",
+      "omop_concept_name": "Hemolysis interference index of Serum or Plasma",
+      "reasoning": "Hemolysis interference index bcs 'hemolyysi-indeksi' and deciles 0-0.1 ; in Serum or Plasma bcs no specimen stated in code, inferred from standard chemistry interference index",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174475",
+          "reason": "SNOMED 'Haemolysis index' has no specimen restriction"
+        }
+      ]
+    },
+    {
+      "row_id": 5194,
+      "omop_concept_id": "43533584",
+      "omop_concept_name": "Insulin-like growth factor-I [Z-score] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs 'igf1' ; [Z-score] bcs 'sd-score' and deciles -2 to 2.5 ; in Serum or Plasma bcs no specimen stated in code, standard IGF-1 specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5195,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'ikäryhmä' ('age group') is a non-laboratory demographic/administrative attribute despite the erroneous unit 'mmol/l'",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5196,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs 'koira,hils' ('koira, hilse' = dog dander) and ref [,0.35] (IgE cutoff) ; [Units/volume] bcs UNIT 'u/ml' and deciles 0.37-29 ; in Serum bcs no specimen stated in code, standard IgE specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5197,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs 'koira,hils' and ref [,0.35] ; [Units/volume] bcs deciles 0.39-16 and pos_neg_p BELOW 79% (censored quantitative results <0.35) ; in Serum bcs no specimen stated in code, standard IgE specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5198,
+      "omop_concept_id": "3051611",
+      "omop_concept_name": "Lipemic interference index of Serum or Plasma",
+      "reasoning": "Lipemic interference index bcs 'lipemia-indeksi' and deciles -0.04 to 0.17 ; in Serum or Plasma bcs no specimen stated in code, inferred from standard chemistry interference index",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5199,
+      "omop_concept_id": "3048559",
+      "omop_concept_name": "Fetal Nuchal fold [Multiple of the median] Thickness US",
+      "reasoning": "Fetal Nuchal fold Thickness US bcs 'nt' (nuchal translucency) and ',2.-sikiö' (fetus) ; [Multiple of the median] bcs 'mom' in 'ntmomk2'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763531",
+          "reason": "Weight-adjusted NT MoM if 'k2' denotes maternal-weight adjustment"
+        },
+        {
+          "omop_concept_id": "44807138",
+          "reason": "SNOMED 'Nuchal translucency multiple of median' matches NT phrasing directly"
+        }
+      ]
+    },
+    {
+      "row_id": 5200,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs 'cl' and LongName 'P -Kloridi' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 98-111, and ref [99,111] ; in Serum or Plasma bcs 'p-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5201,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs 'cl' and LongName 'P -Kloridi' ; [Moles/volume] bcs deciles 97-110 and ref [96,111] ; in Serum or Plasma bcs 'p-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5202,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'p-einr', UNIT 'inr', and deciles 1.8-3.2 ; in Platelet poor plasma bcs 'p-' prefix ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5203,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'p-inr' (UNIT 'form' at 0% unit_share is an erroneous unit) ; in Platelet poor plasma bcs 'p-' prefix ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5204,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr', UNIT 'inr', deciles 1.5-3.3, and ref [2,3] ; in Platelet poor plasma bcs 'p-' prefix ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5205,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'p-inr' (UNIT 'ng' at 0% unit_share is an erroneous unit) ; in Platelet poor plasma bcs 'p-' prefix ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5206,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr', ref [2,3] / [2,3.5], and pos_neg_p ABOVE/BELOW censored numbers ; in Platelet poor plasma bcs 'p-' prefix ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5207,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' and quantitative deciles 1.0-2.8 (value_missing_p 37.13 <= 80 despite '-o') ; in Platelet poor plasma bcs 'p-' prefix ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5208,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs 'kloridi' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 94-108, and ref [96,111] ; in Serum or Plasma bcs 'p-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5209,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs 'fidd' in 'p-tkfiddo' and ref [,0.5] mg/l (FEU cutoff) ; [Mass/volume] bcs UNIT 'mg/l' and deciles 0.14-1.27 ; in Platelet poor plasma bcs 'p-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Immunoassay.FEU concept with target_unit mg/L if method Immunoassay is preferred"
+        },
+        {
+          "omop_concept_id": "3048530",
+          "reason": "DDU form if DDU units were used"
+        }
+      ]
+    },
+    {
+      "row_id": 5210,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs 'fidd' in 'p-tkfiddo' ; [Mass/volume] bcs quantitative deciles 0.18-1.7 (value_missing_p 15.56 <= 80) ; in Platelet poor plasma bcs 'p-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048530",
+          "reason": "DDU form if DDU units were used"
+        }
+      ]
+    },
+    {
+      "row_id": 5211,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs 'covid-19ag' ; [Presence] bcs pos_neg_p POS 2%, NEG 91% ; in Respiratory system specimen bcs no sub-site stated in code ; by Rapid immunoassay bcs 'pika' (rapid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Upper respiratory specimen if collected exclusively as nasal/nasopharyngeal swab"
+        }
+      ]
+    },
+    {
+      "row_id": 5212,
+      "omop_concept_id": "3042605",
+      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' ; in Platelet poor plasma or blood bcs ambiguous 'ps-' prefix (likely plasma/serum or fingerstick blood, not pharyngeal secretion) ; by Coagulation assay bcs standard INR LOINC",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032080",
+          "reason": "INR in Blood if 'ps-' is a whole-blood/POC code"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "INR in Capillary blood if 'ps-' means 'pistos' (fingerstick)"
+        },
+        {
+          "omop_concept_id": "3022217",
+          "reason": "INR in Platelet poor plasma if 'ps-' means plasma/serum"
+        }
+      ]
+    },
+    {
+      "row_id": 5213,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'pt-ada-ind' is an adenosine deaminase index/ratio (deciles 0.3-2.3), whereas all ADA candidates in the list are enzymatic activity/volume (U/L), activity/mass, or generic ADA activity measurements",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5214,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score Calculated by FIB4 bcs 'fibrosis-4indeksi', UNIT '1', deciles 0.65-2.52, and ref [,2.67] ; in Serum bcs LOINC specimen (code uses 'pt-' patient prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED 'Fibrosis-4 index' has no 'in Serum' qualifier, matching 'pt-'"
+        }
+      ]
+    },
+    {
+      "row_id": 5215,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'pt-obd-his' is a clinical autopsy histopathology investigation ('obduktio' + 'histologia'), and the candidate list lacks a clinical autopsy histology concept (offering only teaching/conference autopsy reviews or generic histopathology)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5216,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'pt-ureaindeksi' has no LongName, unit, or value deciles, so it cannot be confirmed whether it is Urea reduction ratio (4092505) or another urea ratio/index",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5217,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs 'alb' in 's-albind' ; [Mass/volume] bcs UNIT 'g/l' and deciles 34.4-47.1 ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5218,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs 'alb' in 's-albind' ; [Mass/volume] bcs deciles 33.3-46 and ref [34.8,46.1]/[36.1,47.5] (g/L adult albumin) ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5219,
+      "omop_concept_id": "3018308",
+      "omop_concept_name": "Bromide [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bromide bcs 'br' and LongName 'S -Bromidi' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5220,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs 'cl' and LongName 'S -Kloridi' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 98-108, and ref [99,111] ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5221,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'s-eläiner' is an animal dander/epithelium multi-allergen IgE mix/panel ('eläin' = animal, 'er' = erittely), and the candidate list contains only individual animal dander IgE tests (dog, cat, cow, horse, rabbit)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5222,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'s-eläiner' is an animal dander/epithelium multi-allergen IgE mix/panel, and the candidate list contains only individual animal dander IgE tests",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5223,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'s-heinäer' is a grass pollen multi-allergen IgE mix/panel ('heinä' = grass, 'er' = erittely), and the candidate list contains only individual grass species IgE tests",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5224,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'s-kubico' cannot be identified (no LongName, unit, values, or guess), and no matching candidate exists in the list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5225,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "'saline' is a saline negative control (all deciles 0), and no general saline negative control concept is in the candidate list (only veterinary pathogen ratios and IGRA spot count)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5226,
+      "omop_concept_id": "40761863",
+      "omop_concept_name": "Trisomy 13 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 13 risk [Likelihood] bcs 'tr13riskisuhde' ; in Fetus bcs ',2.-sikiö' (2nd fetus)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5227,
+      "omop_concept_id": "3047352",
+      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 18 risk [Likelihood] bcs 'tr18riskisuhde' ; in Fetus bcs ',2.-sikiö' (2nd fetus)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5228,
+      "omop_concept_id": "3007733",
+      "omop_concept_name": "Chloride [Moles/volume] in Urine",
+      "reasoning": "Chloride bcs 'cl' and LongName 'U -Kloridi' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles 30-174 ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5229,
+      "omop_concept_id": "3005219",
+      "omop_concept_name": "Iodine [Mass/volume] in Urine",
+      "reasoning": "Iodine bcs 'i' in 'u-i' (LongName 'U -Jodidi') ; [Mass/volume] bcs UNIT 'ug/l', deciles 45-307, and WHO iodine ref [100,199] ; in Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030704",
+          "reason": "Iodide [Mass/volume] in Urine matches LongName 'U -Jodidi' literally, though 0 OHDSI records vs 137k for Iodine"
+        }
+      ]
+    },
+    {
+      "row_id": 5230,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs 'kre' in 'u-kreintp' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 2.4-13.5, and ref [2.7,19] ; in Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5231,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified by Culture bcs 'odling' (Swedish for culture) and pos_neg_p NEG 27% ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "Most rows in group 115 (14 of 15) could be mapped cleanly, including specific three-species *Vibrio* panels (5113, 5122), HPV plus reflex cytology (5114), serum free kappa/lambda ratios (5115, 5120), serum pH (5118), and urine presence subtests (5116, 5121). Only row 5109 (`bl-bal`) was left unmapped because its LongName explicitly defines it as a hospital-specific variable BAL panel and no generic BAL panel exists in the candidates. Two notable gaps in LOINC candidates were seen: `pt-brdil` (5119) required falling back to an OMOP Extension concept (`738874`) because LOINC lacks a bronchodilation test panel in the candidates (the search also pulled `Pulmonary vasodilator test panel`, which is a different cardiovascular procedure), and `vibriospp.` without `nukl.haponos` (5122) had no species-group `[Presence]` concept without `DNA`. Earlier guesses on `5116` and `5121` added `by Test strip` that the Finnish names do not state, and guesses on `5108`, `5111`, `5115`, and `5122` assumed specimens (`Blood`, `Serum`, `Stool`) absent from the codes themselves."
+  "reflection": "In group 115, 53 of 68 rows could be mapped—including chloride across multiple specimens (`ab-cl`, `b-cl`, `du-cl`, `p-cl`, `s-cl`, `u-cl`), INR (`p-inr`, `p-einr`, `p-inr-o`, `cb-inr-o`, `ps-inr`), D-dimer (`b-d-dimer`, `d-dimer`, `p-tkfiddo`), interference indices (`-h-ind`, `-i-ind`, `-l-ind`, `hemolyysi-indeksi`, `lipemia-indeksi`), `fibrosis-4` scores, `ckd-epi-yhtälö`, `fp-pthint`, `igf1-pitoisuudensd-score`, `koira,hils`, `s-albind`, `s-br`, `u-i`, `u-kreintp`, `u-odling`, COVID-19 rapid antigen tests, and fetal trisomy/NT MoM risks. Several rows could not be mapped because the candidate pool lacked the right concept: multi-allergen IgE mixes (`s-eläiner`, `s-heinäer`) only retrieved individual species, `asat/trombosyytit-indeksi` (APRI) only retrieved FIB-4 and AST/ALT, `pt-ada-ind` (ADA ratio/index) only retrieved U/L activity concepts, `afer-diffi` lacked an apheresis-product differential panel without full CBC, `pt-obd-his` lacked clinical autopsy histology, and `saline` lacked a generic negative control. Notably, the earlier pass's guess for `fp-kol-ind` (`Cholesterol.non HDL ... --fasting`) together with a hand-imputed `UNIT = mmol/l` on a blank `MEASUREMENT_UNIT` steered the search away from cholesterol ratio/index (`Total/HDL`), leaving no ratio concept in the candidates; similarly `bu-diffi`, `hc-diffi`, `ps-inr`, and `pt-ureaindeksi` highlight unclear/local prefixes or missing value distributions that would benefit from `LongName` lookup."
 }

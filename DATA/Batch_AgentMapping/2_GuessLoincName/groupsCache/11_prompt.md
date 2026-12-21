@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,61 +158,43 @@ Here is group 11 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 373 | 10299 | mmol/l | mmol/l | 25390 | 6491 | 99% | name+unit+values | 0 | [1.14, 1.19, 1.21, 1.24, 1.25, 1.27, 1.29, 1.31, 1.35] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] | A[8918] |  |  |  |  |  |
-| 374 | 10900 |  |  | 1521 | 1097 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 375 | 11086 | % | % | 802 | 262 | 99% | name+unit+values | 0 | [12.4, 12.7, 12.9, 13.1, 13.4, 13.8, 14.3, 15.3, 17] | AF[,15] AM[,14] | N[794];A[8] |  |  |  |  |  |
-| 376 | 11554 |  |  | 25524 | 6501 | 100% | name+values | 0.54 | [7.36, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46, 7.48] |  |  |  |  |  |  |  |
-| 377 | 11564 | mmol/l | mmol/l | 22675 | 5845 | 99% | name+unit+values | 0 | [1.12, 1.18, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31, 1.35] |  |  |  |  |  |  |  |
-| 378 | 11615 | ug/l | ug/l | 1551 | 69 | 97% | name+unit+values | 0 | [61, 74, 86, 101, 118, 137.9, 160, 195, 248.5] |  |  |  |  |  |  |  |
-| 379 | 11616 | ug/l | ug/l | 3186 | 112 | 99% | name+unit+values | 0 | [5.2, 6.1, 6.7, 7.4, 8, 8.7, 9.6, 10.7, 12.6] |  |  |  |  |  |  |  |
-| 380 | 11659 | ug/l | ug/l | 974 | 254 | 94% | name+unit+values | 0 | [0.1, 0.16, 0.24, 0.36, 0.55, 0.82, 1.57, 3.19, 9.43] |  | A[863] |  |  |  |  |  |
-| 381 | 11663 |  |  | 507 | 353 | 63% | name | 100 |  |  |  | BELOW 97% |  |  |  |  |
-| 382 | 11664 |  |  | 764 | 727 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 383 | 13187 | % | % | 1165 | 761 | 84% | name+unit+values | 0 | [8, 12, 19, 27, 38, 51, 67, 81, 92] |  |  |  |  |  |  |  |
-| 384 | 13189 | % | % | 558 | 397 | 96% | name+unit+values | 0 | [36, 61, 75, 84, 89, 92, 95, 97, 98] |  |  |  |  |  |  |  |
-| 385 | 13192 |  |  | 600 | 528 | 74% | name | 100 |  |  |  |  |  |  |  |  |
-| 386 | 13193 |  |  | 604 | 530 | 74% | name | 100 |  |  |  |  |  |  |  |  |
-| 387 | 13982 | ug/l | ug/l | 936 | 294 | 50% | name+unit+values | 0 | [0.007, 0.009, 0.011, 0.014, 0.018, 0.024, 0.032, 0.054, 0.092] |  |  |  |  |  |  |  |
-| 388 | 13982 |  |  | 950 | 304 | 50% | name | 100 |  |  |  |  |  |  |  |  |
-| 389 | 13983 | ug/l | ug/l | 860 | 325 | 78% | name+unit+values | 0 | [0.014, 0.03, 0.052, 0.087, 0.124, 0.175, 0.271, 0.406, 0.749] |  |  |  |  |  |  |  |
-| 390 | 13984 | ug/l | ug/l | 985 | 300 | 79% | name+unit+values | 0 | [0.018, 0.056, 0.135, 0.302, 0.848, 2.5, 5.13, 6.87, 8.98] |  |  |  |  |  |  |  |
-| 391 | 14272 | e9/l | e9/l | 84724 | 9616 | 100% | name+unit+values | 0 | [1.08, 1.73, 2.24, 2.73, 3.24, 3.83, 4.61, 5.76, 8.02] | AF[1.5,6.7] AM[1.5,6.7] | A[25759] |  |  |  |  |  |
-| 392 | 14273 | e9/l | e9/l | 681 | 511 | 91% | name+unit+values | 0 | [0.07, 0.11, 0.15, 0.17, 0.22, 0.26, 0.34, 0.46, 0.66] |  | A[157] |  |  |  |  |  |
-| 393 | 14346 | g/l | g/l | 3889 | 1671 | 100% | name+unit+values | 0 | [35.3, 38.3, 40.1, 41.4, 42.6, 43.6, 44.6, 45.8, 47.5] | AF[41.9,53.5] AM[41.9,53.5] | A[1630] |  |  |  |  |  |
-| 394 | 14347 | g/l | g/l | 3883 | 1667 | 99% | name+unit+values | 0 | [1.3, 1.5, 1.6, 1.6, 1.7, 1.8, 1.9, 2.1, 2.5] | AF[1,2.1] AM[1,2.1] | A[629] |  |  |  |  |  |
-| 395 | 14348 | g/l | g/l | 3880 | 1670 | 99% | name+unit+values | 0 | [5.5, 5.9, 6.3, 6.6, 6.8, 7.2, 7.5, 7.9, 8.7] | AF[5.1,8.1] AM[5.1,8.1] | A[790] |  |  |  |  |  |
-| 396 | 14349 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.6, 3.8, 4, 4.2, 4.4, 4.5, 4.7, 5, 5.3] | AF[3.8,5.8] AM[3.8,5.8] | A[730] |  |  |  |  |  |
-| 397 | 14350 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [1.8, 2.1, 2.2, 2.4, 2.6, 2.8, 3.1, 3.6, 4.8] | AF[0.9,3.4] AM[0.9,3.4] | A[826] |  |  |  |  |  |
-| 398 | 14351 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.5, 5, 6.2, 7.1, 8, 8.9, 10.2, 12, 16.5] | AF[4.7,12.2] AM[4.7,12.2] | A[1407] |  |  |  |  |  |
-| 399 | 14352 | g/l | g/l | 3664 | 1529 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1.9, 4.3, 7.7, 14.5] | AF[,0] AM[,0] | A[1462] |  |  |  |  |  |
-| 400 | 14353 | g/l | g/l | 627 | 391 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[38] |  |  |  |  |  |
-| 401 | 14354 | g/l | g/l | 524 | 362 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |
-| 402 | 21318 |  |  | 793 | 642 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 403 | 21550 |  |  | 2882 | 346 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
-| 404 | 21585 | ug/l | ug/l | 1430 | 276 | 81% | name+unit+values | 0 | [0.09, 0.14, 0.25, 0.51, 1.4, 3.24, 5.53, 7.58, 10.4] |  | A[444] |  |  |  |  |  |
-| 405 | 21586 |  |  | 2059 | 2045 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 406 | 21595 |  |  | 775 | 350 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 407 | 21610 |  |  | 707 | 695 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 408 | 21622 | ug/l | ug/l | 16261 | 821 | 99% | name+unit+values | 0 | [4.8, 5.8, 6.6, 7.4, 8.1, 9, 9.9, 11.1, 12.9] |  |  |  |  |  |  |  |
-| 409 | 21773 |  |  | 2660 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 410 | 21795 |  |  | 2962 | 2484 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 411 | 21808 |  |  | 845 | 844 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 412 | 21904 | ml/min/173m2 | ml/min/173m2 | 889 | 521 | 100% | name+unit+values | 0 | [19, 26, 32, 38, 45, 52, 62, 72, 87] |  | A[718] |  |  |  |  |  |
-| 413 | 21905 |  |  | 1603 | 578 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 414 | 21909 |  |  | 1415 | 1186 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |
-| 415 | 22059 |  |  | 576 | 574 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 416 | 22083 |  |  | 4338 | 2291 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 417 | 22108 | s | s | 750 | 646 | 96% | name+unit+values | 0 | [31, 33, 34, 35, 37, 38, 41, 45, 57] |  |  |  |  |  |  |  |
-| 418 | 5381 | mmol/l | mmol/l | 853 | 560 | 93% | name+unit+values | 0 | [18.3, 21, 22.6, 23.7, 24.7, 25.6, 26.6, 28.6, 31.5] |  | A[445] |  |  |  |  |  |
-| 419 | 5382 | mmol/l | mmol/l | 814 | 550 | 89% | name+unit+values | 0 | [-7.3, -4, -1.9, -0.7, 0.4, 1.5, 2.7, 4.2, 6.9] |  | A[411] |  |  |  |  |  |
-| 420 | 5383 | °c | °c | 854 | 563 | 93% | name+unit+values | 0 | [35.9, 36.3, 36.7, 36.9, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  |  |  |
-| 421 | 5384 | g/l | g/l | 851 | 559 | 93% | name+unit+values | 0 | [102, 114, 122, 128, 133, 139, 146, 153, 160] |  | A[380] |  |  |  |  |  |
-| 422 | 5385 | mmol/l | mmol/l | 569 | 436 | 94% | name+unit+values | 0 | [20.3, 22.7, 24, 25.3, 26.5, 27.5, 28.6, 29.6, 31.4] |  | A[238] |  |  |  |  |  |
-| 423 | 5387 | °c | °c | 568 | 436 | 94% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  |
-| 424 | 5388 | g/l | g/l | 568 | 436 | 94% | name+unit+values | 0 | [94, 109, 118, 127, 134, 141, 147, 153, 160] |  | A[251] |  |  |  |  |  |
-| 425 | 5389 | mmol/l | mmol/l | 503 | 191 | 95% | name+unit+values | 0 | [17.9, 19.4, 20.4, 21.3, 22.1, 23, 23.8, 25, 27] |  | A[293] |  |  |  |  |  |
-| 426 | 5401 | g/l | g/l | 503 | 191 | 95% | name+unit+values | 0 | [104, 110, 116, 122, 127, 133, 140, 147, 159] |  |  |  |  |  |  |  |
-| 427 | 54070 |  |  | 748 | 545 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 428 | 5408 | mmol/l | mmol/l | 561 | 431 | 93% | name+unit+values | 0 | [4.8, 5.3, 5.6, 6.1, 6.5, 7.1, 8.2, 10, 14.5] |  | A[346] |  |  |  |  |  |
-| 429 | pl-7 |  |  | 1164 | 1043 | 100% | name | 100 |  |  |  | POS 2%, NEG 87% |  |  | Placenta |  |
+| 498 | as-neut+eo | % | % | 313 | 179 | 66% | name+unit+values | 12.78 | [3, 6, 8, 12, 15, 20, 30, 43, 71] |  |  |  |  |  | Ascitic fluid |  |
+| 499 | as-neut+eo |  |  | 159 | 72 | 34% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  |
+| 500 | b-dextro | mmol/l | mmol/l | 307 | 222 | 100% | name+unit+values | 0 | [5.2, 5.6, 5.9, 6.2, 6.5, 6.9, 7.6, 8.4, 11] |  |  |  |  |  | Blood |  |
+| 501 | b-neu | % | % | 2479 | 1037 | 40% | name+unit+values | 0 | [40, 46, 50, 54, 57, 60, 63, 67, 72] | AF[41,81] AM[41,81] MF[41,81] | A[360] |  |  |  | Blood |  |
+| 502 | b-neu | e9/l | e9/l | 3653 | 1173 | 60% | name+unit+values | 0 | [1.97, 2.44, 2.8, 3.17, 3.58, 4.02, 4.61, 5.53, 6.91] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | A[531] |  |  |  | Blood |  |
+| 503 | b-neutp | % | % | 184 | 162 | 100% | name+unit+values | 0 | [41, 46, 51, 54, 58, 61, 65, 68, 73] |  | L[14] |  |  |  | Blood |  |
+| 504 | b-neutr | % | % | 2372 | 414 | 8% | name+unit+values | 0 | [43.1, 47.6, 51.8, 55, 57.9, 61, 64.4, 68.4, 74.4] | AF[40,75] AM[40,75] | N[59];A[308] |  |  |  | Blood |  |
+| 505 | b-neutr | e9/l | e9/l | 28857 | 11196 | 92% | name+unit+values | 0 | [2.01, 2.51, 2.94, 3.35, 3.76, 4.23, 4.81, 5.62, 7.11] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | N[107];A[4654] |  |  |  | Blood |  |
+| 506 | b-neutrof | e9/l | e9/l | 11558 | 6969 | 100% | name+unit+values | 0 | [2.2, 2.7, 3.1, 3.5, 3.9, 4.4, 4.97, 5.8, 7.3] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | A[440];L[92];H[1101] |  |  |  | Blood |  |
+| 507 | b-neuvspr |  |  | 257 | 174 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 508 | b-pseudtr |  |  | 172 | 148 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  |
+| 509 | b-pseutro | e9/l | e9/l | 222 | 176 | 90% | name+unit+values | 0 | [53, 81, 94, 114, 142, 165, 196, 226, 263] |  |  |  |  |  | Blood |  |
+| 510 | b-pseutrom |  |  | 115 | 101 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 511 | l-neut(a) | % | % | 681298 | 85656 | 99% | name+unit+values | 0 | [41, 48, 52, 55, 59, 62, 66, 70, 77] | AF[41,81] AM[41,81] MF[36,76] MM[36,76] | N[274824];A[42948];L[35780];H[22861] |  |  |  | Leukocyte |  |
+| 512 | l-neut(a) |  |  | 3467 | 1313 | 1% | name | 100 |  | AF[41,81] AM[41,81] MM[36,77] | N[1054];A[19] |  |  |  | Leukocyte |  |
+| 513 | l-neut-hy | % | % | 146 | 123 | 100% | name+unit+values | 1.37 | [47, 56, 58, 62, 65, 68, 72, 76, 81] |  | A[19] |  |  |  | Leukocyte |  |
+| 514 | l-neut-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[40,75] | N[88];L[13];H[10] |  |  |  | Leukocyte |  |
+| 515 | l-neut-m | % | % | 7328 | 2222 | 91% | name+unit+values | 0 | [20, 31, 39, 46, 52, 58, 65, 73, 82] | AF[35,72] AM[35,72] | N[17];A[3217] |  |  |  | Leukocyte | Supine (lying down) |
+| 516 | l-neut-m |  |  | 764 | 339 | 9% | name+values | 48.17 | [10, 17, 21.5, 26, 35, 43, 52, 62, 78] | AF[35,72] AM[35,72] | N[31];A[413] |  |  |  | Leukocyte | Supine (lying down) |
+| 517 | l-neutr | % | % | 109397 | 23559 | 99% | name+unit+values | 0 | [44, 49, 53, 56, 59, 62, 66, 70, 76] | AF[41,81] AM[41,81] MF[41,81] MM[41,81] | N[5230];A[12601] |  |  |  | Leukocyte |  |
+| 518 | l-neutr | e9/l | e9/l | 296 | 39 | 0% | name+unit | 0 |  |  | A[65] |  |  |  | Leukocyte |  |
+| 519 | l-neutr |  |  | 309 | 223 | 0% | name | 100 |  | AF[41,81] AM[41,81] | N[9] |  |  |  | Leukocyte |  |
+| 520 | l-neutrof | % | % | 1733 | 461 | 100% | name+unit+values | 0 | [41, 47, 51, 53, 56, 59, 62, 66, 71] | AF[40,76] AM[40,76] | A[246] |  |  |  | Leukocyte |  |
+| 521 | li-neu |  |  | 218 | 206 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 522 | li-neur1 |  |  | 295 | 272 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 523 | li-neut+eo | % | % | 622 | 479 | 37% | name+unit+values | 64.15 | [0, 1, 3, 9, 26, 38, 58, 65, 80] | AF[0,6] AM[0,6] | A[137] |  |  |  | Cerebrospinal fluid |  |
+| 524 | li-neut+eo |  |  | 975 | 841 | 58% | name | 100 |  | AF[0,6] AM[0,6] |  |  |  |  | Cerebrospinal fluid |  |
+| 525 | neutro | % | % | 7687 | 5978 | 100% | name+unit+values | 0 | [49, 54, 58, 60.2, 64, 66, 69, 73, 78] | AF[40,75] AM[40,75] MF[40,75] MM[40,75] | L[181];H[1135] |  |  |  |  |  |
+| 526 | neutrof | % | % | 432 | 50 | 80% | name+unit | 0 |  |  | N[6] |  |  |  |  |  |
+| 527 | neutrof |  |  | 108 | 17 | 20% | name | 20.37 |  |  |  |  |  |  |  |  |
+| 528 | neutros | % | % | 18074 | 13208 | 100% | name+unit+values | 0 | [42.9, 47.4, 50.4, 53.1, 55.5, 57.9, 60.6, 63.7, 68.1] | AF[40,75] AM[40,75] MF[40,75] | L[1072];H[493] |  |  |  |  |  |
+| 529 | p-nest-pt |  |  | 530 | 308 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 530 | p-nest-vt |  |  | 2207 | 936 | 100% | name | 99.09 |  |  | N[453] |  |  |  | Plasma |  |
+| 531 | pd-neut+eo | % | % | 588 | 67 | 61% | name+unit+values | 16.67 | [14, 23, 32, 44, 53, 65, 75, 84, 89] |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 532 | pd-neut+eo |  |  | 372 | 79 | 39% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 533 | s-neu |  |  | 277 | 258 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 534 | s-neur1 |  |  | 320 | 288 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 535 | sy-neut+eo | % | % | 2019 | 1307 | 62% | name+unit+values | 15.8 | [10, 27, 46, 60, 71, 79, 86, 90, 94] | AF[0,25] AM[0,25] | N[13];A[625] |  |  |  | Synovial fluid |  |
+| 536 | sy-neut+eo |  |  | 1246 | 980 | 38% | name+values | 90.85 | [18, 39, 50, 62, 73, 77, 84, 89, 92] | AF[0,25] AM[0,25] | N[6];A[64];H[24] |  |  |  | Synovial fluid |  |
 

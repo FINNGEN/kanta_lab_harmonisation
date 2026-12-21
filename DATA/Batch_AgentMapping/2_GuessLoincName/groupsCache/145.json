@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 6576,
+      "loinc_name_guess": "Epstein Barr virus nuclear Ab in Serum"
+    },
+    {
+      "row_id": 6577,
+      "loinc_name_guess": "Epstein Barr virus Ab in Serum"
+    },
+    {
+      "row_id": 6578,
+      "loinc_name_guess": "Epstein Barr virus nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6579,
+      "loinc_name_guess": "Epstein Barr virus nuclear Ab in Serum"
+    },
+    {
+      "row_id": 6580,
+      "loinc_name_guess": "Epstein Barr virus Ab in Serum"
+    },
+    {
+      "row_id": 6581,
+      "loinc_name_guess": "Epstein Barr virus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6582,
+      "loinc_name_guess": "Epstein Barr virus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6583,
+      "loinc_name_guess": "Epstein Barr virus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6584,
+      "loinc_name_guess": "Epstein Barr virus IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6585,
+      "loinc_name_guess": "Epstein Barr virus IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6586,
+      "loinc_name_guess": "Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6587,
+      "loinc_name_guess": "Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6588,
+      "loinc_name_guess": "Epstein Barr virus Ab in Serum"
+    },
+    {
+      "row_id": 6589,
+      "loinc_name_guess": "Epstein Barr virus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6590,
+      "loinc_name_guess": "Epstein Barr virus IgM Ab in Serum"
+    },
+    {
+      "row_id": 6591,
+      "loinc_name_guess": "Epstein Barr virus Ab in Serum"
+    }
+  ],
+  "reflection": "Key ambiguities in this EBV serology group: (1) Finnish codes such as `s-ebvabg` and `s-ebvabm` name generic IgG/IgM antibodies without specifying viral capsid antigen (VCA), whereas LOINC heavily uses `Epstein Barr virus capsid IgG Ab` / `IgM Ab` alongside plain `Epstein Barr virus IgG Ab` / `IgM Ab`; keeping the plain name avoids over-specifying, though the next step should check VCA concepts. (2) `s-ebvab` (n=14,833, almost identical to `s-ebvabg` n=14,637 and `s-ebvabm` n=14,778) has 100% missing numeric values and no `pos_neg_p` data, suggesting it may be a serology panel order (`Epstein Barr virus Ab panel - Serum`) rather than a single total-antibody measurement, even though its `LongName` lacks explicit bundle markers. (3) Local non-standard names without units frequently leave 50% or more of text results outside standard `POS`/`NEG`/`ABOVE`/`BELOW` parsing (e.g., row 6590 with `NEG 50%, BELOW 4%`), making scale assignment harder when Finnish qualitative words like `negatiivinen` or `reaktiivinen` are not normalized into `pos_neg_p`."
+}

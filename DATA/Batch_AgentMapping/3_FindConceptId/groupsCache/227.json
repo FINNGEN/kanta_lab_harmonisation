@@ -1,0 +1,528 @@
+{
+  "rows": [
+    {
+      "row_id": 9996,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no LOINC concept for Fetal RhD [Presence] in maternal blood/plasma by PCR/NAA; candidate 46236730 specifies MS.MALDI-TOF, 3034603 is RHD genotype rather than fetal RhD presence, and 745526/745568 are CPT4 billing/deprecated codes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9997,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative billing code ('laskutusta varten' = for billing) rather than a reported laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9998,
+      "omop_concept_id": "21493468",
+      "omop_concept_name": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Vibrio cholerae+parahaemolyticus+vulnificus DNA bcs 'vibriospp.(vulnificus/parahaemolyticus/cholerae)nukl.haponos' ; [Presence] bcs pos_neg_p 'NEG 97%' ; in Stool bcs prefix 'f-' (Feces) ; by NAA with non-probe detection bcs 'nukl.haponos' states NAA and 21493468 has higher record_count than probe detection 37021202",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021202",
+          "reason": "Same component, specimen and NAA method but with probe detection, which is typical for real-time PCR ('nukl.haponos' does not specify probe vs non-probe)"
+        }
+      ]
+    },
+    {
+      "row_id": 9999,
+      "omop_concept_id": "3019309",
+      "omop_concept_name": "Folate [Moles/volume] in Red Blood Cells",
+      "reasoning": "Folate bcs 'folaatti(fe-folaat)' ; [Moles/volume] bcs UNIT 'nmol/l' and values 1455-2767 ; in Red Blood Cells bcs 'fe-' (fasting erythrocyte, matching reference range 1187-2854; no fasting RBC folate candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10000,
+      "omop_concept_id": "645339",
+      "omop_concept_name": "Human papilloma virus 16 E6+E7 mRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 E6+E7 mRNA bcs 'hpv-gt16aptimapanther' (Hologic Aptima HPV targets E6/E7 mRNA; out-of-target gap as no in_target HPV 16 mRNA concept exists) ; [Presence] bcs pos_neg_p 'POS 19%, NEG 81%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10001,
+      "omop_concept_id": "645864",
+      "omop_concept_name": "Human papilloma virus 18+45 E6+E7 mRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18+45 E6+E7 mRNA bcs 'hpv-gt18-45aptimapanther' (Hologic Aptima HPV targets E6/E7 mRNA; out-of-target gap as no in_target Specimen concept exists) ; [Presence] bcs pos_neg_p 'POS 13%, NEG 87%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10002,
+      "omop_concept_id": "36660114",
+      "omop_concept_name": "Human papilloma virus E6+E7 mRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus E6+E7 mRNA bcs 'hpvaptimapanther' (Hologic Aptima HPV targets E6/E7 mRNA) ; [Presence] bcs pos_neg_p 'POS 37%, NEG 63%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10003,
+      "omop_concept_id": "40768795",
+      "omop_concept_name": "Lymph node Pathology biopsy report",
+      "reasoning": "Lymph node bcs prefix 'ln-' and LongName 'Ln-Vartijaimusolmuketutkimus (sentinel node)' ; Pathology biopsy report bcs 'pad' (patologis-anatominen diagnoosi, histopathologic biopsy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028879",
+          "reason": "Generic 'Pathologic findings' if a findings concept is preferred over a biopsy report concept, though it drops the Lymph node specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 10004,
+      "omop_concept_id": "44786869",
+      "omop_concept_name": "Apixaban [Mass/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Apixaban bcs 'p-afxaapi' and LongName 'P -Apiksabaani' ; [Mass/volume] bcs UNIT 'ug/l' and values 28-252 ; in Platelet poor plasma by Chromogenic method bcs 'afxa' and LongName 'estovaikutus hyytymistekijä Xa:han' (anti-FXa chromogenic coagulation assay)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055442",
+          "reason": "Methodless 'Apixaban [Mass/volume] in Serum or Plasma' if Chromogenic method is not explicitly stated enough by 'afxa'"
+        }
+      ]
+    },
+    {
+      "row_id": 10005,
+      "omop_concept_id": "44786869",
+      "omop_concept_name": "Apixaban [Mass/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Apixaban bcs 'p-afxaapi' and LongName 'P -Apiksabaani' ; [Mass/volume] bcs pos_neg_p 'BELOW 95%' (quantitative censored below limit, Finnish anti-Xa DOAC unit ug/l) ; in Platelet poor plasma by Chromogenic method bcs 'afxa' and LongName 'estovaikutus hyytymistekijä Xa:han'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055442",
+          "reason": "Methodless 'Apixaban [Mass/volume] in Serum or Plasma' if Chromogenic method is considered unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 10006,
+      "omop_concept_id": "44816763",
+      "omop_concept_name": "Rivaroxaban [Mass/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Rivaroxaban bcs 'p-afxariv' and LongName 'P -Rivaroksabaani' ; [Mass/volume] bcs UNIT 'ug/l' and values 23-265 ; in Platelet poor plasma by Chromogenic method bcs 'afxa' and LongName 'estovaikutus hyytymistekijä Xa:han'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055458",
+          "reason": "Methodless 'Rivaroxaban [Mass/volume] in Serum or Plasma' if Chromogenic method is considered unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 10007,
+      "omop_concept_id": "44816763",
+      "omop_concept_name": "Rivaroxaban [Mass/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Rivaroxaban bcs 'p-afxariv' and LongName 'P -Rivaroksabaani' ; [Mass/volume] bcs pos_neg_p 'BELOW 96%' (quantitative censored below limit, Finnish anti-Xa DOAC unit ug/l) ; in Platelet poor plasma by Chromogenic method bcs 'afxa' and LongName 'estovaikutus hyytymistekijä Xa:han'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055458",
+          "reason": "Methodless 'Rivaroxaban [Mass/volume] in Serum or Plasma' if Chromogenic method is considered unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 10008,
+      "omop_concept_id": "3025684",
+      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Heparin unfractionated bcs 'p-antifactorix-aktiivisuus(hep.estovaikutusak' ('antifactori X' + heparin inhibitory effect; no generic Heparin candidate exists) ; [Units/volume] bcs UNIT 'iu/ml' and values 0.13-0.78 ; in Platelet poor plasma by Chromogenic method bcs anti-FXa heparin assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006792",
+          "reason": "LMW Heparin [Units/volume] in Platelet poor plasma by Chromogenic method, as code does not specify unfractionated vs LMW heparin"
+        },
+        {
+          "omop_concept_id": "40769146",
+          "reason": "Methodless Heparin unfractionated [Units/volume] in Platelet poor plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 10009,
+      "omop_concept_id": "3025684",
+      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Heparin unfractionated bcs 'p-antifxa' and LongName 'hepariinin estovaikutus aktivoituneeseen hyytymistekijä X' (no generic Heparin candidate exists) ; [Units/volume] bcs UNIT 'iu/ml' and values 0.13-0.69 ; in Platelet poor plasma by Chromogenic method bcs anti-FXa assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006792",
+          "reason": "LMW Heparin [Units/volume] in Platelet poor plasma by Chromogenic method, as code does not specify unfractionated vs LMW heparin"
+        },
+        {
+          "omop_concept_id": "40769146",
+          "reason": "Methodless Heparin unfractionated [Units/volume] in Platelet poor plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 10010,
+      "omop_concept_id": "3025684",
+      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Heparin unfractionated bcs 'p-antifxa' and LongName 'hepariinin estovaikutus aktivoituneeseen hyytymistekijä X' (no generic Heparin candidate exists) ; [Units/volume] bcs UNIT 'u/ml' and values 0.14-0.9 ; in Platelet poor plasma by Chromogenic method bcs anti-FXa assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006792",
+          "reason": "LMW Heparin [Units/volume] in Platelet poor plasma by Chromogenic method, as code does not specify unfractionated vs LMW heparin"
+        },
+        {
+          "omop_concept_id": "40769146",
+          "reason": "Methodless Heparin unfractionated [Units/volume] in Platelet poor plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 10011,
+      "omop_concept_id": "3025684",
+      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Heparin unfractionated bcs 'p-antifxa' and LongName 'hepariinin estovaikutus aktivoituneeseen hyytymistekijä X' (no generic Heparin candidate exists) ; [Units/volume] bcs pos_neg_p 'ABOVE 2%, BELOW 93%' (quantitative censored at limits, Finnish unit IU/ml) ; in Platelet poor plasma by Chromogenic method bcs anti-FXa assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006792",
+          "reason": "LMW Heparin [Units/volume] in Platelet poor plasma by Chromogenic method, as code does not specify unfractionated vs LMW heparin"
+        },
+        {
+          "omop_concept_id": "40769146",
+          "reason": "Methodless Heparin unfractionated [Units/volume] in Platelet poor plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 10012,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs 'p-urea,resirkulaatio' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.3-23.5 ; in Serum or Plasma bcs prefix 'p-' (Plasma); 'resirkulaatio' dialysis sampling context has no separate LOINC candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235781",
+          "reason": "Urea [Moles/volume] in Serum, Plasma or Blood if broader specimen is acceptable"
+        }
+      ]
+    },
+    {
+      "row_id": 10013,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk bcs 'down,trisomianmääritettyriskisuhde' ; [Likelihood] bcs 'riskisuhde' (risk ratio) ; in Fetus bcs fetal trisomy 21 risk calculation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10014,
+      "omop_concept_id": "3049207",
+      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
+      "reasoning": "Fetal Trisomy 21 risk Based on maternal age bcs 'down,äidiniänmukainenriskisuhde' ; [Likelihood] bcs 'riskisuhde' (risk ratio)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10015,
+      "omop_concept_id": "3031203",
+      "omop_concept_name": "Blood pressure panel",
+      "reasoning": "Blood pressure panel bcs 'pt-rr' and analyte_meaning 'Verenpaine' with no unit or values (order/panel for Riva-Rocci blood pressure)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4326744",
+          "reason": "SNOMED 'Blood pressure' if treated as a single observation concept rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10016,
+      "omop_concept_id": "3000423",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs 'anca,perinukleaarinen' ; [Presence] bcs value_missing_p 100 and no unit/titer ; in Serum bcs prefix 's-' ; by Immunofluorescence bcs 'värjäytymiskuvio' (staining pattern)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036588",
+          "reason": "Methodless 'Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum' if 'värjäytymiskuvio' is not treated as explicitly stating immunofluorescence"
+        }
+      ]
+    },
+    {
+      "row_id": 10017,
+      "omop_concept_id": "3016193",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Presence] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs 'anca,sytoplasminen' (c-ANCA) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs prefix 's-' ; by Immunofluorescence bcs 'värjäytymiskuvio' (staining pattern)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10018,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs 'apututkimusneuvolalletr1seulvarten' ('tr1seul' = first trimester trisomy screening) ; Serum or Plasma bcs prefix 's-' (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050402",
+          "reason": "First trimester maternal screen with nuchal translucency panel if the helper code bundles the ultrasound NT measurement"
+        }
+      ]
+    },
+    {
+      "row_id": 10019,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'tehtyposantutk.rek.siirtoavarten' is too truncated/garbled to identify the analyte ('posan') with certainty and no matching concept exists in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10020,
+      "omop_concept_id": "3036603",
+      "omop_concept_name": "Volume of Urine",
+      "reasoning": "Volume bcs 'tilavuus' and UNIT 'ml' (values 360-1400) ; of Urine bcs 'keräysvirtsa' (timed collection without specified hours; no LOINC 'timed urine' volume concept exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014026",
+          "reason": "SNOMED 'Specimen volume measurement for timed urine collection' captures the timed-collection qualifier ('keräysvirtsa') but is non-LOINC without a target_unit"
+        },
+        {
+          "omop_concept_id": "4227850",
+          "reason": "SNOMED 'Timed urine volume' captures 'keräysvirtsa' but has 0 records and no target_unit"
+        }
+      ]
+    },
+    {
+      "row_id": 10021,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs 'tilavuus' and UNIT 'ml' (values 900-3217) ; of 24 hour Urine bcs 'vuorokausivirtsa'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10022,
+      "omop_concept_id": "36305828",
+      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
+      "reasoning": "Drugs of abuse screen W Reflex confirm panel bcs 'työpaikanhuumeseulontajavarmistus,4yhdistettä' (workplace drug screen and confirmation) ; Urine bcs standard specimen for workplace drug testing (not stated explicitly in code; 4-compound breadth not in LOINC)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if confirmation is reported under a separate code"
+        }
+      ]
+    },
+    {
+      "row_id": 10023,
+      "omop_concept_id": "36305828",
+      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
+      "reasoning": "Drugs of abuse screen W Reflex confirm panel bcs 'työpaikanhuumeseulontajavarmistus,7yhdistettä' (workplace drug screen and confirmation) ; Urine bcs standard specimen for workplace drug testing (not stated explicitly in code; 7-compound breadth not in LOINC)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if confirmation is reported under a separate code"
+        }
+      ]
+    },
+    {
+      "row_id": 10024,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs 'työpaikanhuumetutkimus4a' (workplace drug test) ; Urine bcs standard workplace specimen (not stated in code) ; by Screen method bcs confirmation is not stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305828",
+          "reason": "Drugs of abuse screen W Reflex confirm panel - Urine if workplace test 4a includes reflex confirmation"
+        },
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED 'Drug of abuse screen' which does not assume Urine specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 10025,
+      "omop_concept_id": "36305828",
+      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
+      "reasoning": "Drugs of abuse screen W Reflex confirm panel bcs 'työpaikanhuumeseul6sisalv' ('sisäl. v.' = includes confirmation) ; Urine bcs prefix 'u-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if 'sisalv' means something other than confirmation"
+        }
+      ]
+    },
+    {
+      "row_id": 10026,
+      "omop_concept_id": "3019150",
+      "omop_concept_name": "Specific gravity of Urine by Refractometry",
+      "reasoning": "Specific gravity bcs 'virtsanominaispaino' and values 1.005-1.024 ; of Urine bcs prefix 'u-' and 'virtsan' ; by Refractometry bcs 0.001 increments in value_deciles rule out manual test strip (and no methodless LOINC candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4147583",
+          "reason": "SNOMED 'Specific gravity of urine' has no method qualifier, as method is not explicitly written in the code"
+        },
+        {
+          "omop_concept_id": "3039919",
+          "reason": "Specific gravity of Urine by Automated test strip, which can also be used for urine drug validity checks"
+        }
+      ]
+    },
+    {
+      "row_id": 10027,
+      "omop_concept_id": "42868423",
+      "omop_concept_name": "Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma parvum DNA bcs 'ureaplasmaparvum' (identified by nucleic acid amplification) ; [Presence] bcs pos_neg_p 'POS 27%, NEG 73%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs standard PCR method for U. parvum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10028,
+      "omop_concept_id": "3039962",
+      "omop_concept_name": "Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma urealyticum DNA bcs 'ureaplasmaurealyticum' ; [Presence] bcs pos_neg_p 'POS 11%, NEG 89%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs standard PCR method for U. urealyticum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10029,
+      "omop_concept_id": "40768795",
+      "omop_concept_name": "Lymph node Pathology biopsy report",
+      "reasoning": "Lymph node bcs 'vartijaimusolmuketutkimus' (sentinel lymph node study) ; Pathology biopsy report bcs ',for' (formalin-fixed surgical pathology biopsy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028879",
+          "reason": "Generic 'Pathologic findings' if a findings concept is preferred over a report concept"
+        }
+      ]
+    },
+    {
+      "row_id": 10030,
+      "omop_concept_id": "40768795",
+      "omop_concept_name": "Lymph node Pathology biopsy report",
+      "reasoning": "Lymph node bcs 'vartijaimusolmuketutkimus' (sentinel lymph node study) ; Pathology biopsy report bcs 'formaliinifiksaatio' (formalin-fixed surgical pathology biopsy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028879",
+          "reason": "Generic 'Pathologic findings' if a findings concept is preferred over a report concept"
+        }
+      ]
+    },
+    {
+      "row_id": 10031,
+      "omop_concept_id": "1091779",
+      "omop_concept_name": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Specimen",
+      "reasoning": "Vibrio cholerae+parahaemolyticus+vulnificus DNA bcs 'vibriospp.(vulnificus/parahaemolyticus/cholerae)' ; [Presence] bcs pos_neg_p 'NEG 100%' ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493468",
+          "reason": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection if this is a stool PCR test"
+        },
+        {
+          "omop_concept_id": "37021202",
+          "reason": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with probe detection if this is a stool PCR test"
+        }
+      ]
+    },
+    {
+      "row_id": 10032,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'alb/krea' ; [Ratio] bcs UNIT 'mg/mmol' (target_unit g/mol = mg/mmol) and reference range [0,3] ; in Urine bcs 'virtsan'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10033,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'alb/krea' ; [Ratio] bcs standard Finnish U-AlbKre reporting in mg/mmol (target_unit g/mol) ; in Urine bcs 'virtsan'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034485",
+          "reason": "Albumin/Creatinine [Mass Ratio] in Urine if reported in mg/g"
+        }
+      ]
+    },
+    {
+      "row_id": 10034,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs 'happamuus/emäksisyys' and values 5.5-7 ; of Urine bcs 'virtsan' ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10035,
+      "omop_concept_id": "3022826",
+      "omop_concept_name": "Microalbumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Microalbumin/Creatinine bcs 'virtsanmikroalbumiini:u-albumiininja-kreatiniininsuhde' ; [Ratio] bcs reference range [,3] (mg/mmol = target_unit g/mol) ; in Urine bcs 'virtsan' and 'u-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020682",
+          "reason": "Albumin/Creatinine [Ratio] in Urine, as the code also spells out 'u-albumiinin ja -kreatiniinin suhde'"
+        }
+      ]
+    },
+    {
+      "row_id": 10036,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'virtsansolujenhl7-siirtoon' specifies generic urine cells ('virtsan solujen') without specifying cell type (erythrocytes, leukocytes, or epithelial cells); candidate list has no 'Cells [#/volume] in Urine' concept, and 43054874 is in Body fluid (wrong specimen and target_unit 10*9/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10037,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'virtsansolujenhl7-siirtoon' specifies generic urine cells ('virtsan solujen') without specifying cell type; candidate list has no 'Cells [#/volume] in Urine' concept, and 43054874 is in Body fluid (wrong specimen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10038,
+      "omop_concept_id": "4298391",
+      "omop_concept_name": "Arterial blood pressure",
+      "reasoning": "Arterial blood pressure bcs 'vp-dop' and LongName 'Valtimopaine, dopplermittaus' (Doppler method and peripheral artery site not represented in a matching generic candidate)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4354254",
+          "reason": "Non-invasive arterial pressure, which also fits peripheral Doppler cuff pressure"
+        },
+        {
+          "omop_concept_id": "3031203",
+          "reason": "Blood pressure panel (LOINC), though Doppler arterial pressure is typically a single systolic pressure rather than a systolic/diastolic panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10039,
+      "omop_concept_id": "4101912",
+      "omop_concept_name": "Pulse volume recorder plethysmography",
+      "reasoning": "Pulse volume recorder plethysmography bcs 'vp-ple' and LongName 'Valtimopaine ja verenvirtaus, pletysmografi' (arterial pressure and blood flow by plethysmography)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4082379",
+          "reason": "Plethysmographic monitoring as a more general SNOMED plethysmography concept"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 38 of 44 rows; left 6 unmapped (9996 fetal RhD missing a suitable LOINC PCR/NAA in maternal blood/plasma candidate, 9997 billing-only crossmatch code, 10019 garbled truncated analyte 'posan', and 10036-10037 generic urine cells lacking a 'Cells [#/volume] in Urine' candidate). Key candidate and target gaps: (1) HPV 16 and 18+45 E6+E7 mRNA in Specimen concepts (645339, 645864) were chosen as exact matches for Aptima Panther despite `in_target = FALSE`, whereas general HPV E6+E7 mRNA (36660114) is `in_target = TRUE`; (2) generic `Heparin [Units/volume] in Platelet poor plasma by Chromogenic method` was absent from the candidates for rows 10008-10011 (`p-antifxa` and typo `p-antifactorix`), forcing selection of `Heparin unfractionated` with `LMW Heparin` as alternative; (3) no LOINC methodless `Specific gravity of Urine` or `Volume of timed urine` existed; and (4) Doppler arterial pressure (`vp-dop`) only had site-specific Doppler SNOMED concepts rather than a generic Doppler arterial pressure."
+}

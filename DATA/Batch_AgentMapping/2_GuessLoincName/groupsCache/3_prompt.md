@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,42 +158,45 @@ Here is group 3 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 81 | b-pvk(pi) |  |  | 995 | 596 | 100% | name | 100 |  |  | N[995] |  |  |  | Blood |  |
-| 82 | b-pvk+eo |  |  | 1366 | 987 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 83 | b-pvk+ne |  |  | 301722 | 44680 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 84 | b-pvk+ner |  |  | 560 | 233 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 85 | b-pvk+t+e |  |  | 1492 | 977 | 100% | name | 100 |  |  | N[85] |  |  |  | Blood |  |
-| 86 | b-pvk+t+n |  |  | 20015 | 2353 | 100% | name | 100 |  |  | N[211] |  |  |  | Blood |  |
-| 87 | b-pvk+t+ne |  |  | 1150 | 244 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 88 | b-pvk+t+r |  |  | 713 | 521 | 100% | name | 100 |  |  | N[172] |  |  |  | Blood |  |
-| 89 | b-pvk+tkd,baso | % | % | 4387 | 573 | 50% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9] | AF[0,1] AM[0,1] MF[0,1] | N[4097];H[290] |  |  |  | Blood |  |
-| 90 | b-pvk+tkd,baso | e9/l | e9/l | 4346 | 573 | 50% | name+unit+values | 0 | [0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06] | AF[0,0.09] AM[0,0.09] MF[0,0.09] | N[4219];H[127] |  |  |  | Blood |  |
-| 91 | b-pvk+tkd,eo | % | % | 4389 | 573 | 50% | name+unit+values | 0 | [0.3, 1, 1.4, 1.9, 2.4, 2.9, 3.5, 4.3, 5.7] | AF[1,6] AM[1,6] MF[1,6] | N[3127];L[873];H[389] |  |  |  | Blood |  |
-| 92 | b-pvk+tkd,eo | e9/l | e9/l | 4356 | 573 | 50% | name+unit+values | 0 | [0.02, 0.07, 0.1, 0.13, 0.16, 0.2, 0.24, 0.3, 0.39] | AF[0.01,0.4] AM[0.01,0.4] MF[0.01,0.4] | N[3682];L[292];H[382] |  |  |  | Blood |  |
-| 93 | b-pvk+tkd,eryt | e12/l | e12/l | 4432 | 574 | 99% | name+unit+values | 0 | [3.7, 4, 4.2, 4.3, 4.5, 4.6, 4.7, 4.88, 5.1] | AF[3.9,5.2] AM[4.2,5.7] MF[3.9,5.2] | N[3388];L[917];H[127] |  |  |  | Blood |  |
-| 94 | b-pvk+tkd,hb | g/l | g/l | 4432 | 574 | 99% | name+unit+values | 0 | [110, 120, 126, 130, 134, 138, 141, 145, 152] | AF[117,155] AM[134,167] MF[117,155] | N[3118];L[1177];H[137] |  |  |  | Blood |  |
-| 95 | b-pvk+tkd,hkr | osuus | ratio | 4431 | 574 | 99% | name+unit+values | 0 | [0.34, 0.365, 0.38, 0.39, 0.401, 0.41, 0.42, 0.43, 0.445] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] | N[3396];L[919];H[116] |  |  |  | Blood |  |
-| 96 | b-pvk+tkd,ig | % | % | 4380 | 572 | 50% | name+unit+values | 0 | [0, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3, 0.4, 0.7] |  |  |  |  |  | Blood |  |
-| 97 | b-pvk+tkd,ig | e9/l | e9/l | 4330 | 572 | 50% | name+unit+values | 0 | [0, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.03, 0.06] |  |  |  |  |  | Blood |  |
-| 98 | b-pvk+tkd,leuk | e9/l | e9/l | 4441 | 574 | 99% | name+unit+values | 0 | [4.6, 5.2, 5.8, 6.4, 7, 7.6, 8.3, 9.2, 10.7] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] | N[3025];L[58];H[1358] |  |  |  | Blood |  |
-| 99 | b-pvk+tkd,lymph | % | % | 4402 | 573 | 50% | name+unit+values | 0 | [14.6, 18.8, 22.2, 24.9, 27.9, 30.8, 33.8, 37.6, 42.6] | AF[18,52] AM[18,52] MF[18,52] | N[3535];L[788];H[79] |  |  |  | Blood |  |
-| 100 | b-pvk+tkd,lymph | e9/l | e9/l | 4367 | 573 | 50% | name+unit+values | 0 | [1.07, 1.3, 1.5, 1.67, 1.87, 2.05, 2.27, 2.58, 3.02] | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[3502];L[662];H[203] |  |  |  | Blood |  |
-| 101 | b-pvk+tkd,mch | pg | pg | 4427 | 573 | 99% | name+unit+values | 0 | [27, 29, 29, 30, 30, 31, 31, 32, 32] | AF[27,33] AM[27,33] MF[27,33] | N[4004];L[265];H[158] |  |  |  | Blood |  |
-| 102 | b-pvk+tkd,mchc | g/l | g/l | 4422 | 573 | 99% | name+unit+values | 0 | [317, 323, 327, 330, 333, 336, 340, 344, 349] | AF[320,355] AM[320,355] MF[320,355] | N[3651];L[608];H[163] |  |  |  | Blood |  |
-| 103 | b-pvk+tkd,mcv | fl | fl | 4433 | 574 | 99% | name+unit+values | 0 | [84, 86, 88, 89, 90, 92, 93, 94, 96] | AF[82,98] AM[82,98] MF[82,98] | N[4013];L[231];H[189] |  |  |  | Blood |  |
-| 104 | b-pvk+tkd,mono | % | % | 4397 | 572 | 50% | name+unit+values | 0 | [6.4, 7.5, 8.2, 8.8, 9.4, 10, 10.7, 11.6, 13.1] | AF[4,12] AM[4,12] MF[4,12] | N[3640];L[41];H[716] |  |  |  | Blood |  |
-| 105 | b-pvk+tkd,mono | e9/l | e9/l | 4365 | 573 | 50% | name+unit+values | 0 | [0.41, 0.48, 0.54, 0.59, 0.65, 0.7, 0.78, 0.87, 1.03] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] | N[3168];L[10];H[1187] |  |  |  | Blood |  |
-| 106 | b-pvk+tkd,neut | % | % | 4407 | 573 | 50% | name+unit+values | 0 | [43.3, 48, 51.8, 55.3, 58.5, 61.7, 65.4, 69.3, 74.3] | AF[35,72] AM[35,72] MF[35,72] | N[3684];L[112];H[611] |  |  |  | Blood |  |
-| 107 | b-pvk+tkd,neut | e9/l | e9/l | 4373 | 573 | 50% | name+unit+values | 0 | [2.18, 2.66, 3.1, 3.54, 4, 4.52, 5.12, 5.92, 7.36] | AF[1.6,6.3] AM[1.6,6.3] MF[1.6,6.3] | N[3534];L[106];H[733] |  |  |  | Blood |  |
-| 108 | b-pvk+tkd,rdw | % | % | 4300 | 568 | 99% | name+unit+values | 0.02 | [12.5, 12.8, 13.2, 13.5, 13.8, 14.1, 14.6, 15.1, 16.5] | AF[0,15] AM[0,14] MF[0,15] | N[2998] |  |  |  | Blood |  |
-| 109 | b-pvk+tkd,trom | e9/l | e9/l | 4413 | 573 | 99% | name+unit+values | 0 | [164, 191, 210, 228, 247, 268, 293, 327, 371] | AF[150,360] AM[150,360] MF[150,360] | N[3610];L[282];H[521] |  |  |  | Blood |  |
-| 110 | b-pvk-t |  |  | 1651 | 579 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 111 | b-pvk-tkd |  |  | 5226 | 1045 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 112 | b-pvkt |  |  | 543141 | 99400 | 100% | name | 100 |  |  | A[46] |  |  |  | Blood |  |
-| 113 | b-pvkt+re |  |  | 3049 | 2179 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 114 | b-pvktkdr |  |  | 6464 | 1616 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 115 | b-pvktmdp |  |  | 1012 | 857 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 116 | b-pvktnee |  |  | 9809 | 610 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 117 | b-pvktp |  |  | 5212 | 3895 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 118 | pvk+neut |  |  | 535 | 221 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 115 | 11736 |  |  | 267 | 255 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 116 | 11737 |  |  | 157 | 139 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 117 | 11821 | mosm/kgh2o | mosm/kgh2o | 465 | 259 | 97% | name+unit+values | 0 | [295, 346, 388, 420, 453, 489, 528, 602, 670] |  | A[52] |  |  |  |  |  |
+| 118 | 21318 |  |  | 793 | 642 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 119 | 21550 |  |  | 2882 | 346 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
+| 120 | 21585 | ug/l | ug/l | 1430 | 276 | 81% | name+unit+values | 0 | [0.09, 0.14, 0.25, 0.51, 1.4, 3.24, 5.53, 7.58, 10.4] |  | A[444] |  |  |  |  |  |
+| 121 | 21585 |  |  | 333 | 85 | 19% | name | 100 |  |  |  |  |  |  |  |  |
+| 122 | 21586 |  |  | 2059 | 2045 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 123 | 21594 |  |  | 422 | 248 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 124 | 21595 |  |  | 775 | 350 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 125 | 21610 |  |  | 707 | 695 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 126 | 21622 | ug/l | ug/l | 16261 | 821 | 99% | name+unit+values | 0 | [4.8, 5.8, 6.6, 7.4, 8.1, 9, 9.9, 11.1, 12.9] |  |  |  |  |  |  |  |
+| 127 | 21622 |  |  | 198 | 138 | 1% | name | 100 |  |  |  | BELOW 86% |  |  |  |  |
+| 128 | 21623 | ug/l | ug/l | 378 | 43 | 94% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 129 | 21665 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 130 | 21666 |  |  | 134 | 126 | 100% | name | 100 |  |  |  | NEG 93% |  |  |  |  |
+| 131 | 21667 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 132 | 21668 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 133 | 21669 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 134 | 21674 |  |  | 134 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 135 | 21736 |  |  | 122 | 106 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 136 | 21741 | u/ml | u/ml | 135 | 120 | 100% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.02, 0.03, 0.1, 0.45, 16.9] |  | A[31] |  |  |  |  |  |
+| 137 | 21743 |  |  | 103 | 102 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 138 | 21767 | u/ml | u/ml | 220 | 218 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.06, 0.08, 0.11, 0.14, 0.3, 0.9] |  | A[37] |  |  |  |  |  |
+| 139 | 21773 |  |  | 2660 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 140 | 21777 | mg/l | mg/l | 246 | 242 | 100% | name+unit+values | 0 | [16, 20, 25, 31, 37, 42, 49, 60.44, 85] |  | A[140] |  |  |  |  |  |
+| 141 | 21792 | mg | mg | 353 | 232 | 71% | name+unit+values | 0 | [98, 137, 172, 220, 317, 531, 981, 1710, 3100] |  | A[315] |  |  |  |  |  |
+| 142 | 21792 |  |  | 142 | 105 | 29% | name | 100 |  |  |  |  |  |  |  |  |
+| 143 | 21794 |  |  | 149 | 144 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 144 | 21795 |  |  | 2962 | 2484 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 145 | 21808 |  |  | 845 | 844 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 146 | 21816 | u/l | u/l | 256 | 206 | 94% | name+unit+values | 0 | [0, 0, 0, 0, 1, 3, 5, 9, 20] |  |  |  |  |  |  |  |
+| 147 | 21819 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 148 | 21820 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 149 | 21821 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 150 | 21822 |  |  | 457 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 151 | 21904 | ml/min/173m2 | ml/min/173m2 | 889 | 521 | 100% | name+unit+values | 0 | [19, 26, 32, 38, 45, 52, 62, 72, 87] |  | A[718] |  |  |  |  |  |
+| 152 | 21905 |  |  | 1603 | 578 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 153 | 21909 |  |  | 1415 | 1186 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |
+| 154 | 23581 |  |  | 105 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 155 | 23583 |  |  | 390 | 383 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

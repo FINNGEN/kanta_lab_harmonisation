@@ -1,0 +1,621 @@
+{
+  "rows": [
+    {
+      "row_id": 9333,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test: '-askirje' is a local administrative/document code",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9334,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test: '-kskäynt' is an administrative visit code",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9335,
+      "omop_concept_id": "3010493",
+      "omop_concept_name": "Viscosity of Serum",
+      "reasoning": "Viscosity bcs '-viskos.' (viskositeetti) ; in Serum bcs no specimen stated in the code, highest record_count among serum/plasma/blood viscosity candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024316",
+          "reason": "No specimen prefix in '-viskos.'; could be Plasma viscosity instead of Serum"
+        },
+        {
+          "omop_concept_id": "3028652",
+          "reason": "No specimen prefix in '-viskos.'; could be whole Blood viscosity instead of Serum"
+        }
+      ]
+    },
+    {
+      "row_id": 9336,
+      "omop_concept_id": "1616323",
+      "omop_concept_name": "Hereditary breast and gynecologic cancer multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Hereditary breast and gynecologic cancer multigene analysis bcs 'brovcore' (breast/ovarian core panel) ; in Blood or Tissue bcs 'b-' prefix (Blood) ; by Molecular genetics method bcs implied by multigene cancer panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "709880",
+          "reason": "CPT4 panel specifically for hereditary breast/ovarian/endometrial cancer genes, but LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 9337,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'b-jxkoe' is a generic/unidentifiable local code ('xkoe') that cannot be mapped to a specific analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9338,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no Sodium, Potassium, and Creatinine panel in Blood; mapping 'b-nakkrea' to Sodium and Potassium panel or Electrolytes panel would drop Creatinine",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9339,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs 'sop.koe' (sopivuuskoe) ; [Interpretation] bcs 'NEG 7%' and qualitative nature of compatibility testing ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9340,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs 'sopkoe' (sopivuuskoe) ; [Interpretation] bcs compatibility test result ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9341,
+      "omop_concept_id": "4091300",
+      "omop_concept_name": "Dexamethasone suppression test",
+      "reasoning": "Dexamethasone suppression test bcs 'deksametasoni-koe,lyhyt' ; SNOMED used because no matching LOINC concept for the short/overnight test is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4090967",
+          "reason": "'lyhyt' (short/overnight) clinically corresponds to the 1 mg low-dose dexamethasone suppression test"
+        },
+        {
+          "omop_concept_id": "44805651",
+          "reason": "'lyhyt' clinically measures cortisol after overnight dexamethasone"
+        }
+      ]
+    },
+    {
+      "row_id": 9342,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'e-allover' is too ambiguous to identify the analyte reliably, and no candidate covers an antibody test in Red Blood Cells ('e-' prefix)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9343,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'ekg-atk' and LongName 'EKG, sisältäen tietokoneanalyysin' ; no 12-lead qualifier stated in the code or LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical resting ECG with computer analysis is typically a 12-lead EKG panel, though '12 lead' is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 9344,
+      "omop_concept_id": "3018913",
+      "omop_concept_name": "Phosphate [Moles/volume] in Blood",
+      "reasoning": "Phosphate bcs 'fosfori' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'kokoveren' (whole blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "value_deciles [10.8..13.2] mmol/l all flagged N reflect total whole-blood elemental phosphorus (including intracellular organic phosphates) rather than inorganic phosphate"
+        }
+      ]
+    },
+    {
+      "row_id": 9345,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs 'glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'koneveri' (analyzer whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9346,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs 'kalium' ; [Moles/volume] bcs UNIT 'mmol/l' and whole-blood values [39.2..49.8] ; in Blood bcs 'kokoveren' (whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9347,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs 'kalium' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'koneveri' (analyzer whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9348,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs 'kloridi' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'koneveri' (analyzer whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9349,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs 'laktaatti' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'koneveri' (analyzer whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9350,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not an identifiable analyte: 'lks-kokeet' is a local/hospital bundle code ('LKS' tests)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9351,
+      "omop_concept_id": "3033836",
+      "omop_concept_name": "Magnesium [Moles/volume] in Blood",
+      "reasoning": "Magnesium bcs 'magnesium' ; [Moles/volume] bcs UNIT 'mmol/l' and total whole-blood values [1.33..1.69] ; in Blood bcs 'kokoveren' (whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9352,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'mb-phhco3,dialyysi,koneveri' is a pH and Bicarbonate panel in dialysis blood, and no candidate panel covers both pH and Bicarbonate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9353,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs 'natrium' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'koneveri' (analyzer whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9354,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'albkrea' ; [Ratio] bcs UNIT 'mg/mmol' matching target_unit 'g/mol' and ref ranges [,3.5]/[,2.5] ; in Urine bcs 'nu-' (night/morning urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9355,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'albkrea' ; [Ratio] bcs BELOW 50% (quantitative censored results) and ref ranges AF[,3.5] AM[,2.5] MM[,3] matching mg/mmol (g/mol) ; in Urine bcs 'nu-' (night/morning urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9356,
+      "omop_concept_id": "3007534",
+      "omop_concept_name": "oxyCODONE [Presence] in Specimen",
+      "reasoning": "oxyCODONE bcs 'oksikodoni' ; [Presence] bcs NEG 90% ; in Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000068",
+          "reason": "Qualitative oxycodone screens are most commonly performed on Urine, though 'oksikodoni' does not state the specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9357,
+      "omop_concept_id": "4150222",
+      "omop_concept_name": "Blood coagulation panel",
+      "reasoning": "Blood coagulation panel bcs 'p-vuotope' (plasma bleeding/coagulation panel); SNOMED used because LOINC candidates narrow to specific analytes (PT+aPTT or PT+aPTT+Fibrinogen) not stated in 'vuotope'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045509",
+          "reason": "LOINC plasma coagulation panel if 'vuotope' consists solely of PT and aPTT"
+        },
+        {
+          "omop_concept_id": "3048268",
+          "reason": "LOINC plasma coagulation panel if 'vuotope' consists of PT, aPTT, and Fibrinogen"
+        }
+      ]
+    },
+    {
+      "row_id": 9358,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue Pathology biopsy report bcs 'pad2luomea' (PAD = patologisanatominen diagnoosi of 2 skin nevi)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "SNOMED Histopathology test if the code represents the test order rather than the pathology biopsy report"
+        }
+      ]
+    },
+    {
+      "row_id": 9359,
+      "omop_concept_id": "40763091",
+      "omop_concept_name": "Bacteria identified in Peritoneal dialysis fluid by Culture",
+      "reasoning": "Bacteria identified bcs 'ba' ; in Peritoneal dialysis fluid bcs 'pd-' prefix ; by Culture bcs 'vi' (viljely) in 'pd-bavikäs'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9360,
+      "omop_concept_id": "4091300",
+      "omop_concept_name": "Dexamethasone suppression test",
+      "reasoning": "Dexamethasone suppression test bcs 'pt-deksametasonikoe,lyhyt' ; SNOMED used because no matching LOINC concept for the short/overnight test is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4090967",
+          "reason": "'lyhyt' (short/overnight) clinically corresponds to the 1 mg low-dose dexamethasone suppression test"
+        },
+        {
+          "omop_concept_id": "44805651",
+          "reason": "'lyhyt' clinically measures cortisol after overnight dexamethasone"
+        }
+      ]
+    },
+    {
+      "row_id": 9361,
+      "omop_concept_id": "4091300",
+      "omop_concept_name": "Dexamethasone suppression test",
+      "reasoning": "Dexamethasone suppression test bcs 'pt-dxm-r1' and LongName 'Pt-Deksametasoni-koe, lyhyt' ; SNOMED used because no matching LOINC concept for the short/overnight test is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4090967",
+          "reason": "'lyhyt' (short/overnight) clinically corresponds to the 1 mg low-dose dexamethasone suppression test"
+        },
+        {
+          "omop_concept_id": "44805651",
+          "reason": "'lyhyt' clinically measures cortisol after overnight dexamethasone"
+        }
+      ]
+    },
+    {
+      "row_id": 9362,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg,sisältäentietokoneanalyysin' ; no 12-lead qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical resting ECG with computer analysis is typically a 12-lead EKG panel, though '12 lead' is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 9363,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg,sisältäentietokoneanalyysin(malmin)(pi)' ; no 12-lead qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical resting ECG with computer analysis is typically a 12-lead EKG panel, though '12 lead' is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 9364,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg,sisältäätietokoneanalyysin' ; no 12-lead qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical resting ECG with computer analysis is typically a 12-lead EKG panel, though '12 lead' is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 9365,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekgsis[lt[entietokoneanalyysin' ; no 12-lead qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical resting ECG with computer analysis is typically a 12-lead EKG panel, though '12 lead' is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 9366,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekgsisältäentietokoneanalyysin' ; no 12-lead qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical resting ECG with computer analysis is typically a 12-lead EKG panel, though '12 lead' is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 9367,
+      "omop_concept_id": "21492784",
+      "omop_concept_name": "Miscellaneous allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Miscellaneous allergen IgE Ab bcs 'allcome' (allergen combi/mix IgE) ; [Units/volume] bcs standard Finnish IgE allergen reporting ; in Serum bcs 's-' prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "If 'S-AllComE' represents an inhalant allergen mix (Phadiatop) rather than a general/miscellaneous mix"
+        }
+      ]
+    },
+    {
+      "row_id": 9368,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not an identifiable analyte: 's-kemkäs' (kemiallinen käsittely) is a serum sample processing/administrative code",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9369,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no Nut mix IgE Ab concept for 's-pähcome' (only individual nut IgE concepts)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9370,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search did not return the standard Food Allergen Mix (fx5) IgE Ab concept for 's-ruocome' (only Food Allergen Mix 75 lacking peanut/soy and with target_unit 10*6.[iU]/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9371,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search did not return the standard Food Allergen Mix (fx5) IgE Ab concept for 's-ruocome' (only Food Allergen Mix 75 lacking peanut/soy and with target_unit 10*6.[iU]/L)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9372,
+      "omop_concept_id": "3015076",
+      "omop_concept_name": "Soybean IgE Ab [Units/volume] in Serum",
+      "reasoning": "Soybean IgE Ab bcs 'soijae' ; [Units/volume] bcs UNIT 'u/ml' and ref range [0,0.35] ; in Serum bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9373,
+      "omop_concept_id": "3015076",
+      "omop_concept_name": "Soybean IgE Ab [Units/volume] in Serum",
+      "reasoning": "Soybean IgE Ab bcs 'soijae' ; [Units/volume] bcs ref range AF[0,0.35] AM[,0.35] and BELOW 32% ; in Serum bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9374,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no Vasculitis or ANCA autoantibody panel for 's-vaskuab'",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9375,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 's-yskät' cannot be identified as a known serum laboratory analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9376,
+      "omop_concept_id": "21491252",
+      "omop_concept_name": "Selenium [Moles/volume] in Blood",
+      "reasoning": "Selenium bcs 'seleeni' ; [Moles/volume] bcs UNIT 'umol/l' and values [1.7..3.6] ; in Blood bcs 'kokoveren' (whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9377,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'sprxkoe1' is an ambiguous/generic external reference code ('xkoe1' to SPR) whose exact analyte cannot be confirmed",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9378,
+      "omop_concept_id": "3051409",
+      "omop_concept_name": "Alpha-1-Microglobulin/Creatinine [Mass Ratio] in Urine",
+      "reasoning": "Alpha-1-Microglobulin/Creatinine bcs 'a1mikre' ; [Mass Ratio] bcs closest candidate property for urine ratio ; in Urine bcs 'u-' prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "value_deciles [0.9..32.1] with 77 High flags out of 129 suggest mg/mmol ([Mass to Molar ratio], g/mol) rather than mg/g ([Mass Ratio], /10*3), which was not returned by search"
+        }
+      ]
+    },
+    {
+      "row_id": 9379,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'alb/kre' ; [Ratio] bcs UNIT 'g/mol' matching target_unit 'g/mol' ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9380,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'alb/kre' ; [Ratio] bcs UNIT 'mg/mmol' (= g/mol) and ref ranges [0,3] ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9381,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'alb/kre' ; [Ratio] bcs BELOW 78% and ref ranges AF[,3] AM[,3] matching mg/mmol (g/mol) ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9382,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs ',u-alb' component ; [Mass/volume] bcs values [6.1..182.7] and BELOW 38% consistent with mg/L ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9383,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs ',u-alb/krea' component ; [Ratio] bcs UNIT 'mg/mmol' (= g/mol) ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9384,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs ',u-krea' component ; [Moles/volume] bcs values [3.7..12.9] consistent with mmol/L ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9385,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'alb/krea' ; [Ratio] bcs UNIT 'mg/mmol' (= g/mol) and ref range AM[0,2.5] ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9386,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'alb/krea' ; [Ratio] bcs ref ranges AF[0,3.5] AM[0,2.5] and BELOW 27% matching mg/mmol (g/mol) ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9387,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'albkrea' ; [Ratio] bcs UNIT 'mg/mmol' (= g/mol) and ref ranges [,3.5]/[,2.5] ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9388,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs 'albkrea' ; [Ratio] bcs BELOW 55% and values [0.4..37.6] with ref ranges [,3.5]/[,2.5] matching mg/mmol (g/mol) ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9389,
+      "omop_concept_id": "3017754",
+      "omop_concept_name": "Calcium/Creatinine [Molar ratio] in Urine",
+      "reasoning": "Calcium/Creatinine bcs 'cakre' ; [Molar ratio] bcs standard Finnish SI reporting (mmol/mmol) ; in Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002481",
+          "reason": "No unit or values in row; could be reported as a mass ratio (mg/mg or mg/g)"
+        }
+      ]
+    },
+    {
+      "row_id": 9390,
+      "omop_concept_id": "3044316",
+      "omop_concept_name": "Mercury [Moles/volume] in Urine",
+      "reasoning": "Mercury bcs LongName 'U -Elohopea' and 'hg' ; [Moles/volume] bcs UNIT 'nmol/l' ; in Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9391,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs 'liuskakokeet' (dipstick tests) ; in Urine bcs 'u-' prefix ; no automated method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "If urine dipstick tests are routinely read by an automated test strip analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 9392,
+      "omop_concept_id": "3000068",
+      "omop_concept_name": "oxyCODONE [Presence] in Urine",
+      "reasoning": "oxyCODONE bcs LongName 'U -Oksikodoni (kval)' and 'oksik' ; [Presence] bcs '-o' suffix and POS 2%, NEG 95% ; in Urine bcs 'u-' prefix ; no screen/confirmatory method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9393,
+      "omop_concept_id": "3000068",
+      "omop_concept_name": "oxyCODONE [Presence] in Urine",
+      "reasoning": "oxyCODONE bcs 'oksikodoni' ; [Presence] bcs '(kval)' and NEG 95% ; in Urine bcs 'u-' prefix ; no screen/confirmatory method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9394,
+      "omop_concept_id": "647628",
+      "omop_concept_name": "Cannabinoids synthetic [Presence] in Urine",
+      "reasoning": "Cannabinoids synthetic bcs 'spice' ; [Presence] bcs '-o' suffix ; in Urine bcs 'u-' prefix ; no method stated (note: chosen concept has in_target=FALSE, gap in target list)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769760",
+          "reason": "in_target=TRUE LOINC concept, but adds 'by Confirmatory method' which is not stated in 'u-spice-o'"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 211, 47 of 62 rows could be mapped, covering whole-blood minerals and analyzer blood gases (`koneveri`, `kokoveren`), urine albumin/creatinine and its subcomponents, ECGs, urine drugs of abuse, dexamethasone suppression tests, crossmatches, and specific IgE/culture/pathology tests. Fifteen rows were left unmapped: six were local/administrative or unidentifiable codes (`-askirje`, `-kskäynt`, `b-jxkoe`, `lks-kokeet`, `s-kemkäs`, `s-yskät`, `sprxkoe1`, `e-allover`), while seven were valid tests missing the right concept in the candidate pool (`b-nakkrea` Na+K+Creatinine panel, `mb-phhco3,dialyysi,koneveri` pH+Bicarbonate panel, `s-pähcome` nut mix IgE, `s-ruocome` food mix fx5 IgE, and `s-vaskuab` vasculitis/ANCA autoantibody panel). Key vocabulary/target gaps: `Cannabinoids synthetic [Presence] in Urine` (647628) is `in_target=FALSE` forcing a choice over an over-qualified confirmatory method concept, `Alpha-1-Microglobulin/Creatinine [Mass to Molar ratio]` (`g/mol`) was absent from candidates for `u-a1mikre`, and `EKG, sisältäen tietokoneanalyysin` lacked an explicit lead count so `EKG study` was preferred over `12 lead EKG panel`."
+}

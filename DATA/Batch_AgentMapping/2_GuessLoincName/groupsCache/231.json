@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 10103,
+      "loinc_name_guess": "Adalimumab and Adalimumab Ab panel - Serum or Plasma"
+    },
+    {
+      "row_id": 10104,
+      "loinc_name_guess": "Infliximab and Infliximab Ab panel - Serum or Plasma"
+    },
+    {
+      "row_id": 10105,
+      "loinc_name_guess": "Infliximab and Infliximab Ab panel - Serum or Plasma"
+    },
+    {
+      "row_id": 10106,
+      "loinc_name_guess": "Infliximab and Infliximab Ab panel - Serum"
+    },
+    {
+      "row_id": 10107,
+      "loinc_name_guess": "Chemokine (C-X-C motif) ligand 13 [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 10108,
+      "loinc_name_guess": "Chemokine (C-X-C motif) ligand 13 [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 10109,
+      "loinc_name_guess": "Nitric oxide [Volume Fraction] in Exhaled gas"
+    },
+    {
+      "row_id": 10110,
+      "loinc_name_guess": "Nitric oxide [Volume Fraction] in Exhaled gas"
+    },
+    {
+      "row_id": 10111,
+      "loinc_name_guess": "Carbon monoxide in Exhaled gas"
+    },
+    {
+      "row_id": 10112,
+      "loinc_name_guess": "Peak expiratory flow [Volume/time] in Respiratory system"
+    },
+    {
+      "row_id": 10113,
+      "loinc_name_guess": "Peak expiratory flow panel - Respiratory system"
+    },
+    {
+      "row_id": 10114,
+      "loinc_name_guess": "Peak expiratory flow [Volume/time] in Respiratory system --post exercise"
+    },
+    {
+      "row_id": 10115,
+      "loinc_name_guess": "Peak expiratory flow [Volume/time] in Respiratory system"
+    },
+    {
+      "row_id": 10116,
+      "loinc_name_guess": "Peak expiratory flow diurnal variation in Respiratory system"
+    },
+    {
+      "row_id": 10117,
+      "loinc_name_guess": "Infliximab and Infliximab Ab panel - Serum"
+    },
+    {
+      "row_id": 10118,
+      "loinc_name_guess": "Vedolizumab [Mass/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group contains three distinct test families: therapeutic drug monitoring panels for biologics (adalimumab, infliximab, vedolizumab), CSF CXCL13, and respiratory/exhaled gas measurements (FeNO, exhaled CO, PEF monitoring). Key ambiguities and gotchas: (1) `li-cxcl13` row 10108 has `value_missing_p` of 98.59% and no unit, which might look qualitative at first glance, but `pos_neg_p` (`BELOW 88%`, `ABOVE 3%`) and upper reference limits (`[,7.8]`) confirm it is a censored quantitative assay rather than a qualitative `[Presence]` test. (2) `infliksimabi,pitoisuusjavas` (10104) is truncated mid-word, so sibling codes in the group were essential to confirm it represents the concentration and antibody panel rather than concentration alone. (3) The serial PEF monitoring codes (`pef-pa`, `pef-ras`, `pt-uloshengityksenhuippuvirtaus,vuorokausivaihtelunseuranta`) are clinical/functional monitoring studies rather than single lab results, and it is ambiguous whether Kanta uses them to record an order panel, a narrative/interpretive summary, or a derived percentage such as diurnal variation; having sample text results for `value_missing_p = 100%` rows would help clarify this."
+}

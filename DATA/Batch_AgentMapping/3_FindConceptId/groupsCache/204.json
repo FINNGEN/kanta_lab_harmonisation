@@ -1,0 +1,410 @@
+{
+  "rows": [
+    {
+      "row_id": 9019,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs veriryhmä,vasta-aineet,tunnistus ; in Serum or Plasma bcs standard LOINC specimen for antibody identification although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies b- (Blood) whereas the LOINC concept is in Serum or Plasma; no plain in Blood candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 9020,
+      "omop_concept_id": "3044649",
+      "omop_concept_name": "Blood type and Indirect antibody screen panel - Blood",
+      "reasoning": "Blood type and Indirect antibody screen panel bcs veriryhmäjavasta-aineseulonta combines blood group and antibody screening with no values ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9021,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset is routine prenatal antibody screening ; [Presence] bcs qualitative screening test ; in Serum or Plasma bcs standard LOINC specimen although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Prenatal blood group antibody codes without seulonta could occasionally cover antibody identification if positive"
+        }
+      ]
+    },
+    {
+      "row_id": 9022,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte) is prenatal maternal antibody screening ; [Presence] bcs qualitative screening test ; in Serum or Plasma bcs standard LOINC specimen although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could involve antibody identification if positive, as seulonta is not explicitly written"
+        }
+      ]
+    },
+    {
+      "row_id": 9023,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset,seurantatutkimus is prenatal follow-up antibody screening ; [Presence] bcs qualitative screening test ; in Serum or Plasma bcs standard LOINC specimen although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Follow-up testing (seurantatutkimus) in immunized pregnancies may represent antibody identification"
+        },
+        {
+          "omop_concept_id": "3029549",
+          "reason": "Follow-up testing (seurantatutkimus) in immunized pregnancies may involve antibody titration"
+        }
+      ]
+    },
+    {
+      "row_id": 9024,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs veriryhmävasta-aineet,tunnistus ; in Serum or Plasma bcs standard LOINC specimen for antibody identification although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies b- (Blood) whereas the LOINC concept is in Serum or Plasma; no plain in Blood candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 9025,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs b-vrab-gr and LongName B -Veriryhmävasta-aineet, raskaudenaikaiset denote prenatal antibody screening ; [Presence] bcs qualitative screening test ; in Serum or Plasma bcs standard LOINC specimen although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could occasionally include antibody identification if screening is positive"
+        }
+      ]
+    },
+    {
+      "row_id": 9026,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs b-vrabgrs and LongName B -Veriryhmävasta-aineet, raskaudenaikaiset, seurantatutkimus denote prenatal follow-up screening ; [Presence] bcs qualitative screening test ; in Serum or Plasma bcs standard LOINC specimen although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Follow-up testing may represent antibody identification in immunized pregnancies"
+        },
+        {
+          "omop_concept_id": "3029549",
+          "reason": "Follow-up testing may involve antibody titration"
+        }
+      ]
+    },
+    {
+      "row_id": 9027,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs b-vrabtu1 and LongName B -Veriryhmä, vasta-aineet, tunnistus ; in Serum or Plasma bcs standard LOINC specimen although code has b- prefix for Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies b- (Blood) whereas the LOINC concept is in Serum or Plasma; no plain in Blood candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 9028,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs e-aborh and LongName E -Veriryhmä, ABO ja Rh ; [Type] bcs blood group typing ; in Blood bcs standard LOINC specimen for RBC typing from e- Erythrocyte prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9029,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs e-veriryhmä,abojarh ; [Type] bcs blood group typing ; in Blood bcs standard LOINC specimen for e- Erythrocyte blood typing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9030,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs e-veriryhmä,abojarh(neuvola) ; [Type] bcs blood group typing ; in Blood bcs standard LOINC specimen for e- Erythrocyte blood typing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9031,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs e-veriryhmä,abojarh(veripalvelunerikoistutkimukset) ; [Type] bcs blood group typing ; in Blood bcs standard LOINC specimen for e- Erythrocyte blood typing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9032,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs e-veriryhmä ; [Type] bcs blood group typing ; in Blood bcs e- Erythrocyte typing ; by Confirmatory method bcs tarkistus means check or confirmation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "Plain ABO and Rh group [Type] in Blood if tarkistus is considered a workflow repeat order rather than LOINC Confirmatory method"
+        }
+      ]
+    },
+    {
+      "row_id": 9033,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs e-veriryhmäjarh ; [Type] bcs blood group typing ; in Blood bcs standard LOINC specimen for e- Erythrocyte blood typing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9034,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs e-veriryhmäjarhspr ; [Type] bcs blood group typing ; in Blood bcs standard LOINC specimen for e- Erythrocyte blood typing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9035,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs e-veriryhmätarkistus ; [Type] bcs blood group typing ; in Blood bcs e- Erythrocyte typing ; by Confirmatory method bcs tarkistus means check or confirmation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "Plain ABO and Rh group [Type] in Blood if tarkistus is considered a workflow repeat order rather than LOINC Confirmatory method"
+        }
+      ]
+    },
+    {
+      "row_id": 9036,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aine,seulonta ; [Presence] bcs POS 7%, NEG 92% in pos_neg_p ; in Serum or Plasma bcs p- Plasma prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9037,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs POS 4%, NEG 79% in pos_neg_p ; in Serum or Plasma bcs p- Plasma prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9038,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs (kval) qualitative ; in Serum or Plasma bcs p- Plasma prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9039,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs POS 8%, NEG 92% in pos_neg_p ; in Serum or Plasma bcs p- Plasma prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9040,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs p-vrabtu1 and analyte_meaning Veriryhmä, vasta-aineet, tunnistus ; in Serum or Plasma bcs p- Plasma prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9041,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs s-vrab-o and LongName S -Veriryhmävasta-aineet, seulonta (kval) ; [Presence] bcs -o suffix and POS 4%, NEG 93% in pos_neg_p ; in Serum or Plasma bcs s- Serum prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9042,
+      "omop_concept_id": "3044649",
+      "omop_concept_name": "Blood type and Indirect antibody screen panel - Blood",
+      "reasoning": "Blood type and Indirect antibody screen panel bcs veriryh+va combines blood group and antibody testing with no values ; in Blood bcs veriryh (veriryhmä = blood group), no explicit prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Abbreviated va could potentially refer to antibody identification rather than screen"
+        }
+      ]
+    },
+    {
+      "row_id": 9043,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmä,abojarh ; [Type] bcs blood group typing ; in Blood bcs veriryhmä and punasoluista (from erythrocytes)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9044,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs veriryhmä ; [Type] bcs blood group typing ; in Blood bcs veriryhmä ; by Confirmatory method bcs tarkistus means check or confirmation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "Plain ABO and Rh group [Type] in Blood if tarkistus is treated as a workflow repeat rather than LOINC Confirmatory method"
+        },
+        {
+          "omop_concept_id": "3002529",
+          "reason": "Rh is not explicitly named in veriryhmä,tarkistus, though routine Finnish check includes ABO and Rh"
+        }
+      ]
+    },
+    {
+      "row_id": 9045,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarh ; [Type] bcs blood group typing ; in Blood bcs veriryhmä (blood group)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9046,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarh,spr ; [Type] bcs blood group typing ; in Blood bcs veriryhmä (blood group)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9047,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarh ; [Type] bcs blood group typing ; in Blood bcs veriryhmä ; by Confirmatory method bcs tarkistus means check or confirmation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "Plain ABO and Rh group [Type] in Blood if tarkistus is not treated as LOINC Confirmatory method"
+        },
+        {
+          "omop_concept_id": "3002529",
+          "reason": "osatutk (sub-test) could indicate a single-component result such as ABO group only"
+        }
+      ]
+    },
+    {
+      "row_id": 9048,
+      "omop_concept_id": "3044640",
+      "omop_concept_name": "Blood type and Crossmatch panel - Blood",
+      "reasoning": "Blood type and Crossmatch panel bcs veriryhmätarkistus/sopivuuskoe combines blood group check and crossmatch ; in Blood bcs veriryhmä (blood group)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9049,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet typically represents routine antibody screening ; [Presence] bcs qualitative screen ; in Serum or Plasma bcs no specimen stated in code, standard LOINC specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Code does not specify seulonta vs tunnistus, so antibody identification is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 9050,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset is prenatal antibody screening ; [Presence] bcs qualitative screening ; in Serum or Plasma bcs no specimen stated in code, standard LOINC specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could represent antibody identification if positive, as seulonta is not explicitly written"
+        }
+      ]
+    },
+    {
+      "row_id": 9051,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset is prenatal antibody screening ; [Presence] bcs qualitative screening ; in Serum or Plasma bcs standard LOINC specimen although code states verestä (from blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could represent antibody identification if positive, and code specifies verestä (Blood) rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 9052,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset is prenatal antibody screening ; [Presence] bcs qualitative screening ; in Serum or Plasma bcs standard LOINC specimen although code states veri (blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Could represent antibody identification if positive, and code specifies veri (Blood) rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 9053,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs POS 3%, NEG 82% in pos_neg_p ; in Serum or Plasma bcs no specimen stated in code, standard LOINC specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9054,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs POS 3%, NEG 96% in pos_neg_p ; in Serum or Plasma bcs plasmasta (from plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9055,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs POS 11%, NEG 86% in pos_neg_p ; in Serum or Plasma bcs no specimen stated in code, standard LOINC specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9056,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs veriryhmävasta-aineet,tunnistus ; in Serum or Plasma bcs no specimen stated in code, standard LOINC specimen",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 38 rows in group 204 were mapped to standard in-target LOINC concepts covering ABO and Rh blood group typing (`3003694`), confirmatory ABO and Rh typing (`46236098`), blood group antibody screening (`3001079`), blood group antibody identification (`3036472`), blood type and indirect antibody screen panel (`3044649`), and blood type and crossmatch panel (`3044640`). Two systematic nuances appeared: first, Finnish prenatal and identification antibody codes often carry a whole-blood prefix (`b-`, `verestä`, `veri`) reflecting the tube sent to the blood bank, whereas LOINC models these tests in `Serum or Plasma` (and no generic `in Blood` LOINC candidates exist in the candidate list, which is clinically appropriate). Second, for `tarkistus` (confirmatory check) codes (`9032`, `9035`, `9044`, `9047`), the earlier pass guessed plain `ABO and Rh group [Type] in Blood`, missing `ABO and Rh group [Type] in Blood by Confirmatory method` (`46236098`) which was still retrieved in the pooled candidates and provides an exact match for confirmatory typing."
+}

@@ -1,0 +1,267 @@
+{
+  "rows": [
+    {
+      "row_id": 7369,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs TEST_NAME (-mrsajvi) and LongName (metisilliiniresistentti) ; [Presence] bcs qualitative culture with no numeric values ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by Organism specific culture bcs jvi and jatkoviljely in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7370,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs TEST_NAME (-mrsavi) and LongName (metisilliiniresistenssi) ; [Presence] bcs NEG 65% and qualitative culture ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by Organism specific culture bcs vi and viljely in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7371,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs staphylococcusaureus,metilliiniresist. in TEST_NAME ; [Presence] bcs qualitative culture with no numeric values ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7372,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs staphylococcusaureus,metisilliiniresistentti in TEST_NAME ; [Presence] bcs NEG 27% and qualitative culture ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by Organism specific culture bcs truncated v (viljely) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7373,
+      "omop_concept_id": "3033966",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus (MRSA) DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Methicillin resistant Staphylococcus aureus (MRSA) DNA bcs mrsanho and analyte_meaning (metisilliiniresistentti, nukleiinihappo) ; [Presence] bcs NEG 95% and (kval) ; in Specimen bcs fallback supertype since no Blood-specific MRSA DNA concept is in candidates despite b- prefix ; by NAA with probe detection bcs nho (nukleiinihappo)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "b- prefix specifies Blood, whereas the candidate list only contains generic Specimen or Nose for MRSA DNA by NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 7374,
+      "omop_concept_id": "36203579",
+      "omop_concept_name": "Proteus sp DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Proteus sp DNA bcs proteussp. in TEST_NAME with DNA inferred from available blood-related candidates ; [Presence] bcs organism detection test with no numeric values ; in Positive blood culture bcs closest blood-related specimen to b- (Blood) in candidate list ; by NAA with non-probe detection bcs method not stated in code, chosen by higher record_count among Positive blood culture candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001521",
+          "reason": "Uses NAA with probe detection instead of non-probe detection; method is unstated in b-proteussp."
+        },
+        {
+          "omop_concept_id": "36305118",
+          "reason": "Targets Proteus sp atpD gene by Probe in Positive blood culture; more specific gene target not stated in code"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "b- specifies Blood without stating Positive blood culture or nucleic acid amplification"
+        }
+      ]
+    },
+    {
+      "row_id": 7375,
+      "omop_concept_id": "36203568",
+      "omop_concept_name": "Staphylococcus aureus DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Staphylococcus aureus DNA bcs staphylococcusaureus in TEST_NAME with DNA inferred from blood-related candidates ; [Presence] bcs NEG 85% and A[53] ; in Positive blood culture bcs closest blood-related specimen to b- (Blood) in candidate list ; by NAA with non-probe detection bcs method not stated in code, chosen by higher record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020591",
+          "reason": "Uses NAA with probe detection in Positive blood culture; method is unstated in code"
+        },
+        {
+          "omop_concept_id": "40764165",
+          "reason": "Staphylococcus aureus DNA in Specimen by NAA with probe detection; avoids assuming Positive blood culture but drops Blood specimen"
+        },
+        {
+          "omop_concept_id": "1761890",
+          "reason": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture if this is a culture result rather than NAA, though it drops Blood specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 7376,
+      "omop_concept_id": "36031504",
+      "omop_concept_name": "Staphylococcus epidermidis DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Staphylococcus epidermidis DNA bcs staphylococcusepidermidis in TEST_NAME with DNA inferred from candidates ; [Presence] bcs NEG 95% and A[17] ; in Positive blood culture bcs closest blood-related specimen to b- (Blood) in candidate list ; by NAA with non-probe detection bcs method not stated in code, chosen by higher record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021336",
+          "reason": "Uses NAA with probe detection in Positive blood culture; method is unstated in code"
+        },
+        {
+          "omop_concept_id": "40764166",
+          "reason": "Staphylococcus epidermidis DNA in Specimen by NAA with probe detection; avoids assuming Positive blood culture but drops Blood specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 7377,
+      "omop_concept_id": "36032325",
+      "omop_concept_name": "Staphylococcus lugdunensis DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Staphylococcus lugdunensis DNA bcs staphylococcuslugdunensis in TEST_NAME with DNA inferred from candidates ; [Presence] bcs organism detection test with no numeric values ; in Positive blood culture bcs closest blood-related specimen to b- (Blood) in candidate list ; by NAA with non-probe detection bcs method not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020305",
+          "reason": "Uses NAA with probe detection in Positive blood culture; method is unstated in code"
+        },
+        {
+          "omop_concept_id": "36303716",
+          "reason": "Targets Staphylococcus lugdunensis sodA gene by Probe in Positive blood culture; higher record_count but overly specific gene target"
+        }
+      ]
+    },
+    {
+      "row_id": 7378,
+      "omop_concept_id": "36204426",
+      "omop_concept_name": "Staphylococcus sp DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Staphylococcus sp DNA bcs staphylococcussp. in TEST_NAME with DNA inferred from blood-related candidates ; [Presence] bcs POS 2%, NEG 78% and A[10] ; in Positive blood culture bcs closest blood-related specimen to b- (Blood) in candidate list ; by NAA with non-probe detection bcs method not stated in code, chosen by highest record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021439",
+          "reason": "Uses NAA with probe detection in Positive blood culture; method is unstated in code"
+        },
+        {
+          "omop_concept_id": "1091951",
+          "reason": "Staphylococcus sp DNA in Specimen by NAA with probe detection; avoids Positive blood culture assumption but drops Blood specimen"
+        },
+        {
+          "omop_concept_id": "3025722",
+          "reason": "Staphylococcus sp identified in Specimen by Organism specific culture if this is a culture result, though it drops Blood specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 7379,
+      "omop_concept_id": "42868504",
+      "omop_concept_name": "Streptococcus sp DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Streptococcus sp DNA bcs streptococcussp. in TEST_NAME with DNA inferred from candidates ; [Presence] bcs POS 11%, NEG 83% and A[41] ; in Blood bcs b- prefix (Blood) ; by NAA with probe detection bcs method not stated in code, chosen as only in Blood candidate and highest record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203569",
+          "reason": "Streptococcus sp DNA by NAA with non-probe detection in Positive blood culture if test is performed on positive blood culture rather than whole blood"
+        },
+        {
+          "omop_concept_id": "37019710",
+          "reason": "Streptococcus sp DNA by NAA with probe detection in Positive blood culture if specimen is positive blood culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7380,
+      "omop_concept_id": "3020889",
+      "omop_concept_name": "Mobiluncus sp rRNA [Presence] in Specimen by Probe",
+      "reasoning": "Mobiluncus sp rRNA bcs mobiuncusspp. (typo for Mobiluncus spp.) in TEST_NAME with rRNA from sole LOINC candidate ; [Presence] bcs POS 72% and N[36];A[86] ; in Specimen bcs no specimen stated in TEST_NAME ; by Probe bcs method not stated in code, sole LOINC Mobiluncus candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly state rRNA or Probe method, and contains a spelling error (mobiuncusspp.)"
+        }
+      ]
+    },
+    {
+      "row_id": 7381,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsavi and analyte_meaning (metisilliiniresistenssi) ; [Presence] bcs NEG 34% and qualitative culture ; in Specimen bcs no specimen prefix in TEST_NAME ; by Organism specific culture bcs vi and viljely in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7382,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsavi and analyte_meaning (metisilliiniresistenssi) ; [Presence] bcs qualitative culture with no numeric values ; in Nose bcs ns- prefix and prefix_meaning (Nasal secretion) ; by Organism specific culture bcs vi and viljely in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7383,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsavi and analyte_meaning (metisilliiniresistenssi) ; [Presence] bcs qualitative culture with no numeric values ; in Pharynx bcs ps- prefix and prefix_meaning (Pharyngeal secretion) ; by Organism specific culture bcs vi and viljely in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7384,
+      "omop_concept_id": "1091581",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Skin by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsavi and analyte_meaning (metisilliiniresistenssi) ; [Presence] bcs qualitative culture with no numeric values ; in Skin bcs sk- prefix and prefix_meaning (Skin) ; by Organism specific culture bcs vi and viljely in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7385,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs staphylococcusaureus,metisilliiniresistenssi in TEST_NAME ; [Presence] bcs qualitative culture with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7386,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs staphylococcusaureus,metisilliiniresistentti(mrsa) in TEST_NAME ; [Presence] bcs NEG 6% and qualitative culture ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7387,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs staphylococcusaureus,metisilliiniresistentti in TEST_NAME ; [Presence] bcs NEG 69% and qualitative culture ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs truncated v (viljely) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7388,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs staphylococcusaureus in TEST_NAME ; [Presence] bcs NEG 6% and qualitative culture ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7389,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs staphylococcusaureus in TEST_NAME ; [Presence] bcs A[28] and qualitative culture ; in Specimen bcs fallback supertype since no Nose-specific S. aureus culture concept is in candidates despite nenästä ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies Nose (nenästä), which is missing from the candidate list for non-MRSA Staphylococcus aureus culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7390,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsavi and analyte_meaning (metisilliiniresistenssi) ; [Presence] bcs NEG 74% and qualitative culture ; in Specimen bcs fallback supertype since no Urine-specific MRSA culture concept is in candidates despite u- prefix ; by Organism specific culture bcs vi and viljely in analyte_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "u- prefix specifies Urine, which is absent from the candidate list for MRSA culture"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 22 rows in group 167 were mapped, though with varying certainty due to candidate gaps for specific specimens and unstated methods:\n\n- **High certainty (12 rows):** Plain and specimen-matched MRSA and *Staphylococcus aureus* culture codes (`7369`–`7372`, `7381`–`7388`) matched cleanly. Notably, for `7383` (`ps-mrsavi`), the earlier pass guessed `in Throat`, whereas the candidate list held the more accurate `in Pharynx` (`46235760`).\n- **Specimen gaps with `in Specimen` fallbacks (3 rows, medium certainty):** `7373` (`b-mrsanho`, Blood MRSA DNA), `7389` (`staphylococcusaureus-viljely,nenästä`, Nose *S. aureus* culture), and `7390` (`u-mrsavi`, Urine MRSA culture) lacked concepts for their specific specimens in the candidate list and had to fall back to `in Specimen` concepts.\n- **Unstated methods in `b-` bacterial codes (6 rows, low certainty):** `7374`–`7379` (`b-proteussp.`, `b-staphylococcusaureus`, `b-staphylococcusepidermidis`, `b-staphylococcuslugdunensis`, `b-staphylococcussp.`, `b-streptococcussp.`) have very similar record counts (~368–373), suggesting they are sub-results of a blood or positive blood culture multiplex assay. The earlier pass guessed methodless `in Blood` concepts that do not exist in LOINC; only `b-streptococcussp.` (`7379`) had a matching `in Blood` DNA candidate (`42868504`), while the other five only had `in Positive blood culture` (or generic `in Specimen`) NAA/DNA candidates.\n- **Typo and unstated method (1 row, medium certainty):** `7380` (`mobiuncusspp.`) has a missing `l` (`Mobiluncus`), and was mapped to the sole LOINC *Mobiluncus* concept (`3020889`, `rRNA [Presence] in Specimen by Probe`)."
+}

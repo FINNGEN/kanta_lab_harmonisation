@@ -1,268 +1,43 @@
 {
   "rows": [
     {
-      "row_id": 1989,
-      "omop_concept_id": "3003898",
-      "omop_concept_name": "Round cells [#/volume] in Semen",
-      "reasoning": "Round cells bcs pyör.s. (pyörösolut) ; [#/volume] bcs UNIT e6/ml and deciles 0.1-3.3 ; in Semen bcs no specimen prefix in code, inferred from round cell concentration in andrology",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Specimen (Semen) is not explicitly stated in the truncated code -pyör.s."
-        }
-      ]
-    },
-    {
-      "row_id": 1990,
-      "omop_concept_id": "3019060",
-      "omop_concept_name": "Gas panel - Arterial blood",
-      "reasoning": "Gas panel bcs vkperus (verikaasut perus) ; in Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1991,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils/Leukocytes bcs neu and UNIT % with deciles 40-72 and ref [41,81] ; in Blood bcs prefix b- ; no method stated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1992,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neu ; [#/volume] bcs UNIT e9/l and deciles 1.97-6.91 and ref [1.5,6.7] ; in Blood bcs prefix b- ; no method stated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1993,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel (without differential) bcs perusverenkuva ; in Blood bcs prefix b- ; by Automated count chosen as plain CBC panel - Blood is absent from candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code b-perusverenkuva does not state Automated count; plain CBC panel - Blood is missing from the candidate list"
-        },
-        {
-          "omop_concept_id": "40758558",
-          "reason": "Short blood count panel - Blood has no method, though PVK covers full 8-parameter basic CBC"
-        }
-      ]
-    },
-    {
-      "row_id": 1994,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte [DistWidth] bcs UNIT % with deciles 13-15 and ref [,15]/[,14] within b-pvk ; in Red Blood Cells bcs b-pvk (Blood) and RDW definition",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME b-pvk is the CBC panel code rather than an explicit RDW code; component inferred from UNIT % and values 13-15"
-        }
-      ]
-    },
-    {
-      "row_id": 1995,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel (without differential) bcs pvk (LongName B -Perusverenkuva) ; in Blood bcs prefix b- ; by Automated count chosen as plain CBC panel - Blood is absent from candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code b-pvk does not state Automated count; plain CBC panel - Blood is missing from the candidate list"
-        },
-        {
-          "omop_concept_id": "40758558",
-          "reason": "Short blood count panel - Blood has no method, though PVK covers full 8-parameter basic CBC"
-        }
-      ]
-    },
-    {
-      "row_id": 1996,
-      "omop_concept_id": "3022096",
-      "omop_concept_name": "Basophils/Leukocytes in Blood",
-      "reasoning": "Basophils/Leukocytes bcs UNIT % with deciles 0-1 (to 40) and ref [0,1] within b-tvk ; in Blood bcs prefix b- ; no method stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME b-tvk is the CBC with differential panel code rather than an explicit basophil code; component inferred from UNIT % and ref [0,1]"
-        }
-      ]
-    },
-    {
-      "row_id": 1997,
-      "omop_concept_id": "3006315",
-      "omop_concept_name": "Basophils [#/volume] in Blood",
-      "reasoning": "Basophils [#/volume] bcs UNIT e9/l with deciles 0.02-0.12 and ref [0.01,0.09] within b-tvk ; in Blood bcs prefix b- ; no method stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME b-tvk is the CBC with differential panel code rather than an explicit basophil code; component inferred from UNIT e9/l and ref [0.01,0.09]"
-        }
-      ]
-    },
-    {
-      "row_id": 1998,
-      "omop_concept_id": "42870592",
-      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
-      "reasoning": "CBC W Differential panel bcs tvk (LongName B -Täydellinen verenkuva) ; method unspecified bcs no differential method stated ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1999,
-      "omop_concept_id": "42870592",
-      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
-      "reasoning": "CBC W Differential panel bcs täydellinenverenkuva ; method unspecified bcs no differential method stated ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2000,
-      "omop_concept_id": "1091469",
-      "omop_concept_name": "Bordetella pertussis DNA [Presence] in Specimen",
-      "reasoning": "Bordetella pertussis bcs b.pertus ; DNA chosen among missing plain organism presence candidate ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3019249",
-          "reason": "Could be Bordetella pertussis Ab [Presence] in Specimen (higher record_count) since test type is unstated in b.pertus"
-        },
-        {
-          "omop_concept_id": "3011175",
-          "reason": "Could be Bordetella pertussis culture since test method is unstated"
-        },
-        {
-          "omop_concept_id": "3014584",
-          "reason": "Could be Bordetella pertussis Ag [Presence] in Specimen; plain organism [Presence] without DNA/Ab/Ag/culture is missing from candidates"
-        }
-      ]
-    },
-    {
-      "row_id": 2001,
-      "omop_concept_id": "3022313",
-      "omop_concept_name": "Gas panel - Capillary blood",
-      "reasoning": "Gas panel bcs vkperus (verikaasut perus) ; in Capillary blood bcs prefix cb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2002,
-      "omop_concept_id": "3023351",
-      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
-      "reasoning": "European house dust mite IgE Ab bcs d.pteronys (Dermatophagoides pteronyssinus) and ref [,0.35] typical of specific IgE ; [Units/volume] bcs pos_neg_p BELOW 80% and deciles 0.35-11.1 ; in Serum bcs no specimen stated in code, standard for specific IgE",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "IgE and Serum are not explicitly stated in d.pteronys, though ref [,0.35] and censored values at 0.35 strongly indicate serum specific IgE in kU/l"
-        }
-      ]
-    },
-    {
-      "row_id": 2003,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code li-perust (Likvorin perustutkimus) is a basic CSF analysis panel (typically cells, protein, and glucose), and the candidate list lacks a full CSF analysis panel (returning only sub-panels like Cell count and Differential panel or Protein and Glucose panel)",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2004,
-      "omop_concept_id": "3008561",
-      "omop_concept_name": "Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Activated protein C resistance bcs apcres. ; [Time Ratio] bcs deciles 2.5-3.2 and ref [2.2,] ; in Platelet poor plasma bcs prefix p- and coagulation assay ; by Coagulation assay bcs ratio values 2.5-3.2",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2005,
-      "omop_concept_id": "3042602",
-      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
-      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l and deciles 2.6-8.1 ; in Serum or Plasma bcs prefix p- ; --post dialysis bcs post in posturea",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2006,
-      "omop_concept_id": "3039815",
-      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
-      "reasoning": "Urea bcs urea ; [Moles/volume] bcs UNIT mmol/l and deciles 11.6-24.9 ; in Serum or Plasma bcs prefix p- ; --pre dialysis bcs pre in preurea",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2007,
-      "omop_concept_id": "3018418",
-      "omop_concept_name": "pH of Serum or Plasma",
-      "reasoning": "pH bcs ph in paastoseeruminph and deciles 7.35-7.45 ; in Serum or Plasma bcs seerumin in name ; no fasting pH candidate in list",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting (paasto-), which is not represented in pH of Serum or Plasma"
-        }
-      ]
-    },
-    {
-      "row_id": 2008,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code perus-s is too vague and truncated to identify an analyte, with no LongName, analyte_meaning, UNIT, or numeric values",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2009,
-      "omop_concept_id": "3033319",
-      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
-      "reasoning": "Streptococcus pyogenes Ag bcs nieluag (throat antigen test) ; [Presence] bcs no values and pos_neg_p NEG 4% ; in Throat bcs prefix ps- and nielu ; no method stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21491660",
-          "reason": "Throat antigen tests are frequently rapid immunoassays, though ps-nieluag does not explicitly state rapid method"
-        }
-      ]
-    },
-    {
       "row_id": 2010,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code pt-erist (Patient - eristys / isolation) is an administrative or infection-control order rather than a laboratory measurement, and no candidate matches",
-      "certainty": "",
+      "omop_concept_id": "3047671",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen --post washing",
+      "reasoning": "Spermatozoa bcs -pes.jäl is a sperm wash subtest ; [#/volume] bcs unit e6/ml and values 0.9 to 26 ; in Semen bcs sperm washing is performed on semen ; --post washing bcs jäl (jälkeen = after washing)",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2011,
-      "omop_concept_id": "3031309",
-      "omop_concept_name": "Prolactin monomeric/Prolactin.total in Serum or Plasma",
-      "reasoning": "Prolactin monomeric/Prolactin.total bcs prlrec (prolactin recovery) and deciles 63-86 and ref [60,] ; ratio (%) bcs UNIT % ; in Serum or Plasma bcs prefix s-",
-      "certainty": "high",
+      "omop_concept_id": "3047671",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen --post washing",
+      "reasoning": "Spermatozoa bcs -pes.jäl is a sperm wash subtest ; [#/volume] bcs BELOW 50% shows quantitative results censored at a detection limit ; in Semen bcs sperm washing is performed on semen ; --post washing bcs jäl (jälkeen = after washing)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2012,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code s-seer.tip names only serum (s-, seer.) with no identifiable analyte, LongName, UNIT, or values",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3001894",
+      "omop_concept_name": "Volume of Semen",
+      "reasoning": "Volume bcs til (tilavuus = volume) ; of Semen bcs paired with sperm washing code -pes.jäl and values 1 to 4.5 ml match native semen volume ; no pre/post qualifier stated in til",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041348",
+          "reason": "pes.til could specifically mean pre-wash semen volume before sperm washing"
+        },
+        {
+          "omop_concept_id": "3039557",
+          "reason": "pes.til could mean post-wash volume, though 1 to 4.5 ml is higher than typical 0.3 to 0.5 ml IUI wash volumes"
+        }
+      ]
     },
     {
       "row_id": 2013,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code s-seerumi names only serum (s-, seerumi) with no identifiable analyte, LongName, UNIT, or values",
+      "reasoning": "The code -psvs (punasoluvasta-aineseulonta = red blood cell antibody screen) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list because the search returned only quantitative Erythrocyte Ab [Units/volume] in Serum (3017718) and specific blood group antigen antibodies",
       "certainty": "",
       "alternatives": []
     },
@@ -270,207 +45,328 @@
       "row_id": 2014,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code s-seerumn names only serum sample (s-, seerumn) with no identifiable analyte, LongName, UNIT, or values",
+      "reasoning": "The code -punavs2 (punasoluvasta-aineet, seulonta 2) is a qualitative Blood group antibody screen [Presence] in Serum or Plasma, which is missing from the candidate list (only quantitative Erythrocyte Ab [Units/volume] in Serum 3017718 was returned)",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2015,
-      "omop_concept_id": "3018418",
-      "omop_concept_name": "pH of Serum or Plasma",
-      "reasoning": "pH bcs ph in seeruminph, UNIT 1, and deciles 7.34-7.45 ; in Serum or Plasma bcs seerumin in name",
-      "certainty": "high",
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2s ; in Arterial blood bcs prefix ab- (Arterial blood) and vka (blood gas analysis) ; no unit or values in row",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2016,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code sp-pesu (semen washing) is an andrology laboratory preparation procedure rather than a measurement analyte, and no candidate matches",
+      "reasoning": "The code b-pcr-kim denotes chimerism in blood by PCR, and no candidate covers chimerism in whole blood by PCR (3964788 is a Plasma cell-free DNA panel by Sequencing)",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2017,
-      "omop_concept_id": "21492677",
-      "omop_concept_name": "Synovial fluid analysis panel - Synovial fluid",
-      "reasoning": "Synovial fluid analysis panel bcs perust (perustutkimus) ; in Synovial fluid bcs prefix sy-",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bpdna-os is an administrative biobank DNA sample aliquot code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2018,
-      "omop_concept_id": "3004053",
-      "omop_concept_name": "ERBB2 gene duplication [Presence] in Tissue by FISH",
-      "reasoning": "ERBB2 gene duplication bcs her in ts-hercish ; [Presence] bcs value_missing_p 100 and test_outcome N[12] ; in Tissue bcs prefix ts- ; by FISH closest ISH method in candidates for cish",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code specifies CISH (chromogenic in situ hybridization) rather than FISH, and no CISH/ISH concept is in the candidate list"
-        },
-        {
-          "omop_concept_id": "3032386",
-          "reason": "Could report ERBB2/CEP17 ratio rather than qualitative presence, though value_missing_p is 100"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bpplasm-os is an administrative biobank plasma sample aliquot code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 2019,
-      "omop_concept_id": "42870592",
-      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
-      "reasoning": "CBC W Differential panel bcs täydellinenverenkuva ; method unspecified bcs no differential method stated ; in Blood bcs verenkuva",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bpserum-os is an administrative biobank serum sample aliquot code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2020,
-      "omop_concept_id": "3029879",
-      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
-      "reasoning": "Epithelial cells.squamous bcs levyep (levyepiteelisolut) ; [#/volume] bcs UNIT e6/l (10*6/L) and deciles 0-10 and ref [,10] ; in Urine bcs prefix u- ; by Automated count bcs e6/l particle counting in uncentrifuged urine and no unmethoded in Urine [#/volume] candidate",
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crppäiv.aikana ; [Mass/volume] bcs unit mg/l and values 4 to 126 (excluding high sensitivity) ; in Serum or Plasma bcs routine clinical CRP though specimen is not explicitly stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3009220",
-          "reason": "Epithelial cells.squamous [#/volume] in Urine sediment has no method and high record_count, though specimen is Urine sediment and target_unit is 10*3/L"
+          "omop_concept_id": "1091617",
+          "reason": "Code does not specify specimen and päiv.aikana (during emergency visit) could include whole blood point-of-care testing"
         }
       ]
     },
     {
       "row_id": 2021,
-      "omop_concept_id": "3029879",
-      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
-      "reasoning": "Epithelial cells.squamous bcs levyep ; [#/volume] bcs ref [,10] and pos_neg_p ABOVE 8% matching 10*6/L scale ; in Urine bcs prefix u- ; by Automated count bcs automated particle count scale in uncentrifuged urine",
-      "certainty": "low",
+      "omop_concept_id": "36203320",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and Respiratory syncytial virus panel bcs infrsv ; Upper respiratory specimen bcs np- (nasopharynx) ; RNA by NAA bcs no ag suffix and rapid/emergency respiratory panels in Finland commonly use rapid PCR",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3009220",
-          "reason": "Epithelial cells.squamous [#/volume] in Urine sediment has no method and high record_count"
-        },
-        {
-          "omop_concept_id": "1092204",
-          "reason": "UNIT is missing so [#/area] in Urine sediment cannot be completely excluded despite ref [,10]"
+          "omop_concept_id": "",
+          "reason": "The p in pinfrsv could denote a rapid antigen (pikatesti) panel rather than NAA, and no Flu A+B+RSV Ag panel is in the candidates"
         }
       ]
     },
     {
       "row_id": 2022,
-      "omop_concept_id": "1092204",
-      "omop_concept_name": "Epithelial cells.squamous [#/area] in Urine sediment",
-      "reasoning": "Epithelial cells.squamous bcs levyepi ; [#/area] bcs UNIT u/field and deciles 0-2 ; in Urine sediment bcs prefix u- and per-field microscopy ; no method or field magnification stated",
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV panel bcs korsi (korona, RSV, influenssa) ; Respiratory system specimen bcs np- (nasopharynx) ; RNA by NAA bcs no ag suffix and in_target TRUE",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3001008",
-          "reason": "Microscopy high power field has highest record_count if u/field is HPF"
-        },
-        {
-          "omop_concept_id": "3046731",
-          "reason": "Microscopy low power field is commonly used for squamous epithelial cells in urine sediment"
+          "omop_concept_id": "646531",
+          "reason": "If p in pkorsi stands for rapid antigen test (pika-antigeeni) rather than rapid PCR, this Ag panel matches the analytes though it is out of target"
         }
       ]
     },
     {
       "row_id": 2023,
-      "omop_concept_id": "3030306",
-      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
-      "reasoning": "Epithelial cells.non-squamous bcs pien.ep (pienet epiteelisolut) ; [#/volume] bcs UNIT e6/l (10*6/L) and deciles 0-3.1 ; in Urine bcs prefix u- ; by Automated count bcs e6/l particle counting and only [#/volume] candidate",
-      "certainty": "medium",
+      "omop_concept_id": "37020181",
+      "omop_concept_name": "Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus types A and B panel bcs inf (influenza) ; Upper respiratory specimen bcs np- (nasopharynx) ; by NAA with probe detection bcs päiv (päivystys = emergency/stat) without ag suffix",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Automated count method is not explicitly stated in u-pien.ep, though implied by e6/l uncentrifuged urine count"
+          "omop_concept_id": "21492987",
+          "reason": "Emergency/stat influenza test (päivinf) could be a rapid antigen immunoassay rather than NAA"
+        },
+        {
+          "omop_concept_id": "1469891",
+          "reason": "Could be reported as a combined A+B presence result rather than a panel"
         }
       ]
     },
     {
       "row_id": 2024,
-      "omop_concept_id": "3030306",
-      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
-      "reasoning": "Epithelial cells.non-squamous bcs pienep (pienet epiteelisolut) ; [#/volume] bcs UNIT e6/l (10*6/L) and deciles 0-4 and ref [,10] ; in Urine bcs prefix u- ; by Automated count bcs e6/l particle counting and only [#/volume] candidate",
-      "certainty": "medium",
+      "omop_concept_id": "46235794",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Nasopharynx by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus bcs rsv ; [Presence] bcs no unit or values and qualitative viral detection ; in Nasopharynx bcs np- ; by NAA bcs no ag suffix and highest record count",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Automated count method is not explicitly stated in u-pienep, though implied by e6/l uncentrifuged urine count"
+          "omop_concept_id": "43534059",
+          "reason": "Emergency/stat RSV test (päivrsv) could be a rapid antigen immunoassay rather than NAA"
         }
       ]
     },
     {
       "row_id": 2025,
-      "omop_concept_id": "3030306",
-      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
-      "reasoning": "Epithelial cells.non-squamous bcs pienep ; [#/volume] bcs ref [,10]/[,1] and Finnish SI urine particle reporting ; in Urine bcs prefix u- ; by Automated count bcs only [#/volume] candidate",
+      "omop_concept_id": "36304167",
+      "omop_concept_name": "Respiratory pathogens panel - Nasopharynx by Immunofluorescence",
+      "reasoning": "Respiratory pathogens panel bcs respi (multiplex respiratory virus panel) ; in Nasopharynx bcs np- ; by Immunofluorescence bcs ag denotes antigen detection and no non-IF respiratory pathogens Ag panel is in candidates",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "1092420",
-          "reason": "UNIT and values are missing, so [#/area] in Urine sediment is also possible"
+          "omop_concept_id": "",
+          "reason": "np-respiag in Finland is typically a rapid immunoassay antigen panel (e.g. mariPOC) rather than immunofluorescence"
         }
       ]
     },
     {
       "row_id": 2026,
-      "omop_concept_id": "3011363",
-      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Urine",
-      "reasoning": "Streptococcus pneumoniae Ag bcs pneuag ; [Presence] bcs pos_neg_p POS 6%, NEG 94% ; in Urine bcs prefix u- ; no method stated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2027,
-      "omop_concept_id": "3020297",
-      "omop_concept_name": "Epithelial cells.renal [#/volume] in Urine sediment",
-      "reasoning": "Epithelial cells.renal bcs tub.ep (tubulusepiteelisolut) ; [#/volume] bcs Finnish quantitative SI reporting despite missing UNIT/values ; in Urine sediment bcs prefix u- ; no method stated",
+      "omop_concept_id": "36304167",
+      "omop_concept_name": "Respiratory pathogens panel - Nasopharynx by Immunofluorescence",
+      "reasoning": "Respiratory pathogens panel bcs resplaaja (broad respiratory panel) ; in Nasopharynx bcs np- ; by Immunofluorescence bcs ag denotes antigen detection and no broad respiratory + SARS-CoV-2 Ag immunoassay panel is in candidates",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3039904",
-          "reason": "Could be Epithelial cells.renal [#/volume] in Urine by Computer assisted method (10*6/L) if automated particle count"
+          "omop_concept_id": "36033643",
+          "reason": "Includes SARS-CoV-2 Ag by Rapid immunoassay, but drops non-influenza/non-COVID respiratory viruses included in resplaaja"
         },
         {
-          "omop_concept_id": "1091888",
-          "reason": "Could be [#/area] in Urine sediment if reported per microscopic field"
-        },
+          "omop_concept_id": "",
+          "reason": "No broad respiratory virus + SARS-CoV-2 Ag immunoassay panel exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2027,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k ; [Moles/volume] bcs unit mmol/l and values 3.5 to 5.26 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
         {
-          "omop_concept_id": "1176420",
-          "reason": "Could be [Presence] in Urine sediment since all 2024 records have missing numeric values"
+          "omop_concept_id": "",
+          "reason": "The trailing -ses suffix is unexplained and could represent a specific local condition or timing"
         }
       ]
     },
     {
       "row_id": 2028,
-      "omop_concept_id": "3041994",
-      "omop_concept_name": "Transitional cells [#/volume] in Urine by Computer assisted method",
-      "reasoning": "Transitional cells bcs överg.ep (övergångsepitel) ; [#/volume] bcs Finnish quantitative SI reporting despite missing UNIT/values ; in Urine bcs prefix u- ; by Computer assisted method bcs only [#/volume] candidate",
-      "certainty": "low",
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na ; [Moles/volume] bcs unit mmol/l and values 134 to 144 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1091356",
-          "reason": "Could be Transitional cells [#/area] in Urine sediment if reported per microscopic field"
-        },
-        {
-          "omop_concept_id": "3035851",
-          "reason": "Could be Transitional cells [#/area] in Urine sediment by Microscopy high power field (high record_count)"
+          "omop_concept_id": "",
+          "reason": "The trailing -ses suffix is unexplained and could represent a specific local condition or timing"
         }
       ]
     },
     {
       "row_id": 2029,
-      "omop_concept_id": "3000991",
-      "omop_concept_name": "Gas panel - Venous blood",
-      "reasoning": "Gas panel bcs vkperus (verikaasut perus) ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
+      "omop_concept_id": "3037297",
+      "omop_concept_name": "Penicillin G IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin G IgE Ab bcs penicilg allergy testing ; [Units/volume] bcs BELOW 100% indicates censored quantitative values (e.g. <0.35 kU/L) ; in Serum bcs routine serum IgE allergy test though specimen is unstated in code",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2030,
-      "omop_concept_id": "1616796",
-      "omop_concept_name": "Gas panel - Central venous blood",
-      "reasoning": "Gas panel bcs vkperus (verikaasut perus) ; in Central venous blood bcs prefix zb- (keskuslaskimoveri)",
+      "omop_concept_id": "3026029",
+      "omop_concept_name": "Penicillin V IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin V IgE Ab bcs penicilv allergy testing ; [Units/volume] bcs BELOW 100% indicates censored quantitative values ; in Serum bcs routine serum IgE allergy test though specimen is unstated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2031,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa (-v = free) ; percentage ratio bcs unit %, values 8.8 to 32.7, and ref range AM[15,] ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
       "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2032,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa (-v = free) ; percentage ratio bcs ref range AM[15,] and L[9192] ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2033,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa-suhde (suhde = ratio) ; percentage ratio bcs unit %, values 10 to 35, and ref range AM[15,] ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2034,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/total bcs psa-v/psa-suhde (suhde = ratio) ; percentage ratio bcs routine clinical reporting in % though no unit or values in row ; in Serum or Plasma bcs standard specimen for PSA though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "Without a unit in this row, a pure mass fraction rather than percentage cannot be ruled out"
+        }
+      ]
+    },
+    {
+      "row_id": 2035,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-pha-avs is too abbreviated/local to identify the analyte or investigation, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2036,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-pol-as is too abbreviated/local to identify the investigation, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2037,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-pol-eil is too abbreviated/local to identify the investigation, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2038,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pt-pulssi (pulssi = pulse/heart rate), unit times/min, and values 56 to 88 ; LOINC preferred over SNOMED",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED Pulse rate matches pulssi literally if distinguishing peripheral pulse from heart rate"
+        }
+      ]
+    },
+    {
+      "row_id": 2039,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi and values 56 to 88 (distrusting corrupted unit form) ; LOINC preferred over SNOMED",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED Pulse rate matches pulssi literally if distinguishing peripheral pulse from heart rate"
+        }
+      ]
+    },
+    {
+      "row_id": 2040,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi ; no unit or value distribution shown in row ; LOINC preferred over SNOMED",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED Pulse rate matches pulssi literally if distinguishing peripheral pulse from heart rate"
+        }
+      ]
+    },
+    {
+      "row_id": 2041,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pvlisäm (lisämääritys = additional determination/add-on) is an administrative order code rather than a specific laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2042,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-prkäsit (seerumin käsittely = serum preanalytical handling/processing) is a preanalytical/administrative code rather than a laboratory measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2043,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs seul-os (seulonta = screening, os = qualitative/panel) ; in Urine bcs prefix u- (Urine) ; no automated method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "In practice urine dipsticks are often read by an automated test strip analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 2044,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs o2s ; in Venous blood bcs prefix vb- (Venous blood) and vka (blood gas analysis) ; no unit or values in row",
+      "certainty": "medium",
       "alternatives": []
     }
   ],
-  "reflection": "### Group 44 Summary\n\n- **Mapped cleanly (high/medium certainty):** Blood gas panels (`ab-vkperus`, `cb-vkperus`, `vb-vkperus`, `zb-vkperus`), blood cell counts and panels (`b-neu` in `%` and `e9/l`, `b-tvk` and `b-täydellinenverenkuva` / `täydellinenverenkuva` as `CBC W Differential panel, method unspecified - Blood`, and the sub-rows `b-pvk`/`b-tvk` carrying RDW `%` or Basophils `%`/`e9/l`), dialysis urea (`p-posturea`, `p-preurea`), `p-apcres.`, `s-prlrec`, `seeruminph`, `paastoseeruminph`, `sy-perust`, `u-pneuag`, `ps-nieluag`, `d.pteronys` (matched to European house dust mite IgE via the `<0.35` censored values), `-pyör.s.`, and urine epithelial cell counts (`u-levyep`, `u-levyepi`, `u-pien.ep`, `u-pienep`).\n- **Unmapped (left empty):**\n  - `2003` (`li-perust`): The candidate list lacked a general CSF analysis panel equivalent to `Synovial fluid analysis panel`, offering only narrower sub-panels (`Cell count and Differential panel` and `Protein and Glucose panel`).\n  - `2008` (`perus-s`), `2012` (`s-seer.tip`), `2013` (`s-seerumi`), `2014` (`s-seerumn`): Too truncated/non-specific or specimen-only labels with no identifiable analyte.\n  - `2010` (`pt-erist`) and `2016` (`sp-pesu`): Non-measurement codes (isolation status and semen washing procedure).\n- **Candidate gaps & process notes:**\n  - **Missing unmethoded CBC panel:** Plain `CBC panel - Blood` (without `by Automated count`) was missing for `1993` (`b-perusverenkuva`) and `1995` (`b-pvk`), forcing fallback to `CBC panel - Blood by Automated count` (`40761511`).\n  - **Missing generic/CISH concepts:** `b.pertus` (`2000`) lacked a plain `Bordetella pertussis [Presence] in Specimen`, and `ts-hercish` (`2018`) lacked CISH/ISH concepts (only FISH was present).\n  - **Sub-component rows under panel codes:** Rows `1994`, `1996`, and `1997` demonstrate how Kanta sometimes emits individual panel analytes (`RDW %`, `Basophils %`, `Basophils e9/l`) under the parent panel code (`b-pvk`, `b-tvk`), which were identifiable only via `UNIT`, `value_deciles`, and `reference_ranges`."
+  "reflection": "In group 44, 24 of 35 rows could be mapped: sperm wash concentration and semen volume (`-pes.jäl`, `-pes.til`), arterial/venous blood gas oxygen saturation (`ab-vka-o2s`, `vb-vka-o2s`), CRP (`crppäiv.aikana`), respiratory virus panels (`np-pinfrsv`, `np-pkorsi`, `np-päivinf`, `np-päivrsv`, `np-respiag`, `np-resplaajasiscv19ag`), electrolytes (`p-k-ses`, `p-na-ses`), penicillin G/V IgE (`penicilg`, `penicilv`), free/total PSA ratio (`psa-v/psa`, `psa-v/psa-suhde`), pulse/heart rate (`pt-pulssi`, `pulssi`), and urine dipstick screening (`u-seul-os`). Eleven rows were left unmapped: six were biobank, preanalytical, or administrative codes (`bpdna-os`, `bpplasm-os`, `bpserum-os`, `pvlisäm`, `s-prkäsit`), three were obscure local `pt-` patient investigation codes (`pt-pha-avs`, `pt-pol-as`, `pt-pol-eil`), and three failed due to candidate list gaps (`-psvs` and `-punavs2` needed qualitative `Blood group antibody screen [Presence]` rather than quantitative `Erythrocyte Ab [Units/volume]` because the guess used `Erythrocyte Ab`, and `b-pcr-kim` needed chimerism in whole blood by PCR rather than Plasma cell-free DNA sequencing). Additionally, the respiratory antigen codes (`np-respiag`, `np-resplaajasiscv19ag`) lacked broad respiratory antigen immunoassay panels in the candidates, and `np-pinfrsv`/`np-pkorsi`/`np-päivinf`/`np-päivrsv` required guessing between rapid NAA and rapid antigen testing since the Finnish `p`/`päiv` abbreviations are used for both."
 }

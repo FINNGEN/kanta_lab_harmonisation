@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,273 +142,509 @@ Here is group 19.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 24,831,800 |
-| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 953,280 |
-| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 1,240,060 |
-| 1616794 | Bicarbonate [Moles/volume] in Central venous blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3025817 | Bicarbonate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 1.000 | 275,350 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 1.000 | 6,953,000 |
-| 3028300 | Cannabinoids [Presence] in Urine | LOINC | TRUE |  | 1.000 | 647,870 |
-| 3019145 | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 53,260 |
-| 3011372 | Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 0 |
-| 40758897 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 1.000 | 19,000 |
-| 40758898 | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 1.000 | 0 |
-| 40758896 | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 1.000 | 2,180 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3024731 | MCV [Entitic mean volume] in Red Blood Cells | LOINC | TRUE | fL | 1.000 | 360,858,490 |
-| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 0.979 | 394,980,000 |
-| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.976 | 0 |
-| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 2,160 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.972 | 164,060 |
-| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 1,380 |
-| 3011465 | Choriogonadotropin.beta subunit free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.965 | 17,610 |
-| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 3,940 |
-| 40758895 | Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.957 | 2,280 |
-| 3019497 | Choriogonadotropin.beta subunit free [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.956 | 2,860 |
-| 40758990 | Choriogonadotropin.beta subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.952 | 150,100 |
-| 40758989 | Choriogonadotropin.beta subunit [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.952 | 12,870 |
-| 40759592 | Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.947 | 0 |
-| 1617100 | Bicarbonate [Moles/volume] standard in Central venous blood | LOINC | TRUE | mmol/L | 0.942 | 0 |
-| 40757541 | Direct antiglobulin test.complement C3 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.942 | 18,900 |
-| 40762049 | Direct antiglobulin test.complement C3b+C4d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.941 | 6,500 |
-| 3006538 | Bicarbonate [Moles/volume] standard in Mixed venous blood | LOINC | TRUE | mmol/L | 0.940 | 0 |
-| 647911 | Choriogonadotropin.beta subunit free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.939 | 0 |
-| 3007628 | Bicarbonate [Moles/volume] standard in Venous blood | LOINC | TRUE | mmol/L | 0.938 | 1,034,110 |
-| 3014218 | Bicarbonate [Moles/volume] standard in Arterial blood | LOINC | TRUE | mmol/L | 0.937 | 3,062,860 |
-| 3004490 | Bicarbonate [Moles/volume] standard in Capillary blood | LOINC | TRUE | mmol/L | 0.936 | 0 |
-| 3003338 | MCHC [Entitic Mass/volume] in Red Blood Cells | LOINC | TRUE | g/L | 0.936 | 412,003,450 |
-| 3021888 | Direct antiglobulin test.IgG specific reagent [Interpretation] on Red Blood Cells | LOINC | TRUE |  | 0.935 | 87,420 |
-| 40758988 | Choriogonadotropin.beta subunit free [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.934 | 0 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
-| 3041449 | Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.931 | 321,910 |
-| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.931 | 2,422,920 |
-| 3040985 | Direct antiglobulin test.IgG specific reagent [presence] on Cord red blood cells | LOINC | TRUE |  | 0.926 | 62,350 |
-| 1175791 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.926 | 0 |
-| 647628 | Cannabinoids synthetic [Presence] in Urine | LOINC | FALSE |  | 0.926 | 0 |
-| 3010164 | Choriogonadotropin.beta subunit [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.925 | 60,790 |
-| 3038136 | Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.922 | 602,210 |
-| 40757540 | Direct antiglobulin test.complement C3+C4 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.922 | 0 |
-| 46234771 | C reactive protein [Moles/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | nmol/L | 0.921 | 1,340 |
-| 3011996 | Choriogonadotropin.beta subunit [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.918 | 604,090 |
-| 1259611 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen | LOINC | TRUE |  | 0.917 | 0 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
-| 3006932 | Cannabinoids [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.905 | 20,704,000 |
-| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.904 | 9,677,810 |
-| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 1002102 | Choriogonadotropin.intact+Beta subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.903 | 0 |
-| 645803 | Choriogonadotropin.beta subunit [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
-| 706169 | SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 224,890 |
-| 36032352 | SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.897 | 0 |
-| 3040526 | Collagen crosslinked C-telopeptide [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.897 | 0 |
-| 3010475 | Direct antiglobulin test.complement specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.897 | 21,140 |
-| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.896 | 0 |
-| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.896 | 9,094,230 |
-| 3018650 | Bicarbonate [Moles/volume] in Venous cord blood | LOINC | TRUE | mmol/L | 0.895 | 105,290 |
-| 3022907 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.894 | 88,920 |
-| 3014310 | Cannabinoids [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.894 | 576,000 |
-| 3017809 | Bicarbonate [Moles/volume] in Arterial cord blood | LOINC | TRUE | mmol/L | 0.892 | 584,490 |
-| 3042983 | Choriogonadotropin.beta subunit free [Multiple of the median] in Amniotic fluid | LOINC | TRUE | 1 | 0.890 | 0 |
-| 706158 | SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.890 | 40,630 |
-| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.889 | 13,580 |
-| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.889 | 0 |
-| 3023599 | MCV [Entitic mean volume] in Red Blood Cells by Automated count | LOINC | TRUE | fL | 0.889 | 221,833,740 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 646979 | Cannabinoids [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
-| 3035941 | MCH [Entitic mass] | LOINC | TRUE | pg | 0.886 | 347,881,280 |
-| 3029581 | Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.885 | 928,130 |
-| 3030979 | ABCB4 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.884 | 0 |
-| 3028064 | Tetrahydrocannabinol [Presence] in Urine | LOINC | TRUE |  | 0.882 | 1,599,510 |
-| 44786662 | ABCB1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.882 | 0 |
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
-| 42868453 | Bicarbonate [Moles/volume] standard in Plasma | LOINC | TRUE | mmol/L | 0.876 | 0 |
-| 3037955 | Cannabinoids [Presence] in Blood | LOINC | TRUE |  | 0.875 | 4,140 |
-| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.874 | 3,170,000 |
-| 3004376 | Choriogonadotropin [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.872 | 23,990 |
-| 3040390 | ABCC8 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.870 | 3,950 |
-| 40762530 | MCHC [Entitic Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.870 | 0 |
-| 3027772 | Cannabinoids [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 55,780 |
-| 3011149 | Choriogonadotropin.beta subunit [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 560,590 |
-| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.868 | 16,821,960 |
-| 43533388 | Cannabinoids [Presence] in Urine by Screen method >50 ng/mL | LOINC | TRUE |  | 0.867 | 371,900 |
-| 3043871 | Choriogonadotropin.intact [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.867 | 0 |
-| 3049183 | Collagen crosslinked C-telopeptide [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.867 | 0 |
-| 42868626 | Cannabinoids [Presence] in Urine by Screen method >20 ng/mL | LOINC | TRUE |  | 0.865 | 35,110 |
-| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.865 | 134,970 |
-| 36661377 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by Sequencing | LOINC | TRUE |  | 0.864 | 101,230 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.864 | 0 |
-| 3003810 | PM-SCL extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.862 | 2,040 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 3046071 | Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.861 | 977,420 |
-| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.861 | 64,470 |
-| 40761054 | Collagen crosslinked C-telopeptide [Mass/volume] in 24 hour Urine | LOINC | TRUE | ng/L | 0.860 | 0 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.858 | 544,310 |
-| 3008440 | Collagen crosslinked N-telopeptide [Moles/volume] in Serum | LOINC | TRUE | umol/L | 0.857 | 35,490 |
-| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.854 | 0 |
-| 3033385 | SARS coronavirus [Presence] in Specimen | LOINC | TRUE |  | 0.854 | 15,930 |
-| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.853 | 127,870 |
-| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.852 | 0 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
-| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.852 | 232,970 |
-| 36031213 | SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory system specimen by Sequencing | LOINC | TRUE |  | 0.850 | 0 |
-| 723476 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.850 | 321,360 |
-| 3041008 | Bicarbonate [Moles/volume] standard in Arterial cord blood | LOINC | TRUE | mmol/L | 0.850 | 0 |
-| 3037749 | Bicarbonate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.849 | 41,200 |
-| 3040637 | Bicarbonate [Moles/volume] standard in Venous cord blood | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 1761323 | Chloride [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 21491192 | ABCD1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.848 | 0 |
-| 44816885 | Collagen crosslinked C-telopeptide [Z-score] in Serum or Plasma | LOINC | TRUE | 1 | 0.848 | 0 |
-| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.847 | 0 |
-| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 0.847 | 17,080 |
-| 3041392 | Hydrogen ion [Moles/volume] in Mixed venous blood | LOINC | TRUE | nmol/L | 0.846 | 0 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.846 | 487,640 |
-| 3039628 | Collagen crosslinked C-telopeptide [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.845 | 0 |
-| 1259870 | ABCG2 gene.p.Q141K [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.843 | 0 |
-| 715272 | SARS-CoV-2 (COVID-19) N gene [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.842 | 38,660 |
-| 43055558 | PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.842 | 0 |
-| 3034254 | C reactive protein [Quintile] in Serum or Plasma by High sensitivity method | LOINC | TRUE |  | 0.840 | 5,440 |
-| 723465 | SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.840 | 0 |
-| 40762274 | C reactive protein [Mass/volume] in Cerebral spinal fluid by High sensitivity method | LOINC | TRUE | mg/L | 0.837 | 0 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.836 | 0 |
-| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.835 | 0 |
-| 40759840 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.834 | 0 |
-| 1092194 | Hemoglobin [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.834 | 0 |
-| 3044942 | Collagen crosslinked N-telopeptide [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.834 | 4,680 |
-| 3035173 | Hydrogen ion [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.833 | 0 |
-| 3051341 | MCH [Entitic mass] in Cord blood | LOINC | TRUE | pg | 0.831 | 11,720 |
-| 3016293 | Bicarbonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.831 | 32,866,510 |
-| 3041679 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.831 | 0 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.829 | 534,400 |
-| 3009744 | MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count | LOINC | TRUE | g/L | 0.829 | 210,549,670 |
-| 3001745 | CBS gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.828 | 3,440 |
-| 43534055 | UGT2B15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.827 | 0 |
-| 3017651 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.827 | 8,090 |
-| 3043932 | GPC3 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.826 | 0 |
-| 3051314 | MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood | LOINC | TRUE | g/L | 0.825 | 1,350 |
-| 3014568 | SCL-70 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.823 | 109,190 |
-| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
-| 3041019 | GBA gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.822 | 3,480 |
-| 3965594 | SARS-CoV-2 Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.821 | 0 |
-| 1988594 | MET gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.821 | 0 |
-| 646465 | Collagen crosslinked C-telopeptide [Measurement] in Urine | LOINC | FALSE |  | 0.819 | 0 |
-| 757677 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.818 | 6,690 |
-| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
-| 3012030 | MCH [Entitic mass] by Automated count | LOINC | TRUE | pg | 0.814 | 223,843,360 |
-| 42529059 | PM-SCL-100 IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.810 | 0 |
-| 40762531 | MCH [Entitic substance] | LOINC | TRUE | fmol | 0.810 | 71,840 |
-| 21494114 | PM-SCL-100 Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.810 | 1,950 |
-| 3025726 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.809 | 0 |
-| 37172253 | Collagen N-telopeptide fragments mass concentration in serum | SNOMED | TRUE |  | 0.807 | 0 |
-| 21494115 | PM-SCL-75 Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.806 | 0 |
-| 646665 | PM-SCL extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.803 | 0 |
+| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 1.000 | 394,980,000 |
+| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 1.000 | 232,970 |
+| 3044938 | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 704,380 |
+| 3009401 | levoFLOXacin [Susceptibility] | LOINC | TRUE |  | 1.000 | 1,671,670 |
+| 3043453 | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 18,110 |
+| 3003284 | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 1.000 | 193,180 |
+| 3034708 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood | LOINC | TRUE | % | 1.000 | 9,465,980 |
+| 3000068 | oxyCODONE [Presence] in Urine | LOINC | TRUE |  | 1.000 | 4,962,540 |
+| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 4,132,310 |
+| 3040147 | Neutrophil cytoplasmic Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.982 | 13,500 |
+| 3026712 | Neutrophil cytoplasmic Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.982 | 28,420 |
+| 3025059 | Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.980 | 39,050 |
+| 3009628 | Neutrophil cytoplasmic Ab [Presence] in Serum | LOINC | TRUE |  | 0.977 | 121,560 |
+| 37019810 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 36031325 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
+| 1988089 | Influenza virus A N1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 0 |
+| 40765199 | Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 54,600 |
+| 647158 | Influenza virus A RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.970 | 0 |
+| 3004789 | Transferrin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.967 | 7,008,090 |
+| 46236265 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.965 | 0 |
+| 3028967 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.964 | 188,700 |
+| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.962 | 0 |
+| 3030120 | Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 96,550 |
+| 3036588 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum | LOINC | TRUE |  | 0.957 | 15,340 |
+| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
+| 40761091 | Influenza virus A H2 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
+| 36031212 | Human papilloma virus 31 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
+| 1091443 | Influenza virus A RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
+| 36203321 | Influenza virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 191,140 |
+| 40758279 | BCR-ABL1 e1a2 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.950 | 1,210 |
+| 3036107 | Influenza virus A H5 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
+| 42868635 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
+| 3032077 | Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.949 | 21,080 |
+| 3004383 | Neutrophil cytoplasmic Ab.classic [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.949 | 189,950 |
+| 3047713 | Influenza virus A cDNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 102,220 |
+| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 3,940 |
+| 42869584 | Hematocrit [Pure volume fraction] of Venous blood by calculation | LOINC | TRUE |  | 0.948 | 5,970 |
+| 46236100 | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.947 | 1,887,370 |
+| 40761514 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Automated count | LOINC | TRUE | % | 0.947 | 71,043,200 |
+| 3018757 | Neutrophil cytoplasmic IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.947 | 12,500 |
+| 37021472 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
+| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.945 | 0 |
+| 3033006 | BCR-ABL1 e1a1 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.943 | 0 |
+| 36032213 | Human papilloma virus 51 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
+| 3031317 | BCR-ABL1 b2a2 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.942 | 0 |
+| 3040548 | Neutrophil Cytoplasmic Ab atypical [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.941 | 10,640 |
+| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.941 | 1,380 |
+| 3032498 | BCR-ABL1 b3a2 fusion protein [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.940 | 1,760 |
+| 36031312 | Human papilloma virus 45 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 36032296 | Human papilloma virus 52 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.939 | 0 |
+| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.939 | 2,160 |
+| 3053291 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid | LOINC | TRUE | % | 0.938 | 2,380,050 |
+| 3003311 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count | LOINC | TRUE | % | 0.936 | 16,986,780 |
+| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 16,821,960 |
+| 46236101 | Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.936 | 1,887,060 |
+| 40766734 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 354,370 |
+| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 109,410 |
+| 3046294 | Neutrophil cytoplasmic Ab.classic [Titer] in Serum | LOINC | TRUE | 1 | 0.933 | 2,610 |
+| 3005268 | Transferrin.carbohydrate deficient [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.933 | 17,440 |
+| 3029511 | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.932 | 170,440 |
+| 3000423 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.931 | 63,960 |
+| 36305433 | Neutrophil cytoplasmic Ab panel - Serum by Immunofluorescence | LOINC | TRUE |  | 0.930 | 0 |
+| 40769422 | Nucleated erythrocytes/Leukocytes [Ratio] in Cord blood | LOINC | TRUE | % | 0.930 | 0 |
+| 3004490 | Bicarbonate [Moles/volume] standard in Capillary blood | LOINC | TRUE | mmol/L | 0.929 | 0 |
+| 3007534 | oxyCODONE [Presence] in Specimen | LOINC | TRUE |  | 0.927 | 34,800 |
+| 3014218 | Bicarbonate [Moles/volume] standard in Arterial blood | LOINC | TRUE | mmol/L | 0.926 | 3,062,860 |
+| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.926 | 134,970 |
+| 3013321 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.926 | 59,550 |
+| 3018030 | Neutrophil cytoplasmic Ab.perinuclear [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 5,380 |
+| 36032027 | Human papilloma virus 56+59+66 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
+| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 13,580 |
+| 3045887 | Human papilloma virus DNA [Presence] in Cervix by Probe | LOINC | TRUE |  | 0.924 | 24,390 |
+| 36031448 | Human papilloma virus 33+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
+| 40766024 | Neutrophil cytoplasmic Ab [Titer] in Body fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.922 | 0 |
+| 3004097 | Oxygen content in Capillary blood | LOINC | TRUE | mol/L | 0.922 | 29,550 |
+| 3011265 | Neutrophil cytoplasmic Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.919 | 0 |
+| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.919 | 24,831,800 |
+| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.919 | 1,080,290 |
+| 3008518 | Immunoglobulin light chains [Presence] in Serum | LOINC | TRUE |  | 0.918 | 0 |
+| 706175 | SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 10,470 |
+| 646231 | Neutrophil cytoplasmic Ab.perinuclear [Measurement] in Serum | LOINC | FALSE |  | 0.918 | 0 |
+| 3021016 | oxyCODONE [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.918 | 3,753,820 |
+| 706173 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
+| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 0 |
+| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.916 | 953,280 |
+| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.916 | 127,870 |
+| 723472 | SARS-related coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
+| 3022600 | Neutrophil cytoplasmic IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 186,780 |
+| 3036073 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum | LOINC | TRUE |  | 0.915 | 20,170 |
+| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.915 | 9,094,230 |
+| 3965719 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis rRNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
+| 42868636 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 44816909 | t(9;22)(q34.1;q11)(ABL1,BCR) e19a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.914 | 1,170 |
+| 40765177 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Automated count | LOINC | TRUE | % | 0.913 | 0 |
+| 3020326 | Toxoplasma gondii Ab [Titer] in Serum by Hemagglutination | LOINC | TRUE | 1 | 0.912 | 0 |
+| 1091466 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum | LOINC | TRUE |  | 0.910 | 0 |
+| 3033239 | t(9;22)(q34.1;q11)(ABL1,BCR) e1a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.909 | 19,440 |
+| 3032265 | Toxoplasma gondii Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
+| 647872 | Neutrophil cytoplasmic Ab.perinuclear.IgG [Presence] in Serum by Immunofluorescence | LOINC | FALSE |  | 0.908 | 0 |
+| 3016193 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.908 | 54,260 |
+| 3041690 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.906 | 14,460 |
+| 44816906 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.906 | 0 |
+| 3034974 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2+b3a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.905 | 44,060 |
+| 3020489 | Escherichia coli shiga-like toxin [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.904 | 567,380 |
+| 43055688 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen | LOINC | TRUE |  | 0.902 | 109,370 |
+| 3041798 | Escherichia coli shiga-like toxin 1 [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.901 | 18,200 |
+| 3045281 | Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.901 | 48,860 |
+| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.901 | 2,069,150 |
+| 3039835 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Manual count | LOINC | TRUE | % | 0.901 | 64,540 |
+| 3003398 | Neutrophil Cytoplasmic Ab atypical [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.901 | 31,030 |
+| 3040222 | Escherichia coli shiga-like toxin 2 [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.899 | 18,200 |
+| 40771130 | Nucleated erythrocytes/Leukocytes [Ratio] in Synovial fluid | LOINC | TRUE | % | 0.898 | 0 |
+| 3002903 | Transferrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.897 | 35,660 |
+| 40766153 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2+b3a2+e1a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.897 | 0 |
+| 3011198 | Toxoplasma gondii IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.896 | 0 |
+| 3036736 | Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.896 | 32,420 |
+| 3005639 | oxyCODONE [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.896 | 817,620 |
+| 42868637 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Cervix by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
+| 3005878 | Neutrophil cytoplasmic IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.895 | 0 |
+| 3001334 | Neutrophil cytoplasmic Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.894 | 123,400 |
+| 646007 | Neutrophil cytoplasmic Ab.perinuclear.IgA [Presence] in Serum by Immunofluorescence | LOINC | FALSE |  | 0.894 | 0 |
+| 42868638 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
+| 37208861 | Transferrin mass concentration in serum | SNOMED | TRUE |  | 0.893 | 0 |
+| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.892 | 3,170,000 |
+| 3012868 | oxyCODONE [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.891 | 6,670 |
+| 3034270 | Neutrophil cytoplasmic Ab.perinuclear [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.891 | 6,940 |
+| 3034037 | Hematocrit [Volume Fraction] of Mixed venous blood by calculation | LOINC | TRUE | % | 0.891 | 2,510 |
+| 3021592 | Neutrophil cytoplasmic IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.889 | 0 |
+| 3011358 | Neutrophil Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.889 | 0 |
+| 3006637 | Toxoplasma gondii IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.888 | 0 |
+| 3006770 | Pefloxacin [Susceptibility] | LOINC | TRUE |  | 0.887 | 0 |
+| 706169 | SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 224,890 |
+| 3008042 | Lomefloxacin [Susceptibility] | LOINC | TRUE |  | 0.882 | 7,260 |
+| 3966513 | Influenza virus A and Influenza virus B and SARS coronavirus 2 RNA panel - Nose by NAA with non-probe detection | LOINC | TRUE |  | 0.880 | 0 |
+| 3007886 | Transferrin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.880 | 0 |
+| 42529405 | Escherichia coli shiga-like toxin 1+2 [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.879 | 0 |
+| 3010463 | Neutrophil cytoplasmic Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.879 | 0 |
+| 3016123 | Toxoplasma gondii IgG Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.878 | 1,700 |
+| 3023921 | Ofloxacin [Susceptibility] | LOINC | TRUE |  | 0.877 | 66,940 |
+| 3013758 | Toxoplasma gondii IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.875 | 4,450 |
+| 3036628 | Sparfloxacin [Susceptibility] | LOINC | TRUE |  | 0.875 | 0 |
+| 3041449 | Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.875 | 321,910 |
+| 36032352 | SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.873 | 0 |
+| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.872 | 544,310 |
+| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.872 | 0 |
+| 3025564 | Escherichia coli verotoxin 2 [Presence] in Stool | LOINC | TRUE |  | 0.871 | 0 |
+| 1091794 | Escherichia coli Stx1 and Stx2 toxin stx1+stx2 genes [Presence] in Stool | LOINC | TRUE |  | 0.869 | 0 |
+| 3006574 | Escherichia coli verotoxin 1 [Presence] in Stool | LOINC | TRUE |  | 0.869 | 0 |
+| 3034223 | HYDROcodone [Presence] in Urine | LOINC | TRUE |  | 0.868 | 178,920 |
+| 3036563 | Toxoplasma gondii Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.868 | 0 |
+| 40759246 | Immunoglobulin light chains.free [Presence] in Serum | LOINC | TRUE |  | 0.867 | 0 |
+| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.867 | 64,470 |
+| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.867 | 0 |
+| 3019095 | Fleroxacin [Susceptibility] | LOINC | TRUE |  | 0.865 | 0 |
+| 3035551 | levoFLOXacin [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.865 | 92,580 |
+| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.864 | 0 |
+| 3016719 | Toxoplasma gondii IgM Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.864 | 0 |
+| 648044 | oxyCODONE [Measurement] in Urine | LOINC | FALSE |  | 0.864 | 0 |
+| 3052708 | Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.864 | 5,860 |
+| 3034172 | Ethylene glycol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.863 | 0 |
+| 3017620 | Toxoplasma gondii IgM Ab [Titer] in Serum or Plasma by Immunofluorescence | LOINC | TRUE | 1 | 0.862 | 0 |
+| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.862 | 487,640 |
+| 1259483 | Plasma cell myeloma multigene analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.862 | 0 |
+| 648872 | Transferrin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.862 | 0 |
+| 40761531 | oxyCODONE+oxyMORphone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.862 | 354,240 |
+| 40763483 | Toxoplasma gondii IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.861 | 0 |
+| 42869585 | Hematocrit [Pure volume fraction] of Mixed venous blood by calculation | LOINC | TRUE |  | 0.860 | 0 |
+| 3034399 | Trovafloxacin [Susceptibility] | LOINC | TRUE |  | 0.860 | 52,510 |
+| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.859 | 3,880,820 |
+| 40762366 | Oxygen capacity [Volume Fraction] in Arterial blood | LOINC | TRUE | % | 0.858 | 98,620 |
+| 3023143 | Ciprofloxacin [Susceptibility] | LOINC | TRUE |  | 0.858 | 1,740,340 |
+| 37208860 | Transferrin mass concentration in plasma | SNOMED | TRUE |  | 0.857 | 0 |
+| 3020952 | Immunoglobulin light chains [Presence] in Urine | LOINC | TRUE |  | 0.857 | 28,660 |
+| 3000472 | levoFLOXacin [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.857 | 0 |
+| 3015399 | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.856 | 26,540 |
+| 37169328 | Ethylene glycol mass concentration in serum | SNOMED | TRUE |  | 0.855 | 0 |
+| 37169874 | Oxycodone mass concentration in urine | SNOMED | TRUE |  | 0.855 | 0 |
+| 1988962 | Transferrin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.855 | 0 |
+| 3034238 | Transferrin.carbohydrate deficient.disialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.853 | 5,460 |
+| 1175635 | Transferrin.carbohydrate deficient.trisialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.853 | 0 |
+| 3046567 | Escherichia coli O157:H7 Ag [Presence] in Stool | LOINC | TRUE |  | 0.852 | 0 |
+| 3023017 | Iron/Transferrin [Mass Ratio] in Serum or Plasma | LOINC | TRUE | /10*6 | 0.852 | 166,840 |
+| 40763958 | oxyCODONE+oxyMORphone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.852 | 0 |
+| 1450285 | Oxycodone in urine qualitative result | SNOMED | TRUE |  | 0.851 | 0 |
+| 3043266 | Transferrin.carbohydrate deficient.asialo/Transferrin.carbohydrate deficient.disialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.851 | 0 |
+| 3036413 | Transferrin.carbohydrate deficient.asialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.849 | 1,040 |
+| 3025644 | oxyMORphone [Presence] in Urine | LOINC | TRUE |  | 0.849 | 26,370 |
+| 3003031 | Transferrin.carbohydrate deficient.disialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.848 | 10,830 |
+| 40759018 | Immunoglobulin light chains.free [Presence] in Serum by Immunoelectrophoresis | LOINC | TRUE |  | 0.847 | 0 |
+| 3034154 | Transferrin.carbohydrate deficient.trisialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.846 | 0 |
+| 40760888 | Immunoglobulin light chains.free panel - Serum | LOINC | TRUE |  | 0.844 | 39,850 |
+| 4231374 | Measurement of oxycodone in urine | SNOMED | TRUE |  | 0.844 | 0 |
+| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.843 | 682,270 |
+| 648598 | Immunoglobulin light chains.free [Measurement] in Serum | LOINC | FALSE |  | 0.843 | 0 |
+| 3041008 | Bicarbonate [Moles/volume] standard in Arterial cord blood | LOINC | TRUE | mmol/L | 0.841 | 0 |
+| 3030929 | Transferrin.carbohydrate deficient.XXX/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.840 | 0 |
+| 4160052 | Capillary oxygen content | SNOMED | TRUE |  | 0.840 | 0 |
+| 3021583 | Cardiolipin Ab [Presence] in Serum | LOINC | TRUE |  | 0.840 | 14,030 |
+| 3007628 | Bicarbonate [Moles/volume] standard in Venous blood | LOINC | TRUE | mmol/L | 0.839 | 1,034,110 |
+| 40759019 | Immunoglobulin light chains.free [Presence] in Serum by Immunofixation | LOINC | TRUE |  | 0.837 | 0 |
+| 3046795 | Immunoglobulin light chains panel [Mass/volume] - Serum | LOINC | TRUE |  | 0.837 | 0 |
+| 4080327 | Ethylene glycol measurement | SNOMED | TRUE |  | 0.836 | 76,720 |
+| 3040526 | Collagen crosslinked C-telopeptide [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.835 | 0 |
+| 3010795 | Immunoglobulin light chains [Interpretation] in Urine | LOINC | TRUE |  | 0.835 | 3,360 |
+| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.835 | 17,170,840 |
+| 1091698 | Immunoglobulin light chains.free panel - Serum or Plasma | LOINC | TRUE |  | 0.835 | 0 |
+| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.834 | 32,190 |
+| 40767503 | Oxygen content in Capillary blood by calculation | LOINC | TRUE | % | 0.832 | 0 |
+| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 0.830 | 3,100,570 |
+| 3017809 | Bicarbonate [Moles/volume] in Arterial cord blood | LOINC | TRUE | mmol/L | 0.830 | 584,490 |
+| 1001970 | Monotypic plasma cell identification and risk stratification panel - Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.828 | 0 |
+| 1617100 | Bicarbonate [Moles/volume] standard in Central venous blood | LOINC | TRUE | mmol/L | 0.827 | 0 |
+| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.826 | 55,160 |
+| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.824 | 30,240,600 |
+| 1092438 | Escherichia coli shiga-like toxin 1 and 2 [Identifier] in Stool | LOINC | TRUE |  | 0.824 | 0 |
+| 3020475 | Ethylene glycol [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.823 | 13,640 |
+| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.822 | 9,677,810 |
+| 4237318 | Vision screening | SNOMED | TRUE |  | 0.822 | 11,219,410 |
+| 3004088 | Toxoplasma gondii Ab [Presence] in Serum by Sabin dye test | LOINC | TRUE |  | 0.821 | 0 |
+| 3021901 | Oxygen saturation in Capillary blood | LOINC | TRUE |  | 0.821 | 682,180 |
+| 4234909 | Screening for oxycodone in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 3035177 | Toxoplasma gondii AC Ab [Units/volume] in Serum by Agglutination | LOINC | TRUE | 10*3.[iU]/L | 0.819 | 0 |
+| 3037402 | Toxoplasma gondii Ab [Presence] in Serum by Latex agglutination | LOINC | TRUE |  | 0.819 | 0 |
+| 42868453 | Bicarbonate [Moles/volume] standard in Plasma | LOINC | TRUE | mmol/L | 0.818 | 0 |
+| 44810913 | Serum ethylene glycol concentration measurement | SNOMED | TRUE |  | 0.818 | 0 |
+| 42869606 | Oxygen saturation [Pure mass fraction] in Capillary blood | LOINC | TRUE | % | 0.817 | 1,070 |
+| 3966445 | Human papilloma virus cytology and high-risk genotypes panel - Cervix | LOINC | TRUE |  | 0.816 | 0 |
+| 40758528 | Diabetes tracking panel | LOINC | TRUE |  | 0.816 | 6,700 |
+| 609162 | Atherosclerotic cardiovascular disease risk assessment score | SNOMED | TRUE |  | 0.815 | 0 |
+| 40763791 | Oxygen content in Venous blood by calculation | LOINC | TRUE | % | 0.815 | 7,280 |
+| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.814 | 417,580 |
+| 3027318 | Ethylene glycol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.812 | 0 |
+| 3040637 | Bicarbonate [Moles/volume] standard in Venous cord blood | LOINC | TRUE | mmol/L | 0.810 | 0 |
+| 3049183 | Collagen crosslinked C-telopeptide [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.809 | 0 |
+| 44808357 | QKidney disease risk calculator | SNOMED | TRUE |  | 0.807 | 0 |
+| 1469822 | Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.806 | 0 |
+| 44808352 | QCancer lung cancer risk | SNOMED | TRUE |  | 0.805 | 0 |
+| 3044904 | Oxygen content in Blood | LOINC | TRUE | mol/L | 0.805 | 655,970 |
+| 1617445 | Oxygen content in Central venous blood | LOINC | TRUE | mol/L | 0.805 | 0 |
+| 647715 | Toxoplasma gondii Ab [Measurement] in Serum | LOINC | FALSE |  | 0.804 | 0 |
+| 3049714 | Procollagen type I.N-terminal propeptide [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.803 | 129,690 |
+| 3033181 | Toxoplasma gondii IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.803 | 0 |
+| 40761054 | Collagen crosslinked C-telopeptide [Mass/volume] in 24 hour Urine | LOINC | TRUE | ng/L | 0.803 | 0 |
+| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 0.802 | 1,972,810 |
+| 42869858 | Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.802 | 0 |
+| 3008440 | Collagen crosslinked N-telopeptide [Moles/volume] in Serum | LOINC | TRUE | umol/L | 0.801 | 35,490 |
+| 4235821 | QRISK cardiovascular disease risk score | SNOMED | TRUE |  | 0.801 | 0 |
+| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.801 | 2,250 |
 | 37170326 | Bicarbonate molar concentration in arterial blood | SNOMED | TRUE |  | 0.800 | 0 |
-| 36033656 | SARS-CoV-2 (COVID-19) RNA [Presence] in Oropharyngeal wash by NAA with probe detection | LOINC | TRUE |  | 0.800 | 0 |
-| 3000049 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.800 | 27,120 |
-| 757678 | SARS-CoV-2 (COVID-19) N gene [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.797 | 0 |
-| 3965194 | SARS-CoV-2 (COVID-19) RNA [Presence] in Throat by NAA with non-probe detection | LOINC | TRUE |  | 0.791 | 0 |
-| 3051950 | MCV [Entitic mean volume] in Cord blood | LOINC | TRUE | fL | 0.790 | 5,060 |
-| 3049858 | Reticulocyte mean volume [Entitic volume] in Reticulocytes | LOINC | TRUE | fL | 0.788 | 17,080 |
-| 3039385 | Mean sphered cell volume [Entitic volume] in Red Blood Cells | LOINC | TRUE | fL | 0.788 | 0 |
-| 37169101 | Erythrocytes MCV (mean corpuscular volume) in blood | SNOMED | TRUE |  | 0.779 | 0 |
-| 40765004 | MCH [Entitic mass] in Fetus by Automated count | LOINC | TRUE | pg | 0.776 | 0 |
-| 36032319 | Chromium and cobalt panel [Mass/volume] - Synovial fluid | LOINC | TRUE |  | 0.775 | 0 |
-| 3018148 | Heavy metals panel - Blood | LOINC | TRUE |  | 0.773 | 1,430 |
-| 37393851 | MCV - Mean corpuscular volume | SNOMED | TRUE |  | 0.768 | 10,899,750 |
-| 40765003 | MCV [Entitic mean volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | fL | 0.766 | 4,570 |
-| 37393850 | MCHC - Mean corpuscular haemoglobin concentration | SNOMED | TRUE |  | 0.763 | 0 |
-| 40765007 | MCHC [Entitic Mass/volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | g/L | 0.760 | 0 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.756 | 409,190 |
-| 40483572 | Measurement of bicarbonate in venous blood specimen | SNOMED | TRUE |  | 0.735 | 0 |
-| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.735 | 0 |
-| 4315792 | pH measurement, venous | SNOMED | TRUE |  | 0.723 | 959,590 |
-| 3040291 | Chromium panel - Urine | LOINC | TRUE |  | 0.723 | 0 |
-| 40492414 | Measurement of blood gases in mixed venous blood specimen | SNOMED | TRUE |  | 0.708 | 225,280 |
-| 3030238 | pH of Mixed venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.698 | 84,960 |
-| 36659886 | Heavy metals panel - Nail | LOINC | TRUE |  | 0.696 | 0 |
-| 46284142 | Whole blood chromium concentration measurement | SNOMED | TRUE |  | 0.688 | 0 |
-| 3005962 | Chromium [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.686 | 0 |
-| 3025577 | Chromium [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.684 | 8,720 |
-| 46284143 | Whole blood cobalt concentration measurement | SNOMED | TRUE |  | 0.684 | 0 |
-| 40480934 | Measurement of cobalt in blood specimen | SNOMED | TRUE |  | 0.681 | 0 |
-| 3017324 | Toxicology panel - Blood | LOINC | TRUE |  | 0.678 | 4,180 |
-| 3032651 | Heavy metals panel - Hair | LOINC | TRUE |  | 0.661 | 0 |
-| 3004752 | Heavy metals panel - Urine | LOINC | TRUE |  | 0.649 | 0 |
-| 37399732 | Whole blood titanium concentration | SNOMED | TRUE |  | 0.641 | 0 |
+| 44816885 | Collagen crosslinked C-telopeptide [Z-score] in Serum or Plasma | LOINC | TRUE | 1 | 0.800 | 0 |
+| 3024741 | oxyCODONE [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.799 | 7,393,830 |
+| 44808252 | QCancer lung cancer risk calculator | SNOMED | TRUE |  | 0.799 | 0 |
+| 1091701 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis rRNA panel - Vagina by NAA with probe detection | LOINC | TRUE |  | 0.798 | 0 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.798 | 10,283,980 |
+| 40762365 | Oxygen content in Arterial blood by calculation | LOINC | TRUE | % | 0.798 | 3,191,940 |
+| 4064918 | Diabetes mellitus screening | SNOMED | TRUE |  | 0.798 | 5,901,020 |
+| 3037009 | MLL gene rearrangements in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.796 | 0 |
+| 602833 | Framingham cardiovascular disease 30 year risk score | SNOMED | TRUE |  | 0.796 | 0 |
+| 3028333 | Cardiolipin IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.795 | 13,040 |
+| 1469914 | CD3 cells/lymphocytes in Bronchoalveolar lavage by Flow cytometry (FC) | LOINC | TRUE | % | 0.795 | 0 |
+| 44792509 | QRISK cardiovascular disease 10 year risk score | SNOMED | TRUE |  | 0.795 | 0 |
+| 37172253 | Collagen N-telopeptide fragments mass concentration in serum | SNOMED | TRUE |  | 0.795 | 0 |
+| 46236075 | Procollagen type I.N-terminal propeptide [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.793 | 17,060 |
+| 37173121 | Fasting beta-carboxy-terminal telopeptide of type I collagen mass concentration in plasma | SNOMED | TRUE |  | 0.792 | 0 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.792 | 622,250 |
+| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.791 | 0 |
+| 40762495 | Oxygen capacity [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.790 | 28,970 |
+| 35621952 | QRISK cardiovascular disease 10 year risk calculator score | SNOMED | TRUE |  | 0.790 | 0 |
+| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 0.788 | 52,179,580 |
+| 648870 | Ethylene glycol [Measurement] in Urine | LOINC | FALSE |  | 0.788 | 0 |
+| 1470025 | CD3+CD4+ (T4 helper) cells/lymphocytes in Bronchoalveolar lavage by Flow cytometry (FC) | LOINC | TRUE | % | 0.787 | 0 |
+| 3043792 | Cardiolipin Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.786 | 2,320 |
+| 3044286 | Opiates [Presence] in Specimen | LOINC | TRUE |  | 0.785 | 59,780 |
+| 44807217 | Diabetes UK diabetes risk score | SNOMED | TRUE |  | 0.785 | 0 |
+| 37151755 | Ethylene glycol mass concentration in plasma | SNOMED | TRUE |  | 0.785 | 0 |
+| 40768547 | Cardiovascular disease 10Y risk [#] SCORE.Quick.Conroy 2003 | LOINC | TRUE |  | 0.784 | 0 |
+| 43054875 | Acute and chronic leukemia fusion transcript per control transcript panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.784 | 0 |
+| 649154 | Ethylene glycol [Measurement] in Gastric fluid | LOINC | FALSE |  | 0.783 | 0 |
+| 1469804 | Lymphocytes/cells in Bronchoalveolar lavage | LOINC | TRUE | % | 0.783 | 0 |
+| 21491354 | Glycolate [Mass/volume] in Serum or Plasma by Gas chromatography | LOINC | TRUE | mg/L | 0.781 | 0 |
+| 21494738 | Vitamin intake panel | LOINC | TRUE |  | 0.779 | 0 |
+| 40768546 | Cardiovascular disease 10Y risk [#] SCORE.PC.Conroy 2003 | LOINC | TRUE |  | 0.778 | 0 |
+| 3004674 | Lambda LC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.777 | 0 |
+| 3038071 | Oxygen [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.775 | 416,130 |
+| 3018499 | Cardiolipin IgG Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.774 | 13,350 |
+| 3020259 | Cardiolipin IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.774 | 2,080 |
+| 3028276 | BCL2 gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.774 | 1,400 |
+| 1616714 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Lower respiratory specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.773 | 0 |
+| 3966328 | TCRB gene and TCRG gene rearrangements in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.773 | 0 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.772 | 545,330 |
+| 36659912 | Diabetes risk [Score] Calculated | LOINC | TRUE |  | 0.772 | 0 |
+| 37155033 | PLCOm2012 (Prostate, Lung, Colorectal, and Ovarian modified 2012) 6-year lung cancer risk calculator for smokers | SNOMED | TRUE |  | 0.771 | 0 |
+| 1989068 | Visual acuity panel | LOINC | TRUE |  | 0.769 | 0 |
+| 646891 | Cardiolipin Ab [Measurement] in Serum | LOINC | FALSE |  | 0.769 | 0 |
+| 36684442 | Chronic Obstructive Pulmonary Disease Assessment Test scale | SNOMED | TRUE |  | 0.768 | 0 |
+| 40759888 | Lymphocytes/Leukocytes in Bronchial specimen by Flow cytometry (FC) | LOINC | TRUE | % | 0.767 | 0 |
+| 37393256 | Drug screening test | SNOMED | TRUE |  | 0.767 | 0 |
+| 1091097 | Acute myeloid Leukemia multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.766 | 0 |
+| 3041524 | t(9;22)(q34.1;q11)(ABL1,BCR) transcript detection panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.765 | 0 |
+| 3001982 | Cardiolipin IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.765 | 8,320 |
+| 1091820 | Cells.CD3+HLA DR+/Lymphocytes in Bronchoalveolar lavage | LOINC | TRUE | % | 0.765 | 0 |
+| 4064928 | Chronic obstructive pulmonary disease screening | SNOMED | TRUE |  | 0.763 | 42,230 |
+| 646786 | Synthetic opioids [Presence] in Urine | LOINC | FALSE |  | 0.762 | 0 |
+| 1469794 | CD3+CD8+ (T8 suppressor) cells/lymphocytes in Bronchoalveolar lavage by Flow cytometry (FC) | LOINC | TRUE | % | 0.761 | 0 |
+| 3007766 | Cardiolipin IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.760 | 10,590 |
+| 3050645 | TCRB and HC gene rearrangements in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.759 | 0 |
+| 3044182 | Acetaminophen+oxyCODONE [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.758 | 0 |
+| 40758363 | Alpha thalassemia gene panel - Blood by Molecular genetics method | LOINC | TRUE |  | 0.758 | 0 |
+| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.756 | 13,290 |
+| 3012479 | Opiates [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.755 | 62,320 |
+| 36031337 | Human papilloma virus high-risk genotypes panel - Cervix by NAA with probe detection | LOINC | TRUE |  | 0.754 | 0 |
+| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.754 | 71,900 |
+| 40763634 | TCRG gene rearrangements [Presence] in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.754 | 2,390 |
+| 3004874 | Cardiolipin IgM Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.754 | 13,350 |
+| 40763637 | TCRB gene rearrangements [Presence] in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.754 | 0 |
+| 3966516 | TCRB gene and TCRG gene rearrangements in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.753 | 0 |
+| 40481009 | Finnish diabetes risk score | SNOMED | TRUE |  | 0.751 | 0 |
+| 4196272 | Framingham coronary heart disease 10 year risk score | SNOMED | TRUE |  | 0.750 | 0 |
+| 1092254 | CD3+CD25+ cells/Lymphocytes in Bronchoalveolar lavage | LOINC | TRUE | % | 0.749 | 0 |
+| 42528602 | Human papilloma virus 16 and 18+45 E6+E7 mRNA panel - Cervix by NAA with probe detection | LOINC | TRUE |  | 0.748 | 0 |
+| 3014002 | Cardiolipin IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.748 | 1,970 |
+| 647789 | Hematologic malignancy gene fusion panel - Specimen by Molecular genetics method | LOINC | FALSE |  | 0.747 | 0 |
+| 4201634 | Framingham coronary heart disease 5 year risk score | SNOMED | TRUE |  | 0.746 | 0 |
+| 36303714 | Connective tissue autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.745 | 0 |
+| 3033110 | Human papilloma virus high and Low risk DNA panel - Cervix | LOINC | TRUE |  | 0.744 | 2,410 |
+| 4167406 | Eye disorder screening | SNOMED | TRUE |  | 0.743 | 3,747,370 |
+| 42868728 | Nuclear IgG Ab [Ratio] in Serum by Immunoassay | LOINC | TRUE | [arb'U] | 0.743 | 80,590 |
+| 3043167 | Australian cervix cytology code [Interpretation] of Specimen | LOINC | TRUE |  | 0.742 | 0 |
+| 1259666 | TCL-1A gene rearrangements in Bone marrow by FISH | LOINC | TRUE |  | 0.741 | 0 |
+| 35609806 | Framingham Cardiovascular Disease 10 year risk score calculator | SNOMED | TRUE |  | 0.739 | 0 |
+| 1988223 | Cancer related multigene analysis in Plasma cell-free DNA by Molecular genetics method | LOINC | TRUE |  | 0.739 | 0 |
+| 646344 | Bone marrow failure multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.736 | 0 |
+| 1175938 | Lymphocyte subset and B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.734 | 0 |
+| 3049122 | Sequencing methodology panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.733 | 0 |
+| 36303911 | Respiratory pathogens panel - Bronchoalveolar lavage by Immunofluorescence | LOINC | TRUE |  | 0.731 | 0 |
+| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.728 | 83,690 |
+| 608557 | Kidney Failure Risk Equation (4 Variable) | SNOMED | TRUE |  | 0.727 | 0 |
+| 3964788 | Bone marrow transplant chimerism panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.725 | 0 |
+| 45890195 | Drug screen, qualitative | CPT4 | FALSE |  | 0.725 | 0 |
+| 1988185 | Stimulants drug panel - Urine by Screen method | LOINC | TRUE |  | 0.722 | 0 |
+| 36032200 | Hepatotocellular carcinoma risk [Score] GALAD | LOINC | TRUE | 1 | 0.722 | 0 |
+| 4254074 | Children's vision screening | SNOMED | TRUE |  | 0.721 | 0 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.720 | 0 |
+| 3007405 | General categories [Interpretation] of Cervical or vaginal smear or scraping by Cyto stain | LOINC | TRUE |  | 0.719 | 1,660,520 |
+| 764135 | Diabetic nephropathy screening | SNOMED | TRUE |  | 0.719 | 0 |
+| 1002351 | Plasma cell DNA content and proliferation panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.718 | 0 |
+| 37394055 | Leicester Diabetes Risk Score | SNOMED | TRUE |  | 0.716 | 0 |
+| 4166727 | Cervical cytology test | SNOMED | TRUE |  | 0.714 | 407,190 |
+| 36032057 | Opioids panel - Urine by Screen method | LOINC | TRUE |  | 0.710 | 0 |
+| 1761575 | Hepatocellular carcinoma risk [Score] by GAAD | LOINC | TRUE | 1 | 0.707 | 0 |
+| 3029301 | Asialoganglioside GM1 IgG Ab/IgM Ab [Ratio] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.706 | 2,740 |
+| 3052524 | SCL-70 extractable nuclear IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.704 | 69,650 |
+| 37155032 | MyLungRisk questionnaire | SNOMED | TRUE |  | 0.703 | 0 |
+| 21491761 | Eye Physical findings panel | LOINC | TRUE |  | 0.703 | 0 |
+| 1469937 | Drugs tested for in Urine by Screen method | LOINC | TRUE |  | 0.703 | 0 |
+| 44811212 | QDiabetes risk calculator | SNOMED | TRUE |  | 0.700 | 0 |
+| 4107184 | Cytopathology interpretation | SNOMED | TRUE |  | 0.699 | 0 |
+| 3025431 | Microscopic exam [Interpretation] of Sputum by Cytology | LOINC | TRUE |  | 0.699 | 0 |
+| 36203455 | Kidney failure 2-year and 5-year risk panel by KFRE | LOINC | TRUE |  | 0.695 | 0 |
+| 3965814 | Lung cancer panel | LOINC | TRUE |  | 0.694 | 0 |
+| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.693 | 2,280,550 |
+| 3025726 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.693 | 0 |
+| 36306118 | Systemic sclerosis panel - Serum by Immunoassay | LOINC | TRUE |  | 0.692 | 0 |
+| 4064920 | Vitamin B12 deficiency screening | SNOMED | TRUE |  | 0.692 | 2,030 |
+| 3043090 | Cervical AndOr vaginal cytology study | LOINC | TRUE |  | 0.692 | 140,080 |
+| 4269030 | Serum vitamin measurement | SNOMED | TRUE |  | 0.692 | 0 |
+| 3025245 | SCL-70 extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.691 | 175,860 |
+| 3015688 | Rheumatoid factor [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.690 | 38,810 |
+| 3001832 | Reticulin IgA Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.688 | 18,620 |
+| 3009118 | Cardiolipin IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [APL'U] | 0.688 | 223,440 |
+| 4047556 | Diabetic retinopathy screening | SNOMED | TRUE |  | 0.687 | 630,780 |
+| 4062495 | Glaucoma screening | SNOMED | TRUE |  | 0.686 | 633,590 |
+| 4062496 | Congenital eye disorder screening | SNOMED | TRUE |  | 0.685 | 0 |
+| 44808251 | QCancer risk calculator | SNOMED | TRUE |  | 0.684 | 0 |
+| 4101715 | General health panel | SNOMED | TRUE |  | 0.681 | 61,285,320 |
+| 40482942 | Clinical chronic obstructive pulmonary disease questionnaire | SNOMED | TRUE |  | 0.678 | 0 |
+| 3025763 | Microscopic exam [Interpretation] of Tissue fine needle aspirate by Cytology | LOINC | TRUE |  | 0.677 | 2,660 |
+| 44792701 | School entrant vision screening | SNOMED | TRUE |  | 0.677 | 0 |
+| 645489 | Gastric cancer risk [Score] in Serum by calculation | LOINC | FALSE |  | 0.676 | 0 |
+| 4191851 | Urine screening test for diabetes | SNOMED | TRUE |  | 0.676 | 0 |
+| 4305715 | Retinal screening | SNOMED | TRUE |  | 0.675 | 0 |
+| 1617190 | Total risk score FINDRISC | LOINC | TRUE |  | 0.674 | 0 |
+| 36203454 | Kidney failure 5-year risk [Likelihood] by KFRE | LOINC | TRUE | % | 0.673 | 0 |
+| 3046142 | Model for end-stage liver disease score | LOINC | TRUE |  | 0.672 | 0 |
+| 3018006 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep | LOINC | TRUE |  | 0.672 | 2,172,990 |
+| 1989469 | Color vision panel | LOINC | TRUE |  | 0.671 | 0 |
+| 37398133 | Cervical cytology screening test | SNOMED | TRUE |  | 0.671 | 0 |
+| 36203453 | Kidney failure 2-year risk [Likelihood] by KFRE | LOINC | TRUE | % | 0.671 | 0 |
+| 36676223 | NAFLD (Non-Alcoholic Fatty Liver Disease) fibrosis score | SNOMED | TRUE |  | 0.670 | 0 |
+| 36304968 | Acute kidney injury risk [Likelihood] by Calculated by NephroCheck | LOINC | TRUE | 1 | 0.667 | 0 |
+| 37016292 | Child-Pugh score | SNOMED | TRUE |  | 0.666 | 0 |
+| 4064381 | Nephropathy screening | SNOMED | TRUE |  | 0.666 | 1,419,450 |
+| 44792455 | Measurement of vitamin B profile | SNOMED | TRUE |  | 0.666 | 0 |
+| 37167634 | Gestational diabetes mellitus screening | SNOMED | TRUE |  | 0.664 | 0 |
+| 43527958 | Endocrinology (type 2 diabetes), biochemical assays of seven analytes (glucose, HbA1c, insulin, hs-CRP, adiponectin, ferritin, interleukin 2-receptor alpha), utilizing serum or plasma, algorithm reporting a risk score | CPT4 | TRUE |  | 0.663 | 0 |
+| 1002455 | Nonalcoholic steatohepatitis score in Serum or Plasma | LOINC | TRUE | 1 | 0.659 | 3,920 |
+| 1616756 | Finnish diabetes risk score panel FINDRISC | LOINC | TRUE |  | 0.659 | 0 |
+| 507444 | Respiratory Care for Chronic Obstructive Pulmonary Disease TOM (Therapy Outcome Measure) impairment score | SNOMED | TRUE |  | 0.657 | 0 |
+| 36306168 | Chronic kidney disease education panel | LOINC | TRUE |  | 0.654 | 0 |
+| 3965967 | Solitary lung nod malignancy risk [Scale] Qualitative by Calculated.Nodify CDT | LOINC | TRUE |  | 0.653 | 0 |
+| 1761876 | Nonalcoholic steatohepatitis score in Serum or Plasma Calculated by FAST | LOINC | TRUE | 1 | 0.653 | 0 |
+| 3964661 | Solitary lung nod malignancy risk [Scale] Qualitative by Calculated.Nodify XL2 | LOINC | TRUE |  | 0.652 | 0 |
+| 3964942 | Vitamin B3 and metabolites panel - Serum or Plasma by LC/MS/MS | LOINC | TRUE |  | 0.652 | 0 |
+| 4149382 | Endocrine/metabolic screening | SNOMED | TRUE |  | 0.650 | 2,214,620 |
+| 759437 | Liver disease, analysis of 3 biomarkers (hyaluronic acid [HA], procollagen III amino terminal peptide [PIIINP], tissue inhibitor of metalloproteinase 1 [TIMP-1]), using immunoassays, utilizing serum, prognostic algorithm reported as a risk... (Deprecated) | CPT4 | TRUE |  | 0.649 | 1,660 |
+| 44808255 | QCancer renal cancer risk calculator | SNOMED | TRUE |  | 0.648 | 0 |
+| 1733799 | Nephrology (diabetic chronic kidney disease), enzyme-linked immunosorbent assay (ELISA) of apolipoprotein A4 (APOA4), CD5 antigen-like (CD5L) combined with estimated glomerular filtration rate (GFR), age, plasma, algorithm reported as a risk score for... | CPT4 | FALSE |  | 0.643 | 0 |
+| 46284058 | ELF (Enhanced Liver Fibrosis) score | SNOMED | TRUE |  | 0.642 | 0 |
+| 4152047 | Hyperlipidemia screening | SNOMED | TRUE |  | 0.641 | 8,339,040 |
+| 36674484 | Alcohol Use Disorders Identification Test for Primary Care score | SNOMED | TRUE |  | 0.640 | 0 |
+| 507445 | Respiratory Care for Chronic Obstructive Pulmonary Disease TOM (Therapy Outcome Measure) participation score | SNOMED | TRUE |  | 0.639 | 0 |
+| 36685447 | GOLD (Global Initiative for Chronic Obstructive Lung Disease) 2017 ABCD assessment tool | SNOMED | TRUE |  | 0.639 | 0 |
+| 46285137 | Estimated glomerular filtration rate using cystatin C Chronic Kidney Disease Epidemiology Collaboration equation | SNOMED | TRUE |  | 0.638 | 0 |
+| 44806419 | Blood screening test | SNOMED | TRUE |  | 0.637 | 45,880 |
+| 46285138 | Estimated glomerular filtration rate using creatinine Chronic Kidney Disease Epidemiology Collaboration equation | SNOMED | TRUE |  | 0.636 | 0 |
+| 44788325 | United Kingdom Prospective Diabetes Study 10 year coronary heart disease risk score | SNOMED | TRUE |  | 0.636 | 0 |
+| 507442 | Respiratory Care for Chronic Obstructive Pulmonary Disease TOM (Therapy Outcome Measure) activity score | SNOMED | TRUE |  | 0.635 | 0 |
+| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.632 | 0 |
+| 40762360 | Respiratory severity score | LOINC | TRUE |  | 0.632 | 0 |
+| 4182854 | Kidney panel | SNOMED | TRUE |  | 0.631 | 0 |
+| 3031203 | Blood pressure panel | LOINC | TRUE |  | 0.626 | 0 |
+| 4139269 | Dopamine measurement | SNOMED | TRUE |  | 0.607 | 1,460 |
+| 4091302 | Dopamine antagonist test | SNOMED | TRUE |  | 0.596 | 0 |
+| 4149410 | Dopamine measurement, blood | SNOMED | TRUE |  | 0.590 | 0 |
+| 44806452 | Free dopamine measurement | SNOMED | TRUE |  | 0.588 | 0 |
+| 4092810 | Dopamine infusion test | SNOMED | TRUE |  | 0.560 | 0 |
+| 647709 | DOPamine [Measurement] in Urine | LOINC | FALSE |  | 0.558 | 0 |
+| 3008090 | DOPamine [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.555 | 55,080 |
+| 3018686 | DOPamine [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.549 | 29,540 |
+| 3001140 | DOPamine [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.548 | 3,860 |
+| 36660643 | DOPamine [Mass/volume] in Plasma --supine | LOINC | TRUE | ng/L | 0.546 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 748 | -abcg2 |  |  | 3128 | 3023 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | ABCG2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method |
-| 749 | -hcgbsuh |  |  | 2317 | 410 | 87% | name | 100 |  |  | N[841] |  |  |  |  |  | Choriogonadotropin.beta subunit/Choriogonadotropin [Ratio] in Serum or Plasma |
-| 750 | -inabcv19 |  |  | 803 | 592 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory specimen by NAA with probe detection |
-| 751 | -paksucv19 |  |  | 675 | 582 | 100% | name | 100 |  |  |  |  |  |  |  |  | SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen |
-| 752 | -poccv19 |  |  | 10089 | 7106 | 100% | name | 100 |  |  | N[6323];A[200] | POS 2%, NEG 97% |  |  |  |  | SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen |
-| 753 | -rajcv19 |  |  | 1207 | 846 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen |
-| 754 | ab-ahco3 | mmol/l | mmol/l | 102790 | 19657 | 91% | name+unit+values | 0 | [20, 22, 23.2, 24.2, 25, 26, 27.2, 29, 31.9] | AF[21,28] AM[21,28] MF[21,28] MM[21,28] | A[26374] |  |  |  | Arterial blood |  | Bicarbonate [Moles/volume] in Arterial blood |
-| 755 | ab-ahco3 |  |  | 9743 | 2320 | 9% | name | 99.83 |  | AF[22,26] AM[22,26] | A[5438] |  |  |  | Arterial blood |  | Bicarbonate [Moles/volume] in Arterial blood |
-| 756 | ab-hco3-st | mmol/l | mmol/l | 287123 | 25032 | 100% | name+unit+values | 0 | [20.6, 22, 23, 24, 25, 25, 26, 27, 29] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | N[132881];A[9404];L[49790];H[86779] |  |  |  | Arterial blood | Stability | Standard bicarbonate [Moles/volume] in Arterial blood |
-| 757 | ab-shco3 | mmol/l | mmol/l | 51290 | 11084 | 99% | name+unit+values | 0 | [21.5, 23, 24, 24.8, 25.4, 26.1, 26.9, 27.9, 29.6] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[20974];L[1513];H[4798] |  |  |  | Arterial blood |  | Standard bicarbonate [Moles/volume] in Arterial blood |
-| 758 | ap-hco3st | mmol/l | mmol/l | 750 | 327 | 100% | name+unit+values | 0 | [20, 22, 23, 24, 25, 25, 26, 27, 28] |  | A[333] |  |  |  |  |  | Standard bicarbonate [Moles/volume] in Arterial plasma |
-| 759 | b-crco |  |  | 3713 | 1767 | 100% | name | 100 |  |  | N[764] |  |  |  | Blood |  | Chromium and Cobalt panel - Blood |
-| 760 | b-crcoti |  |  | 1360 | 604 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Chromium and Cobalt and Titanium panel - Blood |
-| 761 | b-hkrp | % | % | 1281 | 200 | 99% | name+unit+values | 0 | [35.4, 37.8, 39.4, 40.5, 41.5, 42.6, 43.7, 45, 46.8] | AF[35,46] AM[39,50] | N[1004];L[206] |  |  |  | Blood |  | Hematocrit [Volume Fraction] in Blood |
-| 762 | b-qr-crp | mg/l | mg/l | 1925 | 790 | 51% | name+unit+values | 0 | [7, 10, 13, 17, 23, 33, 46, 64, 90] |  | H[29] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 763 | b-qr-crp |  |  | 1846 | 816 | 49% | name+values | 78.87 | [9, 11, 13, 17, 24, 32, 45, 64, 90] |  |  | ABOVE <1%, BELOW 77% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 764 | cb-ahco3 | mmol/l | mmol/l | 17652 | 6079 | 94% | name+unit+values | 0 | [19.1, 21.1, 22.7, 24, 25, 26.2, 27.5, 29.2, 32.2] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | A[7706];L[981];H[1249] |  |  |  | Capillary blood |  | Bicarbonate [Moles/volume] in Capillary blood |
-| 765 | cb-ahco3 |  |  | 1082 | 776 | 6% | name+values | 79.39 | [19.3, 22, 23.8, 25.1, 26, 27, 28.2, 29.8, 32.8] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[57];A[168];L[29];H[56] |  |  |  | Capillary blood |  | Bicarbonate [Moles/volume] in Capillary blood |
-| 766 | cb-hco3-st | mmol/l | mmol/l | 72302 | 16520 | 99% | name+unit+values | 0 | [21, 22.4, 23.3, 24, 25, 25.7, 26.5, 27.7, 29.7] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | N[3424];A[33734];L[687];H[1685] |  |  |  | Capillary blood | Stability | Standard bicarbonate [Moles/volume] in Capillary blood |
-| 767 | cb-shco3 | mmol/l | mmol/l | 2960 | 823 | 99% | name+unit+values | 0 | [20, 22, 23, 24, 25, 26, 27, 28.2, 31] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[1713];L[12];H[62] |  |  |  | Capillary blood |  | Standard bicarbonate [Moles/volume] in Capillary blood |
-| 768 | cp-crp | mg/l | mg/l | 2412 | 889 | 75% | name+unit+values | 0 | [6, 9.4, 14, 19, 27, 38, 52, 72, 108] | AF[0,10] AM[0,10] | N[540];A[1872] |  |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Capillary plasma |
-| 769 | cp-crp |  |  | 820 | 543 | 25% | name | 100 |  | AF[0,10] AM[0,10] | N[773];A[47] | ABOVE 5%, BELOW 90% |  | C-reaktiivinen proteiini |  |  | C reactive protein [Mass/volume] in Capillary plasma |
-| 770 | cp-crp-hy | mg/l | mg/l | 12184 | 4233 | 76% | name+unit+values | 0 | [3.4, 6, 9, 13, 18, 26, 38, 58, 92] | AF[,5] AM[,5] MF[,5] MM[,10] | A[8842] |  |  |  |  |  | C reactive protein [Mass/volume] in Capillary plasma |
-| 771 | cp-crp-hy |  |  | 3870 | 2266 | 24% | name | 100 |  | AF[,5] AM[,5] MF[,10] MM[,5] |  | ABOVE 4%, BELOW 94% |  |  |  |  | C reactive protein [Mass/volume] in Capillary plasma |
-| 772 | cp-shco3 | mmol/l | mmol/l | 1530 | 917 | 95% | name+unit+values | 0 | [21, 23, 23, 24, 25, 25, 26, 27, 30] | AF[22,26] AM[22,26] | A[612] |  |  |  |  |  | Standard bicarbonate [Moles/volume] in Capillary plasma |
-| 773 | e-cmbc3c |  |  | 875 | 783 | 100% | name | 100 |  |  | N[247] | NEG 99% |  |  | Erythrocyte |  | Direct antiglobulin test.C3c specific reagent [Presence] on Red Blood Cells |
-| 774 | e-cmbc3d |  |  | 891 | 797 | 100% | name | 100 |  |  | N[251] | POS 2%, NEG 96% |  |  | Erythrocyte |  | Direct antiglobulin test.C3d specific reagent [Presence] on Red Blood Cells |
-| 775 | e-cmbiga |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells |
-| 776 | e-cmbigg |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254];A[11] | POS 9%, NEG 88% |  |  | Erythrocyte |  | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells |
-| 777 | e-cmbigm |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells |
-| 778 | e-mchcp | g/l | g/l | 1281 | 194 | 99% | name+unit+values | 0 | [315, 319, 322, 324, 327, 329, 333, 336, 340] | AF[320,355] AM[320,355] | N[1004];L[266];H[11] |  |  |  | Erythrocyte |  | MCHC [Mass/volume] in Red Blood Cells |
-| 779 | e-mchp | pg | pg | 1279 | 194 | 99% | name+unit+values | 0 | [27.5, 28.5, 28.9, 29.4, 29.8, 30.3, 30.7, 31.3, 32.1] | AF[27,33] AM[27,33] | N[1146];L[92];H[41] |  |  |  | Erythrocyte |  | MCH [Entitic mass] in Red Blood Cells |
-| 780 | e-mcvp | fl | fl | 1282 | 194 | 99% | name+unit+values | 0 | [85, 86.9, 88.4, 89.5, 90.6, 92, 93.2, 94.5, 97.2] | AF[82,98] AM[82,98] | N[1126];L[56];H[100] |  |  |  | Erythrocyte |  | MCV [Entitic mean volume] in Red Blood Cells |
-| 781 | fp-ctx | ug/l | ug/l | 1474 | 889 | 74% | name+unit+values | 0.34 | [0.09, 0.14, 0.19, 0.25, 0.3, 0.38, 0.48, 0.61, 0.82] | AF[,0.57] | N[283];A[89];H[15] |  |  |  | Fasting plasma |  | Collagen cross-linked C-telopeptide [Mass/volume] in Serum or Plasma --fasting |
-| 782 | hcgbvkmom |  | ratio | 22241 | 14861 | 100% | name+unit+values | 5.3 | [0.48, 0.62, 0.74, 0.87, 1.01, 1.18, 1.39, 1.68, 2.19] |  | N[4345] |  |  |  |  |  | Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma |
-| 783 | hct | % | % | 3088 | 568 | 97% | name+unit+values | 0 | [0.34, 0.36, 0.38, 0.39, 0.4, 0.42, 0.43, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] | A[715] |  |  |  |  |  | Hematocrit [Volume Fraction] in Blood |
-| 784 | hgb | g/l | g/l | 3107 | 564 | 100% | name+unit+values | 0 | [114, 122, 128, 131, 135, 139, 144, 148, 155] | AF[117,155] AM[134,167] | A[723] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 785 | hoi-crp-pi |  |  | 3689 | 1511 | 100% | name+values | 39.12 | [7, 9, 13, 17, 24, 33, 46, 63, 99] |  |  | ABOVE <1%, BELOW 38% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 786 | hoicrp |  |  | 3458 | 2394 | 94% | name+values | 45.26 | [7, 9, 12, 17, 23, 32, 43, 61, 95] |  |  | ABOVE <1%, BELOW 41% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 787 | mb-ahco3 | mmol/l | mmol/l | 2772 | 161 | 96% | name+unit+values | 0 | [20.5, 22.1, 23, 23.7, 24.5, 25.1, 25.8, 26.5, 27.7] | AF[22,27] AM[22,27] | A[388] |  |  |  |  |  | Bicarbonate [Moles/volume] in Mixed venous blood |
-| 788 | mb-hco3-st | mmol/l | mmol/l | 973 | 265 | 100% | name+unit+values | 0 | [19, 21, 22, 23, 23, 24, 25, 25, 27] |  | N[473] |  |  |  |  | Stability | Standard bicarbonate [Moles/volume] in Mixed venous blood |
-| 789 | mb-phhco3 |  |  | 1010 | 240 | 100% | name | 100 |  |  |  |  |  |  |  |  | pH and Bicarbonate panel - Mixed venous blood |
-| 790 | np-pikcv19 |  |  | 4239 | 3248 | 100% | name | 100 |  |  | A[91] | POS 1%, NEG 90% |  |  |  |  | SARS-CoV-2 (COVID-19) [Presence] in Nasopharynx |
-| 791 | oma-crp-pi |  |  | 2049 | 1055 | 100% | name+values | 37.77 | [8, 11, 14, 18, 26, 34, 47, 70, 104] | AF[0,10] AM[0,10] | N[89];H[67] | ABOVE 1%, BELOW 35% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 792 | oma-crp-pika |  |  | 1928 | 1025 | 99% | name+values | 31.64 | [8, 10, 14, 19, 26, 37, 49, 66, 95] | AF[0,10] AM[0,10] | N[168];H[190] | ABOVE 1%, BELOW 30% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 793 | p-hbcfdn |  |  | 3484 | 2816 | 100% | name | 100 |  |  | N[2732] |  |  |  | Plasma |  |  |
-| 794 | p-hs-crp | mg/l | mg/l | 1316 | 502 | 95% | name+unit+values | 0 | [0.3, 0.5, 0.7, 1, 1.3, 1.8, 2.55, 3.8, 6.2] | AF[0,3] AM[0,3] | A[287];H[54] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 795 | pm-scl100 |  |  | 2199 | 1857 | 100% | name | 100 |  |  | N[53];A[13] | POS 2%, NEG 97% |  |  |  |  | PM-Scl 100 Ab [Presence] in Serum |
-| 796 | pm-scl75 |  |  | 2197 | 1857 | 100% | name | 100 |  |  | N[52];A[13] | POS 3%, NEG 96% |  |  |  |  | PM-Scl 75 Ab [Presence] in Serum |
-| 797 | s-hcgbv | ug/l | ug/l | 3404 | 2622 | 82% | name+unit+values | 0.06 | [23, 32.8, 41.4, 49.1, 58, 68, 80, 99, 128.4] |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
-| 798 | s-hcgbv |  |  | 762 | 708 | 18% | name+values | 9.32 | [26.5, 34.6, 42.5, 49.7, 57.7, 66, 79.4, 95.3, 122] |  |  | BELOW 1% |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
-| 799 | s-hcgbv/d | ug/l | ug/l | 19832 | 12675 | 99% | name+unit+values | 0 | [22.5, 30.9, 38.3, 45.8, 54.3, 64.3, 76.9, 93.3, 124] |  | N[4634] |  |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
-| 800 | s-hcgbvtr | ug/l | ug/l | 1332 | 1081 | 100% | name+unit+values | 0 | [21, 30, 39, 47, 57, 69, 83, 102, 134] |  |  |  |  |  | Serum |  | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma |
-| 801 | s-hcrp | mg/l | mg/l | 6473 | 5098 | 52% | name+unit+values | 0 | [0.5, 0.7, 1, 1.4, 1.8, 2.3, 3.1, 4.4, 7.3] | AF[,3] | H[1975] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 802 | s-hcrp |  |  | 5999 | 4767 | 48% | name | 100 |  | AF[,3] AM[,3] MF[,3] |  | ABOVE <1%, BELOW 99% |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 803 | s-hs-crp | mg/l | mg/l | 8813 | 3829 | 94% | name+unit+values | 0.05 | [0.31, 0.5, 0.73, 1, 1.38, 1.93, 2.79, 4.47, 8.13] | AF[0.05,3] AM[0.05,2.5] | N[1986];A[1035];H[1555] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 804 | s-hs-crp |  |  | 537 | 384 | 6% | name+values | 75.98 | [0.3, 0.5, 0.81, 1.04, 1.4, 1.79, 2.79, 4.35, 9.6] | AF[0.05,3] AM[0.05,2.5] | N[38];A[46] | ABOVE 1%, BELOW 71% |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 805 | s-ucrp | mg/l | mg/l | 3231 | 1928 | 88% | name+unit+values | 0 | [0.4, 0.6, 1, 1.4, 1.9, 2.8, 4.2, 6.4, 10] | AF[,3] | A[1278] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 806 | thc50 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  |  |  | Cannabinoids [Presence] in Urine |
-| 807 | ts-cc |  |  | 635 | 543 | 100% | name | 100 |  |  | N[280] |  |  |  | Tissue |  |  |
-| 808 | vb-ahco3 | mmol/l | mmol/l | 37306 | 10128 | 95% | name+unit+values | 0 | [20.9, 22.8, 24, 25, 25.8, 26.5, 27.3, 28.5, 30.1] | AF[22,29] AM[22,29] MF[22,29] MM[22,29] | N[12];A[13738] |  |  |  | Venous blood |  | Bicarbonate [Moles/volume] in Venous blood |
-| 809 | vb-ahco3 |  |  | 1866 | 1118 | 5% | name | 97.48 |  | AF[22,29] AM[22,29] MM[22,29] |  |  |  |  | Venous blood |  | Bicarbonate [Moles/volume] in Venous blood |
-| 810 | vb-hco3-st | mmol/l | mmol/l | 113481 | 23569 | 100% | name+unit+values | 0 | [20, 21, 22, 23, 24, 25, 25, 26, 28] | AF[24,28] AM[24,28] MF[22,26] MM[22,26] | N[31054];A[20874];L[32479];LL[32];H[7405];HH[82] |  |  |  | Venous blood | Stability | Standard bicarbonate [Moles/volume] in Venous blood |
-| 811 | vb-shco3 | mmol/l | mmol/l | 21009 | 6901 | 99% | name+unit+values | 0 | [20.3, 22.1, 23.2, 24.1, 24.8, 25.5, 26.3, 27.4, 29.1] | AF[24,28] AM[24,28] MF[24,28] MM[24,28] | A[7243];L[2626];H[1158];HH[140] |  |  |  | Venous blood |  | Standard bicarbonate [Moles/volume] in Venous blood |
-| 812 | vp-shco3 | mmol/l | mmol/l | 7449 | 1371 | 99% | name+unit+values | 0 | [19, 21, 22, 23, 23, 24, 25, 26, 28] | AM[24,28] | A[4429] |  |  |  |  |  | Standard bicarbonate [Moles/volume] in Venous plasma |
-| 813 | zb-ahco3 | mmol/l | mmol/l | 4383 | 605 | 80% | name+unit+values | 0 | [22, 23.2, 24, 25, 26, 27, 28, 29, 31] | AF[22,29] AM[22,29] | A[1177] |  |  |  | Central blood |  | Bicarbonate [Moles/volume] in Central venous blood |
-| 814 | zb-ahco3 |  |  | 1065 | 142 | 20% | name | 100 |  |  |  |  |  |  | Central blood |  | Bicarbonate [Moles/volume] in Central venous blood |
+| 864 | -aldrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  | Alcoholic liver disease risk score |
+| 865 | -ckdrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chronic kidney disease risk score |
+| 866 | -copdrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chronic obstructive pulmonary disease risk score |
+| 867 | -cvdrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cardiovascular disease risk score |
+| 868 | -lcrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  | Lung cancer risk score |
+| 869 | -omactgc |  |  | 606 | 360 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection |
+| 870 | -pocabrc |  |  | 35243 | 19842 | 100% | name | 100 |  |  | N[23517] |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus and SARS-CoV-2 RNA panel - Specimen by NAA with probe detection |
+| 871 | -pocabrc,-cv19nho |  |  | 400 | 313 | 100% | name | 100 |  |  | N[193] |  |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
+| 872 | -pocabrc,-infanho |  |  | 111 | 95 | 100% | name | 100 |  |  | N[54] |  |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
+| 873 | -t2drc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  | Type 2 diabetes mellitus risk score |
+| 874 | 7-acl |  |  | 143 | 55 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cardiolipin Ab |
+| 875 | ab-sbc | mmol/l | mmol/l | 138 | 73 | 100% | name+unit+values | 0 | [22.5, 23.5, 24.3, 24.8, 25.6, 26, 26.8, 28, 29.5] |  | A[63] |  |  |  | Arterial blood |  | Standard bicarbonate [Moles/volume] in Arterial blood |
+| 876 | ab-to2c | ml/dl | ml/dl | 1861 | 616 | 96% | name+unit+values | 3.39 | [11.3, 11.8, 12.3, 12.9, 13.4, 14.1, 14.9, 16, 17.4] | AM[15.8,25] | A[1414] |  |  |  | Arterial blood |  | Oxygen content [Volume/volume] in Arterial blood |
+| 877 | acl |  |  | 217 | 16 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cardiolipin Ab |
+| 878 | b-blapcr |  |  | 138 | 102 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Acute lymphoblastic leukemia gene rearrangement panel - Blood by Molecular genetics method |
+| 879 | b-cmlpcr |  |  | 568 | 73 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | BCR-ABL1 fusion transcript [Presence] in Blood by Molecular genetics method |
+| 880 | b-nrbc | /100leuk | /100leuk | 1164 | 349 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  | Blood |  | Nucleated erythrocytes/100 leukocytes [Ratio] in Blood |
+| 881 | bl-balfc |  |  | 397 | 372 | 100% | name | 100 |  |  |  |  |  |  | Bronchoalveolar lavage |  | Lymphocyte subsets panel - Bronchoalveolar lavage fluid by Flow cytometry |
+| 882 | bm-blapcr |  |  | 753 | 227 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Acute lymphoblastic leukemia gene rearrangement panel - Bone marrow by Molecular genetics method |
+| 883 | bm-mmpcr |  |  | 128 | 108 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Multiple myeloma panel - Bone marrow by Molecular genetics method |
+| 884 | c-anca |  |  | 204 | 165 | 97% | name | 100 |  |  | A[17] | BELOW 87% |  | Neutrofiilien sytoplasma-antigeeni, vasta-aineet |  |  | Neutrophil cytoplasmic Ab.cytoplasmic [Titer] in Serum |
+| 885 | cb-sbc | mmol/l | mmol/l | 461 | 211 | 100% | name+unit+values | 0 | [17.9, 19.1, 20, 21.1, 21.9, 22.9, 23.7, 24.8, 26.3] |  | A[286] |  |  |  | Capillary blood |  | Standard bicarbonate [Moles/volume] in Capillary blood |
+| 886 | cb-to2c | % | % | 7533 | 2851 | 45% | name+unit+values | 0 | [11.8, 13.2, 14.2, 15.1, 15.9, 16.8, 17.7, 18.6, 20] |  |  |  |  |  | Capillary blood |  | Oxygen content [Volume/volume] in Capillary blood |
+| 887 | cb-to2c | ml/dl | ml/dl | 8900 | 4949 | 53% | name+unit+values | 2.22 | [12, 13.5, 14.7, 15.6, 16.5, 17.4, 18.1, 19, 20.2] |  |  |  |  |  | Capillary blood |  | Oxygen content [Volume/volume] in Capillary blood |
+| 888 | cb-to2c |  |  | 391 | 346 | 2% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Oxygen content [Volume/volume] in Capillary blood |
+| 889 | f-ehecvtx |  |  | 357 | 204 | 100% | name | 100 |  |  | N[8];A[82] | POS 6%, NEG 8% |  |  | Feces |  | Escherichia coli Shiga-like toxin [Presence] in Stool |
+| 890 | fp-ctx | ug/l | ug/l | 1474 | 889 | 74% | name+unit+values | 0.34 | [0.09, 0.14, 0.19, 0.25, 0.3, 0.38, 0.48, 0.61, 0.82] | AF[,0.57] | N[283];A[89];H[15] |  |  |  | Fasting plasma |  | Collagen type I C-telopeptide [Mass/volume] in Serum or Plasma --fasting |
+| 891 | fp-ctx |  |  | 493 | 375 | 25% | name+values | 17.04 | [0.11, 0.19, 0.26, 0.33, 0.41, 0.53, 0.63, 0.86, 1.5] | AF[0.15,1] AM[,0.84] | N[60];A[66];L[10];H[10] | BELOW 11% |  |  | Fasting plasma |  | Collagen type I C-telopeptide [Mass/volume] in Serum or Plasma --fasting |
+| 892 | hct | % | % | 3088 | 568 | 97% | name+unit+values | 0 | [0.34, 0.36, 0.38, 0.39, 0.4, 0.42, 0.43, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] | A[715] |  |  |  |  |  | Hematocrit [Volume Fraction] of Blood |
+| 893 | hpvpapctgc |  |  | 116 | 113 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human papillomavirus and cervical cytology and Chlamydia trachomatis and Neisseria gonorrhoeae panel - Cervix |
+| 894 | hpvrefctgc |  |  | 135 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human papillomavirus and Chlamydia trachomatis and Neisseria gonorrhoeae panel - Cervix |
+| 895 | levofloxac |  |  | 421 | 192 | 100% | name | 100 |  |  | N[421] |  |  |  |  |  | Levofloxacin [Susceptibility] |
+| 896 | mediscrn |  |  | 141 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  | Drug screen panel |
+| 897 | oxy |  |  | 290 | 71 | 100% | name | 100 |  |  |  |  |  |  |  |  | Oxycodone |
+| 898 | oxy100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Oxycodone [Presence] |
+| 899 | pocabrc |  |  | 158 | 106 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus and SARS-CoV-2 RNA panel - Specimen by NAA with probe detection |
+| 900 | pt-diascr |  |  | 527 | 460 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Diabetes screening panel |
+| 901 | pt-dopatrg |  |  | 219 | 216 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Brain Dopamine transporter SPECT |
+| 902 | pt-hpvlbc |  |  | 145 | 141 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Human papillomavirus DNA [Presence] in Cervix by NAA with probe detection |
+| 903 | pt-papalbc |  |  | 273 | 266 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cervical cytology [Interpretation] in Cervix |
+| 904 | pt-vitascr |  |  | 522 | 422 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Vitamin screening panel |
+| 905 | pt-vscr |  |  | 832 | 623 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Vision screening panel |
+| 906 | s-ancif |  |  | 627 | 536 | 89% | name | 100 |  |  | N[271] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab in Serum by Immunofluorescence |
+| 907 | s-biofmc |  |  | 971 | 892 | 100% | name | 100 |  |  | N[91] |  |  |  | Serum |  |  |
+| 908 | s-c-anca | titre | titre | 307 | 143 | 3% | name+unit+values | 0 | [20, 20, 40, 40, 80, 160, 160, 160, 320] | AF[0,20] AM[0,20] | A[259] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab.cytoplasmic [Titer] in Serum |
+| 909 | s-c-anca |  |  | 9249 | 7627 | 97% | name | 99.68 |  | AF[0,20] AM[0,20] MF[0,20] | N[75];A[35] | NEG 16%, ABOVE <1%, BELOW 38% |  |  | Serum |  | Neutrophil cytoplasmic Ab.cytoplasmic [Titer] in Serum |
+| 910 | s-c-ancab |  |  | 342 | 327 | 100% | name | 100 |  |  | N[13] | NEG 67% |  |  | Serum |  | Neutrophil cytoplasmic Ab.cytoplasmic [Presence] in Serum |
+| 911 | s-c-ancif | titre | titre | 186 | 139 | 4% | name+unit+values | 0 | [20, 50, 50, 50, 50, 200, 200, 200, 1280] | AF[,20] AM[,20] | A[124];H[25] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab.cytoplasmic [Titer] in Serum by Immunofluorescence |
+| 912 | s-c-ancif |  |  | 4710 | 3901 | 96% | name | 99.81 |  | AF[,20] AM[,20] MF[,20] MM[,20] | N[1608];A[13];H[7] | ABOVE <1%, BELOW 99% |  |  | Serum |  | Neutrophil cytoplasmic Ab.cytoplasmic [Titer] in Serum by Immunofluorescence |
+| 913 | s-ctdscr |  |  | 123 | 121 | 100% | name+values | 15.45 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4, 1.2] |  | H[15] | NEG 11% |  |  | Serum |  | Connective tissue disease autoantibodies [Ratio] in Serum by Immunoassay |
+| 914 | s-etglygc |  |  | 108 | 99 | 74% | name | 100 |  |  |  |  |  |  | Serum |  | Ethylene glycol in Serum by GC |
+| 915 | s-iglcvex |  |  | 189 | 137 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Immunoglobulin light chains in Serum |
+| 916 | s-osacdt | mg/l | mg/l | 4577 | 2971 | 91% | name+unit+values | 0 | [29.3, 33, 35.9, 38.2, 40.6, 43.2, 46.4, 50.8, 59.2] |  | N[321] |  |  |  | Serum |  | Transferrin.carbohydrate deficient [Mass/volume] in Serum |
+| 917 | s-osacdt |  |  | 432 | 374 | 9% | name+values | 2.55 | [27.2, 32.2, 34.2, 37.1, 40.1, 42, 45.2, 49.9, 61.7] |  |  | BELOW 2% |  |  | Serum |  | Transferrin.carbohydrate deficient [Mass/volume] in Serum |
+| 918 | s-osacdtr | g/l | g/l | 4461 | 2885 | 91% | name+unit+values | 0 | [2.03, 2.22, 2.34, 2.45, 2.55, 2.67, 2.79, 2.94, 3.16] |  | N[317] |  |  |  | Serum |  | Transferrin [Mass/volume] in Serum |
+| 919 | s-osacdtr |  |  | 455 | 393 | 9% | name+values | 7.69 | [1.93, 2.16, 2.32, 2.46, 2.57, 2.69, 2.84, 2.98, 3.21] |  |  | BELOW 7% |  |  | Serum |  | Transferrin [Mass/volume] in Serum |
+| 920 | s-p-anca | titre | titre | 894 | 558 | 9% | name+unit+values | 0 | [40, 40, 80, 80, 160, 160, 160, 320, 640] | AF[0,20] AM[0,20] | A[821];H[23] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum |
+| 921 | s-p-anca |  |  | 8663 | 7281 | 91% | name | 99.17 |  | AF[0,20] AM[0,20] | N[63];A[82];H[13] | NEG 15%, ABOVE <1%, BELOW 36% |  |  | Serum |  | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum |
+| 922 | s-p-ancab |  |  | 235 | 222 | 88% | name | 100 |  |  | N[12] | POS 11%, NEG 46%, BELOW 39% |  |  | Serum |  | Neutrophil cytoplasmic Ab.perinuclear in Serum |
+| 923 | s-p-ancif | titre | titre | 1256 | 955 | 26% | name+unit+values | 0 | [20, 20, 50, 50, 50, 80, 200, 200, 320] | AF[,20] AM[,20] MF[,20] MM[,20] | N[328];A[562];H[101] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence |
+| 924 | s-p-ancif |  |  | 3652 | 3191 | 74% | name | 99.04 |  | AF[,20] AM[,20] MF[,20] MM[,20] | N[745];A[52];H[21] | ABOVE 2%, BELOW 97% |  |  | Serum |  | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence |
+| 925 | s-toxabcf |  |  | 107 | 95 | 82% | name | 100 |  |  |  |  |  |  | Serum |  | Toxoplasma gondii Ab in Serum by Complement fixation |
+| 926 | s-toxocf | titre | titre | 122 | 109 | 12% | name+unit+values | 1.64 | [8, 8, 8, 8, 16, 16, 32, 32, 32] |  | N[6] |  |  |  | Serum |  | Toxoplasma gondii Ab [Titer] in Serum by Complement fixation |
+| 927 | s-toxocf |  |  | 924 | 787 | 88% | name | 99.03 |  |  | N[32] | BELOW 97% |  |  | Serum |  | Toxoplasma gondii Ab [Titer] in Serum by Complement fixation |
+| 928 | u-omactgc |  |  | 483 | 258 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine by NAA with probe detection |
+| 929 | u-oxy |  |  | 145 | 12 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Oxycodone in Urine |
+| 930 | u-oxy-o |  |  | 284 | 163 | 100% | name | 100 |  |  | A[20] | POS 7%, NEG 90% |  |  | Urine | Qualitative test (also semi-quantitative) | Oxycodone [Presence] in Urine |
+| 931 | v-hct |  |  | 258 | 144 | 100% | name+values | 1.16 | [0.33, 0.36, 0.38, 0.4, 0.41, 0.42, 0.45, 0.46, 0.49] |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] of Venous blood |
+| 932 | vb-to2c | ml/dl | ml/dl | 801 | 113 | 97% | name+unit+values | 3 | [8.1, 9.4, 10.1, 10.9, 12, 13.1, 14.2, 14.9, 16.4] |  | A[343] |  |  |  | Venous blood |  | Oxygen content [Volume/volume] in Venous blood |
 

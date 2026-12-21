@@ -1,0 +1,179 @@
+{
+  "rows": [
+    {
+      "row_id": 6576,
+      "omop_concept_id": "3016284",
+      "omop_concept_name": "Epstein Barr virus nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Epstein Barr virus nuclear Ab bcs TEST_NAME contains epstein-barrinvirus,tuma-antigeeni,vasta-aineet without IgG/IgM ; [Units/volume] bcs no unit or numeric values are present and code does not state qualitative, so standard quantitative antibody property is chosen ; in Serum bcs TEST_NAME ends with seerumista ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001820",
+          "reason": "Row has 100% missing numeric values and A[85] flags with no H/L, which could reflect qualitative text results"
+        }
+      ]
+    },
+    {
+      "row_id": 6577,
+      "omop_concept_id": "3048929",
+      "omop_concept_name": "Epstein Barr virus Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus Ab bcs TEST_NAME contains epstein-barrinvirus,vasta-aineet without antigen or Ig class ; [Presence] bcs Finnish S-EBVAb is typically qualitative/interpretive rather than quantitative U/ml, though no unit or values are present ; in Serum bcs TEST_NAME ends with seerumista ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304490",
+          "reason": "In Finnish coding S-EBVAb often denotes the EBV serology panel order"
+        },
+        {
+          "omop_concept_id": "3022222",
+          "reason": "No unit or values are present, so quantitative [Units/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 6578,
+      "omop_concept_id": "3016284",
+      "omop_concept_name": "Epstein Barr virus nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Epstein Barr virus nuclear Ab bcs TEST_NAME s-ebnaab and LongName tuma-antigeeni, vasta-aineet without IgG/IgM ; [Units/volume] bcs UNIT u/ml and value_deciles [53..514] ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6579,
+      "omop_concept_id": "3001820",
+      "omop_concept_name": "Epstein Barr virus nuclear Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus nuclear Ab bcs TEST_NAME s-ebnaab and LongName tuma-antigeeni, vasta-aineet without IgG/IgM ; [Presence] bcs pos_neg_p has POS 14%, NEG 6% (twice ABOVE 7%, BELOW 3%), 97.66% missing values, and A[95] with no L/H ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016284",
+          "reason": "pos_neg_p also includes ABOVE 7%, BELOW 3%, indicating some laboratories report censored quantitative values under this row"
+        }
+      ]
+    },
+    {
+      "row_id": 6580,
+      "omop_concept_id": "3048929",
+      "omop_concept_name": "Epstein Barr virus Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus Ab bcs TEST_NAME s-ebvab and LongName Epstein-Barrin virus, vasta-aineet without antigen or Ig class ; [Presence] bcs Finnish S-EBVAb is not reported as U/ml and has N[2912] abnormality flags ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304490",
+          "reason": "In Finnish coding S-EBVAb often represents the EBV antibody panel order when no unit or values are reported"
+        },
+        {
+          "omop_concept_id": "3022222",
+          "reason": "No unit or values are present, so quantitative [Units/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 6581,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks generic Epstein Barr virus IgG Ab [Units/volume] in Serum; TEST_NAME s-ebvabg and LongName IgG-vasta-aineet specify IgG without capsid, nuclear, or early antigen, so capsid IgG Ab would invent an unstated qualifier and Epstein Barr virus Ab would lose the IgG class",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6582,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks generic Epstein Barr virus IgG Ab [Units/volume] in Serum; TEST_NAME s-ebvabg and LongName IgG-vasta-aineet specify IgG without capsid, nuclear, or early antigen, so capsid IgG Ab would invent an unstated qualifier and Epstein Barr virus Ab would lose the IgG class",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6583,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks generic Epstein Barr virus IgG Ab [Units/volume] in Serum; TEST_NAME s-ebvabg and LongName IgG-vasta-aineet specify IgG without capsid, nuclear, or early antigen, so capsid IgG Ab would invent an unstated qualifier and Epstein Barr virus Ab would lose the IgG class",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6584,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks generic Epstein Barr virus IgM Ab [Units/volume] in Serum; TEST_NAME s-ebvabm and LongName IgM-vasta-aineet specify IgM without capsid, nuclear, or early antigen, so capsid IgM Ab would invent an unstated qualifier and Epstein Barr virus Ab would lose the IgM class",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6585,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks generic Epstein Barr virus IgM Ab [Presence] in Serum; TEST_NAME s-ebvabm and LongName IgM-vasta-aineet specify IgM without capsid, nuclear, or early antigen, so capsid IgM Ab would invent an unstated qualifier and Epstein Barr virus Ab would lose the IgM class",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6586,
+      "omop_concept_id": "3007080",
+      "omop_concept_name": "Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum",
+      "reasoning": "Epstein Barr virus nuclear IgG Ab bcs TEST_NAME s-ebvnabg and LongName tuma-antigeeni, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [24.7..490], and reference_ranges AF[,5] AM[,5] ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6587,
+      "omop_concept_id": "3007080",
+      "omop_concept_name": "Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum",
+      "reasoning": "Epstein Barr virus nuclear IgG Ab bcs TEST_NAME s-ebvnabg and LongName tuma-antigeeni, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 54%, BELOW 36% (>=50% censored numeric) and H[8] ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6588,
+      "omop_concept_id": "3048929",
+      "omop_concept_name": "Epstein Barr virus Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus Ab bcs TEST_NAME s-epstein-barrinvirus,vasta-aineet without antigen or Ig class ; [Presence] bcs Finnish S-EBVAb is typically qualitative/interpretive with N[39] flags ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304490",
+          "reason": "In Finnish coding S-EBVAb often denotes the EBV antibody panel order"
+        },
+        {
+          "omop_concept_id": "3022222",
+          "reason": "No unit or values are present, so quantitative [Units/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 6589,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks generic Epstein Barr virus IgG Ab [Units/volume] in Serum; TEST_NAME s-epstein-barrvirus,iggvasta-aineet specifies IgG without capsid, nuclear, or early antigen, so capsid IgG Ab would invent an unstated qualifier and Epstein Barr virus Ab would lose the IgG class",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6590,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks generic Epstein Barr virus IgM Ab [Presence] in Serum; TEST_NAME s-epstein-barrvirus,igmvasta-aineet specifies IgM without capsid, nuclear, or early antigen, so capsid IgM Ab would invent an unstated qualifier and Epstein Barr virus Ab would lose the IgM class",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6591,
+      "omop_concept_id": "3048929",
+      "omop_concept_name": "Epstein Barr virus Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus Ab bcs TEST_NAME s-epstein-barrvirus,vasta-aineet without antigen or Ig class ; [Presence] bcs Finnish S-EBVAb is typically qualitative/interpretive rather than quantitative U/ml ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304490",
+          "reason": "In Finnish coding S-EBVAb often denotes the EBV antibody panel order"
+        },
+        {
+          "omop_concept_id": "3022222",
+          "reason": "No unit or values are present, so quantitative [Units/volume] cannot be excluded"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 9 of 16 rows: nuclear IgG Ab (`s-ebvnabg`, rows 6586-6587) mapped cleanly to `3007080`; nuclear Ab (`s-ebnaab` and full Finnish equivalent, rows 6576, 6578-6579) mapped to `3016284` (`[Units/volume]`) or `3001820` (`[Presence]`); and class-unspecified EBV Ab (`s-ebvab` and variants, rows 6577, 6580, 6588, 6591) mapped with low certainty to `3048929` (`[Presence]`, with `36304490` panel and `3022222` quantitative as alternatives). Could not map the 7 `S-EBVAbG` and `S-EBVAbM` rows (6581-6585, 6589-6590) because the candidate list contains no antigen-unspecified `Epstein Barr virus IgG Ab` or `Epstein Barr virus IgM Ab` concepts—only `capsid`, `nuclear`, `early`, or class-unspecified `Epstein Barr virus Ab`. Although Finnish labs often run VCA assays under `S-EBVAbG`/`S-EBVAbM` (consistent with the `[0,20]` cutoffs), some assays use mixed-antigen IgG, and `capsid` is absent from the code names. If LOINC lacks generic EBV IgG/IgM Ab concepts, domain review should decide whether `S-EBVAbG`/`S-EBVAbM` may be mapped to `Epstein Barr virus capsid IgG/IgM Ab` (`3015681`, `3008360`, `3008105`)."
+}

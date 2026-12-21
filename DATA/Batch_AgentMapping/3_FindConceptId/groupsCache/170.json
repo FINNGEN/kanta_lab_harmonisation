@@ -1,0 +1,346 @@
+{
+  "rows": [
+    {
+      "row_id": 7459,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihaponosoittaminen ; [Presence] bcs osoittaminen (detection) ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No pos_neg_p or numeric values in this extract to confirm qualitative reporting, and Finnish nukleiinihappo does not distinguish DNA from rRNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7460,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihaponosoittaminen ; [Presence] bcs (kval) and osoittaminen ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No pos_neg_p in this extract to independently corroborate qualitative results, though (kval) explicitly states qualitative."
+        }
+      ]
+    },
+    {
+      "row_id": 7461,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihaponosoitus ; [Presence] bcs osoitus and pos_neg_p POS 2%, NEG 94% ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7462,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 2%, NEG 64% ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs nukleiinihappo(kval)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7463,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihappo ; [Presence] bcs pos_neg_p POS 4%, NEG 96% ; in Specimen bcs leading - and kotona (home-collected) without naming urine or swab ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7464,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,osoittaminennukleiinihap ; [Presence] bcs osoittaminen and pos_neg_p POS 2%, NEG 97% ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs osoittaminennukleiinihap",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7465,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs -chtrnho and LongName Chlamydia trachomatis, nukleiinihappo ; [Presence] bcs (kval) in LongName and pos_neg_p POS 2%, NEG 90% ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7466,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukl.haponos. ; [Presence] bcs (kval) and pos_neg_p POS 4%, NEG 93% ; in Specimen bcs leading ..- with no specimen stated ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7467,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachom.janeissgono(kval) naming both organisms with empty pos_neg_p across 2428 records indicating a bundle order ; in Specimen bcs no specimen stated in the code ; no method bcs code does not state NAA or rRNA",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "High-frequency rRNA panel (354,370 records) if this test uses TMA rRNA NAA, though the code does not state rRNA or NAA."
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined DNA [Presence] concept if the test reports a single combined result rather than a panel, though empty pos_neg_p favors a panel."
+        }
+      ]
+    },
+    {
+      "row_id": 7468,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachom.nho ; [Presence] bcs nho (nukleiinihapon osoitus) ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No pos_neg_p or values in this row to independently confirm qualitative reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 7469,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nhosoitus ; [Presence] bcs osoitus, test_outcome A[7], and pos_neg_p NEG 36% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nhosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7470,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukeliinihappo ; [Presence] bcs (kval) and test_outcome N[176] ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukeliinihappo(kval)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is empty so qualitative format is inferred from (kval) in the name alone."
+        }
+      ]
+    },
+    {
+      "row_id": 7471,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihaponos.,osatutk.1738 (sub-test 1738 -ChtrNhO) ; [Presence] bcs os. and pos_neg_p NEG 64% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukleiinihaponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7472,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihaponos.,osatutk.4816 ; [Presence] bcs os. and pos_neg_p NEG 68% ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nukleiinihaponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7473,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihaponosoittaminen ; [Presence] bcs osoittaminen ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No pos_neg_p or values in this row to independently confirm qualitative reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 7474,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 96% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukleiinihappo(kval)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7475,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 97% ; in Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7476,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chtrnho and analyte_meaning Chlamydia trachomatis, nukleiinihappo (kval) ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 94% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7477,
+      "omop_concept_id": "3004220",
+      "omop_concept_name": "Chlamydia trachomatis Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis Ab bcs s-chtrab and LongName Chlamydia trachomatis, vasta-aineet ; [Units/volume] bcs standard Finnish antibody reporting and BELOW 9% indicating numeric cutoff values rather than presence ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026303",
+          "reason": "Total C. trachomatis antibodies can also be reported as a [Titer] (e.g. MIF/IFT with <cutoff) when no unit is present."
+        },
+        {
+          "omop_concept_id": "3025390",
+          "reason": "Qualitative [Presence] in Serum (1,300 records) if laboratories report this code qualitatively despite BELOW 9%."
+        }
+      ]
+    },
+    {
+      "row_id": 7478,
+      "omop_concept_id": "3014784",
+      "omop_concept_name": "Chlamydia trachomatis IgA Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis IgA Ab bcs s-chtraba and LongName Chlamydia trachomatis, IgA-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 87% (>=50%) and ~12% numeric values indicating quantitative detection-limit assay ; in Serum bcs s- prefix and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in this row, so [Units/volume] is inferred from BELOW 87% and standard Finnish IgA EIA reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 7479,
+      "omop_concept_id": "3028009",
+      "omop_concept_name": "Chlamydia trachomatis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis IgG Ab bcs s-chtrabg and LongName Chlamydia trachomatis, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles [0.1..24.6], and reference_ranges AF[,18] AM[,18] ; in Serum bcs s- prefix and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7480,
+      "omop_concept_id": "3028009",
+      "omop_concept_name": "Chlamydia trachomatis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis IgG Ab bcs s-chtrabg and LongName Chlamydia trachomatis, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 89% (>=50%), reference_ranges AF[0,22], and H[20] indicating quantitative units ; in Serum bcs s- prefix and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty in this row, so [Units/volume] is inferred from BELOW 89% and reference range AF[0,22]."
+        }
+      ]
+    },
+    {
+      "row_id": 7481,
+      "omop_concept_id": "3017965",
+      "omop_concept_name": "Chlamydia trachomatis IgM Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis IgM Ab bcs s-chtrabm and LongName Chlamydia trachomatis, IgM-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 98% (>=50%) indicating quantitative detection-limit assay ; in Serum bcs s- prefix and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046213",
+          "reason": "Same analyte with by Immunoassay (10,680 records), though neither TEST_NAME nor LongName states the method."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty in this row so [Units/volume] is inferred from BELOW 98% and standard IgM serology units."
+        }
+      ]
+    },
+    {
+      "row_id": 7482,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nho ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 97% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7483,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nukleiinihaponosoittaminen ; [Presence] bcs (kval) and osoittaminen ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine (304,060 records) is also possible because Finnish nukleiinihappo does not specify DNA vs rRNA, and pos_neg_p is empty."
+        }
+      ]
+    },
+    {
+      "row_id": 7484,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nukleiinihaponosoitus ; [Presence] bcs osoitus ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine (304,060 records) is also possible since nukleiinihappo does not specify DNA vs rRNA, and pos_neg_p is empty."
+        }
+      ]
+    },
+    {
+      "row_id": 7485,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nukleiinihaponosoitus ; [Presence] bcs osoitus ; in Urine bcs u- prefix, prefix_meaning Urine, and (ensivirtsa) first-void urine ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine is also possible since nukleiinihappo does not specify DNA vs rRNA, and pos_neg_p is empty."
+        }
+      ]
+    },
+    {
+      "row_id": 7486,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nukleiinihappo ; [Presence] bcs pos_neg_p POS 2%, NEG 96% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7487,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 2%, NEG 75% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7488,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nukleiinihappo(kval)(klamydia) ; [Presence] bcs (kval) and pos_neg_p POS 6%, NEG 87% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7489,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,nukleiinihappokotona ; [Presence] bcs (kval) and pos_neg_p POS 4%, NEG 96% ; in Urine bcs u- prefix and prefix_meaning Urine (home-collected urine) ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7490,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chlamydiatrachomatis,virtsasta,osnukleiinihappo ; [Presence] bcs osnukleiinihappo and pos_neg_p POS 2%, NEG 93% ; in Urine bcs u- prefix, prefix_meaning Urine, and virtsasta ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7491,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chtrnho and LongName U -Chlamydia trachomatis, nukleiinihappo (kval) ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 93% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 33 rows in Group 170 were mappable using `in_target` LOINC concepts: 15 specimen-unspecified *Chlamydia trachomatis* nucleic acid detection rows mapped to `3006093`, 12 urine nucleic acid detection rows (including `virtsasta` and `ensivirtsa` variants) mapped to `3024950`, 5 serum serology rows (`s-chtrab`, `s-chtraba`, `s-chtrabg`, `s-chtrabm`) mapped to `[Units/volume]` concepts without unstated methods (`3004220`, `3014784`, `3028009`, `3017965`), and 1 dual-pathogen row (`chlamydiatrachom.janeissgono(kval)`, row 7467) mapped to the methodless DNA panel `43055688`. For the serology rows lacking a `UNIT` (rows 7477, 7478, 7480, 7481), `pos_neg_p` `BELOW` percentages (87–98% for IgA/IgG/IgM, 9% for total Ab) were decisive in confirming quantitative detection-limit assays over `[Presence]`. Two minor vocabulary gaps/ambiguities remain: Finnish `nukleiinihappo` does not distinguish DNA from rRNA (both `3024950` DNA and `3031356` rRNA exist for urine, though only DNA exists for unspecified specimen), and `s-chtrab` (row 7477) without units cannot definitively rule out `[Titer]` (`3026303`)."
+}

@@ -1,0 +1,305 @@
+{
+  "rows": [
+    {
+      "row_id": 11136,
+      "omop_concept_id": "3028829",
+      "omop_concept_name": "Immunoglobulin light chains panel - 24 hour Urine",
+      "reasoning": "Immunoglobulin light chains panel bcs TEST_NAME du-iglc and LongName dU-Immunoglobuliini, kevyet ketjut name light chains without specifying kappa or lambda and value_missing_p is 100 ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042702",
+          "reason": "Total immunoglobulin light chains mass per time in 24-hour urine if du-iglc were reported as a summed quantitative measurement rather than an order panel"
+        }
+      ]
+    },
+    {
+      "row_id": 11137,
+      "omop_concept_id": "3004269",
+      "omop_concept_name": "Kappa light chains [Mass/time] in 24 hour Urine",
+      "reasoning": "Kappa light chains bcs LongName Kappa and code iglck without free qualifier ; [Mass/time] bcs UNIT g and values 0.012-1.235 with reference_ranges 0-0.01 represent g per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11138,
+      "omop_concept_id": "3004269",
+      "omop_concept_name": "Kappa light chains [Mass/time] in 24 hour Urine",
+      "reasoning": "Kappa light chains bcs LongName Kappa and code iglck without free qualifier ; [Mass/time] bcs UNIT mg and values 17-1334 represent mg per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11139,
+      "omop_concept_id": "3004269",
+      "omop_concept_name": "Kappa light chains [Mass/time] in 24 hour Urine",
+      "reasoning": "Kappa light chains bcs LongName Kappa and code iglck without free qualifier ; [Mass/time] bcs value_deciles 0.017-0.989 match g per 24h and pos_neg_p BELOW 39% ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11140,
+      "omop_concept_id": "3002067",
+      "omop_concept_name": "Lambda light chains [Mass/time] in 24 hour Urine",
+      "reasoning": "Lambda light chains bcs LongName Lambda and code iglcl without free qualifier ; [Mass/time] bcs UNIT g and values 0.007-0.829 represent g per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11141,
+      "omop_concept_id": "3002067",
+      "omop_concept_name": "Lambda light chains [Mass/time] in 24 hour Urine",
+      "reasoning": "Lambda light chains bcs LongName Lambda and code iglcl without free qualifier ; [Mass/time] bcs UNIT mg and values 10-1232 represent mg per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11142,
+      "omop_concept_id": "3002067",
+      "omop_concept_name": "Lambda light chains [Mass/time] in 24 hour Urine",
+      "reasoning": "Lambda light chains bcs LongName Lambda and code iglcl without free qualifier ; [Mass/time] bcs value_deciles 0.009-0.484 match g per 24h and pos_neg_p BELOW 48% ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11143,
+      "omop_concept_id": "3007778",
+      "omop_concept_name": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains/Lambda light chains bcs TEST_NAME kappa-lambda-suhde without vapaat ; [Mass Ratio] bcs suhde means ratio ; in Serum bcs no specimen stated in the code (Serum is the standard specimen for light chain ratio sub-tests and has the highest record_count among LOINC ratio candidates) ; no method stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4136733",
+          "reason": "SNOMED Kappa/lambda light chain ratio has no specimen, matching the code literally, though LOINC is preferred"
+        },
+        {
+          "omop_concept_id": "3053209",
+          "reason": "Free kappa/lambda ratio in Serum if vapaat was omitted from this osatutk. sub-test name"
+        },
+        {
+          "omop_concept_id": "3047175",
+          "reason": "Kappa/Lambda ratio in Urine if the unstated specimen was urine"
+        }
+      ]
+    },
+    {
+      "row_id": 11144,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME immunoglobuliini,kevyetketjut,vapaat names free light chains without a specific chain and value_missing_p is 100 ; in Serum bcs seerumi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11145,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME immunoglobuliini,kevyetketjut,vapaat names free light chains without a specific chain and value_missing_p is 100 ; in Serum bcs seerumista in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11146,
+      "omop_concept_id": "3048864",
+      "omop_concept_name": "Kappa light chains.free/Albumin in Serum and CSF",
+      "reasoning": "Kappa light chains.free/Albumin bcs LongName Kappa-indeksi is the CSF-to-serum free kappa light chain index normalized to albumin ; [Ratio] bcs indeksi is a dimensionless ratio ; in Serum and CSF bcs prefix li and prefix_meaning Cerebrospinal fluid (index uses paired CSF and Serum measurements); no UNIT or value_deciles present",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11147,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs LongName kevytketjut, vapaat and value_missing_p 99.9 indicate the panel order ; in Serum bcs prefix s and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11148,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "Kappa light chains.free bcs LongName Kappa, vapaat and suffix -v ; [Mass/volume] bcs UNIT mg/l and reference_ranges 6.9-25.6 ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11149,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "Kappa light chains.free bcs LongName Kappa, vapaat and suffix -v ; [Mass/volume] bcs reference_ranges 6.7-22 and 6.9-25.6 match mg/l and pos_neg_p BELOW 52% ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11150,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lambda light chains.free bcs LongName Lambda, vapaat and suffix -v ; [Mass/volume] bcs UNIT mg/l and reference_ranges 8.6-26.5 ; in Serum or Plasma bcs prefix s and prefix_meaning Serum (only unmethoded LOINC candidate for free lambda is Serum or Plasma) ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11151,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lambda light chains.free bcs LongName Lambda, vapaat and suffix -v ; [Mass/volume] bcs reference_ranges 8.6-26.5 match mg/l and pos_neg_p BELOW 61% ; in Serum or Plasma bcs prefix s and prefix_meaning Serum (only unmethoded LOINC candidate for free lambda is Serum or Plasma) ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11152,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "Kappa light chains.free bcs TEST_NAME vapaat,kappa ; [Mass/volume] bcs UNIT mg/l and value_deciles 7.8-80.4 ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11153,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lambda light chains.free bcs TEST_NAME vapaat,lambda ; [Mass/volume] bcs UNIT mg/l and value_deciles 5.8-433 ; in Serum or Plasma bcs prefix s and prefix_meaning Serum (only unmethoded LOINC candidate is Serum or Plasma) ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11154,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs TEST_NAME vap.kappa/lambda ; [Mass Ratio] bcs UNIT ratio and value_deciles 0.04-6.24 ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11155,
+      "omop_concept_id": "3019812",
+      "omop_concept_name": "Kappa light chains [Mass/volume] in Serum or Plasma",
+      "reasoning": "Kappa light chains bcs TEST_NAME kevyetketjut,k without vapaat ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs prefix s and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11156,
+      "omop_concept_id": "3007778",
+      "omop_concept_name": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains/Lambda light chains bcs TEST_NAME kevyetketjut,k/l without vapaat ; [Mass Ratio] bcs k/l denotes a ratio, though UNIT and values are absent ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11157,
+      "omop_concept_id": "3007778",
+      "omop_concept_name": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains/Lambda light chains bcs TEST_NAME kevyetketjut,kappa-lambda-suhde without vapaat ; [Mass Ratio] bcs suhde and value_deciles 0.42-6.39 ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053209",
+          "reason": "Free kappa/lambda ratio in Serum if the laboratory omitted vapaat from this sub-test name (median 1.20 also fits free ratio)"
+        }
+      ]
+    },
+    {
+      "row_id": 11158,
+      "omop_concept_id": "3004640",
+      "omop_concept_name": "Lambda light chains [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lambda light chains bcs TEST_NAME kevyetketjut,l without vapaat ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs prefix s and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11159,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME kevyetketjut,vapaat without kappa or lambda and value_missing_p is 100 ; in Serum bcs prefix s and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11160,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs TEST_NAME vapaat,kappa- (truncated ratio name) and UNIT ratio ; [Mass Ratio] bcs UNIT ratio ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11161,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs TEST_NAME vapaat,kappa-lambda-suhde ; [Mass Ratio] bcs UNIT 1 and value_deciles 0.23-9.41 with reference_ranges 0.31-1.56 ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11162,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME kevyetketjut,vapaat,seerumista without kappa or lambda and value_missing_p is 100 ; in Serum bcs prefix s, seerumista, and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11163,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "Kappa light chains.free bcs TEST_NAME kappa,vapaat ; [Mass/volume] bcs UNIT mg/l and value_deciles 5.4-120 ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11164,
+      "omop_concept_id": "3007778",
+      "omop_concept_name": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains/Lambda light chains bcs TEST_NAME kevytketjut,kappa-lambdasu without vapaat ; [Mass Ratio] bcs su (truncated suhde) and value_deciles 0.25-9.74 ; in Serum bcs prefix s and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053209",
+          "reason": "Free kappa/lambda ratio in Serum if the laboratory omitted vapaat from this truncated ratio sub-test name"
+        }
+      ]
+    },
+    {
+      "row_id": 11165,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lambda light chains.free bcs TEST_NAME lambda,vapaat ; [Mass/volume] bcs UNIT mg/l and value_deciles 4.8-87.3 ; in Serum or Plasma bcs prefix s and prefix_meaning Serum (only unmethoded LOINC candidate is Serum or Plasma) ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11166,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME kevytketjut,vapaat without kappa or lambda and value_missing_p is 100 ; in Serum bcs prefix s and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11167,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME kevyetketjut,vapaat,seerumista without kappa or lambda and value_missing_p is 100 ; in Serum bcs prefix s, seerumista, and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11168,
+      "omop_concept_id": "3035082",
+      "omop_concept_name": "Kappa light chains [Mass/volume] in Urine",
+      "reasoning": "Kappa light chains bcs LongName Kappa without free qualifier ; [Mass/volume] bcs pos_neg_p BELOW 68% confirms quantitative concentration in spot urine (no UNIT or deciles present) ; in Urine bcs prefix u and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11169,
+      "omop_concept_id": "3006969",
+      "omop_concept_name": "Lambda light chains [Mass/volume] in Urine",
+      "reasoning": "Lambda light chains bcs LongName Lambda without free qualifier ; [Mass/volume] bcs pos_neg_p BELOW 89% confirms quantitative concentration in spot urine (no UNIT or deciles present) ; in Urine bcs prefix u and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 34 rows in group 259 (immunoglobulin light chains in 24-hour urine, spot urine, serum, and CSF) were successfully mapped to in-target LOINC concepts. Key nuances: (1) For `li-iglck-i` (row 11146), the candidate list did not contain a generic `Kappa light chains index` term but did include the exact LOINC equivalent `3048864` (`Kappa light chains.free/Albumin in Serum and CSF`), which the earlier pass's guess did not match verbatim. (2) For free lambda in serum (rows 11150, 11151, 11153, 11165), the candidate list had `Lambda light chains.free [Mass/volume] in Serum or Plasma` (`3047169`, 745,680 records) and `... in Serum by Nephelometry` (`21493214`), so the unmethoded `Serum or Plasma` concept was chosen over adding an unstated method. (3) Rows `11143`, `11157`, and `11164` omit `vapaat` (free) from their ratio names (and `11143` omits specimen), so they were mapped conservatively to total K/L ratio in Serum (`3007778`) with lower certainty and the free K/L ratio (`3053209`) or SNOMED specimen-less concept (`4136733`) listed as alternatives."
+}

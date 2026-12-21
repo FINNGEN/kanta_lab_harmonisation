@@ -1,334 +1,334 @@
 {
   "rows": [
     {
-      "row_id": 5449,
-      "omop_concept_id": "3023230",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Arterial blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyytit,tilavuusosuus in TEST_NAME and values 0.30-0.47 ; [Volume Fraction] bcs UNIT osuus and values 0.30-0.47 ; of Arterial blood bcs ab- prefix and prefix_meaning Arterial blood ; by calculation bcs only LOINC method available for arterial blood hematocrit in candidates",
+      "row_id": 5697,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (-generik = general special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5698,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (-kemerik = chemistry special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5699,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (-mikerik = microbiology special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5700,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "aika/ed.virt means time since previous urination (bladder incubation time, 2-8 h), whereas the candidate Collection duration of Urine refers to timed urine collection duration; no matching concept for time since last void in candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5701,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "aika/ed.virt means time since previous urination (bladder incubation time), whereas the candidate Collection duration of Urine refers to timed urine collection duration; no matching concept for time since last void in candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5702,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs c/epi in TEST_NAME and deciles 88-177 matching PFA closure time ; [Time] bcs UNIT s ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5450,
-      "omop_concept_id": "3023230",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Arterial blood by calculation",
-      "reasoning": "Hematocrit bcs hkr in TEST_NAME and analyte_meaning Erytrosyytit, tilavuusosuus ; [Volume Fraction] bcs UNIT osuus and values 0.30-0.47 ; of Arterial blood bcs ab- prefix and prefix_meaning Arterial blood ; by calculation bcs only LOINC method available for arterial blood hematocrit in candidates",
+      "row_id": 5703,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (b-genesik = blood genetic special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5704,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi1 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs UNIT s and deciles 90-201 ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5451,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyytit(tilavuusosuus) in TEST_NAME and ref range AF[0.35,0.46] ; [Volume Fraction] bcs UNIT osuus and values 0.32-0.47 ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs most common LOINC blood hematocrit concept and no methodless LOINC candidate exists",
+      "row_id": 5705,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi1 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs ABOVE 77% indicating numeric limit-censored seconds matching AF[82,150] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5452,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs erytrosyytit in TEST_NAME ; [DistWidth] bcs kokojakaumaprosentti, UNIT %, values 11.9-14.2, and ref ranges AF[,15] AM[,14] ; in Red Blood Cells bcs standard LOINC system for RDW despite b- prefix in TEST_NAME",
+      "row_id": 5706,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi2 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs UNIT s and deciles 89-208 ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5453,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyytit,tilavuusosuus in TEST_NAME and ref ranges AF[35,46] AM[39,50] ; [Volume Fraction] bcs UNIT % and values 31-46 ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
+      "row_id": 5707,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi2 (kollageeni/epinefriini) in TEST_NAME and ref range AF[82,150] ; [Time] bcs ABOVE 76% indicating numeric limit-censored seconds matching AF[82,150] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5454,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyytit,tilavuusosuus in TEST_NAME and ref ranges AF[0.35,0.46] AM[0.39,0.5] ; [Volume Fraction] bcs MEASUREMENT_UNIT osuus, UNIT ratio, and values 0.31-0.46 ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
+      "row_id": 5708,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (bm-genesik = bone marrow genetic special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5455,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyytit,tilavuusosuus in TEST_NAME ; [Volume Fraction] bcs ref ranges AF[0.35,0.46] AM[0.39,0.5] despite missing unit and values ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "medium",
+      "row_id": 5709,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-specific project/administrative code (f-projekti) with no identifiable analyte.",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5456,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyytit,tilavuusosuus in TEST_NAME and ref ranges AF[35,46] AM[39,50] ; [Volume Fraction] bcs UNIT % and values 35.2-45.9 ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept although TEST_NAME specifies poc-tutkimus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME specifies poc-tutkimus (point-of-care), which is not represented in the candidate list; exact POC method (calculation vs estimated) is unstated"
-        }
-      ]
-    },
-    {
-      "row_id": 5457,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyyttientilavuusosuus in TEST_NAME and ref ranges AF[35,46] AM[39,50] ; [Volume Fraction] bcs UNIT % and values 37.5-45 ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5458,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyyttientilavuusosuus in TEST_NAME and ref range AF[35,46] ; [Volume Fraction] bcs corrected UNIT % and values 38-46 ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5459,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs b-hkr in TEST_NAME and LongName B -Erytrosyytit, tilavuusosuus ; [Volume Fraction] bcs UNIT %, values 30-45, and ref ranges AF[35,46] AM[39,50] ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5460,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs UNIT fl, values 85-95, and ref ranges AF[82,98] AM[82,98] MF[76,92] MM[76,92] despite TEST_NAME b-hkr ; [Entitic mean volume] bcs UNIT fl and values 85-95 ; in Red Blood Cells bcs standard LOINC system for MCV",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME (b-hkr) and LongName state hematocrit, whereas UNIT (fl), value_deciles (85-95), and reference_ranges (82-98) unambiguously indicate MCV miscoded under b-hkr at a source system"
-        }
-      ]
-    },
-    {
-      "row_id": 5461,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs b-hkr in TEST_NAME and LongName B -Erytrosyytit, tilavuusosuus ; [Volume Fraction] bcs UNIT l/l, values 0.36-0.46, and ref ranges AF[0.35,0.46] AM[0.39,0.5] ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5462,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs b-hkr in TEST_NAME and LongName B -Erytrosyytit, tilavuusosuus ; [Volume Fraction] bcs MEASUREMENT_UNIT osuus, UNIT ratio, values 0.31-0.46, and ref ranges AF[0.35,0.46] AM[0.39,0.5] ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5463,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs b-hkr in TEST_NAME and LongName B -Erytrosyytit, tilavuusosuus ; [Volume Fraction] bcs ref ranges AF[0.35,0.46] AM[0.39,0.5] despite missing unit and values ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5464,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs b-hkr(erytrosyytit,tilavuusosuus) in TEST_NAME and ref range AF[0.35,0.46] ; [Volume Fraction] bcs MEASUREMENT_UNIT osuus, UNIT ratio, and values 0.3-0.46 ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5465,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs b-hkr(erytrosyytit,tilavuusosuus) in TEST_NAME ; [Volume Fraction] bcs ref ranges AF[0.35,0.46] AM[0.39,0.5] despite missing unit and values ; of Blood bcs b- prefix and prefix_meaning Blood ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5466,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs b-mcv in TEST_NAME and analyte_meaning Erytrosyytit, keskitilavuus ; [Entitic mean volume] bcs UNIT fl, values 85-95, and ref ranges AF[82,98] AM[82,98] ; in Red Blood Cells bcs standard LOINC system for MCV despite b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5467,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs e-erytrosyytiit in TEST_NAME and prefix_meaning Erythrocyte ; [DistWidth] bcs kokojakaumaprosentti, UNIT %, and values 12-14.1 ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5468,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-erytrosyytit,keskitilavuus in TEST_NAME ; [Entitic mean volume] bcs UNIT fl, values 86-99, and ref ranges AF[82,98] AM[82,98] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5469,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-erytrosyytit,keskitilavuus in TEST_NAME ; [Entitic mean volume] bcs UNIT fl, values 86.4-97.2, and ref ranges AF[82,98] AM[82,98] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte ; poc-tutkimus qualifier in TEST_NAME not captured in candidate list",
+      "row_id": 5710,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs igakeli (IgA for celiac screening to rule out IgA deficiency) ; [Mass/volume] bcs standard Finnish SI reporting (g/L) and ABOVE 18% suggesting threshold-censored concentration ; in Serum or Plasma bcs no specimen stated in the code so serum/plasma assumed for IgA",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "TEST_NAME specifies poc-tutkimus (point-of-care), which is not represented in the candidate list"
+          "reason": "No unit, values, or specimen prefix present in this row to directly confirm [Mass/volume] or Serum."
         }
       ]
     },
     {
-      "row_id": 5470,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs e-erytrosyytit in TEST_NAME and prefix_meaning Erythrocyte ; [DistWidth] bcs kokojakauma, UNIT %, values 12-17, and ref ranges AF[,15] AM[,14] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
+      "row_id": 5711,
+      "omop_concept_id": "3019406",
+      "omop_concept_name": "Latex IgE Ab [Units/volume] in Serum",
+      "reasoning": "Latex IgE Ab bcs lateksi in allergy test context ; [Units/volume] bcs standard quantitative allergen-specific IgE reporting when no unit/values given ; in Serum bcs no specimen stated in the code so Serum assumed",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966284",
+          "reason": "Could be a qualitative latex IgE test if reported without numbers."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Plain name lateksi without specimen prefix could also represent a skin prick test rather than a serum IgE assay."
+        }
+      ]
+    },
+    {
+      "row_id": 5712,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative IT code (linkkiweblabiin = link to WebLab portal), not a laboratory test.",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5471,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs e-erytrosyytit in TEST_NAME and prefix_meaning Erythrocyte ; [DistWidth] bcs kokojakauma and ref range AF[,15] despite missing unit and values ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5472,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs e-erytrosyytit in TEST_NAME and prefix_meaning Erythrocyte ; [DistWidth] bcs kokojakaumaindeksi, UNIT %, values 12-17, and ref ranges AF[0,15] AM[0,14] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5473,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs e-erytrosyytit in TEST_NAME and prefix_meaning Erythrocyte ; [DistWidth] bcs kokojakaumaindeksi and ref ranges AF[0,15] AM[0,14] despite missing unit and values ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5474,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs e-erytrosyytit in TEST_NAME and prefix_meaning Erythrocyte ; [DistWidth] bcs kokojakaumaprosentti, UNIT %, values 12.5-17, and ref ranges AF[,15] AM[,14] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5475,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs e-erytrosyytit in TEST_NAME and prefix_meaning Erythrocyte ; [DistWidth] bcs kokojakumaprosentti (typo for kokojakaumaprosentti) and UNIT % ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5476,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-erytrosyytit,tilavuus in TEST_NAME ; [Entitic mean volume] bcs UNIT fl, values 86-99, and ref ranges AF[82,98] AM[82,98] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5477,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-erytrosyyttienkeskitilavuus in TEST_NAME ; [Entitic mean volume] bcs UNIT fl, values 84.5-95.3, and ref ranges AF[82,98] AM[82,98] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5478,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte [DistWidth] bcs UNIT %, values 12.2-14.6, and ref ranges AF[0,15] AM[0,14] despite TEST_NAME e-mcv ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
+      "row_id": 5713,
+      "omop_concept_id": "3014117",
+      "omop_concept_name": "Lycopene [Moles/volume] in Plasma",
+      "reasoning": "Lycopene bcs lykopeeni in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 0.14-0.95 ; in Plasma bcs no specimen stated in the code and Plasma is the only Lycopene specimen among candidates",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "TEST_NAME (e-mcv) and LongName state MCV, whereas UNIT (%), value_deciles (12.2-14.6), and reference_ranges (0-15) indicate RDW-CV miscoded under e-mcv at a source system"
+          "reason": "Specimen is not stated in lykopeeni; Finnish testing may use fasting serum rather than plasma."
         }
       ]
     },
     {
-      "row_id": 5479,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-mcv in TEST_NAME and LongName E -Erytrosyytit, keskitilavuus ; [Entitic mean volume] bcs UNIT fl, values 85-99, and ref ranges AF[82,98] AM[82,98] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
+      "row_id": 5714,
+      "omop_concept_id": "3044286",
+      "omop_concept_name": "Opiates [Presence] in Specimen",
+      "reasoning": "Opiates bcs opi in TEST_NAME ; [Presence] bcs qualitative drug screening with no unit or numeric values ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027008",
+          "reason": "Unprefixed opi is commonly a sub-component of a urine drug screen panel (U-Huum-O)."
+        }
+      ]
+    },
+    {
+      "row_id": 5715,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Catch-all administrative/ordering code (p-hyyerik = plasma coagulation special test) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5716,
+      "omop_concept_id": "3010015",
+      "omop_concept_name": "Selenium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Selenium bcs p-se and LongName P -Seleeni ; [Moles/volume] bcs UNIT umol/l and deciles 0.92-1.7 matching ref range [0.64,1.52] ; in Serum or Plasma bcs p- prefix (Plasma)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5480,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-mcv in TEST_NAME and LongName E -Erytrosyytit, keskitilavuus ; [Entitic mean volume] bcs values 87-97 which fit MCV in fL and contradict UNIT pg (0% unit_share) ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
+      "row_id": 5717,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative project code (projekti1), not a laboratory analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5718,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-neni cannot be identified from the name alone and has no unit, values, LongName, or matching candidate in the table.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5719,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs igakeli (IgA for celiac screening) and ref range [0.07,] matching selective IgA deficiency cutoff 0.07 g/L ; [Mass/volume] bcs ref range [0.07,] (g/L) and ABOVE 21% ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5720,
+      "omop_concept_id": "3011897",
+      "omop_concept_name": "Casein IgE Ab [Units/volume] in Serum",
+      "reasoning": "Casein IgE Ab bcs kaseiie (kaseiini IgE) in TEST_NAME ; [Units/volume] bcs UNIT u/ml and deciles 0.01-23.4 ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5721,
+      "omop_concept_id": "36305790",
+      "omop_concept_name": "Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Ustekinumab bcs usteki in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 1-8.5 ; in Serum or Plasma bcs s- prefix (Serum) ; by Immunoassay bcs no methodless non-trough Ustekinumab candidate exists in table",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5722,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epi in TEST_NAME ; [#/volume] bcs UNIT e6/l and deciles 0.2-18.4 matching ref range [0,10] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5723,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epi in TEST_NAME ; [#/volume] bcs ref range AF[0,10] matching 10*6/L ; in Urine bcs u- prefix (Urine)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "UNIT is pg (0% unit_share), which contradicts both the code (e-mcv) and value_deciles (87-97, typical for MCV in fL rather than MCH in pg)"
+          "reason": "UNIT and numeric values are missing in this row, though ref range [0,10] points to 10*6/L."
         }
       ]
     },
     {
-      "row_id": 5481,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-mcv in TEST_NAME and LongName E -Erytrosyytit, keskitilavuus ; [Entitic mean volume] bcs ref ranges AF[82,98] AM[82,98] despite missing unit and values ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
+      "row_id": 5724,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit in TEST_NAME ; [#/volume] bcs UNIT e6/l and deciles 0.2-16.3 matching ref range [0,10] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5725,
+      "omop_concept_id": "1091601",
+      "omop_concept_name": "Epithelial cells [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells bcs epit in TEST_NAME ; [#/area] bcs UNIT u/field and deciles 0-4 ; in Urine sediment bcs u- prefix and per-field microscopy unit, chosen without adding an unstated magnification method",
       "certainty": "medium",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "3010189",
+          "reason": "Microscopy high power field (/[HPF]) is far more widely used in OHDSI (71M records) if u/field represents HPF."
+        },
+        {
+          "omop_concept_id": "3043366",
+          "reason": "Microscopy low power field (/[LPF]) matches epithelial cell sediment counting in some labs (463k records)."
+        }
+      ]
     },
     {
-      "row_id": 5482,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-mcv(erytrosyytit,keskitilavuus) in TEST_NAME ; [Entitic mean volume] bcs UNIT fl, values 85-99, and ref ranges AF[82,98] AM[82,98] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5483,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs e-mcv(erytrosyytit,keskitilavuus) in TEST_NAME ; [Entitic mean volume] bcs ref ranges AF[82,98] AM[82,98] despite missing unit and values ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
+      "row_id": 5726,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit in TEST_NAME ; [#/volume] bcs ref range [0,10] matching 10*6/L ; in Urine bcs u- prefix (Urine)",
       "certainty": "medium",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing in this row, though ref range [0,10] points to 10*6/L."
+        }
+      ]
     },
     {
-      "row_id": 5484,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs erytrosyytit,keskitilavuus in TEST_NAME ; [Entitic mean volume] bcs UNIT fl, values 87-98, and ref range AF[82,98] ; in Red Blood Cells bcs no specimen stated in TEST_NAME, Red Blood Cells is standard LOINC system for MCV",
+      "row_id": 5727,
+      "omop_concept_id": "3046861",
+      "omop_concept_name": "Legionella sp Ag [Presence] in Urine",
+      "reasoning": "Legionella sp Ag bcs legi in TEST_NAME and analyte_meaning -Legionella (kval) without specifying pneumophila ; [Presence] bcs -o suffix (qualitative) and no numeric values ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003479",
+          "reason": "Commercial urinary Legionella antigen assays specifically target Legionella pneumophila."
+        },
+        {
+          "omop_concept_id": "3036072",
+          "reason": "Most urinary antigen tests specifically detect Legionella pneumophila serogroup 1."
+        }
+      ]
+    },
+    {
+      "row_id": 5728,
+      "omop_concept_id": "3044943",
+      "omop_concept_name": "Nickel [Moles/volume] in Urine",
+      "reasoning": "Nickel bcs u-ni and LongName U -Nikkeli ; [Moles/volume] bcs UNIT umol/l and deciles 0.01-0.06 matching ref range [,0.05] ; in Urine bcs u- prefix (Urine)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5485,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte bcs erytrosyytit in TEST_NAME ; [DistWidth] bcs kokojakaumaindeksi, UNIT %, values 12.3-16.6, and ref ranges AF[,15] AM[,14] ; in Red Blood Cells bcs no specimen stated in TEST_NAME, Red Blood Cells is standard LOINC system for RDW",
-      "certainty": "high",
-      "alternatives": []
+      "row_id": 5729,
+      "omop_concept_id": "3044943",
+      "omop_concept_name": "Nickel [Moles/volume] in Urine",
+      "reasoning": "Nickel bcs u-ni and LongName U -Nikkeli ; [Moles/volume] bcs BELOW 43% indicating limit-censored numeric concentration and standard Finnish SI reporting (umol/L) ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit is recorded on this row."
+        }
+      ]
     },
     {
-      "row_id": 5486,
-      "omop_concept_id": "3009542",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
-      "reasoning": "Hematocrit bcs erytrosyytit,tilavuusosuus in TEST_NAME and ref range AF[0.35,0.46] ; [Volume Fraction] bcs MEASUREMENT_UNIT osuus, UNIT ratio, and values 0.33-0.47 ; of Blood bcs no specimen stated in TEST_NAME, Blood is standard specimen for hematocrit ; by calculation bcs standard LOINC blood hematocrit concept and no methodless LOINC candidate exists",
-      "certainty": "high",
+      "row_id": 5730,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory dermatological treatment code (uvb,kapeakaistainen = narrowband UVB phototherapy).",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "All 38 rows in group 125 were mapped to four `in_target` LOINC concepts covering hematocrit (arterial blood `3023230`, whole blood `3009542`), MCV (`3024731`), and RDW-CV (`3002385`). Three notable source-data anomalies stood out where `TEST_NAME` disagreed with `UNIT` and `value_deciles`: `b-hkr` in `fl` (row 5460, values 85-95) is actually MCV; `e-mcv` in `%` (row 5478, values 12.2-14.6, ref 0-15) is actually RDW-CV; and `e-mcv` in `pg` (row 5480, values 87-97) is MCV with an erroneous unit (`pg` likely confused with MCH). Two minor gaps in the candidate table were observed: no methodless LOINC concept for blood/arterial hematocrit was present (forcing `by calculation`, which has massive record counts and is standard), and point-of-care (`poc-tutkimus`) qualifiers in rows 5456 and 5469 had no corresponding POC candidates."
+  "reflection": "Of the 34 rows in group 125, 22 were mapped and 12 were left unmapped. The unmapped rows fall into three clear categories: local administrative/catch-all special-test codes (`-generik`, `-kemerik`, `-mikerik`, `b-genesik`, `bm-genesik`, `p-hyyerik`, `f-projekti`, `projekti1`, `linkkiweblabiin`), a non-lab treatment (`uvb,kapeakaistainen`), an obscure patient-level code (`pt-neni`), and `aika/ed.virt` (`5700`, `5701`), where the earlier guess (`Collection duration [Time] of Urine`) conflated bladder incubation time (time since previous urination, 2–8 h) with timed urine collection duration (`Collection duration of Urine`).\n\nAll mapped concepts were `in_target = TRUE`. Notably, `s-igakeli` (`5719`) and `igakeli` (`5710`) could be confidently identified as total `IgA [Mass/volume] in Serum or Plasma` rather than celiac-specific antibodies thanks to the reference range `[0.07,]` (0.07 g/L = selective IgA deficiency threshold). For `u-epit` in `u/field` (`5725`), `1091601` (`Epithelial cells [#/area] in Urine sediment`) avoids inventing HPF vs LPF magnification, though its OHDSI `record_count` is 0; similarly `s-usteki` (`5721`) required taking `by Immunoassay` because no methodless Ustekinumab candidate was present. For `u-legi-o` (`5727`), the guess narrowed to `Legionella pneumophila`, whereas `Legionella sp Ag [Presence] in Urine` (`3046861`) better matches the plain `-Legionella` code name."
 }

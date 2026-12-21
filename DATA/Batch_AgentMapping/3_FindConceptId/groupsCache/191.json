@@ -1,0 +1,490 @@
+{
+  "rows": [
+    {
+      "row_id": 8332,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in b-inr-vt and deciles 1.6-3.4 ; in Blood bcs b- prefix and Blood prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8333,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles 1-1.3 ; in Blood bcs b- prefix and Blood prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8334,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cb-inr-vt ; in Capillary blood bcs cb- prefix and Capillary blood prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8335,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cb-tt-inr and UNIT inr ; in Capillary blood bcs cb- prefix and ihopistosnäytteestä in LongName ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8336,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cb-tt-inr ; in Capillary blood bcs cb- prefix and ihopistosnäytteestä in LongName ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8337,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs tromboplastiiniaika with deciles 1.5-3.6 ; in Capillary blood bcs ihopistosnäyte (skin puncture) in TEST_NAME despite nonstandard cp- prefix ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "INR is inferred from deciles 1.5-3.6 rather than stated in TEST_NAME, and cp- prefix is nonstandard"
+        }
+      ]
+    },
+    {
+      "row_id": 8338,
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs aptt in p-aptt, LongName, UNIT s, deciles 24.6-45 and ref 25-37 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for aPTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8339,
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs aptt in p-aptt, LongName and ref 25-31 (seconds) ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for aPTT",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8340,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr-vt, UNIT inr, deciles 1-2.9 and ref 2-3 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8341,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr-vt, deciles 1.3-3.3 and ref 2-3 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8342,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tromboblastiiniaika (misspelled tromboplastiiniaika), UNIT %, deciles 49-122 and ref 70-130 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8343,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tromboblastiiniaika, UNIT %, deciles 55-119 and ref 70-130 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8344,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs deciles 1.2-3.3 fit INR despite ref 70-130 and absence of inr in p-tromboplastiiniaika ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005353",
+          "reason": "TEST_NAME lacks inr and reference_ranges are 70-130 (%), which match Prothrombin activity actual/normal rather than the observed 1.2-3.3 deciles"
+        }
+      ]
+    },
+    {
+      "row_id": 8345,
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs tromboplastiiniaika,aktivoitu,partiaalinen, UNIT s, deciles 24-36 and ref 23-33 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for aPTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8346,
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs tromboplastiiniaika,aktivoitu,partiaalinen in TEST_NAME ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for aPTT",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8347,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles 1.2-3.6 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8348,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME, deciles 1.1-3.3 and ref 2-3.5 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8349,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulos in TEST_NAME, UNIT 1, deciles 1.8-3.4 and ref 2-3.5 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8350,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulos in TEST_NAME, UNIT inr, deciles 1-3 and ref 0.9-1.2 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8351,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulos in TEST_NAME and ref 0.9-1.2 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8352,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT inr, deciles 1.1-3.3 and ref 2-3 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8353,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME and ref 2-3.5 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8354,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT inr and deciles 1-3.5 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8355,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT inr and deciles 1-2.1 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8356,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8357,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inrtulostus in TEST_NAME ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8358,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tromboplastiiniaika,normotest in TEST_NAME, UNIT % and deciles 46-117 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8359,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inrpika-tulos in TEST_NAME and deciles 1-2 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8360,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs p-tt, LongName P -Tromboplastiiniaika, UNIT %, deciles 51-122 and ref 70-130 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8361,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs p-tt, LongName P -Tromboplastiiniaika and ref 70-130 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8362,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs p-tt-inr, LongName, UNIT inr, deciles 1-3.1 and ref 0.9-1.2/2-3 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8363,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs p-tt-inr, LongName, UNIT inr, deciles 1.8-3.2 and ref 2-3 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8364,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs p-tt-inr, LongName and ref 0.9-1.2/2-3 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8365,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-tt-inr-o and deciles 1.2-3.6 with value_missing_p 0 (quantitative despite -o suffix) ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8366,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tromboplastiiniaika, UNIT %, deciles 64-126 and ref 75-123 ; in Platelet poor plasma bcs no specimen stated in code, plasma is standard for Finnish PT% ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8367,
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs tromboplastiiniaika,aktivoitu,partiaalinen, UNIT s and deciles 28-44 ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for aPTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8368,
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs tromboplastiiniaika,aktivoitu,partiaalinen, UNIT s and deciles 27-39 ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for aPTT",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8369,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tromboplastiiniaika, UNIT %, deciles 69-139 and ref 70-130 ; in Platelet poor plasma bcs no specimen stated in code, plasma is standard for Finnish PT% ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8370,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulos in TEST_NAME, UNIT inr, deciles 1.1-3.3 and ref 0.9-1.2 ; in Platelet poor plasma bcs no specimen stated in code, Tromboplastiiniaika INR-tulos is standard Finnish plasma test ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "No specimen is stated in TEST_NAME, so Platelet poor plasma or blood is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 8371,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulos in TEST_NAME and ref 0.9-1.2 ; in Platelet poor plasma bcs no specimen stated in code, standard Finnish plasma test ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "No specimen is stated in TEST_NAME, so Platelet poor plasma or blood is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 8372,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostu in TEST_NAME, UNIT inr and ref 0.9-1.2 ; in Platelet poor plasma bcs no specimen stated in code, standard Finnish plasma test ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "No specimen is stated in TEST_NAME, so Platelet poor plasma or blood is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 8373,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT 1, deciles 1.8-3.4 and ref 2-3 ; in Platelet poor plasma bcs no specimen stated in code, standard Finnish plasma test ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "No specimen is stated in TEST_NAME, so Platelet poor plasma or blood is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 8374,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT inr, deciles 1-3.2 and ref 0.9-1.2 ; in Platelet poor plasma bcs no specimen stated in code, standard Finnish plasma test ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "No specimen is stated in TEST_NAME, so Platelet poor plasma or blood is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 8375,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME and ref 0.9-1.2 ; in Platelet poor plasma bcs no specimen stated in code, standard Finnish plasma test ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "No specimen is stated in TEST_NAME, so Platelet poor plasma or blood is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 8376,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME and deciles 1.8-3.5 ; in Capillary blood bcs kapillaariverestä in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8377,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "laaduntarkkailu in TEST_NAME indicates quality control (Control specimen), and no INR in Control specimen concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 8378,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT inr, deciles 1-3 and ref 0.9-1.2 ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8379,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME and ref 0.9-1.2 ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8380,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME, UNIT inr, deciles 1-3.2 and ref 2-3 ; in Platelet poor plasma bcs plasmasta in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8381,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr-tulostus in TEST_NAME and ref 2-3 ; in Platelet poor plasma bcs plasmasta in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8382,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME combines INR result with hoitotasapaino (treatment balance), a clinical/administrative evaluation rather than a pure laboratory test, with 100% missing values and no unit",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 8383,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs UNIT inr and deciles 1-1.4 ; in Platelet poor plasma bcs plasmasta in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8384,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs UNIT inr, deciles 1-1.2 and ref 0.9-1.2 ; in Blood bcs veri in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8385,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs Finnish POC tromboplastiiniaika,pikatesti,veri (compare B-Tromboplastiiniaika, vieritutkimus) typically reports INR, though INR is absent from TEST_NAME and unit/values are missing ; in Blood bcs veri in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002417",
+          "reason": "Without unit or values, tromboplastiiniaika without INR could literally be Prothrombin time (PT) in seconds"
+        }
+      ]
+    },
+    {
+      "row_id": 8386,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tromboplastiiniaika, UNIT %, deciles 59-127 and ref 75-123 ; in Platelet poor plasma bcs plasma in TEST_NAME ; by Coagulation assay bcs standard LOINC coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 191 consists of 55 coagulation rows covering INR, aPTT, and Prothrombin activity (TT%) across plasma, whole blood, and capillary blood. 53 of 55 rows could be mapped to LOINC concepts (`3022217`, `3032080`, `3051593`, `3018677`, `3005353`), while 2 rows were left unmapped: `8377` (`tromboplastiiniaika,inr-tulostus,laaduntarkkailu`, a quality-control code lacking any `INR in Control ...` candidate in the list) and `8382` (`tromboplastiiniaika,inr-tulostusjahoitotasapaino`, a combined clinical/administrative evaluation of INR and treatment balance with 100% missing values). Notable ambiguities include row `8344` (`p-tromboplastiiniaika` with INR-like deciles 1.2-3.3 conflicting with `%` reference ranges 70-130), row `8385` (`tromboplastiiniaika,pikatesti,veri` without unit or values, where `INR` vs `PT` in seconds cannot be confirmed from the row alone), and rows `8370`-`8375` where no specimen is named in `TEST_NAME` (making `3042605` `INR in Platelet poor plasma or blood by Coagulation assay` a plausible alternative to plasma INR). Also note row `8365` (`p-tt-inr-o`), which has a `-o` qualitative suffix but 0% missing numeric values (deciles 1.2-3.6), confirming it is quantitative INR."
+}

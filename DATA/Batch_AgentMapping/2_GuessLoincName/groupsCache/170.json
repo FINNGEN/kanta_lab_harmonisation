@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 7459,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7460,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7461,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7462,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7463,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7464,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7465,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7466,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7467,
+      "loinc_name_guess": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7468,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7469,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7470,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7471,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7472,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7473,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7474,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7475,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7476,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7477,
+      "loinc_name_guess": "Chlamydia trachomatis Ab in Serum"
+    },
+    {
+      "row_id": 7478,
+      "loinc_name_guess": "Chlamydia trachomatis IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 7479,
+      "loinc_name_guess": "Chlamydia trachomatis IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 7480,
+      "loinc_name_guess": "Chlamydia trachomatis IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 7481,
+      "loinc_name_guess": "Chlamydia trachomatis IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 7482,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7483,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7484,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7485,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7486,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7487,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7488,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7489,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7490,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7491,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection"
+    }
+  ],
+  "reflection": "Key ambiguities in this group: (1) Finnish nucleic acid codes (`nho`, `nukleiinihappo`, including typo `nukeliinihappo` in row 7470) do not specify DNA vs rRNA, whereas LOINC separates `DNA`, `rRNA`, and `DNA+RNA`; `DNA` was used as the primary search target. (2) Several rows lack a `U-` prefix but carry the specimen in Finnish (`virtsasta` in rows 7472 and 7475) or sub-test markers (`osatutk.1738`, `osatutk.4816`) showing they are single-analyte components of a larger order. (3) Row 7467 (`chlamydiatrachom.janeissgono(kval)`) could represent either a multiplex panel order or a single combined qualitative result; without `pos_neg_p` or value data, knowing whether results were reported per-organism or as a single pooled call would resolve this. (4) For the serum antibody rows (`s-chtraba`, `s-chtrabg`, `s-chtrabm`), high `BELOW` percentages (87–98%) in `pos_neg_p` indicate censored quantitative assays (`[Units/volume]`) even when units were omitted, whereas `s-chtrab` (row 7477, `BELOW 9%`) lacks enough signal to distinguish `[Titer]` from `[Units/volume]`."
+}

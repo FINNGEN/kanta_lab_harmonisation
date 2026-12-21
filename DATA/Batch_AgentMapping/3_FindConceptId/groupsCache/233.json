@@ -1,0 +1,250 @@
+{
+  "rows": [
+    {
+      "row_id": 10152,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi and value_missing_p 100 ; in Arterial blood bcs ab- prefix and arteria",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10153,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs UNIT g/l, deciles 90-148 and reference_ranges 117-167 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10154,
+      "omop_concept_id": "40758362",
+      "omop_concept_name": "Genetic analysis master panel",
+      "reasoning": "Genetic analysis master panel bcs b-geenipaneelitutkimusverestä and value_missing_p 100 ; specimen Blood from b- and verestä not represented in available generic panel candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038762",
+          "reason": "Generic disease-focused DNA panel if the gene panel is specifically for inherited genetic disease testing"
+        },
+        {
+          "omop_concept_id": "3040246",
+          "reason": "Report-level concept used by 273,750 records for generic genetic analysis orders"
+        }
+      ]
+    },
+    {
+      "row_id": 10155,
+      "omop_concept_id": "3039093",
+      "omop_concept_name": "Metanephrine and Normetanephrine panel - Urine",
+      "reasoning": "Metanephrine and Normetanephrine panel bcs LongName dU-Metanefriini ja normetanefriini and value_missing_p 100 ; in Urine bcs dU- prefix (24-hour timing omitted in available exact-component candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091996",
+          "reason": "Matches 24 hour Urine from dU- prefix, but adds Total metanephrines which is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 10156,
+      "omop_concept_id": "37021550",
+      "omop_concept_name": "Renin [Units/volume] in Plasma --upright",
+      "reasoning": "Renin bcs LongName fP-Reniini ; [Units/volume] bcs UNIT mu/l and reference_ranges 4.4-46.1 ; in Plasma bcs fP- prefix (--fasting not available in candidate) ; --upright bcs -p suffix and LongName pysty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10157,
+      "omop_concept_id": "37021550",
+      "omop_concept_name": "Renin [Units/volume] in Plasma --upright",
+      "reasoning": "Renin bcs LongName fP-Reniini ; [Units/volume] bcs deciles 3.3-183.1 and reference_ranges 4.4-46.1 matching direct renin in mU/l ; in Plasma bcs fP- prefix (--fasting not available) ; --upright bcs -p suffix and LongName pysty",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049149",
+          "reason": "No unit is recorded on this row, so mass concentration in ng/L is possible if the assay reported mass units"
+        }
+      ]
+    },
+    {
+      "row_id": 10158,
+      "omop_concept_id": "40758362",
+      "omop_concept_name": "Genetic analysis master panel",
+      "reasoning": "Genetic analysis master panel bcs geenipaneeli and value_missing_p 100 ; specimen Blood from veri not represented in available generic panel candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038762",
+          "reason": "Alternative generic DNA panel if testing targets inherited genetic diseases"
+        },
+        {
+          "omop_concept_id": "3040246",
+          "reason": "Commonly mapped report-level genetic analysis concept"
+        }
+      ]
+    },
+    {
+      "row_id": 10159,
+      "omop_concept_id": "40758362",
+      "omop_concept_name": "Genetic analysis master panel",
+      "reasoning": "Genetic analysis master panel bcs genetiikanyleispyyntö (general genetics order) and value_missing_p 100 ; no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040246",
+          "reason": "Report-level concept if the general genetics request delivers a narrative report rather than discrete panel items"
+        },
+        {
+          "omop_concept_id": "3038762",
+          "reason": "Alternative genetic disease DNA analysis panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10160,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaatti ; [Moles/volume] bcs UNIT mmol/l and deciles 0.6-2.4 ; in Blood bcs verestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10161,
+      "omop_concept_id": "40760882",
+      "omop_concept_name": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine.free and Normetanephrine.free panel bcs metanefriinijanormetanefriini and value_missing_p 100 ; [Moles/volume] bcs Finnish SI reporting convention for serum metanephrines (free qualifier assumed by the only molar panel) ; in Serum or Plasma bcs seerumi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032593",
+          "reason": "Does not add .free qualifier, but carries [Mass/volume] which does not match Finnish nmol/l reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 10162,
+      "omop_concept_id": "40760882",
+      "omop_concept_name": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine.free and Normetanephrine.free panel bcs s-metanefriinijanormetanefriini and value_missing_p 100 ; [Moles/volume] bcs Finnish SI reporting convention ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032593",
+          "reason": "Matches panel name without .free qualifier, though it specifies [Mass/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 10163,
+      "omop_concept_id": "40760882",
+      "omop_concept_name": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine.free and Normetanephrine.free panel bcs LongName S -Metanefriini ja normetanefriini ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs S- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012602",
+          "reason": "If s-metnor with nmol/l represents a single combined Metanephrines value rather than the two-analyte panel"
+        },
+        {
+          "omop_concept_id": "3032593",
+          "reason": "Panel without .free qualifier, but carries wrong property [Mass/volume] against UNIT nmol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 10164,
+      "omop_concept_id": "40760882",
+      "omop_concept_name": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine.free and Normetanephrine.free panel bcs LongName S -Metanefriini ja normetanefriini and value_missing_p 100 ; [Moles/volume] bcs Finnish SI reporting convention ; in Serum or Plasma bcs S- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032593",
+          "reason": "Lacks .free qualifier, but specifies [Mass/volume] instead of Finnish SI molar units"
+        }
+      ]
+    },
+    {
+      "row_id": 10165,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate covers D/L-amphetamine enantiomers (u-amfetamiini,enantiomeerit); candidates only offer generic Amphetamine presence or multi-drug Amphetamines class panels",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10166,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate covers D/L-amphetamine and methamphetamine enantiomer differentiation (u-amfetamiinijametamfetamiini,enantiomeerienerittely); candidates only offer non-chiral Amphetamine+Methamphetamine presence or generic Amphetamines panels",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10167,
+      "omop_concept_id": "3006363",
+      "omop_concept_name": "Amphetamines [Presence] in Urine by Confirmatory method",
+      "reasoning": "Amphetamines bcs LongName Amfetamiini ja sen johdannaiset ; [Presence] bcs pos_neg_p POS 14%, NEG 14% and test_outcome N/A with value_missing_p 100 ; in Urine bcs u- prefix ; by Confirmatory method bcs -ct and LongName varmistus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616954",
+          "reason": "If the confirmatory code orders a multi-component panel rather than reporting an overall positive/negative presence result"
+        },
+        {
+          "omop_concept_id": "3004398",
+          "reason": "If the confirmatory result identifies specific amphetamine derivatives rather than overall presence"
+        }
+      ]
+    },
+    {
+      "row_id": 10168,
+      "omop_concept_id": "3011692",
+      "omop_concept_name": "Calculus analysis [Interpretation] in Stone",
+      "reasoning": "Calculus analysis [Interpretation] bcs LongName U -Kivianalyysi and value_missing_p 100 ; in Stone bcs kivianalyysi (u- prefix denotes urinary stone)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050464",
+          "reason": "Narrative report version if laboratory results are recorded strictly as free-text narrative"
+        }
+      ]
+    },
+    {
+      "row_id": 10169,
+      "omop_concept_id": "3011692",
+      "omop_concept_name": "Calculus analysis [Interpretation] in Stone",
+      "reasoning": "Calculus analysis [Interpretation] bcs u-kivianalyysi and value_missing_p 100 ; in Stone bcs kivianalyysi (u- prefix denotes urinary stone)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050464",
+          "reason": "Narrative report version if laboratory results are recorded strictly as free-text narrative"
+        }
+      ]
+    },
+    {
+      "row_id": 10170,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs UNIT g/l, deciles 95-157 and reference_ranges 117-167 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10171,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs verikaasuanalyysi and value_missing_p 100 ; in Venous blood bcs laskimonäytteestä",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964699",
+          "reason": "Code specifies point-of-care epoc device, whose blood gas panels often include electrolytes even though electrolytes are not stated in the name"
+        }
+      ]
+    }
+  ],
+  "reflection": "Eighteen of the twenty rows in group 233 could be mapped to LOINC concepts, while two urine chiral amphetamine enantiomer codes (`10165`, `10166`) were left unmapped because the candidate pool contained no D-/L-enantiomer concepts. Several partial candidate gaps were noted: `du-metnor` (`10155`) lacks an exact `Metanephrine and Normetanephrine panel - 24 hour Urine` concept (forcing a trade-off between losing 24-hour duration in `3039093` or adding `Total metanephrines` in `1091996`); serum metanephrine panels (`10161`–`10164`) forced a choice between `[Moles/volume]` with `.free` (`40760882`) and `[Mass/volume]` without `.free` (`3032593`); `fp-renin-p` (`10156`, `10157`) lacks a `--fasting` qualifier on top of `--upright`; and the generic blood/general genetics panel codes (`10154`, `10158`, `10159`) lacked a blood-specific generic panel concept."
+}

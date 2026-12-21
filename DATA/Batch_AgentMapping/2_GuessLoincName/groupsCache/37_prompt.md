@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,74 +158,46 @@ Here is group 37 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1672 | b-krea-pt | umol/l | umol/l | 568 | 460 | 82% | name+unit+values | 0 | [60, 69, 76, 84, 91, 98, 112, 129, 167] | AF[50,90] AM[60,100] | N[275];A[270] |  |  |  | Blood |  |
-| 1673 | b-urea-vt | mmol/l | mmol/l | 1121 | 851 | 100% | name+unit+values | 0 | [3.6, 4.5, 5.3, 5.9, 6.6, 7.6, 8.8, 10.9, 15.1] |  | N[650];L[54];H[417] |  |  |  | Blood |  |
-| 1674 | b-vrabtsp |  |  | 1139 | 567 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1675 | b-vrabtu5 |  |  | 3163 | 1621 | 100% | name | 100 |  |  | N[656] |  |  |  | Blood |  |
-| 1676 | b-vrabtua |  |  | 846 | 343 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1677 | du-urea | mmol | mmol | 1272 | 516 | 59% | name+unit+values | 0.39 | [18, 32, 45, 59, 75, 95, 117, 147, 197] | AF[300,600] AM[300,600] | N[8];A[1010];L[47] |  | dU-Urea |  | 24-hour urine |  |
-| 1678 | du-urea |  |  | 876 | 312 | 41% | name | 96.46 |  | AF[7.35,7.45] | N[21];A[9] |  | dU-Urea |  | 24-hour urine |  |
-| 1679 | e-fragm | % | % | 1827 | 631 | 97% | name+unit+values | 0.05 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.1, 1.5, 2.4] |  | N[719] |  |  |  | Erythrocyte |  |
-| 1680 | fp-trigl | mmol/l | mmol/l | 8568 | 1590 | 99% | name+unit+values | 0 | [0.76, 0.92, 1.06, 1.21, 1.36, 1.53, 1.75, 2.06, 2.55] | AF[0,2] AM[0,2] | N[6594];A[1974] |  |  |  | Fasting plasma |  |
-| 1681 | fp-urea | mmol/l | mmol/l | 140204 | 17885 | 98% | name+unit+values | 0.12 | [5, 6.9, 8.9, 11.3, 13.8, 16.3, 19, 22.3, 27.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,6.4] MM[3.2,8.1] | N[4005];A[95961];L[90];H[10596] |  | fP-Urea |  | Fasting plasma |  |
-| 1682 | fp-urea |  |  | 3149 | 1149 | 2% | name | 100 |  | AF[3.1,7.9] AM[3.5,8.1] | N[6];A[1348] | BELOW <1% | fP-Urea |  | Fasting plasma |  |
-| 1683 | fs-urea | mmol/l | mmol/l | 819 | 615 | 99% | name+unit+values | 0 | [3.8, 4.4, 4.8, 5.3, 5.7, 6.2, 6.9, 8.3, 12.7] | AF[3.1,7.9] AM[3.5,8.1] | N[246];A[30];L[18];H[163] |  | fS-Urea |  | Fasting serum |  |
-| 1684 | gra | % | % | 687 | 115 | 50% | name+unit+values | 0 | [45.9, 50.4, 54.3, 58.1, 61.7, 64.7, 67.8, 72.9, 77] |  | A[160] |  |  |  |  |  |
-| 1685 | gra | e9/l | e9/l | 685 | 113 | 50% | name+unit+values | 0 | [2.3, 2.9, 3.3, 3.7, 4.1, 4.5, 4.9, 5.5, 6.4] |  |  |  |  |  |  |  |
-| 1686 | l-gran | % | % | 2190 | 1503 | 100% | name+unit+values | 0 | [49, 54, 57, 60, 62.8, 65, 68, 71, 76] | AF[40,75] AM[40,75] | N[24];A[31];L[32];H[89] |  |  |  | Leukocyte |  |
-| 1687 | p-citratm |  |  | 1710 | 1119 | 100% | name | 100 |  |  | N[285] |  |  |  | Plasma |  |
-| 1688 | p-gfreepi | ml/min/173m2 | ml/min/173m2 | 7585 | 1211 | 25% | name+unit+values | 0.03 | [22.7, 36.9, 43.6, 49, 53.4, 56.8, 60.6, 66.5, 74] | AF[69,] AM[59,] | A[7387] |  |  |  | Plasma |  |
-| 1689 | p-gfreepi |  |  | 22586 | 3417 | 75% | name | 100 |  | AF[69,] AM[69,] | N[13] | ABOVE 98% |  |  | Plasma |  |
-| 1690 | p-gfrtest |  |  | 1166 | 584 | 100% | name+values | 0.09 | [70.8, 78.4, 82.9, 87.4, 93, 96.4, 99.9, 103.6, 110.5] |  | N[1166] |  |  |  | Plasma |  |
-| 1691 | p-krea-pt | umol/l | umol/l | 530 | 309 | 100% | name+unit+values | 0 | [58, 67, 72, 77, 82, 89, 94, 102, 115] |  | A[121] |  |  |  | Plasma |  |
-| 1692 | p-krea. | umol/l | umol/l | 1719 | 861 | 100% | name+unit+values | 0 | [55, 62, 68, 72, 78, 85, 94, 107, 142] |  | A[525] |  |  |  | Plasma |  |
-| 1693 | p-urea | mmol/l | mmol/l | 184105 | 25109 | 100% | name+unit+values | 0 | [4.2, 5.6, 7, 8.7, 10.9, 13.4, 16.4, 20, 25.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,5.9] MM[3,5.9] | N[23248];A[71032];L[2311];H[53503];HH[22] |  | P -Urea |  | Plasma |  |
-| 1694 | p-urea |  |  | 821 | 611 | 0% | name | 100 |  | AF[2.6,6.4] AM[3.5,8.1] MF[3,5.9] MM[3,5.9] | N[240];A[84];L[199] | BELOW 39% | P -Urea |  | Plasma |  |
-| 1695 | p-urea-de | mmol/l | mmol/l | 1912 | 94 | 98% | name+unit+values | 0 | [13.3, 15.3, 16.7, 18, 19.1, 20.3, 21.6, 23.3, 25.9] |  |  |  |  |  | Plasma |  |
-| 1696 | p-urea-dj | mmol/l | mmol/l | 7790 | 711 | 97% | name+unit+values | 0.01 | [2.8, 3.4, 3.8, 4.3, 4.8, 5.3, 5.8, 6.6, 8.2] |  | N[1932] |  |  |  | Plasma |  |
-| 1697 | p-urea-ed | mmol/l | mmol/l | 745 | 83 | 90% | name+unit+values | 0 | [12.7, 14.8, 16.1, 17.5, 18.7, 20.2, 21.7, 23.2, 25.1] |  | A[168] |  |  |  | Plasma |  |
-| 1698 | p-urea-jd | mmol/l | mmol/l | 711 | 82 | 89% | name+unit+values | 0 | [3, 3.5, 4, 4.4, 4.7, 5.2, 5.9, 6.6, 8] |  | A[37] |  |  |  | Plasma |  |
-| 1699 | p-vrab-0 |  |  | 892 | 453 | 100% | name | 100 |  |  | N[848];A[8] | POS 5%, NEG 91% |  |  | Plasma |  |
-| 1700 | p-vrabo |  |  | 646 | 466 | 100% | name | 100 |  |  |  | NEG 92% |  |  | Plasma |  |
-| 1701 | p-vrabosp |  |  | 14196 | 6479 | 100% | name | 100 |  |  | N[553] | POS 7%, NEG 93% |  |  | Plasma |  |
-| 1702 | pd-urea | mmol/l | mmol/l | 969 | 166 | 93% | name+unit+values | 0.52 | [8.6, 12.3, 14.1, 15.8, 17.3, 19, 20.8, 22.5, 25.4] |  | N[96] |  | Pd-Urea |  | Peritoneal dialysis fluid |  |
-| 1703 | ps-stra-ag |  |  | 621 | 413 | 100% | name | 100 |  |  | A[36] | POS 11%, NEG 88% |  |  | Pharyngeal secretion | Antigen |
-| 1704 | ps-stragho |  |  | 583 | 477 | 100% | name | 100 |  |  | A[120] | NEG 79% |  |  | Pharyngeal secretion |  |
-| 1705 | ps-straohy |  |  | 1140 | 866 | 100% | name | 100 |  |  | A[125] | POS 14%, NEG 85% |  |  | Pharyngeal secretion |  |
-| 1706 | ps-straolb |  |  | 774 | 588 | 100% | name | 100 |  |  | A[91] | NEG 87% |  |  | Pharyngeal secretion |  |
-| 1707 | ps-strcult |  |  | 3207 | 2416 | 100% | name | 100 |  |  |  | POS 26%, NEG 68% |  |  | Pharyngeal secretion |  |
-| 1708 | pt-gfr-arv | ml/min | ml/min | 1247 | 681 | 97% | name+unit+values | 0 | [46.2, 57, 65, 71.3, 76.7, 81.3, 87.4, 94.3, 104.7] |  | L[51] |  |  |  | Patient |  |
-| 1709 | pt-gfr-las |  |  | 765 | 230 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1710 | pt-gfre-3 | ml/min/173m2 | ml/min/173m2 | 1588 | 433 | 71% | name+unit+values | 0 | [11, 13, 18, 23, 29, 37, 49, 62, 77] |  | A[181] |  |  |  | Patient |  |
-| 1711 | pt-gfre-3 |  |  | 661 | 436 | 29% | name+values | 37.52 | [33, 46, 55, 60, 66, 72, 79, 87, 96] | AF[60,] AM[60,] | N[156];A[50];L[156] |  |  |  | Patient |  |
-| 1712 | pt-gfreep | ml/min/173m2 | ml/min/173m2 | 12678 | 2687 | 94% | name+unit+values | 0 | [43, 54, 62, 68, 74, 80, 85, 90, 96] | AF[60,] AM[60,] | N[1506];A[4292] |  |  |  | Patient |  |
-| 1713 | pt-gfreep |  |  | 798 | 589 | 6% | name+values | 3.38 | [48, 58, 66, 72, 78, 82, 87, 92, 100] | AF[69,] AM[59,] | N[18];H[214] |  |  |  | Patient |  |
-| 1714 | pt-gfreepi | ml/min | ml/min | 5569 | 1047 | 0% | name+unit+values | 0.02 | [34, 45, 54, 61, 68, 74, 81, 86, 93] | AF[60,] AM[60,] | N[4547];A[909] |  |  |  | Patient |  |
-| 1715 | pt-gfreepi | ml/min/173m2 | ml/min/173m2 | 2790519 | 286078 | 95% | name+unit+values | 0 | [39, 53, 63, 71, 79, 85, 90, 96, 105] | AF[69,] AM[60,] | N[191547];A[617282];L[160281];H[44330] |  |  |  | Patient |  |
-| 1716 | pt-gfreepi | form | ml/min/173m2 | 17022 | 3023 | 1% | name+unit+values | 0 | [41.4, 52.9, 61.2, 68, 74.2, 80.3, 85.6, 90.5, 97.1] | AF[60,] AM[60,] | N[782];A[409] |  |  |  | Patient |  |
-| 1717 | pt-gfreepi |  |  | 131365 | 40533 | 4% | name | 100 |  | AF[77,] AM[69,] | N[20019];A[138];L[25884] | ABOVE 87%, BELOW <1% |  |  | Patient |  |
-| 1718 | pt-gfreepio1 | ml/min/173m2 | ml/min/173m2 | 680 | 237 | 47% | name+unit+values | 0 | [63, 68, 75, 79, 82, 85, 87, 92, 99] |  | N[27];L[22] |  |  |  | Patient |  |
-| 1719 | pt-gfreepio1 |  |  | 768 | 218 | 53% | name+values | 43.49 | [21, 27, 36, 42, 48, 52, 54, 58, 64] |  | A[437] | ABOVE 43% |  |  | Patient |  |
-| 1720 | pt-gfrekce | ml/min/173m2 | ml/min/173m2 | 9922 | 3634 | 98% | name+unit+values | 0 | [19, 25, 31, 37, 43, 50, 58, 68, 84] | AF[77,] AM[77,] | N[1228];A[570];L[7972] |  |  |  | Patient |  |
-| 1721 | pt-gfrekre |  |  | 5274 | 4884 | 100% | name+values | 2.03 | [46, 56, 63, 69, 75, 80, 84, 89, 95] | AF[59,] | A[1384] |  |  |  | Patient |  |
-| 1722 | pt-gfrekys | ml/min/173m2 | ml/min/173m2 | 6944 | 2636 | 85% | name+unit+values | 0 | [12, 16, 21, 26, 32, 39, 48, 60, 79] | AF[60,] AM[60,] | N[20];A[1453];L[3488] |  |  |  | Patient |  |
-| 1723 | pt-gfrekys |  |  | 1250 | 798 | 15% | name+values | 26.32 | [22, 30, 38, 46, 52, 60, 68, 77, 94] | AF[60,] AM[60,] | N[247];A[77];L[549] |  |  |  | Patient |  |
-| 1724 | s-borabgjt |  |  | 752 | 635 | 100% | name | 100 |  |  | N[7];A[10] | POS 32%, NEG 57% |  |  | Serum |  |
-| 1725 | s-borabgv |  |  | 754 | 643 | 70% | name+values | 74.54 | [9, 15, 24, 35, 47, 60, 95, 133, 190] | AF[,10] AM[,10] | N[9];A[255] | ABOVE 13%, BELOW 59% |  |  | Serum |  |
-| 1726 | s-borabjt |  |  | 2551 | 2269 | 100% | name | 100 |  |  | N[295];A[10] | POS 7%, NEG 12% |  |  | Serum |  |
-| 1727 | s-borabmjt |  |  | 768 | 647 | 100% | name | 100 |  |  | N[7];A[8] | POS 20%, NEG 74% |  |  | Serum |  |
-| 1728 | s-borabmv | au/ml | au/ml | 622 | 514 | 58% | name+unit+values | 0 | [3, 5, 7, 9, 12, 15, 18, 29, 50] |  | A[116];H[52] |  |  |  | Serum |  |
-| 1729 | s-vrabtu |  |  | 571 | 318 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1730 | se-urea | mmol/l | mmol/l | 511 | 113 | 93% | name+unit+values | 0 | [3.2, 7.5, 9.9, 11.7, 13.2, 14.9, 16.7, 19.3, 22.3] |  | N[17] |  | Se-Urea |  | Secretion |  |
-| 1731 | sprv-laus |  |  | 5452 | 3421 | 100% | name | 100 |  |  | N[650] |  |  |  |  |  |
-| 1732 | sprv-lelau |  |  | 7672 | 1743 | 100% | name | 100 |  |  | N[2496] |  |  |  |  |  |
-| 1733 | sprv-neula |  |  | 794 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1734 | strep-a |  |  | 1498 | 1068 | 100% | name | 100 |  |  |  | POS 13%, NEG 84% |  |  |  |  |
-| 1735 | sy-gran | % | % | 1467 | 1036 | 66% | name+unit+values | 0.89 | [6, 16, 35, 58, 71, 80, 86, 90, 94] |  | N[8];A[532];H[30] |  |  |  | Synovial fluid |  |
-| 1736 | sy-gran |  |  | 760 | 661 | 34% | name+values | 67.5 | [7, 21, 40, 60, 71, 80, 85, 89, 93] | AF[,25] AM[,25] | N[14];A[82] |  |  |  | Synovial fluid |  |
-| 1737 | ts-breast |  |  | 1475 | 1384 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 1738 | u-gran | u/field | u/field | 518 | 431 | 67% | name+unit+values | 5.21 | [0, 0, 0, 1, 1, 1, 1, 2, 6] |  |  |  |  |  | Urine |  |
-| 1739 | u-kreat | mmol/l | mmol/l | 2905 | 1917 | 99% | name+unit+values | 0 | [3.6, 4.5, 5.4, 6.2, 7.1, 8.1, 9.4, 11.3, 14] |  | N[2905] |  |  |  | Urine |  |
-| 1740 | u-urea | mmol/l | mmol/l | 768 | 476 | 91% | name+unit+values | 0.65 | [64, 79, 98, 117, 141, 175, 219, 280, 356] |  | N[35] |  | U -Urea |  | Urine |  |
-| 1741 | u-uricult |  |  | 650 | 237 | 100% | name | 100 |  |  | N[650] |  |  |  | Urine |  |
+| 1711 | -ej-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  | Antibodies |
+| 1712 | -oj-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  |  |  |  |  | Antibodies |
+| 1713 | b-eosabs | e9/l | e9/l | 1670 | 403 | 95% | name+unit+values | 0 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] | AF[0,0.5] | A[71] |  |  |  | Blood |  |
+| 1714 | b-ly/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [1.01, 1.24, 1.47, 1.65, 1.83, 2.01, 2.2, 2.5, 2.99] |  |  |  |  |  | Blood |  |
+| 1715 | b-mo/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.37, 0.43, 0.49, 0.53, 0.58, 0.64, 0.69, 0.77, 0.91] |  |  |  |  |  | Blood |  |
+| 1716 | b-trap | auc | auc | 392 | 103 | 100% | name+unit+values | 0 | [29, 40, 50, 59, 68, 79, 95, 107, 126] |  | N[141];A[8];L[196];H[27] |  |  |  | Blood |  |
+| 1717 | b-vr+vrab |  |  | 11938 | 11015 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1718 | ej-ab |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies |
+| 1719 | oj-ab |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies |
+| 1720 | p-urarasb | umol/l | umol/l | 373 | 125 | 44% | name+unit+values | 0 | [31, 40, 54, 68, 91, 113, 148, 205, 293] |  | N[47];A[130];L[133] |  |  |  | Plasma |  |
+| 1721 | p-urarasb |  |  | 474 | 125 | 56% | name | 100 |  |  | A[261];L[187] | BELOW 98% |  |  | Plasma |  |
+| 1722 | s-clteabg | iu/ml | iu/ml | 128 | 122 | 74% | name+unit+values | 0 | [0.2, 0.4, 0.7, 1.1, 1.4, 2, 2.4, 3.9, 5.3] |  | A[6] |  |  |  | Serum |  |
+| 1723 | s-ejab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1724 | s-enteabg |  |  | 132 | 120 | 86% | name | 100 |  |  | N[34] | NEG 53%, BELOW 36% |  |  | Serum |  |
+| 1725 | s-filaab. | od | od | 150 | 138 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0.36] |  | N[44] |  |  |  | Serum |  |
+| 1726 | s-glpepabg | au | au | 181 | 176 | 42% | name+unit+values | 0 | [2, 2, 5, 8, 10, 12, 16, 20, 38] |  |  |  |  |  | Serum |  |
+| 1727 | s-glpepabg |  |  | 243 | 227 | 56% | name | 96.3 |  |  | A[9] | BELOW 96% |  |  | Serum |  |
+| 1728 | s-ihoab |  |  | 2634 | 2087 | 100% | name | 100 |  |  | N[461] |  |  |  | Serum |  |
+| 1729 | s-matoab |  |  | 308 | 273 | 100% | name | 100 |  |  | N[53] |  |  |  | Serum |  |
+| 1730 | s-mito-ab |  |  | 385 | 355 | 98% | name | 100 |  | AF[,40] AM[,40] | A[12] | NEG 69%, BELOW 28% |  |  | Serum | Antibodies |
+| 1731 | s-monabo |  |  | 173 | 161 | 100% | name | 100 |  |  | A[17] | NEG 87% |  |  | Serum |  |
+| 1732 | s-mpnabcf |  |  | 110 | 95 | 89% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 1733 | s-mypabm-o |  |  | 1355 | 1272 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1734 | s-ojab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1735 | s-pl7ab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 3%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1736 | s-pm75abo |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 2%, NEG 97% |  |  | Serum |  |
+| 1737 | s-raab |  |  | 142 | 119 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 1738 | s-srpab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1739 | s-tocaab. | od | od | 150 | 138 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[45] |  |  |  | Serum |  |
+| 1740 | s-tpo-ab |  |  | 213 | 201 | 71% | name | 82.63 |  | AF[,25] AM[,25] | A[41] | ABOVE 5%, BELOW 72% |  |  | Serum | Antibodies |
+| 1741 | s-trspab. | od | od | 150 | 138 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[46] |  |  |  | Serum |  |
+| 1742 | s-tsh-abr | mu/l | mu/l | 2402 | 947 | 88% | name+unit+values | 0 | [0.52, 0.75, 0.97, 1.22, 1.5, 1.83, 2.29, 3.13, 4.95] |  | N[115] |  |  |  | Serum |  |
+| 1743 | s-tsh-abr |  |  | 316 | 224 | 12% | name | 91.46 |  |  | N[39] |  |  |  | Serum |  |
+| 1744 | s-tyrab |  |  | 253 | 235 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 1745 | s-viseabg |  |  | 817 | 646 | 95% | name+values | 73.19 | [13, 18, 25, 35, 43, 57, 83, 124, 175] | AF[,10] AM[,10] | N[80];A[147];H[92] | ABOVE 4%, BELOW 24% |  |  | Serum |  |
+| 1746 | s-viseabm | au/ml | au/ml | 128 | 107 | 14% | name+unit+values | 0 | [7, 7, 8, 11, 12, 14, 15, 17, 23] |  | A[15] |  |  |  | Serum |  |
+| 1747 | s-viseabm |  |  | 765 | 601 | 86% | name+values | 63.66 | [8, 13, 17, 22, 25, 30, 34, 45, 73] | AF[,18] AM[,18] | N[88];A[154];H[76] | ABOVE 5%, BELOW 10% |  |  | Serum |  |
+| 1748 | s-vlseabg | au/ml | au/ml | 1332 | 980 | 23% | name+unit+values | 0 | [8, 12, 17, 25, 36, 55, 80, 117, 173] | AF[,10] AM[,10] MF[,10] MM[,10] | N[66];A[549];H[559] |  |  |  | Serum |  |
+| 1749 | s-vlseabg |  |  | 4486 | 3833 | 77% | name+values | 95.32 | [8, 12, 16, 22, 34, 47, 64, 79, 156] | AF[,10] AM[,10] MF[,10] MM[,10] | N[2410];A[141];H[260] | ABOVE 5%, BELOW 36% |  |  | Serum |  |
+| 1750 | s-vlseabm | au/ml | au/ml | 2311 | 1766 | 40% | name+unit+values | 0 | [7, 9, 12, 15, 18, 22, 29, 41, 66] | AF[,18] AM[,18] MF[,18] MM[,18] | N[410];A[634];H[502] |  |  |  | Serum |  |
+| 1751 | s-vlseabm |  |  | 3502 | 3068 | 60% | name+values | 89.41 | [7, 9, 12, 16, 19, 24, 32, 38, 76] | AF[,18] AM[,18] MF[,18] MM[,18] | N[2116];A[103];H[259] | ABOVE 5%, BELOW 15% |  |  | Serum |  |
+| 1752 | trpaab. |  |  | 527 | 524 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
 

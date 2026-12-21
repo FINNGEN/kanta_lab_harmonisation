@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -137,38 +140,254 @@ Here is group 10.
 
 ## Candidate OMOP concepts for this group
 
-(no candidates: the search returned nothing for the guesses of this group)
+| omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
+|---|---|---|---|---|---|---|
+| 3041230 | Basic metabolic panel - Blood | LOINC | TRUE |  | 1.000 | 938,260 |
+| 3042086 | Cefuroxime [Susceptibility] | LOINC | TRUE |  | 1.000 | 81,560 |
+| 3026402 | Cephalexin [Susceptibility] | LOINC | TRUE |  | 1.000 | 0 |
+| 3024141 | Cephalothin [Susceptibility] | LOINC | TRUE |  | 1.000 | 51,760 |
+| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
+| 3013139 | Helicobacter pylori Ag [Presence] in Stool | LOINC | TRUE |  | 1.000 | 78,460 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 39,235,080 |
+| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 73,560,830 |
+| 3041426 | Ketones [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,450 |
+| 3035132 | Ketones [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 233,350 |
+| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,820,360 |
+| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
+| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 121,712,060 |
+| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
+| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.970 | 754,820 |
+| 36660697 | Celiac disease serology panel - Serum | LOINC | TRUE |  | 0.966 | 0 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
+| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.949 | 754,820 |
+| 1091414 | Leukocyte esterase [Presence] in Urine | LOINC | TRUE |  | 0.947 | 0 |
+| 3036120 | Cefuroxime Oral [Susceptibility] | LOINC | TRUE |  | 0.946 | 21,990 |
+| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
+| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.943 | 1,410 |
+| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
+| 3016100 | Helicobacter pylori Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.938 | 263,890 |
+| 3046325 | Ketones [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.935 | 8,670 |
+| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.935 | 3,715,660 |
+| 3012190 | Cefuroxime Parenteral [Susceptibility] | LOINC | TRUE |  | 0.931 | 103,480 |
+| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.931 | 167,470 |
+| 3027141 | Cefotaxime [Susceptibility] | LOINC | TRUE |  | 0.928 | 269,690 |
+| 46236251 | Leukocyte esterase [Presence] in Body fluid by Automated test strip | LOINC | TRUE |  | 0.925 | 999,210 |
+| 21492861 | Helicobacter pylori Ag [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.921 | 1,420 |
+| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
+| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.915 | 16,700 |
+| 3011269 | Cephradine [Susceptibility] | LOINC | TRUE |  | 0.912 | 0 |
+| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
+| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
+| 3032459 | Ketones [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.910 | 3,753,420 |
+| 3004707 | Ketones [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.909 | 661,160 |
+| 3033834 | Cefmenoxime [Susceptibility] | LOINC | TRUE |  | 0.908 | 0 |
+| 647732 | Ketones [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.906 | 0 |
+| 3024814 | Ceftizoxime [Susceptibility] | LOINC | TRUE |  | 0.905 | 8,230 |
+| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
+| 3050201 | Ketones [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.902 | 0 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
+| 40758760 | Cephalothin+Sulbactam [Susceptibility] | LOINC | TRUE |  | 0.900 | 0 |
+| 3007268 | Ketones [Moles/volume] in Serum or Plasma by Test strip | LOINC | TRUE | mmol/L | 0.900 | 17,930 |
+| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.899 | 11,072,790 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.894 | 83,500 |
+| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.893 | 1,444,360 |
+| 3007374 | Cefoperazone [Susceptibility] | LOINC | TRUE |  | 0.893 | 10,670 |
+| 3006713 | Cefprozil [Susceptibility] | LOINC | TRUE |  | 0.893 | 6,060 |
+| 1988957 | Cefteram [Susceptibility] | LOINC | TRUE |  | 0.892 | 0 |
+| 3016143 | Cefixime [Susceptibility] | LOINC | TRUE |  | 0.892 | 52,640 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 3010349 | Cephaloridine [Susceptibility] | LOINC | TRUE |  | 0.888 | 0 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3005897 | Protein [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.886 | 129,934,090 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
+| 37158668 | Presence of Helicobacter pylori in stool | SNOMED | TRUE |  | 0.884 | 0 |
+| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
+| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 0.883 | 38,093,470 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
+| 3004191 | Cefonicid [Susceptibility] | LOINC | TRUE |  | 0.882 | 0 |
+| 3024729 | Cephapirin [Susceptibility] | LOINC | TRUE |  | 0.882 | 0 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 648272 | Helicobacter pylori Ag [Measurement] in Stool | LOINC | FALSE |  | 0.879 | 0 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 3007072 | Cephalothin [Susceptibility] by Serum bactericidal titer | LOINC | TRUE | 1 | 0.873 | 0 |
+| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
+| 40762251 | Ketones [Moles/volume] in Urine by Automated test strip | LOINC | TRUE | mmol/L | 0.870 | 3,800 |
+| 40762353 | Leukocyte esterase [Presence] in Cerebral spinal fluid by Test strip | LOINC | TRUE |  | 0.870 | 0 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3015792 | Cefadroxil [Susceptibility] | LOINC | TRUE |  | 0.868 | 0 |
+| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
+| 3015486 | Cefaclor [Susceptibility] | LOINC | TRUE |  | 0.867 | 0 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
+| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 3001791 | Acetoacetate [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.865 | 1,740 |
+| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 3035526 | Acetoacetate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.861 | 17,930 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 648594 | Leukocyte esterase [Measurement] in Urine | LOINC | FALSE |  | 0.861 | 0 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 647477 | Ketones [Measurement] in Urine | LOINC | FALSE |  | 0.858 | 0 |
+| 3965153 | 2-Ketobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.857 | 0 |
+| 3044814 | Acetoacetate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.856 | 0 |
+| 44787074 | Acetoacetate [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.855 | 0 |
+| 3022859 | Acetone [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 169,680 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
+| 3003428 | Acetone [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.854 | 0 |
+| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3003556 | Acetoacetate [Presence] in Urine | LOINC | TRUE |  | 0.852 | 0 |
+| 3020710 | Acetone [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.851 | 7,400 |
+| 46234794 | Acetone [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.849 | 0 |
+| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
+| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 535,060 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 40760886 | Gliadin peptide IgA and IgG panel - Serum | LOINC | TRUE |  | 0.846 | 2,060 |
+| 3030267 | Hemoglobin [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.843 | 604,640 |
+| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 3013171 | Leukocyte esterase [Units/volume] in Urine | LOINC | TRUE |  | 0.840 | 7,897,610 |
+| 1092084 | Beta hydroxybutyrate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.840 | 0 |
+| 3043006 | Beta hydroxybutyrate [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.840 | 5,420 |
+| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.839 | 45,060 |
+| 37172594 | Ketone molar concentration in blood | SNOMED | TRUE |  | 0.835 | 0 |
+| 36304847 | Helicobacter pylori [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.835 | 0 |
+| 1175949 | Helicobacter pylori DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.835 | 0 |
+| 3019518 | Acetone [Presence] in Urine | LOINC | TRUE |  | 0.833 | 39,870 |
+| 3029872 | Protein [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.828 | 1,383,240 |
+| 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.825 | 0 |
+| 1616736 | Protein/Creatinine Qualitative in Urine by Test strip | LOINC | TRUE |  | 0.824 | 0 |
+| 42870586 | Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum | LOINC | TRUE |  | 0.822 | 3,540 |
+| 3023858 | Phenylketones [Presence] in Urine | LOINC | TRUE |  | 0.822 | 0 |
+| 43055437 | Beta hydroxybutyrate + Acetoacetate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.822 | 0 |
+| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 40758856 | Tissue transglutaminase IgA and IgG panel - Serum | LOINC | TRUE |  | 0.818 | 0 |
+| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.818 | 0 |
+| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.817 | 0 |
+| 3032166 | Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.816 | 0 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
+| 1246418 | Detection of Helicobacter pylori antigen in stool | SNOMED | TRUE |  | 0.809 | 0 |
+| 4098200 | Urine dipstick for leukocyte esterase | SNOMED | TRUE |  | 0.808 | 16,970 |
+| 3010169 | Leukocyte esterase [Enzymatic activity/volume] in Leukocytes | LOINC | TRUE |  | 0.807 | 3,140 |
+| 3004588 | Protein electrophoresis panel - Serum or Plasma | LOINC | TRUE |  | 0.805 | 76,920 |
+| 3038177 | Helicobacter pylori Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 349,210 |
+| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.803 | 871,840 |
+| 3015620 | Creatine kinase panel - Serum or Plasma | LOINC | TRUE |  | 0.803 | 136,230 |
+| 3039047 | Heavy metals panel - Serum or Plasma | LOINC | TRUE |  | 0.803 | 0 |
+| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.802 | 3,768,370 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 0.801 | 125,016,930 |
+| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.801 | 10,660 |
+| 1091592 | Copper panel - Serum or Plasma | LOINC | TRUE |  | 0.800 | 0 |
+| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.798 | 655,680 |
+| 3027995 | Electrolytes 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.795 | 23,910 |
+| 3022035 | Basic metabolic 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.794 | 4,632,130 |
+| 3964676 | Basic metabolic and hematocrit panel - Blood | LOINC | TRUE |  | 0.790 | 0 |
+| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
+| 3013058 | Helicobacter pylori IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.787 | 135,490 |
+| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
+| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
+| 36660558 | Celiac disease IgA and HLA typing and serology panel - Blood or Tissue | LOINC | TRUE |  | 0.783 | 0 |
+| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.779 | 0 |
+| 4310351 | Celiac disease screen | SNOMED | TRUE |  | 0.778 | 83,730 |
+| 3017324 | Toxicology panel - Blood | LOINC | TRUE |  | 0.766 | 4,180 |
+| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.758 | 540,620 |
+| 3661627 | Serum metabolic panel | SNOMED | TRUE |  | 0.757 | 0 |
+| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.754 | 31,430 |
+| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
+| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.748 | 0 |
+| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.745 | 0 |
+| 2212090 | Basic metabolic panel (Calcium, total) This panel must include the following: Calcium, total (82310) Carbon dioxide (bicarbonate) (82374) Chloride (82435) Creatinine (82565) Glucose (82947) Potassium (84132) Sodium (84295) Urea nitrogen (BUN) (84520) | CPT4 | TRUE |  | 0.741 | 475,502,670 |
+| 3018148 | Heavy metals panel - Blood | LOINC | TRUE |  | 0.741 | 1,430 |
+| 37397947 | Coeliac disease screen | SNOMED | TRUE |  | 0.735 | 0 |
+| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.734 | 0 |
+| 3006343 | Basic metabolic 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.730 | 20,170 |
+| 40771561 | Enterocyte Ab panel - Serum | LOINC | TRUE |  | 0.726 | 0 |
+| 4014134 | Blood chemistry | SNOMED | TRUE |  | 0.725 | 24,762,280 |
+| 1260092 | Basic metabolic with hemoglobin and hematocrit panel - Blood | LOINC | TRUE |  | 0.724 | 0 |
+| 2212089 | Basic metabolic panel (Calcium, ionized) This panel must include the following: Calcium, ionized (82330) Carbon dioxide (bicarbonate) (82374) Chloride (82435) Creatinine (82565) Glucose (82947) Potassium (84132) Sodium (84295) Urea Nitrogen (BUN) (84520) | CPT4 | TRUE |  | 0.717 | 17,103,930 |
+| 3661905 | Comprehensive metabolic panel | SNOMED | TRUE |  | 0.714 | 204,470,460 |
+| 4078134 | Serum chemistry test | SNOMED | TRUE |  | 0.709 | 0 |
+| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.708 | 1,005,460 |
+| 3015749 | Type of Urine collection method | LOINC | TRUE |  | 0.704 | 153,390 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.702 | 0 |
+| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.700 | 0 |
+| 21492887 | Urine collection associated observations panel - 24 hour Urine | LOINC | TRUE |  | 0.689 | 0 |
+| 3017817 | Protein [Mass] in Urine collected for unspecified duration | LOINC | TRUE | g | 0.673 | 7,700 |
+| 3037052 | Creatinine [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.667 | 299,840 |
+| 3015872 | Creatinine [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.662 | 4,320 |
+| 3035511 | Protein [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.661 | 154,850 |
+| 4065542 | Measurement of urine volume over 6 hours | SNOMED | TRUE |  | 0.657 | 0 |
+| 3024240 | Urea [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.656 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 345 | 8119 |  |  | 769 | 732 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 346 | 8316 |  |  | 1235 | 858 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 347 | 8633 |  |  | 1745 | 1195 | 100% | name | 100 |  |  | A[66] | NEG 78% |  |  |  |  |  |
-| 348 | 8634 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 349 | 8635 |  |  | 1744 | 1195 | 100% | name | 100 |  |  | A[53] | POS 3%, NEG 94% |  |  |  |  |  |
-| 350 | 8636 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 351 | 8637 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 352 | 8638 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 353 | 8639 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 354 | 8640 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 355 | 8641 |  |  | 1744 | 1195 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |  |
-| 356 | 8653 |  |  | 948 | 610 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 357 | 8656 |  |  | 1790 | 1203 | 100% | name | 100 |  |  | A[59] | POS 4%, NEG 95% |  |  |  |  |  |
-| 358 | 8657 |  |  | 1762 | 1186 | 100% | name | 100 |  |  | A[9] | POS <1%, NEG 98% |  |  |  |  |  |
-| 359 | 8658 |  |  | 1762 | 1186 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |  |
-| 360 | 8659 |  |  | 1762 | 1186 | 100% | name | 100 |  |  | A[12] | POS <1%, NEG 98% |  |  |  |  |  |
-| 361 | 8679 |  |  | 535 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 362 | 8680 |  |  | 534 | 483 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 363 | 8681 |  |  | 534 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 364 | 8682 |  |  | 534 | 484 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 365 | 8818 |  |  | 1203 | 843 | 100% | name | 100 |  |  | A[203] | NEG <1% |  |  |  |  |  |
-| 366 | 8819 |  |  | 1711 | 1204 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 99% |  |  |  |  |  |
-| 367 | 8821 |  |  | 1217 | 846 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |  |
-| 368 | 8822 |  |  | 1217 | 846 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |  |
-| 369 | 8824 |  |  | 1711 | 1204 | 100% | name | 100 |  |  | A[151] | POS 9%, NEG 91% |  |  |  |  |  |
-| 370 | 8826 |  |  | 1791 | 1203 | 100% | name | 100 |  |  | A[93] | POS 5%, NEG 1% |  |  |  |  |  |
-| 371 | 8828 |  |  | 1198 | 831 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |  |
-| 372 | 8836 |  |  | 6806 | 4187 | 100% | name | 100 |  |  | A[1132] | POS <1%, NEG 2% |  |  |  |  |  |
+| 440 | -kefaleksiimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cephalexin [Susceptibility] |
+| 441 | -kefuroksiimi |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cefuroxime [Susceptibility] |
+| 442 | b-hemocue | g/l | g/l | 414 | 283 | 85% | name+unit+values | 0 | [100, 110, 116, 120, 127, 131, 136, 141, 150] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 443 | b-kem1-vt |  |  | 135 | 97 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Chemistry panel - Blood |
+| 444 | b-keto/pik |  | mmol/l | 442 | 313 | 72% | name+unit+values | 0.45 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] |  |  |  |  |  | Blood |  | Ketones [Moles/volume] in Blood |
+| 445 | b-keto/pik | mmol/l | mmol/l | 173 | 133 | 28% | name+unit+values | 0 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.6] |  |  |  |  |  | Blood |  | Ketones [Moles/volume] in Blood |
+| 446 | cu-kesto | min | min | 2609 | 1064 | 72% | name+unit+values | 0 | [417, 447, 473, 491, 510, 532, 548, 575, 619] |  | N[14] |  |  |  | Collected urine |  | Collection duration of Urine |
+| 447 | cu-kesto |  |  | 1037 | 716 | 28% | name+values | 24.3 | [399, 435, 460, 479, 498, 517, 540, 567, 614] |  |  |  |  |  | Collected urine |  | Collection duration of Urine |
+| 448 | f-heli-ag |  |  | 165 | 139 | 100% | name | 100 |  |  |  | NEG 91% |  |  | Feces | Antigen | Helicobacter pylori Ag [Presence] in Stool |
+| 449 | kef |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cephalothin [Susceptibility] |
+| 450 | kefaleks |  |  | 601 | 291 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cephalexin [Susceptibility] |
+| 451 | kefuksoks |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cefuroxime [Susceptibility] |
+| 452 | kefuroks |  |  | 108 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cefuroxime [Susceptibility] |
+| 453 | kemiachem8 |  |  | 899 | 725 | 100% | name | 100 |  |  |  |  |  |  |  |  | Basic metabolic panel - Blood |
+| 454 | p-k. | mmol/l | mmol/l | 1513 | 743 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.3,4.9] | A[87] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 455 | p-k: | mmol/l | mmol/l | 625 | 280 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.1, 4.3, 4.5, 4.6, 4.9] |  | A[85] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 456 | p-keto-o |  |  | 569 | 466 | 100% | name | 100 |  |  | N[164];A[21] | POS 37%, NEG 61% |  | Asetoniaineet (kval) | Plasma | Qualitative test (also semi-quantitative) | Ketones [Presence] in Serum or Plasma |
+| 457 | p-kp | mmol/l | mmol/l | 346 | 110 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.6] | AF[3.5,4.8] AM[3.5,4.8] | N[299];L[37];H[10] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 458 | pt-keli-la |  |  | 312 | 299 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Celiac disease panel - Serum |
+| 459 | pt-keli-su |  |  | 1886 | 1771 | 100% | name | 100 |  |  |  | BELOW 4% |  |  | Patient |  | Celiac disease panel - Serum |
+| 460 | pt-keli-xl |  |  | 692 | 685 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Celiac disease panel - Serum |
+| 461 | pt-kelia-m |  |  | 229 | 225 | 100% | name | 100 |  |  |  |  |  |  | Patient | Supine (lying down) | Celiac disease panel - Serum |
+| 462 | pt-kelilaa |  |  | 133 | 133 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Celiac disease panel - Serum |
+| 463 | pt-keliseu |  |  | 1388 | 1350 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Celiac disease panel - Serum |
+| 464 | s-keli-s |  |  | 506 | 502 | 100% | name | 100 |  |  |  |  |  |  | Serum | Stimulation, stimulated | Celiac disease panel - Serum |
+| 465 | s-keli-t |  |  | 433 | 360 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 466 | s-keli-tl |  |  | 134 | 134 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 467 | s-kelia-l |  |  | 546 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 468 | s-kelia-m |  |  | 1699 | 1667 | 100% | name | 100 |  |  |  |  |  |  | Serum | Supine (lying down) | Celiac disease panel - Serum |
+| 469 | s-kelia-se |  |  | 464 | 461 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 470 | s-keliab |  |  | 9351 | 6608 | 100% | name | 100 |  |  | N[418] |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 471 | s-keliat1 |  |  | 535 | 528 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 472 | s-kelila |  |  | 1465 | 1334 | 100% | name | 100 |  |  | N[89] |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 473 | s-keliseu |  |  | 30985 | 26396 | 100% | name | 100 |  |  | N[9044] |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 474 | s-keliseul |  |  | 10249 | 8340 | 100% | name | 100 |  |  | N[770] |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 475 | s-kelisu |  |  | 3374 | 2870 | 100% | name | 100 |  |  | N[729] |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 476 | s-kem |  |  | 1500 | 467 | 100% | name | 100 |  |  | N[347] |  |  |  | Serum |  | Chemistry panel - Serum or Plasma |
+| 477 | s-kem10.1 |  |  | 113 | 26 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Chemistry panel - Serum or Plasma |
+| 478 | s-keto,tk |  |  | 129 | 108 | 100% | name+values | 2.33 | [0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] |  |  |  |  |  | Serum |  | Ketones [Moles/volume] in Serum or Plasma |
+| 479 | u-kemvt,blo |  |  | 222 | 138 | 100% | name | 68.02 |  |  |  | POS 47%, NEG 24% |  |  | Urine |  | Hemoglobin [Presence] in Urine by Test strip |
+| 480 | u-kemvt,glu |  |  | 219 | 136 | 100% | name | 92.69 |  |  |  | POS 8%, NEG 51% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
+| 481 | u-kemvt,ket |  |  | 225 | 139 | 100% | name | 95.56 |  |  |  | POS 7%, NEG 51% |  |  | Urine |  | Ketones [Presence] in Urine by Test strip |
+| 482 | u-kemvt,leu |  |  | 220 | 138 | 100% | name | 74.55 |  |  |  | POS 39%, NEG 34% |  |  | Urine |  | Leukocyte esterase [Presence] in Urine by Test strip |
+| 483 | u-kemvt,nit |  |  | 223 | 138 | 100% | name | 100 |  |  |  | POS 17%, NEG 47% |  |  | Urine |  | Nitrite [Presence] in Urine by Test strip |
+| 484 | u-kemvt,pro |  |  | 225 | 139 | 100% | name | 83.11 |  |  |  | POS 24%, NEG 42% |  |  | Urine |  | Protein [Presence] in Urine by Test strip |
+| 485 | u-kemvt,sg |  |  | 225 | 139 | 100% | name+values | 16 | [1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  | Specific gravity of Urine by Test strip |
+| 486 | u-ket |  |  | 821 | 466 | 100% | name | 94.4 |  |  |  | POS 8%, NEG 90% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 487 | u-ket-o |  |  | 212 | 149 | 100% | name+values | 65.09 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[16] | POS 9%, NEG 56% |  |  | Urine | Qualitative test (also semi-quantitative) | Ketones [Moles/volume] in Urine |
+| 488 | u-keto |  |  | 3886 | 2166 | 100% | name | 98.58 |  |  | N[120] | POS 9%, NEG 63% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 489 | u-keto,tk |  |  | 165 | 151 | 100% | name+values | 41.21 | [0, 0, 0, 0, 0, 0, 0, 0, 0.1] | AF[,0] AM[,0] |  | NEG 31% |  |  | Urine |  | Ketones [Moles/volume] in Urine |
+| 490 | u-keto-0 |  |  | 2647 | 875 | 100% | name | 97.73 |  |  | N[1478];A[115] | POS 7%, NEG 44% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 491 | u-keto-de |  |  | 153 | 150 | 100% | name+values | 0 | [1174, 1244, 1318, 1347, 1383, 1420, 1478, 1521, 1673] |  |  |  |  |  | Urine |  | Ketones [Moles/volume] in Urine |
+| 492 | u-keto-hy |  |  | 2642 | 1400 | 100% | name | 100 |  |  | A[298] | NEG 89% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 493 | u-keto-o. |  |  | 25732 | 11462 | 100% | name | 99.96 |  |  | N[6956] | POS 2%, NEG 97% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 494 | u-keto-ov |  |  | 813 | 547 | 100% | name | 99.02 |  |  |  | POS 12%, NEG 88% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 495 | u-keto-pi |  |  | 421 | 273 | 100% | name | 86.94 |  |  |  | POS 15%, NEG 83% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 496 | u-keto-pika |  |  | 247 | 185 | 100% | name | 86.23 |  |  |  | POS 17%, NEG 80% |  |  | Urine |  | Ketones [Presence] in Urine |
+| 497 | u-ketostix |  |  | 1046 | 767 | 100% | name | 94.84 |  |  |  | POS 8%, NEG 72% |  |  | Urine |  | Ketones [Presence] in Urine by Test strip |
 

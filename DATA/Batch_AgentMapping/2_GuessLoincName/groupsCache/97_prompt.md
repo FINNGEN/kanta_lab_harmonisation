@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,38 @@ Here is group 97 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4376 | b-baktvi-aerobi |  |  | 15163 | 7043 | 100% | name | 100 |  |  | N[2945] | POS 7%, NEG 93% |  |  | Blood |  |
-| 4377 | b-baktvi-anaerobi |  |  | 15319 | 7086 | 100% | name | 100 |  |  | N[2964] | POS 7%, NEG 92% |  |  | Blood |  |
-| 4378 | b-retikulos.hb-ekvivalentti | pg | pg | 1858 | 642 | 95% | name+unit+values | 0 | [27, 30, 31, 32, 33, 34, 35, 36, 37] | AM[28,35] | A[619] |  |  |  | Blood |  |
-| 4379 | b-retikulosyytit,tuotantoindeksi | osuus | osuus | 617 | 393 | 78% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.8] |  |  |  |  |  | Blood |  |
-| 4380 | b-retikulosyyttientuotantoindeksi | osuus | osuus | 526 | 340 | 72% | name+unit+values | 0 | [0.4, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.4, 2.4] |  |  |  |  |  | Blood |  |
-| 4381 | c6-indeksi |  |  | 1795 | 1205 | 100% | name+values | 1.62 | [0.19, 0.33, 0.49, 0.82, 1.63, 3.4, 6.12, 7.96, 9.34] | AF[,1.09] AM[,1.09] | N[7];A[982] | ABOVE <1% |  |  |  |  |
-| 4382 | cefalexin |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
-| 4383 | ckd-epi-yhtälö | ml/min/173m2 | ml/min/173m2 | 12952 | 2200 | 100% | name+unit+values | 0 | [38, 50, 59, 66, 72, 79, 85, 91, 99] | AF[59,] AM[59,] | N[134];A[4541] |  |  |  |  |  |
-| 4384 | e-retikulosyyttienkeskimääräinenhemoglobiininmäärä | pg | pg | 756 | 507 | 98% | name+unit+values | 0 | [27, 30, 32, 33, 34, 34, 35, 36, 37] |  | A[243] |  |  |  | Erythrocyte |  |
-| 4385 | fibrosis-4-indeksi |  |  | 4511 | 3678 | 100% | name+values | 1.31 | [0.74, 0.93, 1.08, 1.23, 1.4, 1.57, 1.79, 2.07, 2.55] |  | N[225] |  |  |  |  |  |
-| 4386 | fibrosis-4indeksi |  |  | 1024 | 896 | 100% | name+values | 22.56 | [0.54, 0.72, 0.85, 0.99, 1.17, 1.35, 1.6, 1.87, 2.53] |  | N[481];A[66] |  |  |  |  |  |
-| 4387 | fras,oksidatiivinenstressi |  |  | 508 | 407 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4388 | fs-pp | pmol/l | pmol/l | 1224 | 500 | 77% | name+unit+values | 0.33 | [17.2, 24.5, 31.7, 40, 49.1, 64.8, 80.4, 112, 161] | AF[,100] AM[,100] | N[265];A[192];H[91] |  | fS-Haimaperäinen peptidi |  | Fasting serum |  |
-| 4389 | hemolyysi-indeksi |  |  | 1432 | 872 | 100% | name+values | 0.98 | [0, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06, 0.07, 0.1] |  | N[1432] |  |  |  |  |  |
-| 4390 | kefaleks |  |  | 601 | 291 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4391 | kefuksoks |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4392 | kemiachem8 |  |  | 899 | 725 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4393 | kiirelisä |  |  | 3981 | 3370 | 100% | name | 100 |  |  | N[28] |  |  |  |  |  |
-| 4394 | koira,hils |  |  | 596 | 565 | 78% | name+values | 78.86 | [0.39, 0.55, 0.82, 1.2, 2.2, 3, 4.5, 7.5, 16] | AF[,0.35] AM[,0.35] | A[120] | BELOW 79% |  |  |  |  |
-| 4395 | linkkiweblabiin |  |  | 35766 | 19363 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4396 | lipemia-indeksi |  |  | 1100 | 797 | 100% | name+values | 1 | [-0.04, -0.02, 0, 0.02, 0.04, 0.06, 0.08, 0.12, 0.17] |  | N[1100] |  |  |  |  |  |
-| 4397 | np-päivinf |  |  | 1290 | 1025 | 100% | name | 100 |  |  | A[207] |  |  |  |  |  |
-| 4398 | p-c3 | g/l | g/l | 15252 | 8809 | 95% | name+unit+values | 0.05 | [0.75, 0.87, 0.95, 1.03, 1.1, 1.18, 1.26, 1.36, 1.5] | AF[0.71,1.41] AM[0.71,1.41] MF[0.71,1.41] MM[0.71,1.41] | N[1418];A[2814];L[327];H[357] |  | P -Komplementti C3 |  | Plasma |  |
-| 4399 | p-c3 |  |  | 757 | 655 | 5% | name+values | 9.51 | [0.8, 0.89, 0.96, 1.02, 1.1, 1.15, 1.23, 1.33, 1.48] | AF[0.71,1.41] AM[0.71,1.41] | N[6];A[121];L[7];H[16] |  | P -Komplementti C3 |  | Plasma |  |
-| 4400 | p-c4 | g/l | g/l | 14858 | 8584 | 94% | name+unit+values | 0.23 | [0.1, 0.13, 0.16, 0.18, 0.2, 0.22, 0.24, 0.27, 0.31] | AF[0.12,0.34] AM[0.12,0.34] MF[0.12,0.34] MM[0.12,0.34] | N[1626];A[2235];L[375];H[105] |  | P -Komplementti C4 |  | Plasma |  |
-| 4401 | p-c4 |  |  | 983 | 726 | 6% | name+values | 33.57 | [0.1, 0.14, 0.17, 0.19, 0.2, 0.23, 0.25, 0.28, 0.32] | AF[0.12,0.34] AM[0.12,0.34] | N[9];A[291];L[76];H[12] | BELOW 26% | P -Komplementti C4 |  | Plasma |  |
-| 4402 | p-kopept | pmol/l | pmol/l | 951 | 747 | 82% | name+unit+values | 0 | [1.99, 2.6, 3.2, 3.87, 4.9, 7.04, 10.5, 16, 33.2] | AF[0.8,28.2] AM[0.8,28.2] | N[148];A[32];H[29] |  | P -Kopeptiini |  | Plasma |  |
-| 4403 | p-zn | umol/l | umol/l | 4140 | 2587 | 93% | name+unit+values | 0.19 | [8.6, 9.6, 10.3, 11, 11.7, 12.1, 13, 14, 15.8] | AF[9,22] AM[12,26] | N[1306];A[718];L[167];H[66] |  | P -Sinkki |  | Plasma |  |
-| 4404 | pt-fibrosis-4indeksi | 1 | 1 | 1084 | 941 | 90% | name+unit+values | 0 | [0.65, 0.8, 0.96, 1.1, 1.25, 1.41, 1.62, 1.94, 2.52] | AF[,2.67] AM[,2.67] | N[201];A[220];H[11] |  |  |  | Patient |  |
-| 4405 | pt-obd-his |  |  | 877 | 877 | 100% | name | 100 |  |  | N[316];A[7];AA[60] |  |  |  | Patient |  |
-| 4406 | retikulosyytit,indeksi | osuus | osuus | 680 | 343 | 65% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.7, 0.9, 1, 1.1, 1.3, 1.7] |  | N[40] |  |  |  |  |  |
-| 4407 | retikulosyytit,tuotantoindeksi | osuus | osuus | 1676 | 816 | 70% | name+unit+values | 0 | [0.4, 0.6, 0.7, 0.8, 1, 1.1, 1.3, 1.7, 2.4] |  | N[39] |  |  |  |  |  |
-| 4408 | retikulosyytit,tuotantoindeksi |  |  | 735 | 435 | 30% | name | 100 |  |  | N[10] |  |  |  |  |  |
-| 4409 | retikulosyyttienkeskimääräine | pg | pg | 1374 | 691 | 96% | name+unit+values | 0 | [28, 30, 32, 33, 34, 34, 35, 36, 38] | AM[32,39] | N[936];A[48];L[330] |  |  |  |  |  |
-| 4410 | retikulosyyttienkeskimääräinenhemoglobiininmäärä | pg | pg | 1706 | 1050 | 97% | name+unit+values | 0 | [26, 29, 31, 32, 33, 34, 35, 36, 37] | AF[32,39] AM[32,39] | N[495];A[332];L[253];H[30] |  |  |  |  |  |
-| 4411 | s-aripi | nmol/l | nmol/l | 778 | 381 | 69% | name+unit+values | 0.13 | [195, 272.1, 341, 403, 481, 562, 636, 771, 1010] | AF[340,1100] | N[70];A[158];L[26];H[47] |  | S -Aripipratsoli |  | Serum |  |
-| 4412 | s-c-pept | nmol/l | nmol/l | 1585 | 1171 | 84% | name+unit+values | 0 | [0.25, 0.44, 0.63, 0.79, 0.94, 1.13, 1.38, 1.73, 2.34] | AF[0.25,0.7] AM[0.25,0.7] | N[34];A[62] |  | S -C-peptidi |  | Serum |  |
-| 4413 | s-c3 | g/l | g/l | 11698 | 7171 | 97% | name+unit+values | 0 | [0.78, 0.91, 0.99, 1.06, 1.14, 1.22, 1.31, 1.41, 1.57] | AF[0.71,1.41] AM[0.71,1.41] MF[0.5,1.5] MM[0.5,1.5] | N[4199];A[1240];L[404];H[1252] |  | S -Komplementti C3 |  | Serum |  |
-| 4414 | s-c4 | g/l | g/l | 11512 | 7027 | 96% | name+unit+values | 0 | [0.11, 0.14, 0.17, 0.2, 0.22, 0.25, 0.27, 0.3, 0.35] | AF[0.12,0.34] AM[0.12,0.34] MF[0.12,0.42] MM[0.12,0.42] | N[4404];A[994];L[737];H[687] |  | S -Komplementti C4 |  | Serum |  |
-| 4415 | s-c4 |  |  | 527 | 369 | 4% | name+values | 58.44 | [0.11, 0.15, 0.18, 0.2, 0.22, 0.24, 0.26, 0.27, 0.31] | AF[0.12,0.34] AM[0.12,0.34] | N[16];A[117];L[67] | BELOW 25% | S -Komplementti C4 |  | Serum |  |
-| 4416 | s-igakeli |  |  | 45286 | 37030 | 100% | name | 100 |  | AF[0.07,] AM[0.07,] MF[0.07,] MM[0.07,] | N[11440];A[49] | ABOVE 21%, BELOW <1% |  |  | Serum |  |
-| 4417 | s-ipro |  |  | 686 | 530 | 93% | name | 100 |  |  | N[156] | NEG 21%, BELOW 77% | S -Isopropanoli |  | Serum |  |
-| 4418 | s-kemkäs |  |  | 696 | 171 | 100% | name | 100 |  |  | N[87] |  |  |  | Serum |  |
-| 4419 | s-m-komponentti-2 |  |  | 776 | 403 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 4420 | s-risper |  |  | 841 | 362 | 65% | name+values | 84.9 | [3.9, 5.4, 7.6, 10.2, 11.7, 16.3, 20.5, 30.7, 56.1] |  | N[83] | BELOW 50% | S -Risperidoni |  | Serum |  |
-| 4421 | s-vorikon | mg/l | mg/l | 508 | 109 | 88% | name+unit+values | 0.59 | [0.6, 0.9, 1.3, 1.7, 2.1, 2.6, 3.3, 4.2, 5.5] |  | N[93];A[145];L[70];H[13] |  | S -Vorikonatsoli |  | Serum |  |
-| 4422 | s-zn | umol/l | umol/l | 586 | 461 | 84% | name+unit+values | 0 | [10, 10.6, 11, 11.9, 12, 13, 13, 14, 15] | AF[9,18] AM[9,18] | N[29];A[43] |  |  | Sinkki | Serum |  |
-| 4423 | sprkiirlis |  |  | 1318 | 714 | 100% | name | 100 |  |  | N[658] |  |  |  |  |  |
-| 4424 | u-kivi |  |  | 1999 | 1739 | 97% | name | 100 |  |  | N[280];A[6] |  | U -Kivianalyysi |  | Urine |  |
-| 4425 | u-ni | umol/l | umol/l | 785 | 359 | 60% | name+unit+values | 0.89 | [0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.06] | AF[,0.05] AM[,0.05] | N[132];H[51] |  | U -Nikkeli |  | Urine |  |
-| 4426 | u-trisy-o |  |  | 4459 | 2259 | 100% | name | 100 |  |  | N[1044];A[57] | POS 6%, NEG 89% |  | Trisykliset antidepressantit (kval) | Urine | Qualitative test (also semi-quantitative) |
+| 4399 | -coinrsv |  |  | 2659 | 2138 | 100% | name | 100 |  |  | N[65] |  |  |  |  |  |
+| 4400 | -inabrsv |  |  | 19140 | 13563 | 100% | name | 100 |  |  | N[1267];A[388] |  |  |  |  |  |
+| 4401 | -infabnh |  |  | 961 | 769 | 100% | name | 100 |  |  | N[62];A[49] |  |  |  |  |  |
+| 4402 | -infah03 |  |  | 279 | 203 | 100% | name | 100 |  |  | N[6] |  |  |  |  |  |
+| 4403 | -infah09 |  |  | 594 | 450 | 100% | name | 100 |  |  | N[8] | NEG 97% |  |  |  |  |
+| 4404 | -infah1 |  |  | 586 | 443 | 100% | name | 100 |  |  | N[10] |  |  |  |  |  |
+| 4405 | -infah3 |  |  | 315 | 248 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
+| 4406 | -infavt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[347] | POS 10%, NEG 89% |  |  |  |  |
+| 4407 | -infbvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
+| 4408 | -infl.a |  |  | 220 | 211 | 100% | name | 100 |  |  |  | POS 20%, NEG 80% |  |  |  |  |
+| 4409 | -infl.b |  |  | 220 | 211 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4410 | -infrsv |  |  | 162 | 154 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4411 | -ivf-bl |  |  | 195 | 177 | 100% | name | 100 |  |  | N[40] |  |  |  |  |  |
+| 4412 | -ivf-et |  |  | 308 | 263 | 100% | name | 100 |  |  | N[136] |  |  |  |  | Special technique |
+| 4413 | -pinf1ag |  |  | 235 | 185 | 100% | name | 100 |  |  | N[53] | NEG 94% |  |  |  |  |
+| 4414 | -pinf2ag |  |  | 235 | 185 | 100% | name | 100 |  |  | N[53] | NEG 93% |  |  |  |  |
+| 4415 | -pinf3ag |  |  | 235 | 185 | 100% | name | 100 |  |  | N[53] | NEG 94% |  |  |  |  |
+| 4416 | bi-inflamm |  |  | 384 | 226 | 100% | name | 100 |  |  | N[233] |  |  |  | Bile |  |
+| 4417 | cv19infrs |  |  | 7934 | 4299 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
+| 4418 | ns-infab/r |  |  | 181 | 174 | 100% | name | 100 |  |  |  |  |  |  | Nasal secretion |  |
+| 4419 | ns-infab/rsv/maripoc |  |  | 106 | 106 | 100% | name | 100 |  |  |  |  |  |  | Nasal secretion |  |
+| 4420 | pt-ivfal |  |  | 165 | 107 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4421 | s-ifx | mg/l | mg/l | 1299 | 395 | 93% | name+unit+values | 0 | [2.1, 3.7, 4.8, 5.7, 6.7, 7.9, 9.5, 12, 16] |  | N[45] |  |  |  | Serum |  |
+| 4422 | s-ifx-ab |  |  | 1032 | 358 | 96% | name | 100 |  |  | N[38];A[6] | ABOVE <1%, BELOW 27% |  |  | Serum | Antibodies |
+| 4423 | s-infacf | titre | titre | 321 | 281 | 30% | name+unit+values | 0 | [8, 8, 8, 8, 8, 8, 16, 16, 32] |  | N[7] |  |  |  | Serum |  |
+| 4424 | s-infacf |  |  | 743 | 648 | 70% | name | 96.1 |  |  | N[32] | BELOW 91% |  |  | Serum |  |
+| 4425 | s-infbcf | titre | titre | 595 | 518 | 57% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 16, 32] |  | N[12] |  |  |  | Serum |  |
+| 4426 | s-infbcf |  |  | 455 | 396 | 43% | name | 89.89 |  |  | N[26] | BELOW 84% |  |  | Serum |  |
+| 4427 | s-infliks | mg/l | mg/l | 951 | 352 | 75% | name+unit+values | 0 | [1.8, 2.9, 4.4, 5.5, 6.6, 8, 10, 13, 19] |  |  |  |  |  | Serum |  |
+| 4428 | s-infliks |  |  | 310 | 178 | 25% | name+values | 30.97 | [1.3, 2.3, 3.1, 4.3, 5.2, 6.3, 7.1, 7.9, 9.1] |  |  | BELOW 13% |  |  | Serum |  |
+| 4429 | s-inflipa |  |  | 4749 | 1430 | 100% | name | 100 |  |  | N[1029] |  |  |  | Serum |  |
+| 4430 | s-pincf | titre | titre | 711 | 609 | 68% | name+unit+values | 0 | [8, 8, 8, 16, 16, 16, 32, 32, 64] |  | N[11];H[8] |  |  |  | Serum |  |
+| 4431 | s-pincf |  |  | 337 | 295 | 32% | name | 84.57 |  |  | N[25] | BELOW 75% |  |  | Serum |  |
+| 4432 | u-inf |  |  | 51643 | 20041 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

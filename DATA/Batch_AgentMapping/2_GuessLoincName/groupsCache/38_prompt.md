@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,42 @@ Here is group 38 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1742 | -jo-1 |  |  | 819 | 714 | 100% | name | 100 |  |  | A[17] | NEG 97% |  |  |  |  |
-| 1743 | -mono | % | ratio | 1159 | 333 | 100% | name+unit+values | 0 | [0.069, 0.078, 0.084, 0.089, 0.096, 0.102, 0.11, 0.119, 0.139] |  | A[495] |  |  |  |  |  |
-| 1744 | 4078u-syto-1 |  |  | 796 | 340 | 100% | name | 100 |  |  | A[12] |  |  |  |  |  |
-| 1745 | ab-to2c | ml/dl | ml/dl | 1861 | 616 | 96% | name+unit+values | 3.39 | [11.3, 11.8, 12.3, 12.9, 13.4, 14.1, 14.9, 16, 17.4] | AM[15.8,25] | A[1414] |  |  |  | Arterial blood |  |
-| 1746 | b-eosin | e9/l | e9/l | 33276 | 12749 | 100% | name+unit+values | 0 | [0.04, 0.08, 0.11, 0.14, 0.17, 0.21, 0.25, 0.32, 0.44] | AF[0.03,0.44] AM[0.03,0.44] MF[0.03,0.44] MM[0.03,0.44] | N[8];A[5579] |  |  |  | Blood |  |
-| 1747 | b-mon | e9/l | e9/l | 1247 | 521 | 98% | name+unit+values | 0 | [0.37, 0.42, 0.47, 0.51, 0.56, 0.61, 0.66, 0.77, 0.91] |  | N[600];A[89];H[113] |  |  |  | Blood |  |
-| 1748 | b-mono | % | % | 4619 | 1317 | 6% | name+unit+values | 0 | [6, 7, 8, 9, 9.3, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] | A[625] |  |  |  | Blood |  |
-| 1749 | b-mono | e9/l | e9/l | 69738 | 13435 | 94% | name+unit+values | 0 | [0.33, 0.4, 0.49, 0.5, 0.6, 0.62, 0.7, 0.8, 0.94] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | N[12097];A[10880];L[18];H[737] |  |  |  | Blood |  |
-| 1750 | cb-to2c | % | % | 7533 | 2851 | 45% | name+unit+values | 0 | [11.8, 13.2, 14.2, 15.1, 15.9, 16.8, 17.7, 18.6, 20] |  |  |  |  |  | Capillary blood |  |
-| 1751 | cb-to2c | ml/dl | ml/dl | 8900 | 4949 | 53% | name+unit+values | 2.22 | [12, 13.5, 14.7, 15.6, 16.5, 17.4, 18.1, 19, 20.2] |  |  |  |  |  | Capillary blood |  |
-| 1752 | e-coomc3d |  |  | 3676 | 2365 | 100% | name | 100 |  |  | N[1394];A[75] | POS 11%, NEG 15% |  |  | Erythrocyte |  |
-| 1753 | e-coomigg |  |  | 3678 | 2366 | 100% | name | 100 |  |  | N[1391];A[190] | POS 32%, NEG 6% |  |  | Erythrocyte |  |
-| 1754 | eosin | % | % | 18343 | 13259 | 97% | name+unit+values | 0 | [1, 1.5, 1.9, 2.3, 2.7, 3.2, 3.8, 4.5, 5.9] | AF[1,6] AM[1,6] MF[1,6] | L[1633];H[1698] |  |  |  |  |  |
-| 1755 | hb-o |  |  | 3796 | 1377 | 100% | name | 100 |  |  | A[1475] | NEG 61% |  |  | Hemoglobin | Qualitative test (also semi-quantitative) |
-| 1756 | jo-1 |  |  | 1509 | 1322 | 98% | name | 100 |  |  | N[26];A[7] | POS 1%, NEG 85%, BELOW 4% |  | Fonokardiografia, suppea |  |  |
-| 1757 | l-eos-m | % | % | 7452 | 2232 | 91% | name+unit+values | 0.01 | [0, 0, 1, 1, 1, 2, 3, 3.5, 5] | AF[1,6] AM[1,6] | N[17];A[2746] |  |  |  | Leukocyte | Supine (lying down) |
-| 1758 | l-eos-m |  |  | 775 | 356 | 9% | name+values | 47.23 | [0, 0, 1, 1, 1, 2, 3, 3, 5] | AF[1,6] AM[1,6] | N[38];A[286] |  |  |  | Leukocyte | Supine (lying down) |
-| 1759 | l-eosin | % | % | 103921 | 22348 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,5] AM[1,5] MF[1,5] MM[1,5] | A[24712] |  |  |  | Leukocyte |  |
-| 1760 | l-mon | % | % | 14839 | 4101 | 90% | name+unit+values | 0 | [5.8, 7, 7.7, 8.1, 9, 9.7, 10.4, 11.4, 13] | AF[1,11] AM[1,11] MF[1,11] | A[1884] |  |  |  | Leukocyte |  |
-| 1761 | l-mon | e9/l | e9/l | 1709 | 614 | 10% | name+unit+values | 0 | [0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.8, 1] | AF[0.2,0.8] AM[0.2,0.8] | A[365] |  |  |  | Leukocyte |  |
-| 1762 | l-mono | % | % | 65566 | 14530 | 97% | name+unit+values | 0 | [4, 6, 7, 8, 9, 9.2, 10, 11.6, 14] | AF[3,11] AM[3,11] MF[3,10] MM[3,10] | N[7418];A[19187];H[134] |  |  |  | Leukocyte |  |
-| 1763 | l-mono | e9/l | e9/l | 1397 | 432 | 2% | name+unit+values | 0 | [0.38, 0.45, 0.5, 0.55, 0.6, 0.67, 0.76, 0.89, 1.07] | AF[0.2,0.8] AM[0.2,0.8] | A[378] |  |  |  | Leukocyte |  |
-| 1764 | l-mono+muu | % | % | 1440 | 1221 | 100% | name+unit+values | 0 | [4.6, 5.9, 6.9, 7.9, 8.7, 9.7, 10.7, 11.9, 13.9] | AF[2,12] AM[2,12] MF[2,12] MM[2,12] | L[6];H[279] |  |  |  | Leukocyte |  |
-| 1765 | l-monos-m | % | % | 6557 | 2000 | 89% | name+unit+values | 0 | [1.5, 3, 4, 5, 6, 7, 8, 10, 14] | AF[4,12] AM[4,12] | N[18];A[2701] |  |  |  | Leukocyte | Supine (lying down) |
-| 1766 | l-monos-m |  |  | 773 | 354 | 11% | name+values | 47.22 | [1, 2, 3, 4, 5, 6, 8, 10, 15] | AF[4,12] AM[4,12] | N[60];A[363] |  |  |  | Leukocyte | Supine (lying down) |
-| 1767 | l:e-coombo |  |  | 663 | 630 | 100% | name | 100 |  |  | N[46] | POS 11%, NEG 85% |  |  |  |  |
-| 1768 | li-mononuk | % | % | 632 | 489 | 38% | name+unit+values | 63.13 | [19, 33, 42, 60, 73, 90, 97, 99, 100] | AF[94,100] AM[94,100] | A[139] |  |  |  | Cerebrospinal fluid |  |
-| 1769 | li-mononuk |  |  | 1049 | 907 | 62% | name | 100 |  | AF[94,100] AM[94,100] |  |  |  |  | Cerebrospinal fluid |  |
-| 1770 | m-komp-1 | g/l | g/l | 1119 | 135 | 72% | name+unit+values | 0 | [2.1, 2.9, 4.2, 6.2, 8.1, 10.4, 12.7, 17.3, 26.3] |  |  |  |  |  | Muscle |  |
-| 1771 | mkomp-1 | g/l | g/l | 785 | 196 | 35% | name+unit+values | 0 | [1.8, 2.4, 3.5, 4.9, 6.7, 8.8, 12.2, 16.8, 23.2] |  |  |  |  |  |  |  |
-| 1772 | mkomp-1 |  |  | 1475 | 981 | 65% | name | 100 |  |  | N[8] |  |  |  |  |  |
-| 1773 | mkomp-2 |  |  | 2222 | 1131 | 99% | name | 100 |  |  | N[10] |  |  |  |  |  |
-| 1774 | mkomp-3 |  |  | 2244 | 1137 | 100% | name | 100 |  |  | N[10] |  |  |  |  |  |
-| 1775 | mon | % | % | 685 | 113 | 50% | name+unit+values | 0 | [3.7, 4.3, 4.6, 4.9, 5.2, 5.5, 5.8, 6.2, 6.9] |  | A[92] |  |  |  |  |  |
-| 1776 | mon | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5] |  |  |  |  |  |  |  |
-| 1777 | mono | % | % | 55481 | 16824 | 69% | name+unit+values | 0 | [5.9, 7, 8, 8, 9, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] MM[1,11] | N[610];A[13832];L[11];H[43] |  |  |  |  |  |
-| 1778 | mono | e9/l | e9/l | 24494 | 9206 | 31% | name+unit+values | 0 | [0.38, 0.44, 0.5, 0.55, 0.6, 0.67, 0.73, 0.82, 1] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | A[5586] |  |  |  |  |  |
-| 1779 | pf-mononuk | % | % | 836 | 618 | 81% | name+unit+values | 5.14 | [23, 45, 63, 74, 82, 89, 93, 96, 98] |  |  |  |  |  | Pleural fluid |  |
-| 1780 | pt-dcosb-x |  |  | 2245 | 1628 | 100% | name | 100 |  |  | N[10] |  |  |  | Patient |  |
-| 1781 | s-mkomp-1 | g/l | g/l | 38717 | 15913 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.7, 2.5, 5.9, 12.3] | AF[0,0] AM[0,0] MF[0,0] | N[11199];A[6302];H[7285] |  |  |  | Serum |  |
-| 1782 | s-mkomp-1 |  |  | 565 | 431 | 1% | name | 100 |  |  | N[19] |  |  |  | Serum |  |
-| 1783 | s-mkomp-2 | g/l | g/l | 31414 | 13265 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[14617];A[666];H[1077] |  |  |  | Serum |  |
-| 1784 | s-mkomp-2 |  |  | 761 | 521 | 2% | name | 100 |  |  | N[19] |  |  |  | Serum |  |
-| 1785 | s-mkomp-3 | g/l | g/l | 29807 | 12419 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15358];A[122];H[205] |  |  |  | Serum |  |
-| 1786 | s-mkomp-3 |  |  | 1545 | 921 | 5% | name | 100 |  |  | N[19] |  |  |  | Serum |  |
-| 1787 | s-mkomp-4 | g/l | g/l | 29682 | 12317 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15512] |  |  |  | Serum |  |
-| 1788 | s-toxocf |  |  | 924 | 787 | 88% | name | 99.03 |  |  | N[32] | BELOW 97% |  |  | Serum |  |
-| 1789 | sy-mononuk | % | % | 2080 | 1359 | 55% | name+unit+values | 15.34 | [6, 10, 14, 20, 28, 39, 53, 72, 89] |  | N[12] |  |  |  | Synovial fluid |  |
-| 1790 | sy-mononuk |  |  | 1403 | 1113 | 37% | name+values | 85.82 | [0.18, 0.38, 0.75, 4, 11, 18, 27, 50, 66] |  | N[11] |  |  |  | Synovial fluid |  |
-| 1791 | u-syto-1 |  |  | 10816 | 4978 | 100% | name | 100 |  |  | N[159];A[72] |  |  |  | Urine |  |
-| 1792 | vb-to2c | ml/dl | ml/dl | 801 | 113 | 97% | name+unit+values | 3 | [8.1, 9.4, 10.1, 10.9, 12, 13.1, 14.2, 14.9, 16.4] |  | A[343] |  |  |  | Venous blood |  |
+| 1753 | ab-o2hb | % | % | 1876 | 624 | 96% | name+unit+values | 3.36 | [88.5, 90.9, 92.3, 93.3, 94, 94.7, 95.5, 96.1, 96.8] | AM[95,100] | A[1151] |  |  |  | Arterial blood |  |
+| 1754 | adalimumabi | mg/l | mg/l | 247 | 172 | 86% | name+unit+values | 0 | [4.06, 5.95, 7.34, 8.72, 10.3, 11.6, 12.7, 14.2, 16.1] |  |  |  |  |  |  |  |
+| 1755 | b-ohbutm | mmol/l | mmol/l | 431 | 183 | 81% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.3, 0.5, 0.9, 1.7, 2.9, 4.5] |  | N[24];A[218];H[53] |  |  |  | Blood |  |
+| 1756 | c-solubl |  |  | 1121 | 867 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1757 | cb-o2hb | % | % | 8903 | 4951 | 99% | name+unit+values | 2.22 | [82.6, 86.5, 88.6, 90.1, 91.1, 92.1, 93.1, 94, 95.1] |  |  |  |  |  | Capillary blood |  |
+| 1758 | cp-ohbutlb | mmol/l | mmol/l | 245 | 144 | 100% | name+unit+values | 0 | [0.1, 0.1, 0.2, 0.2, 0.3, 0.6, 1, 1.9, 3.2] |  | A[124] |  |  |  |  |  |
+| 1759 | hoihb |  |  | 410 | 341 | 99% | name+values | 0 | [91, 104, 113, 119, 124, 130, 136, 143, 150] |  |  |  |  |  |  |  |
+| 1760 | infliksimabi | mg/l | mg/l | 235 | 151 | 68% | name+unit+values | 0 | [3.12, 5.33, 6.93, 8.52, 10.1, 11.3, 13.2, 14.2, 17.3] |  |  |  |  |  |  |  |
+| 1761 | infliksimabi |  |  | 112 | 94 | 32% | name | 100 |  |  |  |  |  |  |  |  |
+| 1762 | li-evirab |  |  | 140 | 130 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 1763 | li-evirabm |  |  | 313 | 283 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Cerebrospinal fluid |  |
+| 1764 | päivhivab |  |  | 126 | 122 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 1765 | s-adali | mg/l | mg/l | 1299 | 800 | 68% | name+unit+values | 0.31 | [4.32, 6.32, 8, 9.28, 10.6, 12, 13.4, 15, 17.9] |  | N[40];A[108];H[10] |  | S -Adalimumabi |  | Serum |  |
+| 1766 | s-adali |  |  | 615 | 360 | 32% | name+values | 18.54 | [3.3, 5.12, 6.9, 8.24, 9.36, 11.04, 13.2, 15.04, 17.84] |  |  | ABOVE 7%, BELOW 7% | S -Adalimumabi |  | Serum |  |
+| 1767 | s-ch100mbl | % | % | 143 | 135 | 95% | name+unit+values | 0 | [1, 5, 28, 50, 83, 103, 117, 125, 145] |  |  |  |  |  | Serum |  |
+| 1768 | s-cobuabg |  |  | 159 | 153 | 100% | name | 93.71 |  |  | N[92] | BELOW 93% |  |  | Serum |  |
+| 1769 | s-cobuabm |  |  | 163 | 153 | 100% | name | 100 |  |  | N[95] |  |  |  | Serum |  |
+| 1770 | s-evirab |  |  | 156 | 150 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 1771 | s-evirabm |  |  | 241 | 227 | 100% | name | 100 |  |  |  | NEG 88% |  |  | Serum |  |
+| 1772 | s-evircf | titre | titre | 416 | 360 | 39% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 16, 32] |  | N[7] |  |  |  | Serum |  |
+| 1773 | s-evircf |  |  | 644 | 562 | 61% | name | 95.81 |  |  | N[31] | BELOW 91% |  |  | Serum |  |
+| 1774 | s-golim | mg/l | mg/l | 821 | 466 | 84% | name+unit+values | 0.12 | [0.5, 0.9, 1.1, 1.4, 1.7, 2, 2.4, 3, 4.2] |  | N[121];A[54] |  | S -Golimumabi |  | Serum |  |
+| 1775 | s-golim |  |  | 156 | 119 | 16% | name+values | 27.56 | [0.5, 0.8, 0.9, 1.1, 1.4, 1.6, 2.3, 2.8, 3.8] |  | A[22] | BELOW 19% | S -Golimumabi |  | Serum |  |
+| 1776 | s-golimumabi | mg/l | mg/l | 133 | 94 | 86% | name+unit+values | 0 | [0.4, 0.7, 1.1, 1.5, 1.8, 2.3, 2.8, 3.4, 4.9] |  | N[21];A[19] |  |  |  | Serum |  |
+| 1777 | s-hisabbl |  |  | 4581 | 3899 | 100% | name | 100 |  |  | N[1999] | POS 5%, NEG 94% |  |  | Serum |  |
+| 1778 | s-infli | mg/l | mg/l | 4753 | 1454 | 74% | name+unit+values | 0.08 | [2.4, 4.3, 5.88, 7.39, 9, 10.92, 12.84, 15.48, 20.6] |  | N[1365] |  | S -Infliksimabi |  | Serum |  |
+| 1779 | s-infli |  |  | 1532 | 694 | 24% | name+values | 34.79 | [2, 3.6, 5.04, 6.2, 7.68, 8.88, 10.92, 13.92, 18] |  | N[113] | ABOVE 17%, BELOW 11% | S -Infliksimabi |  | Serum |  |
+| 1780 | s-jo1abbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001] | POS <1%, NEG 99% |  |  | Serum |  |
+| 1781 | s-schiaab | od | od | 215 | 200 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[76] |  |  |  | Serum |  |
+| 1782 | s-schimab | od | od | 216 | 201 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[75];A[10] |  |  |  | Serum |  |
+| 1783 | s-serto | mg/l | mg/l | 115 | 97 | 91% | name+unit+values | 0 | [9.5, 18, 23, 26, 28, 30, 35, 38, 53] |  | N[24] |  | S -Sertolitsumabipegoli |  | Serum |  |
+| 1784 | s-smabbl |  |  | 4587 | 3905 | 100% | name | 100 |  |  | N[2001];A[7] | POS 2%, NEG 97% |  |  | Serum |  |
+| 1785 | s-ssaabbl |  |  | 4637 | 3953 | 100% | name | 100 |  |  | N[2001];A[14] | POS 9%, NEG 91% |  |  | Serum |  |
+| 1786 | s-ssbabbl |  |  | 4644 | 3959 | 100% | name | 99.85 |  |  | N[2001];A[12] | POS 3%, NEG 96% |  |  | Serum |  |
+| 1787 | s-vedol | mg/l | mg/l | 1630 | 571 | 88% | name+unit+values | 0 | [11, 14, 18, 21, 24, 28, 32, 37, 44] |  | N[552] |  | S -Vedolitsumabi |  | Serum |  |
+| 1788 | s-vedol |  |  | 223 | 122 | 12% | name+values | 13 | [5.8, 9.1, 13, 17, 21, 26, 29, 33, 39] |  | N[172] | BELOW 4% | S -Vedolitsumabi |  | Serum |  |
+| 1789 | vb-o2hb | % | % | 802 | 114 | 97% | name+unit+values | 2.99 | [54.6, 58.8, 61.4, 64.4, 67.3, 69.6, 71.5, 74.9, 79.4] |  | A[395] |  |  |  | Venous blood |  |
+| 1790 | vt-phivab |  |  | 516 | 499 | 100% | name | 100 |  |  |  |  |  |  | Point-of-care test |  |
 

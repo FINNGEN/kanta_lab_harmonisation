@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,87 +158,41 @@ Here is group 70 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3251 | -frtuab |  |  | 1237 | 1101 | 94% | name | 99.51 |  |  | N[257];A[7] | POS <1%, NEG 11%, BELOW 70% | -Francisella tularensis, vasta-aineet |  |  |  |
-| 3252 | p-b2gpabg | u/ml | u/ml | 3972 | 3168 | 37% | name+unit+values | 3.37 | [1, 1, 1, 1, 1, 2, 2, 3, 11] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1528];A[222];H[182] |  | P -Beeta-2-glykoproteiini, IgG-vasta-aineet |  | Plasma |  |
-| 3253 | p-b2gpabg |  |  | 6623 | 5528 | 62% | name+values | 98.85 | [1, 1, 1, 2, 2, 2, 3, 4, 22] | AF[,10] AM[,10] MF[,10] MM[,10] | N[2286];A[43];H[42] | ABOVE 1%, BELOW 94% | P -Beeta-2-glykoproteiini, IgG-vasta-aineet |  | Plasma |  |
-| 3254 | p-b2gpabm |  |  | 1009 | 873 | 69% | name | 98.32 |  | AF[,7] AM[,7] | N[113] | BELOW 96% | P -Beeta-2-glykoproteiini, IgM-vasta-aineet |  | Plasma |  |
-| 3255 | p-tpoab | u/ml | u/ml | 3226 | 2734 | 42% | name+unit+values | 15.16 | [11, 16, 20, 31, 57, 98, 152, 232, 340] | AF[0,34] AM[0,34] MF[0,34] | N[203];A[1209];H[392] |  | P -Tyreoideaperoksidaasi, vasta-aineet |  | Plasma |  |
-| 3256 | p-tpoab |  |  | 4413 | 3875 | 57% | name+values | 82.08 | [7, 8, 10, 11, 13, 16, 36, 91, 229] | AF[0,34] AM[0,34] MF[0,34] MM[0,34] | N[909];A[353];H[29] | ABOVE 3%, BELOW 72% | P -Tyreoideaperoksidaasi, vasta-aineet |  | Plasma |  |
-| 3257 | s-achr-ab | nmol/l | nmol/l | 633 | 561 | 20% | name+unit+values | 4.9 | [0.07, 0.08, 0.09, 0.1, 0.12, 0.25, 1.09, 5.8, 13.84] | AF[,0.25] AM[,0.25] | N[56];A[176];H[58] |  | S -Asetyylikoliinireseptori, vasta-aineet |  | Serum | Antibodies |
-| 3258 | s-achr-ab |  |  | 2551 | 2410 | 80% | name+values | 94.59 | [0.07, 0.08, 0.08, 0.09, 0.09, 0.1, 0.14, 2.17, 14.2] | AF[,0.25] AM[,0.25] | N[835];A[47] | ABOVE <1%, BELOW 93% | S -Asetyylikoliinireseptori, vasta-aineet |  | Serum | Antibodies |
-| 3259 | s-adrab |  |  | 538 | 480 | 87% | name | 100 |  |  | N[137] | NEG 17%, BELOW 78% | S -Lisämunuainen, vasta-aineet |  | Serum |  |
-| 3260 | s-aspfume | u/ml | u/ml | 2990 | 2107 | 66% | name+unit+values | 13.11 | [0, 0.01, 0.02, 0.03, 0.05, 0.16, 0.53, 1.69, 7.03] | AF[,0.35] AM[,0.35] | N[552];A[630];H[204] |  | S -Aspergillus fumigatus (m3), IgE-vasta-aineet |  | Serum |  |
-| 3261 | s-aspfume |  |  | 1514 | 1380 | 34% | name+values | 89.83 | [0, 0, 0, 0.02, 0.04, 0.18, 0.54, 1.46, 13.9] | AF[,0.35] AM[,0.35] | N[258];A[56];H[17] | BELOW 80% | S -Aspergillus fumigatus (m3), IgE-vasta-aineet |  | Serum |  |
-| 3262 | s-b2gpabg |  |  | 2112 | 1894 | 83% | name | 97.16 |  | AF[0,7] AM[0,7] | N[21];A[13] | BELOW 85% | S -Beeta-2-glykoproteiini, IgG-vasta-aineet |  | Serum |  |
-| 3263 | s-b2gpabm |  |  | 1017 | 893 | 90% | name | 98.92 |  | AF[0,7] AM[0,7] | N[18];A[11] | BELOW 78% | S -Beeta-2-glykoproteiini, IgM-vasta-aineet |  | Serum |  |
-| 3264 | s-ccpab | eliau/ml | eliau/ml | 5660 | 5286 | 5% | name+unit+values | 0 | [0.6, 0.7, 0.9, 1, 1.1, 1.2, 1.4, 1.7, 2.3] | AF[,7] AM[,7] | N[31];H[200] |  | S -Sitrulliinipeptidi, vasta-aineet |  | Serum |  |
-| 3265 | s-ccpab | u/ml | u/ml | 40167 | 31859 | 38% | name+unit+values | 0.05 | [0.6, 0.8, 0.9, 1, 1.2, 1.3, 1.6, 2.1, 16] | AF[0.4,7] AM[0.4,7] MF[0.4,7] MM[0.4,7] | N[9999];A[3366];H[1535] |  | S -Sitrulliinipeptidi, vasta-aineet |  | Serum |  |
-| 3266 | s-ccpab |  |  | 58708 | 47264 | 56% | name | 100 |  | AF[,7] AM[,7] MF[,7] MM[,7] | N[19815];A[3708];H[522] | ABOVE 4%, BELOW 92% | S -Sitrulliinipeptidi, vasta-aineet |  | Serum |  |
-| 3267 | s-clahere | u/ml | u/ml | 2501 | 2337 | 33% | name+unit+values | 0.16 | [0, 0, 0.01, 0.01, 0.01, 0.02, 0.04, 0.12, 0.42] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1828];A[57];H[202] |  | S -Cladosporium herbarum (m2), IgE-vasta-aineet |  | Serum |  |
-| 3268 | s-clahere |  |  | 5022 | 4841 | 67% | name+values | 97.11 | [0, 0.01, 0.01, 0.02, 0.03, 0.08, 0.14, 0.31, 0.92] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1172];A[16];H[12] | NEG <1%, BELOW 92% | S -Cladosporium herbarum (m2), IgE-vasta-aineet |  | Serum |  |
-| 3269 | s-clteab | iu/ml | iu/ml | 520 | 443 | 69% | name+unit+values | 0 | [0.28, 0.6, 0.8, 0.98, 1.3, 1.6, 2, 2.7, 3.7] | AF[0.1,] | N[205];A[12];L[11] |  | S -Clostridium tetani, vasta-aineet |  | Serum |  |
-| 3270 | s-cnab |  |  | 872 | 800 | 100% | name | 100 |  |  | N[20] | NEG 4% | S -Neuronaaliset vasta-aineet |  | Serum |  |
-| 3271 | s-dgpab |  |  | 1995 | 1779 | 99% | name | 100 |  |  | N[235];A[6] | BELOW <1% | S -Gliadiinipeptidit, deamidoidut, vasta-aineet |  | Serum |  |
-| 3272 | s-dgpaba | eliau/ml | eliau/ml | 2482 | 2405 | 32% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.8, 1, 1.2, 1.5, 2, 3.2] | AF[,7] AM[,7] MF[,7] MM[,7] | H[87] |  | S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet |  | Serum |  |
-| 3273 | s-dgpaba | u/ml | u/ml | 1026 | 962 | 13% | name+unit+values | 0.1 | [0.4, 0.7, 0.8, 1.1, 1.3, 1.9, 3.7, 8, 15] | AF[0,7] AM[0,7] MF[,7] MM[,7] | N[347];A[140];H[77] |  | S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet |  | Serum |  |
-| 3274 | s-dgpaba |  |  | 4046 | 3796 | 52% | name+values | 96.17 | [0.8, 1.5, 7, 9, 14, 22, 32, 61, 157] | AF[,7] AM[,7] MF[,7] MM[,7] | N[664];A[61];H[15] | ABOVE <1%, BELOW 93% | S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet |  | Serum |  |
-| 3275 | s-dgpabg | au | au | 593 | 569 | 4% | name+unit+values | 0 | [2, 3, 6, 8, 12, 15, 20, 26, 50] | AF[,150] AM[,150] | A[14] |  | S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet |  | Serum |  |
-| 3276 | s-dgpabg | eliau/ml | eliau/ml | 1023 | 976 | 7% | name+unit+values | 0 | [0.4, 0.4, 0.5, 0.6, 0.7, 0.9, 1.3, 1.8, 4.4] | AF[,7] AM[,7] MF[,7] | H[67] |  | S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet |  | Serum |  |
-| 3277 | s-dgpabg | u/ml | u/ml | 513 | 443 | 4% | name+unit+values | 0.19 | [0.6, 0.9, 1.6, 6, 9, 11, 15, 27, 47] | AF[0,7] AM[,7] MF[,7] | N[82];A[222];H[58] |  | S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet |  | Serum |  |
-| 3278 | s-dgpabg |  |  | 12350 | 11461 | 85% | name+values | 95.94 | [2, 3, 6, 9, 12, 17, 23, 33, 75] | AF[,7] AM[,7] MF[,7] MM[,7] | N[1371];A[94];H[7] | ABOVE <1%, BELOW 94% | S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet |  | Serum |  |
-| 3279 | s-frtuab |  |  | 1104 | 942 | 89% | name | 98.1 |  | AF[0,40] AM[0,20] | N[63];A[8] | NEG 3%, BELOW 80% |  | -Francisella tularensis, vasta-aineet | Serum |  |
-| 3280 | s-gadab | iu/ml | iu/ml | 1838 | 1679 | 20% | name+unit+values | 0.44 | [1, 1, 1, 1, 1, 3, 22.8, 71.4, 233] | AF[0,10] AM[,10] MF[,10] MM[,10] | N[79];A[408];H[218] |  | S -Glutamaattidekarboksylaasi (GAD), vasta-aineet |  | Serum |  |
-| 3281 | s-gadab |  |  | 7001 | 6361 | 75% | name+values | 86.83 | [0.1, 0.1, 0.23, 1, 1, 1, 1, 5, 55] | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[2625];A[326];H[99] | NEG <1%, ABOVE 5%, BELOW 78% | S -Glutamaattidekarboksylaasi (GAD), vasta-aineet |  | Serum |  |
-| 3282 | s-gbmab |  |  | 5647 | 4534 | 97% | name | 100 |  | AF[,7] AM[,7] | N[1634] | NEG <1%, BELOW 93% | S -Glomerulustyvikalvo, vasta-aineet |  | Serum |  |
-| 3283 | s-histidyyli-trna-syntetaasi,vasta-aineet |  |  | 703 | 623 | 100% | name | 100 |  |  | N[18] | BELOW 11% |  |  | Serum |  |
-| 3284 | s-htlvab |  |  | 1300 | 987 | 100% | name | 100 |  |  | N[245] | NEG 99% | S -Human T-cell leukemiavirus, vasta-aineet |  | Serum |  |
-| 3285 | s-ihotab |  |  | 3383 | 2776 | 89% | name | 99.02 |  | AF[,10] AM[,10] | N[989];A[36];H[26] | NEG 38%, ABOVE <1%, BELOW 58% | S -Ihon epiteelin tyvikalvon vasta-aineet |  | Serum |  |
-| 3286 | s-ihovab |  |  | 3380 | 2701 | 91% | name | 99.32 |  | AF[,10] AM[,10] | N[1053];A[15] | NEG 37%, BELOW 61% | S -Ihon epiteelin väliaineen vasta-aineet |  | Serum |  |
-| 3287 | s-jo1ab |  |  | 12731 | 10562 | 99% | name+values | 99.35 | [0.3, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.8, 8.7] | AF[,7] AM[,7] MF[,7] MM[,7] | N[3624];A[12] | NEG <1%, BELOW 39% | S -Histidyyli-tRNA -syntetaasi, vasta-aineet |  | Serum |  |
-| 3288 | s-jo1ab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 2%, NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 3289 | s-langab |  |  | 661 | 539 | 89% | name | 100 |  |  | N[237] | ABOVE <1%, BELOW 98% | S -Langerhansin saareke, vasta-aineet |  | Serum |  |
-| 3290 | s-lkmab |  |  | 6436 | 4911 | 100% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[2468] | NEG 35%, BELOW 62% | S -Maksa- ja munuaismikrosomi, vasta-aineet |  | Serum |  |
-| 3291 | s-lkmab-o |  |  | 3147 | 2270 | 100% | name | 100 |  |  | N[1094] |  |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 3292 | s-mogab |  |  | 591 | 518 | 97% | name | 100 |  |  | N[290] | NEG 23%, BELOW 74% | S -Myeliinioligodendrosyyttiglykoproteiini, vasta-aineet |  | Serum |  |
-| 3293 | s-mpoab | u/ml | u/ml | 585 | 113 | 5% | name+unit+values | 11.28 | [5, 6.8, 8.9, 11, 15, 21, 29, 40, 60] | AF[0,3.5] AM[0,3.5] | A[495];H[20] |  | S -Myeloperoksidaasi, vasta-aineet |  | Serum |  |
-| 3294 | s-mpoab |  |  | 10154 | 7435 | 91% | name+values | 98.76 | [3.1, 3.9, 4.5, 5.4, 6.8, 8, 9.9, 14, 28] | AF[0,3.5] AM[0,3.5] MF[,3.5] MM[,3.5] | N[949];A[132] | ABOVE <1%, BELOW 92% | S -Myeloperoksidaasi, vasta-aineet |  | Serum |  |
-| 3295 | s-mpoabg | iu/ml | iu/ml | 2211 | 372 | 11% | name+unit+values | 0 | [3.9, 5.1, 6.4, 8.1, 10, 14, 21, 33, 53] | AF[,3.5] AM[,3.5] | N[36];A[1311];H[754] |  | S -Myeloperoksidaasi, IgG-vasta-aineet |  | Serum |  |
-| 3296 | s-mpoabg |  |  | 18247 | 13480 | 89% | name+values | 97.65 | [4.2, 5.7, 7.8, 10, 12, 15, 22, 32, 58] | AF[,3.5] AM[,3.5] MF[,3.5] MM[,3.5] | N[6886];A[467];H[47] | ABOVE <1%, BELOW 97% | S -Myeloperoksidaasi, IgG-vasta-aineet |  | Serum |  |
-| 3297 | s-muskab |  |  | 874 | 840 | 92% | name | 96.45 |  |  | N[316] | BELOW 96% | S -Lihasspesifinen tyrosiinikinaasi, vasta-aineet |  | Serum |  |
-| 3298 | s-myeloperoksidaasi,vasta-aineet |  |  | 548 | 472 | 85% | name | 100 |  | AF[,3.5] AM[,3.5] | N[31] | BELOW 50% |  |  | Serum |  |
-| 3299 | s-myosab |  |  | 2991 | 2687 | 100% | name | 100 |  |  | N[386];A[19] | NEG <1% | S -Myosiittitutkimus, vasta-aineet |  | Serum |  |
-| 3300 | s-pdhab-o |  |  | 3148 | 2271 | 100% | name | 100 |  |  | N[1094];A[17] | POS 5%, NEG 94% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 3301 | s-pla2rab |  |  | 1852 | 1250 | 79% | name | 100 |  | AF[,10] AM[,10] | N[767];A[7] | BELOW 99% | S -Fosfolipaasi-A2-reseptori, vasta-aineet |  | Serum |  |
-| 3302 | s-pr3ab | iu/ml | iu/ml | 3550 | 490 | 11% | name+unit+values | 0 | [2.5, 3.9, 5.8, 8.1, 12, 18, 27, 41, 71] | AF[,2] AM[,2] MF[,2] MM[,2] | N[36];A[2261];H[1119] |  | S -Proteinaasi 3, vasta-aineet |  | Serum |  |
-| 3303 | s-pr3ab | u/ml | u/ml | 809 | 147 | 3% | name+unit+values | 11.37 | [2.5, 3.9, 6, 8, 11, 17, 23, 33, 57] | AF[0,2] AM[0,2] | A[670];H[19] |  | S -Proteinaasi 3, vasta-aineet |  | Serum |  |
-| 3304 | s-pr3ab |  |  | 27909 | 20180 | 86% | name+values | 96.66 | [2.6, 3.6, 5.2, 7.1, 10, 16, 27, 44, 67] | AF[,2] AM[,2] MF[,2] MM[,2] | N[7964];A[1033];H[61] | ABOVE <1%, BELOW 93% | S -Proteinaasi 3, vasta-aineet |  | Serum |  |
-| 3305 | s-proteinaasi3,vasta-aineet |  |  | 1019 | 852 | 88% | name | 100 |  | AF[,2] AM[,2] | N[51] | BELOW 40% |  |  | Serum |  |
-| 3306 | s-ribonukeliiniproteiini70,vasta-aineet |  |  | 1235 | 1155 | 85% | name | 100 |  |  | N[400] | BELOW 11% |  |  | Serum |  |
-| 3307 | s-ribonukleoproteiini,nukleaarinen,vasta-aineet |  |  | 630 | 563 | 89% | name | 100 |  | AF[,5] | N[101] | BELOW 16% |  |  | Serum |  |
-| 3308 | s-rnp70ab |  |  | 5107 | 4444 | 98% | name | 100 |  | AF[,7] AM[,7] | N[2516] | BELOW 30% | S -Ribonukleoproteiini, 70 kDa -antigeeni, vasta-aineet |  | Serum |  |
-| 3309 | s-rnpab | u/ml | u/ml | 3029 | 1975 | 17% | name+unit+values | 0.07 | [1, 1.3, 1.9, 2, 2, 3, 4, 7, 22] | AF[,5] AM[,5] | N[492];A[524];H[191] |  | S -Ribonukleoproteiini, nukleaarinen, vasta-aineet |  | Serum |  |
-| 3310 | s-rnpab |  |  | 15002 | 12399 | 83% | name+values | 94 | [1, 1.2, 1.4, 1.6, 1.9, 2, 2.6, 3.2, 6] | AF[,5] AM[,5] MF[,5] MM[,5] | N[3652];A[192];H[20] | NEG <1%, ABOVE <1%, BELOW 35% | S -Ribonukleoproteiini, nukleaarinen, vasta-aineet |  | Serum |  |
-| 3311 | s-scl70ab | u/ml | u/ml | 874 | 630 | 6% | name+unit+values | 0.23 | [1, 1, 1, 1, 1.1, 1.3, 2, 2, 7] | AF[,7] AM[,7] | N[91];A[76];H[11] |  | S -Skleroderma 70, vasta-aineet |  | Serum |  |
-| 3312 | s-scl70ab |  |  | 13397 | 10977 | 94% | name+values | 96.69 | [0.8, 1, 1, 1.1, 1.2, 1.3, 1.4, 1.7, 2.4] | AF[,7] AM[,7] MF[,7] MM[,7] | N[3624];A[26] | NEG <1%, ABOVE <1%, BELOW 37% | S -Skleroderma 70, vasta-aineet |  | Serum |  |
-| 3313 | s-sentab |  |  | 2691 | 1899 | 86% | name+values | 91.97 | [0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.6, 3.9, 33] | AF[0,7] AM[0,7] | N[196];A[158];H[18] | NEG <1%, ABOVE 7%, BELOW 59% | S -Sentromeeri, vasta-aineet |  | Serum |  |
-| 3314 | s-sentbab |  |  | 5643 | 4988 | 98% | name | 100 |  | AF[0,7] AM[,7] | N[2686];A[50];H[55] | ABOVE 2%, BELOW 34% | S -Sentromeeri (CENP-B), vasta-aineet |  | Serum |  |
-| 3315 | s-sentromeerip,vasta-aineet |  |  | 1478 | 1351 | 96% | name | 100 |  |  | N[620];A[15] | ABOVE 1%, BELOW 20% |  |  | Serum |  |
-| 3316 | s-sitrulliinipeptidi,vasta-aineet | u/ml | u/ml | 2385 | 2215 | 51% | name+unit+values | 0.04 | [0.7, 0.8, 1, 1.1, 1.2, 1.3, 1.5, 2, 19] | AF[0,7] AM[0,7] | N[161];A[295];H[13] | POS <1%, NEG 9% |  |  | Serum |  |
-| 3317 | s-sitrulliinipeptidi,vasta-aineet |  |  | 2289 | 2149 | 49% | name | 100 |  | AF[,7] AM[0,7] | N[169];A[51] | POS <1%, NEG <1%, ABOVE 5%, BELOW 57% |  |  | Serum |  |
-| 3318 | s-skleroderma70,vasta-aineet |  |  | 986 | 846 | 96% | name | 100 |  | AF[,7] | N[63] | BELOW 17% |  |  | Serum |  |
-| 3319 | s-syklinensitrullinoitupeptidi,vasta-aineet |  |  | 599 | 585 | 96% | name | 100 |  | AF[,7] AM[,7] | N[158] | BELOW 99% |  |  | Serum |  |
-| 3320 | s-tpoab | iu/ml | iu/ml | 10905 | 9081 | 30% | name+unit+values | 0 | [4, 8.7, 17.6, 35, 52, 100, 190, 350, 630] | AF[,25] AM[,25] MF[,25] MM[,25] | N[809];A[3876];H[2314] |  | S -Tyreoideaperoksidaasi, vasta-aineet |  | Serum |  |
-| 3321 | s-tpoab | u/ml | u/ml | 5290 | 4660 | 15% | name+unit+values | 0 | [2, 7.6, 20.4, 32, 37, 47, 90, 214, 478.2] | AF[,60] AM[,60] MF[,60] | N[831];A[626];H[1603] |  | S -Tyreoideaperoksidaasi, vasta-aineet |  | Serum |  |
-| 3322 | s-tpoab |  |  | 19569 | 16959 | 55% | name | 100 |  | AF[,25] AM[,25] MF[,25] MM[,25] | N[6258];A[737];H[99] | ABOVE 8%, BELOW 86% | S -Tyreoideaperoksidaasi, vasta-aineet |  | Serum |  |
-| 3323 | s-tsh-reseptori,vasta-aineet | iu/l | iu/l | 681 | 437 | 48% | name+unit+values | 0 | [1.8, 2, 2.3, 2.6, 3.1, 3.4, 4.1, 5.9, 11] | AF[,2.9] | A[320];H[31] |  |  |  | Serum |  |
-| 3324 | s-tsh-reseptori,vasta-aineet |  |  | 744 | 640 | 52% | name | 100 |  | AF[,2.9] AM[,2.9] | N[75] | BELOW 66% |  |  | Serum |  |
-| 3325 | s-tshrab | iu/l | iu/l | 10816 | 5490 | 45% | name+unit+values | 0.31 | [1.7, 2.1, 2.6, 3.1, 3.5, 4.3, 5.4, 8, 14] | AF[0,2.9] AM[0,2.9] MF[,2.9] MM[,2.9] | N[779];A[4235];H[2761] |  | S -TSH-reseptori, vasta-aineet |  | Serum |  |
-| 3326 | s-tshrab | u/l | u/l | 1279 | 745 | 5% | name+unit+values | 0 | [0.5, 0.6, 0.9, 1.3, 1.8, 2.5, 3.7, 5.5, 10] | AF[,0.4] AM[,0.4] MF[,0.4] MM[,0.4] | N[26];A[1043];H[123] |  | S -TSH-reseptori, vasta-aineet |  | Serum |  |
-| 3327 | s-tshrab |  |  | 12010 | 8768 | 50% | name | 100 |  | AF[0,2.9] AM[,2.9] MF[,2.9] MM[,2.9] | N[4148];A[173];H[47] | ABOVE 2%, BELOW 95% | S -TSH-reseptori, vasta-aineet |  | Serum |  |
-| 3328 | s-yersab |  |  | 1892 | 1769 | 100% | name | 100 |  |  | N[376];A[9] | NEG <1% | S -Yersinia, vasta-aineet |  | Serum |  |
-| 3329 | s-yersaba |  |  | 619 | 588 | 90% | name | 96.12 |  | AF[0,0.9] AM[0,0.9] | N[66];A[14] | POS 2%, NEG 21%, BELOW 67% | S -Yersinia, IgA-vasta-aineet |  | Serum |  |
-| 3330 | s-yersabg |  |  | 554 | 529 | 80% | name | 93.68 |  | AF[0,9] AM[0,9] | N[56];A[21];H[8] | POS 5%, NEG 21%, BELOW 61% | S -Yersinia, IgG-vasta-aineet |  | Serum |  |
-| 3331 | sitruliinipeptidi,vasta-aineet | u/ml | u/ml | 613 | 589 | 95% | name+unit+values | 0 | [0.6, 0.7, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.7] | AF[,7] AM[,7] | N[599];H[14] |  |  |  |  |  |
-| 3332 | sitrulliinipeptidi,vasta-aineet | u/ml | u/ml | 593 | 557 | 71% | name+unit+values | 0 | [0.7, 0.8, 0.9, 1, 1.1, 1.3, 1.4, 1.6, 2.1] | AF[0.4,] AM[0.4,] | N[69];A[31] |  |  |  |  |  |
-| 3333 | sitrulliinipeptidi,vasta-aineet,seerumista | u/ml | u/ml | 800 | 713 | 97% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1, 1.2, 1.3, 1.4, 1.7, 2.3] |  | A[36] |  |  |  |  |  |
+| 3142 | digiekgmak |  |  | 1216 | 837 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3143 | ekg |  |  | 2586 | 1456 | 100% | name+values | 94.74 | [4062000, 7092000, 9092000, 11110000, 14010000, 16090000, 20050000, 23120000, 27110000] |  | N[1140] |  |  |  |  |  |
+| 3144 | ekg,omalab |  |  | 126 | 108 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3145 | ekg-oma |  |  | 328 | 199 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3146 | pt-angirtg |  |  | 364 | 60 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3147 | pt-eeg-1 |  |  | 135 | 125 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3148 | pt-eegilta |  |  | 128 | 113 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3149 | pt-ekg |  |  | 14773 | 6114 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3150 | pt-ekg+ryt |  |  | 125 | 111 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3151 | pt-ekg,tk |  |  | 1990 | 1324 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3152 | pt-ekg-12 |  |  | 497331 | 161117 | 100% | name+values | 99.6 | [0, 0, 0, 0, 0, 0, 1, 1, 1] |  | N[25968] |  |  |  | Patient |  |
+| 3153 | pt-ekg-15 |  |  | 2021 | 1595 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3154 | pt-ekg-24a |  |  | 1020 | 923 | 100% | name | 100 |  |  | N[8] |  |  |  | Patient |  |
+| 3155 | pt-ekg-24h |  |  | 2419 | 2278 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3156 | pt-ekg-48l |  |  | 254 | 242 | 100% | name | 100 |  |  | N[16] |  |  |  | Patient |  |
+| 3157 | pt-ekg-6tk |  |  | 2466 | 646 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3158 | pt-ekg-atk |  |  | 112629 | 37352 | 100% | name | 100 |  |  | N[25244] |  |  |  | Patient |  |
+| 3159 | pt-ekg-fal |  |  | 273 | 160 | 100% | name | 100 |  |  | N[262] |  |  |  | Patient |  |
+| 3160 | pt-ekg-fas |  |  | 410 | 253 | 100% | name | 100 |  |  | N[203] |  |  |  | Patient |  |
+| 3161 | pt-ekg-mon |  |  | 4596 | 2248 | 100% | name | 100 |  |  | N[4590] |  |  |  | Patient |  |
+| 3162 | pt-ekg-muu |  |  | 151 | 139 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3163 | pt-ekg-oma |  |  | 91525 | 29994 | 100% | name+values | 99.93 | [0, 0, 0, 0, 0, 0, 1, 1, 1] |  | N[1301] |  |  |  | Patient |  |
+| 3164 | pt-ekg-os |  |  | 1784 | 1165 | 100% | name | 96.19 |  |  |  |  |  |  | Patient |  |
+| 3165 | pt-ekg-pa |  |  | 9285 | 7750 | 100% | name | 100 |  |  | N[169] |  |  |  | Patient | Long-term / prolonged |
+| 3166 | pt-ekg-pa1 |  |  | 198 | 194 | 100% | name | 100 |  |  | N[6] |  |  |  | Patient |  |
+| 3167 | pt-ekg-ras |  |  | 311 | 282 | 100% | name | 100 |  |  | N[233] |  |  |  | Patient |  |
+| 3168 | pt-ekg-te |  |  | 549 | 305 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3169 | pt-ekg-tk |  |  | 3004 | 2064 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3170 | pt-ekg/päi |  |  | 1564 | 991 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3171 | pt-ekg/päiv |  |  | 753 | 587 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3172 | pt-ekg12os |  |  | 2657 | 1177 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3173 | pt-ekg15 |  |  | 1636 | 1172 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3174 | pt-ekgkipu |  |  | 204 | 169 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3175 | pt-ekgkons |  |  | 1232 | 1013 | 100% | name | 100 |  |  | N[24] |  |  |  | Patient |  |
+| 3176 | pt-ekgoma |  |  | 415 | 282 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3177 | pt-enmg |  |  | 132 | 121 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3178 | pt-sik |  |  | 286 | 274 | 100% | name | 100 |  |  | N[165] |  |  | EKG, sikiö | Patient |  |
 

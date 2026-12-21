@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 6555,
+      "loinc_name_guess": "Cytomegalovirus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 6556,
+      "loinc_name_guess": "Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 6557,
+      "loinc_name_guess": "Cytomegalovirus Ab in Serum"
+    },
+    {
+      "row_id": 6558,
+      "loinc_name_guess": "Cytomegalovirus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6559,
+      "loinc_name_guess": "Cytomegalovirus IgG Ab [Units/volume] in Serum by Immunoassay"
+    },
+    {
+      "row_id": 6560,
+      "loinc_name_guess": "Cytomegalovirus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6561,
+      "loinc_name_guess": "Cytomegalovirus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6562,
+      "loinc_name_guess": "Cytomegalovirus IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6563,
+      "loinc_name_guess": "Cytomegalovirus IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6564,
+      "loinc_name_guess": "Cytomegalovirus IgG Ab in Serum"
+    },
+    {
+      "row_id": 6565,
+      "loinc_name_guess": "Cytomegalovirus IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6566,
+      "loinc_name_guess": "Cytomegalovirus Ab in Serum"
+    },
+    {
+      "row_id": 6567,
+      "loinc_name_guess": "Puumala virus Ab in Serum"
+    },
+    {
+      "row_id": 6568,
+      "loinc_name_guess": "Puumala virus IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6569,
+      "loinc_name_guess": "Puumala virus IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6570,
+      "loinc_name_guess": "Puumala virus IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6571,
+      "loinc_name_guess": "Puumala virus IgG Ab in Serum"
+    },
+    {
+      "row_id": 6572,
+      "loinc_name_guess": "Puumala virus IgM Ab [Presence] in Serum by Rapid immunoassay"
+    },
+    {
+      "row_id": 6573,
+      "loinc_name_guess": "Puumala virus IgM Ab [Presence] in Serum by Rapid immunoassay"
+    },
+    {
+      "row_id": 6574,
+      "loinc_name_guess": "Puumala virus IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6575,
+      "loinc_name_guess": "Puumala virus Ab in Serum"
+    }
+  ],
+  "reflection": "In group 144, several serology codes (`s-cmvab`, `s-puumab`, `s-puumabg`, `s-puumabm`, `s-cytomegalovirus,vasta-aineet`) lack units and have mostly missing numeric values, making it ambiguous whether `s-cmvab` / `s-puumab` represent single total-antibody assays or IgG+IgM order panels. Additionally, `s-puumabg` has low-magnitude numeric deciles (`0.11–3.05`) without a unit, which could correspond either to arbitrary `[Units/volume]` or an optical-density `[Ratio]`/index. For `s-cmvabg` without a unit (row 6561), `ABOVE` + `BELOW` totaling 81% alongside reference range `[0,12]` clearly confirms a censored quantitative `[Units/volume]` assay, whereas `s-cmvabm` (row 6563) and `s-puumabm` (row 6569) have >80% `POS`+`NEG` text results despite small shares of numeric values."
+}

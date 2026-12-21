@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,31 +158,51 @@ Here is group 98 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4427 | b-erblas | e9/l | e9/l | 2891 | 1624 | 47% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Blood |  |
-| 4428 | b-erblas |  |  | 3289 | 1666 | 53% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 4429 | b-erblast | e9/l | e9/l | 677775 | 92811 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[224260] |  |  |  | Blood |  |
-| 4430 | b-erblast |  |  | 96432 | 27628 | 12% | name | 100 |  |  | N[7517] | BELOW 97% |  |  | Blood |  |
-| 4431 | b-erytroblasti | e9/l | e9/l | 1459 | 814 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] |  |  |  |  | Blood |  |
-| 4432 | b-erytroblastit | e9/l | e9/l | 230510 | 33938 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[961];A[4580];H[1113] |  |  |  | Blood |  |
-| 4433 | b-erytroblastit |  |  | 1776 | 1273 | 1% | name | 100 |  | AF[,0.02] AM[,0.02] | N[9] |  |  |  | Blood |  |
-| 4434 | b-erytroblastit,absoluuttiset,automaattidiffi | e9/l | e9/l | 11113 | 6063 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[808] |  |  |  | Blood |  |
-| 4435 | b-erytroblastit,absoluuttiset,automaattidiffi |  |  | 525 | 424 | 5% | name+values | 50.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[182] | BELOW 49% |  |  | Blood |  |
-| 4436 | ekg,24hrekisteröinti |  |  | 949 | 913 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4437 | ekg-te |  |  | 629 | 319 | 100% | name | 100 |  |  |  |  | EKG, telemetria |  |  |  |
-| 4438 | erblast |  |  | 974 | 657 | 100% | name+values | 23.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | BELOW 24% |  |  |  |  |
-| 4439 | erytroblastit | e9/l | e9/l | 256126 | 46318 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[136684];A[3537];H[4751] |  |  |  |  |  |
-| 4440 | erytroblastit |  |  | 5798 | 4004 | 2% | name | 100 |  | AF[,0.02] AM[,0.02] | N[461] | BELOW 7% |  |  |  |  |
-| 4441 | l-erblast | u/100leuk | u/100leuk | 1314 | 418 | 85% | name+unit+values | 0 | [1, 1, 1, 1, 2, 2, 3, 5, 9] |  |  |  |  |  | Leukocyte |  |
-| 4442 | p-ohbutyr | mmol/l | mmol/l | 1116 | 413 | 74% | name+unit+values | 2.78 | [0.13, 0.2, 0.33, 0.5, 0.79, 1.15, 1.81, 2.6, 3.8] | AF[0,0.3] AM[0,0.3] | N[50];A[537];H[248];HH[21] |  | P -Beeta-hydroksibutyraatti |  | Plasma |  |
-| 4443 | s-17hprog | nmol/l | nmol/l | 681 | 344 | 92% | name+unit+values | 0 | [0.6, 1, 1.4, 1.9, 2.6, 3.8, 5.4, 13.3, 81] |  | N[87];A[148];H[71] |  | S -Hydroksiprogesteroni (17-) |  | Serum |  |
-| 4444 | s-5hiaa | nmol/l | nmol/l | 11195 | 3181 | 99% | name+unit+values | 0.06 | [45, 54, 62, 72, 83, 99, 127, 204, 554] | AF[0,123] AM[0,123] | N[2085];A[2559];H[915] |  | S-Hydroksi-indolyyliasetaatti (5-) |  | Serum |  |
-| 4445 | s-dheas | umol/l | umol/l | 4087 | 3163 | 92% | name+unit+values | 0.02 | [1.1, 1.9, 2.8, 3.7, 4.5, 5.4, 6.6, 7.9, 10] | AF[1.7,9.2] AM[3.5,11.6] | N[1066];A[385];L[125];H[125] |  | S -Dehydroepiandrosteroni, sulfaatti |  | Serum |  |
-| 4446 | s-epo | iu/l | iu/l | 2562 | 2029 | 26% | name+unit+values | 0.43 | [4.9, 6.9, 8.8, 10.7, 13, 15.4, 19.6, 28.8, 50.1] | AF[4.3,29] AM[4.3,29] | N[356];A[662];L[24];H[24] |  | S -Erytropoietiini |  | Serum |  |
-| 4447 | s-epo | u/l | u/l | 6837 | 5459 | 70% | name+unit+values | 0 | [4.4, 6.4, 8, 9.8, 11.8, 14.3, 18.3, 27.3, 55.9] | AF[5.4,21.8] AM[5.4,21.8] | N[1292];A[1398];L[427];H[604] |  | S -Erytropoietiini |  | Serum |  |
-| 4448 | s-kerulo | g/l | g/l | 1618 | 1533 | 37% | name+unit+values | 0.31 | [0.2, 0.23, 0.24, 0.26, 0.27, 0.29, 0.3, 0.32, 0.35] | AF[0.16,0.45] AM[0.22,0.48] | N[239];A[418] |  | S -Keruloplasmiini |  | Serum |  |
-| 4449 | s-kerulo | mg/l | mg/l | 2336 | 2202 | 54% | name+unit+values | 0.17 | [205, 235, 253, 272, 292, 310, 329, 354, 392] | AF[200,600] AM[200,600] MF[200,600] MM[200,600] | N[862];A[100];L[38];H[9] |  | S -Keruloplasmiini |  | Serum |  |
-| 4450 | s-mtx | umol/l | umol/l | 4974 | 528 | 88% | name+unit+values | 0.72 | [0.09, 0.12, 0.16, 0.24, 0.4, 0.72, 1.13, 2, 6.8] |  | N[846];A[26] |  | S -Metotreksaatti |  | Serum |  |
-| 4451 | s-mtx |  |  | 684 | 241 | 12% | name | 82.46 |  |  | N[12] | BELOW 53% | S -Metotreksaatti |  | Serum |  |
-| 4452 | s-ohkarba | umol/l | umol/l | 4339 | 1740 | 84% | name+unit+values | 0.02 | [27, 36, 42, 48, 55, 62, 69, 81, 100] | AF[30,160] AM[30,160] | N[1045];A[453];L[231];H[19] |  | S -Hydroksikarbatsepiini (10-) |  | Serum |  |
-| 4453 | s-ohkarba |  |  | 823 | 460 | 16% | name+values | 53.95 | [25, 34, 41, 48, 54, 60, 70, 85, 105] | AF[30,120] AM[30,120] | N[7];A[226];L[39] | BELOW 25% | S -Hydroksikarbatsepiini (10-) |  | Serum |  |
+| 4433 | -tif1y |  |  | 874 | 765 | 100% | name | 100 |  |  | A[14] | NEG 98% |  |  |  |  |
+| 4434 | b-diff |  |  | 144 | 49 | 100% | name | 100 |  |  | N[144] |  |  |  | Blood |  |
+| 4435 | b-diff-mik |  |  | 5213 | 1828 | 100% | name | 100 |  |  | N[28] |  |  |  | Blood |  |
+| 4436 | b-diffi,bas | % | % | 125 | 76 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[0,1] | N[107] |  |  |  | Blood |  |
+| 4437 | b-diffi,eos | % | % | 127 | 77 | 100% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 5, 7] | AF[1,6] | N[97];L[15] |  |  |  | Blood |  |
+| 4438 | b-diffi,l-mon | % | % | 105 | 64 | 100% | name+unit+values | 0 | [2, 4, 5, 5, 7, 8, 10, 11, 15] | AM[2,10] | N[72] |  |  |  | Blood |  |
+| 4439 | b-diffi,lymf | % | % | 131 | 78 | 100% | name+unit+values | 0 | [15, 22, 25, 29, 33, 36, 40, 46, 57] | AF[15,45] | N[91];H[26] |  |  |  | Blood |  |
+| 4440 | b-diffi,mon | % | % | 129 | 77 | 100% | name+unit+values | 0 | [3, 4, 4, 5, 6, 7, 8, 10, 13] | AF[2,10] | N[101] |  |  |  | Blood |  |
+| 4441 | b-diffi,nlt | % | % | 129 | 78 | 100% | name+unit+values | 0 | [23, 37, 43, 48, 53, 57, 61, 67, 72] | AF[40,75] | N[91];L[30] |  |  |  | Blood |  |
+| 4442 | b-diffi,nst | % | % | 130 | 78 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 2, 2, 4, 8] | AF[0,5] | N[108] |  |  |  | Blood |  |
+| 4443 | b-diffi-k |  |  | 136 | 89 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4444 | b-diffi-kd |  |  | 16103 | 3750 | 100% | name | 100 |  |  | N[113] |  |  |  | Blood |  |
+| 4445 | b-diffi-m |  |  | 8771 | 2642 | 100% | name | 100 |  |  | N[184] |  |  |  | Blood | Supine (lying down) |
+| 4446 | b-diffihy |  |  | 105 | 93 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4447 | b-diffik |  |  | 141 | 45 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4448 | b-diffim |  |  | 1623 | 597 | 100% | name | 100 |  |  | N[292] |  |  |  | Blood |  |
+| 4449 | b-diffmik |  |  | 10901 | 3222 | 100% | name | 100 |  |  | N[176] |  |  |  | Blood |  |
+| 4450 | b-difftark |  |  | 1574 | 822 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4451 | b-difmorf |  |  | 650 | 274 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4452 | b-kdiffi,b-baso | e9/l | e9/l | 465 | 59 | 98% | name+unit | 0 |  | AF[0,0.09] AM[0,0.09] |  |  |  |  | Blood |  |
+| 4453 | b-kdiffi,b-eos | e9/l | e9/l | 466 | 59 | 98% | name+unit | 0 |  | AF[0.01,0.4] AM[0.01,0.4] | N[253];L[184];H[29] |  |  |  | Blood |  |
+| 4454 | b-kdiffi,b-lymf | e9/l | e9/l | 466 | 59 | 98% | name+unit | 0 |  | AF[1.2,3.5] AM[1.2,3.5] | N[401] |  |  |  | Blood |  |
+| 4455 | b-kdiffi,b-monos | e9/l | e9/l | 466 | 59 | 98% | name+unit | 0 |  | AF[0.2,0.8] AM[0.2,0.8] | N[387] |  |  |  | Blood |  |
+| 4456 | b-kdiffi,b-neut | e9/l | e9/l | 468 | 59 | 98% | name+unit | 0 |  | AF[1.6,6.3] AM[1.6,6.3] | N[408] |  |  |  | Blood |  |
+| 4457 | b-kdiffi,baso | % | % | 469 | 60 | 98% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.3, 0.4, 0.4, 0.5, 0.6, 0.8] | AF[0,1] AM[0,1] | N[453];H[16] |  |  |  | Blood |  |
+| 4458 | b-kdiffi,eos | % | % | 469 | 60 | 98% | name+unit+values | 0 | [0, 0, 0, 0.1, 1.3, 2.1, 2.5, 3.4, 4.6] | AF[1,6] AM[1,6] | N[233];L[227];H[9] |  |  |  | Blood |  |
+| 4459 | b-kdiffi,lymf | % | % | 473 | 60 | 98% | name+unit+values | 0 | [18.3, 21.1, 22.8, 24, 25.9, 27.2, 29.7, 32.9, 40.4] | AF[18,52] AM[18,52] | N[423] |  |  |  | Blood |  |
+| 4460 | b-kdiffi,mono | % | % | 472 | 60 | 98% | name+unit+values | 0 | [6.2, 7.2, 7.9, 8.4, 9, 9.7, 10.3, 10.8, 11.6] | AF[4,12] AM[4,12] | N[439] |  |  |  | Blood |  |
+| 4461 | b-kdiffi,neut | % | % | 467 | 59 | 96% | name+unit | 0 |  | AF[35,72] AM[35,72] | N[421] |  |  |  | Blood |  |
+| 4462 | b-konedif,baso |  |  | 410 | 106 | 100% | name+values | 0 | [0.1, 0.2, 0.2, 0.3, 0.3, 0.4, 0.4, 0.5, 0.6] |  |  |  |  |  | Blood |  |
+| 4463 | b-konedif,eos |  |  | 410 | 106 | 100% | name+values | 0 | [0.2, 1, 1.5, 2.1, 2.6, 3.2, 3.6, 4.5, 5.4] |  |  |  |  |  | Blood |  |
+| 4464 | b-konedif,lymf |  |  | 410 | 106 | 100% | name+values | 0 | [16.2, 18.5, 20.7, 23, 25.5, 27.5, 29.6, 33, 37.5] |  |  |  |  |  | Blood |  |
+| 4465 | b-konedif,lymph | % | % | 1312 | 591 | 100% | name+unit+values | 0 | [18, 23, 26, 29, 31, 34, 36, 39, 43] |  |  |  |  |  | Blood |  |
+| 4466 | b-konedif,monos |  |  | 410 | 106 | 100% | name+values | 0 | [6, 7, 7.8, 8.4, 9, 9.7, 10.2, 11, 12.4] |  |  |  |  |  | Blood |  |
+| 4467 | b-konedif,mxd | % | % | 1306 | 588 | 100% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 12, 14] |  |  |  |  |  | Blood |  |
+| 4468 | b-konedif,neut | % | % | 1304 | 587 | 100% | name+unit+values | 0 | [47, 51, 55, 57, 60, 63, 66, 69, 74] |  |  |  |  |  | Blood |  |
+| 4469 | b-konedif,neutro |  |  | 412 | 106 | 100% | name+values | 0 | [48.6, 54.1, 57, 59.4, 61.9, 64.1, 67.1, 70, 73.6] |  |  |  |  |  | Blood |  |
+| 4470 | b-konedif,neuttot | e9/l | e9/l | 1301 | 586 | 100% | name+unit+values | 0 | [2.4, 2.8, 3, 3.3, 3.7, 4.1, 4.6, 5.2, 6.3] |  |  |  |  |  | Blood |  |
+| 4471 | b-tdif-fc |  |  | 302 | 233 | 100% | name | 100 |  |  | N[38] |  |  |  | Blood | Flow cytometry |
+| 4472 | konediffi,baso | % | % | 2384 | 778 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  |
+| 4473 | konediffi,eos | % | % | 2392 | 779 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] |  |  |  |  |  |  |  |
+| 4474 | konediffi,lym | % | % | 2407 | 780 | 100% | name+unit+values | 0 | [16, 20, 24, 27, 29, 32, 34, 37, 42] |  |  |  |  |  |  |  |
+| 4475 | konediffi,mono | % | % | 2404 | 780 | 100% | name+unit+values | 0 | [6, 7, 8, 9, 9, 10, 10, 11, 12] |  |  |  |  |  |  |  |
+| 4476 | konediffi,neut | % | % | 2399 | 779 | 100% | name+unit+values | 0 | [43, 48, 52, 54, 57, 60, 63, 67, 73] |  |  |  |  |  |  |  |
+| 4477 | konediffi,neuttot | e9/l | e9/l | 2378 | 778 | 100% | name+unit+values | 0 | [2.1, 2.5, 2.9, 3.3, 3.6, 4, 4.6, 5.5, 7.1] |  |  |  |  |  |  |  |
+| 4478 | s-tif1g-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 4479 | tif1y |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 90% |  |  |  |  |
 

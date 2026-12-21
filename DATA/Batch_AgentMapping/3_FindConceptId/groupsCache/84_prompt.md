@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,143 +142,240 @@ Here is group 84.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 24,831,800 |
-| 3006576 | Bicarbonate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 9,677,810 |
-| 3015235 | Bicarbonate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 953,280 |
-| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 1,240,060 |
-| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 98,080 |
-| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 14,910 |
-| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 4,651,140 |
-| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 102,780 |
-| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 836,870 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
-| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 0.954 | 197,850 |
-| 3007628 | Bicarbonate [Moles/volume] standard in Venous blood | LOINC | TRUE | mmol/L | 0.938 | 1,034,110 |
-| 3014218 | Bicarbonate [Moles/volume] standard in Arterial blood | LOINC | TRUE | mmol/L | 0.937 | 3,062,860 |
-| 3004490 | Bicarbonate [Moles/volume] standard in Capillary blood | LOINC | TRUE | mmol/L | 0.936 | 0 |
-| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.931 | 144,830 |
-| 3002106 | Lactate [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.918 | 2,740 |
-| 3031266 | Glucose [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.913 | 794,670 |
-| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.913 | 0 |
-| 3005949 | Lactate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.913 | 27,320 |
-| 3033408 | Glucose [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.912 | 348,250 |
-| 3040968 | Lactate [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.912 | 2,370 |
-| 3035561 | Lactate [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.911 | 277,570 |
-| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.910 | 15,729,290 |
-| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.908 | 0 |
-| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.907 | 2,402,890 |
-| 3004077 | Glucose [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.904 | 14,238,870 |
-| 1616794 | Bicarbonate [Moles/volume] in Central venous blood | LOINC | TRUE | mmol/L | 0.902 | 0 |
-| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.901 | 3,902,940 |
-| 3018650 | Bicarbonate [Moles/volume] in Venous cord blood | LOINC | TRUE | mmol/L | 0.895 | 105,290 |
-| 1761753 | Glucose [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.893 | 0 |
-| 3025817 | Bicarbonate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.892 | 275,350 |
-| 3017809 | Bicarbonate [Moles/volume] in Arterial cord blood | LOINC | TRUE | mmol/L | 0.892 | 584,490 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
-| 3024655 | Bicarbonate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.878 | 110,840 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
-| 1617100 | Bicarbonate [Moles/volume] standard in Central venous blood | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
-| 3016293 | Bicarbonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 32,866,510 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.873 | 0 |
-| 3027389 | Bicarbonate [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.872 | 0 |
-| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.870 | 0 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
-| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.868 | 0 |
-| 3966401 | Fasting glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.861 | 0 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 42868453 | Bicarbonate [Moles/volume] standard in Plasma | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 36305033 | Bicarbonate goal [Moles/volume] Blood | LOINC | TRUE |  | 0.859 | 0 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
-| 3006538 | Bicarbonate [Moles/volume] standard in Mixed venous blood | LOINC | TRUE | mmol/L | 0.855 | 0 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
-| 648264 | Glucose [Measurement] in Arterial blood | LOINC | FALSE |  | 0.852 | 0 |
-| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
-| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.851 | 28,332,170 |
-| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.851 | 0 |
-| 648698 | Glucose [Measurement] in Venous blood | LOINC | FALSE |  | 0.850 | 0 |
-| 3041008 | Bicarbonate [Moles/volume] standard in Arterial cord blood | LOINC | TRUE | mmol/L | 0.850 | 0 |
-| 3037749 | Bicarbonate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.849 | 41,200 |
-| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.847 | 7,220 |
-| 3040637 | Bicarbonate [Moles/volume] standard in Venous cord blood | LOINC | TRUE | mmol/L | 0.847 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
-| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.836 | 1,504,690 |
-| 647347 | Glucose [Measurement] in Capillary blood | LOINC | FALSE |  | 0.835 | 0 |
-| 3035173 | Hydrogen ion [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.833 | 0 |
-| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.832 | 22,960 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.829 | 534,400 |
-| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.824 | 207,270 |
-| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
-| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.820 | 0 |
-| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.817 | 7,160 |
-| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
-| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.812 | 0 |
-| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.805 | 554,540 |
-| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
-| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.787 | 0 |
-| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.786 | 0 |
-| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.782 | 0 |
-| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.779 | 0 |
-| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.776 | 2,080,280 |
-| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.769 | 0 |
-| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
-| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.763 | 37,530 |
-| 3964676 | Basic metabolic and hematocrit panel - Blood | LOINC | TRUE |  | 0.762 | 0 |
-| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
-| 3041230 | Basic metabolic panel - Blood | LOINC | TRUE |  | 0.757 | 938,260 |
-| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.757 | 2,300,850 |
-| 1260092 | Basic metabolic with hemoglobin and hematocrit panel - Blood | LOINC | TRUE |  | 0.755 | 0 |
-| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
-| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.748 | 1,095,870 |
-| 3013885 | Electrolytes 3 panel - Body fluid | LOINC | TRUE |  | 0.696 | 0 |
+| 3006257 | Acetylcholine receptor Ab [Moles/volume] in Serum | LOINC | TRUE | nmol/L | 1.000 | 23,290 |
+| 3028300 | Cannabinoids [Presence] in Urine | LOINC | TRUE |  | 1.000 | 647,870 |
+| 43533388 | Cannabinoids [Presence] in Urine by Screen method >50 ng/mL | LOINC | TRUE |  | 1.000 | 371,900 |
+| 3001019 | Free T4 and TSH panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 926,070 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 1.000 | 10,283,980 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 1.000 | 545,330 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 1.000 | 622,250 |
+| 3009201 | Thyrotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 78,070,970 |
+| 3045284 | traMADol [Presence] in Urine | LOINC | TRUE |  | 1.000 | 23,580 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 16,525,740 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 1.000 | 1,614,860 |
+| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.988 | 0 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.971 | 1,516,890 |
+| 40771478 | Acetylcholine receptor Ab [Moles/volume] in Serum by Immunoassay | LOINC | TRUE | nmol/L | 0.961 | 0 |
+| 42868626 | Cannabinoids [Presence] in Urine by Screen method >20 ng/mL | LOINC | TRUE |  | 0.961 | 35,110 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 2,507,330 |
+| 3010454 | Acetylcholine receptor binding Ab [Moles/volume] in Serum | LOINC | TRUE | nmol/L | 0.954 | 70,260 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.952 | 38,655,570 |
+| 3001102 | Acetylcholine receptor Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.952 | 3,310 |
+| 3050388 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.941 | 1,001,130 |
+| 3023399 | Thyrotropin [Units/volume] in Blood | LOINC | TRUE | 10*-3.[iU]/L | 0.933 | 103,253,800 |
+| 3013542 | traMADol [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.930 | 223,770 |
+| 647628 | Cannabinoids synthetic [Presence] in Urine | LOINC | FALSE |  | 0.926 | 0 |
+| 3009272 | traMADol [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.925 | 728,920 |
+| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.925 | 0 |
+| 1260020 | traMADol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.920 | 0 |
+| 3043403 | Acetylcholine receptor blocking Ab [Moles/volume] in Serum | LOINC | TRUE | nmol/L | 0.919 | 1,270 |
+| 3027171 | Acetylcholine receptor binding Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.918 | 4,490 |
+| 3006932 | Cannabinoids [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.918 | 20,704,000 |
+| 36304997 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.917 | 66,300 |
+| 3035283 | Acetylcholine receptor ganglionic neuronal Ab [Moles/volume] in Serum | LOINC | TRUE | umol/L | 0.915 | 16,610 |
+| 42529524 | Mycobacterium avium tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.912 | 0 |
+| 3018646 | Tetrahydrocannabinol [Presence] in Urine by Screen method >50 ng/mL | LOINC | TRUE |  | 0.911 | 625,400 |
+| 42528656 | Mycobacterium bovis tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.910 | 0 |
+| 645669 | Acetylcholine receptor Ab [Measurement] in Serum | LOINC | FALSE |  | 0.906 | 0 |
+| 3043428 | Acetylcholine receptor modulation Ab [Moles/volume] in Serum | LOINC | TRUE | nmol/L | 0.905 | 0 |
+| 1001790 | Cortisol post CRH stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.904 | 0 |
+| 1616317 | Hemoglobin [Mass/volume] in Capillary blood by Oximetry | LOINC | TRUE | g/L | 0.903 | 0 |
+| 1091321 | Hemoglobin [Mass/volume] in Venous blood by calculation | LOINC | TRUE | g/L | 0.903 | 0 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.902 | 11,465,700 |
+| 3048446 | Mycobacterium tuberculosis tuberculin stimulated gamma interferon/Mitogen stimulated gamma interferon [Units/volume] in Control Blood | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 686,690 |
+| 1617039 | Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 0 |
+| 1002216 | Hemoglobin [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 1616941 | Acetylcholine receptor binding IgG+IgM Ab [Moles/volume] in Serum by Immunoassay | LOINC | TRUE | nmol/L | 0.898 | 1,540 |
+| 3016735 | Thyrotropin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.898 | 2,990 |
+| 3966709 | Cortisol and 17-Hydroxyprogesterone post corticotropin stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.897 | 0 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.896 | 3,020 |
+| 21490721 | Hemoglobin [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.896 | 0 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.894 | 0 |
+| 3014310 | Cannabinoids [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.894 | 576,000 |
+| 3027700 | Thyrotropin [Units/volume] in Serum or Plasma --baseline | LOINC | TRUE | 10*-3.[iU]/L | 0.893 | 0 |
+| 3965511 | Cortisol post arginine stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
+| 3006239 | Hemoglobin [Mass/volume] in Arterial blood by Oximetry | LOINC | TRUE | g/L | 0.890 | 934,310 |
+| 645740 | traMADol [Measurement] in Urine | LOINC | FALSE |  | 0.890 | 0 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.889 | 0 |
+| 46235392 | Hemoglobin [Mass/volume] in Venous blood by Oximetry | LOINC | TRUE | g/L | 0.889 | 97,550 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 40766800 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.888 | 1,258,310 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 646979 | Cannabinoids [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
+| 647250 | Thyrotropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
+| 3000481 | Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.884 | 0 |
+| 3019025 | Thyrotropin.long acting [Units/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.884 | 0 |
+| 21494125 | Th-To Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.882 | 1,460 |
+| 3028064 | Tetrahydrocannabinol [Presence] in Urine | LOINC | TRUE |  | 0.882 | 1,599,510 |
+| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 0.881 | 156,950 |
+| 3019260 | Tetrahydrocannabinol [Presence] in Urine by Screen method >100 ng/mL | LOINC | TRUE |  | 0.881 | 8,720 |
+| 21492215 | traMADol [Presence] in Blood by Confirmatory method | LOINC | TRUE |  | 0.879 | 2,480 |
+| 36305335 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.876 | 935,450 |
+| 3038351 | Mycobacterium bovis tuberculin stimulated gamma interferon-control stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.876 | 0 |
+| 42869528 | Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative | LOINC | TRUE |  | 0.876 | 754,360 |
+| 3037955 | Cannabinoids [Presence] in Blood | LOINC | TRUE |  | 0.875 | 4,140 |
+| 3022817 | Tetrahydrocannabinol [Presence] in Urine by Screen method >20 ng/mL | LOINC | TRUE |  | 0.874 | 63,540 |
+| 3029985 | Thyrotropin [Units/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.872 | 0 |
+| 3964981 | Cortisol post dose insulin IV panel - Serum or Plasma | LOINC | TRUE |  | 0.871 | 0 |
+| 3032971 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by Detection limit <= 0.01 ng/mL | LOINC | TRUE | ug/L | 0.871 | 480,220 |
+| 645703 | Hemoglobin [Measurement] in Arterial blood | LOINC | FALSE |  | 0.871 | 0 |
+| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.870 | 359,320 |
+| 3027772 | Cannabinoids [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 55,780 |
+| 3030198 | Thyrotropin [Units/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.869 | 0 |
+| 649284 | Hemoglobin [Measurement] in Venous blood | LOINC | FALSE |  | 0.868 | 0 |
+| 21492216 | traMADol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.868 | 21,860 |
+| 3046029 | Thyrotropin [Units/volume] in Serum or Plasma --pre dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.868 | 0 |
+| 3047203 | Thyrotropin [Units/volume] in Serum or Plasma --1 hour post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.868 | 0 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.867 | 795,060 |
+| 36659744 | Cortisol.free post corticotropin stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.867 | 0 |
+| 3030538 | Thyrotropin [Units/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
+| 3018930 | Thyrotropin [Units/volume] in Serum or Plasma --pre dose TRH IV | LOINC | TRUE | 10*-3.[iU]/L | 0.864 | 0 |
+| 37208545 | Cardiac troponin I mass concentration in serum by high sensitivity technique | SNOMED | TRUE |  | 0.864 | 0 |
+| 36305994 | Cortisol AM and PM panel - Serum or Plasma | LOINC | TRUE |  | 0.861 | 0 |
+| 3030381 | Thyrotropin [Units/volume] in Serum or Plasma --pre or post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.861 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3005758 | Thyrotropin [Units/volume] in Serum or Plasma --1 hour post dose TRH IV | LOINC | TRUE | 10*-3.[iU]/L | 0.860 | 0 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3030379 | Thyrotropin [Units/volume] in Serum or Plasma --1.5 hours post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.858 | 0 |
+| 1175900 | Thyroxine and Thyroxine.free panel - Serum or Plasma | LOINC | TRUE |  | 0.856 | 0 |
+| 1001608 | traMADol [Presence] in Meconium by Screen method | LOINC | TRUE |  | 0.853 | 2,330 |
+| 3027901 | Hemoglobin [Mass/volume] in Arterial cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
+| 3026820 | Hemoglobin [Mass/volume] in Venous cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
+| 3009559 | Thyrotropin [Units/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | 10*-3.[iU]/L | 0.849 | 0 |
+| 3009803 | traMADol [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.849 | 630,690 |
+| 44786767 | traMADol [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.849 | 44,600 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 43055279 | Th-To IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.845 | 0 |
+| 40768056 | Thyrotropin [Units/volume] in Serum or Plasma --pre or post XXX challenge | LOINC | TRUE | 10*-3.[iU]/L | 0.845 | 0 |
+| 1761659 | Cortisol free and total panel - Serum or Plasma | LOINC | TRUE |  | 0.843 | 0 |
+| 42868625 | Cannabinoids [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.836 | 319,410 |
+| 3041133 | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.834 | 0 |
+| 3000201 | Tetrahydrocannabinol [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.833 | 2,313,680 |
+| 3966551 | Cortisol, glucose and somatotropin post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
+| 46237003 | Prothrombin activity [Units/volume] in Platelet poor plasma by Coagulation assay --immediately after addition of factor II depleted plasma | LOINC | TRUE | 10*3.[iU]/L | 0.832 | 0 |
+| 3005951 | Thyrotropin [Units/volume] in Serum or Plasma --1st specimen post XXX challenge | LOINC | TRUE | 10*-3.[iU]/L | 0.830 | 0 |
+| 1616470 | Cortisol, glucose, and somatotropin post arginine stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.828 | 0 |
+| 3966140 | 17-Hydroxyprogesterone post corticotropin stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.827 | 0 |
+| 1091858 | Prothrombin time (PT) factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.824 | 0 |
+| 40763951 | Prothrombin time (PT) in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | s | 0.820 | 0 |
+| 36305197 | Thyroglobulin and thyroperoxidase Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
+| 3029461 | Hemoglobin [Mass/volume] in Arterial cord blood by calculation | LOINC | TRUE | g/L | 0.818 | 5,240 |
+| 3041343 | Estrogen receptor Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.818 | 11,420 |
+| 3041608 | Progesterone receptor Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.816 | 11,390 |
+| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.814 | 0 |
+| 1175464 | Levothyroxine absorption panel - Serum or Plasma | LOINC | TRUE |  | 0.813 | 0 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.811 | 30,113,660 |
+| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.811 | 7,810 |
+| 40760890 | Thyroglobulin and Thyroglobulin Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.809 | 45,150 |
+| 3041041 | Hemoglobin [Mass/volume] in Cord blood | LOINC | TRUE | g/L | 0.802 | 2,080 |
+| 3003289 | Progesterone receptor [Interpretation] in Tissue | LOINC | TRUE |  | 0.800 | 4,870 |
+| 40759839 | Ma+Ta Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.799 | 0 |
+| 3032069 | Thyrotropin Ab [Presence] in Serum | LOINC | TRUE |  | 0.797 | 7,340 |
+| 40759863 | PL-7 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.792 | 8,540 |
+| 40759864 | PL-12 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.789 | 8,540 |
+| 42528824 | Thyrotropin receptor Ab [Presence] in Serum | LOINC | TRUE |  | 0.787 | 0 |
+| 3036055 | Teichoate Ab [Presence] in Serum | LOINC | TRUE |  | 0.781 | 0 |
+| 21494124 | Th-To Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | 10*3.[arb'U]/L | 0.780 | 3,100 |
+| 42529573 | Ha Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.780 | 0 |
+| 42870557 | Ma1 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.780 | 0 |
+| 40766171 | PCA-Tr Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.776 | 1,320 |
+| 3017800 | H Ab [Presence] in Serum | LOINC | TRUE |  | 0.775 | 0 |
+| 3004390 | Estrogen receptor [Interpretation] in Tissue | LOINC | TRUE |  | 0.773 | 4,480 |
+| 37174353 | Percentage of time in target glucose range to total glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.771 | 0 |
+| 40759872 | PML Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.770 | 0 |
+| 3051822 | Thyroxine (T4) Ab [Presence] in Serum | LOINC | TRUE |  | 0.770 | 1,520 |
+| 40768034 | Tm Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.768 | 0 |
+| 3966430 | Hro Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.767 | 0 |
+| 3013055 | A Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.766 | 0 |
+| 36305936 | Inhibin A and B panel - Serum or Plasma | LOINC | TRUE |  | 0.766 | 0 |
+| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.759 | 0 |
+| 40758283 | Biotinidase panel - Serum or Plasma | LOINC | TRUE |  | 0.759 | 0 |
+| 40770911 | Transcortin and Cortisol.free panel - Serum or Plasma | LOINC | TRUE |  | 0.758 | 0 |
+| 3003431 | Cortisol [Interpretation] in Serum or Plasma--1 hour post dose corticotropin | LOINC | TRUE |  | 0.749 | 0 |
+| 44810004 | International normalized ratio time in therapeutic range expressed as percentage | SNOMED | TRUE |  | 0.741 | 0 |
+| 3002307 | Progesterone receptor [Mass/mass] in Tissue | LOINC | TRUE |  | 0.725 | 0 |
+| 3022156 | Cells.progesterone receptor/cells in Tissue by Immune stain | LOINC | TRUE | % | 0.725 | 7,340 |
+| 37019871 | Corticotropin post CRH stimulation panel - Plasma | LOINC | TRUE |  | 0.715 | 0 |
+| 37174373 | Percentage of readings in target range to total point-of-care capillary blood glucose readings using blood glucose meter | SNOMED | TRUE |  | 0.712 | 0 |
+| 3015210 | Progesterone receptor [Moles/mass] in Tissue | LOINC | TRUE | nmol/kg | 0.709 | 0 |
+| 4173097 | Estrogen-progesterone receptor assay measurement | SNOMED | TRUE |  | 0.708 | 0 |
+| 1617169 | Average glucose [Mass/volume] in Interstitial fluid during Reporting Period | LOINC | TRUE | mg/L | 0.698 | 0 |
+| 37174359 | Percentage of readings in target range to total self-monitored capillary blood glucose readings using blood glucose meter | SNOMED | TRUE |  | 0.690 | 0 |
+| 3028165 | Thyrotropin [Interpretation] in Specimen--post dose TRH | LOINC | TRUE |  | 0.688 | 0 |
+| 3045515 | ACTH stimulation test using IV corticosteroids in Serum or Plasma | LOINC | TRUE |  | 0.683 | 4,760 |
+| 1469495 | Continuous glucose monitoring time in ranges panel | LOINC | TRUE |  | 0.681 | 0 |
+| 37174355 | Percentage of time above level 2 hyperglycaemic threshold to total continuous glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.678 | 0 |
+| 37174356 | Percentage of time above level 1 hyperglycaemic threshold to total continuous glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.677 | 0 |
+| 43055246 | Days in therapeutic INR range/Days INR result determined [Ratio] | LOINC | TRUE | % | 0.675 | 0 |
+| 3032421 | Corticotropin [Mass/volume] in Plasma --1 hour post 100 ug CRH IV | LOINC | TRUE | ng/L | 0.675 | 0 |
+| 3051913 | Corticotropin [Mass/volume] in Plasma --2 hours post 1 ug/kg CRH IV | LOINC | TRUE | ng/L | 0.675 | 0 |
+| 3015671 | Corticotropin [Mass/volume] in Plasma by Radioimmunoassay (RIA) --1 hour post XXX challenge | LOINC | TRUE | ng/L | 0.674 | 0 |
+| 3025895 | Corticotropin [Mass/volume] in Plasma --1 hour post 1 ug/kg CRH IV | LOINC | TRUE | ng/L | 0.672 | 0 |
+| 3022751 | Corticotropin [Mass/volume] in Plasma by Radioimmunoassay (RIA) --2 hours post XXX challenge | LOINC | TRUE | ng/L | 0.671 | 0 |
+| 3008413 | Corticotropin [Mass/volume] in Plasma by Radioimmunoassay (RIA) --1 minute post XXX challenge | LOINC | TRUE | ng/L | 0.670 | 0 |
+| 648169 | Glucose [Measurement] in Interstitial fluid | LOINC | FALSE |  | 0.666 | 0 |
+| 1091739 | Glucose standard deviation/Glucose mean in Reporting Period Interstitial fluid by calculation | LOINC | TRUE | % | 0.664 | 0 |
+| 1617716 | Glucose measurements in range out of Total glucose measurements during reporting period | LOINC | TRUE | % | 0.663 | 0 |
+| 40769417 | Clot lysis estimate [Percentile] by Thromboelastography | LOINC | TRUE | % | 0.578 | 75,600 |
+| 44792519 | International normalised ratio within target range | SNOMED | TRUE |  | 0.561 | 0 |
+| 43533840 | Percent heparin inhibition [Ratio] in Serum | LOINC | TRUE | % | 0.560 | 2,760 |
+| 37174358 | Percentage of time below level 1 hypoglycaemic threshold to total continuous glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.553 | 0 |
+| 4105327 | Therapeutic compound measurement | SNOMED | TRUE |  | 0.552 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3869 | ab-vekaas |  |  | 8062 | 3461 | 100% | name | 100 |  |  | N[48] |  | aB-Verikaasuanalyysi (pO2,pCO2,pH,laskenta) |  | Arterial blood |  | Blood gas panel - Arterial blood |
-| 3870 | ab-verikaasuanalyysi,laaja |  |  | 3807 | 1933 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolyte panel - Arterial blood |
-| 3871 | ab-verikaasuanalyysi,laaja,astrupl |  |  | 1555 | 581 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolyte panel - Arterial blood |
-| 3872 | ab-verikaasuanalyysi,teho |  |  | 11928 | 2785 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
-| 3873 | bikarbonaatti(aktuaali),kapi | mmol/l | mmol/l | 3944 | 1562 | 96% | name+unit+values | 0 | [19.2, 21.3, 22.9, 24.1, 25.2, 26.4, 27.8, 29.9, 33.2] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[1600];A[296];L[842];H[1206] |  |  |  |  |  | Bicarbonate [Moles/volume] in Capillary blood |
-| 3874 | bikarbonaatti(aktuaali),kapillaariveri | mmol/l | mmol/l | 3757 | 1650 | 97% | name+unit+values | 0 | [18.5, 20.6, 22.1, 23.2, 24.2, 25.3, 26.5, 28.1, 30.9] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[622];A[952];L[531];H[559] |  |  |  |  |  | Bicarbonate [Moles/volume] in Capillary blood |
-| 3875 | bikarbonaatti(aktuaali),koneveri | mmol/l | mmol/l | 558 | 80 | 98% | name+unit+values | 0 | [21.8, 23, 23.7, 24.3, 24.8, 25.3, 25.7, 26.4, 27.2] |  |  |  |  |  |  |  | Bicarbonate [Moles/volume] in Blood |
-| 3876 | bikarbonaatti(aktuaali),laskimoveri | mmol/l | mmol/l | 7825 | 3896 | 96% | name+unit+values | 0 | [21, 23, 24.3, 25.2, 26.2, 27.1, 27.9, 29, 30.7] | AF[22,29] AM[22,29] MF[22,29] MM[22,29] | N[105];A[2565];L[47];H[19] |  |  |  |  |  | Bicarbonate [Moles/volume] in Venous blood |
-| 3877 | bikarbonaatti(aktuaali),valt | mmol/l | mmol/l | 750 | 303 | 88% | name+unit+values | 0 | [21.1, 23.1, 24.2, 25.2, 26.1, 27.1, 28.1, 29.4, 31.7] | AF[22,27] AM[22,27] | N[341];A[334];L[15];H[60] |  |  |  |  |  | Bicarbonate [Moles/volume] in Arterial blood |
-| 3878 | bikarbonaatti(aktuaali),valtimoveri | mmol/l | mmol/l | 1419 | 714 | 95% | name+unit+values | 0 | [20.1, 22.3, 23.5, 24.7, 25.8, 26.8, 28, 29.3, 32] | AF[22,27] AM[22,27] | N[150];A[469];L[54];H[277] |  |  |  |  |  | Bicarbonate [Moles/volume] in Arterial blood |
-| 3879 | cb-vekaas |  |  | 40130 | 10668 | 100% | name | 100 |  |  | N[18] |  | cB-Verikaasuanalyysi (pO2,pCO2,pH,laskenta) |  | Capillary blood |  | Blood gas panel - Capillary blood |
-| 3880 | cb-verikaasuanalyysi,kapillaarinäyte |  |  | 833 | 358 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas panel - Capillary blood |
-| 3881 | glukoosi(verikaasulaite),kap | mmol/l | mmol/l | 798 | 528 | 93% | name+unit+values | 0 | [4.8, 5.2, 5.6, 5.9, 6.4, 6.9, 7.5, 8.4, 10.7] | AM[4,6] | N[335];A[170];L[7];H[286] |  |  |  |  |  | Glucose [Moles/volume] in Capillary blood |
-| 3882 | glukoosi(verikaasulaite),kapillaariveri | mmol/l | mmol/l | 675 | 416 | 95% | name+unit+values | 0 | [4.9, 5.2, 5.6, 6, 6.5, 7.2, 8.2, 9.4, 12] | AF[4,6] AM[4,6] | N[119];A[181];H[216] |  |  |  |  |  | Glucose [Moles/volume] in Capillary blood |
-| 3883 | glukoosi(verikaasulaite),laskimoveri | mmol/l | mmol/l | 7059 | 3700 | 96% | name+unit+values | 0 | [5, 5.4, 5.8, 6.2, 6.6, 7.1, 7.9, 9.1, 11.6] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[30];A[4548];H[30] |  |  |  |  |  | Glucose [Moles/volume] in Venous blood |
-| 3884 | glukoosi(verikaasulaite),valtimoveri | mmol/l | mmol/l | 870 | 451 | 95% | name+unit+values | 0 | [5.3, 5.9, 6.5, 6.9, 7.5, 8.2, 9.1, 10.3, 12.9] | AF[4,6] AM[4,6] | N[55];A[442];H[241] |  |  |  |  |  | Glucose [Moles/volume] in Arterial blood |
-| 3885 | kalium(verikaasulaite),plasma | mmol/l | mmol/l | 7877 | 3961 | 94% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.5, 4.8] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.8] MM[3.3,4.8] | N[182];A[1093];L[46];H[30] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
-| 3886 | laktaatti(verikaasulaite),ka | mmol/l | mmol/l | 799 | 528 | 93% | name+unit+values | 0 | [0.8, 0.9, 1.1, 1.3, 1.4, 1.6, 1.8, 2.1, 2.6] | AM[0.5,1.6] | N[489];H[180] |  |  |  |  |  | Lactate [Moles/volume] in Capillary blood |
-| 3887 | laktaatti(verikaasulaite),kapillaariveri | mmol/l | mmol/l | 660 | 403 | 95% | name+unit+values | 0 | [0.9, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.3, 3.2] | AF[0.5,1.6] AM[0.5,1.6] | N[169];A[132];H[169] |  |  |  |  |  | Lactate [Moles/volume] in Capillary blood |
-| 3888 | laktaatti(verikaasulaite),laskimoveri | mmol/l | mmol/l | 7055 | 3698 | 96% | name+unit+values | 0 | [0.8, 0.9, 1.1, 1.2, 1.4, 1.5, 1.8, 2.1, 2.9] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[44];A[1273];H[11] |  |  |  |  |  | Lactate [Moles/volume] in Venous blood |
-| 3889 | laktaatti(verikaasulaite),valtimoveri | mmol/l | mmol/l | 812 | 401 | 95% | name+unit+values | 0 | [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.5, 1.9, 2.8] | AF[0.5,1.6] AM[0.5,1.6] | N[183];A[148];H[62] |  |  |  |  |  | Lactate [Moles/volume] in Arterial blood |
-| 3890 | natrium(verikaasulaite),plasma | mmol/l | mmol/l | 7886 | 3962 | 96% | name+unit+values | 0 | [130, 134, 136, 138, 139, 140, 141, 142, 144] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | N[151];A[2958];L[125];H[33] |  |  |  |  |  | Sodium [Moles/volume] in Serum or Plasma |
-| 3891 | vb-vekaas |  |  | 9897 | 3793 | 100% | name | 100 |  |  | N[881] |  | vB-Verikaasuanalyysi (pO2,pCO2,pH,laskenta) |  | Venous blood |  | Blood gas panel - Venous blood |
-| 3892 | vb-verikaasuanalyysi,laaja |  |  | 17013 | 6217 | 100% | name | 100 |  |  | N[18];A[121] |  |  |  | Venous blood |  | Blood gas and electrolyte panel - Venous blood |
-| 3893 | vb-verikaasuanalyysi,perus |  |  | 1829 | 578 | 100% | name | 100 |  |  | A[713] |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
-| 3894 | vb-verikaasuanalyysilaaja,elektrolyytit,glu,lakt |  |  | 1381 | 560 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas, electrolyte, glucose and lactate panel - Venous blood |
-| 3895 | verikaasuanalyysi,kapillaariveri |  |  | 1007 | 426 | 100% | name | 100 |  |  | N[9] |  |  |  |  |  | Blood gas panel - Capillary blood |
-| 3896 | verikaasut,elektrolyytitym.(osasto),laskimoveri |  |  | 2916 | 1936 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas and electrolyte panel - Venous blood |
-| 3897 | verikaasut,elektrolyytitym.,dialyysi,koneveri |  |  | 507 | 33 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas and electrolyte panel - Blood |
-| 3898 | verikaasut,elektrolyytitym.,laskimoveri |  |  | 4285 | 2107 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas and electrolyte panel - Venous blood |
-| 3899 | verikaasut,elektrolyytitym.,valtimoveri |  |  | 944 | 473 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas and electrolyte panel - Arterial blood |
-| 3900 | verikaasut,metaboliititym., |  |  | 951 | 629 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas and metabolite panel - Blood |
-| 3901 | verikaasut,metaboliititym.,kapillaariveri |  |  | 507 | 319 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas and metabolite panel - Capillary blood |
+| 3741 | -th/to(ib) |  |  | 126 | 123 | 100% | name | 100 |  |  | N[30] | NEG 94% |  |  |  |  | Th/To Ab [Presence] in Serum by Immunoblot |
+| 3742 | 2575ts-resepto |  |  | 155 | 144 | 100% | name | 100 |  |  | A[149] |  |  |  |  |  | Estrogen + Progesterone receptor [Presence] in Tissue |
+| 3743 | ab-chb | g/l | g/l | 1200 | 536 | 98% | name+unit+values | 0 | [109, 118, 121, 127, 130, 136, 140, 146, 152] |  |  |  |  |  | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
+| 3744 | ab-thb | g/l | g/l | 48639 | 10234 | 100% | name+unit+values | 0 | [87, 95, 101, 108, 114, 121, 127, 136, 147] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | A[25922];L[6534];H[343] |  |  |  | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
+| 3745 | ab-thb |  |  | 236 | 213 | 0% | name | 92.8 |  | AM[134,167] | A[13];L[6] |  |  |  | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
+| 3746 | ab-thb- | g/l | g/l | 164 | 35 | 100% | name+unit | 0 |  |  | A[100] |  |  |  | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
+| 3747 | b-tb1 |  |  | 5401 | 4790 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  | Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood |
+| 3748 | b-tb2 |  |  | 5402 | 4791 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  | Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood |
+| 3749 | b-thb | g/l | g/l | 11963 | 5390 | 98% | name+unit+values | 2.4 | [93, 104, 112, 120, 127, 133, 140, 146, 156] | AF[117,155] AM[134,167] | A[5797] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 3750 | b-thb |  |  | 192 | 157 | 2% | name | 93.23 |  | AM[134,167] | A[9] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 3751 | botnia |  |  | 873 | 802 | 100% | name | 100 |  |  | N[873] |  |  |  |  |  |  |
+| 3752 | cb-chb | g/l | g/l | 262 | 108 | 94% | name+unit+values | 0 | [109, 115, 124, 127, 133, 140, 143, 152, 161] |  |  |  |  |  | Capillary blood |  | Hemoglobin [Mass/volume] in Capillary blood |
+| 3753 | fp-tth |  |  | 164 | 124 | 100% | name | 100 |  |  |  |  |  |  | Fasting plasma |  | Thyrotropin [Units/volume] in Serum or Plasma --fasting |
+| 3754 | fs-tth |  |  | 1117 | 878 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Thyrotropin [Units/volume] in Serum or Plasma --fasting |
+| 3755 | p-tni. | ug/l | ug/l | 155 | 125 | 82% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.01, 0.02, 0.06] |  | A[12] |  |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 3756 | p-tnih | ng/l | ng/l | 1972 | 1012 | 82% | name+unit+values | 0 | [4, 6, 8, 11, 16, 28, 54, 162, 1644] | AM[,57] | A[621] |  |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3757 | p-tnih |  |  | 440 | 344 | 18% | name | 100 |  | AM[,57] |  | BELOW 98% |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 3758 | p-tnl | ng/l | ng/l | 124 | 100 | 37% | name+unit+values | 0 | [3, 4, 5, 7, 10, 13, 29, 80, 247] |  | A[34] |  |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 3759 | p-tnl | ug/l | ug/l | 179 | 105 | 53% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.01, 0.01, 0.02, 0.05] | AF[,0.04] AM[,0.04] | N[158];H[21] |  |  |  | Plasma |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
+| 3760 | p-tsh-ong | mu/l | mu/l | 267 | 215 | 91% | name+unit+values | 0 | [0.54, 1.55, 2.63, 3.44, 4.77, 6.3, 8.4, 11.2, 18.7] |  |  |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 3761 | p-tsh1:10 |  |  | 125 | 122 | 100% | name+values | 4.8 | [1.1, 1.54, 2.17, 3.23, 3.9, 5.2, 7.16, 10.1, 19.4] |  |  |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 3762 | p-tsh1:2 |  |  | 125 | 122 | 100% | name+values | 1.6 | [0.8, 1.53, 2.02, 3.3, 3.94, 5.12, 6.78, 10.34, 20.6] |  |  |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 3763 | p-tsh1:5 |  |  | 125 | 122 | 100% | name+values | 1.6 | [0.75, 1.45, 1.99, 3.06, 3.68, 5, 6.95, 9.7, 19.25] |  |  |  |  |  | Plasma |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 3764 | p-tt. | % | % | 5633 | 4961 | 94% | name+unit+values | 0 | [64, 79, 87, 93, 100, 106, 112, 120, 131] | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | N[1700];A[700];L[315];H[287] |  |  |  | Plasma |  | Prothrombin time (PT) [Relative activity] in Platelet poor plasma by Coagulation assay |
+| 3765 | p-tt. |  |  | 332 | 317 | 6% | name+values | 31.93 | [52, 80, 90, 99, 106, 114, 121, 130, 140] | AF[70,130] AM[70,130] | N[22];A[56];L[27];H[38] | ABOVE 11% |  |  | Plasma |  | Prothrombin time (PT) [Relative activity] in Platelet poor plasma by Coagulation assay |
+| 3766 | p-ttr | % | % | 1114 | 419 | 93% | name+unit+values | 0 | [51, 61, 68, 74, 79, 83, 89, 95, 100] |  |  |  |  |  | Plasma |  | Time in therapeutic range [Percent] |
+| 3767 | pt-acth-ro |  |  | 107 | 94 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Corticotropin stimulation test [Interpretation] |
+| 3768 | pt-acthrma |  |  | 217 | 120 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cortisol panel - Serum or Plasma --post cosyntropin |
+| 3769 | pt-acthrmk |  |  | 332 | 167 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cortisol panel - Serum or Plasma --post cosyntropin |
+| 3770 | pt-ttr |  |  | 114 | 49 | 100% | name | 14.04 |  |  |  |  |  |  | Patient |  | Time in therapeutic range [Percent] |
+| 3771 | s-achrab |  |  | 163 | 156 | 78% | name | 92.64 |  | AF[,0.25] AM[,0.25] |  | BELOW 91% |  |  | Serum |  | Acetylcholine receptor Ab [Moles/volume] in Serum |
+| 3772 | s-tsh,s-t4v |  |  | 1243 | 1008 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Free T4 and TSH panel - Serum or Plasma |
+| 3773 | s-tsh-peg | mu/l | mu/l | 565 | 315 | 50% | name+unit+values | 0 | [0.88, 1.65, 2.24, 2.8, 3.28, 3.72, 4.48, 5.38, 7.58] |  |  |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma --post PEG precipitation |
+| 3774 | s-tsh-peg |  |  | 568 | 216 | 50% | name+values | 68.13 | [1.21, 1.69, 2.12, 2.56, 3.14, 3.52, 4.16, 5.4, 8.7] |  |  |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma --post PEG precipitation |
+| 3775 | s-tshrefl | mu/l | mu/l | 1735 | 921 | 19% | name+unit+values | 0 | [0.47, 0.81, 1.1, 1.3, 1.5, 1.7, 2, 2.6, 3.5] | AF[0.5,3.6] AM[0.5,3.6] | N[288];A[297] |  |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 3776 | s-tshrefl |  |  | 7194 | 5470 | 81% | name | 100 |  | AF[0.5,3.6] | N[5340];A[18] | BELOW <1% |  |  | Serum |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 3777 | s-tshreflpt |  |  | 1404 | 1278 | 100% | name | 100 |  |  | N[1404] |  |  |  | Serum |  | Free T4 and TSH panel - Serum or Plasma |
+| 3778 | tb1 | iu/ml | iu/ml | 124 | 109 | 2% | name+unit+values | 0 | [0.42, 0.5, 0.59, 0.7, 0.89, 1.31, 2.15, 3.21, 5.09] | AF[,0.35] AM[,0.35] | A[124] |  |  |  |  |  | Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood |
+| 3779 | tb1 |  |  | 5855 | 5165 | 98% | name+values | 98.26 | [0.43, 0.61, 0.77, 0.84, 1.37, 1.93, 2.81, 3.85, 6.35] | AF[,0.35] AM[,0.35] | A[104] | BELOW 80% |  |  |  |  | Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood |
+| 3780 | tb2 | iu/ml | iu/ml | 136 | 118 | 2% | name+unit+values | 2.21 | [0.43, 0.49, 0.58, 0.68, 0.83, 1.16, 2.01, 3.36, 5.4] | AF[,0.35] AM[,0.35] |  |  |  |  |  |  | Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood |
+| 3781 | tb2 |  |  | 5800 | 5126 | 98% | name+values | 98.09 | [0.4, 0.47, 0.59, 0.84, 1.11, 1.74, 2.68, 3.62, 5.12] | AF[,0.35] AM[,0.35] | A[113] | BELOW 81% |  |  |  |  | Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood |
+| 3782 | th/to |  |  | 466 | 436 | 100% | name | 100 |  |  |  | POS 3%, NEG 93% |  |  |  |  | Th/To Ab [Presence] in Serum |
+| 3783 | thc |  |  | 287 | 68 | 100% | name | 100 |  |  |  | POS 11%, NEG 89% |  |  |  |  | Cannabinoids [Presence] in Urine |
+| 3784 | thc50 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  |  |  | Cannabinoids [Presence] in Urine by Screen method >50 ng/mL |
+| 3785 | tir |  |  | 168 | 50 | 100% | name | 0.6 |  |  |  |  |  |  |  |  | Time in target glucose range [Percent] in Interstitial fluid |
+| 3786 | tml |  |  | 325 | 71 | 100% | name | 100 |  |  |  | POS 22%, NEG 78% |  |  |  |  | Tramadol [Presence] in Urine |
+| 3787 | u-thc |  |  | 157 | 21 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Cannabinoids [Presence] in Urine |
+| 3788 | u-tml |  |  | 145 | 12 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Tramadol [Presence] in Urine |
+| 3789 | vb-thb | g/l | g/l | 31094 | 11283 | 99% | name+unit+values | 0 | [96, 106, 114, 121, 128, 134, 141, 147, 156] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | A[7234];L[3267];H[369] |  |  |  | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
+| 3790 | vb-thb |  |  | 303 | 277 | 1% | name | 79.87 |  | AF[117,155] AM[134,167] | A[21];L[12] |  |  |  | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
 

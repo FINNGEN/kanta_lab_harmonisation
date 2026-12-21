@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,44 @@ Here is group 122 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5279 | ab-ca-ion | mmol/l | mmol/l | 52852 | 8408 | 87% | name+unit+values | 0 | [1, 1.04, 1.07, 1.1, 1.12, 1.14, 1.16, 1.18, 1.22] |  |  |  |  | Kalsium, ionisoitunut | Arterial blood | Ionized |
-| 5280 | ab-ca-ion |  |  | 8108 | 1516 | 13% | name | 100 |  |  |  |  |  | Kalsium, ionisoitunut | Arterial blood | Ionized |
-| 5281 | ab-kalsium,ionisoitunut,aktuaalinen | mmol/l | mmol/l | 656 | 404 | 99% | name+unit+values | 0 | [1.07, 1.1, 1.12, 1.14, 1.15, 1.17, 1.19, 1.21, 1.23] |  |  |  |  |  | Arterial blood |  |
-| 5282 | ab-kalsium,ionisoitunut,eitilattava | mmol/l | mmol/l | 11752 | 2781 | 100% | name+unit+values | 0 | [1.02, 1.07, 1.1, 1.12, 1.14, 1.16, 1.18, 1.2, 1.24] |  |  |  |  |  | Arterial blood |  |
-| 5283 | ab-kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 11750 | 2780 | 100% | name+unit+values | 0 | [1.01, 1.07, 1.1, 1.13, 1.15, 1.17, 1.19, 1.22, 1.26] | AF[1.15,1.27] AM[1.15,1.27] | N[1697];A[4517];L[1538];H[255] |  |  |  | Arterial blood |  |
-| 5284 | ab-kalsium,ionisoitunut,ph7.4:ssa | mmol/l | mmol/l | 630 | 399 | 100% | name+unit+values | 0 | [1.07, 1.11, 1.14, 1.16, 1.17, 1.19, 1.21, 1.23, 1.25] |  | L[316];H[16] |  |  |  | Arterial blood |  |
-| 5285 | ca-ion | mmol/l | mmol/l | 126947 | 31397 | 100% | name+unit+values | 0 | [1.15, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.29, 1.33] |  | N[2976] |  |  |  |  | Ionized |
-| 5286 | ca-ion |  |  | 550 | 506 | 0% | name | 100 |  |  | N[6] |  |  |  |  | Ionized |
-| 5287 | cb-ca-ion | mmol/l | mmol/l | 1892 | 749 | 88% | name+unit+values | 0 | [1.11, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.26, 1.3] |  | A[38] |  |  | Kalsium, ionisoitunut | Capillary blood | Ionized |
-| 5288 | fp-ca-ion | mmol/l | mmol/l | 1040 | 557 | 99% | name+unit+values | 0 | [1.12, 1.15, 1.17, 1.19, 1.2, 1.21, 1.23, 1.25, 1.28] |  | A[257] |  |  | Kalsium, ionisoitunut | Fasting plasma | Ionized |
-| 5289 | fs-ca-ion | mmol/l | mmol/l | 21962 | 10714 | 39% | name+unit+values | 0 | [1.18, 1.2, 1.22, 1.24, 1.25, 1.26, 1.28, 1.3, 1.34] | AF[1.16,1.3] AM[1.16,1.3] | N[138];A[341];L[11];H[37] |  |  | Kalsium, ionisoitunut | Fasting serum | Ionized |
-| 5290 | fs-ca-ion |  |  | 33897 | 16425 | 61% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] | N[278] |  |  | Kalsium, ionisoitunut | Fasting serum | Ionized |
-| 5291 | fs-kalsium,ionisoitunut |  | mmol/l | 7101 | 4272 | 100% | name+unit | 100 |  |  | N[2606] |  |  |  | Fasting serum |  |
-| 5292 | fs-kalsium,ionisoitunut,aktuaal. | mmol/l | mmol/l | 2661 | 1019 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.3, 1.35] |  | N[39] |  |  |  | Fasting serum |  |
-| 5293 | fs-kalsium,ionisoitunut,ph7.4:ssa | mmol/l | mmol/l | 2653 | 1018 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.29, 1.34] | AF[1.18,1.3] AM[1.18,1.3] MM[1.18,1.3] | N[50];L[402];H[428] |  |  |  | Fasting serum |  |
-| 5294 | kalsium,ionisoitunut(7.4) | mmol/l | mmol/l | 16091 | 6593 | 98% | name+unit+values | 0 | [1.11, 1.16, 1.19, 1.21, 1.22, 1.24, 1.25, 1.28, 1.32] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[6443];A[2937];L[1022];H[675] |  |  |  |  |  |
-| 5295 | kalsium,ionisoitunut(7.4),pl | mmol/l | mmol/l | 1264 | 707 | 90% | name+unit+values | 0 | [1.07, 1.1, 1.12, 1.14, 1.15, 1.17, 1.19, 1.2, 1.23] | AM[1.15,1.3] | N[676];A[341];L[229];H[18] |  |  |  |  |  |
-| 5296 | kalsium,ionisoitunut(7.4),plasma | mmol/l | mmol/l | 8505 | 4327 | 94% | name+unit+values | 0 | [1.1, 1.13, 1.15, 1.17, 1.19, 1.2, 1.22, 1.23, 1.26] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[321];A[2139];L[282];H[22] |  |  |  |  |  |
-| 5297 | kalsium,ionisoitunut(7.4),plasma |  |  | 501 | 410 | 6% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] |  |  |  |  |  |  |
-| 5298 | kalsium,ionisoitunut(7.4),seerumi | mmol/l | mmol/l | 13402 | 4903 | 98% | name+unit+values | 0 | [1.15, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.28, 1.32] | AF[1.15,1.3] AM[1.15,1.3] | N[99];A[2669];L[193];H[182] |  |  |  |  |  |
-| 5299 | kalsium,ionisoitunut(akt) | mmol/l | mmol/l | 3798 | 1874 | 97% | name+unit+values | 0 | [1.07, 1.12, 1.16, 1.19, 1.21, 1.23, 1.24, 1.27, 1.31] | AF[1.15,1.3] AM[1.15,1.3] | N[2227];A[1416] |  |  |  |  |  |
-| 5300 | kalsium,ionisoitunut(akt),plasma | mmol/l | mmol/l | 2981 | 1556 | 94% | name+unit+values | 0 | [1.13, 1.16, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.28] | AF[1.15,1.3] AM[1.15,1.3] | A[597] |  |  |  |  |  |
-| 5301 | kalsium,ionisoitunut(s-) | mmol/l | mmol/l | 1739 | 1290 | 100% | name+unit+values | 0 | [1.18, 1.2, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29] | AF[1.16,1.3] AM[1.16,1.3] | N[1600];A[139] |  |  |  |  |  |
-| 5302 | kalsium,ionisoitunut,aktuaaliosatutk. | mmol/l | mmol/l | 1749 | 599 | 99% | name+unit+values | 0 | [1.13, 1.17, 1.18, 1.2, 1.21, 1.23, 1.24, 1.27, 1.31] |  |  |  |  |  |  |  |
-| 5303 | kalsium,ionisoitunut,koneveri | mmol/l | mmol/l | 503 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 5304 | kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 545 | 403 | 100% | name+unit+values | 0 | [1.2, 1.23, 1.24, 1.25, 1.26, 1.27, 1.29, 1.3, 1.34] | AF[1.2,1.33] AM[1.2,1.33] | N[440];A[105] |  |  |  |  |  |
-| 5305 | kalsium,ionisoitunut,ph7.4-korjattu,seerumista,osatutk | mmol/l | mmol/l | 1747 | 598 | 99% | name+unit+values | 0 | [1.15, 1.18, 1.19, 1.21, 1.22, 1.24, 1.25, 1.27, 1.31] | AF[1.2,1.33] AM[1.2,1.33] | A[551];L[82];H[14] |  |  |  |  |  |
-| 5306 | kalsium,ionisoitunutph | ph | ph | 5806 | 1862 | 98% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  | N[77] |  |  |  |  |  |
-| 5307 | kalsium,ionsoitunut(7.4),koneveri | mmol/l | mmol/l | 502 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 5308 | p-ca-ion | mmol/l | mmol/l | 40367 | 17244 | 30% | name+unit+values | 0.13 | [1.09, 1.13, 1.15, 1.17, 1.18, 1.2, 1.21, 1.23, 1.27] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[2637];A[11600];L[1413];LL[8];H[233];HH[20] |  | P -Kalsium, ionisoitunut |  | Plasma | Ionized |
-| 5309 | p-ca-ion |  |  | 93498 | 24402 | 70% | name+values | 99.74 | [1.1, 1.13, 1.16, 1.18, 1.2, 1.21, 1.25, 1.29, 1.33] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] | N[588];A[57];L[14];H[15] |  | P -Kalsium, ionisoitunut |  | Plasma | Ionized |
-| 5310 | p-kalsium,ionisoitunut | mmol/l | mmol/l | 17656 | 6173 | 96% | name+unit+values | 0 | [1.04, 1.08, 1.1, 1.12, 1.14, 1.16, 1.17, 1.2, 1.23] | AF[1.16,1.32] AM[1.16,1.32] MF[1.16,1.32] MM[1.16,1.3] | N[5049];A[10614];L[37];H[20] |  |  |  | Plasma |  |
-| 5311 | p-kalsium,ionisoitunut |  |  | 655 | 518 | 4% | name | 100 |  | AF[1.16,1.32] AM[1.16,1.3] | N[33] |  |  |  | Plasma |  |
-| 5312 | p-kalsium,ionisoitunut,aktuaalinen | mmol/l | mmol/l | 1881 | 942 | 100% | name+unit+values | 0 | [1.09, 1.13, 1.15, 1.17, 1.19, 1.2, 1.22, 1.23, 1.26] |  |  |  |  |  | Plasma |  |
-| 5313 | pt-kalsium,ionisoitunut | mmol/l | mmol/l | 978 | 590 | 100% | name+unit+values | 0 | [1.15, 1.19, 1.21, 1.23, 1.24, 1.25, 1.27, 1.28, 1.33] |  | N[39];L[87];H[140] |  |  |  | Patient |  |
-| 5314 | pt-kalsiumionisoitunutph7.4 | mmol/l | mmol/l | 976 | 589 | 99% | name+unit+values | 0 | [1.14, 1.18, 1.2, 1.22, 1.23, 1.24, 1.26, 1.28, 1.31] |  | N[39];L[99];H[103] |  |  |  | Patient |  |
-| 5315 | s-ca-ion | mmol/l | mmol/l | 548003 | 136849 | 73% | name+unit+values | 4.03 | [1.14, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.28, 1.32] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[157144];A[71283];L[26449];LL[117];H[27856];HH[734] |  | S -Kalsium, ionisoitunut |  | Serum | Ionized |
-| 5316 | s-ca-ion |  |  | 204269 | 57359 | 27% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[5521];A[20];L[59] |  | S -Kalsium, ionisoitunut |  | Serum | Ionized |
-| 5317 | s-kalsium,ionisoitunut | mmol/l | mmol/l | 52615 | 19297 | 91% | name+unit+values | 0.01 | [1.14, 1.18, 1.21, 1.22, 1.24, 1.25, 1.27, 1.29, 1.33] | AF[1.16,1.3] AM[1.16,1.3] | N[8988];A[2840] |  |  |  | Serum |  |
-| 5318 | s-kalsium,ionisoitunut |  |  | 5004 | 3526 | 9% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[2236] |  |  |  | Serum |  |
-| 5319 | s-kalsium,ionisoitunut,aktuaali | mmol/l | mmol/l | 22839 | 8197 | 97% | name+unit+values | 0 | [1.13, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.31] |  | N[376] |  |  |  | Serum |  |
-| 5320 | s-kalsium,ionisoitunut,aktuaali |  |  | 728 | 493 | 3% | name+values | 28.98 | [1.1, 1.15, 1.17, 1.18, 1.2, 1.21, 1.23, 1.25, 1.28] |  | N[530] |  |  |  | Serum |  |
-| 5321 | s-kalsium,ionisoitunut,aktuaalinen | mmol/l | mmol/l | 18492 | 8127 | 100% | name+unit+values | 0 | [1.18, 1.2, 1.22, 1.23, 1.25, 1.26, 1.27, 1.29, 1.33] |  | N[2115] |  |  |  | Serum |  |
-| 5322 | s-kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 22806 | 7944 | 99% | name+unit+values | 0.01 | [1.14, 1.17, 1.19, 1.21, 1.22, 1.24, 1.25, 1.27, 1.31] | AF[1.2,1.33] AM[1.2,1.33] | N[3767];A[5995];L[2365];H[373] |  |  |  | Serum |  |
-| 5323 | s-kalsium,ionisoitunut,ph7.4korjattu | mmol/l | mmol/l | 9007 | 3036 | 99% | name+unit+values | 0 | [1.16, 1.2, 1.21, 1.22, 1.24, 1.25, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] | N[447];A[1617];L[40];H[52] |  |  |  | Serum |  |
-| 5324 | s-kalsium,ionisoitunutph7.4korjattu |  |  | 529 | 320 | 100% | name+values | 1.7 | [1.12, 1.16, 1.18, 1.19, 1.2, 1.22, 1.24, 1.26, 1.28] | AF[1.2,1.33] | N[302] |  |  |  | Serum |  |
-| 5325 | s-mg-ion | mmol/l | mmol/l | 4664 | 1644 | 95% | name+unit+values | 0 | [0.5, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64, 0.67, 0.71] | AF[0.57,0.7] AM[0.57,0.7] | N[247];A[1747];L[103];H[57] |  |  | Magnesium, ionisoitunut | Serum | Ionized |
-| 5326 | vb-ca-ion | mmol/l | mmol/l | 2474 | 949 | 81% | name+unit+values | 0 | [1.02, 1.08, 1.12, 1.14, 1.16, 1.18, 1.2, 1.23, 1.27] |  |  |  |  | Kalsium, ionisoitunut | Venous blood | Ionized |
-| 5327 | vb-ca-ion |  |  | 567 | 172 | 19% | name | 100 |  |  |  |  |  | Kalsium, ionisoitunut | Venous blood | Ionized |
-| 5328 | vb-kalsium,ionisoitunut,eitilattava | mmol/l | mmol/l | 804 | 490 | 99% | name+unit+values | 0 | [1.07, 1.13, 1.16, 1.18, 1.2, 1.22, 1.23, 1.25, 1.28] |  |  |  |  |  | Venous blood |  |
-| 5329 | vb-kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 818 | 493 | 98% | name+unit+values | 0 | [1.04, 1.11, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.27] |  | N[270];A[160];L[109];H[50] |  |  |  | Venous blood |  |
+| 5558 | b-cd34-fc | e6/l | e6/l | 152 | 56 | 14% | name+unit | 0 |  |  |  |  | B -Immunofenotyypitys, kantasolut |  | Blood | Flow cytometry |
+| 5559 | b-cd34-fc |  |  | 926 | 437 | 86% | name | 100 |  |  | N[191] |  | B -Immunofenotyypitys, kantasolut |  | Blood | Flow cytometry |
+| 5560 | b-hbf-fc |  |  | 237 | 223 | 85% | name | 100 |  |  | N[79] | BELOW 70% | B -Immunofenotyypitys, fetaalihemoglobiini |  | Blood | Flow cytometry |
+| 5561 | b-hemafc |  |  | 860 | 700 | 95% | name | 100 |  |  |  |  | B -Immunofenotyypitys, veritauti |  | Blood |  |
+| 5562 | b-lmark |  |  | 186 | 162 | 100% | name | 100 |  |  | N[75] |  |  | Immunofenotyypitys, veritauti | Blood |  |
+| 5563 | b-smb-fc |  |  | 324 | 254 | 100% | name | 100 |  |  | N[29] |  | B -Immunofenotyypitys, B-muistisolut |  | Blood | Flow cytometry |
+| 5564 | bm-hemafc | form | form | 379 | 260 | 11% | name+unit | 100 |  |  |  |  | Bm-Immunofenotyypitys, veritauti |  | Bone marrow |  |
+| 5565 | bm-hemafc |  |  | 3229 | 2089 | 89% | name | 100 |  |  |  |  | Bm-Immunofenotyypitys, veritauti |  | Bone marrow |  |
+| 5566 | bm-immunofenotyypitys,veritauti(luuydin) |  |  | 111 | 78 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 5567 | bm-lmark |  |  | 162 | 144 | 100% | name | 100 |  |  |  |  |  | Immunofenotyypitys, veritauti | Bone marrow |  |
+| 5568 | eitullut |  |  | 443 | 410 | 100% | name | 100 |  |  | N[21] |  |  |  |  |  |
+| 5569 | epit.solut |  |  | 319 | 289 | 97% | name+values | 0.94 | [0.1, 0.4, 0.7, 1, 1.5, 2, 3.1, 4.8, 9.6] |  |  |  |  |  |  |  |
+| 5570 | epiteelit | e6/l | e6/l | 8173 | 4592 | 96% | name+unit+values | 0.06 | [0.3, 0.6, 1, 1.5, 2.2, 3.2, 5, 8.9, 18.9] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[6487];A[890];H[572] |  |  |  |  |  |
+| 5571 | epiteelit |  |  | 377 | 332 | 4% | name+values | 59.68 | [0.3, 0.7, 1.1, 1.4, 2, 2.8, 4.2, 6.8, 17.1] |  |  |  |  |  |  |  |
+| 5572 | immunofenotyypitys,veritauti |  |  | 115 | 80 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5573 | levyepiteelit | e6/l | e6/l | 444 | 411 | 37% | name+unit+values | 0 | [1.1, 1.3, 1.5, 1.8, 2.2, 2.8, 3.5, 5.2, 8.8] | AF[,10] AM[,10] | N[397];H[39] |  |  |  |  |  |
+| 5574 | levyepiteelit |  |  | 728 | 639 | 61% | name | 100 |  |  | N[369] |  |  |  |  |  |
+| 5575 | li-lmark |  |  | 120 | 93 | 100% | name | 100 |  |  |  |  | Li-Immunofenotyypitys, veritauti |  | Cerebrospinal fluid |  |
+| 5576 | ly-bsc-fc |  |  | 138 | 128 | 89% | name | 100 |  |  | N[18] |  | Ly-Immunofenotyypitys, B-solut alaluokat, laaja |  | Lymphocyte | Flow cytometry |
+| 5577 | ly-tsc-fc |  |  | 122 | 110 | 88% | name | 100 |  |  | N[12] |  | Ly-Immunofenotyypitys, T-solut alaluokat, laaja |  | Lymphocyte | Flow cytometry |
+| 5578 | pienetepiteelisolut | e6/l | e6/l | 370 | 341 | 19% | name+unit+values | 0 | [1, 1.2, 1.3, 1.5, 1.8, 2.1, 2.7, 3.9, 6] | AF[,10] AM[,10] | N[348];H[13] |  |  |  |  |  |
+| 5579 | pienetepiteelisolut |  |  | 1545 | 1201 | 81% | name | 99.48 |  |  | N[603] | POS 42%, BELOW 56% |  |  |  |  |
+| 5580 | ts-hemafc | form | form | 226 | 194 | 17% | name+unit | 100 |  |  |  |  | Ts-Immunofenotyypitys, veritauti |  | Tissue |  |
+| 5581 | ts-hemafc |  |  | 1087 | 848 | 83% | name | 100 |  |  | N[87];AA[19] |  | Ts-Immunofenotyypitys, veritauti |  | Tissue |  |
+| 5582 | ts-lmark |  |  | 640 | 555 | 100% | name | 100 |  |  |  |  |  | Immunofenotyypitys, veritauti | Tissue |  |
+| 5583 | u-epilevy | e6/l | e6/l | 15950 | 8480 | 98% | name+unit+values | 0 | [0, 0.1, 0.3, 0.6, 1, 1.4, 2.5, 4.8, 11.6] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[771];H[1052] |  |  |  | Urine |  |
+| 5584 | u-epilevy |  |  | 248 | 233 | 2% | name | 100 |  | AF[0,10] | A[9];H[8] | ABOVE 7% |  |  | Urine |  |
+| 5585 | u-epipien | e6/l | e6/l | 17739 | 9134 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.4, 0.6, 0.9, 1.1, 1.7, 2.7, 5.2] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | A[3247];H[3945] |  |  |  | Urine |  |
+| 5586 | u-epipien |  |  | 240 | 226 | 1% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 5587 | u-epiteelisolu | e6/l | e6/l | 4732 | 2483 | 99% | name+unit+values | 0 | [0.3, 0.7, 1.2, 1.7, 2.5, 3.6, 5.6, 9.5, 18.8] | AF[0,10] AM[0,10] | A[774] |  |  |  | Urine |  |
+| 5588 | u-epiteelisolut | e6/l | e6/l | 35320 | 13964 | 99% | name+unit+values | 0 | [0.3, 0.6, 1, 1.4, 2, 3, 4.7, 7.9, 16.1] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[17282];A[2542];H[2552] |  |  |  | Urine |  |
+| 5589 | u-epiteelisolut |  |  | 358 | 312 | 1% | name+values | 58.66 | [0, 0, 0, 0, 0, 0.3, 0.9, 1.6, 3.3] | AF[0,10] AM[0,10] | N[117];A[27];H[17] | ABOVE 11% |  |  | Urine |  |
+| 5590 | u-epiteelit | e6/l | e6/l | 4206 | 2401 | 99% | name+unit+values | 0.02 | [0.2, 0.4, 0.8, 1.2, 1.7, 2.5, 3.7, 6, 12.9] | AF[0,10] AM[0,10] | N[771];A[462] |  |  |  | Urine |  |
+| 5591 | u-epitel |  | u/field | 1994 | 844 | 59% | name+unit+values | 43.78 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[0,4] AM[0,4] | N[1937];A[57] | ABOVE <1% |  |  | Urine |  |
+| 5592 | u-epitel | u/field | u/field | 1382 | 506 | 41% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  | N[1382] |  |  |  | Urine |  |
+| 5593 | u-epitla | e6/l | e6/l | 2612 | 1465 | 98% | name+unit+values | 0.04 | [0, 1, 1, 2, 3, 3, 5, 8, 14] | AF[,10] AM[,10] | A[393] |  |  |  | Urine |  |
+| 5594 | u-levyepiteelisolut | e6/l | e6/l | 13133 | 6844 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[612];A[1292];H[34] |  |  |  | Urine |  |
+| 5595 | u-levyepiteelisolut |  |  | 502 | 383 | 4% | name | 97.01 |  | AF[,10] | N[168];A[41] | ABOVE 8%, BELOW 7% |  |  | Urine |  |
+| 5596 | u-pienetepiteelisolut | e6/l | e6/l | 13016 | 6734 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 2, 4] | AF[,10] AM[,10] MF[,10] MM[,10] | N[489];A[381];H[8] |  |  |  | Urine |  |
+| 5597 | u-pienetepiteelisolut |  |  | 509 | 395 | 4% | name | 98.04 |  |  | N[201] | POS 2%, BELOW 3% |  |  | Urine |  |
 

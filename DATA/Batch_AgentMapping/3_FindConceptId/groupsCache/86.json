@@ -1,340 +1,595 @@
 {
   "rows": [
     {
-      "row_id": 3957,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuva+trombosyytit ; in Blood bcs b- prefix ; by Automated count bcs closest available CBC panel without differential since no method is stated in code and plain CBC panel - Blood is absent",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code does not state automated count, and a methodless CBC panel - Blood candidate is missing from the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 3958,
-      "omop_concept_id": "40760140",
-      "omop_concept_name": "CBC W Auto Differential panel - Blood",
-      "reasoning": "CBC W Auto Differential panel bcs perusverenkuva,leuk.erittelylaskentakoneella (basic blood count with machine leukocyte differential) ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3959,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate covers a combined CBC with automated differential, platelets, and reticulocytes panel (b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos.); available candidates cover either CBC W Auto Differential (40760140) or Reticulocytes panel (3031639) separately",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3960,
-      "omop_concept_id": "40760140",
-      "omop_concept_name": "CBC W Auto Differential panel - Blood",
-      "reasoning": "CBC W Auto Differential panel bcs perusverenkuva,leukosyyttienerittelylaskenta,koneellinen (basic blood count with automated leukocyte differential) ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3961,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuva,paikallisanalytiikka (basic blood count, point-of-care/local analytics) ; in Blood bcs b- prefix ; by Automated count bcs nearest CBC panel without differential in candidates",
+      "row_id": 3830,
+      "omop_concept_id": "3007771",
+      "omop_concept_name": "Amphetamines [Presence] in Specimen",
+      "reasoning": "Amphetamines bcs TEST_NAME amfetamiini ; [Presence] bcs bare drug name with N[8] and 100% missing values suggesting qualitative screen ; in Specimen bcs no specimen stated in the code",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "40758558",
-          "reason": "Point-of-care local analytics (paikallisanalytiikka) may run a shorter blood count panel"
+          "omop_concept_id": "3027944",
+          "reason": "Most common specimen for Finnish amfetamiini drug screens is urine if specimen was omitted from the local code"
+        },
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Single analyte Amphetamine in Urine if not a class screen"
         },
         {
           "omop_concept_id": "",
-          "reason": "Code specifies local/POC testing rather than Automated count, and plain CBC panel - Blood is absent from candidates"
+          "reason": "No unit, numeric values, or pos_neg_p text to confirm qualitative vs quantitative"
         }
       ]
     },
     {
-      "row_id": 3962,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents a combined CBC, platelets, and neutrophils panel (b-perusverenkuva,tromb+neutr); available CBC panels either omit differential or include a full leukocyte differential",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3963,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuva,trombosyytit ; in Blood bcs b- prefix ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3831,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME b12-vitamiini ; [Moles/volume] bcs UNIT pmol/l and deciles 278-812 within ref 145-570 ; in Serum or Plasma bcs no specimen stated in the code, inferred from standard B12 chemistry and ref range",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code does not state automated count, and a methodless CBC panel - Blood candidate is missing from the candidate list"
+          "reason": "No specimen prefix or word in TEST_NAME, though ref range 145-570 pmol/l matches Serum or Plasma"
         }
       ]
     },
     {
-      "row_id": 3964,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents a combined CBC, platelets, and eosinophils panel (b-perusverenkuva,trombosyytitjaeosinofiilit); available candidates only offer CBC without differential, full differential, or single Eosinophils/Leukocytes",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3965,
-      "omop_concept_id": "40760140",
-      "omop_concept_name": "CBC W Auto Differential panel - Blood",
-      "reasoning": "CBC W Auto Differential panel bcs perusverenkuva,trombosyytitjakonediffi (basic blood count, platelets, and automated differential) ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3966,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents a combined CBC, platelets, and neutrophils panel (b-perusverenkuva,trombosyytitjaneutrofiilit); available CBC panels either omit differential or include a full leukocyte differential",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3967,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents a combined CBC, platelets, and neutrophils panel (b-perusverenkuva,trombosyytitjaneutrofiilit,pvk+neut); available CBC panels either omit differential or include a full leukocyte differential",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3968,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit ; in Blood bcs b- prefix ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3832,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME d-vitamiini-25-oh measures total 25-OH-D ; [Moles/volume] bcs UNIT nmol/l and deciles 49-119 matching ref >=50 ; in Serum or Plasma bcs no specimen stated in the code, inferred from routine chemistry",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code does not state automated count, and a methodless CBC panel - Blood candidate is missing from the candidate list"
+          "reason": "No specimen stated in TEST_NAME, though total 25-OH-D at >=50 nmol/l is routinely Serum or Plasma"
         }
       ]
     },
     {
-      "row_id": 3969,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit,osatutk. (partial examination within basic blood count and platelets) ; in Blood bcs b- prefix ; by Automated count bcs closest available CBC panel without differential",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40758558",
-          "reason": "osatutk. indicates a partial blood count, which could correspond to Short blood count panel - Blood"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "osatutk. may represent an unspecified single sub-component of the CBC panel rather than the panel itself"
-        }
-      ]
-    },
-    {
-      "row_id": 3970,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs osavastausleuk suffix (partial result: leukocytes) ; [#/volume] bcs standard Finnish blood leukocyte reporting convention ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3971,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Panel code b-pvk+t with unit % (0% unit_share), deciles [1, 1, 1, 1, 6, 12, 13, 30, 52], and mixed reference ranges AF[0,15] AM[20,45] represents unidentified or mixed percentage sub-results rather than a single identifiable analyte; the only % candidate (3010457 Eosinophils/Leukocytes) conflicts with AM[20,45] and deciles up to 52%",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 3972,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs reference range 3.4-8.2 and upper deciles 4.4-7.9 within b-pvk+t CBC panel ; [#/volume] bcs unit e9/l ; in Blood bcs b- prefix",
+      "row_id": 3833,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME d-vitamiini-25-oh,d3-jad2-muodot explicitly states D3 and D2 forms ; [Moles/volume] bcs UNIT nmol/l and deciles 48-107 matching ref >=50 ; in Serum or Plasma bcs no specimen stated in the code",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Lower deciles [0, 0, 0, 0] suggest some zero/censored values or mixed e9/l sub-results, though reference range 3.4-8.2 uniquely fits total blood leukocytes"
+          "reason": "No specimen stated in TEST_NAME"
         }
       ]
     },
     {
-      "row_id": 3973,
-      "omop_concept_id": "3003338",
-      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
-      "reasoning": "MCHC bcs reference range 320-355 and deciles 322-349 within b-pvk+t CBC panel ; [Entitic Mass/volume] bcs unit g/l and reference range magnitude ; in Red Blood Cells bcs MCHC component within blood CBC",
+      "row_id": 3834,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME d-vitamiini-25-oh measures total 25-OH-D ; [Moles/volume] bcs UNIT nmol/l and deciles 45-105 ; in Serum or Plasma bcs TEST_NAME suffix plasmasta",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3974,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs reference range 27-33 and deciles 29-33.5 within b-pvk+t CBC panel ; [Entitic mass] bcs unit pg and reference range magnitude",
+      "row_id": 3835,
+      "omop_concept_id": "3006653",
+      "omop_concept_name": "Thiamine [Moles/volume] in Blood",
+      "reasoning": "Thiamine bcs TEST_NAME fb-b1-vit and LongName B1-vitamiini ; [Moles/volume] bcs UNIT nmol/l and deciles 94-186 within ref 60-230 ; in Blood bcs prefix fb- (fasting blood), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787087",
+          "reason": "Finnish whole-blood B1 assays often measure thiamine pyrophosphate, though LongName states B1-vitamiini"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fb-) but no --fasting Thiamine candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3836,
+      "omop_concept_id": "3028717",
+      "omop_concept_name": "Thiamine [Mass/volume] in Blood",
+      "reasoning": "Thiamine bcs TEST_NAME fb-b1-vit and LongName B1-vitamiini ; [Mass/volume] bcs UNIT ug/l and deciles 44-82 within ref 28-85 ; in Blood bcs prefix fb- (fasting blood), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fb-) but no --fasting Thiamine candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3837,
+      "omop_concept_id": "3006653",
+      "omop_concept_name": "Thiamine [Moles/volume] in Blood",
+      "reasoning": "Thiamine bcs TEST_NAME fb-b1-vit and LongName B1-vitamiini ; [Moles/volume] bcs deciles 50-174 and ref 60-230 match nmol/l rather than ug/l (28-85) ; in Blood bcs prefix fb- (fasting blood), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787087",
+          "reason": "Finnish whole-blood B1 assays often measure thiamine pyrophosphate"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and no --fasting Thiamine candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3838,
+      "omop_concept_id": "3006653",
+      "omop_concept_name": "Thiamine [Moles/volume] in Blood",
+      "reasoning": "Thiamine bcs TEST_NAME fb-b1-vitamiini ; [Moles/volume] bcs UNIT nmol/l and deciles 99-176 within ref 60-230 ; in Blood bcs prefix fb- (fasting blood), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787087",
+          "reason": "Finnish whole-blood B1 assays often measure thiamine pyrophosphate"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fb-) but no --fasting Thiamine candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3839,
+      "omop_concept_id": "44787085",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Blood",
+      "reasoning": "Pyridoxal phosphate bcs TEST_NAME fb-b6-vit and analyte_meaning B6-vitamiini (active PLP measured in Finnish B6 assays, ref 35-110 nmol/l) ; [Moles/volume] bcs UNIT nmol/l and deciles 66-233 ; in Blood bcs prefix fb- (fasting blood), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fb-) and general B6-vitamiini rather than explicitly naming pyridoxal phosphate"
+        }
+      ]
+    },
+    {
+      "row_id": 3840,
+      "omop_concept_id": "44787085",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Blood",
+      "reasoning": "Pyridoxal phosphate bcs TEST_NAME fb-b6-vit and analyte_meaning B6-vitamiini ; [Moles/volume] bcs deciles 69-350, ref 35-110, and ABOVE 5% match nmol/l ; in Blood bcs prefix fb- (fasting blood), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and no --fasting Pyridoxal phosphate candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3841,
+      "omop_concept_id": "44787085",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Blood",
+      "reasoning": "Pyridoxal phosphate bcs TEST_NAME fb-b6-vitamiini (measured as PLP in Finnish labs, ref 51-183 nmol/l) ; [Moles/volume] bcs UNIT nmol/l and deciles 72-321 ; in Blood bcs prefix fb- (fasting blood), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fb-) but no --fasting Pyridoxal phosphate candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3842,
+      "omop_concept_id": "4308989",
+      "omop_concept_name": "Red cell vitamin B2 level",
+      "reasoning": "vitamin B2 bcs TEST_NAME fe-b2-vit and LongName fE-B2-vitamiini ; level bcs SNOMED concept lacks explicit [Mass/volume] property for UNIT ug/l (deciles 158-230, ref 136-370) ; Red cell bcs prefix fe- (fasting erythrocyte), no LOINC Red Blood Cells candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035423",
+          "reason": "LOINC concept with matching [Mass/volume] ug/l property, but wrong specimen (Blood instead of Red Blood Cells)"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC Riboflavin [Mass/volume] in Red Blood Cells is missing from candidates and code specifies fasting (fe-)"
+        }
+      ]
+    },
+    {
+      "row_id": 3843,
+      "omop_concept_id": "3013005",
+      "omop_concept_name": "Retinol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Retinol bcs TEST_NAME fp-a-vit and LongName fP-A-vitamiini ; [Moles/volume] bcs UNIT umol/l and deciles 0.9-2.6 ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fp-) but no --fasting Retinol candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3844,
+      "omop_concept_id": "40764997",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Pyridoxal phosphate bcs TEST_NAME fp-b6-vit and LongName fP-B6-vitamiini (PLP, ref 20-120 nmol/l) ; [Moles/volume] bcs UNIT nmol/l and deciles 28-347 ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042585",
+          "reason": "Pyridoxine [Moles/volume] if assay measured pyridoxine rather than PLP"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fp-) but no --fasting candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3845,
+      "omop_concept_id": "40764997",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Pyridoxal phosphate bcs TEST_NAME fp-b6-vit and LongName fP-B6-vitamiini ; [Moles/volume] bcs deciles 53-342 and ref 20-120 match nmol/l ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042585",
+          "reason": "Pyridoxine [Moles/volume] if assay measured pyridoxine rather than PLP"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and no --fasting candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3846,
+      "omop_concept_id": "3008884",
+      "omop_concept_name": "Ascorbate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ascorbate bcs TEST_NAME fp-c-vit and LongName fP-C-vitamiini ; [Moles/volume] bcs BELOW 67% shows quantitative cut-off reporting and Finnish routine chemistry uses SI umol/l ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027476",
+          "reason": "Mass concentration if results were reported in mg/l rather than SI umol/l"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles in row and no --fasting Ascorbate candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3847,
+      "omop_concept_id": "3000208",
+      "omop_concept_name": "Alpha tocopherol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Alpha tocopherol bcs TEST_NAME fp-e-vit and analyte_meaning E-Vitamiini (measured as alpha-tocopherol in Finland) ; [Moles/volume] bcs UNIT umol/l and deciles 16.8-35.6 ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006398",
+          "reason": "Total Tocopherols [Moles/volume] if assay was not specific to alpha-tocopherol"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fp-) but no --fasting candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3848,
+      "omop_concept_id": "3013005",
+      "omop_concept_name": "Retinol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Retinol bcs TEST_NAME fs-a-vit and LongName fS-A-vitamiini ; [Moles/volume] bcs UNIT umol/l and deciles 1-2.9 within ref 0.7-4.2 ; in Serum or Plasma bcs prefix fs- (fasting serum), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-) but no --fasting Retinol candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3849,
+      "omop_concept_id": "3013005",
+      "omop_concept_name": "Retinol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Retinol bcs TEST_NAME fs-a-vit and LongName fS-A-vitamiini ; [Moles/volume] bcs deciles 1-2.9 and ref 0.7-4.2 match umol/l ; in Serum or Plasma bcs prefix fs- (fasting serum), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and no --fasting Retinol candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3850,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME fs-b12-vit and analyte_meaning B12-vitamiini ; [Moles/volume] bcs UNIT pmol/l and deciles 219-684 ; in Serum or Plasma bcs prefix fs- (fasting serum), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-) but no --fasting Cobalamin candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3851,
+      "omop_concept_id": "3000208",
+      "omop_concept_name": "Alpha tocopherol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Alpha tocopherol bcs TEST_NAME fs-e-vit and LongName fS-E-Vitamiini (measured as alpha-tocopherol, ref 12-37 umol/l) ; [Moles/volume] bcs UNIT umol/l and deciles 15-40 ; in Serum or Plasma bcs prefix fs- (fasting serum), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006398",
+          "reason": "Total Tocopherols [Moles/volume] if assay was not specific to alpha-tocopherol"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-) but no --fasting candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3852,
+      "omop_concept_id": "3000208",
+      "omop_concept_name": "Alpha tocopherol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Alpha tocopherol bcs TEST_NAME fs-e-vit and LongName fS-E-Vitamiini ; [Moles/volume] bcs ref 12-37 matches umol/l ; in Serum or Plasma bcs prefix fs- (fasting serum), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006398",
+          "reason": "Total Tocopherols [Moles/volume] if assay was not specific to alpha-tocopherol"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and deciles are missing and no --fasting candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 3853,
+      "omop_concept_id": "3039550",
+      "omop_concept_name": "Methamphetamine [Presence] in Specimen",
+      "reasoning": "Methamphetamine bcs TEST_NAME metamfetamiini ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014814",
+          "reason": "Most drug screens in Finland are performed in urine when specimen is omitted from the local label"
+        }
+      ]
+    },
+    {
+      "row_id": 3854,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME p-b-12-vitamiini ; [Moles/volume] bcs UNIT pmol/l and deciles 230-968 with ref 145-570 ; in Serum or Plasma bcs prefix p- (Plasma)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3975,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs b-pvk+t and LongName B -Perusverenkuva ja trombosyytit with 99% unit_share and 100% missing numeric values ; in Blood bcs b- prefix ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3855,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME p-b12-vit and LongName P -B-12-Vitamiini ; [Moles/volume] bcs UNIT pmol/l and deciles 205-744 with ref 145-570 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3856,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME p-b12-vit and LongName P -B-12-Vitamiini ; [Moles/volume] bcs ABOVE 53% BELOW 5% and ref 145-570 confirm quantitative pmol/l ; in Serum or Plasma bcs prefix p- (Plasma)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code does not state automated count and plain CBC panel - Blood is absent; reference_ranges AF[20,45] AM[20,45] is anomalous for a panel"
+          "reason": "Unit is missing from this extract, though ref 145-570 matches pmol/l"
         }
       ]
     },
     {
-      "row_id": 3976,
+      "row_id": 3857,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME p-d-25 and LongName P -D-vitamiini-25-OH (total 25-OH-D) ; [Moles/volume] bcs UNIT nmol/l and deciles 48-122 with ref >=50 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3858,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME p-d-25 and LongName P -D-vitamiini-25-OH ; [Moles/volume] bcs ref lower bound 50 and standard Finnish nmol/l reporting ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric deciles are missing from this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 3859,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME p-d-vitamiini-25-oh (total 25-OH-D) ; [Moles/volume] bcs UNIT nmol/l and deciles 51-114 with ref >=50 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3860,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Panel code b-pvk+tkd with unit % (0% unit_share) and deciles [7.1, 8.6, 10.9, 25.1, 32.1, 38, 46.4, 52, 59.5] represents an unidentifiable or mixed leukocyte differential percentage sub-result; the only % candidate (3010457 Eosinophils/Leukocytes) does not fit median 32.1% and upper decile 59.5%",
+      "reasoning": "Code pt-v is too short and ambiguous to identify: prefix Pt- denotes a whole-patient investigation, single-letter v cannot be confirmed as vanadium, no unit or values exist, and no vanadium or Pt- candidate concepts are in the candidate list",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3977,
-      "omop_concept_id": "40760140",
-      "omop_concept_name": "CBC W Auto Differential panel - Blood",
-      "reasoning": "CBC W Auto Differential panel bcs b-pvk+tkd and LongName B -Perusverenkuva, leukosyyttien erittelylaskenta koneella, solujakauma, trombosyytit (99.78% missing values) ; in Blood bcs b- prefix",
-      "certainty": "medium",
+      "row_id": 3861,
+      "omop_concept_id": "3009172",
+      "omop_concept_name": "Alanine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Alanine bcs TEST_NAME s-alaniini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.279-0.496 within ref 0.2-0.58 (279-496 umol/l) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3978,
-      "omop_concept_id": "42870592",
-      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
-      "reasoning": "CBC W Differential panel, method unspecified bcs b-pvk+tmd and LongName minidiffi (2-3 leukocyte groups) without a stated automated or manual method ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760140",
-          "reason": "A 2-3 part minidiffi is commonly performed by an automated hematology analyzer"
-        }
-      ]
-    },
-    {
-      "row_id": 3979,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents a combined CBC and Reticulocytes panel (b-retikulosyytit,perusverenkuvajatrombosyytit); available candidates cover CBC panel (40761511) and Reticulocytes panel (3031639) separately",
-      "certainty": "",
+      "row_id": 3862,
+      "omop_concept_id": "3036152",
+      "omop_concept_name": "Amikacin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Amikacin bcs TEST_NAME s-ami and LongName S -Amikasiini ; [Mass/volume] bcs UNIT mg/l and deciles 1.3-14.8 (spanning trough and peak, no timing qualifier in code) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3980,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuva+trombosyytit ; in Blood bcs no specimen stated in code, inferred from CBC test ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3863,
+      "omop_concept_id": "3036152",
+      "omop_concept_name": "Amikacin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Amikacin bcs TEST_NAME s-ami and LongName S -Amikasiini ; [Mass/volume] bcs standard Finnish therapeutic drug monitoring in mg/l ; in Serum or Plasma bcs prefix s- (Serum)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code states neither specimen nor automated count method, and plain CBC panel - Blood is absent from candidates"
+          "omop_concept_id": "40759747",
+          "reason": "Molar concentration if reported in umol/l, though mg/l is standard for S-Amikasiini"
         }
       ]
     },
     {
-      "row_id": 3981,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "No candidate represents a combined CBC, platelets, and neutrophils panel (perusverenkuva,trombosyytitjaneutrofiilit,verestä); available CBC panels either omit differential or include a full leukocyte differential",
-      "certainty": "",
+      "row_id": 3864,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME s-b12-vit and LongName S -B12-vitamiini ; [Moles/volume] bcs UNIT pmol/l and deciles 231-782 with ref 145-570 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3982,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit ; in Blood bcs no specimen stated in code, inferred from CBC test ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3865,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME s-b12-vit and LongName S -B12-vitamiini ; [Moles/volume] bcs ref 145-652 and ABOVE 23% BELOW 8% match pmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code states neither specimen nor automated count method, and plain CBC panel - Blood is absent from candidates"
+          "reason": "Unit and numeric deciles are missing from this extract"
         }
       ]
     },
     {
-      "row_id": 3983,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit(2474b-pvk) ; in Blood bcs b-pvk in code ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3866,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs TEST_NAME s-b12-vitamiini ; [Moles/volume] bcs UNIT pmol/l and deciles 231-862 with ref 145-700 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3867,
+      "omop_concept_id": "40764997",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Pyridoxal phosphate bcs TEST_NAME s-b6-vit and LongName S -B6-vitamiini (PLP, ref 51-183 nmol/l) ; [Moles/volume] bcs UNIT nmol/l and deciles 39-338 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3868,
+      "omop_concept_id": "3011391",
+      "omop_concept_name": "Calcitriol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcitriol bcs TEST_NAME s-d-1,25 and LongName S -D-vitamiini-1,25-OH ; [Moles/volume] bcs UNIT pmol/l and deciles 55-170 within ref 48-190 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3869,
+      "omop_concept_id": "3011391",
+      "omop_concept_name": "Calcitriol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcitriol bcs TEST_NAME s-d-1,25 and LongName S -D-vitamiini-1,25-OH ; [Moles/volume] bcs deciles 54-168 within ref 48-190 match pmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3870,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME s-d-25 and LongName S -D-vitamiini-25-OH (total 25-OH-D) ; [Moles/volume] bcs UNIT nmol/l and deciles 47-117 with ref >=50 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3871,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME s-d-25 and LongName S -D-vitamiini-25-OH ; [Moles/volume] bcs ref >=50 and BELOW 4% match nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code does not state automated count, and a methodless CBC panel - Blood candidate is missing from candidates"
+          "reason": "Unit and numeric deciles are missing from this extract"
         }
       ]
     },
     {
-      "row_id": 3984,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit(b-pvk) ; in Blood bcs b-pvk in code ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3872,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME s-d-vitamiini-25-oh (total 25-OH-D) ; [Moles/volume] bcs UNIT nmol/l and deciles 49-120 with ref >=50 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3873,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME s-d-vitamiini-oh with deciles 43-126 nmol/l confirms 25-OH-D rather than 1,25-OH-D (pmol/l) ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code does not state automated count, and a methodless CBC panel - Blood candidate is missing from candidates"
+          "reason": "TEST_NAME omits 25, though nmol/l deciles 43-126 uniquely match 25-OH-D"
         }
       ]
     },
     {
-      "row_id": 3985,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit(pvk) ; in Blood bcs no specimen prefix stated in code, inferred from CBC test ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
+      "row_id": 3874,
+      "omop_concept_id": "3051659",
+      "omop_concept_name": "25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D2 bcs TEST_NAME s-d2-25 and LongName S -D2-vitamiini-25-OH ; [Moles/volume] bcs UNIT nmol/l and deciles 10-34 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3875,
+      "omop_concept_id": "3051659",
+      "omop_concept_name": "25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D2 bcs TEST_NAME s-d2-25 and LongName S -D2-vitamiini-25-OH ; [Moles/volume] bcs BELOW 77% shows quantitative cut-off reporting and Finnish SI reporting is nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code states neither specimen nor automated count method, and plain CBC panel - Blood is absent from candidates"
+          "reason": "Unit and numeric deciles are missing from this extract"
         }
       ]
     },
     {
-      "row_id": 3986,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit ; in Blood bcs verestä (from blood) in code ; by Automated count bcs closest available CBC panel without differential since no method is stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code does not state automated count, and a methodless CBC panel - Blood candidate is missing from candidates"
-        }
-      ]
+      "row_id": 3876,
+      "omop_concept_id": "3024390",
+      "omop_concept_name": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D3 bcs TEST_NAME s-d3-25 and LongName S -D3-vitamiini-25-OH ; [Moles/volume] bcs UNIT nmol/l and deciles 41-108 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 3987,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pieniverenkuvajatrombosyytit(k) ; in Blood bcs no specimen stated in code, inferred from blood count ; by Automated count bcs closest available CBC panel without differential",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40758558",
-          "reason": "pieniverenkuva (small blood count) may correspond to Short blood count panel - Blood"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Qualifier (k) is ambiguous (possibly capillary or automated), and no specimen is stated in code"
-        }
-      ]
+      "row_id": 3877,
+      "omop_concept_id": "3024390",
+      "omop_concept_name": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D3 bcs TEST_NAME s-d3-25 and LongName S -D3-vitamiini-25-OH ; [Moles/volume] bcs deciles 44-101 and ref 20-100 match nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3878,
+      "omop_concept_id": "3007430",
+      "omop_concept_name": "Valine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Valine bcs TEST_NAME s-valiini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.189-0.31 within ref 0.13-0.31 (189-310 umol/l) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "Of the 31 rows in group 86, 22 could be mapped and 9 were left unmapped. Mapped rows include standard CBC without differential codes (`40761511` CBC panel - Blood by Automated count), automated differential CBC codes (`40760140`), minidiff (`42870592`), and four single-component rows reported under panel codes where the unit, reference range, or code suffix uniquely identified the analyte (`3010813` Leukocytes in 3970 and 3972, `3003338` MCHC in 3973, and `3035941` MCH in 3974). Two main gaps in the candidate list were apparent: (1) a methodless `CBC panel - Blood` concept was absent, forcing plain PVK+T codes onto `CBC panel - Blood by Automated count`; and (2) seven Finnish composite panel orders combining CBC with single differential/erythropoiesis tests (`+Neutrophils`, `+Eosinophils`, `+Reticulocytes`, and `+Auto Diff + Reticulocytes`) had no matching combined panel candidates and were left unmapped. Additionally, rows 3971 (`b-pvk+t` with `%`) and 3976 (`b-pvk+tkd` with `%`) appear to contain mixed or unidentifiable percentage sub-results under panel codes whose guesses (`CBC panel` / `CBC W Auto Differential panel`) missed the `%` component, while the only `%` candidate (`Eosinophils/Leukocytes`) contradicted the observed deciles and reference ranges."
+  "reflection": "In group 86, 48 of 49 rows could be mapped (covering vitamins A, B1, B2, B6, B12, C, D, E, alanine, valine, amikacin, amphetamine, and methamphetamine), while row 3860 (`pt-v`) was left unmapped because the code is too short/ambiguous to confirm and no vanadium or patient-level candidates were retrieved. Two systematic gaps appeared in the candidate list: first, none of the fasting vitamin codes (`fb-b1-vit`, `fb-b6-vit`, `fp-a-vit`, `fp-b6-vit`, `fp-c-vit`, `fp-e-vit`, `fs-a-vit`, `fs-b12-vit`, `fs-e-vit`) had `--fasting` LOINC candidates retrieved, forcing fallback to plain concepts at medium/low certainty; second, `fe-b2-vit` (`fE-B2-vitamiini` in `ug/l`) had no LOINC `Riboflavin [Mass/volume] in Red Blood Cells` candidate, requiring fallback to the SNOMED concept `Red cell vitamin B2 level` (`4308989`). Additionally, for `pt-v`, automated `analyte_meaning` (`Vanadiini`) and `suffix_meaning` (`Free or unconjugated`) conflicted on the single letter `v`, showing that single-letter suffix/analyte decoding should be suppressed when the code is a `Pt-` investigation."
 }

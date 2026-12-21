@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "row_id": 11376,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11377,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11378,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 11379,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11380,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11381,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11382,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11383,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 11384,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11385,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 11386,
+      "loinc_name_guess": "Lymphocytes/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11387,
+      "loinc_name_guess": "Lymphocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11388,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11389,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11390,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum or Plasma"
+    },
+    {
+      "row_id": 11391,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 11392,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 11393,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 11394,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 11395,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 11396,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 11397,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 11398,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 11399,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 11400,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11401,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 11402,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 11403,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 11404,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 11405,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 11406,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 11407,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 11408,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 11409,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 11410,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    }
+  ],
+  "reflection": "This group highlights three recurring patterns and ambiguities in Finnish local lab codes. First, truncated trailing specimen words appear in `neutrofiilit+eosinofiilit,niv` (truncated `nivelneste`) and `neutrofiilit+eosinofiilit,s` (truncated `selkaydinneste` rather than serum, as granulocyte differential is meaningless in serum); flagging fixed-length field truncation in source extracts would prevent misreading `,s` as serum. Second, the `l-` prefix in `l-neutrofiilit-act5diffilla` decodes to `Leukocyte`, even though in LOINC leukocyte differential percentages have system `Blood` (`Neutrophils/100 leukocytes in Blood`), and analyzer names like `act5diffilla` or `konediffi` signal `by Automated count`. Third, body-fluid `neutrofiilit+eosinofiilit` maps clinically to LOINC `Polymorphonuclear cells/100 leukocytes`, while the ANCA rows (`s-anca`, `p-anca`, and long Finnish variants) mostly lack units and values (`value_missing_p = 100`), making it hard to distinguish `[Titer]`, `[Units/volume]`, and `[Presence]` except where `pos_neg_p` (`BELOW 83%` on `p-anca` and `BELOW 100%` on `s-neutrofiiliensytoplasma-antigeeni`) points to a censored quantitative assay."
+}

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,49 +158,65 @@ Here is group 109 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4918 | -respiratorisetmikrobit,nukleiinihappo |  |  | 958 | 737 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4919 | -respiratorisetviruksetjabakteerit,nukleiinihappo |  |  | 785 | 528 | 100% | name | 100 |  |  |  | POS 26%, NEG 66% |  |  |  |  |
-| 4920 | -respiratoristenmikrobientutkimus |  |  | 1236 | 903 | 100% | name | 100 |  |  | A[157] |  |  |  |  |  |
-| 4921 | -rvirag |  |  | 3038 | 2142 | 100% | name | 100 |  |  | N[434] | NEG 1% | -Respiratoristen virusten antigeeni |  |  |  |
-| 4922 | alkoholimaksasairausriski |  |  | 19120 | 17703 | 100% | name | 100 |  |  | N[5713];A[83] |  |  |  |  |  |
-| 4923 | alkoholimaksasairausriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[3723];A[251] |  |  |  |  |  |
-| 4924 | b-glukoosi,hoitoyksikönvieritesti,kokoveri |  |  | 2421 | 1489 | 100% | name+values | 0.29 | [5.6, 6.1, 6.7, 7.3, 7.9, 8.7, 9.7, 11, 13.3] |  |  |  |  |  | Blood |  |
-| 4925 | b-kreatiniini,hoitoyksikönvieritesti,veri |  |  | 1015 | 561 | 100% | name+values | 0.3 | [63, 71, 78, 84, 92, 103, 114, 132, 172] |  |  |  |  |  | Blood |  |
-| 4926 | crp-pitoisuus,hoitoyksikkömittaavieritestilaitteella | mg/l | mg/l | 1055 | 353 | 80% | name+unit+values | 0 | [2.5, 5, 9, 14, 21, 30, 45, 67, 104] |  | A[404] |  |  |  |  |  |
-| 4927 | esozpa |  |  | 838 | 760 | 100% | name | 100 |  |  |  |  | Esofaguksen pH:n ja impedanssin pitkäaikaisrekisteröinti |  |  |  |
-| 4928 | fs-rf | iu/ml | iu/ml | 1088 | 966 | 21% | name+unit+values | 0 | [7, 9, 10, 12, 15, 18, 25.2, 41, 107.9] | AF[0,14] AM[,14] | A[527];H[41] |  |  | Reumafaktori, määritys | Fasting serum |  |
-| 4929 | fs-rf |  |  | 3875 | 3364 | 77% | name+values | 91.02 | [6, 7, 8, 9, 9, 10, 12, 17, 29] | AF[,14] AM[,14] MF[,14] MM[,14] | A[88] | BELOW 90% |  | Reumafaktori, määritys | Fasting serum |  |
-| 4930 | kalium,hoitoyksikönvieritesti,veri | mmol/l | mmol/l | 1314 | 778 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.5, 4.7] | AF[3.3,4.8] AM[3.3,4.8] | N[147];L[11];H[8] |  |  |  |  |  |
-| 4931 | keuhkoahtaumatautiriski(tupakoivilla) |  |  | 19123 | 17704 | 100% | name | 100 |  |  | A[5798] |  |  |  |  |  |
-| 4932 | keuhkoahtaumatautiriski(tupakoivilla),vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | A[3974] |  |  |  |  |  |
-| 4933 | keuhkosyöpäriski(tupakoivilla) |  |  | 19123 | 17704 | 100% | name | 100 |  |  | A[5797] |  |  |  |  |  |
-| 4934 | keuhkosyöpäriski(tupakoivilla),vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | A[3974] |  |  |  |  |  |
-| 4935 | maksanfibroosijakirroosiriski |  |  | 18613 | 17271 | 100% | name | 100 |  |  | N[4331];A[1466] |  |  |  |  |  |
-| 4936 | natrium,hoitoyksikönvieritesti,veri | mmol/l | mmol/l | 1315 | 778 | 100% | name+unit+values | 0.08 | [132, 135, 137, 138, 139, 140, 141, 142, 143] | AF[137,144] AM[137,144] | N[113];L[49] |  |  |  |  |  |
-| 4937 | p-reumafaktori | iu/ml | iu/ml | 1616 | 1459 | 29% | name+unit+values | 0 | [5, 6, 8, 10, 10.8, 12.1, 15, 22, 47.4] | AF[0,14] AM[0,14] | N[853];A[385];H[128] |  |  |  | Plasma |  |
-| 4938 | p-reumafaktori |  |  | 3823 | 3355 | 69% | name | 99.48 |  | AF[0,14] AM[0,14] | N[3206];H[7] | BELOW 76% |  |  | Plasma |  |
-| 4939 | p-reumafaktori,määritys | iu/ml | iu/ml | 696 | 641 | 28% | name+unit+values | 0 | [6, 10, 11, 12, 13, 14, 16, 23, 50] | AF[0,15] AM[0,15] | N[307];A[228];H[7] |  |  |  | Plasma |  |
-| 4940 | p-reumafaktori,määritys |  |  | 1763 | 1613 | 72% | name | 96.65 |  | AF[0,14] AM[0,14] | N[1397];A[33] | BELOW 85% |  |  | Plasma |  |
-| 4941 | p-reumafaktori,rf |  |  | 615 | 555 | 58% | name | 100 |  | AF[0,14] AM[0,14] |  |  |  |  | Plasma |  |
-| 4942 | p-rf | iu/ml | iu/ml | 18603 | 15479 | 31% | name+unit+values | 4.26 | [6, 8, 10, 11.2, 13.4, 17, 24, 43, 99] | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[3500];A[5095];H[3276] |  | P -Reumafaktori, määritys |  | Plasma |  |
-| 4943 | p-rf | u/ml | u/ml | 823 | 727 | 1% | name+unit+values | 0 | [10, 11, 13, 15, 20, 27, 42, 75, 145] | AF[,14] AM[,14] | N[42];A[513] |  | P -Reumafaktori, määritys |  | Plasma |  |
-| 4944 | p-rf |  |  | 40266 | 33643 | 67% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[9928];A[46];H[22] | ABOVE <1%, BELOW 99% | P -Reumafaktori, määritys |  | Plasma |  |
-| 4945 | rasvamaksatautiriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[2123];A[1851] |  |  |  |  |  |
-| 4946 | rasvapaketti(6027fp-lipidit) |  |  | 1291 | 934 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4947 | rasvapaketti(fp-lipidit) |  |  | 1715 | 1226 | 100% | name | 100 |  |  | N[1715] |  |  |  |  |  |
-| 4948 | rasvapaketti(lipidit) |  |  | 1205 | 979 | 99% | name | 100 |  |  | N[1205] |  |  |  |  |  |
-| 4949 | rasvapaketti,seuranta |  |  | 4111 | 2991 | 100% | name | 100 |  |  | N[2190] |  |  |  |  |  |
-| 4950 | respiratorisetbakteerit,nukl |  |  | 510 | 416 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4951 | respiratorisetmikrobit,nukleiinihappo(kval) |  |  | 802 | 672 | 100% | name | 100 |  |  | A[34] | POS 1%, NEG <1% |  |  |  |  |
-| 4952 | rr-pa |  |  | 1631 | 1529 | 100% | name | 100 |  |  | N[144] |  | Verenpaine, pitkäaikaisrekisteröinti (24 h) |  |  | Long-term / prolonged |
-| 4953 | s-hfostr | u/l | u/l | 948 | 352 | 97% | name+unit+values | 0.11 | [1.48, 1.7, 1.9, 2.1, 2.3, 2.51, 2.9, 3.4, 4.2] |  | N[148];A[24];L[10];H[25] |  | S -Hapan fosfataasi, tartraattiresistentti 5b |  | Serum |  |
-| 4954 | s-rf | iu/ml | iu/ml | 12892 | 11581 | 28% | name+unit+values | 0 | [7, 8.8, 9.6, 10.3, 11, 12, 14, 21, 52.8] | AF[0,14] AM[0,14] MF[0,14] MM[,14] | N[2060];A[1259];H[2112] |  | S -Reumafaktori, määritys |  | Serum |  |
-| 4955 | s-rf | kiu/l | kiu/l | 6015 | 5299 | 13% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 12, 16, 34] | AF[,14] AM[,14] MF[,14] | N[724];A[1076];H[243] |  | S -Reumafaktori, määritys |  | Serum |  |
-| 4956 | s-rf |  |  | 26737 | 23619 | 58% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[8175];A[61] | ABOVE <1%, BELOW 95% | S -Reumafaktori, määritys |  | Serum |  |
-| 4957 | sydän-javerisuonitautiriski |  |  | 19072 | 17664 | 100% | name | 100 |  |  | N[4047];A[1750] |  |  |  |  |  |
-| 4958 | sydän-javerisuonitautiriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[2274];A[1700] |  |  |  |  |  |
-| 4959 | sydäninfarktiriski |  |  | 19136 | 17713 | 100% | name | 100 |  |  | N[4806];A[997] |  |  |  |  |  |
-| 4960 | sydäninfarktiriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[2325];A[1649] |  |  |  |  |  |
-| 4961 | tyypin2diabetesriski |  |  | 19123 | 17704 | 100% | name | 100 |  |  | N[4119];A[1678] |  |  |  |  |  |
-| 4962 | tyypin2diabetesriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[1885];A[2089] |  |  |  |  |  |
+| 4899 | -myhecp |  |  | 528 | 347 | 100% | name | 100 |  |  | N[100] |  |  |  |  |  |
+| 4900 | -myrkyt |  |  | 442 | 377 | 100% | name | 100 |  |  | N[94] |  |  |  |  |  |
+| 4901 | -sytoblok |  |  | 226 | 186 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4902 | -sytokiir |  |  | 252 | 220 | 100% | name | 100 |  |  | A[19] |  |  |  |  |  |
+| 4903 | ab-het-oks |  |  | 583 | 395 | 100% | name | 100 |  |  | N[248] |  |  |  | Arterial blood |  |
+| 4904 | b-intoks |  |  | 1528 | 1112 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4905 | b-myogl-v |  |  | 264 | 155 | 100% | name+values | 2.27 | [40.3, 49.3, 56.5, 65.8, 74.7, 86.2, 101, 118, 148] |  | A[71] |  |  |  | Blood | Free or unconjugated |
+| 4906 | b-myrkky |  |  | 108 | 77 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4907 | b-myrkkyv |  |  | 653 | 478 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4908 | b-myrkkyveri |  |  | 170 | 136 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4909 | b-myrkyt |  |  | 220 | 172 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4910 | b-sikiör |  |  | 110 | 66 | 100% | name | 100 |  |  |  | POS 56%, NEG 37% |  |  | Blood |  |
+| 4911 | b-sikiörh |  |  | 6215 | 4009 | 100% | name | 100 |  |  | N[685];A[717] | POS 60%, NEG 31% |  |  | Blood |  |
+| 4912 | e-hypokr | % | % | 350 | 81 | 95% | name+unit+values | 0 | [0.6, 1, 1.2, 1.7, 2.2, 2.9, 3.8, 5, 7.6] | AM[0,4] | A[92] |  |  |  | Erythrocyte |  |
+| 4913 | ex-syto-1 |  |  | 325 | 151 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  |
+| 4914 | ex-syto-1c |  |  | 435 | 144 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  |
+| 4915 | l-myel | % | % | 15503 | 4964 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[,0] | N[288];A[6710];H[702] |  |  |  | Leukocyte |  |
+| 4916 | l-myel |  |  | 516 | 292 | 3% | name | 100 |  |  | N[460] |  |  |  | Leukocyte |  |
+| 4917 | l-myel-m | % | % | 2822 | 1038 | 80% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 2, 3, 5] | AF[,0] AM[,0] MF[,0] | N[20];A[1689] |  |  |  | Leukocyte | Supine (lying down) |
+| 4918 | l-myel-m |  |  | 720 | 328 | 20% | name+values | 49.03 | [0, 0, 0, 0, 0, 0, 0, 0, 2] | AF[,0] AM[,0] MF[,0] | N[75];A[200] |  |  |  | Leukocyte | Supine (lying down) |
+| 4919 | l-myelo | % | % | 173 | 68 | 72% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 2.5] |  |  |  |  |  | Leukocyte |  |
+| 4920 | l-myelos | % | % | 23040 | 6213 | 13% | name+unit+values | 1.3 | [0, 0, 0, 0, 0, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[164];A[8829];H[1655] |  |  |  | Leukocyte |  |
+| 4921 | l-myelos |  |  | 149001 | 33828 | 87% | name+values | 99.64 | [0, 0, 0, 0, 0, 0, 1, 1, 2] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2274];A[82];H[128] |  |  |  | Leukocyte |  |
+| 4922 | ly-sytotuo |  |  | 102 | 74 | 100% | name | 100 |  |  | N[35] |  |  |  | Lymphocyte |  |
+| 4923 | muuhpvtyyppikuin16/18 |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[67] | POS 10%, NEG 90% |  |  |  |  |
+| 4924 | myel | % | % | 5977 | 2105 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 3] | AF[,0] AM[,0] MF[,0] | N[39];A[2101] |  |  |  |  |  |
+| 4925 | p-hyyttek |  |  | 12999 | 4592 | 100% | name | 100 |  |  | N[66];A[6] |  |  |  | Plasma |  |
+| 4926 | pt-hyytek |  |  | 106 | 83 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4927 | pt-spr |  |  | 752 | 437 | 100% | name | 100 |  |  | N[148] |  |  |  | Patient |  |
+| 4928 | pt-sydperg |  |  | 117 | 117 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4929 | pt-sydperq |  |  | 923 | 907 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4930 | pt-sydrasq |  |  | 197 | 197 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4931 | pt-sydrtuä |  |  | 139 | 132 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4932 | pt-sydänuä |  |  | 3203 | 2652 | 100% | name | 100 |  |  | N[116] |  |  |  | Patient |  |
+| 4933 | s-myplcf | titre | titre | 111 | 99 | 10% | name+unit+values | 1.8 | [8, 8, 8, 8, 16, 16, 32, 32, 128] |  |  |  |  |  | Serum |  |
+| 4934 | s-myplcf |  |  | 978 | 845 | 90% | name | 100 |  |  | N[36] | BELOW 98% |  |  | Serum |  |
+| 4935 | s-sydämenikä |  |  | 267 | 245 | 100% | name+values | 0 | [37, 42.7, 46.4, 49.9, 54.3, 57, 60.4, 64.3, 69.5] |  | H[9] |  |  |  | Serum |  |
+| 4936 | s-tygl-va | u/ml | u/ml | 1189 | 437 | 11% | name+unit+values | 0.42 | [6.6, 8.5, 20, 24.7, 31.2, 42.3, 68.4, 143, 548] | AF[,40] AM[,40] | N[64];A[389];H[83] |  |  |  | Serum |  |
+| 4937 | s-tygl-va |  |  | 9327 | 1434 | 89% | name | 99.67 |  | AF[,40] AM[,40] | N[2651];A[17] | NEG 1%, BELOW 97% |  |  | Serum |  |
+| 4938 | sipro |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4939 | sydämenuä |  |  | 359 | 346 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4940 | ts-sytobl |  |  | 116 | 101 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 4941 | tyyppi16hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[9] | POS 2%, NEG 98% |  |  |  |  |
+| 4942 | tyyppi18hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |
+| 4943 | työkyky | form | form | 207 | 206 | 91% | name+unit+values | 0 | [7, 8, 8, 8, 9, 9, 9, 9, 10] |  |  |  |  |  |  |  |
+| 4944 | työkyky0-10 | form | form | 369 | 366 | 92% | name+unit+values | 0 | [7, 8, 8, 8, 9, 9, 9, 10, 10] |  |  |  |  |  |  |  |
+| 4945 | työkyky2 | form | form | 165 | 165 | 87% | name+unit+values | 0 | [2, 2, 2, 2, 2, 2, 7, 9, 9] |  |  |  |  |  |  |  |
+| 4946 | työkyky2vuotta | form | form | 265 | 262 | 84% | name+unit+values | 0 | [1, 2, 2, 2, 2, 2, 8, 9, 10] |  |  |  |  |  |  |  |
+| 4947 | työt |  |  | 534 | 326 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4948 | työteli1 |  |  | 126 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4949 | työteli5 |  |  | 119 | 119 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4950 | työtepe |  |  | 428 | 421 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4951 | u-hyalie | e6/l | e6/l | 15275 | 4893 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,1] AM[,1] MF[,1] | N[828];A[1403] |  |  |  | Urine |  |
+| 4952 | u-hyalie |  |  | 467 | 333 | 3% | name | 98.07 |  | AF[,1] AM[,1] | N[20];A[54] | ABOVE 10% |  |  | Urine |  |
+| 4953 | u-hyalier | e6/l | e6/l | 11470 | 4233 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.1, 0.3, 0.6] | AF[,1] AM[,1] | N[1124];A[1014] |  |  |  | Urine |  |
+| 4954 | u-hyalier | u/field | u/field | 109 | 104 | 1% | name+unit+values | 8.26 | [0, 1, 1, 1, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  |
+| 4955 | u-hyalier |  |  | 816 | 595 | 7% | name+values | 30.88 | [0, 0, 0, 0, 0, 0, 0, 0, 0.3] | AF[,1] AM[,1] | N[487];A[65] |  |  |  | Urine |  |
+| 4956 | u-hyallie | e6/l | e6/l | 146 | 99 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0.1, 0.1, 0.4, 0.6, 1] | AF[0,1] AM[0,1] | N[127];A[19] |  |  |  | Urine |  |
+| 4957 | u-intoks |  |  | 158 | 150 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 4958 | u-syto-1 |  |  | 10816 | 4978 | 100% | name | 100 |  |  | N[159];A[72] |  |  |  | Urine |  |
+| 4959 | vb-het-oks |  |  | 482 | 94 | 100% | name | 100 |  |  | N[8] |  |  |  | Venous blood |  |
 

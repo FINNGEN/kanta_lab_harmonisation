@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 9663,
+      "loinc_name_guess": "HLA-A [Type] in Blood by High resolution"
+    },
+    {
+      "row_id": 9664,
+      "loinc_name_guess": "HLA-B [Type] in Blood by High resolution"
+    },
+    {
+      "row_id": 9665,
+      "loinc_name_guess": "HLA-C [Type] in Blood by High resolution"
+    },
+    {
+      "row_id": 9666,
+      "loinc_name_guess": "HLA-DPB1 [Type] in Blood by High resolution"
+    },
+    {
+      "row_id": 9667,
+      "loinc_name_guess": "HLA-DQB1 [Type] in Blood by High resolution"
+    },
+    {
+      "row_id": 9668,
+      "loinc_name_guess": "HLA-DRB1 [Type] in Blood by High resolution"
+    },
+    {
+      "row_id": 9669,
+      "loinc_name_guess": "Basic metabolic panel - Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 9670,
+      "loinc_name_guess": "Celiac disease panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9671,
+      "loinc_name_guess": "Celiac disease panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9672,
+      "loinc_name_guess": "Basic metabolic panel - Blood"
+    },
+    {
+      "row_id": 9673,
+      "loinc_name_guess": "Thyroid panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9674,
+      "loinc_name_guess": "Thyroid panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9675,
+      "loinc_name_guess": "Thyroid panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9676,
+      "loinc_name_guess": "Thyroid panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9677,
+      "loinc_name_guess": "General health panel"
+    },
+    {
+      "row_id": 9678,
+      "loinc_name_guess": "Metabolic syndrome panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9679,
+      "loinc_name_guess": "General health panel"
+    },
+    {
+      "row_id": 9680,
+      "loinc_name_guess": "Comprehensive metabolic and CBC panel - Blood"
+    },
+    {
+      "row_id": 9681,
+      "loinc_name_guess": "Free T4 and TSH panel - Serum or Plasma"
+    },
+    {
+      "row_id": 9682,
+      "loinc_name_guess": "Sexually transmitted disease panel"
+    },
+    {
+      "row_id": 9683,
+      "loinc_name_guess": "Sexually transmitted disease panel"
+    },
+    {
+      "row_id": 9684,
+      "loinc_name_guess": "Preoperative panel"
+    },
+    {
+      "row_id": 9685,
+      "loinc_name_guess": "General health panel"
+    },
+    {
+      "row_id": 9686,
+      "loinc_name_guess": "General health panel"
+    }
+  ],
+  "reflection": "This group consists of two distinct sets: six national high-resolution HLA DNA typing codes (`b-hla*`) and eighteen local orderable test packages (`*paketti` / `*tutkimus`), all with 100% missing numeric values and no units. For the HLA codes, `LongName` clarifies both the locus and the high-resolution method (`tarkennettu`), though `b-hladrld` maps to `B -HLA-DRB` in the official table and requires inferring the specific LOINC gene symbol (`HLA-DRB1`, as well as `HLA-DPB1` and `HLA-DQB1`). For the panel codes, only a few (`s-kilpirauhastutkimuspaketti(s-t4vjas-tsh)`, `keliakiaperustutkimuspaketti`, `kilpirauhasentutkimuspaketti`, `sukupuolitautientutkimuspaketti`) have clear disease- or analyte-defined LOINC counterparts. Many others are locally invented administrative or occupational-health bundles (`tthmiehentutkimuspaketti`, `tthnaisentutkimuspaketti`, `laihduttajantutkimuspaketti`, `perusteellinentutkimuspaketti`, `fs-monikanava4-7tthperuspaketti`, `tekonivelpotilaanlaboratoriotutkimuspaketti`, `reumanturvakokeet-tutkimuspaketti`) whose exact analyte membership varies by provider and is not recorded in the table; knowing the child component codes billed alongside these orders would resolve them cleanly."
+}

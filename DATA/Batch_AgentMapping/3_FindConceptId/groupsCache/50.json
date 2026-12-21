@@ -1,581 +1,834 @@
 {
   "rows": [
     {
-      "row_id": 2311,
-      "omop_concept_id": "648729",
-      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
-      "reasoning": "TIF1-gamma Ab bcs tif1y names transcription intermediary factor 1 gamma antibody ; [Presence] bcs pos_neg_p is NEG 98% and value_missing_p is 100 ; in Serum or Plasma bcs no specimen stated in -tif1y ; no method stated so chose methodless candidate even though in_target is FALSE",
+      "row_id": 2265,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvk+t stands for basic complete blood count plus platelets without differential ; in Blood bcs pvk is a blood count panel ; by Automated count bcs methodless CBC panel - Blood is absent from candidates",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "42528593",
-          "reason": "in_target is TRUE and commonly used for myositis blot panels, though it specifies Line blot which the code does not state"
+          "omop_concept_id": "",
+          "reason": "CBC panel - Blood without an automated count method is missing from the candidate list"
+        },
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood has no method qualifier, though it has 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 2266,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs pvk+tv stands for basic blood count plus platelets and WBC differential ; method unspecified bcs no counting method is stated in oma,pvk+tv ; in Blood bcs pvk is a blood count panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760140",
+          "reason": "Most routine CBC with differential tests use automated differential counts"
+        }
+      ]
+    },
+    {
+      "row_id": 2267,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fid in oma-b-fid ; [Mass/volume] bcs deciles 0.15 to 1.6 fit mg/L FEU ; in Blood bcs b- prefix ; by Rapid immunoassay bcs no methodless LOINC Blood D-dimer candidate is present and oma- reflects a local POC test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "A methodless LOINC Fibrin D-dimer [Mass/volume] in Blood concept is not in the candidate list, and FEU vs DDU is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 2268,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fidd in oma-b-fidd ; [Mass/volume] bcs UNIT mg/l and deciles 0.16 to 1.89 ; in Blood bcs b- prefix ; by Rapid immunoassay bcs no methodless LOINC Blood D-dimer candidate is present and oma- reflects a local POC test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "A methodless LOINC Fibrin D-dimer [Mass/volume] in Blood concept is absent from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2269,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in oma-b-hb ; [Mass/volume] bcs UNIT g/l and deciles 91 to 147 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2270,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in oma-b-hb ; [Mass/volume] bcs deciles 96 to 148 fit g/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2271,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvk+ is truncated pvk+t (basic blood count plus platelets without differential) ; in Blood bcs b- prefix ; by Automated count bcs methodless CBC panel - Blood is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code is truncated at + and a methodless CBC panel - Blood concept is absent from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2272,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs glu in oma-cp-glu ; [Moles/volume] bcs deciles 5 to 13.1 fit mmol/L ; in Capillary blood bcs cp- prefix (capillary) ; no method bcs glucometer is not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Capillary glucose POC tests are commonly measured by Glucometer and this concept has 15.7M records vs 0"
+        }
+      ]
+    },
+    {
+      "row_id": 2273,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in oma-crp-pi ; [Mass/volume] bcs deciles 8 to 104, BELOW 35% floor around 8, and reference range 0 to 10 fit mg/L ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs -pi is truncated -pika (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "If truncated -pi is not taken as stating a rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "High-usage routine Serum or Plasma CRP without rapid method qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2274,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in oma-crp-pika ; [Mass/volume] bcs deciles 8 to 95, BELOW 30% floor, and reference range 0 to 10 fit mg/L ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs -pika explicitly means rapid test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2275,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in oma-ekg and 12 lead is not stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical ECGs in Finland are commonly 12-lead ECGs"
+        }
+      ]
+    },
+    {
+      "row_id": 2276,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs fp-glu (fasting plasma glucose) ; [Moles/volume] bcs deciles 5.2 to 8.2 fit mmol/L ; in Serum or Plasma bcs p in fp- indicates plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2277,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs fp-gluk (fasting plasma glucose) ; [Moles/volume] bcs deciles 5.1 to 8.9 fit mmol/L ; in Serum or Plasma bcs p in fp- indicates plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2278,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "UNIT mmol/mol and deciles 50 to 87 identify IFCC HbA1c (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target % (NGSP) or mass fraction",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2279,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Deciles 40 to 79 identify IFCC HbA1c in mmol/mol (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2280,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "UNIT mmol/mol and deciles 46 to 82 identify IFCC HbA1c (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2281,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Deciles 39 to 71 identify IFCC HbA1c in mmol/mol (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2282,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c in oma-ghba1c ; % scale bcs UNIT % and deciles 6.3 to 9.8 ; in Blood bcs standard HbA1c specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2283,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "UNIT mmol/mol and deciles 48 to 87 identify IFCC HbA1c (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2284,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c in oma-ghba1c ; % scale bcs no unit or values shown and this is the only methodless HbA1c/Hb.total ratio candidate ; in Blood bcs standard HbA1c specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Without unit or values, Finnish HbA1c is very often reported in mmol/mol (IFCC protocol), which is absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2285,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l and deciles 5.4 to 14.6 ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "No specimen is stated in oma-gluk and local oma- glucose may be whole blood"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Covers Serum, Plasma or Blood when specimen is unspecified, though it has 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 2286,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs no unit or values, Finnish routine glucose SI unit is mmol/l ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "No specimen is stated in oma-gluk and local oma- glucose may be whole blood"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Covers Serum, Plasma or Blood when specimen is unspecified, though it has 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 2287,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs deciles 104 to 154 and reference ranges 120 to 180 fit g/L ; in Blood bcs standard Hemoglobin specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2288,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hb-a1c and analyte_meaning Hemoglobiini-A1C ; % scale bcs deciles 6.9 to 13.4 fit NGSP % ; in Blood bcs standard HbA1c specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2289,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "UNIT mmol (truncated mmol/mol) and deciles 40 to 74 identify IFCC HbA1c (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2290,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "UNIT mmol/mol and deciles 43 to 76 identify IFCC HbA1c (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2291,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Deciles 43 to 83 identify IFCC HbA1c in mmol/mol (Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol), which is missing from the candidate list; available HbA1c ratio candidates target %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2292,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs hcg and analyte_meaning Koriongonadotropiini ; [Presence] bcs -o suffix, value_missing_p 80, and NEG 70% ; in Urine bcs no specimen stated in code, qualitative U-hCG-O is urine pregnancy test in Finland ; no method bcs rapid immunoassay not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003191",
+          "reason": "No specimen is stated in oma-hcg-o, so Serum or Plasma is possible"
+        },
+        {
+          "omop_concept_id": "21492990",
+          "reason": "Qualitative POC hCG tests are often rapid immunoassays"
+        }
+      ]
+    },
+    {
+      "row_id": 2293,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huums-o stands for huumeseula (drug abuse screen) and value_missing_p 100 ; in Urine bcs Finnish U-Huum-O is a urine screen ; by Screen method bcs huums = huumeseula (screen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "If oma-huums-o reports identified drug names rather than acting as a panel order"
+        },
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED single screening test concept if it reports an overall qualitative screen result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2294,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumse stands for huumeseula (drug abuse screen) and value_missing_p 100 ; in Urine bcs Finnish U-Huum-O is a urine screen ; by Screen method bcs huumse = huumeseula (screen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "If oma-huumse reports identified drug names rather than acting as a panel order"
+        },
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED single screening test concept if it reports an overall qualitative screen result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2295,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "oma-i-stat names a point-of-care analyzer device (Abbott i-STAT) rather than an identifiable laboratory analyte or specific panel, and has no unit or values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2296,
+      "omop_concept_id": "3042605",
+      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
+      "reasoning": "INR bcs inr in oma-inr and deciles 1.8 to 3.3 ; in Platelet poor plasma or blood bcs no specimen stated in oma-inr ; by Coagulation assay bcs standard LOINC INR method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032080",
+          "reason": "If oma-inr is a whole-blood POC INR test (116M records)"
+        },
+        {
+          "omop_concept_id": "3022217",
+          "reason": "If oma-inr is a routine laboratory plasma P-INR test (72M records)"
+        }
+      ]
+    },
+    {
+      "row_id": 2297,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in oma-inr-pi and deciles 1.8 to 3.2 ; in Blood bcs -pi is truncated -pika (rapid POC INR uses whole/capillary blood, not centrifuged plasma) ; by Coagulation assay bcs standard LOINC INR method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "POC rapid INR is frequently performed on capillary blood"
+        },
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Covers both plasma and blood when specimen is not explicitly stated"
+        }
+      ]
+    },
+    {
+      "row_id": 2298,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in oma-inr-pika ; in Blood bcs -pika (rapid POC test) uses whole/capillary blood rather than centrifuged plasma ; by Coagulation assay bcs standard LOINC INR method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "POC rapid INR is frequently performed on capillary blood"
+        },
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Covers both plasma and blood when specimen is not explicitly stated"
+        }
+      ]
+    },
+    {
+      "row_id": 2299,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k and analyte_meaning Kalium ; [Moles/volume] bcs deciles 3.3 to 4.5 fit mmol/L ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235078",
+          "reason": "Covers Serum, Plasma or Blood when specimen is unspecified"
+        },
+        {
+          "omop_concept_id": "3005456",
+          "reason": "If local oma-k is measured in whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 2300,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseu stands for kemiallinen seulonta (U-KemSeul, chemical dipstick screen) ; in Urine bcs U-KemSeul is a urine test ; no automated method bcs automated not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "If performed on an automated dipstick reader"
+        }
+      ]
+    },
+    {
+      "row_id": 2301,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseula stands for kemiallinen seulonta (U-KemSeul, chemical dipstick screen) ; in Urine bcs U-KemSeul is a urine test ; no automated method bcs automated not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "If performed on an automated dipstick reader"
+        }
+      ]
+    },
+    {
+      "row_id": 2302,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and analyte_meaning Kolesteroli ; [Moles/volume] bcs deciles 4.32 to 6.93 fit mmol/L ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2303,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na and analyte_meaning Natrium (suffix_meaning Native preparation is a false regex match on -na) ; [Moles/volume] bcs deciles 132 to 143 fit mmol/L ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235784",
+          "reason": "Covers Serum, Plasma or Blood when specimen is unspecified"
+        },
+        {
+          "omop_concept_id": "3000285",
+          "reason": "If local oma-na is measured in whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 2304,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in oma-p-gluk ; [Moles/volume] bcs deciles 5.4 to 13.2 fit mmol/L ; in Serum or Plasma bcs p- prefix indicates plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2305,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in oma-p-tnt ; [Mass/volume] bcs deciles 41 to 272 and BELOW 77% floor at 40 ng/L argue against high-sensitivity ; in Serum or Plasma bcs p- prefix indicates plasma ; no method bcs rapid immunoassay not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "The 40 ng/L floor (BELOW 77%, lowest decile 41) is characteristic of POC rapid Troponin T assays"
+        }
+      ]
+    },
+    {
+      "row_id": 2306,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in oma-pt-ekg and 12 lead is not stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical ECGs in Finland are commonly 12-lead ECGs"
+        }
+      ]
+    },
+    {
+      "row_id": 2307,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag and analyte_meaning Streptococcus pyogenes (A), antigeeni ; [Presence] bcs POS 17%, NEG 80% ; in Throat bcs no specimen stated in code, standard Finnish Ps-StrAAg is throat ; no method bcs rapid immunoassay not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "No specimen is stated in oma-straag"
+        },
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Clinic POC Strep A antigen tests are rapid immunoassays"
+        }
+      ]
+    },
+    {
+      "row_id": 2308,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strag and analyte_meaning -Streptococcus, antigeeni ; [Presence] bcs POS 9%, NEG 82% ; in Throat bcs no specimen stated in code, standard Finnish Ps-StrAAg is throat ; no method bcs rapid immunoassay not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "No specimen is stated in oma-strag"
+        },
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Clinic POC Strep A antigen tests are rapid immunoassays"
+        }
+      ]
+    },
+    {
+      "row_id": 2309,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strepa (Strep A) ; [Presence] bcs POS 9%, NEG 87% ; in Throat bcs no specimen stated in code, standard Finnish Ps-StrAAg is throat ; no method bcs rapid immunoassay not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "No specimen is stated in oma-strepa"
+        },
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Clinic POC Strep A antigen tests are rapid immunoassays"
+        }
+      ]
+    },
+    {
+      "row_id": 2310,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strept (likely truncated strepta/streptococcus A) ; [Presence] bcs NEG 82% ; in Throat bcs no specimen stated in code, standard primary care Strep test is throat ; no method bcs rapid immunoassay not stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Because Ag and A are omitted in oma-strept, it could represent a throat culture for Streptococcus pyogenes"
+        },
+        {
+          "omop_concept_id": "3008051",
+          "reason": "No specimen is stated in oma-strept"
+        }
+      ]
+    },
+    {
+      "row_id": 2311,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strepta (Strep A) ; [Presence] bcs POS 17%, NEG 78% ; in Throat bcs no specimen stated in code, standard Finnish Ps-StrAAg is throat ; no method bcs rapid immunoassay not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "No specimen is stated in oma-strepta"
+        },
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Clinic POC Strep A antigen tests are rapid immunoassays"
         }
       ]
     },
     {
       "row_id": 2312,
-      "omop_concept_id": "3001894",
-      "omop_concept_name": "Volume of Semen",
-      "reasoning": "Volume bcs tilav. abbreviates Finnish tilavuus (volume) and UNIT is ml ; Semen bcs male-only reference_ranges AM[1.5,] MM[1.5,] and deciles 1-4.8 ml match WHO semen volume",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2313,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs dif in b-diflave abbreviates leukocyte differential and value_missing_p is 100 ; method unspecified bcs no automated or manual method is stated ; Blood bcs b- prefix",
-      "certainty": "low",
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs deciles 42 to 235 and BELOW 72% floor at 40 ng/L argue against high-sensitivity ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40760140",
-          "reason": "If lave stands for laaja verenkuva (complete blood count with differential) rather than laskimoveri (venous blood)"
+          "omop_concept_id": "3048529",
+          "reason": "No specimen is stated in oma-tnt and POC Troponin T is often measured in whole blood"
+        },
+        {
+          "omop_concept_id": "1469858",
+          "reason": "The 40 ng/L floor (BELOW 72%) is characteristic of POC rapid immunoassay Troponin T"
         }
       ]
     },
     {
+      "row_id": 2313,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "oma-trop-2 only specifies Troponin without distinguishing cardiac Troponin T from Troponin I, and no generic Troponin.cardiac concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
       "row_id": 2314,
-      "omop_concept_id": "40762814",
-      "omop_concept_name": "Titanium [Mass/volume] in Blood",
-      "reasoning": "Titanium bcs LongName B -Titaani and ti in b-ti ; [Mass/volume] bcs UNIT is ug/l and deciles are 2.2-6 ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "oma-tropon only specifies Troponin without distinguishing cardiac Troponin T from Troponin I, has no numeric deciles, and no generic Troponin.cardiac concept is present in the candidate list",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2315,
-      "omop_concept_id": "40762814",
-      "omop_concept_name": "Titanium [Mass/volume] in Blood",
-      "reasoning": "Titanium bcs LongName B -Titaani and ti in b-ti ; [Mass/volume] bcs pos_neg_p is BELOW 97% showing censored quantitative limits and Finnish labs commonly report B-Ti in ug/L ; in Blood bcs b- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "46234780",
-          "reason": "Some Finnish laboratories report B-Titaani in nmol/L (Moles/volume) and this row has no UNIT or numeric deciles"
-        }
-      ]
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kems stands for kemiallinen seulonta (U-KemSeul, chemical dipstick screen) ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2316,
-      "omop_concept_id": "43055222",
-      "omop_concept_name": "Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood",
-      "reasoning": "Platelet function collagen+ADP and epinephrine panel bcs trfu abbreviates trombosyyttien funktio and pfa names the PFA-100/200 assay which bundles Col/ADP and Col/EPI cartridges with value_missing_p 100 ; Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4197648",
-          "reason": "Generic SNOMED platelet function test if the specific PFA cartridge combination is not guaranteed"
-        }
-      ]
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul stands for kemiallinen seulonta (U-KemSeul, chemical dipstick screen) ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2317,
-      "omop_concept_id": "4055338",
-      "omop_concept_name": "Platelet aggregation test",
-      "reasoning": "Platelet aggregation test bcs tr abbreviates trombosyytti and imatp names impedance aggregation with ATP secretion (lumiaggregometry) ordered as a panel (value_missing_p 100) ; no LOINC multi-agonist ATP-secretion panel exists in candidates",
-      "certainty": "low",
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-tutk (virtsatutkimus, urinalysis) with value_missing_p 100 and POS/NEG text ; in Urine bcs u- prefix",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4197648",
-          "reason": "Covers both aggregation and ATP secretion more broadly than Platelet aggregation test alone"
+          "omop_concept_id": "3036941",
+          "reason": "u-tutk literally means urine examination and could represent a complete urinalysis panel"
         }
       ]
     },
     {
       "row_id": 2318,
-      "omop_concept_id": "3042234",
-      "omop_concept_name": "Platelet aggregation ADP induced [Units/volume] in Blood",
-      "reasoning": "Platelet aggregation ADP induced bcs tr (platelet), ve (VerifyNow) and adp in b-trveadp ; [Units/volume] bcs UNIT is pru (P2Y12 reaction units) and deciles 20-216 ; in Blood bcs b- prefix",
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs u-alb ; [Presence] bcs POS 28%, NEG 6% and ordinal 0 to 3 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT is pru (VerifyNow P2Y12 reaction units) rather than target_unit 10*3.[arb'U]/L, and a dedicated VerifyNow PRU LOINC concept is absent from candidates"
+          "omop_concept_id": "3029937",
+          "reason": "Ordinal 0 to 3 values are characteristic of urine test strip results"
         }
       ]
     },
     {
       "row_id": 2319,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in b-tt-inrv, deciles 1.9-3.3 and reference_ranges AF[2,3] AM[2,3] ; in Blood bcs b- prefix ; by Coagulation assay bcs standard INR coagulation method",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2320,
-      "omop_concept_id": "3051593",
-      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
-      "reasoning": "INR bcs inr in cb-tt-inrp and deciles 1.8-3.5 ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard INR coagulation method",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2321,
-      "omop_concept_id": "3036603",
-      "omop_concept_name": "Volume of Urine",
-      "reasoning": "Volume bcs tilav abbreviates tilavuus (volume), UNIT is ml and deciles are 340-1350 ; Urine bcs cu- prefix (collected urine of unspecified duration) and no generic timed-urine LOINC concept exists in candidates",
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs u-alb-o ; [Presence] bcs -o qualitative suffix, POS 15%, NEG 3%, and ordinal 0 to 2 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4014026",
-          "reason": "SNOMED concept explicitly capturing timed urine collection (cu- = collected urine) with high record count, though without target_unit mL"
-        },
+          "omop_concept_id": "3029937",
+          "reason": "Ordinal 0 to 2 values are characteristic of urine test strip results"
+        }
+      ]
+    },
+    {
+      "row_id": 2320,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs u-eryt ; [Presence] bcs POS 40%, NEG 5% and ordinal 0 to 4 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
+      "certainty": "medium",
+      "alternatives": [
         {
-          "omop_concept_id": "4227850",
-          "reason": "SNOMED Timed urine volume matches cu- prefix semantically"
+          "omop_concept_id": "3009105",
+          "reason": "If numeric values represent semi-quantitative counts rather than ordinal 0-4 grades"
+        }
+      ]
+    },
+    {
+      "row_id": 2321,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs u-eryt-o ; [Presence] bcs -o qualitative suffix, POS 20%, NEG 3%, and ordinal 0 to 3 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009105",
+          "reason": "If numeric values represent semi-quantitative counts rather than ordinal 0-3 grades"
         }
       ]
     },
     {
       "row_id": 2322,
-      "omop_concept_id": "3036603",
-      "omop_concept_name": "Volume of Urine",
-      "reasoning": "Volume bcs tilav abbreviates tilavuus (volume) and deciles 320-1260 indicate ml ; Urine bcs cu- prefix (collected urine of unspecified duration) and no generic timed-urine LOINC concept exists in candidates",
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs u-gluk ; [Presence] bcs value_missing_p 86.52, POS 4%, NEG 9%, and ordinal 0 to 4 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4014026",
-          "reason": "SNOMED concept explicitly capturing timed urine collection (cu- = collected urine)"
-        },
-        {
-          "omop_concept_id": "4227850",
-          "reason": "SNOMED Timed urine volume matches cu- prefix semantically"
+          "omop_concept_id": "3009261",
+          "reason": "Ordinal 0 to 4 values are characteristic of urine test strip results"
         }
       ]
     },
     {
       "row_id": 2323,
-      "omop_concept_id": "3012565",
-      "omop_concept_name": "Volume of 24 hour Urine",
-      "reasoning": "Volume bcs tilav abbreviates tilavuus (volume), UNIT is ml and deciles are 800-3150 ; 24 hour Urine bcs du- prefix (24-hour urine)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2324,
-      "omop_concept_id": "3012565",
-      "omop_concept_name": "Volume of 24 hour Urine",
-      "reasoning": "Volume bcs tilavu abbreviates tilavuus (volume), UNIT is ml and deciles are 1200-3200 ; 24 hour Urine bcs du- prefix (24-hour urine)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2325,
-      "omop_concept_id": "3004905",
-      "omop_concept_name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Lipase bcs analyte_meaning Lipaasi and lipaas in fp-lipaas ; [Enzymatic activity/volume] bcs UNIT is u/l and reference_ranges [,50] ; in Serum or Plasma bcs fp- prefix (fasting plasma) with no --fasting lipase candidate in list",
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs u-gluk-o ; [Presence] bcs -o qualitative suffix, POS 2%, NEG 5%, and 0 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "fp- prefix indicates fasting, but no --fasting Lipase candidate was present in the candidate list"
+          "omop_concept_id": "3009261",
+          "reason": "Dipstick glucose screen is commonly performed by test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 2324,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs u-keto-o ; [Presence] bcs -o qualitative suffix, POS 5%, NEG 5%, and ordinal 0 to 1 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Ordinal 0 to 1 values are characteristic of urine test strip results"
+        }
+      ]
+    },
+    {
+      "row_id": 2325,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs u-leuk ; [Presence] bcs POS 38%, NEG 5% and ordinal 0 to 3 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Urine dipstick screening detects leukocyte esterase by test strip"
         }
       ]
     },
     {
       "row_id": 2326,
-      "omop_concept_id": "3000185",
-      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
-      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and deciles 11-45 ; in Serum or Plasma bcs fp- prefix with no --fasting candidate in list",
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs u-leuk-o ; [Presence] bcs -o qualitative suffix, POS 19%, NEG 3%, and ordinal 0 to 3 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3009814",
-          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also has unit % and matches transferrin saturation calculated from molar Fe/TIBC"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "fp- prefix indicates fasting, which is missing from the candidate concepts"
+          "omop_concept_id": "3000348",
+          "reason": "Urine dipstick screening detects leukocyte esterase by test strip"
         }
       ]
     },
     {
       "row_id": 2327,
-      "omop_concept_id": "3000185",
-      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
-      "reasoning": "Iron saturation bcs trfe-sa abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and reference_ranges AF[17,50] AM[17,50] ; in Serum or Plasma bcs fp- prefix with no --fasting candidate in list",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009814",
-          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also has unit % and matches molar transferrin saturation"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "fp- prefix indicates fasting, which is missing from the candidate concepts"
-        }
-      ]
-    },
-    {
-      "row_id": 2328,
-      "omop_concept_id": "3004905",
-      "omop_concept_name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Lipase bcs LongName fS-Lipaasi ; [Enzymatic activity/volume] bcs UNIT is u/l and reference_ranges [13,60] ; in Serum or Plasma bcs fs- prefix (fasting serum) with no --fasting lipase candidate in list",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "fs- prefix indicates fasting, but no --fasting Lipase candidate was present in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 2329,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "fs-lipalat is a combined fasting serum panel of lipids and alanine aminotransferase (ALAT); no candidate in the table combines both lipids and ALAT (only lipid-only panels were returned)",
-      "certainty": "",
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs u-nitr ; [Presence] bcs value_missing_p 89.12, POS 12%, NEG 10%, and ordinal 0 to 1 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
+      "certainty": "high",
       "alternatives": []
     },
     {
+      "row_id": 2328,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs u-nitr-o ; [Presence] bcs -o qualitative suffix, POS 7%, NEG 5%, and 0 deciles ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2329,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph and deciles 5 to 7 ; in Urine bcs u- prefix ; no method bcs test strip not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Integer pH deciles 5 to 7 are characteristic of urine test strip measurement"
+        }
+      ]
+    },
+    {
       "row_id": 2330,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "fs-ttpaka appears to be a local Finnish fasting serum order package (paketti) whose specific bundled analytes cannot be identified from the code and has no matching candidate",
-      "certainty": "",
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-omagluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5 to 12 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2331,
-      "omop_concept_id": "3000185",
-      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
-      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and reference_ranges AF[12,61] AM[14,59] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009814",
-          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
-        }
-      ]
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-omagluk ; [Moles/volume] bcs no unit or values, Finnish routine plasma glucose SI unit is mmol/l ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "medium",
+      "alternatives": []
     },
     {
       "row_id": 2332,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr in p-tt-inrqc, UNIT is inr, deciles 1.9-3.5 and reference_ranges [0.9,1.2] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR coagulation method",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in pt-omaekg and 12 lead is not stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Routine clinical ECGs in Finland are commonly 12-lead ECGs"
+        }
+      ]
     },
     {
       "row_id": 2333,
-      "omop_concept_id": "3005353",
-      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin activity actual/normal bcs tt-spr (Finnish thromboplastin time in %), UNIT is % and reference_ranges AF[75,123] AM[75,123] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard TT% coagulation assay",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2334,
-      "omop_concept_id": "3001186",
-      "omop_concept_name": "Copper [Moles/volume] in Serum or Plasma",
-      "reasoning": "Copper bcs LongName S -Kupari ; [Moles/volume] bcs UNIT is umol/l and reference_ranges AF[10.7,26.6] AM[11,24] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2335,
-      "omop_concept_id": "3042299",
-      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
-      "reasoning": "inFLIXimab bcs ifx in s-ifx ; [Mass/volume] bcs UNIT is mg/l and deciles 2.1-16 ; in Serum or Plasma bcs s- prefix ; no method stated so chose methodless candidate",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2336,
-      "omop_concept_id": "43055457",
-      "omop_concept_name": "inFLIXimab Ab [Mass/volume] in Serum or Plasma",
-      "reasoning": "inFLIXimab Ab bcs ifx-ab with suffix_meaning Antibodies ; [Mass/volume] bcs pos_neg_p BELOW 27% indicates a quantitative assay with a lower reporting limit and Finnish reference labs commonly report S-IFXAb in ug/L ; in Serum or Plasma bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "1175556",
-          "reason": "Some Finnish laboratories report anti-infliximab antibodies in AU/mL (Units/volume) rather than ug/L and this row lacks UNIT and numeric values"
-        }
-      ]
-    },
-    {
-      "row_id": 2337,
-      "omop_concept_id": "3001019",
-      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
-      "reasoning": "Free T4 and TSH panel bcs s-kipa abbreviates kilpirauhastutkimuspaketti (the standard Finnish thyroid panel of S-TSH and S-T4-V) with value_missing_p 100 ; Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2338,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "s-lipalat is a combined serum panel of lipids and alanine aminotransferase (ALAT); no candidate in the table combines both lipids and ALAT",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2339,
-      "omop_concept_id": "648729",
-      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
-      "reasoning": "TIF1-gamma Ab bcs tif1g in s-tif1g-o ; [Presence] bcs -o suffix and pos_neg_p POS <1%, NEG 99% ; in Serum or Plasma bcs s- prefix ; no method stated so chose methodless candidate despite in_target FALSE",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "42528593",
-          "reason": "in_target is TRUE and specifies Serum (matching s-), though it adds by Line blot which the code does not state"
-        }
-      ]
-    },
-    {
-      "row_id": 2340,
-      "omop_concept_id": "3003888",
-      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
-      "reasoning": "Timothy IgE Ab bcs timospe abbreviates timotei spesifinen IgE ; [Units/volume] bcs UNIT is u/ml and deciles 0.02-21.8 ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2341,
-      "omop_concept_id": "3019420",
-      "omop_concept_name": "Tryptase [Mass/volume] in Serum or Plasma",
-      "reasoning": "Tryptase bcs tryptaasi in s-tryptaasi ; [Mass/volume] bcs UNIT is ug/l and reference_ranges AF[,11] AM[,11] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2342,
-      "omop_concept_id": "3001019",
-      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
-      "reasoning": "Free T4 and TSH panel bcs s-tsh,s-t4v explicitly lists TSH and free T4 with value_missing_p 100 ; Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2343,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tsh in s-tsh-abr and deciles 0.52-4.95 match TSH ; [Units/volume] bcs UNIT is mu/l ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The meaning of the -abr suffix in s-tsh-abr is unclear (likely a local lab or analyzer variant), though the mu/l values 0.52-4.95 clearly represent TSH rather than TSH receptor antibody"
-        }
-      ]
-    },
-    {
-      "row_id": 2344,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tsh in s-tsh-peg ; [Units/volume] bcs UNIT is mu/l and deciles 0.88-7.58 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The -peg suffix indicates post-PEG precipitation (macro-TSH screen), which is not represented in the candidate concepts"
-        }
-      ]
-    },
-    {
-      "row_id": 2345,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tsh in s-tsh-peg ; [Units/volume] bcs deciles 1.21-8.7 match mU/L ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The -peg suffix indicates post-PEG precipitation (macro-TSH screen), which is not represented in the candidate concepts"
-        }
-      ]
-    },
-    {
-      "row_id": 2346,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tsh in s-tshrefl ; [Units/volume] bcs UNIT is mu/l, deciles 0.47-3.5 and reference_ranges [0.5,3.6] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2347,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tsh in s-tshrefl ; [Units/volume] bcs reference_ranges AF[0.5,3.6] and pos_neg_p BELOW <1% match mU/L TSH ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001019",
-          "reason": "When value_missing_p is 100, s-tshrefl can represent a reflex order yielding TSH and reflexively Free T4, though AF[0.5,3.6] points to TSH"
-        }
-      ]
-    },
-    {
-      "row_id": 2348,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tsh in s-tshreflpt ; [Units/volume] bcs Finnish TSH is reported in mU/L ; in Serum or Plasma bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001019",
-          "reason": "With value_missing_p 100 and suffix pt (pyyntotutkimus/order), this may be the reflex TSH/Free T4 order panel rather than the TSH result"
-        }
-      ]
-    },
-    {
-      "row_id": 2349,
-      "omop_concept_id": "3000185",
-      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
-      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and deciles 7.7-37.1 ; in Serum or Plasma bcs no specimen stated in code, standard chemistry specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009814",
-          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
-        }
-      ]
-    },
-    {
-      "row_id": 2350,
-      "omop_concept_id": "3000185",
-      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
-      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs Finnish transferrin saturation is reported in % ; in Serum or Plasma bcs no specimen stated in code, standard chemistry specimen",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009814",
-          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
-        }
-      ]
-    },
-    {
-      "row_id": 2351,
-      "omop_concept_id": "648729",
-      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
-      "reasoning": "TIF1-gamma Ab bcs tif1y names transcription intermediary factor 1 gamma antibody ; [Presence] bcs pos_neg_p POS <1%, NEG 90% ; in Serum or Plasma bcs no specimen stated in code ; no method stated so chose methodless candidate despite in_target FALSE",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "42528593",
-          "reason": "in_target is TRUE and commonly used for myositis blot panels, though it specifies Line blot which the code does not state"
-        }
-      ]
-    },
-    {
-      "row_id": 2352,
-      "omop_concept_id": "3003888",
-      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
-      "reasoning": "Timothy IgE Ab bcs timotei (Finnish for timothy grass) and reference_ranges [,0.35] ; [Units/volume] bcs deciles 0.46-30 and BELOW 60% (<0.35 kU/L) ; in Serum bcs no specimen stated in code, allergen IgE is tested in serum",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2353,
-      "omop_concept_id": "3000185",
-      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
-      "reasoning": "Iron saturation bcs transf-sat abbreviates transferrin saturation ; [Mass Fraction] bcs UNIT is % and reference_ranges [15,50] ; in Serum or Plasma bcs no specimen stated in code, standard chemistry specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009814",
-          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
-        }
-      ]
-    },
-    {
-      "row_id": 2354,
-      "omop_concept_id": "3001076",
-      "omop_concept_name": "Trimethoprim [Susceptibility]",
-      "reasoning": "Trimethoprim bcs trimethop truncates trimethoprim ; [Susceptibility] bcs antimicrobial susceptibility test code with no method stated",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2355,
-      "omop_concept_id": "3001076",
-      "omop_concept_name": "Trimethoprim [Susceptibility]",
-      "reasoning": "Trimethoprim bcs trimetopri truncates Finnish trimetopriimi (trimethoprim) ; [Susceptibility] bcs antimicrobial susceptibility test code with no method stated",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2356,
-      "omop_concept_id": "3019832",
-      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
-      "reasoning": "Treponema pallidum Ab bcs trpaab. abbreviates Treponema pallidum antibody ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs no specimen stated in code, standard syphilis serology specimen ; no method stated",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2357,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-scrcdt is a local Finnish occupational health (tyoterveyshuolto, tth-) screening bundle including carbohydrate-deficient transferrin (CDT); no candidate covers this combined occupational health screening panel",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2358,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-screen is a local Finnish occupational health (tyoterveyshuolto, tth-) screening order bundle whose constituent tests cannot be mapped to any candidate",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2359,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-screenlaajapethnextgen is a local Finnish occupational health (tth-) extended screening bundle including phosphatidylethanol (PEth); no candidate represents this multi-test bundle",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2360,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-screennextgen is a local Finnish occupational health (tth-) screening order bundle with no matching candidate",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2361,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-screenpethnextgen is a local Finnish occupational health (tth-) screening bundle including phosphatidylethanol (PEth); no candidate represents this combined bundle",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2362,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-scrlaa is a local Finnish occupational health (tth-) extended screening order bundle with no matching candidate",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2363,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-scrpet is a local Finnish occupational health (tth-) screening bundle including phosphatidylethanol (PEth); no candidate represents this combined bundle",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2364,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tth-scrsup is a local Finnish occupational health (tth-) narrow screening order bundle with no matching candidate",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2365,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "tupakka with UNIT u/24h measures daily cigarette/tobacco consumption rather than a lab test, and the candidate list lacks a daily cigarette count concept (only returning pack-years, a tobacco panel, and nicotine lab tests)",
+      "reasoning": "ts-tmrfuus is a general tissue tumor gene fusion panel, whereas the candidate list contains only cancer-type-specific LOINC panels (sarcoma, lung, hematologic, GIST, ESR1) or US CPT4 commercial NGS DNA panels",
       "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "### Group 50 Summary\n- **Mapped (43 rows):** Routine chemistry, coagulation, trace elements, drug/antibody levels, and single-analyte tests mapped cleanly when units or reference ranges were present (`-tilav.`, `b-ti`, `b-tt-inrv`, `cb-tt-inrp`, `du-tilav*`, `p-tt-inrqc`, `p-tt-spr`, `s-cu`, `s-ifx`, `s-timospe`, `s-tryptaasi`, `s-tsh,s-t4v`, `s-tshrefl`, `tffesat`, `transf-sat`, `trimethop`, `trimetopri`, `trpaab.`).\n- **Unmapped (12 rows):** All eight `tth-scr*` occupational health (`työterveyshuolto`) screening bundles (`2357`–`2364`), `fs-lipalat` / `s-lipalat` (`2329`, `2338`, local lipids + ALAT bundles), `fs-ttpaka` (`2330`, local package), and `tupakka` (`2365`, daily cigarettes smoked in `u/24h` where candidates only contained pack-years, panels, and urine/generic nicotine).\n\n### Candidate Gaps & Process Notes\n- **Target gaps (`in_target = FALSE`):** For `-tif1y`, `s-tif1g-o`, and `tif1y` (`2311`, `2339`, `2351`), the only methodless `[Presence]` LOINC concept (`648729`, `TIF1-gamma Ab [Presence] in Serum or Plasma`) was `in_target = FALSE`, while the `in_target = TRUE` candidate (`42528593`) added `by Line blot`.\n- **Missing qualifiers in candidates:** `--fasting` was unavailable for lipase (`2325`, `2328`) and iron saturation (`2326`, `2327`), `--post PEG precipitation` was unavailable for `s-tsh-peg` (`2344`, `2345`), and VerifyNow PRU (`b-trveadp`, `2318`) and generic `Timed urine` (`cu-tilav`, `2321`, `2322`) lacked exact LOINC matches.\n- **Misleading guesses:** For `tth-scrcdt`, `tth-screenpethnextgen`, and `tth-scrpet`, the earlier pass guessed CDT-only or PEth-only panels, ignoring the `tth-scr*` occupational health screening prefix; for `tupakka`, the guess (`Cigarettes smoked per day`) did not match any returned candidate (`903650` is pack-years). Additionally, `s-tsh-abr` (`2343`) demonstrated the value of checking deciles (`0.52–4.95 mU/L`), which confirmed TSH rather than TSH-receptor antibodies."
+  "reflection": "**Group 50 overview:** This group consists mostly of local `oma-` (clinic/point-of-care or local EHR) codes covering routine chemistry, CBC, INR, troponin, rapid CRP/Strep A, drug screens, ECG, and urinalysis dipstick components, plus `ts-tmrfuus`. Out of 69 rows, 58 could be mapped and 11 were left unmapped. **Missing concepts and search-guess issues:** (1) Seven HbA1c rows (`2278`-`2281`, `2283`, `2289`-`2291`) have `mmol/mol` (or truncated `mmol`) and deciles around 40-87, which require the IFCC HbA1c concept (`Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol`). The earlier pass guessed the non-existent name `Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood`, so the semantic search missed the IFCC concept and only returned NGSP `%` (`target_unit: %`), mass/volume, and `[Pure mass fraction]` concepts. (2) `oma-trop-2` (`2313`) and `oma-tropon` (`2314`) do not specify Troponin T vs I, and no generic `Troponin.cardiac` concept was retrieved. (3) `oma-i-stat` (`2295`) names only a POC device (Abbott i-STAT) with no analyte. (4) `ts-tmrfuus` (`2333`) needs a general tissue tumor gene fusion panel, whereas search returned only cancer-specific LOINC panels and CPT4 commercial NGS panels. (5) Methodless `CBC panel - Blood` and `Fibrin D-dimer [Mass/volume] in Blood` were also absent from candidates, forcing fallback to `by Automated count` and `by Rapid immunoassay` respectively. **Data notes:** Suffix matching misread `-na` in `oma-na` (Natrium) as `Native preparation`, and `oma-u-tutk,u-*` urinalysis subcodes mix integer ordinal dipstick grades (`0`-`4`) with `POS`/`NEG` strings."
 }

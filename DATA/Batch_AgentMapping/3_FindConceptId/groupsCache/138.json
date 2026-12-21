@@ -1,0 +1,144 @@
+{
+  "rows": [
+    {
+      "row_id": 6290,
+      "omop_concept_id": "3029998",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Cerebral spinal fluid by Hemagglutination",
+      "reasoning": "Treponema pallidum Ab bcs tpha and LongName Treponema pallidum ; [Presence] bcs value_missing_p 100, N[66], and NEG 50% ; in Cerebral spinal fluid bcs prefix li- and LongName Li- ; by Hemagglutination bcs tpha and LongName hemagglutinaatio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031591",
+          "reason": "pos_neg_p has BELOW 41% which may represent censored low titer results such as <8 rather than purely qualitative presence"
+        }
+      ]
+    },
+    {
+      "row_id": 6291,
+      "omop_concept_id": "3019539",
+      "omop_concept_name": "Treponema pallidum Ab [Titer] in Serum by Hemagglutination",
+      "reasoning": "Treponema pallidum Ab bcs tpha and LongName Treponema pallidum ; [Titer] bcs UNIT titre, value_deciles 160 to 6400, and reference_ranges [,80] ; in Serum bcs prefix s- ; by Hemagglutination bcs tpha and LongName hemagglutinaatio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6292,
+      "omop_concept_id": "3019539",
+      "omop_concept_name": "Treponema pallidum Ab [Titer] in Serum by Hemagglutination",
+      "reasoning": "Treponema pallidum Ab bcs tpha and LongName Treponema pallidum ; [Titer] bcs reference_ranges [,80], test_outcome H[13], and BELOW 31% indicating titer cutoff ; in Serum bcs prefix s- ; by Hemagglutination bcs tpha and LongName hemagglutinaatio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028061",
+          "reason": "value_missing_p is 99.68 with no UNIT, so unmeasured records could represent qualitative reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 6293,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs treponeemapallidum,vasta-aineet (typo for treponema) ; [Presence] bcs pos_neg_p NEG 83% and value_missing_p 100 ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6294,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs treponemapallidum,vasta-aineet ; [Presence] bcs pos_neg_p POS <1%, NEG 77%, N[160];A[39], and value_missing_p 100 ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6295,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs treponemapallidum,vasta-aineet ; [Presence] bcs value_missing_p 100 and no unit/values for qualitative antibody test ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "osa suffix denotes a sub-test without unit, values, or pos_neg_p, so exact property or method (e.g., Immunoassay 3011520) is unconfirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 6296,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs treponemapallidum,vasta-aineetosatutkimus ; [Presence] bcs pos_neg_p NEG 100% and value_missing_p 100 ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6297,
+      "omop_concept_id": "3028061",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum by Hemagglutination",
+      "reasoning": "Treponema pallidum Ab bcs treponemapallidumhemagglutinaatio ; [Presence] bcs value_missing_p 100, N[10], and no unit or titer reference range ; in Serum bcs prefix s- ; by Hemagglutination bcs hemagglutinaatio in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019539",
+          "reason": "Serum hemagglutination (TPHA) is often reported as a titer, though no unit, values, or reference_ranges are present here"
+        }
+      ]
+    },
+    {
+      "row_id": 6298,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs treponemapallidun,vasta-aineet (typo for pallidum) ; [Presence] bcs value_missing_p 100 and qualitative antibody naming without unit or values ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Row has evidence_level name with no pos_neg_p or reference_ranges to confirm qualitative reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 6299,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs s-trpaab and LongName Treponema pallidum, vasta-aineet ; [Presence] bcs pos_neg_p POS 1%, NEG 91% (>=80% POS+NEG) and value_missing_p 99.99 ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6300,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs treponemapallidum,vasta-aineet ; [Presence] bcs pos_neg_p NEG 93% and value_missing_p 100 ; in Serum bcs no specimen stated in code, assumed serum for routine antibody screening ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019603",
+          "reason": "No specimen is specified in TEST_NAME, so a non-serum specimen such as CSF cannot be completely ruled out"
+        }
+      ]
+    },
+    {
+      "row_id": 6301,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs treponemapallidum,vasta-aineet ; [Presence] bcs pos_neg_p NEG 62% and value_missing_p 100 ; in Serum bcs Finnish word seerumista in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6302,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs trpaab and analyte_meaning Treponema pallidum, vasta-aineet ; [Presence] bcs pos_neg_p POS <1%, NEG 99% and value_missing_p 100 ; in Serum bcs no specimen stated in code, assumed serum for routine screening ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019603",
+          "reason": "No specimen prefix is present in trpaab, though serum is overwhelmingly standard for screening volume"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 13 rows in group 138 could be mapped to in-target LOINC concepts for Treponema pallidum antibodies. The candidate list covered all needed specimen (Serum, CSF), property (Presence, Titer), and method (Hemagglutination, plain) combinations. Key distinctions came from row evidence rather than guesses alone: row 6292 (`s-tpha` without unit) carries titer reference ranges `[,80]` and `H[13]` supporting `[Titer]` (`3019539`), whereas row 6297 (`s-treponemapallidumhemagglutinaatio`) lacked titer evidence and matched `[Presence]` (`3028061`) rather than the guess's propertyless phrase; row 6299 (`s-trpaab`) had an index reference range `[,0.9]` but 92% POS/NEG reporting, settling it as `[Presence]` (`3019832`). Rows 6300 and 6302 lacked a specimen in `TEST_NAME` and were mapped to Serum with `medium` certainty."
+}

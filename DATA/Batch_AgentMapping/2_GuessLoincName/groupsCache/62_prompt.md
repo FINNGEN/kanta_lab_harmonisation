@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,67 @@ Here is group 62 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2864 | -inabnho |  |  | 4473 | 3099 | 100% | name | 100 |  |  | N[104];A[171] | POS 7%, NEG 27% | -Influenssa A ja B-virus, nukleiinihappo (kval) |  |  |  |
-| 2865 | -infanho |  |  | 131314 | 67782 | 100% | name | 100 |  |  | N[30288];A[4690] | POS 5%, NEG 93% | -Influenssa A -virus, nukleiinihappo (kval) |  |  |  |
-| 2866 | -infbnho |  |  | 101297 | 53603 | 100% | name | 100 |  |  | N[28989];A[545] | POS <1%, NEG 97% | -Influenssa B-virus, nukleiinihappo (kval) |  |  |  |
-| 2867 | -influenssaa,b,rs-virusjacovid-19-koronavirustauti,nukl.ihaponoso. |  |  | 517 | 372 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2868 | -influenssaa,b,rs-virusjacovid-19-koronavirustauti,nukleiinihaponosoitus |  |  | 3730 | 2603 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2869 | -influenssaa,b,rs-virusjacv19,nukleiinihappo(kval) |  |  | 520 | 384 | 100% | name | 100 |  |  |  | POS 15%, NEG 78% |  |  |  |  |
-| 2870 | -influenssaa,b,rsvjacovid-19nukleiinihappo(kval) |  |  | 6791 | 3944 | 100% | name | 100 |  |  | N[35];A[690] | POS 2%, NEG 9% |  |  |  |  |
-| 2871 | -influenssaa-rna-osoitus |  |  | 633 | 559 | 100% | name | 100 |  |  | A[84] | NEG 87% |  |  |  |  |
-| 2872 | -influenssaa-virus(a/h-2009),variantti,nho(kval) |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[17];A[16] | NEG 98% |  |  |  |  |
-| 2873 | -influenssaa-virus(a/h3),variantti,nho(kval) |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[17];A[6] | NEG 99% |  |  |  |  |
-| 2874 | -influenssaa-virus,nukeliinihapon(kval) |  |  | 826 | 587 | 100% | name | 100 |  |  |  | POS 5%, NEG 53% |  |  |  |  |
-| 2875 | -influenssaa-virus,nukl.happo(kval) |  |  | 1203 | 832 | 100% | name | 100 |  |  | A[47] | POS 4%, NEG 90% |  |  |  |  |
-| 2876 | -influenssaa-virus,nukleiinihappo(kval) |  |  | 770 | 599 | 100% | name | 100 |  |  | N[39];A[66] | POS 8%, NEG 87% |  |  |  |  |
-| 2877 | -influenssaa/b,rsvjacovid-19-koronav,poc-nukl |  |  | 2421 | 1341 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2878 | -influenssaa/b,rsvjacovid-19-koronavirus,poc-nukl |  |  | 865 | 584 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2879 | -influenssaah1nho(kval) |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[18] |  |  |  |  |  |
-| 2880 | -influenssaavirus,nukleiinihappo(kval) |  |  | 4134 | 2281 | 100% | name | 100 |  |  | A[209] | POS 6%, NEG 94% |  |  |  |  |
-| 2881 | -influenssab-virus,nukeliinihapon(kval) |  |  | 826 | 587 | 100% | name | 100 |  |  |  | NEG 58% |  |  |  |  |
-| 2882 | -influenssab-virus,nukleiinihappo(kval) |  |  | 10357 | 6005 | 100% | name | 100 |  |  | N[2103];A[11] | POS <1%, NEG 100% |  |  |  |  |
-| 2883 | -influenssabvirus,nukleiinihappo(kval) |  |  | 3634 | 1979 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 2884 | -infvnho |  |  | 1260 | 787 | 100% | name | 100 |  |  | N[8] | POS <1%, NEG 46% | -Influenssa A-virus, variantti, nukleiinihappo (kval) |  |  |  |
-| 2885 | -parainfluenssa1-virus,nukleiinihappo |  |  | 927 | 694 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2886 | -parainfluenssavirus4,nukleiinihappo(kval) |  |  | 927 | 694 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2887 | -parinfluenssa2-virus,nukleiinihappo |  |  | 927 | 694 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2888 | -parinfluenssa3-virus,nukleiinihappo |  |  | 926 | 694 | 100% | name | 100 |  |  | A[15] | NEG 98% |  |  |  |  |
-| 2889 | -pin1nho |  |  | 10099 | 6553 | 100% | name | 100 |  |  | N[963];A[17] | POS <1%, NEG 99% | -Parainfluenssa 1-virus, nukleiinihappo (kval) |  |  |  |
-| 2890 | -pin2nho |  |  | 10097 | 6551 | 100% | name | 100 |  |  | N[956];A[16] | POS <1%, NEG 99% | -Parainfluenssa 2-virus, nukleiinihappo (kval) |  |  |  |
-| 2891 | -pin3nho |  |  | 10093 | 6547 | 100% | name | 100 |  |  | N[945];A[114] | POS 2%, NEG 98% | -Parainfluenssa 3-virus, nukleiinihappo (kval) |  |  |  |
-| 2892 | -pin4nho |  |  | 10093 | 6547 | 100% | name | 100 |  |  | N[957];A[14] | POS <1%, NEG 99% | -Parainfluenssa 4-virus, nukleiinihappo (kval) |  |  |  |
-| 2893 | infanho |  |  | 12435 | 6984 | 100% | name | 100 |  |  | A[158] | POS 3%, NEG 96% |  | -Influenssa A -virus, nukleiinihappo (kval) |  |  |
-| 2894 | infbnho |  |  | 35422 | 17448 | 100% | name | 100 |  |  | A[234] | POS <1%, NEG 99% |  | -Influenssa B-virus, nukleiinihappo (kval) |  |  |
-| 2895 | influenssaa,b,rsv,sars-cov-2, |  |  | 1783 | 1446 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2896 | influenssaa,b,rsv,sars-cov-2,(kval),hoitoyks.vieritesti |  |  | 782 | 551 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2897 | influenssaa,b,rsv,sars-cov-2,(kval)hoitoyks.vieritesti |  |  | 1071 | 845 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2898 | influenssaa-virus,nukleiinihappo(kval) |  |  | 5265 | 3257 | 100% | name | 100 |  |  | N[334];A[285] | POS 6%, NEG 93% |  |  |  |  |
-| 2899 | influenssaavirus,nukleiinih |  |  | 1785 | 1448 | 100% | name | 100 |  |  |  | POS 12%, NEG 84% |  |  |  |  |
-| 2900 | influenssaavirus,nukleiinihappo |  |  | 1065 | 843 | 100% | name | 100 |  |  |  | POS 9%, NEG 73% |  |  |  |  |
-| 2901 | influenssaavirus,nukleiinihappo(kval) |  |  | 2082 | 1366 | 100% | name | 100 |  |  | N[6];A[56] | POS 4%, NEG 57% |  |  |  |  |
-| 2902 | influenssab-virus,nukleiinihappo(kval) |  |  | 4187 | 3233 | 100% | name | 100 |  |  | N[349];A[6] | POS <1%, NEG 82% |  |  |  |  |
-| 2903 | influenssabvirus,nukeliinihappo(kval) |  |  | 1027 | 686 | 100% | name | 100 |  |  |  | NEG 81% |  |  |  |  |
-| 2904 | influenssabvirus,nukleiinih |  |  | 1779 | 1443 | 100% | name | 100 |  |  |  | NEG 95% |  |  |  |  |
-| 2905 | influenssabvirus,nukleiinihappo |  |  | 1062 | 843 | 100% | name | 100 |  |  |  | NEG 83% |  |  |  |  |
-| 2906 | korona-rs-influenssa,pcrpikatesti |  |  | 9219 | 5563 | 100% | name | 100 |  |  | N[2216];A[35] |  |  |  |  |  |
-| 2907 | parainfluenssavirus,nukleiini |  |  | 632 | 508 | 100% | name | 100 |  |  |  | POS 1%, NEG 92% |  |  |  |  |
-| 2908 | parainfluenssavirus,nukleiinihappo(kval) |  |  | 630 | 528 | 100% | name | 100 |  |  | A[14] | POS 3%, NEG 82% |  |  |  |  |
-| 2909 | pin1nho |  |  | 4140 | 2310 | 100% | name | 100 |  |  | A[13] | POS <1%, NEG 99% |  | -Parainfluenssa 1-virus, nukleiinihappo (kval) |  |  |
-| 2910 | pin2nho |  |  | 4139 | 2310 | 100% | name | 100 |  |  |  | NEG 100% |  | -Parainfluenssa 2-virus, nukleiinihappo (kval) |  |  |
-| 2911 | pin3nho |  |  | 4139 | 2310 | 100% | name | 100 |  |  | A[74] | POS 2%, NEG 98% |  | -Parainfluenssa 3-virus, nukleiinihappo (kval) |  |  |
-| 2912 | pin4nho |  |  | 4136 | 2311 | 100% | name | 100 |  |  |  | POS <1%, NEG 100% |  | -Parainfluenssa 4-virus, nukleiinihappo (kval) |  |  |
-| 2913 | sars-cov-2,influenssaa,bjarsv,nukleiinihappo(kval) |  |  | 1517 | 1143 | 100% | name | 100 |  |  |  | NEG 16% |  |  |  |  |
-| 2914 | sars-cov-2influenssaa,bjarsvnukleiinihappo(kval) |  |  | 819 | 641 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
+| 2865 | -amyl | u/l | u/l | 4453 | 805 | 92% | name+unit+values | 0.02 | [41, 91, 165, 271, 442, 758, 1320, 2643, 7634] |  | N[1649] |  |  |  |  |  |
+| 2866 | -amyl |  |  | 376 | 249 | 8% | name | 100 |  |  | N[189] | BELOW 65% |  |  |  |  |
+| 2867 | -mycoplasmagenitalium,nukleiinihappo(kval),refleksinäherkkyysmääritys |  |  | 260 | 181 | 100% | name | 100 |  |  | N[89] |  |  |  |  |  |
+| 2868 | -mygehe |  |  | 279 | 231 | 100% | name | 100 |  |  | N[122] |  | -Mycoplasma genitalium, herkkyysmääritys |  |  |  |
+| 2869 | -mypnhe |  |  | 205 | 184 | 100% | name | 100 |  |  | N[101] |  | -Mycoplasma pneumoniae, herkkyysmääritys |  |  |  |
+| 2870 | -sameus |  |  | 1752 | 1263 | 100% | name | 100 |  |  | N[799] |  |  |  |  |  |
+| 2871 | aa/epasuhdeluku |  |  | 314 | 253 | 100% | name+values | 0.32 | [1.4, 2.2, 2.6, 3.2, 3.8, 4.4, 5, 6, 7.6] |  | N[314] |  |  |  |  |  |
+| 2872 | amylaasi | u/l | u/l | 2491 | 2032 | 99% | name+unit+values | 0 | [30, 38, 43, 49, 56, 62, 70, 80, 97] | AF[25,120] AM[25,120] | N[2259];L[118] |  |  |  |  |  |
+| 2873 | as-amyl | u/l | u/l | 293 | 237 | 85% | name+unit+values | 0 | [8, 11, 16, 18, 23, 33, 49, 203, 2228] |  |  |  | As-Amylaasi |  | Ascitic fluid |  |
+| 2874 | b-mn | umol/l | umol/l | 329 | 262 | 84% | name+unit+values | 0 | [0.1, 0.12, 0.13, 0.14, 0.15, 0.17, 0.18, 0.2, 0.23] |  | N[329] |  | B -Mangaani |  | Blood |  |
+| 2875 | b-plas-p |  |  | 135 | 56 | 100% | name | 100 |  |  |  | NEG 84% |  |  | Blood | Upright (standing) |
+| 2876 | b-salmonellasp. |  |  | 370 | 311 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2877 | chlampneum |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 2878 | e-plasnho |  |  | 135 | 77 | 100% | name | 100 |  |  | N[93] |  |  |  | Erythrocyte |  |
+| 2879 | fp-amyl | u/l | u/l | 166 | 120 | 100% | name+unit+values | 0 | [39, 47, 54, 60, 65, 71, 77, 86, 101] |  | A[9] |  |  | Amylaasi | Fasting plasma |  |
+| 2880 | kappa-lambda-suhde,kevytketju | ratio | ratio | 927 | 384 | 100% | name+unit+values | 0 | [0.12, 0.57, 0.7, 0.81, 0.9, 1, 1.2, 1.74, 6.39] | AF[0.31,1.56] AM[0.31,1.56] | N[565];A[170];L[71];H[121] |  |  |  |  |  |
+| 2881 | kappa-lambda-suhde,kevytketjut,vapaat | ratio | ratio | 470 | 274 | 95% | name+unit+values | 0 | [0.2, 0.64, 0.77, 0.88, 0.95, 1.03, 1.14, 1.64, 6.69] | AF[0.31,1.56] AM[0.31,1.56] | N[297];A[10];L[54];H[88] |  |  |  |  |  |
+| 2882 | kappa/lambda-suhde,kevytketjut,vapaat | ratio | ratio | 208 | 101 | 92% | name+unit+values | 0 | [0.01, 0.65, 0.72, 0.8, 0.85, 0.92, 0.98, 1.1, 1.49] |  | A[45] |  |  |  |  |  |
+| 2883 | li-bam42/bam40suhdeluku |  |  | 101 | 100 | 100% | name+values | 1.98 | [0.037, 0.041, 0.044, 0.053, 0.06, 0.075, 0.086, 0.091, 0.1] |  | N[44];A[57] |  |  |  | Cerebrospinal fluid |  |
+| 2884 | li-samenat |  |  | 382 | 254 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 2885 | li-samesup |  |  | 135 | 112 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 2886 | li-sameus |  |  | 161 | 135 | 100% | name | 81.37 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 2887 | metapneumo |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% |  |  |  |  |
+| 2888 | mycoplasmahominis |  |  | 167 | 142 | 100% | name | 100 |  |  | N[35] | POS 9%, NEG 91% |  |  |  |  |
+| 2889 | mycoppneum |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 2890 | omega6/omega3suhdeluku |  |  | 330 | 265 | 100% | name+values | 0.3 | [4.1, 4.8, 5.5, 6, 6.5, 7.1, 7.7, 8.3, 9.3] |  |  |  |  |  |  |  |
+| 2891 | p-amyl | u/l | u/l | 393532 | 142269 | 98% | name+unit+values | 0.02 | [26, 34, 41, 47, 53, 59, 68, 80, 104] | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[59270];A[48781];L[4841];H[6469] |  | P -Amylaasi |  | Plasma |  |
+| 2892 | p-amyl |  |  | 6138 | 4243 | 2% | name | 100 |  | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[108];A[826];L[792] | ABOVE <1%, BELOW 17% | P -Amylaasi |  | Plasma |  |
+| 2893 | p-amylaasi | u/l | u/l | 3263 | 1952 | 98% | name+unit+values | 0.09 | [25, 34, 40, 46, 52, 59, 67, 79, 103] | AF[25,120] AM[25,120] | N[498];A[528] |  |  |  | Plasma |  |
+| 2894 | p-haglund |  |  | 220 | 214 | 100% | name | 100 |  |  | N[8] |  |  |  | Plasma |  |
+| 2895 | p-lh:njafsh:nsuhde |  |  | 139 | 126 | 100% | name+values | 2.16 | [0.6, 0.7, 0.8, 1, 1.1, 1.4, 1.6, 1.9, 2.5] |  | N[35] |  |  |  | Plasma |  |
+| 2896 | pa-amyl | u/l | u/l | 189 | 89 | 94% | name+unit+values | 0 | [6, 9, 13, 24, 37, 72, 393, 2039, 15620] |  |  |  | Pa-Amylaasi |  | Pancreatic juice |  |
+| 2897 | pf-amyl | u/l | u/l | 557 | 446 | 69% | name+unit+values | 0 | [12, 16, 20, 24, 28, 33, 39, 48, 64] |  |  |  | Pf-Amylaasi |  | Pleural fluid |  |
+| 2898 | pf-amyl |  |  | 254 | 222 | 31% | name | 100 |  |  |  | BELOW 6% | Pf-Amylaasi |  | Pleural fluid |  |
+| 2899 | pf-sameus |  |  | 163 | 119 | 100% | name+values | 28.22 | [1, 1, 1, 1, 2, 2, 3, 3, 3] |  | A[105] |  |  |  | Pleural fluid |  |
+| 2900 | plasmaninr(k) |  |  | 341 | 66 | 100% | name+values | 0.88 | [1.2, 1.5, 1.8, 2, 2.3, 2.5, 2.8, 3, 3.5] |  | N[138];L[132] |  |  |  |  |  |
+| 2901 | plasmankalium(k) | mmol/l | mmol/l | 3107 | 849 | 99% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] | AF[3.3,4.9] AM[3.3,4.9] | N[2810];L[180];H[90] |  |  |  |  |  |
+| 2902 | plasmannatrium(k) | mmol/l | mmol/l | 3126 | 849 | 100% | name+unit+values | 0 | [131, 135, 136, 138, 139, 139, 140, 142, 143] | AF[137,145] AM[137,145] | N[1925];L[1123] |  |  |  |  |  |
+| 2903 | plasmanph | 1 | 1 | 146 | 122 | 88% | name+unit+values | 0 | [7.33, 7.35, 7.36, 7.37, 7.38, 7.39, 7.41, 7.42, 7.44] |  |  |  |  |  |  |  |
+| 2904 | plasmanrauta | umol/l | umol/l | 421 | 245 | 100% | name+unit+values | 0 | [5.2, 7.6, 8.7, 10.4, 11.7, 13, 14.5, 17.3, 21.2] |  | N[29];A[93];L[46] |  |  |  |  |  |
+| 2905 | pt-munfung |  |  | 310 | 218 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2906 | s-aldol | u/l | u/l | 3521 | 2409 | 85% | name+unit+values | 0.09 | [3, 3.9, 4, 4.9, 5, 6, 6.1, 7, 10] | AF[1.5,7.5] AM[1.5,7.6] | N[752];A[697];H[194] |  | S -Aldolaasi |  | Serum |  |
+| 2907 | s-aldol |  |  | 618 | 526 | 15% | name+values | 76.21 | [2.9, 3.6, 4.1, 4.4, 5.3, 5.7, 6.1, 7.2, 9.7] | AF[,6] AM[,8] | N[22];A[101] | BELOW 57% | S -Aldolaasi |  | Serum |  |
+| 2908 | s-amyl | u/l | u/l | 11796 | 10044 | 99% | name+unit+values | 0.03 | [33, 40, 45, 50, 54, 60, 66, 75, 91] | AF[25,120] AM[25,120] MF[25,120] | N[4376];A[160];L[252];H[313] |  | S -Amylaasi |  | Serum |  |
+| 2909 | s-amyl |  |  | 136 | 124 | 1% | name+values | 22.79 | [34, 40, 46, 53, 62, 67, 85, 124, 159] | AF[25,120] | N[49];A[18];L[8] |  | S -Amylaasi |  | Serum |  |
+| 2910 | s-apob/a1-suhde |  |  | 841 | 729 | 100% | name+values | 0 | [0.38, 0.43, 0.49, 0.53, 0.58, 0.63, 0.69, 0.77, 0.89] |  | N[180];H[61] |  |  |  | Serum |  |
+| 2911 | s-apob/apoa1-suhde |  | ratio | 23390 | 21072 | 100% | name+unit+values | 0.58 | [0.38, 0.43, 0.48, 0.52, 0.57, 0.61, 0.67, 0.74, 0.84] |  | H[2853] |  |  |  | Serum |  |
+| 2912 | s-aspfumg | mg/l | mg/l | 745 | 580 | 89% | name+unit+values | 0 | [8, 12.7, 18.1, 24.7, 32.6, 43.2, 56.7, 78.8, 120] |  | N[151] |  |  |  | Serum |  |
+| 2913 | s-haglund |  |  | 223 | 217 | 100% | name | 100 |  |  | N[9] |  |  |  | Serum |  |
+| 2914 | s-kappa-lambda-suhde,kevytketjut,vapaa | ratio | ratio | 700 | 309 | 94% | name+unit+values | 0 | [0.06, 0.54, 0.72, 0.82, 0.95, 1.12, 1.67, 5.85, 17.11] |  | A[333] |  |  |  | Serum |  |
+| 2915 | s-mycoplasmapnigm,kval |  |  | 1615 | 1507 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum |  |
+| 2916 | s-salis |  |  | 131 | 113 | 45% | name | 100 |  |  | A[40];L[26] |  | S -Salisylaatit |  | Serum |  |
+| 2917 | s-vapaanjakokonais-psa:nsuhde | % | % | 816 | 543 | 25% | name+unit+values | 0 | [12, 15, 17, 19, 22, 24, 28, 31, 37] | AM[15,] | N[646];L[43];H[127] |  |  |  | Serum |  |
+| 2918 | s-vapaanjakokonais-psa:nsuhde |  |  | 2478 | 1465 | 75% | name | 100 |  |  | N[1808] |  |  |  | Serum |  |
+| 2919 | salmonellaspp. |  |  | 1279 | 1026 | 100% | name | 100 |  |  | N[416] | NEG 99% |  |  |  |  |
+| 2920 | se-amyl | u/l | u/l | 1785 | 667 | 87% | name+unit+values | 0.78 | [8, 15, 24, 42, 80, 197, 551, 1620, 8901] |  | N[23] |  | Se-Amylaasi |  | Secretion |  |
+| 2921 | se-amyl |  |  | 277 | 176 | 13% | name | 100 |  |  | N[16] | ABOVE 20%, BELOW 18% | Se-Amylaasi |  | Secretion |  |
+| 2922 | sy-mn |  |  | 117 | 109 | 73% | name+values | 29.06 | [10, 15, 19, 21, 39, 50, 65, 81, 95] |  |  |  |  | Mangaani | Synovial fluid |  |
+| 2923 | sy-sameus |  |  | 508 | 309 | 100% | name+values | 28.74 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[9];A[331] |  |  |  | Synovial fluid |  |
+| 2924 | u-amf-o |  |  | 107 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 2925 | u-amfekir |  |  | 108 | 12 | 100% | name | 100 |  |  |  | NEG 17% |  |  | Urine |  |
+| 2926 | u-amyl | u/l | u/l | 2813 | 2261 | 94% | name+unit+values | 0.04 | [40, 61, 85, 111, 143, 184, 245, 330, 543] | AF[17,580] AM[17,580] | N[121];A[105];L[40];H[128];HH[34] |  | U -Amylaasi |  | Urine |  |
+| 2927 | u-amyl |  |  | 195 | 182 | 6% | name+values | 50.26 | [46, 104, 137, 162, 206, 272, 358, 598, 1056] | AF[17,580] AM[17,580] | N[11];A[20];H[9] |  | U -Amylaasi |  | Urine |  |
 

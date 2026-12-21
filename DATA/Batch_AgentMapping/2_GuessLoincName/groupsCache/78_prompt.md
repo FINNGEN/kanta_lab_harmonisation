@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,66 +158,65 @@ Here is group 78 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3594 | -adenag |  |  | 1990 | 1678 | 100% | name | 100 |  |  | N[66] | POS 1%, NEG 93% | -Adenovirus, antigeeni |  |  |  |
-| 3595 | -aspeag |  |  | 2490 | 1519 | 98% | name | 100 |  |  | N[555];A[18] | POS 2%, NEG 35%, BELOW 48% | -Aspergillus, antigeenin osoitus |  |  |  |
-| 3596 | -infaag |  |  | 12118 | 10799 | 100% | name | 100 |  |  | N[58];A[219] | POS 16%, NEG 82% | -Influenssa A -virus, antigeeni |  |  |  |
-| 3597 | -infabag |  |  | 16150 | 14119 | 100% | name | 100 |  |  | N[200];A[14] | POS <1%, NEG 3% | -Influenssa A ja B -virus, antigeeni |  |  |  |
-| 3598 | -infbag |  |  | 12106 | 10792 | 100% | name | 100 |  |  | N[64];A[14] | POS 5%, NEG 93% | -Influenssa B -virus, antigeeni |  |  |  |
-| 3599 | -pin1ag |  |  | 1185 | 1031 | 100% | name | 100 |  |  |  | NEG 92% | -Parainfluenssa 1 -virus, antigeeni |  |  |  |
-| 3600 | -pin2ag |  |  | 1186 | 1033 | 100% | name | 100 |  |  |  | NEG 92% | -Parainfluenssa 2 -virus, antigeeni |  |  |  |
-| 3601 | -pin3ag |  |  | 1186 | 1032 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 92% | -Parainfluenssa 3 -virus, antigeeni |  |  |  |
-| 3602 | -rsvag |  |  | 2706 | 2373 | 100% | name | 100 |  |  | N[56];A[10] | POS 2%, NEG 93% | -RS virus, antigeeni |  |  |  |
-| 3603 | -vzvag |  |  | 1423 | 947 | 100% | name | 100 |  |  | N[11];A[50] | POS 8%, NEG 84% | -Vesirokkovirus, antigeeni |  |  |  |
-| 3604 | b-finngen |  |  | 736 | 733 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3605 | ca12-5antigeeni | u/ml | u/ml | 560 | 296 | 98% | name+unit+values | 0 | [6.5, 9, 11, 12.2, 15.2, 19.9, 26, 36.9, 118.2] | AF[0,35] | N[26];A[56];H[61] |  |  |  |  |  |
-| 3606 | ca19-9antigeeni | u/ml | u/ml | 509 | 298 | 88% | name+unit+values | 0 | [6, 8, 11, 15.7, 24, 39, 84, 216, 1140] |  | A[139];H[94] |  |  |  |  |  |
-| 3607 | f-adenag |  |  | 894 | 643 | 100% | name | 100 |  |  | N[161];A[9] | POS 2%, NEG 85% | F -Adenovirus, antigeeni |  | Feces |  |
-| 3608 | f-rotaag |  |  | 915 | 669 | 100% | name | 100 |  |  | N[170];A[11] | POS 3%, NEG 83% | F -Rotavirus, antigeeni |  | Feces |  |
-| 3609 | f-virag |  |  | 517 | 322 | 100% | name | 100 |  |  | N[144] |  |  | -Virus, antigeeni | Feces |  |
-| 3610 | fs-pepsin1 | ug/l | ug/l | 628 | 609 | 86% | name+unit+values | 0 | [43.1, 52.2, 60, 67.3, 75.5, 84.9, 95.4, 112, 134.7] | AF[30,160] AM[30,160] | N[191];A[19];L[19];H[20] |  | fS-Pepsinogeeni I |  | Fasting serum |  |
-| 3611 | karsinoembryonaalinenantigeeni | ug/l | ug/l | 730 | 385 | 70% | name+unit+values | 0 | [2, 2.3, 2.6, 3, 3.4, 4.2, 5.4, 8.7, 34.7] |  | N[7];A[258] |  |  |  |  |  |
-| 3612 | ly-hlab27 |  |  | 19452 | 18139 | 100% | name | 100 |  |  | N[3770];A[660] | POS 21%, NEG 76% | Ly-Kudosantigeeni B27 |  | Lymphocyte |  |
-| 3613 | ly-kudosantigeenib27 |  |  | 528 | 520 | 100% | name | 100 |  |  | N[88];A[19] | NEG 77% |  |  | Lymphocyte |  |
-| 3614 | p-ca12-5 | u/ml | u/ml | 30971 | 10013 | 98% | name+unit+values | 0.02 | [8, 11, 13, 17, 22, 31, 52, 110, 319] | AF[0,35] AM[0,35] MF[0,35] | N[1619];A[9982];H[1376];HH[186] |  | P -CA 12-5 antigeeni |  | Plasma |  |
-| 3615 | p-ca12-5 |  |  | 614 | 429 | 2% | name+values | 40.72 | [7, 9, 10, 12, 13, 16, 20, 30, 52] | AF[,35] | N[33];A[60] | ABOVE 1%, BELOW 27% | P -CA 12-5 antigeeni |  | Plasma |  |
-| 3616 | p-ca12-5antigeeni | u/ml | u/ml | 953 | 403 | 99% | name+unit+values | 0 | [7.7, 9.2, 10.7, 13.1, 16, 21.3, 33, 54, 109] | AF[0,35] | N[562];A[266] |  |  |  | Plasma |  |
-| 3617 | p-ca15-3 | u/ml | u/ml | 17779 | 4082 | 99% | name+unit+values | 0.01 | [10, 13, 17, 20, 24.7, 30, 39, 63, 168] | AF[0,26] AM[0,25] | N[824];A[7756];H[546] |  | P -CA 15-3 antigeeni |  | Plasma |  |
-| 3618 | p-ca15-3antigeeni | u/ml | u/ml | 648 | 194 | 100% | name+unit+values | 0 | [10.6, 14.7, 19.1, 22.4, 27.1, 34.5, 48.6, 99.6, 297] |  | N[265];A[348] |  |  |  | Plasma |  |
-| 3619 | p-ca19-9 | u/ml | u/ml | 29661 | 8435 | 92% | name+unit+values | 1.17 | [5, 7, 9, 12, 18, 27, 46, 109, 488] | AF[0,27] AM[0,27] | N[2429];A[9353];H[2126];HH[27] |  | P -CA 19-9 antigeeni |  | Plasma |  |
-| 3620 | p-ca19-9 |  |  | 2472 | 1132 | 8% | name+values | 94.13 | [4, 7, 9, 11, 15, 20, 27, 39, 108] | AF[0,27] AM[0,27] | N[328];A[244] | ABOVE 8%, BELOW 82% | P -CA 19-9 antigeeni |  | Plasma |  |
-| 3621 | p-ca19-9antigeeni | u/ml | u/ml | 958 | 435 | 89% | name+unit+values | 0 | [5.5, 7.4, 10.4, 14.5, 22.5, 46.1, 112, 313, 1148] |  | N[458];A[444] |  |  |  | Plasma |  |
-| 3622 | p-cea | ug/l | ug/l | 57328 | 13972 | 84% | name+unit+values | 2.65 | [1.6, 2, 2.4, 2.8, 3.4, 4.2, 5.7, 9.3, 30.7] | AF[0,4.7] AM[0,4.7] | N[5605];A[18357];H[2288] |  | P -Karsinoembryonaalinen antigeeni |  | Plasma |  |
-| 3623 | p-cea |  |  | 10954 | 4044 | 16% | name | 100 |  | AF[0,4.7] AM[0,4.7] | N[1403] | BELOW 97% | P -Karsinoembryonaalinen antigeeni |  | Plasma |  |
-| 3624 | p-fibr | g/l | g/l | 42173 | 15172 | 98% | name+unit+values | 0.04 | [1.7, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5.5] | AF[2,4] AM[2,4] MF[2,4] MM[2,4] | N[10707];A[9880];L[2659];LL[171];H[6023] |  | P -Fibrinogeeni |  | Plasma |  |
-| 3625 | p-fibr |  |  | 747 | 398 | 2% | name | 100 |  | AF[2,4] AM[2,4] MF[2,4] MM[1.7,4] | N[59];A[337];L[14];LL[9];H[32] | ABOVE 7%, BELOW 25% | P -Fibrinogeeni |  | Plasma |  |
-| 3626 | p-he4 | pmol/l | pmol/l | 2658 | 1988 | 100% | name+unit+values | 0.11 | [39, 43, 47, 51, 56, 63, 73, 93, 146] | AF[0,90] | N[184];A[201];H[94] |  | P -Epididymaalinen antigeeni 4 (HE4) |  | Plasma |  |
-| 3627 | p-ps-agv | % | % | 6028 | 5354 | 93% | name+unit+values | 0 | [65, 77, 84, 90, 96, 102, 109, 118, 131] | AF[56,130] AM[66,150] MF[50,137] MM[66,150] | N[2265];A[374];L[161];H[176] |  | P -Proteiini S, antigeeni, vapaa |  | Plasma |  |
-| 3628 | p-vwf-ag | % | % | 3542 | 1785 | 95% | name+unit+values | 0.03 | [48, 69, 91, 108, 131, 155, 190, 221, 249] | AF[50,190] AM[50,190] | N[913];A[712];L[168];H[553] |  | P -von Willebrand-tekijä, antigeeni |  | Plasma | Antigen |
-| 3629 | p-vwf-akt | % | % | 4679 | 2463 | 93% | name+unit+values | 0.06 | [39, 62, 79.1, 94, 110, 127, 153, 186, 244] | AF[50,190] AM[50,190] | N[1118];A[773];L[238];H[434] |  | P -von Willebrand -tekijä, aktiivisuus (GPIb sitoutuminen) |  | Plasma |  |
-| 3630 | pf-cea | ug/l | ug/l | 816 | 682 | 52% | name+unit+values | 4.66 | [0.7, 1.1, 1.3, 1.5, 2, 2.5, 4.5, 25, 280] |  | N[43] |  | Pf-Karsinoembryonaalinen antigeeni |  | Pleural fluid |  |
-| 3631 | pf-cea |  |  | 749 | 594 | 48% | name | 97.06 |  |  | N[43] | BELOW 88% | Pf-Karsinoembryonaalinen antigeeni |  | Pleural fluid |  |
-| 3632 | ps-adenag |  |  | 2111 | 1943 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% | Ps-Adenovirus, antigeeni (NPS-näyte) |  | Pharyngeal secretion |  |
-| 3633 | ps-infaag |  |  | 11884 | 9057 | 100% | name | 100 |  |  | N[1067];A[255] | POS 6%, NEG 89% |  | -Influenssa A -virus, antigeeni | Pharyngeal secretion |  |
-| 3634 | ps-infbag |  |  | 11880 | 9055 | 100% | name | 100 |  |  | N[1080];A[115] | POS 3%, NEG 93% |  | -Influenssa B -virus, antigeeni | Pharyngeal secretion |  |
-| 3635 | pt-iho-r3 |  |  | 1245 | 1145 | 100% | name | 100 |  |  | N[245] |  | Pt-Ihokoe 3, laaja, 6-20 antigeenia |  | Patient |  |
-| 3636 | s-aspeag |  |  | 1992 | 955 | 97% | name | 100 |  |  | N[414] | POS 1%, NEG 50%, BELOW 46% | S -Aspergillus, antigeeni |  | Serum |  |
-| 3637 | s-ca12-5 | u/ml | u/ml | 45637 | 13527 | 95% | name+unit+values | 0 | [7, 9.8, 12, 15, 19, 26, 41, 83, 238] | AF[,35] AM[,35] MF[,35] MM[,35] | N[13344];A[7853];H[7244] |  | S -CA 12-5 antigeeni |  | Serum |  |
-| 3638 | s-ca12-5 |  |  | 2289 | 1070 | 5% | name+values | 83.36 | [8, 10, 12, 14, 17, 21, 30, 61, 100] | AF[,35] | N[1066];A[262];H[35] | ABOVE 1%, BELOW 55% | S -CA 12-5 antigeeni |  | Serum |  |
-| 3639 | s-ca12-5antigeeni | u/ml | u/ml | 570 | 224 | 96% | name+unit+values | 0 | [7, 9, 11, 14, 19, 27, 52, 95, 281] |  | A[205] |  |  |  | Serum |  |
-| 3640 | s-ca15-3 | u/ml | u/ml | 24432 | 6347 | 97% | name+unit+values | 0 | [8, 11, 13, 16, 19, 23, 31, 51, 132] | AF[,35] AM[,35] | N[6885];A[4259];H[2441] |  | S -CA 15-3 antigeeni |  | Serum |  |
-| 3641 | s-ca15-3 |  |  | 850 | 507 | 3% | name | 92.47 |  | AF[,35] | N[269];A[82];H[34] | ABOVE 7%, BELOW 67% | S -CA 15-3 antigeeni |  | Serum |  |
-| 3642 | s-ca15-3antigeeni | u/ml | u/ml | 998 | 419 | 96% | name+unit+values | 0 | [7, 8, 10, 12, 14, 16, 20, 25, 45] |  | A[135] |  |  |  | Serum |  |
-| 3643 | s-ca19-9 | u/ml | u/ml | 47105 | 13156 | 85% | name+unit+values | 0 | [4, 6, 8, 10, 14, 20, 30, 60, 335] | AF[,26] AM[,26] MF[,26] MM[,26] | N[14723];A[7842];H[5991] |  | S -CA 19-9 antigeeni |  | Serum |  |
-| 3644 | s-ca19-9 |  |  | 8440 | 3819 | 15% | name+values | 96.03 | [3, 4, 5, 7, 9, 13, 18, 27, 53] | AF[,26] AM[,26] MF[,26] MM[,26] | N[3076];A[242];H[74] | ABOVE 2%, BELOW 89% | S -CA 19-9 antigeeni |  | Serum |  |
-| 3645 | s-ca19-9antigeeni | u/ml | u/ml | 853 | 324 | 86% | name+unit+values | 0 | [5, 8, 11, 15, 21, 31, 50, 121, 571] |  | A[302] |  |  |  | Serum |  |
-| 3646 | s-cea | ug/l | ug/l | 95573 | 24900 | 79% | name+unit+values | 0 | [1.1, 1.4, 1.7, 2, 2.4, 3, 4, 6.2, 16.7] | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[24265];A[18305];H[8101];HH[21] |  | S -Karsinoembryonaalinen antigeeni |  | Serum |  |
-| 3647 | s-cea |  |  | 25748 | 9456 | 21% | name | 100 |  | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[13499];A[200] | ABOVE <1%, BELOW 96% | S -Karsinoembryonaalinen antigeeni |  | Serum |  |
-| 3648 | s-he4 | pmol/l | pmol/l | 11330 | 8065 | 96% | name+unit+values | 0 | [32, 37, 42, 47, 53, 61, 73, 98, 180] | AF[,90] | N[1349];A[1193];H[586] |  | S -Epididymaalinen antigeeni 4 (HE4) |  | Serum |  |
-| 3649 | s-humanimmunodeficiencyvirus,antigeenijavast |  |  | 1823 | 1396 | 100% | name | 100 |  |  |  | NEG 87% |  |  | Serum |  |
-| 3650 | s-karsinoembryonaalinenantigeeni | ug/l | ug/l | 1634 | 647 | 72% | name+unit+values | 0 | [1.2, 1.4, 1.7, 2, 2.4, 2.9, 3.7, 6.3, 15.9] | AF[0,5] AM[0,5] | N[88];A[377];H[12] |  |  |  | Serum |  |
-| 3651 | s-karsinoembryonaalinenantigeeni |  |  | 624 | 335 | 28% | name | 100 |  | AF[0,5] AM[0,5] | N[16] | BELOW 18% |  |  | Serum |  |
-| 3652 | s-scc-ag | ug/l | ug/l | 1002 | 514 | 67% | name+unit+values | 0 | [0.9, 1, 1.2, 1.4, 1.6, 2, 2.5, 3.6, 6.4] |  | N[242];A[239];H[36] |  | S -Squamous cell carsinoma, antigeeni |  | Serum | Antigen |
-| 3653 | u-lepnag |  |  | 4403 | 3877 | 100% | name | 100 |  |  | N[754];A[21] | POS <1%, NEG 91% | U -Legionella pneumophila, antigeeni |  | Urine |  |
-| 3654 | u-pneumokokki,antigeeninosoitus |  |  | 755 | 609 | 100% | name | 100 |  |  | A[48] | POS 6%, NEG 92% |  |  | Urine |  |
-| 3655 | u-ubg-o |  |  | 716 | 234 | 100% | name | 100 |  |  | N[110] | POS 4%, NEG 56% | U -Urobilinogeeni (kval) |  | Urine | Qualitative test (also semi-quantitative) |
+| 3436 | -ervr |  |  | 185 | 157 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3437 | afer-cd34 | e6/kg | e6/kg | 186 | 140 | 90% | name+unit+values | 0.54 | [1.71, 2.45, 3.09, 3.87, 4.72, 5.98, 7.15, 8.54, 10.96] |  |  |  |  |  |  |  |
+| 3438 | afer-hkr | osuus | osuus | 203 | 151 | 100% | name+unit+values | 0 | [0.01, 0.02, 0.04, 0.05, 0.06, 0.08, 0.1, 0.11, 0.13] |  |  |  |  |  |  |  |
+| 3439 | afer-leuk | e9/l | e9/l | 182 | 141 | 72% | name+unit+values | 0 | [157.8, 184.2, 203.2, 229.1, 253.3, 282.4, 318.4, 338.8, 388.5] |  |  |  |  |  |  |  |
+| 3440 | afer-leukt | e9/tuote | e9/tuote | 191 | 143 | 94% | name+unit+values | 0 | [33.71, 46.74, 58.97, 65.29, 76.32, 84.79, 93.57, 111.5, 130.7] |  |  |  |  |  |  |  |
+| 3441 | afer-mns | e8/kg | e8/kg | 185 | 142 | 91% | name+unit+values | 0 | [2.25, 3.02, 3.38, 4.06, 4.41, 5.01, 5.46, 5.88, 6.94] |  |  |  |  |  |  |  |
+| 3442 | afer-mnst | e9/tuote | e9/tuote | 189 | 143 | 93% | name+unit+values | 0 | [18.17, 23.42, 27.46, 30.98, 35.26, 40.14, 42.75, 47.72, 55.92] |  |  |  |  |  |  |  |
+| 3443 | afer-trom | e9/l | e9/l | 204 | 152 | 100% | name+unit+values | 0 | [480, 597, 875, 1070, 1218, 1579, 2086, 2500, 3135] |  |  |  |  |  |  |  |
+| 3444 | b-egfr-pt |  |  | 117 | 96 | 100% | name+values | 0.85 | [33, 48, 54, 60, 64, 69, 77, 83, 89] |  | N[117] |  |  |  | Blood |  |
+| 3445 | b-verab-o |  |  | 303 | 82 | 100% | name | 100 |  |  |  | POS 21%, NEG 79% |  |  | Blood | Qualitative test (also semi-quantitative) |
+| 3446 | cerad |  |  | 268 | 182 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3447 | p-gfr-kre |  |  | 132 | 62 | 85% | name+values | 1.52 | [46, 55, 67, 74, 82, 89, 94, 101, 109] |  | A[15] |  |  |  | Plasma |  |
+| 3448 | p-gfreepi | ml/min/173m2 | ml/min/173m2 | 7585 | 1211 | 25% | name+unit+values | 0.03 | [22.7, 36.9, 43.6, 49, 53.4, 56.8, 60.6, 66.5, 74] | AF[69,] AM[59,] | A[7387] |  |  |  | Plasma |  |
+| 3449 | p-gfreepi |  |  | 22586 | 3417 | 75% | name | 100 |  | AF[69,] AM[69,] | N[13] | ABOVE 98% |  |  | Plasma |  |
+| 3450 | p-gfrtest |  |  | 1166 | 584 | 100% | name+values | 0.09 | [70.8, 78.4, 82.9, 87.4, 93, 96.4, 99.9, 103.6, 110.5] |  | N[1166] |  |  |  | Plasma |  |
+| 3451 | pt-ar-r |  |  | 167 | 112 | 100% | name | 100 |  |  |  |  |  |  | Patient | Exercise / functional test |
+| 3452 | pt-cert |  |  | 315 | 302 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3453 | pt-gfr-arv | ml/min | ml/min | 1247 | 681 | 97% | name+unit+values | 0 | [46.2, 57, 65, 71.3, 76.7, 81.3, 87.4, 94.3, 104.7] |  | L[51] |  |  |  | Patient |  |
+| 3454 | pt-gfr-las |  |  | 765 | 230 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3455 | pt-gfre-3 | ml/min/173m2 | ml/min/173m2 | 1588 | 433 | 71% | name+unit+values | 0 | [11, 13, 18, 23, 29, 37, 49, 62, 77] |  | A[181] |  |  |  | Patient |  |
+| 3456 | pt-gfre-3 |  |  | 661 | 436 | 29% | name+values | 37.52 | [33, 46, 55, 60, 66, 72, 79, 87, 96] | AF[60,] AM[60,] | N[156];A[50];L[156] |  |  |  | Patient |  |
+| 3457 | pt-gfreep | ml/min/173m2 | ml/min/173m2 | 12678 | 2687 | 94% | name+unit+values | 0 | [43, 54, 62, 68, 74, 80, 85, 90, 96] | AF[60,] AM[60,] | N[1506];A[4292] |  |  |  | Patient |  |
+| 3458 | pt-gfreep |  |  | 798 | 589 | 6% | name+values | 3.38 | [48, 58, 66, 72, 78, 82, 87, 92, 100] | AF[69,] AM[59,] | N[18];H[214] |  |  |  | Patient |  |
+| 3459 | pt-gfreepi | ml/min | ml/min | 5569 | 1047 | 0% | name+unit+values | 0.02 | [34, 45, 54, 61, 68, 74, 81, 86, 93] | AF[60,] AM[60,] | N[4547];A[909] |  |  |  | Patient |  |
+| 3460 | pt-gfreepi | ml/min/173m2 | ml/min/173m2 | 2790519 | 286078 | 95% | name+unit+values | 0 | [39, 53, 63, 71, 79, 85, 90, 96, 105] | AF[69,] AM[60,] | N[191547];A[617282];L[160281];H[44330] |  |  |  | Patient |  |
+| 3461 | pt-gfreepi | form | ml/min/173m2 | 17022 | 3023 | 1% | name+unit+values | 0 | [41.4, 52.9, 61.2, 68, 74.2, 80.3, 85.6, 90.5, 97.1] | AF[60,] AM[60,] | N[782];A[409] |  |  |  | Patient |  |
+| 3462 | pt-gfreepi |  |  | 131365 | 40533 | 4% | name | 100 |  | AF[77,] AM[69,] | N[20019];A[138];L[25884] | ABOVE 87%, BELOW <1% |  |  | Patient |  |
+| 3463 | pt-gfreepio1 | ml/min/173m2 | ml/min/173m2 | 680 | 237 | 47% | name+unit+values | 0 | [63, 68, 75, 79, 82, 85, 87, 92, 99] |  | N[27];L[22] |  |  |  | Patient |  |
+| 3464 | pt-gfreepio1 |  |  | 768 | 218 | 53% | name+values | 43.49 | [21, 27, 36, 42, 48, 52, 54, 58, 64] |  | A[437] | ABOVE 43% |  |  | Patient |  |
+| 3465 | pt-gfrekce | ml/min/173m2 | ml/min/173m2 | 9922 | 3634 | 98% | name+unit+values | 0 | [19, 25, 31, 37, 43, 50, 58, 68, 84] | AF[77,] AM[77,] | N[1228];A[570];L[7972] |  |  |  | Patient |  |
+| 3466 | pt-gfrekce |  |  | 220 | 192 | 2% | name+values | 5.45 | [22, 27, 31, 38, 43, 51, 58, 71, 87] | AF[59,] AM[59,] | N[11];A[59];L[113] |  |  |  | Patient |  |
+| 3467 | pt-gfrekre |  |  | 5274 | 4884 | 100% | name+values | 2.03 | [46, 56, 63, 69, 75, 80, 84, 89, 95] | AF[59,] | A[1384] |  |  |  | Patient |  |
+| 3468 | pt-gfrekys | ml/min/173m2 | ml/min/173m2 | 6944 | 2636 | 85% | name+unit+values | 0 | [12, 16, 21, 26, 32, 39, 48, 60, 79] | AF[60,] AM[60,] | N[20];A[1453];L[3488] |  |  |  | Patient |  |
+| 3469 | pt-gfrekys |  |  | 1250 | 798 | 15% | name+values | 26.32 | [22, 30, 38, 46, 52, 60, 68, 77, 94] | AF[60,] AM[60,] | N[247];A[77];L[549] |  |  |  | Patient |  |
+| 3470 | pt-gfreyhd | ml/min/173m2 | ml/min/173m2 | 283 | 253 | 100% | name+unit+values | 0 | [22, 30, 39, 44, 53, 59, 66, 75, 92] |  | N[61];L[222] |  |  |  | Patient |  |
+| 3471 | pt-pef-ras |  |  | 105 | 103 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3472 | pt-pef-vrk |  |  | 1075 | 865 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3473 | s-cer1 | umol/l | umol/l | 109 | 108 | 100% | name+unit+values | 0 | [0.196, 0.22, 0.235, 0.247, 0.27, 0.293, 0.306, 0.324, 0.345] |  |  |  |  |  | Serum |  |
+| 3474 | s-cer1/3 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [0.072, 0.082, 0.087, 0.092, 0.1, 0.106, 0.111, 0.116, 0.127] |  |  |  |  |  | Serum |  |
+| 3475 | s-cer2 | umol/l | umol/l | 110 | 109 | 100% | name+unit+values | 0 | [0.064, 0.072, 0.082, 0.089, 0.1, 0.104, 0.116, 0.13, 0.148] |  |  |  |  |  | Serum |  |
+| 3476 | s-cer2/3 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [0.022, 0.029, 0.032, 0.035, 0.037, 0.039, 0.042, 0.048, 0.053] |  |  |  |  |  | Serum |  |
+| 3477 | s-cer3 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [1.873, 2.154, 2.296, 2.518, 2.73, 2.947, 3.098, 3.405, 3.794] |  |  |  |  |  | Serum |  |
+| 3478 | s-cer4 | umol/l | umol/l | 111 | 110 | 100% | name+unit+values | 0 | [0.977, 1.126, 1.168, 1.295, 1.392, 1.482, 1.585, 1.781, 1.933] |  |  |  |  |  | Serum |  |
+| 3479 | s-cer4/3 | umol/l | umol/l | 117 | 116 | 100% | name+unit+values | 0 | [0.374, 0.417, 0.443, 0.476, 0.5, 0.546, 0.602, 0.635, 0.702] |  |  |  |  |  | Serum |  |
+| 3480 | s-seer.tip |  |  | 702 | 40 | 100% | name | 100 |  |  | N[139] |  |  |  | Serum |  |
+| 3481 | s-seerumi |  |  | 867 | 597 | 100% | name | 100 |  |  | N[166] |  |  |  | Serum |  |
+| 3482 | s-seerumn |  |  | 947 | 564 | 100% | name | 100 |  |  | N[200] |  |  |  | Serum |  |
+| 3483 | s-seerutip |  |  | 251 | 16 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3484 | s-yer3ab | titre | titre | 385 | 352 | 24% | name+unit+values | 0 | [40, 40, 40, 80, 80, 80, 160, 160, 640] | AF[,320] AM[,320] | N[110];A[34] |  |  |  | Serum |  |
+| 3485 | s-yer3ab |  |  | 1224 | 1173 | 76% | name | 98.45 |  | AF[,320] AM[,320] | N[355] | BELOW 98% |  |  | Serum |  |
+| 3486 | s-yer9ab | titre | titre | 159 | 142 | 10% | name+unit+values | 0 | [40, 40, 80, 80, 160, 160, 320, 320, 1280] | AF[,160] | N[26];A[40];H[20] |  |  |  | Serum |  |
+| 3487 | s-yer9ab |  |  | 1451 | 1381 | 90% | name | 98.97 |  | AF[,160] AM[,160] | N[435] | BELOW 99% |  |  | Serum |  |
+| 3488 | s-yerp1ab | titre | titre | 174 | 172 | 11% | name+unit+values | 0 | [40, 40, 40, 40, 40, 40, 40, 40, 80] | AF[,160] AM[,160] | N[27] |  |  |  | Serum |  |
+| 3489 | s-yerp1ab |  |  | 1435 | 1359 | 89% | name | 99.23 |  | AF[,160] AM[,160] | N[454] | BELOW 99% |  |  | Serum |  |
+| 3490 | s-yerp3ab |  |  | 1524 | 1440 | 95% | name | 99.54 |  | AF[,160] AM[,160] | N[441] | BELOW 99% |  |  | Serum |  |
+| 3491 | s-yersabl |  |  | 385 | 320 | 100% | name | 100 |  |  | N[28] |  |  |  | Serum |  |
+| 3492 | seerumi |  |  | 109 | 104 | 100% | name | 100 |  |  | N[19] |  |  |  |  |  |
+| 3493 | seerumi10 |  |  | 116 | 51 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3494 | seeruminph | 1 | 1 | 1027 | 687 | 82% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.43, 7.45] |  |  |  |  |  |  |  |
+| 3495 | seeruminph |  |  | 223 | 168 | 18% | name+values | 5.38 | [7.34, 7.36, 7.38, 7.39, 7.4, 7.41, 7.43, 7.44, 7.46] |  |  |  |  |  |  |  |
+| 3496 | ts-egfrish |  |  | 178 | 163 | 100% | name | 100 |  |  | N[13] |  |  |  | Tissue |  |
 

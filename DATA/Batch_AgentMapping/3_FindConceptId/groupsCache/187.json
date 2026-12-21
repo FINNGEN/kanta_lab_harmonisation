@@ -1,0 +1,209 @@
+{
+  "rows": [
+    {
+      "row_id": 8170,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval) and UNIT estimate with all-zero value_deciles indicating coded negative/qualitative output rather than a concentration ; in Urine bcs no specimen stated in the code so urine is chosen as the predominant qualitative ketone specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035132",
+          "reason": "No specimen is stated in TEST_NAME, so Serum or Plasma is possible if this code is used for blood/serum samples."
+        }
+      ]
+    },
+    {
+      "row_id": 8171,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval), value_missing_p 85.41 and POS 14%, NEG 51% ; in Urine bcs no specimen stated in the code so urine is chosen as the predominant qualitative ketone specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035132",
+          "reason": "No specimen is stated in TEST_NAME, so Serum or Plasma is possible if this code is used for blood/serum samples."
+        }
+      ]
+    },
+    {
+      "row_id": 8172,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval), value_missing_p 96.78 and POS 3%, NEG 95% ; in Urine bcs virtsasta ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8173,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval), value_missing_p 100 and POS 11%, NEG 89% ; in Urine bcs virtsasta ; no test-strip method explicitly stated despite vieritesti (point-of-care)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "vieritesti (point-of-care test) for urine ketones is typically performed by test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 8174,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs kiteet ; [Presence] bcs (kval), value_missing_p 100 and POS 9%, NEG 77% ; in Synovial fluid bcs nivelnesteestä ; by Light microscopy bcs no methodless LOINC candidate exists for synovial crystals presence",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8175,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs kiteet ; [Presence] bcs (kval), value_missing_p 100 and NEG 16% ; in Synovial fluid bcs nivelneste ; by Light microscopy bcs no methodless LOINC candidate exists for synovial crystals presence",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8176,
+      "omop_concept_id": "3035132",
+      "omop_concept_name": "Ketones [Presence] in Serum or Plasma",
+      "reasoning": "Ketones bcs keto and LongName Asetoniaineet ; [Presence] bcs -o, (kval), value_missing_p 97.86 and POS 6%, NEG 66% ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8177,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs kide and LongName Kiteet ; [Presence] bcs -o, (kval), value_missing_p 100 and UNIT estimate ; in Synovial fluid bcs sy- prefix and prefix_meaning Synovial fluid ; by Light microscopy bcs no methodless LOINC candidate exists for synovial crystals presence",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022683",
+          "reason": "UNIT estimate with no pos_neg_p leaves a small chance of reporting crystal type/identification rather than simple presence."
+        }
+      ]
+    },
+    {
+      "row_id": 8178,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs kide and LongName Kiteet ; [Presence] bcs -o, (kval), value_missing_p 100 and POS 8%, NEG 57% ; in Synovial fluid bcs sy- prefix and prefix_meaning Synovial fluid ; by Light microscopy bcs no methodless LOINC candidate exists for synovial crystals presence",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8179,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs kiteet ; [Presence] bcs (kval), value_missing_p 100 and POS 12%, NEG 55% ; in Synovial fluid bcs sy- prefix and prefix_meaning Synovial fluid ; by Light microscopy bcs no methodless LOINC candidate exists for synovial crystals presence",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8180,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval) and UNIT estimate with all-zero value_deciles representing coded negative/qualitative output rather than a concentration ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8181,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval), value_missing_p 98.94 and POS 10%, NEG 89% ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8182,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval) and value_missing_p 100 ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8183,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval) and value_missing_p 100 ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8184,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval), value_missing_p 100 and NEG 90% ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8185,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval) and value_missing_p 100 ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8186,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs kval, value_missing_p 100 and POS 3%, NEG 96% ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8187,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto and LongName Asetoniaineet ; [Presence] bcs -o, (kval), POS 4%, and UNIT estimate with all-zero value_deciles indicating coded negative/qualitative output ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8188,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto and LongName Asetoniaineet ; [Presence] bcs -o, (kval), and UNIT estimate with all-zero value_deciles (corrupted MEASUREMENT_UNIT l) indicating coded negative/qualitative output ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8189,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto and LongName Asetoniaineet ; [Presence] bcs -o, (kval), and UNIT form with all-zero value_deciles and reference_ranges AM[0,0] indicating coded negative/qualitative output ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8190,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto and LongName Asetoniaineet ; [Presence] bcs -o, (kval), value_missing_p 100 and POS 4%, NEG 93% ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8191,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ketoaineet ; [Presence] bcs kval, value_missing_p 100 and POS 3%, NEG 97% ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8192,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ketoniaineet ; [Presence] bcs value_missing_p 97.63 and POS 11%, NEG 54% ; in Urine bcs u- prefix and prefix_meaning Urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 23 rows in group 187 could be mapped to in-target LOINC concepts, splitting cleanly between qualitative ketones (urine and serum/plasma) and qualitative synovial fluid crystals. Only `u-ketoniaineetstix` (8192) explicitly states the test strip method, whereas the other urine ketone rows omit a method and map to `Ketones [Presence] in Urine` (with `vieritesti` in 8173 noted as a borderline case). Two specimenless `asetoniaineet(kval)` rows (8170, 8171) lack a specimen-unspecified LOINC concept in the candidates and were mapped to urine with low certainty. Several qualitative ketone rows (8170, 8180, 8187, 8188, 8189) carry `UNIT` values `estimate` or `form` with all-zero `value_deciles` (and `AM[0,0]` in 8189), representing numeric coding of negative/ordinal results rather than concentration measurements."
+}

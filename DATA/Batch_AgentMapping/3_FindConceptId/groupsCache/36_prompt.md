@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,190 +142,227 @@ Here is group 36.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3025577 | Chromium [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 8,720 |
-| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 1.000 | 362,010,460 |
-| 3002582 | Erythrocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 2,559,630 |
-| 3001490 | Nucleated erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 33,315,770 |
-| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 1.000 | 10,082,680 |
-| 3029187 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 2,860,760 |
-| 3007461 | Platelets [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 67,064,170 |
-| 3021440 | Promyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
-| 3011587 | Promyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 888,630 |
-| 3020876 | Protein [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 1.000 | 1,339,360 |
-| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
-| 3026250 | Tacrolimus [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 1,049,950 |
-| 44786754 | Tacrolimus [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 0.971 | 328,140 |
-| 3040897 | Promyelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.966 | 62,580 |
-| 3029435 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.961 | 1,930 |
-| 1092301 | Erythrocytes [#/volume] in Urine sediment | LOINC | TRUE | 10*12/L | 0.960 | 0 |
-| 3017840 | Spermatozoa Motile/Spermatozoa in Semen | LOINC | TRUE | % | 0.958 | 34,470 |
-| 648637 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.957 | 0 |
-| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.956 | 0 |
-| 42529224 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.955 | 5,650 |
-| 3023581 | Promyelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.951 | 11,410 |
-| 46236053 | Tacrolimus [Mass/volume] in Blood --trough | LOINC | TRUE | ug/L | 0.947 | 210,520 |
-| 42870364 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ng/L | 0.944 | 4,964,660 |
-| 3023316 | Promyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.943 | 7,400 |
-| 1469712 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ng/L | 0.941 | 0 |
-| 3011705 | Protein [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.941 | 1,065,270 |
-| 3033812 | Protein [Mass/time] in 12 hour Urine | LOINC | TRUE | g/(24.h) | 0.937 | 0 |
-| 649308 | Natriuretic peptide.B prohormone N-Terminal [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.935 | 0 |
-| 42529225 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.932 | 0 |
-| 40762085 | Protein [Mass/time] in 18 hour Urine | LOINC | TRUE | g/(24.h) | 0.931 | 0 |
-| 44786753 | Tacrolimus [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ug/L | 0.930 | 130,800 |
-| 3046310 | Tacrolimus [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.929 | 245,740 |
-| 3040816 | Protein [Mass/time] in 1 hour Urine | LOINC | TRUE | g/(24.h) | 0.929 | 0 |
-| 3006297 | Platelets [#/volume] in Plasma | LOINC | TRUE | 10*9/L | 0.925 | 55,200 |
-| 3028129 | Nucleated erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.923 | 12,080 |
-| 46236054 | Everolimus [Mass/volume] in Blood by LC/MS/MS --trough | LOINC | TRUE | ug/L | 0.922 | 1,750 |
-| 3030703 | Everolimus [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.920 | 30,850 |
-| 3021374 | Sirolimus [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.919 | 80,270 |
-| 1616424 | Nucleated erythrocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.918 | 0 |
-| 37020504 | Tacrolimus [Mass/volume] in Blood --2 hours post dose | LOINC | TRUE | ug/L | 0.917 | 0 |
-| 37020499 | Tacrolimus [Mass/volume] in Blood --1 hour post dose | LOINC | TRUE | ug/L | 0.917 | 0 |
-| 3028250 | Protein [Mass/time] in 6 hour Urine | LOINC | TRUE | g/(24.h) | 0.916 | 151,250 |
-| 1469767 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Body fluid by Immunoassay | LOINC | TRUE | ng/L | 0.916 | 0 |
-| 37020008 | Tacrolimus [Mass/volume] in Blood --4 hours post dose | LOINC | TRUE | ug/L | 0.915 | 0 |
-| 3005962 | Chromium [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.914 | 0 |
-| 3007238 | Nucleated erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.913 | 20,005,040 |
-| 3010910 | Erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.910 | 11,519,080 |
-| 3006135 | Nucleated erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.908 | 9,040,580 |
-| 3018229 | Myelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.904 | 1,870,090 |
-| 3000666 | Metamyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.902 | 2,192,280 |
-| 3034708 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood | LOINC | TRUE | % | 0.902 | 9,465,980 |
-| 3002864 | Erythrocytes [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.900 | 4,886,040 |
-| 3001695 | Erythrocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.898 | 221,540 |
-| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.893 | 43,730 |
-| 3008269 | Chromium [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.893 | 13,290 |
-| 3013267 | Promyelocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.892 | 0 |
-| 3033517 | Chromium [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.892 | 0 |
-| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.892 | 3,715,640 |
-| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.890 | 827,210 |
-| 3046878 | Tacrolimus [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.890 | 293,630 |
-| 3027225 | Protein nitrogen [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.889 | 0 |
-| 3039271 | Protein [Mass/time] in 12 hour Urine --resting | LOINC | TRUE | g/(24.h) | 0.889 | 0 |
-| 3016834 | Myeloblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.888 | 64,240 |
-| 3031569 | Natriuretic peptide B [Mass/volume] in Blood | LOINC | TRUE | ng/L | 0.887 | 11,995,540 |
-| 3024929 | Platelets [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.886 | 220,887,590 |
-| 3052191 | Erythrocytes [#/volume] in Cord blood | LOINC | TRUE | 10*15/L | 0.886 | 0 |
-| 3011960 | Natriuretic peptide B [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.885 | 6,007,880 |
-| 3040443 | Protein [Mass/time] in 12 hour Urine --upright | LOINC | TRUE | g/(24.h) | 0.884 | 0 |
-| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.883 | 21,201,480 |
-| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.883 | 7,261,480 |
-| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.883 | 73,560,830 |
-| 37171137 | Protein mass concentration in 24 hr urine | SNOMED | TRUE |  | 0.883 | 0 |
-| 37209008 | Tacrolimus mass concentration in whole blood | SNOMED | TRUE |  | 0.883 | 0 |
-| 3020416 | Erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*12/L | 0.879 | 220,404,730 |
-| 3016306 | Chromium [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.878 | 0 |
-| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.877 | 0 |
-| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.876 | 211,150 |
-| 3027017 | Erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*12/L | 0.875 | 83,150 |
-| 3010834 | Platelets [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.874 | 296,530 |
-| 3007171 | Chromium [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.872 | 0 |
-| 40765176 | Nucleated erythrocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.872 | 0 |
-| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.869 | 8,706,620 |
-| 3014695 | Myeloblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.867 | 0 |
-| 3036234 | Promyelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.866 | 0 |
-| 40761514 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Automated count | LOINC | TRUE | % | 0.866 | 71,043,200 |
-| 40765009 | Nucleated erythrocytes [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*9/L | 0.865 | 0 |
-| 36032083 | Sirolimus [Moles/volume] in Blood by Immunoassay | LOINC | TRUE | nmol/L | 0.864 | 0 |
-| 3003311 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count | LOINC | TRUE | % | 0.864 | 16,986,780 |
-| 3006032 | Nucleated erythrocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.864 | 49,780 |
-| 3031586 | Platelets [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.863 | 9,187,420 |
-| 3053291 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid | LOINC | TRUE | % | 0.862 | 2,380,050 |
-| 645222 | Tacrolimus [Measurement] in Blood | LOINC | FALSE |  | 0.861 | 0 |
-| 3019273 | Chromium [Mass/volume] in Specimen | LOINC | TRUE | mg/L | 0.858 | 0 |
-| 1092445 | Erythrocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.857 | 0 |
-| 3037781 | Chromium [Mass/volume] in Water | LOINC | TRUE | /10*6 | 0.856 | 0 |
-| 40769422 | Nucleated erythrocytes/Leukocytes [Ratio] in Cord blood | LOINC | TRUE | % | 0.856 | 0 |
-| 3030814 | Protein [Interpretation] in Urine | LOINC | TRUE |  | 0.856 | 7,230 |
-| 43055505 | Everolimus [Mass/volume] in Plasma --trough | LOINC | TRUE | ug/L | 0.855 | 0 |
-| 37208678 | Sirolimus mass concentration in whole blood | SNOMED | TRUE |  | 0.852 | 0 |
-| 647761 | Protein [Measurement] in Urine | LOINC | FALSE |  | 0.851 | 0 |
-| 37172731 | Everolimus mass concentration in whole blood | SNOMED | TRUE |  | 0.849 | 0 |
-| 3014833 | Spermatozoa Motile/Spermatozoa in Semen --1 hour post ejaculation | LOINC | TRUE | % | 0.849 | 5,260 |
-| 3037945 | Nucleated erythrocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.849 | 2,100 |
-| 42868644 | Nucleated erythrocytes/cells in Pleural fluid | LOINC | TRUE | % | 0.848 | 0 |
-| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.847 | 3,715,660 |
-| 3040005 | Erythroid cells [#/volume] in Blood or Marrow | LOINC | TRUE | 10*9/L | 0.847 | 0 |
-| 3039094 | Chromium [Mass/volume] in Air | LOINC | TRUE | ng/L | 0.847 | 0 |
-| 43055510 | Sirolimus [Mass/volume] in Plasma --trough | LOINC | TRUE | mg/L | 0.847 | 0 |
-| 3044637 | Erythrocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.846 | 2,430 |
-| 3053315 | Nucleated erythrocytes/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.846 | 0 |
-| 3010739 | Spermatozoa Viable/Spermatozoa in Semen | LOINC | TRUE | % | 0.843 | 3,890 |
-| 40771454 | Erythrocytes [#/volume] by Light microscopy in Urine sediment collected for unspecified duration | LOINC | TRUE | 10*6/L | 0.842 | 0 |
-| 3028597 | Spermatozoa Immotile/Spermatozoa in Semen | LOINC | TRUE | % | 0.842 | 8,410 |
-| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.842 | 1,470 |
-| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.841 | 15,200 |
-| 3016682 | Platelets [#/volume] in Plasma by Automated count | LOINC | TRUE | 10*9/L | 0.840 | 368,958,620 |
-| 3027475 | Erythrocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.840 | 91,870 |
-| 1616298 | Platelets [#/volume] in Blood by Automated count.optical | LOINC | TRUE | 10*9/L | 0.840 | 0 |
-| 40765177 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Automated count | LOINC | TRUE | % | 0.840 | 0 |
-| 3006619 | Chromium [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | ug/L | 0.839 | 0 |
-| 40771130 | Nucleated erythrocytes/Leukocytes [Ratio] in Synovial fluid | LOINC | TRUE | % | 0.836 | 0 |
-| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.833 | 1,410 |
-| 21493246 | Sirolimus [Mass/volume] in DBS | LOINC | TRUE | ug/L | 0.833 | 0 |
-| 3018977 | Spermatozoa Progressive/Spermatozoa in Semen | LOINC | TRUE | % | 0.833 | 8,430 |
-| 3017756 | Protein [Units/volume] in Urine | LOINC | TRUE | 10*3.[arb'U]/L | 0.830 | 999,130 |
-| 646144 | Platelets [Measurement] in Blood | LOINC | FALSE |  | 0.826 | 0 |
-| 3039827 | Platelets [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.826 | 11,552,610 |
-| 3037121 | Protein [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.826 | 18,259,490 |
-| 3008826 | Spermatozoa Motile/Spermatozoa in Semen --2 hours post ejaculation | LOINC | TRUE | % | 0.826 | 0 |
-| 3051319 | Platelets [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.823 | 0 |
-| 3025060 | Spermatozoa Motile/Spermatozoa in Semen --24 hours post ejaculation | LOINC | TRUE | % | 0.823 | 0 |
-| 3007709 | Spermatozoa Motile/Spermatozoa in Semen --3 hours post ejaculation | LOINC | TRUE | % | 0.822 | 2,600 |
-| 3051433 | Spermatozoa Motile/Spermatozoa in Semen --pre washing | LOINC | TRUE | % | 0.821 | 6,670 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.816 | 1,355,120 |
-| 3051266 | Erythrocytes.non-dysmorphic [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.815 | 0 |
-| 3038906 | Protein [Presence] in Urine by SSA method | LOINC | TRUE |  | 0.815 | 899,490 |
-| 1092452 | Blood [Presence] in Urine | LOINC | TRUE |  | 0.812 | 0 |
-| 21493227 | Everolimus [Mass/volume] in DBS | LOINC | TRUE | ug/L | 0.810 | 0 |
-| 44812101 | Whole blood everolimus concentration measurement | SNOMED | TRUE |  | 0.764 | 0 |
+| 3036481 | Cortisol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 59,840 |
+| 3042973 | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3014133 | Dog dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 483,290 |
+| 3032700 | Glomerular basement membrane Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 12,880 |
+| 3034683 | White Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 33,280 |
+| 3041642 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.982 | 714,800 |
+| 3964787 | Human coronavirus HKU1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.979 | 0 |
+| 3966673 | Human coronavirus OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.977 | 0 |
+| 3965395 | Human coronavirus NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.977 | 0 |
+| 3965970 | Human coronavirus 229E RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.977 | 0 |
+| 36305676 | Human coronavirus HKU1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 308,090 |
+| 36304464 | Human coronavirus OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 343,340 |
+| 3040359 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.973 | 720,260 |
+| 36304548 | Human coronavirus NL63 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 316,240 |
+| 3016848 | Dog dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 0 |
+| 3038546 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 714,730 |
+| 36304601 | Human coronavirus 229E RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 21,030 |
+| 40765160 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 720,310 |
+| 40757342 | Cortisol [Moles/volume] in Serum or Plasma --24 hours post dose dexamethasone | LOINC | TRUE | nmol/L | 0.967 | 0 |
+| 3043338 | Cortisol [Moles/volume] in Serum or Plasma --pre dose dexamethasone | LOINC | TRUE | nmol/L | 0.967 | 0 |
+| 40758436 | Fungus [Presence] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.966 | 0 |
+| 40762485 | Glomerular basement membrane Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.965 | 7,280 |
+| 36305656 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
+| 36305349 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 2,720 |
+| 36304330 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 2,720 |
+| 1091709 | Human coronavirus NL63 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 0 |
+| 646724 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.961 | 0 |
+| 1617625 | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone PO overnight | LOINC | TRUE | nmol/L | 0.961 | 0 |
+| 3003455 | Glomerular basement membrane IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 11,560 |
+| 1092421 | Human coronavirus OC43 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
+| 36304961 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 2,720 |
+| 36660329 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.953 | 0 |
+| 36660491 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.953 | 0 |
+| 37020776 | Human coronavirus 229E+NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
+| 3049167 | Cortisol [Mass/volume] in Serum or Plasma --post dose dexamethasone | LOINC | TRUE | ug/L | 0.952 | 0 |
+| 36660364 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.950 | 3,100 |
+| 36659667 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.949 | 0 |
+| 40757343 | Cortisol [Moles/volume] in Serum or Plasma --3 days post dose dexamethasone | LOINC | TRUE | nmol/L | 0.949 | 0 |
+| 40757345 | Cortisol [Moles/volume] in Serum or Plasma --5 days post dose dexamethasone | LOINC | TRUE | nmol/L | 0.949 | 0 |
+| 645449 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.948 | 0 |
+| 40759832 | Dog dander+Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.948 | 0 |
+| 645895 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.947 | 0 |
+| 646769 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.947 | 0 |
+| 3040173 | Glomerular basement membrane Ab [Mass/volume] in Serum | LOINC | TRUE | ng/L | 0.946 | 1,260 |
+| 1091866 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
+| 1091342 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
+| 37019802 | Human coronavirus HKU1+OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 1091933 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 3048821 | Cortisol [Moles/volume] in Serum or Plasma --post 1 mg dexamethasone PO overnight | LOINC | TRUE | nmol/L | 0.937 | 0 |
+| 43055134 | VKORC1 gene c.1173C>T [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.936 | 0 |
+| 40765809 | Dog dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.932 | 0 |
+| 3047720 | Cortisol [Mass/volume] in Serum or Plasma --pre or post dose dexamethasone | LOINC | TRUE | ug/L | 0.929 | 0 |
+| 3027300 | Silver Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.929 | 214,120 |
+| 3008751 | Glomerular basement membrane IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.928 | 6,150 |
+| 3027865 | Cortisol [Moles/volume] in Serum or Plasma --24 hours post 1 mg dexamethasone PO overnight | LOINC | TRUE | nmol/L | 0.927 | 0 |
+| 37020262 | Human coronavirus 229E+HKU1+NL63+OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
+| 36303607 | Human coronavirus 229E RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
+| 36305615 | Human coronavirus NL63 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
+| 21493147 | Human coronavirus 229E RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.925 | 388,100 |
+| 36305386 | Human coronavirus HKU1 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
+| 1091840 | Human coronavirus NL63 RNA [Presence] in Bronchoalveolar lavage by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 40759369 | Dog dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.923 | 0 |
+| 3009682 | Cortisol [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.923 | 921,300 |
+| 647396 | Glomerular basement membrane Ab [Measurement] in Serum | LOINC | FALSE |  | 0.923 | 0 |
+| 21493148 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.921 | 110,260 |
+| 3016976 | Cortisol [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.920 | 3,360 |
+| 3964962 | Cortisol [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | nmol/L | 0.919 | 0 |
+| 3023430 | Cat dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.917 | 487,440 |
+| 21493330 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.916 | 110,260 |
+| 40764094 | Dog dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.915 | 0 |
+| 3007720 | Cortisol Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.915 | 0 |
+| 42529207 | Cortisol [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.914 | 0 |
+| 3003222 | Cortisone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.909 | 0 |
+| 40763988 | White Birch IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.908 | 0 |
+| 3018725 | Cortisol [Moles/volume] in Serum or Plasma --PM trough specimen | LOINC | TRUE | nmol/L | 0.898 | 0 |
+| 648276 | Silver Birch IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.893 | 0 |
+| 649579 | Glomerular basement membrane IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.893 | 0 |
+| 40761756 | Cortisol [Moles/volume] in Serum or Plasma --2 PM specimen | LOINC | TRUE | nmol/L | 0.887 | 0 |
+| 3018469 | Dog Fennel IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 38,270 |
+| 649237 | Dog IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.886 | 0 |
+| 3008136 | Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 97,180 |
+| 40758442 | Yeast [Presence] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.884 | 7,100 |
+| 40759543 | White Birch IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.883 | 0 |
+| 3048861 | Cortisol [Moles/volume] in Serum or Plasma --pre dose corticotropin | LOINC | TRUE | nmol/L | 0.879 | 0 |
+| 40765994 | Glomerular basement membrane Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.878 | 1,540 |
+| 40758434 | Fungus [Presence] in Specimen by KOH preparation | LOINC | TRUE |  | 0.877 | 48,660 |
+| 1616865 | White willow IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.873 | 0 |
+| 3027065 | Silver Birch IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.871 | 0 |
+| 3021865 | Basement membrane Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.869 | 6,220 |
+| 40770973 | Glomerular basement membrane Ab [Presence] in Serum | LOINC | TRUE |  | 0.868 | 2,950 |
+| 3011928 | Black Willow IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.866 | 24,180 |
+| 3035624 | Silver Birch IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.865 | 0 |
+| 3007757 | White Elm IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.861 | 393,780 |
+| 46235492 | CYP1A2 gene c.-163C>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.855 | 0 |
+| 40758441 | Yeast.pseudohyphae [Presence] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.854 | 0 |
+| 3964652 | VKORC1 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.853 | 0 |
+| 1091400 | Fungus [Presence] in Tissue by KOH preparation | LOINC | TRUE |  | 0.853 | 0 |
+| 3046299 | Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.848 | 952,780 |
+| 46235489 | CYP1A2 gene c.-3860G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.844 | 0 |
+| 40758432 | Fungus [Presence] in Skin by KOH preparation | LOINC | TRUE |  | 0.843 | 0 |
+| 43055139 | VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.841 | 0 |
+| 40758433 | Fungus [Presence] in Sputum by KOH preparation | LOINC | TRUE |  | 0.841 | 55,230 |
+| 40769400 | CYP2C19 gene c.636G>A(*3) [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.831 | 0 |
+| 46235540 | CYP1A2 gene c.2473G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.827 | 0 |
+| 21492308 | CES1 gene c.428G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.824 | 0 |
+| 46235538 | CYP1A2 gene c.125C>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.823 | 0 |
+| 40759046 | IgM [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.821 | 0 |
+| 1260120 | UGT1A9 gene.c.-275T>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.820 | 0 |
+| 3027391 | Platelet function (closure time) collagen+ADP induced [Time] in Blood | LOINC | TRUE | s | 0.820 | 34,980 |
+| 40758444 | Yeast [Presence] in Specimen by KOH preparation | LOINC | TRUE |  | 0.811 | 0 |
+| 3001496 | Yeast [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.809 | 15,520 |
+| 3029379 | Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.809 | 0 |
+| 40758435 | Fungus [Presence] in Nail by KOH preparation | LOINC | TRUE |  | 0.809 | 0 |
+| 3046625 | Platelet aggregation collagen induced lag [Time] in Platelet rich plasma --High dose | LOINC | TRUE | s | 0.804 | 0 |
+| 3045398 | Protein.monoclonal [Units/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.803 | 1,530 |
+| 3035797 | Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.799 | 98,300 |
+| 3005807 | Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood | LOINC | TRUE | s | 0.797 | 59,850 |
+| 3046290 | Platelet aggregation collagen induced lag [Time] in Control Platelet rich plasma --High dose | LOINC | TRUE | s | 0.796 | 0 |
+| 3029338 | Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.790 | 59,730 |
+| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.789 | 1,936,440 |
+| 40759043 | IgG [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.789 | 0 |
+| 3046859 | Protein.monoclonal/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.786 | 83,190 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.785 | 19,566,170 |
+| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.780 | 0 |
+| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.775 | 2,355,980 |
+| 3039818 | Protein.monoclonal [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.771 | 20,630 |
+| 1176181 | Protein electrophoresis and M protein isotype panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
+| 40759126 | Platelet aggregation ADP induced in Blood --5 umol/L | LOINC | TRUE |  | 0.768 | 0 |
+| 40759130 | Platelet aggregation collagen induced in Blood --5 ug/mL | LOINC | TRUE |  | 0.766 | 0 |
+| 40759127 | Platelet aggregation ADP induced in Blood --10 umol/L | LOINC | TRUE |  | 0.766 | 3,830 |
+| 3008896 | Cortisol [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.765 | 2,960 |
+| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.760 | 6,530 |
+| 40759129 | Platelet aggregation collagen induced in Blood --1 ug/mL | LOINC | TRUE |  | 0.760 | 0 |
+| 3030823 | Cortisol [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.756 | 0 |
+| 3029708 | Protein.monoclonal band 4/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.752 | 0 |
+| 3048482 | Cortisol [Moles/volume] in Serum or Plasma --pre 1 ug/kg CRH IV | LOINC | TRUE | nmol/L | 0.752 | 0 |
+| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.752 | 489,520 |
+| 3042629 | Cortisol [Moles/volume] in Serum or Plasma --pre dose triple bolus | LOINC | TRUE | nmol/L | 0.749 | 0 |
+| 40761764 | Cortisol [Moles/volume] in Serum or Plasma --30 minutes pre 1 ug/kg CRH IV | LOINC | TRUE | nmol/L | 0.747 | 0 |
+| 3049758 | Cortisol [Moles/volume] in Serum or Plasma --30 minutes post 1 ug/kg CRH IV | LOINC | TRUE | nmol/L | 0.746 | 0 |
+| 3039793 | Cortisol [Moles/volume] in Serum or Plasma --1 hour post dose triple bolus | LOINC | TRUE | nmol/L | 0.745 | 0 |
+| 1988175 | Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.745 | 0 |
+| 3012384 | IgM [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.745 | 0 |
+| 3029713 | Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.744 | 180,750 |
+| 40761759 | Cortisol [Moles/volume] in Serum or Plasma --2 hours post 1 ug/kg CRH IV | LOINC | TRUE | nmol/L | 0.737 | 0 |
+| 46235082 | Evoked potential study | LOINC | TRUE |  | 0.730 | 0 |
+| 3015588 | Electromyogram study | LOINC | TRUE |  | 0.720 | 0 |
+| 3009544 | EKG Study overall | LOINC | TRUE |  | 0.681 | 0 |
+| 4047616 | Electroencephalogram awake and asleep with stimulation | SNOMED | TRUE |  | 0.631 | 0 |
+| 3006054 | Nystagmogram study | LOINC | TRUE |  | 0.624 | 0 |
+| 4162669 | Electro-oculogram examination | SNOMED | TRUE |  | 0.623 | 0 |
+| 46235180 | Neurology study | LOINC | TRUE |  | 0.619 | 0 |
+| 4211253 | Portable electroencephalogram awake and asleep with stimulation | SNOMED | TRUE |  | 0.615 | 0 |
+| 4142216 | Electrocorticogram with photic stimulation | SNOMED | TRUE |  | 0.613 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1630 | -pr+np | % | % | 1415 | 1060 | 100% | name+unit+values | 0 | [21, 31, 39, 44, 50, 56, 61, 67, 74] | AM[40,] | N[520];A[191];L[239] |  |  |  |  |  | Spermatozoa.motile/100 spermatozoa in Semen |
-| 1631 | b-cr | ug/l | ug/l | 3879 | 1887 | 79% | name+unit+values | 0.03 | [0.7, 1, 1.2, 1.4, 1.7, 2.1, 2.8, 3.7, 5.6] | AF[,0.8] AM[,0.8] | N[274];A[1806];H[248] |  | B -Kromi |  | Blood |  | Chromium [Mass/volume] in Blood |
-| 1632 | b-cr |  |  | 1047 | 746 | 21% | name+values | 91.69 | [1, 1, 1, 1.1, 1.5, 2, 2.1, 2.9, 3.6] | AF[,3.7] AM[,3.7] | N[182];A[57];H[24] | BELOW 84% | B -Kromi |  | Blood |  | Chromium [Mass/volume] in Blood |
-| 1633 | b-erybla | e9/l | e9/l | 1256425 | 99802 | 99% | name+unit+values | 0.31 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[228338];A[31312];H[8345] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 1634 | b-erybla |  |  | 16161 | 9888 | 1% | name | 100 |  | AF[,0.02] AM[,0.02] MF[,0.02] | N[1220];A[21] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 1635 | b-erytbl | e9/l | e9/l | 1110 | 613 | 34% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] | N[1110] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 1636 | b-erytbl | u/100l | u/100l | 1457 | 563 | 45% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 2, 3, 6] | AF[,0] AM[,0] MF[,0] | A[1067] |  |  |  | Blood |  | Nucleated erythrocytes/100 leukocytes in Blood |
-| 1637 | b-erytbl |  |  | 619 | 275 | 19% | name+values | 56.06 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[87] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 1638 | b-erytp | e12/l | e12/l | 7635 | 4767 | 100% | name+unit+values | 0 | [4.07, 4.3, 4.4, 4.5, 4.67, 4.8, 4.9, 5, 5.29] | AF[3.85,5.2] AM[4.2,5.7] MF[3.85,5.2] MM[4.2,5.7] | N[1167];L[576];H[241] |  |  |  | Blood |  | Erythrocytes [#/volume] in Blood |
-| 1639 | b-everoms | ug/l | ug/l | 1357 | 87 | 86% | name+unit+values | 0 | [2.7, 3.2, 3.7, 4.1, 4.6, 5.2, 5.9, 6.9, 8.3] |  | N[384] |  |  |  | Blood |  | Everolimus [Mass/volume] in Blood by Tandem mass spectrometry |
-| 1640 | b-ntprobnp | ng/l | ng/l | 898 | 449 | 67% | name+unit+values | 0 | [116, 197, 288, 454, 651, 980, 1592, 2401, 4419] | AF[,125] AM[,125] | A[798] |  |  |  | Blood |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood |
-| 1641 | b-siroms | ug/l | ug/l | 1469 | 78 | 96% | name+unit+values | 0 | [3.4, 4.1, 5, 5.8, 6.6, 7.7, 8.8, 10.4, 12.6] |  | N[848] |  |  |  | Blood |  | Sirolimus [Mass/volume] in Blood by Tandem mass spectrometry |
-| 1642 | b-tacro | ug/l | ug/l | 50082 | 1385 | 98% | name+unit+values | 0.1 | [4.5, 5.3, 5.9, 6.5, 7.2, 7.9, 8.7, 9.9, 11.6] | AF[5,15] AM[5,15] MF[5,15] MM[5,15] | N[2504];A[3396];L[296];H[40] |  | B -Tacrolimus |  | Blood |  | Tacrolimus [Mass/volume] in Blood |
-| 1643 | b-tacro |  |  | 1167 | 454 | 2% | name | 100 |  | AF[5,15] AM[5,15] | N[15];A[282] | BELOW 42% | B -Tacrolimus |  | Blood |  | Tacrolimus [Mass/volume] in Blood |
-| 1644 | b-tacrolimus | ug/l | ug/l | 755 | 94 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.7, 6.1, 6.6, 7.1, 7.7, 8.5, 9.6] | AM[5,15] | N[50];L[18] |  |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood |
-| 1645 | b-tacroms | ug/l | ug/l | 54151 | 1760 | 98% | name+unit+values | 0 | [4.5, 5.4, 6.1, 6.8, 7.4, 8.2, 9, 10.2, 12] |  | N[27596] |  |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry |
-| 1646 | b-tacroms |  |  | 1085 | 558 | 2% | name | 87.65 |  |  | N[486] | BELOW 67% |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry |
-| 1647 | b-trom-s | e9/l | e9/l | 587 | 233 | 83% | name+unit+values | 0 | [23, 47, 63, 77, 96, 123, 153, 204, 256] |  | A[29] |  |  |  | Blood | Stimulation, stimulated | Platelets [#/volume] in Blood |
-| 1648 | b-tromb | e9/l | e9/l | 398588 | 41214 | 99% | name+unit+values | 0 | [164, 191, 210, 228, 245, 263, 285, 313, 360] | AF[150,360] AM[150,360] MF[150,360] MM[150,360] | N[12788];A[14047];L[17685];LL[1718];H[31398];HH[290] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
-| 1649 | b-tromb |  |  | 3206 | 2623 | 1% | name | 100 |  | AF[150,360] AM[150,360] | N[254];H[12] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
-| 1650 | b-trombos | e9/l | e9/l | 2826 | 641 | 100% | name+unit+values | 0 | [169, 192, 212, 230, 246, 262, 283, 305, 345] | AF[150,360] AM[150,360] | N[1387];A[153];L[82];H[129] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
-| 1651 | b-tromp | e9/l | e9/l | 1290 | 194 | 99% | name+unit+values | 0 | [173, 196, 218, 237, 250, 267, 284, 306, 341] | AF[150,360] AM[150,360] | N[1133];L[58];H[99] |  |  |  | Blood |  | Platelets [#/volume] in Blood |
-| 1652 | du-prot. | mg | mg/24h | 1702 | 1075 | 83% | name+unit+values | 0 | [130, 172, 216, 289, 419, 600, 954, 1630, 3350] | AF[0,150] AM[0,150] | N[199];A[111];H[1366] |  |  |  | 24-hour urine |  | Protein [Mass/time] in 24 hour Urine |
-| 1653 | e-erytbla | e9/l | e9/l | 20587 | 2926 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0.01] | AF[,0.02] AM[,0.02] | A[397] |  |  |  | Erythrocyte |  | Nucleated erythrocytes [#/volume] in Blood |
-| 1654 | e-erytbla |  |  | 730 | 492 | 3% | name | 100 |  | AF[,0.02] AM[,0.02] |  |  |  |  | Erythrocyte |  | Nucleated erythrocytes [#/volume] in Blood |
-| 1655 | l-prom | % | % | 11801 | 3690 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] MF[,0] | N[118];A[1147];H[150] |  |  |  | Leukocyte |  | Promyelocytes/100 leukocytes in Blood |
-| 1656 | l-prom-m | % | % | 1463 | 538 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 1] |  | N[20];A[196] |  |  |  | Leukocyte | Supine (lying down) | Promyelocytes/100 leukocytes in Blood by Manual count |
-| 1657 | l-prom-m |  |  | 700 | 320 | 32% | name+values | 49.29 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[73];A[15] |  |  |  | Leukocyte | Supine (lying down) | Promyelocytes/100 leukocytes in Blood by Manual count |
-| 1658 | l-promyel | % | % | 23969 | 6547 | 14% | name+unit+values | 1.25 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[348];A[2876];H[602] |  |  |  | Leukocyte |  | Promyelocytes/100 leukocytes in Blood |
-| 1659 | l-promyel |  |  | 149440 | 33897 | 86% | name+values | 99.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2935];A[23];H[24] |  |  |  | Leukocyte |  | Promyelocytes/100 leukocytes in Blood |
-| 1660 | p-ntprobnp | ng/l | ng/l | 1429 | 409 | 88% | name+unit+values | 0 | [162, 293, 451, 669, 946, 1310, 1878, 2747, 5293] | AF[0,300] AM[0,300] | N[295];A[1134] |  |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 1661 | p-pro-bnp | ng/l | ng/l | 715 | 262 | 96% | name+unit+values | 0 | [75, 158, 322, 557, 868, 1328, 1866, 2519, 4730] | AF[0,738] AM[0,486] | N[283];A[432] |  |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 1662 | prom | % | % | 5960 | 2101 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[51];A[293] |  |  |  |  |  | Promyelocytes/100 leukocytes in Blood |
-| 1663 | u-ery |  |  | 3782 | 2080 | 100% | name+values | 97.65 | [1, 2, 2, 2, 2, 3, 3, 3, 3] |  |  | POS 41%, NEG 31% |  |  | Urine |  | Erythrocytes [Presence] in Urine |
-| 1664 | u-eryt-0 |  |  | 1007 | 437 | 100% | name | 98.71 |  |  | A[140] | POS 14%, NEG 85% |  |  | Urine |  | Erythrocytes [Presence] in Urine |
-| 1665 | u-eryt-hy |  |  | 2694 | 1408 | 100% | name | 100 |  |  | A[1349] | POS 50%, NEG 48% |  |  | Urine |  | Erythrocytes [Presence] in Urine |
-| 1666 | u-eryt-ov |  |  | 813 | 548 | 100% | name | 97.54 |  |  |  | POS 43%, NEG 41% |  |  | Urine |  | Erythrocytes [Presence] in Urine |
-| 1667 | u-erytla | e6/l | e6/l | 2595 | 1462 | 97% | name+unit+values | 0.04 | [5, 6, 8, 9, 12, 15, 20, 31, 73] | AF[,20] AM[,20] | A[841] |  |  |  | Urine |  | Erythrocytes [#/volume] in Urine |
-| 1668 | u-prot-hy |  |  | 2720 | 1412 | 100% | name | 100 |  |  | A[945] | POS 35%, NEG 65% |  |  | Urine |  | Protein [Presence] in Urine |
-| 1669 | u-prot-o. |  |  | 25728 | 11456 | 100% | name | 99.96 |  |  | N[6955] | POS 22%, NEG 77% |  |  | Urine |  | Protein [Presence] in Urine |
-| 1670 | u-prot-ou |  |  | 1081 | 562 | 100% | name | 100 |  |  | A[179] | NEG 83% |  |  | Urine |  | Protein [Presence] in Urine |
-| 1671 | u-prot-ov |  |  | 799 | 546 | 100% | name | 98 |  |  |  | POS 32%, NEG 60% |  |  | Urine |  | Protein [Presence] in Urine |
+| 1647 | -kiire |  |  | 731 | 555 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |  |
+| 1648 | -kiiretutk |  |  | 148 | 142 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1649 | -kor229e |  |  | 2946 | 2008 | 100% | name | 100 |  |  | N[11];A[8] | POS <1%, NEG 99% |  |  |  |  | Human coronavirus 229E RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 1650 | -korhku1 |  |  | 790 | 586 | 100% | name | 100 |  |  | N[10] | NEG 99% |  |  |  |  | Human coronavirus HKU1 RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 1651 | -kornl63 |  |  | 2910 | 1981 | 100% | name | 100 |  |  | N[13];A[12] | POS <1%, NEG 99% |  |  |  |  | Human coronavirus NL63 RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 1652 | -koroc43 |  |  | 2944 | 2006 | 100% | name | 100 |  |  | N[11];A[13] | POS <1%, NEG 99% |  |  |  |  | Human coronavirus OC43 RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 1653 | -kvhku1 |  |  | 437 | 372 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human coronavirus HKU1 RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 1654 | -vkorc1 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | VKORC1 gene c.-1639G>A [Presence] in Blood or Tissue by Molecular genetics method |
+| 1655 | -xkoenäy |  |  | 852 | 540 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1656 | b-ko/adp1 | s | s | 602 | 458 | 88% | name+unit+values | 0 | [73, 80, 87, 93, 100, 107, 116, 130, 151] | AF[62,100] | N[132];A[183];H[114] |  |  |  | Blood |  | Platelet aggregation.collagen+ADP induced [Time] in Blood |
+| 1657 | b-ko/adp2 | s | s | 598 | 461 | 88% | name+unit+values | 0 | [75, 82, 88, 92, 100, 108, 118, 133, 154] | AF[62,100] | N[133];A[190];H[107] |  |  |  | Blood |  | Platelet aggregation.collagen+ADP induced [Time] in Blood |
+| 1658 | b-xkoespr |  |  | 121 | 51 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 1659 | b-xkoever |  |  | 339 | 266 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 1660 | fl-koh |  |  | 285 | 229 | 100% | name | 100 |  |  | A[10] | POS 13%, NEG 53% |  |  | Vaginal discharge |  | Fungi [Presence] in Vaginal fluid by KOH preparation |
+| 1661 | kiire |  |  | 507 | 445 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |  |
+| 1662 | kiirelisä |  |  | 3981 | 3370 | 100% | name | 100 |  |  | N[28] |  |  |  |  |  |  |
+| 1663 | kiirgenlab |  |  | 447 | 446 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1664 | koirae | u/ml | u/ml | 219 | 197 | 70% | name+unit+values | 0 | [0, 0.03, 0.06, 0.14, 0.27, 0.61, 1.26, 3.4, 13] | AF[,0.35] | A[100] |  |  |  |  |  | Dog dander IgE Ab [Units/volume] in Serum |
+| 1665 | koivu | u/ml | u/ml | 204 | 197 | 23% | name+unit+values | 0 | [0.44, 0.8, 1.3, 2.4, 3.65, 6.5, 11, 18, 29] |  | A[196] |  |  |  |  |  | White birch IgE Ab [Units/volume] in Serum |
+| 1666 | koivu |  |  | 647 | 619 | 73% | name+values | 67.7 | [0.4, 0.76, 1.4, 2.6, 3.9, 6, 9.4, 20, 37] | AF[,0.35] AM[,0.35] MF[,0.35] | N[12];A[216] | ABOVE 4%, BELOW 64% |  |  |  |  | White birch IgE Ab [Units/volume] in Serum |
+| 1667 | kortisoli | nmol/l | nmol/l | 644 | 409 | 97% | name+unit+values | 0 | [63, 199, 278, 320, 370, 417, 455, 506, 589] | AF[133,537] | N[34];A[142] |  |  |  |  |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1668 | m-komp-1 | g/l | g/l | 1119 | 135 | 72% | name+unit+values | 0 | [2.1, 2.9, 4.2, 6.2, 8.1, 10.4, 12.7, 17.3, 26.3] |  |  |  |  |  | Muscle |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1669 | m-komp-1 | mg/l | mg/l | 200 | 53 | 13% | name+unit | 0 |  |  |  |  |  |  | Muscle |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1670 | m-komp-1 |  |  | 236 | 61 | 15% | name | 100 |  |  | A[221] |  |  |  | Muscle |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1671 | m-komp1 | g/l | g/l | 182 | 20 | 100% | name+unit | 0 |  |  | A[182] |  |  |  | Muscle |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1672 | mkomp-1 | g/l | g/l | 785 | 196 | 35% | name+unit+values | 0 | [1.8, 2.4, 3.5, 4.9, 6.7, 8.8, 12.2, 16.8, 23.2] |  |  |  |  |  |  |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1673 | mkomp-1 |  |  | 1475 | 981 | 65% | name | 100 |  |  | N[8] |  |  |  |  |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1674 | mkomp-2 |  |  | 2222 | 1131 | 99% | name | 100 |  |  | N[10] |  |  |  |  |  | M-protein 2 [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1675 | mkomp-3 |  |  | 2244 | 1137 | 100% | name | 100 |  |  | N[10] |  |  |  |  |  | M-protein 3 [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1676 | p-akorsol | nmol/l | nmol/l | 124 | 114 | 100% | name+unit+values | 0 | [472, 575, 633, 674, 724, 774, 837, 906, 1035] |  |  |  |  |  | Plasma |  | Cortisol [Moles/volume] in Inferior vena cava |
+| 1677 | p-kor/dxm | nmol/l | nmol/l | 120 | 113 | 100% | name+unit+values | 0 | [22, 28, 31, 35, 40, 48, 59, 83, 160] |  | N[9] |  |  |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone |
+| 1678 | p-kors-9h | nmol/l | nmol/l | 210 | 185 | 95% | name+unit+values | 0 | [19, 24, 27, 33, 38, 50, 62, 76, 115] |  | N[31] |  |  |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone |
+| 1679 | p-korsol | nmol/l | nmol/l | 58830 | 25648 | 98% | name+unit+values | 0.07 | [86, 206, 268, 313, 353, 393, 436, 488, 570] | AF[133,537] AM[133,537] MF[172,497] MM[172,497] | N[4889];A[4101];L[987];H[1037] |  | P -Kortisoli |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1680 | p-korsol |  |  | 934 | 686 | 2% | name | 100 |  | AF[140,420] AM[140,420] | N[11];A[187];L[22] | BELOW 38% | P -Kortisoli |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1681 | p-korsol. | nmol/l | nmol/l | 102 | 94 | 100% | name+unit+values | 0 | [17, 20, 22, 27, 32, 41, 53, 70, 129] |  |  |  |  |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1682 | p-kortisoli | nmol/l | nmol/l | 518 | 426 | 100% | name+unit+values | 0 | [209, 266, 305, 337, 369, 409, 446, 490, 554] | AF[133,537] AM[133,537] | N[250];A[16] |  |  |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1683 | p-okorsol | nmol/l | nmol/l | 206 | 113 | 100% | name+unit+values | 0 | [681, 1070, 4046, 12480, 15880, 20070, 23280, 27350, 33440] |  |  |  |  |  | Plasma |  | Cortisol [Moles/volume] in Right adrenal vein |
+| 1684 | p-vkorsol | nmol/l | nmol/l | 161 | 114 | 100% | name+unit+values | 0.62 | [2880, 6704, 9957, 12320, 14040, 17650, 20330, 24870, 30600] |  |  |  |  |  | Plasma |  | Cortisol [Moles/volume] in Left adrenal vein |
+| 1685 | pt-kiire |  |  | 11794 | 8497 | 100% | name | 100 |  |  | N[300] |  |  |  | Patient |  |  |
+| 1686 | pt-kons-1 |  |  | 243 | 236 | 100% | name | 100 |  |  | N[23];A[25];AA[49] |  |  |  | Patient |  |  |
+| 1687 | pt-konsul |  |  | 578 | 547 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 1688 | pt-koveeg1 |  |  | 297 | 193 | 100% | name | 100 |  |  | N[15] |  |  |  | Patient |  | EEG study |
+| 1689 | pt-koveegj |  |  | 175 | 135 | 100% | name | 100 |  |  | N[15] |  |  |  | Patient |  | EEG study |
+| 1690 | pt-skoorah |  |  | 463 | 451 | 100% | name | 100 |  |  | N[14] |  |  |  | Patient |  |  |
+| 1691 | s-goodpk | u/ml | u/ml | 175 | 28 | 23% | name+unit | 0 |  |  | A[118] |  |  |  | Serum |  | Glomerular basement membrane Ab [Units/volume] in Serum |
+| 1692 | s-goodpk |  |  | 570 | 493 | 77% | name | 94.91 |  | AF[,7] | N[114] | BELOW 92% |  |  | Serum |  | Glomerular basement membrane Ab [Units/volume] in Serum |
+| 1693 | s-koirae | u/ml | u/ml | 2296 | 2167 | 62% | name+unit+values | 0 | [0.01, 0.03, 0.06, 0.12, 0.25, 0.53, 1.14, 2.7, 8.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[224];A[692];H[353] |  |  |  | Serum |  | Dog dander IgE Ab [Units/volume] in Serum |
+| 1694 | s-koirae |  |  | 1426 | 1324 | 38% | name+values | 80.22 | [0.02, 0.04, 0.12, 0.25, 0.46, 0.89, 2, 5.86, 11.7] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[219];A[79];H[106] | ABOVE 2%, BELOW 44% |  |  | Serum |  | Dog dander IgE Ab [Units/volume] in Serum |
+| 1695 | s-koivspe | u/ml | u/ml | 788 | 744 | 75% | name+unit+values | 8.12 | [0.01, 0.1, 0.31, 0.87, 2.15, 4.85, 9.9, 17, 40.9] |  | N[6];A[377] |  |  |  | Serum |  | White birch IgE Ab [Units/volume] in Serum |
+| 1696 | s-koivspe |  |  | 265 | 255 | 25% | name+values | 74.72 | [0.15, 0.38, 0.88, 1.35, 3.25, 6.17, 9.23, 12.8, 44.4] |  | A[24] | ABOVE 5%, BELOW 62% |  |  | Serum |  | White birch IgE Ab [Units/volume] in Serum |
+| 1697 | s-kors/r | nmol/l | nmol/l | 1204 | 1030 | 81% | name+unit+values | 0 | [25, 31, 36, 42, 49, 60, 76, 106, 208] |  | N[7] |  |  |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone |
+| 1698 | s-kors/r |  |  | 280 | 271 | 19% | name | 100 |  |  |  | BELOW 42% |  |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone |
+| 1699 | s-korsol | nmol/l | nmol/l | 49018 | 22429 | 95% | name+unit+values | 0 | [139, 245, 308, 359, 408, 457, 513, 583, 693] | AF[150,650] AM[150,650] MF[150,650] MM[150,650] | N[14500];A[5044];L[832];LL[727];H[3751] |  | S -Kortisoli |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1700 | s-korsol |  |  | 2353 | 1697 | 5% | name | 100 |  | AF[150,650] AM[150,650] MF[150,650] | N[38];A[789];L[129];LL[229];H[17] | ABOVE <1%, BELOW 53% | S -Kortisoli |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1701 | s-kortisoli | nmol/l | nmol/l | 821 | 367 | 98% | name+unit+values | 0 | [189, 331, 396, 440, 487, 531, 590, 654, 778] | AF[150,650] | N[17];A[239] |  |  |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma |
+| 1702 | s-m-komp1 | g/l | g/l | 250 | 17 | 98% | name+unit | 0 |  |  | A[250] |  |  |  | Serum |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1703 | s-mkomp-1 | g/l | g/l | 38717 | 15913 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.7, 2.5, 5.9, 12.3] | AF[0,0] AM[0,0] MF[0,0] | N[11199];A[6302];H[7285] |  |  |  | Serum |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1704 | s-mkomp-1 |  |  | 565 | 431 | 1% | name | 100 |  |  | N[19] |  |  |  | Serum |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1705 | s-mkomp-2 | g/l | g/l | 31414 | 13265 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[14617];A[666];H[1077] |  |  |  | Serum |  | M-protein 2 [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1706 | s-mkomp-2 |  |  | 761 | 521 | 2% | name | 100 |  |  | N[19] |  |  |  | Serum |  | M-protein 2 [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1707 | s-mkomp-3 | g/l | g/l | 29807 | 12419 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15358];A[122];H[205] |  |  |  | Serum |  | M-protein 3 [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1708 | s-mkomp-3 |  |  | 1545 | 921 | 5% | name | 100 |  |  | N[19] |  |  |  | Serum |  | M-protein 3 [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1709 | s-mkomp-4 | g/l | g/l | 29682 | 12317 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15512] |  |  |  | Serum |  | M-protein 4 [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 1710 | ts-kiire |  |  | 720 | 556 | 100% | name | 100 |  |  | A[243] |  |  |  | Tissue |  |  |
 

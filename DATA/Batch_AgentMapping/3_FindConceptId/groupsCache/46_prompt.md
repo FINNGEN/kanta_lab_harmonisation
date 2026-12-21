@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,322 +142,272 @@ Here is group 46.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3004789 | Transferrin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 7,008,090 |
-| 3031478 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 170,410 |
-| 42870529 | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay | LOINC | TRUE | mmol/L | 1.000 | 316,650 |
-| 3046312 | Clarity of Specimen | LOINC | TRUE |  | 1.000 | 4,140,490 |
-| 3042194 | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 330,480 |
-| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 21,580 |
-| 3013727 | Leukocytes other/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 75,710 |
-| 3002482 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 170,740 |
-| 3026782 | Osmolality of Urine | LOINC | TRUE | mmol/kg | 1.000 | 1,849,520 |
-| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 1.000 | 52,179,580 |
-| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 1.000 | 3,100,570 |
-| 3013603 | Prostate specific Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 64,853,740 |
-| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 1.000 | 0 |
-| 40770421 | Human metapneumovirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.988 | 0 |
-| 3039355 | Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture | LOINC | TRUE |  | 0.980 | 44,330 |
-| 647029 | Human metapneumovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.974 | 0 |
-| 646649 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.973 | 0 |
-| 40770422 | Human metapneumovirus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 647393 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.972 | 0 |
-| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.970 | 2,174,130 |
-| 1469765 | Mycoplasma pneumoniae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.967 | 0 |
-| 3019902 | Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.965 | 5,977,360 |
-| 37020392 | Chlamydophila pneumoniae DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 16,990 |
-| 37019690 | Mycoplasma pneumoniae DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 16,980 |
-| 36304237 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 37020808 | Human metapneumovirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 37020101 | Chlamydophila pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 37019853 | Mycoplasma pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 89,710 |
-| 36306047 | Chlamydophila pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 1091752 | Human metapneumovirus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 37020057 | Human metapneumovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 19,790 |
-| 648992 | SAE-1 Ab [Presence] in Serum or Plasma | LOINC | FALSE |  | 0.953 | 0 |
-| 3027467 | Mycoplasma sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 43,790 |
-| 1091652 | Human metapneumovirus RNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
-| 37019511 | Chlamydophila pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.943 | 180,020 |
-| 1176113 | Human metapneumovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 37020896 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.942 | 180,010 |
-| 36304484 | Chlamydophila pneumoniae DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.942 | 0 |
-| 36303621 | Chlamydophila pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.939 | 314,180 |
-| 46236734 | Human metapneumovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.938 | 44,490 |
-| 36305584 | Mycoplasma pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.937 | 314,170 |
-| 3009966 | Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay | LOINC | TRUE | mg/L | 0.937 | 28,910,310 |
-| 46235760 | Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture | LOINC | TRUE |  | 0.935 | 0 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.935 | 3,119,440 |
-| 42529229 | Prostate specific Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.934 | 470,000 |
-| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.933 | 73,930 |
-| 3042177 | Leukocytes other/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.927 | 3,010 |
-| 3037249 | Prostate specific Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.925 | 0 |
-| 3030232 | Leukocytes other [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.924 | 0 |
-| 3002903 | Transferrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.924 | 35,660 |
-| 3004649 | Leukocytes other/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.923 | 236,770 |
-| 1469597 | Chlamydophila pneumoniae DNA [Presence] in Sputum by NAA with non-probe detection | LOINC | TRUE |  | 0.921 | 0 |
-| 3039348 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 1,380 |
-| 3023547 | Leukocytes other/Leukocytes in Body fluid | LOINC | TRUE | % | 0.919 | 56,710 |
-| 645620 | Chlamydophila pneumoniae DNA [Presence] in Bronchoalveolar aspirate by NAA with non-probe detection | LOINC | FALSE |  | 0.918 | 0 |
-| 3036354 | Leukocytes other [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.913 | 1,720 |
-| 3003245 | Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.912 | 28,390 |
-| 3033169 | Leukocytes other [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.911 | 121,490 |
-| 3001308 | Cholesterol in LDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.909 | 3,110,520 |
-| 40762499 | Oxygen saturation in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.907 | 430,503,000 |
-| 3041067 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.907 | 24,930 |
-| 42529012 | Complement C1 esterase inhibitor [Units/volume] in Serum or Plasma by Chromogenic method | LOINC | TRUE | 10*3.[iU]/L | 0.906 | 0 |
-| 3041423 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.906 | 20,970 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 375,926,800 |
-| 1091134 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.904 | 0 |
-| 3042793 | Prostate specific Ag.protein bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.903 | 35,240 |
-| 648872 | Transferrin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.903 | 0 |
-| 3039443 | Prostate specific Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.898 | 219,780 |
-| 1761890 | Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.898 | 0 |
-| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
-| 3025059 | Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.896 | 39,050 |
-| 3040499 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.896 | 9,190 |
-| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.894 | 0 |
-| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.894 | 1,397,470 |
-| 1091581 | Methicillin resistant Staphylococcus aureus [Presence] in Skin by Organism specific culture | LOINC | TRUE |  | 0.892 | 0 |
-| 3032915 | Prostate specific Ag [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.892 | 0 |
-| 21492140 | 9q34 chromosome region deletion [Presence] in Blood or Tissue by FISH | LOINC | TRUE |  | 0.889 | 0 |
-| 3038011 | Prostate specific Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.884 | 0 |
-| 3052038 | Prostate specific Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.884 | 385,950 |
-| 40766175 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.884 | 0 |
-| 1988962 | Transferrin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.881 | 0 |
-| 3050898 | Methicillin resistant Staphylococcus aureus [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.880 | 0 |
-| 40766074 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.880 | 0 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.878 | 225,450 |
-| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.878 | 1,080,290 |
-| 3049801 | Complement C1 esterase inhibitor actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.877 | 6,300 |
-| 3021871 | Sjogrens syndrome-A extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.876 | 20,970 |
-| 42529064 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.875 | 0 |
-| 3033195 | Leukocytes other [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.874 | 0 |
-| 3023017 | Iron/Transferrin [Mass Ratio] in Serum or Plasma | LOINC | TRUE | /10*6 | 0.874 | 166,840 |
-| 1469883 | Sjogrens syndrome-A extractable nuclear 60kD IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.873 | 0 |
-| 40759669 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.873 | 9,460 |
-| 40766269 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.872 | 0 |
-| 37208861 | Transferrin mass concentration in serum | SNOMED | TRUE |  | 0.871 | 0 |
-| 42868729 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.870 | 11,370 |
-| 3022690 | Leukocytes other/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.870 | 9,330 |
-| 37208860 | Transferrin mass concentration in plasma | SNOMED | TRUE |  | 0.870 | 0 |
-| 3015399 | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.870 | 26,540 |
-| 3033183 | Leukocytes other [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.869 | 0 |
-| 3011710 | Leukocytes other [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.867 | 0 |
-| 3005268 | Transferrin.carbohydrate deficient [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.866 | 17,440 |
-| 3007886 | Transferrin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.865 | 0 |
-| 3004339 | Complement C1 esterase inhibitor.functional [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.865 | 13,380 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.865 | 2,069,150 |
-| 3015154 | Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.863 | 166,710 |
-| 1988945 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | 10*3.[arb'U]/L | 0.862 | 1,400 |
-| 40762107 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.862 | 0 |
-| 1175889 | Cholesterol in LDL 1 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.861 | 0 |
-| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.861 | 3,770 |
-| 3013794 | Leukocytes other/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.861 | 11,570 |
-| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.860 | 17,170,840 |
-| 3006147 | Osmolality of 24 hour Urine | LOINC | TRUE | mmol/kg | 0.859 | 10,800 |
-| 40766142 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.859 | 9,600 |
-| 40768828 | Leukocytes other [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.858 | 0 |
-| 3038988 | Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.858 | 298,720 |
-| 3043998 | Sjogrens syndrome-A extractable nuclear IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.857 | 83,370 |
-| 3028437 | Cholesterol in LDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.856 | 124,476,490 |
-| 1175998 | Cholesterol in LDL 2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.856 | 0 |
-| 3039655 | Complement C1 esterase inhibitor bound Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.856 | 0 |
-| 3015094 | Leukocytes other/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.856 | 44,820 |
-| 40758490 | Osmolality of Urine--baseline | LOINC | TRUE | mmol/kg | 0.855 | 0 |
-| 4004235 | Carbohydrate deficient transferrin measurement | SNOMED | TRUE |  | 0.855 | 16,300 |
-| 1175617 | Cholesterol in LDL 5 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.853 | 0 |
-| 1175571 | Cholesterol in LDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.853 | 0 |
-| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.852 | 0 |
-| 37398646 | Urine osmolality | SNOMED | TRUE |  | 0.851 | 0 |
-| 1175794 | Cholesterol in LDL 7 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3036758 | Complement C1 esterase inhibitor [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.848 | 0 |
-| 648758 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.847 | 0 |
-| 1616373 | Oxygen saturation in Central venous blood | LOINC | TRUE | % | 0.847 | 0 |
-| 3030941 | Leukocytes other/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.846 | 9,610 |
-| 21493504 | Chromosome region 22q11.2 deletion and duplication mutation analysis in Blood or Tissue by FISH | LOINC | TRUE |  | 0.846 | 0 |
-| 37170975 | Carbohydrate deficient transferrin arbitrary concentration in plasma | SNOMED | TRUE |  | 0.845 | 0 |
-| 3051698 | Osmolality of Urine by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.845 | 18,180 |
-| 647135 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Measurement] in Serum | LOINC | FALSE |  | 0.844 | 0 |
-| 3023939 | Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.843 | 622,390 |
-| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.842 | 109,040 |
-| 1091253 | Methicillin resistant Staphylococcus aureus [Presence] in Axilla by Organism specific culture | LOINC | TRUE |  | 0.841 | 0 |
-| 4018600 | Complement C1 esterase inhibitor, total measurement | SNOMED | TRUE |  | 0.841 | 0 |
-| 3014204 | Oxygen saturation in Venous cord blood | LOINC | TRUE | % | 0.839 | 104,540 |
-| 37174072 | Complement C1 esterase inhibitor mass concentration in plasma | SNOMED | TRUE |  | 0.839 | 0 |
-| 3018465 | Oxygen saturation in Mixed venous blood | LOINC | TRUE |  | 0.839 | 2,218,670 |
-| 36031732 | 4p16.3 chromosome deletion in Blood or Tissue by FISH | LOINC | TRUE |  | 0.837 | 0 |
-| 3013502 | Oxygen saturation in Blood | LOINC | TRUE |  | 0.836 | 2,836,020,740 |
-| 40483108 | Venous oxygen saturation | SNOMED | TRUE |  | 0.836 | 0 |
-| 40483579 | Arterial oxygen saturation | SNOMED | TRUE |  | 0.835 | 140,470 |
-| 3000020 | Complement C1r2+C1s2 [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.835 | 0 |
-| 40762328 | Prostate Specific Ag Free/Prostate specific Ag.total in Pleural fluid | LOINC | TRUE | % | 0.834 | 0 |
-| 4193226 | Osmolality measurement, urine | SNOMED | TRUE |  | 0.834 | 5,086,180 |
-| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.833 | 3,361,380 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 0.833 | 282,360 |
-| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.833 | 32,190 |
-| 3025552 | Complement C1 esterase inhibitor free IgG Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.831 | 0 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.829 | 1,136,100 |
-| 3003351 | S Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.829 | 2,280 |
-| 21493497 | Chromosome region 16p13.3 deletion in Blood or Tissue by FISH | LOINC | TRUE |  | 0.826 | 0 |
-| 36032135 | Chromosome region 17p11.2 deletion in Blood or Tissue by FISH | LOINC | TRUE |  | 0.826 | 0 |
-| 645112 | Stenotrophomonas maltophilia.multidrug resistant [Presence] in Specimen by Organism specific culture | LOINC | FALSE |  | 0.825 | 0 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.824 | 267,200 |
-| 3034238 | Transferrin.carbohydrate deficient.disialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.822 | 5,460 |
-| 3036349 | Prostate Specific Ag Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.821 | 7,430 |
-| 3052708 | Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.821 | 5,860 |
-| 36305005 | Neisseria meningitidis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.820 | 0 |
-| 3046258 | 19q chromosome deletion [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.819 | 0 |
-| 40768031 | Sc1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
-| 3016598 | A1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.818 | 0 |
-| 3040026 | Transferrin.carbohydrate deficient panel - Serum or Plasma | LOINC | TRUE |  | 0.818 | 0 |
-| 21494128 | Chromosome region 17p13.1 deletion in Blood or Tissue by FISH | LOINC | TRUE |  | 0.817 | 0 |
-| 1175635 | Transferrin.carbohydrate deficient.trisialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.817 | 0 |
-| 21493502 | Chromosome region 1p36 deletion in Blood or Tissue by FISH | LOINC | TRUE |  | 0.817 | 0 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.815 | 3,880,820 |
-| 21493501 | Chromosome region 17p13.3 deletion in Blood or Tissue by FISH | LOINC | TRUE |  | 0.815 | 0 |
-| 43534061 | Staphylococcus aureus methicillin resistance SCCmec [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.814 | 51,210 |
-| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.813 | 417,580 |
-| 40759265 | CHIC2 gene 4q12 deletion in Blood or Tissue by FISH | LOINC | TRUE |  | 0.811 | 0 |
-| 3036413 | Transferrin.carbohydrate deficient.asialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.809 | 1,040 |
-| 3024263 | Appearance of Synovial fluid | LOINC | TRUE |  | 0.809 | 114,780 |
-| 3014295 | Oxygen saturation in Arterial cord blood | LOINC | TRUE | % | 0.807 | 248,660 |
-| 3043266 | Transferrin.carbohydrate deficient.asialo/Transferrin.carbohydrate deficient.disialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.807 | 0 |
-| 3050937 | sp100 Ab [Presence] in Serum | LOINC | TRUE |  | 0.807 | 0 |
-| 40760486 | Osmolality of 12 hour Urine | LOINC | TRUE | mmol/kg | 0.806 | 0 |
-| 3005256 | PM-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 1,610 |
-| 3029287 | Urinalysis microscopic panel [#/volume] - Urine by Automated count | LOINC | TRUE |  | 0.803 | 131,020 |
-| 3041668 | Urinalysis microscopic panel [#/area] - Urine sediment by Automated count | LOINC | TRUE |  | 0.802 | 69,690 |
-| 3036007 | Streptococcus agalactiae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.802 | 41,320 |
-| 3028160 | Osmolality of Specimen | LOINC | TRUE | mmol/kg | 0.800 | 30,430 |
-| 1175793 | Methicillin resistant Staphylococcus aureus (MRSA) DNA [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.799 | 28,090 |
-| 40758467 | Sd sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.798 | 0 |
-| 3029810 | Clarity of Cerebral spinal fluid | LOINC | TRUE |  | 0.795 | 84,710 |
-| 36659836 | Osmolality of Urine from Fetus | LOINC | TRUE | mmol/kg | 0.795 | 0 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.794 | 989,750 |
-| 40766210 | Pseudomonas aeruginosa.multidrug resistant isolate [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.794 | 0 |
-| 3023601 | Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.793 | 68,020 |
-| 4237146 | Osmolality | SNOMED | TRUE |  | 0.792 | 0 |
-| 3966040 | Es^a Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
-| 3013055 | A Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.790 | 0 |
-| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.788 | 55,160 |
-| 1001880 | Clarity of Body fluid | LOINC | TRUE |  | 0.787 | 0 |
-| 3017800 | H Ab [Presence] in Serum | LOINC | TRUE |  | 0.786 | 0 |
-| 46236372 | Staphylococcus aureus methicillin resistance SCCmec+orfX junction [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.785 | 1,750 |
-| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.784 | 0 |
-| 3019230 | Fractional oxyhemoglobin in Venous blood | LOINC | TRUE | % | 0.783 | 855,820 |
-| 40761535 | Cells panel - Urine sediment | LOINC | TRUE |  | 0.777 | 0 |
-| 4056982 | Synovial fluid appearance | SNOMED | TRUE |  | 0.776 | 0 |
-| 42529562 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.775 | 33,990 |
-| 40762508 | Oxygen saturation in Arterial blood by Pulse oximetry --resting | LOINC | TRUE |  | 0.774 | 0 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.773 | 30,240,600 |
-| 40762501 | Oxygen saturation in Arterial blood by Pulse oximetry --on room air | LOINC | TRUE |  | 0.769 | 0 |
-| 21493451 | Spirometry panel | LOINC | TRUE |  | 0.768 | 0 |
-| 3026433 | Viscosity of Synovial fluid Qualitative | LOINC | TRUE |  | 0.758 | 15,870 |
-| 40762243 | Vancomycin resistant enterococcus [Presence] in Anal by Organism specific culture | LOINC | TRUE |  | 0.756 | 0 |
-| 3015395 | Clarity of Semen | LOINC | TRUE |  | 0.752 | 1,077,060 |
-| 46236285 | Enterobacteriaceae.carbapenem resistant [Presence] in Anorectal or stool specimen by Organism specific culture | LOINC | TRUE |  | 0.749 | 55,400 |
-| 21495008 | Discrete genetic variant panel | LOINC | TRUE |  | 0.749 | 0 |
-| 3008204 | Clarity of Urine | LOINC | TRUE |  | 0.749 | 13,394,490 |
-| 3051427 | Turbidity [Presence] of Synovial fluid Qualitative | LOINC | TRUE |  | 0.747 | 8,130 |
-| 21492856 | Neisseria gonorrhoeae [Presence] in Anorectal by Organism specific culture | LOINC | TRUE |  | 0.736 | 0 |
-| 3046572 | Appearance of Specimen | LOINC | TRUE |  | 0.727 | 208,260 |
-| 21495009 | Complex genetic variant panel | LOINC | TRUE |  | 0.726 | 0 |
-| 3012027 | Character of Synovial fluid | LOINC | TRUE |  | 0.724 | 0 |
-| 3001729 | Color of Synovial fluid | LOINC | TRUE |  | 0.721 | 149,080 |
-| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.718 | 0 |
-| 4021679 | Consistency of specimen | SNOMED | TRUE |  | 0.717 | 0 |
-| 715983 | Next-generation sequencing (NGS) | OMOP Extension | TRUE |  | 0.714 | 0 |
-| 3011410 | Pulmonary function test method | LOINC | TRUE |  | 0.714 | 0 |
-| 1389540 | Targeted genomic sequence analysis panel, solid organ neoplasm, cell-free circulating DNA analysis of 55-74 genes, interrogation for sequence variants, gene copy number amplifications, and gene rearrangements | CPT4 | TRUE |  | 0.712 | 11,470 |
-| 4326400 | Crystal identification of synovial fluid | SNOMED | TRUE |  | 0.711 | 10,540 |
-| 4142276 | Complex lung function test | SNOMED | TRUE |  | 0.710 | 0 |
-| 724549 | Targeted genomic sequence analysis panel, solid organ neoplasm, DNA (523 genes) and RNA (55 genes) by next-generation sequencing, interrogation for sequence variants, gene copy number amplifications, gene rearrangements, microsatellite instability, and... | CPT4 | TRUE |  | 0.709 | 0 |
-| 745519 | Oncology (solid tumor), cell-free circulating DNA, targeted genomic sequence analysis panel of 84 genes, interrogation for sequence variants, aneuploidy-corrected gene copy number amplifications and losses, gene rearrangements, and microsatellite insta... | CPT4 | TRUE |  | 0.708 | 0 |
-| 1733805 | Targeted genomic sequence analysis panel, solid organ neoplasm, circulating cell-free DNA (cfDNA) analysis from plasma of 521 genes, interrogation for sequence variants, gene copy number amplifications, gene rearrangements, and microsatellite instabili... | CPT4 | FALSE |  | 0.708 | 0 |
-| 3040771 | Viscosity of Synovial fluid | LOINC | TRUE | cP | 0.706 | 4,400 |
-| 3038762 | Genetic disease DNA analysis panel | LOINC | TRUE |  | 0.701 | 0 |
-| 927015 | Targeted genomic sequence analysis panel, acute myelogenous leukemia, DNA analysis, 194 genes, interrogation for sequence variants, copy number variants or rearrangements | CPT4 | TRUE |  | 0.698 | 0 |
-| 3046596 | Color of Specimen | LOINC | TRUE |  | 0.694 | 1,045,520 |
-| 1092062 | Turbidity [Presence] of Specimen Qualitative | LOINC | TRUE |  | 0.666 | 0 |
-| 3965814 | Lung cancer panel | LOINC | TRUE |  | 0.665 | 0 |
-| 1002224 | Polysomnography panel | LOINC | TRUE |  | 0.659 | 0 |
-| 44790104 | Complex lung function exercise test | SNOMED | TRUE |  | 0.656 | 0 |
-| 21494970 | Cardiovascular physiologic assessment panel | LOINC | TRUE |  | 0.656 | 0 |
-| 37394449 | Urine specimen observable | SNOMED | TRUE |  | 0.651 | 0 |
-| 36660701 | Reaction wheal [Diameter] --1 day post dose control intradermal | LOINC | TRUE | mm | 0.636 | 0 |
-| 36660603 | Reaction wheal [Diameter] --2 day post dose control intradermal | LOINC | TRUE | mm | 0.628 | 0 |
-| 3038284 | Candida albicans reaction wheal [Diameter] --1 day post Candida albicans intradermal | LOINC | TRUE | mm | 0.591 | 0 |
-| 3024868 | Candida albicans reaction wheal [Diameter] --2 days post 0.1 mL Candida albicans intradermal | LOINC | TRUE | mm | 0.581 | 0 |
-| 3024770 | Candida albicans reaction wheal [Diameter] --1 day post 50 ug Candida albicans intradermal | LOINC | TRUE | mm | 0.579 | 4,400 |
-| 3043630 | Candida albicans reaction wheal [Diameter] --2 days post Candida albicans intradermal | LOINC | TRUE | mm | 0.575 | 0 |
-| 3008231 | Brucella reaction wheal [Diameter] --2 days post 0.1 mL brucellin intradermal | LOINC | TRUE | mm | 0.571 | 0 |
-| 3013543 | Candida albicans reaction wheal [Diameter] --2 days post 50 ug Candida albicans intradermal | LOINC | TRUE | mm | 0.569 | 0 |
-| 3021742 | Tuberculosis reaction wheal [Diameter] --1 day post dose mammalian tuberculin intradermal | LOINC | TRUE | mm | 0.563 | 0 |
-| 3025997 | Coccidioides reaction wheal [Diameter] --2 days post 0.1 mL coccidioidin intradermal | LOINC | TRUE | mm | 0.561 | 0 |
+| 3013244 | Adenovirus Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 3,730 |
+| 3028110 | Bile acid [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 231,370 |
+| 3025315 | Body weight | LOINC | TRUE |  | 1.000 | 2,198,610,450 |
+| 3013762 | Body weight Measured | LOINC | TRUE |  | 1.000 | 8,206,560 |
+| 3007315 | Brazil Nut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 73,550 |
+| 3014064 | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 77,850 |
+| 3021584 | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 14,170 |
+| 3019832 | Treponema pallidum Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,043,280 |
+| 3034274 | Bile acid [Moles/volume] in Serum --fasting | LOINC | TRUE | umol/L | 0.981 | 2,110 |
+| 46235831 | Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.977 | 35,050 |
+| 3050380 | Cytology report of Cervical or vaginal smear or scraping Cyto stain | LOINC | TRUE |  | 0.976 | 1,477,760 |
+| 647241 | Brazil Nut IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.963 | 0 |
+| 40763479 | Parainfluenza virus 4 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.955 | 0 |
+| 3035798 | Bile acid.dihydroxy [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.954 | 0 |
+| 3010464 | Parainfluenza virus 1 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.949 | 113,860 |
+| 3005880 | Parainfluenza virus 3 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.948 | 113,860 |
+| 3051741 | Pregnancy associated plasma protein A [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.947 | 77,660 |
+| 3021578 | Parainfluenza virus 2 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.942 | 113,860 |
+| 3014854 | Endomysium Ab [Presence] in Serum | LOINC | TRUE |  | 0.942 | 5,780 |
+| 3011520 | Treponema pallidum Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.940 | 261,010 |
+| 3008509 | Bordetella parapertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.940 | 0 |
+| 3004786 | Treponema pallidum Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.939 | 82,360 |
+| 3011580 | Brazil Nut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.938 | 0 |
+| 3027617 | Adenovirus Ab [Titer] in Body fluid by Complement fixation | LOINC | TRUE | 1 | 0.937 | 0 |
+| 1091810 | Bordetella parapertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.935 | 0 |
+| 3011981 | Treponema pallidum IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.932 | 1,142,110 |
+| 3034882 | Bile acid.trihydroxy [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.931 | 0 |
+| 3042333 | Brazil Nut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.930 | 0 |
+| 3002670 | Multiple inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 42,560 |
+| 3043221 | Adenovirus Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.926 | 0 |
+| 3024286 | Treponema pallidum Ab [Presence] in Serum by Immobilization | LOINC | TRUE |  | 0.925 | 0 |
+| 44807245 | Pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.925 | 0 |
+| 3045899 | Adenovirus Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
+| 3043524 | Pregnancy associated plasma protein A multiple of the median [Percentile] | LOINC | TRUE |  | 0.923 | 0 |
+| 37171253 | Adenovirus antibody titre in serum by complement fixation | SNOMED | TRUE |  | 0.922 | 0 |
+| 3028061 | Treponema pallidum Ab [Presence] in Serum by Hemagglutination | LOINC | TRUE |  | 0.920 | 170,480 |
+| 3016587 | Treponema sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 23,850 |
+| 40767663 | Brazil Nut recombinant (rBer e) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.915 | 5,860 |
+| 3004772 | Treponema pallidum Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.915 | 518,360 |
+| 40760151 | Treponema pallidum Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.912 | 0 |
+| 37170000 | Paraprotein mass concentration in 24 hr urine | SNOMED | TRUE |  | 0.912 | 0 |
+| 40759319 | Brazil Nut IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.911 | 0 |
+| 4086522 | Weight change | SNOMED | TRUE |  | 0.909 | 7,919,630 |
+| 646349 | Brazil Nut IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.909 | 0 |
+| 40765813 | Brazil Nut IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.909 | 0 |
+| 44807246 | Plasma pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.908 | 0 |
+| 3010055 | Treponema pallidum Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
+| 3011229 | Endomysium Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 5,300 |
+| 3039228 | Parainfluenza virus 4 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.907 | 0 |
+| 3024715 | Adenovirus Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.906 | 0 |
+| 40758227 | Parainfluenza virus 1 [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.906 | 2,580 |
+| 3019968 | Adenovirus Ab [Titer] in Cerebral spinal fluid by Complement fixation | LOINC | TRUE | 1 | 0.905 | 0 |
+| 3001540 | Adenovirus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.904 | 6,690 |
+| 3051971 | Cytology report of Cervical or vaginal smear or scraping Cyto stain.thin prep | LOINC | TRUE |  | 0.904 | 7,511,830 |
+| 40758228 | Parainfluenza virus 2 [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.903 | 2,740 |
+| 3044114 | Bordetella parapertussis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.901 | 0 |
+| 3027146 | Parainfluenza virus 1+2+3 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.900 | 0 |
+| 40758229 | Parainfluenza virus 3 [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.900 | 2,580 |
+| 1092022 | Parainfluenza virus 4 RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.899 | 0 |
+| 3011892 | Adenovirus Ab [Titer] in Serum by Complement fixation --1st specimen | LOINC | TRUE | 1 | 0.899 | 0 |
+| 44807247 | Serum pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.898 | 0 |
+| 649388 | Endomysium Ab [Measurement] in Serum | LOINC | FALSE |  | 0.897 | 0 |
+| 3019247 | Parainfluenza virus 1 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.896 | 1,100 |
+| 1091289 | Parainfluenza virus 2 RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.895 | 0 |
+| 3014584 | Bordetella pertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.892 | 0 |
+| 1092030 | Parainfluenza virus 1 RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.892 | 0 |
+| 3016278 | Endomysium IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.892 | 434,680 |
+| 3018680 | Endomysium Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.892 | 0 |
+| 1092103 | Parainfluenza virus 3 RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.891 | 0 |
+| 3042164 | Endomysium IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.891 | 0 |
+| 3000425 | Parainfluenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.890 | 0 |
+| 3009449 | Parainfluenza virus 3 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.890 | 0 |
+| 3026121 | Parainfluenza virus 2 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.890 | 0 |
+| 3026217 | Bile acid [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.889 | 1,310 |
+| 3026731 | Adenovirus Ab [Titer] in Serum by Complement fixation --2nd specimen | LOINC | TRUE | 1 | 0.888 | 0 |
+| 3038297 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 328,080 |
+| 21493175 | Inhalant Allergen Mix 7 (Dermatophagoides pteronyssinus+Cat dander+Cat epithelium+Horse dander+Dog dander+Rabbit epithelium) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.886 | 0 |
+| 3019249 | Bordetella pertussis Ab [Presence] in Specimen | LOINC | TRUE |  | 0.884 | 2,360 |
+| 40770420 | Parainfluenza virus 4b RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
+| 3007015 | Cashew nut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.881 | 189,160 |
+| 37173399 | Paraprotein mass concentration in serum | SNOMED | TRUE |  | 0.881 | 0 |
+| 37170483 | Brazil nut specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.880 | 0 |
+| 3024473 | Bile acid.dihydroxy [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.879 | 0 |
+| 1091469 | Bordetella pertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.879 | 0 |
+| 3025634 | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.879 | 329,480 |
+| 3010791 | Endomysium Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.877 | 9,650 |
+| 3012158 | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.877 | 329,480 |
+| 645902 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.877 | 0 |
+| 3006262 | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.876 | 329,480 |
+| 3006046 | Bile acid [Moles/volume] in Serum --2 hours post meal | LOINC | TRUE | umol/L | 0.875 | 0 |
+| 40770419 | Parainfluenza virus 4a RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.874 | 0 |
+| 3029954 | Bile acid [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.867 | 0 |
+| 3026138 | Bile acid.trihydroxy [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.866 | 0 |
+| 3046839 | Endomysium IgA Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.866 | 8,420 |
+| 43533747 | Bile acid [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.866 | 0 |
+| 36304243 | Parainfluenza virus 2 Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.865 | 0 |
+| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.865 | 0 |
+| 37173256 | Pregnancy associated plasma protein A mass concentration in plasma | SNOMED | TRUE |  | 0.863 | 0 |
+| 3012014 | Bordetella parapertussis Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.863 | 0 |
+| 37173297 | Pregnancy associated plasma protein A molar concentration in serum | SNOMED | TRUE |  | 0.862 | 0 |
+| 4178502 | Body weight measure | SNOMED | TRUE |  | 0.861 | 0 |
+| 1091389 | Endomysium IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.861 | 0 |
+| 3017915 | Endomysium Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.860 | 12,760 |
+| 3018553 | Bordetella parapertussis Ab [Presence] in Serum | LOINC | TRUE |  | 0.860 | 0 |
+| 37169715 | Paraprotein mass concentration in urine | SNOMED | TRUE |  | 0.859 | 0 |
+| 3031879 | Bile acid fractions panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.856 | 0 |
+| 3037875 | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.855 | 49,960 |
+| 40760155 | Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.854 | 0 |
+| 42870315 | Inhalant Allergen Mix 7 (Dermatophagoides pteronyssinus+Cat dander+Cat epithelium+Horse dander+Dog dander+Rabbit epithelium) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.854 | 0 |
+| 3046126 | Bordetella parapertussis Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.854 | 0 |
+| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.852 | 2,660 |
+| 21492784 | Miscellaneous allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.849 | 8,190 |
+| 42870314 | Inhalant Allergen Mix 6 (Alternaria tenuis+Mugwort+Silver birch+Cladosporium herbarum+Timothy grass) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.849 | 0 |
+| 37172794 | PAPP-A (pregnancy-associated plasma protein A) multiple of median in plasma | SNOMED | TRUE |  | 0.845 | 0 |
+| 3010908 | Cytology study comment Cervical or vaginal smear or scraping Cyto stain | LOINC | TRUE |  | 0.845 | 2,174,100 |
+| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.844 | 0 |
+| 42870312 | Inhalant Allergen Mix 8 (Mugwort+Common silver birch+Cat dander+C herbarum+Dermatophagoides pteronyssinus+Dog dander+Timothy grass+Rye) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.838 | 0 |
+| 3034655 | Protein.monoclonal [Mass/time] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/(24.h) | 0.835 | 59,860 |
+| 3011054 | Body weight Measured --without clothes | LOINC | TRUE |  | 0.833 | 0 |
+| 1091125 | Protein.monoclonal [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.832 | 0 |
+| 3010220 | Body weight Measured --with clothes | LOINC | TRUE |  | 0.832 | 0 |
+| 42868537 | Multiple inhalant allergen IgE Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.826 | 0 |
+| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.820 | 1,440 |
+| 40758853 | Apolipoprotein A-I and A-II and B and C panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.819 | 1,360 |
+| 3028005 | Isocyanate IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.819 | 0 |
+| 4135426 | 24 hour urine paraprotein output | SNOMED | TRUE |  | 0.816 | 0 |
+| 3012689 | House dust Allergopharma IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.814 | 0 |
+| 3027492 | Dry body weight Measured | LOINC | TRUE |  | 0.813 | 13,743,980 |
+| 46284961 | Serum pregnancy associated plasma protein A concentration measurement | SNOMED | TRUE |  | 0.812 | 0 |
+| 3028419 | Globulin [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.811 | 1,290 |
+| 3029390 | Protein.monoclonal [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.810 | 0 |
+| 36660436 | Gamma globulin [Mass/time] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/(24.h) | 0.808 | 0 |
+| 3020630 | Protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.808 | 233,663,530 |
+| 40761858 | IgM [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.807 | 0 |
+| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.806 | 0 |
+| 3012296 | Gamma globulin [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.805 | 8,820 |
+| 40761330 | Body weight Measured --when specimen taken | LOINC | TRUE |  | 0.803 | 0 |
+| 3049361 | Cytology report of Specimen Cyto stain | LOINC | TRUE |  | 0.802 | 154,730 |
+| 3014714 | Pregnancy specific protein 1 [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.801 | 0 |
+| 4232703 | Measurement of pregnancy associated plasma protein A concentration | SNOMED | TRUE |  | 0.801 | 0 |
+| 37170083 | Paraprotein percent in serum | SNOMED | TRUE |  | 0.800 | 0 |
+| 3018810 | IgG.monoclonal [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.800 | 0 |
+| 42536495 | Current body weight | SNOMED | TRUE |  | 0.800 | 0 |
+| 3024516 | IgM.monoclonal [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.800 | 0 |
+| 40768796 | Uterus Pathology biopsy report | LOINC | TRUE |  | 0.796 | 0 |
+| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.795 | 0 |
+| 40759044 | IgG [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.794 | 0 |
+| 3011043 | Birth weight Measured | LOINC | TRUE |  | 0.792 | 46,280 |
+| 3028026 | IgM [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.792 | 2,325,670 |
+| 43533987 | Body muscle mass/Body weight Measured | LOINC | TRUE |  | 0.792 | 0 |
+| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.792 | 4,080 |
+| 4095212 | Paraprotein measurement | SNOMED | TRUE |  | 0.791 | 0 |
+| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.788 | 919,580 |
+| 3004588 | Protein electrophoresis panel - Serum or Plasma | LOINC | TRUE |  | 0.784 | 76,920 |
+| 3023166 | Body weight Stated | LOINC | TRUE |  | 0.783 | 424,400 |
+| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 483,130 |
+| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
+| 40765089 | Chromosome analysis panel - Blood by G-banded | LOINC | TRUE |  | 0.777 | 9,650 |
+| 1469682 | Chromosome analysis in Blood by Microarray | LOINC | TRUE |  | 0.774 | 0 |
+| 40768795 | Lymph node Pathology biopsy report | LOINC | TRUE |  | 0.774 | 0 |
+| 3048545 | Microorganism identified in Cervical or vaginal smear or scraping by Cyto stain | LOINC | TRUE |  | 0.774 | 167,070 |
+| 40765098 | Chromosome analysis overall interpretation Qualitative | LOINC | TRUE |  | 0.772 | 5,030 |
+| 4181041 | Body weight characteristic | SNOMED | TRUE |  | 0.772 | 0 |
+| 4093979 | Weight trend | SNOMED | TRUE |  | 0.767 | 0 |
+| 3049717 | Cytology report of Urine Cyto stain | LOINC | TRUE |  | 0.766 | 4,470 |
+| 3026593 | Cytologist who read Cyto stain of Cervical or vaginal smear or scraping | LOINC | TRUE |  | 0.759 | 10,836,800 |
+| 46236024 | Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics | LOINC | TRUE |  | 0.758 | 0 |
+| 3026600 | Body weight Estimated | LOINC | TRUE |  | 0.758 | 6,120 |
+| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.757 | 9,850 |
+| 40765086 | Chromosome analysis.interphase panel - Blood by FISH | LOINC | TRUE |  | 0.750 | 0 |
+| 3051661 | Cytology report of Sputum Cyto stain | LOINC | TRUE |  | 0.746 | 0 |
+| 3013125 | Reviewing cytologist who read Cyto stain of Cervical or vaginal smear or scraping | LOINC | TRUE |  | 0.745 | 65,250 |
+| 1175924 | Transferrin.carbohydrate deficient and Apolipoprotein C-III panel - Serum or Plasma | LOINC | TRUE |  | 0.745 | 0 |
+| 43533728 | Pathology report preliminary diagnosis [Interpretation] in Specimen | LOINC | TRUE |  | 0.743 | 716,020 |
+| 3027343 | Pathologist who read Cyto stain of Cervical or vaginal smear or scraping | LOINC | TRUE |  | 0.739 | 7,902,070 |
+| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.739 | 0 |
+| 40768793 | Breast Pathology biopsy report | LOINC | TRUE |  | 0.738 | 0 |
+| 40766806 | Chromosome analysis overall interpretation in Specimen Qualitative by Molecular genetics method | LOINC | TRUE |  | 0.738 | 3,700 |
+| 4181668 | Usual body weight | SNOMED | TRUE |  | 0.734 | 0 |
+| 3027275 | Pathology report comments [Interpretation] Narrative | LOINC | TRUE |  | 0.730 | 10,175,810 |
+| 40768799 | Ovary Pathology biopsy report | LOINC | TRUE |  | 0.727 | 0 |
+| 4042755 | Serum fasting lipoprotein measurement | SNOMED | TRUE |  | 0.723 | 0 |
+| 2617226 | Screening cytopathology, cervical or vaginal (any reporting system), collected in preservative fluid, automated thin layer preparation, requiring interpretation by physician | HCPCS | TRUE |  | 0.717 | 724,060 |
+| 40768803 | Thyroid Pathology biopsy report | LOINC | TRUE |  | 0.713 | 0 |
+| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.713 | 17,650 |
+| 40768442 | Cervix Pathology biopsy report | LOINC | TRUE |  | 0.710 | 2,180 |
+| 4093980 | Percentage change in weight | SNOMED | TRUE |  | 0.706 | 2,714,230 |
+| 2617225 | Screening cytopathology, cervical or vaginal (any reporting system), collected in preservative fluid, automated thin layer preparation, screening by cytotechnologist under physician supervision | HCPCS | TRUE |  | 0.705 | 4,637,160 |
+| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.705 | 0 |
+| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.702 | 247,690 |
+| 3005983 | Pathology report Cancer Narrative | LOINC | TRUE |  | 0.700 | 16,470 |
+| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.700 | 57,870 |
+| 2617237 | Screening cytopathology, cervical or vaginal (any reporting system), collected in preservative fluid, automated thin layer preparation, with manual screening and rescreening by cytotechnologist under physician supervision | HCPCS | TRUE |  | 0.699 | 98,900 |
+| 1617408 | Cancer pathology panel - Endometrial cancer specimen | LOINC | TRUE |  | 0.698 | 0 |
+| 3018006 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep | LOINC | TRUE |  | 0.696 | 2,172,990 |
+| 4268890 | Weight loss from baseline weight | SNOMED | TRUE |  | 0.695 | 5,260 |
+| 3025891 | Pathology report final diagnosis Narrative | LOINC | TRUE |  | 0.695 | 16,562,420 |
+| 2617238 | Screening cytopathology, cervical or vaginal (any reporting system), collected in preservative fluid, automated thin layer preparation, with screening by automated system, under physician supervision | HCPCS | TRUE |  | 0.695 | 65,740 |
+| 3043090 | Cervical AndOr vaginal cytology study | LOINC | TRUE |  | 0.693 | 140,080 |
+| 37311268 | Weight gain | SNOMED | TRUE |  | 0.677 | 0 |
+| 37311267 | Weight loss | SNOMED | TRUE |  | 0.667 | 20,206,620 |
+| 36770446 | Parathyroid glands | Cancer Modifier | TRUE |  | 0.653 | 0 |
+| 36769158 | Parathyroid Lymph Nodes | Cancer Modifier | TRUE |  | 0.627 | 0 |
+| 36769832 | Right superior Parathyroid Lymph Nodes | Cancer Modifier | TRUE |  | 0.625 | 0 |
+| 36768980 | Right inferior Parathyroid Lymph Nodes | Cancer Modifier | TRUE |  | 0.603 | 0 |
+| 3025791 | Fasting glucose [Presence] in Urine | LOINC | TRUE |  | 0.589 | 3,060 |
+| 4208595 | Fasting kidney panel | SNOMED | TRUE |  | 0.541 | 0 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.520 | 596,910 |
+| 4150326 | Fasting blood lipids | SNOMED | TRUE |  | 0.510 | 0 |
+| 4090059 | Fasting lipid profile | SNOMED | TRUE |  | 0.508 | 6,350 |
+| 3015875 | Fat [Presence] in Body fluid | LOINC | TRUE |  | 0.500 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2070 | -mrsavine |  |  | 825 | 413 | 100% | name | 100 |  |  | N[102] |  |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Nose by Organism specific culture |
-| 2071 | -mrsavini |  |  | 835 | 413 | 100% | name | 100 |  |  | N[103] |  |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Throat by Organism specific culture |
-| 2072 | -sae1 |  |  | 874 | 765 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | SAE1 Ab [Presence] in Serum |
-| 2073 | -sameus |  |  | 1752 | 1263 | 100% | name | 100 |  |  | N[799] |  |  |  |  |  | Clarity of Specimen |
-| 2074 | b-mxd | e9/l | e9/l | 3612 | 938 | 88% | name+unit+values | 0 | [0.5, 0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.2] |  |  |  |  |  | Blood |  | Leukocytes other [#/volume] in Blood |
-| 2075 | chlampneum |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2076 | fish-dg |  |  | 519 | 421 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chromosome 22q11.2 deletion [Presence] in Blood or Tissue by FISH |
-| 2077 | l-mid | % | % | 1929 | 1326 | 100% | name+unit+values | 0 | [4, 5, 5, 6, 6, 7, 8, 9, 11] |  | L[20];H[17] |  |  |  | Leukocyte |  | Leukocytes other/100 leukocytes in Blood |
-| 2078 | l-mxd | % | % | 901 | 522 | 59% | name+unit+values | 0 | [5.8, 7, 8, 9, 9.9, 10.7, 11.9, 13.2, 15.2] | AF[1,18] AM[1,18] MF[0,9] MM[0,9] | N[124];H[35] |  |  |  | Leukocyte |  | Leukocytes other/100 leukocytes in Blood |
-| 2079 | l-mxd | e9/l | e9/l | 634 | 292 | 41% | name+unit+values | 0 | [0.4, 0.5, 0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1.1] |  |  |  |  |  | Leukocyte |  | Leukocytes other [#/volume] in Blood |
-| 2080 | metapneumo |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% |  |  |  |  | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2081 | mrsa-nenä |  |  | 1763 | 909 | 100% | name | 100 |  |  | N[15] | NEG 85% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Nose by Organism specific culture |
-| 2082 | mrsa-nielu |  |  | 1692 | 838 | 100% | name | 100 |  |  | N[12] | NEG 88% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Throat by Organism specific culture |
-| 2083 | mrsa-perin |  |  | 1643 | 813 | 100% | name | 100 |  |  |  | NEG 90% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Perineum by Organism specific culture |
-| 2084 | mrsa-sevi |  |  | 3135 | 1408 | 100% | name | 100 |  |  | N[18] |  |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
-| 2085 | mrsaneni |  |  | 3116 | 1362 | 100% | name | 100 |  |  | N[25] | NEG 31% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Nose and Throat by Organism specific culture |
-| 2086 | mrsaperin |  |  | 3199 | 1385 | 100% | name | 100 |  |  | N[23] | NEG 30% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Perineum by Organism specific culture |
-| 2087 | mrsasevi |  |  | 518 | 242 | 100% | name | 100 |  |  |  | NEG 14% |  |  |  |  | Staphylococcus aureus.methicillin resistant [Presence] in Specimen by Organism specific culture |
-| 2088 | mxd | % | % | 14327 | 2926 | 100% | name+unit+values | 0 | [6.7, 8.1, 9.3, 10.2, 11.1, 12, 13.1, 14.5, 16.7] | AF[1,18] AM[1,18] | N[10056];A[1150] |  |  |  |  |  | Leukocytes other/100 leukocytes in Blood |
-| 2089 | mycoppneum |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2090 | ngspanel |  |  | 771 | 750 | 100% | name | 100 |  |  |  |  |  |  |  |  | Next generation sequencing panel |
-| 2091 | p-psa-t | ug/l | ug/l | 11085 | 2276 | 100% | name+unit+values | 0 | [0.1, 0.5, 0.8, 1.1, 1.6, 2.3, 3.4, 5.2, 8.7] | AM[,6.5] | A[2086] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 2092 | p-psa-v/t | % | % | 891 | 611 | 9% | name+unit+values | 0 | [11, 14, 16, 18, 20, 22, 25, 29, 35] | AM[26,100] | N[159];L[570] |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2093 | p-psa-v/t |  |  | 8602 | 2048 | 91% | name | 100 |  |  |  |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2094 | p-psagen | ug/l | ug/l | 1121 | 368 | 72% | name+unit+values | 0 | [0.013, 0.03, 0.053, 0.088, 0.15, 0.25, 0.425, 1, 4.1] |  | N[35];A[9] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 2095 | p-psaleik |  |  | 2017 | 400 | 92% | name | 100 |  |  |  |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 2096 | p-psamob | ug/l | ug/l | 575 | 171 | 67% | name+unit+values | 0 | [0.05, 0.08, 0.12, 0.19, 0.27, 0.42, 0.86, 2.1, 5.84] |  | A[57] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 2097 | p-sldl | mmol/l | mmol/l | 2970 | 947 | 91% | name+unit+values | 0 | [1.5, 1.8, 2.1, 2.3, 2.6, 2.9, 3.2, 3.5, 4.1] | AF[0,3] AM[0,3] | N[1877];A[68];H[968] |  |  |  | Plasma |  | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay |
-| 2098 | psa-v/psa | % | % | 39227 | 10627 | 81% | name+unit+values | 0 | [8.8, 11.5, 13.9, 16.2, 18.4, 20.8, 23.6, 27.1, 32.7] | AM[15,] | N[245];L[829] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2099 | psa-v/psa |  |  | 9357 | 6400 | 19% | name | 100 |  | AM[15,] | N[6];A[95];L[9192] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2100 | psa-v/psa-suhde | % | % | 4077 | 2481 | 45% | name+unit+values | 0 | [10, 13, 15.1, 18, 20, 23, 25.2, 29, 35] | AM[15,] | N[1461];L[324] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2101 | psa-v/psa-suhde |  |  | 5032 | 3949 | 55% | name | 100 |  |  |  |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2102 | pt-fvspidl |  |  | 4655 | 3420 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Pulmonary function test panel |
-| 2103 | pt-nainenl |  |  | 716 | 599 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 2104 | s-hae |  |  | 779 | 657 | 100% | name | 100 |  |  | N[220] |  |  |  | Serum |  | Complement C1 esterase inhibitor [Units/volume] in Serum |
-| 2105 | s-osacdt | mg/l | mg/l | 4577 | 2971 | 91% | name+unit+values | 0 | [29.3, 33, 35.9, 38.2, 40.6, 43.2, 46.4, 50.8, 59.2] |  | N[321] |  |  |  | Serum |  | Carbohydrate deficient transferrin [Mass/volume] in Serum or Plasma |
-| 2106 | s-osacdtr | g/l | g/l | 4461 | 2885 | 91% | name+unit+values | 0 | [2.03, 2.22, 2.34, 2.45, 2.55, 2.67, 2.79, 2.94, 3.16] |  | N[317] |  |  |  | Serum |  | Transferrin [Mass/volume] in Serum or Plasma |
-| 2107 | s-psa-t | ug/l | ug/l | 36282 | 8832 | 86% | name+unit+values | 0 | [0.3, 0.6, 0.8, 1.1, 1.5, 2, 2.9, 4.2, 6.8] | AM[,6.5] | N[297];A[5159] |  |  |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 2108 | s-psa-t |  |  | 5798 | 1585 | 14% | name+values | 97.96 | [0.4, 0.7, 0.9, 1.4, 1.8, 2.7, 4.6, 6.3, 9.1] | AM[,6.5] | A[489] | BELOW 72% |  |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 2109 | s-psa-v/t | % | % | 13487 | 4351 | 83% | name+unit+values | 0 | [10, 13, 15, 18, 20, 23, 26, 30, 36.66] | AM[15,] | N[349];A[3358];L[114] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2110 | s-psa-v/t |  |  | 2783 | 1833 | 17% | name+values | 77.54 | [9.4, 12.8, 15, 17, 20, 23, 26, 29.4, 36] | AM[15,] | N[648];A[390];L[103] | ABOVE 3% |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2111 | s-psatot+v |  |  | 11471 | 7144 | 100% | name | 99.93 |  |  |  |  |  |  | Serum |  | Prostate specific Ag and Prostate specific Ag.free panel - Serum or Plasma |
-| 2112 | s-psav/t | % | % | 1118 | 373 | 90% | name+unit+values | 0.09 | [9, 12, 14, 16, 19, 22, 25, 29, 36] | AM[15,] | N[13];A[322];L[10] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 2113 | s-sae1-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) | SAE1 Ab [Presence] in Serum |
-| 2114 | s-sldl | mmol/l | mmol/l | 2207 | 806 | 93% | name+unit+values | 0 | [1.7, 2.1, 2.4, 2.7, 3, 3.2, 3.5, 3.8, 4.2] | AF[1.7,4.7] | N[1958];L[156];H[93] |  |  |  | Serum |  | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay |
-| 2115 | s-ssa-52 |  |  | 3785 | 3160 | 92% | name | 99.71 |  | AF[0,7] AM[0,7] | A[195] | ABOVE 5%, BELOW 21% |  |  | Serum |  | Sjogrens syndrome-A 52kD Ab [Units/volume] in Serum |
-| 2116 | s-ssa-60 |  |  | 3897 | 3240 | 95% | name | 99.74 |  | AF[0,7] AM[0,7] | A[237] | ABOVE 6%, BELOW 23% |  |  | Serum |  | Sjogrens syndrome-A 60kD Ab [Units/volume] in Serum |
-| 2117 | s-ssa52-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 10%, NEG 89% |  |  | Serum | Qualitative test (also semi-quantitative) | Sjogrens syndrome-A 52kD Ab [Presence] in Serum |
-| 2118 | sae1 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  | SAE1 Ab [Presence] in Serum |
-| 2119 | saline |  |  | 946 | 621 | 100% | name+values | 3.38 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  | Saline negative control [Diameter] in Skin |
-| 2120 | sao2 |  |  | 2620 | 1574 | 94% | name+values | 22.82 | [94, 95, 96, 97, 98, 98, 98, 98, 99] |  |  |  |  |  |  |  | Oxygen saturation in Arterial blood |
-| 2121 | sy-sameus |  |  | 508 | 309 | 100% | name+values | 28.74 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[9];A[331] |  |  |  | Synovial fluid |  | Clarity of Synovial fluid |
-| 2122 | u-osmest | mosm/kgh2o | mosm/kgh2o | 100007 | 33720 | 98% | name+unit+values | 0.24 | [262, 327, 378, 425, 476, 526, 584, 660, 768] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[3091];A[90] |  |  |  | Urine |  | Osmolality of Urine |
-| 2123 | u-osmest |  |  | 2326 | 1932 | 2% | name | 100 |  | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[22] | BELOW 30% |  |  | Urine |  | Osmolality of Urine |
-| 2124 | u-osmoest | e6/l | e6/l | 2426 | 581 | 5% | name+unit+values | 0 | [330, 380, 480, 520, 590, 660, 700, 810, 920] | AF[500,] AM[500,] | N[1767];A[659] |  |  |  | Urine |  | Osmolality of Urine |
-| 2125 | u-osmoest | mosm/kgh2o | mosm/kgh2o | 31197 | 8629 | 63% | name+unit+values | 0 | [335, 440, 520, 550, 630, 700, 740, 850, 1000] | AF[500,] AM[500,] MF[500,] MM[500,] | N[9518];A[7922] |  |  |  | Urine |  | Osmolality of Urine |
-| 2126 | u-osmoest | mosm/l | mosm/kgh2o | 14299 | 5124 | 29% | name+unit+values | 0.03 | [170, 300, 340, 380, 460, 550, 590, 720, 840] | AF[400,] AM[400,] | N[2032];A[6170] |  |  |  | Urine |  | Osmolality of Urine |
-| 2127 | u-osmoest |  |  | 1464 | 1149 | 3% | name | 100 |  | AF[400,] AM[500,] | N[89];A[6] | BELOW <1% |  |  | Urine |  | Osmolality of Urine |
-| 2128 | u-osmole | mosm/kgh2o | mosm/kgh2o | 84024 | 35853 | 90% | name+unit+values | 0 | [347, 419, 474, 525, 573, 628, 687, 762, 869] | AF[100,900] AM[100,900] MF[100,900] MM[100,900] | N[1170];A[267] |  |  |  | Urine |  | Osmolality of Urine |
-| 2129 | u-osmole |  |  | 9240 | 6527 | 10% | name | 100 |  | AF[100,900] AM[100,900] | N[1059];A[12] | BELOW <1% |  |  | Urine |  | Osmolality of Urine |
-| 2130 | u-sed |  |  | 2162 | 622 | 100% | name | 100 |  |  | N[2162] |  |  |  | Urine |  | Urinalysis microscopic panel - Urine |
-| 2131 | vb-vka-o2s |  |  | 718 | 85 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Oxygen saturation in Venous blood |
+| 2082 | b-karyot |  |  | 686 | 612 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Chromosome analysis [Interpretation] in Blood |
+| 2083 | b-pax-dna |  |  | 299 | 298 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 2084 | b-paxgenp |  |  | 135 | 60 | 100% | name | 100 |  |  | N[96] |  |  |  | Blood |  |  |
+| 2085 | b.parapert |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bordetella parapertussis [Presence] in Specimen |
+| 2086 | du-parprot |  |  | 369 | 106 | 100% | name | 100 |  |  |  |  |  |  | 24-hour urine |  | Paraprotein [Mass/time] in 24 hour Urine |
+| 2087 | fs-apot |  |  | 258 | 241 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Apolipoprotein panel - Serum or Plasma --fasting |
+| 2088 | fs-sappih | umol/l | umol/l | 5440 | 3291 | 88% | name+unit+values | 0.04 | [1.7, 2, 2.6, 3, 4, 5, 6, 8, 13] | AF[,6] AM[,6] | N[320];A[1175];H[368] |  |  | Sappihapot | Fasting serum |  | Bile acid [Moles/volume] in Serum or Plasma --fasting |
+| 2089 | fs-sappih |  |  | 716 | 550 | 12% | name | 100 |  | AF[,6] | N[9];A[53] | BELOW 58% |  | Sappihapot | Fasting serum |  | Bile acid [Moles/volume] in Serum or Plasma --fasting |
+| 2090 | fs-sappihapot | umol/l | umol/l | 324 | 234 | 88% | name+unit+values | 0 | [1.4, 1.7, 2, 2.3, 2.8, 3.5, 4.4, 5.5, 9.2] | AF[,6] | N[32];A[53] |  |  |  | Fasting serum |  | Bile acid [Moles/volume] in Serum or Plasma --fasting |
+| 2091 | ln-padsenf |  |  | 1320 | 1273 | 100% | name | 100 |  |  |  |  |  |  | Lymph node |  | Pathology report [Interpretation] in Sentinel lymph node |
+| 2092 | p-apot |  |  | 113 | 110 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Apolipoprotein panel - Serum or Plasma |
+| 2093 | paino | kg | kg | 3076 | 459 | 99% | name+unit+values | 0 | [53.1, 60.8, 67, 72.9, 77.6, 81.9, 88.2, 94.3, 105.6] |  |  |  |  |  |  |  | Body weight |
+| 2094 | painom | kg | kg | 167 | 149 | 100% | name+unit+values | 0 | [62, 68.5, 71, 76.5, 80, 85, 91, 98.5, 110] |  |  |  |  |  |  |  | Body weight Measured |
+| 2095 | painonmitt | kg | kg | 2018 | 1947 | 99% | name+unit+values | 0 | [61, 68, 73, 78, 83, 88, 94, 101, 112] |  |  |  |  |  |  |  | Body weight Measured |
+| 2096 | painonmuutoskg | kg | kg | 3004 | 383 | 100% | name+unit+values | 0 | [0.4, 0.8, 1.2, 1.4, 1.7, 2, 2.2, 2.5, 3] |  |  |  |  |  |  |  | Body weight change |
+| 2097 | papa |  |  | 1138 | 625 | 100% | name | 100 |  |  | N[1120] |  |  |  |  |  | Cytology report of Cervical or vaginal smear or scraping by Cyto stain |
+| 2098 | pappakmom |  | ratio | 22332 | 14901 | 100% | name+unit+values | 5.31 | [0.5, 0.65, 0.79, 0.92, 1.07, 1.24, 1.45, 1.74, 2.22] |  | N[4344] |  |  |  |  |  | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma |
+| 2099 | parainf1 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Parainfluenza virus 1 [Presence] in Specimen |
+| 2100 | parainf2 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Parainfluenza virus 2 [Presence] in Specimen |
+| 2101 | parainf3 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% |  |  |  |  | Parainfluenza virus 3 [Presence] in Specimen |
+| 2102 | parainf4 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Parainfluenza virus 4 [Presence] in Specimen |
+| 2103 | paxgene |  |  | 480 | 262 | 100% | name | 100 |  |  | N[39] |  |  |  |  |  |  |
+| 2104 | phadiatop | u/ml | u/ml | 369 | 360 | 17% | name+unit+values | 0 | [0.45, 0.67, 1.1, 1.6, 2.8, 5.4, 7.4, 13, 28] |  |  |  |  |  |  |  | Inhalant allergen mix IgE Ab [Units/volume] in Serum |
+| 2105 | phadiatop |  |  | 1814 | 1701 | 83% | name+values | 80.71 | [0.5, 0.82, 1.2, 2, 3.6, 6.2, 10, 18, 35] | AF[,0.35] AM[,0.35] MF[,0.35] | N[7];A[360] | ABOVE <1%, BELOW 79% |  |  |  |  | Inhalant allergen mix IgE Ab [Units/volume] in Serum |
+| 2106 | pt-nainenl |  |  | 716 | 599 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 2107 | pt-nainenp |  |  | 310 | 278 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 2108 | pt-paino | kg | kg | 2695 | 905 | 95% | name+unit+values | 0.19 | [60.7, 67, 72, 75, 80, 83, 87, 93, 102] |  |  |  |  |  | Patient |  | Body weight |
+| 2109 | pt-paino |  |  | 153 | 132 | 5% | name+values | 4.58 | [60, 65, 70, 74, 78, 82, 85, 90, 100] |  |  |  |  |  | Patient |  | Body weight |
+| 2110 | pt-papa |  |  | 6414 | 4827 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cytology report of Cervical or vaginal smear or scraping by Cyto stain |
+| 2111 | pt-papa-tk |  |  | 15247 | 12296 | 100% | name | 100 |  |  | N[724];A[116];AA[9] |  |  |  | Patient |  | Cytology report of Cervical or vaginal smear or scraping by Cyto stain |
+| 2112 | pt-papa1 |  |  | 4531 | 3409 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cytology report of Cervical or vaginal smear or scraping by Cyto stain |
+| 2113 | pt-papanes |  |  | 480 | 361 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cytology report of Cervical or vaginal smear or scraping by Thin prep |
+| 2114 | pt-papepyy |  |  | 461 | 370 | 100% | name | 97.18 |  |  |  |  |  |  | Patient |  |  |
+| 2115 | pt-paratyg |  |  | 217 | 212 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | NM Parathyroid gland Views |
+| 2116 | s-adencf | titre | titre | 487 | 416 | 46% | name+unit+values | 1.03 | [8, 8, 8, 8, 16, 16, 32, 32, 64] |  | N[9] |  |  |  | Serum |  | Adenovirus Ab [Titer] in Serum by Complement fixation |
+| 2117 | s-adencf |  |  | 565 | 496 | 54% | name | 92.57 |  |  | N[29] | BELOW 86% |  |  | Serum |  | Adenovirus Ab [Titer] in Serum by Complement fixation |
+| 2118 | s-aitendo |  |  | 220 | 179 | 100% | name | 100 |  |  | N[62] |  |  |  | Serum |  | Endomysium Ab in Serum |
+| 2119 | s-apot |  |  | 755 | 557 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Apolipoprotein panel - Serum or Plasma |
+| 2120 | s-pakast5 |  |  | 915 | 228 | 100% | name | 100 |  |  | N[240] |  |  |  | Serum |  |  |
+| 2121 | s-pakast7 |  |  | 109 | 34 | 100% | name | 100 |  |  | N[27] |  |  |  | Serum |  |  |
+| 2122 | s-pakaste |  |  | 353 | 146 | 100% | name | 100 |  |  | N[85] |  |  |  | Serum |  |  |
+| 2123 | s-papp-a | mu/l | mu/l | 533 | 410 | 61% | name+unit+values | 0 | [221, 356, 456, 566, 707, 898, 1150, 1394, 2162] |  |  |  |  |  | Serum |  | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma |
+| 2124 | s-papp-a |  |  | 338 | 245 | 39% | name+values | 2.37 | [157.8, 315.3, 451.7, 565, 696.3, 904, 1130, 1340, 1793] |  | N[55] |  |  |  | Serum |  | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma |
+| 2125 | s-pappmom | mom | mom | 461 | 439 | 100% | name+unit+values | 0 | [0.48, 0.63, 0.76, 0.89, 1.03, 1.22, 1.42, 1.66, 2.13] |  |  |  |  |  | Serum |  | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma |
+| 2126 | s-parapäe | u/ml | u/ml | 908 | 836 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.05, 0.28] |  | N[619];A[24];H[54] |  |  |  | Serum |  | Brazil nut IgE Ab [Units/volume] in Serum |
+| 2127 | s-parprot |  |  | 1578 | 288 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Paraprotein [Mass/volume] in Serum or Plasma |
+| 2128 | s-sappih | umol/l | umol/l | 11054 | 4472 | 90% | name+unit+values | 0.3 | [2, 3, 3.3, 4.1, 5.6, 7, 10, 15.4, 30] | AF[0,6] AM[0,6] MF[,6] MM[,6] | N[2249];A[3131];H[1681] |  | S -Sappihapot |  | Serum |  | Bile acid [Moles/volume] in Serum or Plasma |
+| 2129 | s-sappih |  |  | 1168 | 902 | 10% | name | 100 |  | AF[0,6] AM[0,6] MF[,6] MM[,6] | N[184] | ABOVE <1%, BELOW 73% | S -Sappihapot |  | Serum |  | Bile acid [Moles/volume] in Serum or Plasma |
+| 2130 | s-trpaab,s-tpha |  |  | 125 | 86 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Treponema pallidum Ab [Presence] in Serum |
+| 2131 | sappihapot | umol/l | umol/l | 286 | 114 | 91% | name+unit+values | 0 | [3, 4, 5, 6, 8, 10, 12, 20, 39] | AF[0,6] AM[0,6] | N[71];A[81];H[88] |  |  |  |  |  | Bile acid [Moles/volume] in Serum or Plasma |
+| 2132 | ts-pad-endo |  |  | 118 | 98 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Pathology report [Interpretation] in Endometrium |
+| 2133 | ttpaasto |  |  | 104 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  | Fasting [Presence] |
 

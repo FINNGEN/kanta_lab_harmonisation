@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "row_id": 8251,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol"
+    },
+    {
+      "row_id": 8252,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 8253,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 8254,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 8255,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8256,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8257,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8258,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8259,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 8260,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 8261,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8262,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8263,
+      "loinc_name_guess": "Chloride [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8264,
+      "loinc_name_guess": "Creatinine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8265,
+      "loinc_name_guess": "Lactate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8266,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8267,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 8268,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8269,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 8270,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 8271,
+      "loinc_name_guess": "pH of Urine"
+    },
+    {
+      "row_id": 8272,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 8273,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 8274,
+      "loinc_name_guess": "Urinalysis dipstick panel - Urine"
+    },
+    {
+      "row_id": 8275,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 8276,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group consists of locally named point-of-care (`pika`, `vieritesti`, `hoitoyksiköt`, `-hy`) tests where `LongName` and `analyte_meaning` are completely empty because the site-specific suffixes prevent matching the national code table. Stripping known local POC suffixes before lookup would recover `LongName` for almost all of them. Key ambiguities in this group: (1) `cp-glukoosi,ihopistosn` (row 8254) mixes a capillary plasma prefix (`cp`) with skin puncture (`ihopistos`), which maps best to `Capillary blood` in LOINC since `Capillary plasma` is not a standard LOINC system, though a plasma-calibrated POC meter could also map to `Serum or Plasma`; (2) `p-crp-hy` (row 8256) and `p-troponiinitpika` (row 8267) have 100% missing numeric values because all results were censored (`BELOW 98%` / `BELOW 90%`), which is easily misread as qualitative without checking `pos_neg_p`; (3) the urine POC tests (`vieritesti`, rows 8268-8276) are almost certainly dipstick assays, so the downstream selection step should consider `by Test strip` variants alongside the plain `[Presence]` terms."
+}

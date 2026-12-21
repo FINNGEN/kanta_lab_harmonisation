@@ -1,0 +1,442 @@
+{
+  "rows": [
+    {
+      "row_id": 10040,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ cells bcs cd4-solujensuhdecd8-soluihin ; [# Ratio] bcs suhde and value_deciles 0.27-2.9 ; in Blood bcs no specimen stated in the code so standard blood lymphocyte subset ratio assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020073",
+          "reason": "Same ratio without assuming Blood since no specimen prefix is present in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 10041,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs diffi (Finnish differential count) and value_missing_p 100 ; method unspecified bcs no method stated in TEST_NAME ; - Blood bcs no specimen stated in the code so standard blood differential assumed",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037799",
+          "reason": "Could be body fluid differential if the stripped prefix was a fluid rather than Blood."
+        },
+        {
+          "omop_concept_id": "37393316",
+          "reason": "SNOMED concept without specifying specimen since no specimen prefix is present."
+        }
+      ]
+    },
+    {
+      "row_id": 10042,
+      "omop_concept_id": "1091658",
+      "omop_concept_name": "Atopobium vaginae DNA [Presence] in Vaginal fluid",
+      "reasoning": "Atopobium vaginae DNA bcs atopobiumvaginae (only DNA candidates available) ; [Presence] bcs pos_neg_p NEG 51% and value_missing_p 100 ; in Vaginal fluid bcs standard specimen for Atopobium vaginae though not stated in code ; no method bcs no method stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870564",
+          "reason": "Same component and specimen with NAA probe detection method, which has high OHDSI record_count."
+        }
+      ]
+    },
+    {
+      "row_id": 10043,
+      "omop_concept_id": "1616541",
+      "omop_concept_name": "Acinetobacter calcoaceticus-baumannii complex DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Acinetobacter calcoaceticus-baumannii complex DNA bcs acinetobactercalcoaceticus-baumannii ; [Presence] bcs value_missing_p 100 and qualitative pathogen detection ; by NAA with non-probe detection bcs no method stated in code and only NAA candidates exist ; in Positive blood culture bcs prefix b- (Blood) and no plain Blood candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091686",
+          "reason": "Avoids assuming Positive blood culture, though loses the Blood specimen information from prefix b-."
+        }
+      ]
+    },
+    {
+      "row_id": 10044,
+      "omop_concept_id": "42868509",
+      "omop_concept_name": "Bacteroides fragilis DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Bacteroides fragilis DNA bcs bacteroidesfragilis ; [Presence] bcs pos_neg_p NEG 98% ; in Blood bcs prefix b- (Blood) ; by NAA with probe detection bcs no plain non-method DNA in Blood candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36032118",
+          "reason": "Non-probe NAA in Positive blood culture has higher record_count and matches multiplex blood culture panels."
+        },
+        {
+          "omop_concept_id": "1001735",
+          "reason": "Probe NAA in Positive blood culture if run from positive blood culture bottles rather than direct blood."
+        }
+      ]
+    },
+    {
+      "row_id": 10045,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs diffi and value_missing_p 100 ; method unspecified bcs no method stated in TEST_NAME ; - Blood bcs prefix b- (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050452",
+          "reason": "Leukogram panel - Blood also represents a leukocyte differential panel in blood."
+        }
+      ]
+    },
+    {
+      "row_id": 10046,
+      "omop_concept_id": "36031982",
+      "omop_concept_name": "Enterobacterales DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Enterobacterales DNA bcs enterobacterales ; [Presence] bcs pos_neg_p POS 3%, NEG 55% and value_missing_p 100 ; by NAA with non-probe detection bcs only NAA Positive blood culture candidate exists ; in Positive blood culture bcs prefix b- (Blood) and no plain Blood candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states b- (Blood) without specifying NAA or positive blood culture; no plain in Blood candidate is available."
+        }
+      ]
+    },
+    {
+      "row_id": 10047,
+      "omop_concept_id": "36203575",
+      "omop_concept_name": "Enterobacter cloacae complex DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Enterobacter cloacae complex DNA bcs enterobactercloacaecomplex ; [Presence] bcs pos_neg_p NEG 98% ; by NAA with non-probe detection bcs only NAA candidates exist ; in Positive blood culture bcs prefix b- (Blood) and no plain Blood candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001582",
+          "reason": "NAA with probe detection in Positive blood culture if probe-based PCR is used."
+        },
+        {
+          "omop_concept_id": "1091821",
+          "reason": "In Specimen avoids assuming Positive blood culture, though loses the Blood specimen from prefix b-."
+        }
+      ]
+    },
+    {
+      "row_id": 10048,
+      "omop_concept_id": "36031282",
+      "omop_concept_name": "Enterococcus faecalis DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Enterococcus faecalis DNA bcs enterococcusfaecalis ; [Presence] bcs pos_neg_p NEG 97% ; by NAA with non-probe detection bcs only NAA Positive blood culture candidates exist ; in Positive blood culture bcs prefix b- (Blood) and no plain Blood candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019777",
+          "reason": "NAA with probe detection in Positive blood culture if probe-based PCR is used."
+        }
+      ]
+    },
+    {
+      "row_id": 10049,
+      "omop_concept_id": "36031423",
+      "omop_concept_name": "Enterococcus faecium DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Enterococcus faecium DNA bcs enterococcusfaecium ; [Presence] bcs value_missing_p 100 and qualitative pathogen test ; by NAA with non-probe detection bcs only NAA Positive blood culture candidates exist ; in Positive blood culture bcs prefix b- (Blood) and no plain Blood candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021132",
+          "reason": "NAA with probe detection in Positive blood culture if probe-based PCR is used."
+        }
+      ]
+    },
+    {
+      "row_id": 10050,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative or biobank sample collection code for the FinnGen study (b-finngen), not a clinical laboratory measurement; no matching candidate exists.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10051,
+      "omop_concept_id": "36305353",
+      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Listeria monocytogenes DNA bcs listeriamonocytogenes ; [Presence] bcs value_missing_p 100 and qualitative pathogen test ; in Blood bcs prefix b- (Blood) ; by NAA with probe detection bcs only NAA DNA in Blood candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204425",
+          "reason": "Non-probe NAA in Positive blood culture has higher record_count and matches multiplex blood culture panels."
+        },
+        {
+          "omop_concept_id": "37020933",
+          "reason": "Probe NAA in Positive blood culture if run from positive blood culture bottles."
+        }
+      ]
+    },
+    {
+      "row_id": 10052,
+      "omop_concept_id": "36203580",
+      "omop_concept_name": "Serratia marcescens DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Serratia marcescens DNA bcs serratiamarcescens ; [Presence] bcs pos_neg_p NEG 98% ; by NAA with non-probe detection bcs only NAA candidates exist ; in Positive blood culture bcs prefix b- (Blood) and no plain Blood candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764163",
+          "reason": "In Specimen avoids assuming Positive blood culture and has high record_count, though loses the Blood specimen."
+        },
+        {
+          "omop_concept_id": "1001759",
+          "reason": "NAA with probe detection in Positive blood culture if probe-based PCR is used."
+        }
+      ]
+    },
+    {
+      "row_id": 10053,
+      "omop_concept_id": "3008437",
+      "omop_concept_name": "Enterobius vermicularis [Presence] in Specimen by Pinworm exam",
+      "reasoning": "Enterobius vermicularis bcs LongName F -Enterobius vermicularis (kval) ; [Presence] bcs suffix -o, LongName (kval), and pos_neg_p NEG 24% ; in Specimen bcs prefix f- (Feces) and no in Stool candidate exists ; by Pinworm exam bcs standard microscopic pinworm test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020144",
+          "reason": "In Anal by Pinworm exam if perianal swab/tape is the actual specimen despite the f- prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 10054,
+      "omop_concept_id": "37173011",
+      "omop_concept_name": "beta-Carotene molar concentration in serum",
+      "reasoning": "beta-Carotene bcs LongName fS-Beetakaroteeni and bkarot ; molar concentration bcs UNIT umol/l and value_deciles 0.24-2.2 ; in serum bcs prefix fs- (Fasting serum) and no LOINC Carotene.beta candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011592",
+          "reason": "LOINC Carotene [Moles/volume] in Serum or Plasma with umol/L target_unit if total carotene is used when beta-carotene LOINC is missing."
+        }
+      ]
+    },
+    {
+      "row_id": 10055,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Combined throat antigen panel for both Streptococcus pyogenes and Adenovirus (nielunag(strepa+adeno)); no antigen panel candidate covering both pathogens exists in the candidate list (only single-pathogen antigen concepts or an NAA DNA/RNA panel).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10056,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk-solujenosuus(määritettynäcd3-/cd16+/cd56+-soluina) ; cells/cells bcs UNIT % and value_deciles 4-37 ; in Blood bcs no specimen stated in code so standard blood lymphocyte subset assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034432",
+          "reason": "In Specimen avoids assuming Blood since no specimen is explicitly stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 10057,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative/pre-analytical count of collected specimen containers or tubes (otettujenpurkkien/putkienlkm), not a laboratory analyte measurement; no matching candidate exists.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10058,
+      "omop_concept_id": "3005578",
+      "omop_concept_name": "Mitotane [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mitotane bcs LongName P -Mitotaani (Lysodren) ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10059,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local panel or screening code (perus-screen) whose analyte(s) and specimen cannot be identified from the name and which has no values, unit, or matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10060,
+      "omop_concept_id": "40761509",
+      "omop_concept_name": "Erythrocyte morphology panel - Blood",
+      "reasoning": "Erythrocyte morphology panel bcs punasolujenerittelylaskenta (erythrocyte differential/morphology count) ; - Blood bcs erythrocytes are a blood component though no specimen is explicitly stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012764",
+          "reason": "Single observation Erythrocyte [Morphology] in Blood rather than a panel."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "93.8% of records have numeric values 12-14 without a unit, which is unexplained for a morphology panel."
+        }
+      ]
+    },
+    {
+      "row_id": 10061,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs punasolujenesiasteet(erytroblastit) ; [#/volume] bcs UNIT e9/l and value_deciles 0 ; in Blood bcs standard nucleated RBC count in blood though no specimen stated in code ; no method bcs no method stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10062,
+      "omop_concept_id": "42528615",
+      "omop_concept_name": "Etanercept [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Etanercept bcs LongName S -Etanersepti ; [Mass/volume] bcs UNIT mg/l and value_deciles 0.6-3.2 ; in Serum or Plasma bcs prefix s- (Serum) ; by Immunoassay bcs only etanercept concentration candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No methodless Etanercept [Mass/volume] in Serum or Plasma candidate exists in the table, while TEST_NAME does not state Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 10063,
+      "omop_concept_id": "3037799",
+      "omop_concept_name": "Differential panel - Body fluid",
+      "reasoning": "Differential panel bcs diffi and analyte_meaning Solut, erittelylaskenta; Leukosyytit, erittelylaskenta ; - Body fluid bcs prefix se- (Secretion/body fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044045",
+          "reason": "Cell count and Differential panel - Body fluid if the local se-diffi order also includes total cell count."
+        }
+      ]
+    },
+    {
+      "row_id": 10064,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-auttajasolujenosuus(määritettynäcd3+cd4+soluina) (t- is T-cell, not Thrombocyte) ; cells/cells bcs UNIT % and value_deciles 14-59 ; in Blood bcs no specimen stated in code so standard blood T-cell subset assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000739",
+          "reason": "In Specimen avoids assuming Blood since no specimen is explicitly stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 10065,
+      "omop_concept_id": "3007449",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells/cells in Blood",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs t-estäjäsolujenosuus(määritettynäcd3+cd8+soluina) (t- is T-cell, not Thrombocyte) ; cells/cells bcs UNIT % and value_deciles 14-65 ; in Blood bcs no specimen stated in code so standard blood T-cell subset assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033899",
+          "reason": "In Specimen avoids assuming Blood since no specimen is explicitly stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 10066,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Radiology imaging procedure (thoraxinröntgen = Chest X-ray), not a laboratory measurement; candidate list only contains specific chest diameter measurements.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10067,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs LongName U -Solut, erittelylaskenta and diffi ; - Urine sediment bcs prefix u- (Urine) and cell classification in urine",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022113",
+          "reason": "Urinalysis microscopic panel - Urine sediment is much more widely used in OHDSI if non-cellular sediment elements are included."
+        }
+      ]
+    },
+    {
+      "row_id": 10068,
+      "omop_concept_id": "3029287",
+      "omop_concept_name": "Urinalysis microscopic panel [#/volume] - Urine by Automated count",
+      "reasoning": "Urinalysis microscopic panel [#/volume] bcs partikkelienperuslaskenta (quantitative urine particle count) ; - Urine bcs prefix u- (Urine) ; by Automated count bcs koneellinen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041668",
+          "reason": "Use [#/area] - Urine sediment by Automated count if results are reported per high-power field rather than per volume."
+        },
+        {
+          "omop_concept_id": "3039353",
+          "reason": "Qualitative automated microscopic panel if reported qualitatively rather than as counts."
+        }
+      ]
+    },
+    {
+      "row_id": 10069,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikkelienperuslaskenta and value_missing_p 100 ; - Urine sediment bcs prefix u- (Urine) and u-sakka (urine sediment)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10070,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs solut,peruslaskenta (basic count of urine cells) and value_missing_p 100 ; - Urine sediment bcs prefix u- (Urine)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022113",
+          "reason": "Urinalysis microscopic panel - Urine sediment is standard in OHDSI for U-Solut when bacteria/casts are also reported."
+        },
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine if a general urine cell count without sediment is meant."
+        }
+      ]
+    },
+    {
+      "row_id": 10071,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikkelienlaskenta(solut) and value_missing_p 100 ; - Urine sediment bcs virtsan (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment if only cellular elements are reported as indicated by (solut)."
+        }
+      ]
+    },
+    {
+      "row_id": 10072,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikkelienperuslaskenta and value_missing_p 100 ; - Urine sediment bcs virtsan (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment if only cellular elements are included."
+        }
+      ]
+    },
+    {
+      "row_id": 10073,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local/proprietary screening panel name (vitascreen) whose constituent analytes and specimen cannot be determined from the code; no matching panel candidate exists.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10074,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local/proprietary screening package name (vitascreen,paketti) whose constituent analytes and specimen cannot be determined from the code; no matching panel candidate exists.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 228 Summary\n- **Mapped cleanly:** `p-mitotan` (`3005578`), `punasolujenesiasteet(erytroblastit)` (`3001490`), `u-solut,partikkelienperuslaskenta=u-sakka` (`3022113`), `u-partikkelienperuslaskenta,koneellinen` (`3029287`), `virtsanpartikkelienlaskenta(solut)` (`3022113`), `virtsanpartikkelienperuslaskenta` (`3022113`), `se-diffi` (`3037799`), and the lymphocyte subset fractions/ratios (`10040`, `10056`, `10064`, `10065`). Note that for `t-auttaja...` (`10064`) and `t-estäjä...` (`10065`), the automated `prefix_meaning` mistakenly decoded `t-` as `Thrombocyte` instead of T-lymphocyte.\n- **Unmapped (non-laboratory / unidentifiable / missing panel):** `b-finngen` (biobank sample), `otettujenpurkkien/putkienlkm` (tube/container count), `thoraxinröntgen` (Chest X-ray), `perus-screen`, `vitascreen`, `vitascreen,paketti` (opaque local/proprietary package names), and `nielunag(strepa+adeno)` (no combined throat antigen panel candidate for Strep A + Adenovirus).\n- **Candidate gaps & method issues:**\n  - For the 8 `b-<bacterium>` sepsis/blood culture panel targets (`10043`, `10044`, `10046`, `10047`, `10048`, `10049`, `10051`, `10052`), most lacked a plain `in Blood` LOINC candidate and only offered `in Positive blood culture` (NAA) or `in Specimen`, forcing low-certainty choices that assume NAA/culture.\n  - `fs-bkarot` (`10054`) lacked a LOINC `Carotene.beta` candidate (`3011592` is total `Carotene`), requiring SNOMED `37173011` (`beta-Carotene molar concentration in serum`), which lacks fasting and a `target_unit`.\n  - `s-etane` (`10062`) only had `by Immunoassay` (`42528615`), with no methodless LOINC candidate."
+}

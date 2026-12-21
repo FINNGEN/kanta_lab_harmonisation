@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,21 +158,41 @@ Here is group 57 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2637 | albumiini,proteiinifraktio | g/l | g/l | 1286 | 632 | 100% | name+unit+values | 0 | [32, 34.9, 36.9, 38.1, 39.2, 40.1, 41, 42.1, 43.5] |  |  |  |  |  |  |  |
-| 2638 | du-prot-fr |  |  | 9283 | 4484 | 100% | name | 100 |  |  | N[1345];A[132] |  | dU-Proteiini, fraktiot |  | 24-hour urine | Fractions |
-| 2639 | p-tau-217 | ng/l | ng/l | 582 | 568 | 41% | name+unit+values | 0 | [0.096, 0.127, 0.167, 0.216, 0.282, 0.347, 0.424, 0.57, 0.811] |  | N[185];H[354] |  | P -Tau-proteiini, 217-fosforyloitu |  | Plasma |  |
-| 2640 | p-tau-217 |  |  | 837 | 817 | 59% | name+values | 5.85 | [0.117, 0.155, 0.196, 0.252, 0.297, 0.345, 0.429, 0.515, 0.748] | AF[,0.19] AM[,0.19] | N[113];A[533];H[39] |  | P -Tau-proteiini, 217-fosforyloitu |  | Plasma |  |
-| 2641 | s-albumiini-fraktio | g/l | g/l | 3544 | 1631 | 98% | name+unit+values | 0 | [33.3, 37.1, 38.9, 40.3, 41.6, 42.8, 44.1, 45.4, 47.1] | AF[41.9,53.5] AM[41.9,53.5] | N[1952];A[1541] |  |  |  | Serum |  |
-| 2642 | s-albumiinifraktio | g/l | g/l | 1063 | 459 | 100% | name+unit+values | 0 | [31.8, 34.5, 36.5, 38, 39.5, 40.8, 41.9, 43.1, 44.4] | AF[31,46.5] | N[7];A[120] |  |  |  | Serum |  |
-| 2643 | s-alfa-1-fraktio | g/l | g/l | 4594 | 2077 | 98% | name+unit+values | 0 | [1.4, 1.6, 1.7, 1.9, 2.1, 2.4, 2.6, 2.9, 3.3] | AF[1,2.1] AM[1,2.1] | N[2686];A[827] |  |  |  | Serum |  |
-| 2644 | s-alfa-2-fraktio | g/l | g/l | 4589 | 2075 | 98% | name+unit+values | 0 | [5.5, 6, 6.4, 6.7, 7, 7.3, 7.6, 8.1, 8.9] | AF[5.1,8.1] AM[5.1,8.1] | N[2702];A[813] |  |  |  | Serum |  |
-| 2645 | s-beta-1-fraktio | g/l | g/l | 4579 | 2066 | 98% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4.1, 4.2, 4.4, 4.6, 4.8, 5.2] | AF[3.8,5.8] AM[3.8,5.8] | N[2823];A[782] |  |  |  | Serum |  |
-| 2646 | s-beta-2-fraktio | g/l | g/l | 4550 | 2046 | 98% | name+unit+values | 0 | [1.9, 2.2, 2.4, 2.6, 2.8, 3.1, 3.4, 4, 4.9] | AF[0.9,3.4] AM[0.9,3.4] | N[2749];A[891] |  |  |  | Serum |  |
-| 2647 | s-gamma-fraktio | g/l | g/l | 3537 | 1622 | 98% | name+unit+values | 0 | [3.7, 5, 6.2, 7.1, 8.1, 9.1, 10.3, 11.8, 15.7] | AF[4.7,12.2] AM[4.7,12.2] | N[2225];A[1229] |  |  |  | Serum |  |
-| 2648 | s-gammafraktio | g/l | g/l | 1056 | 454 | 100% | name+unit+values | 0 | [3.2, 5.1, 7.2, 8.3, 9, 10.2, 11.5, 13.1, 17.4] |  | A[483] |  |  |  | Serum |  |
-| 2649 | s-pappa | mu/l | mu/l | 42828 | 27473 | 99% | name+unit+values | 0 | [269.5, 420, 555.7, 698.4, 853, 1035, 1270, 1608, 2215] |  | N[4984] |  | S -Plasmaproteiini A, raskauteen liittyvä |  | Serum |  |
-| 2650 | s-plasmaproteiinia,raskauteenliittyvä | mu/l | mu/l | 2705 | 2515 | 98% | name+unit+values | 0 | [235.1, 384, 518, 657.1, 809.6, 981.5, 1212, 1530, 2088] |  | N[85] |  |  |  | Serum |  |
-| 2651 | s-prot-fr |  |  | 73748 | 29952 | 100% | name | 99.99 |  |  | N[11366];A[935] |  | S -Proteiini, fraktiot |  | Serum | Fractions |
-| 2652 | s-proteiini,fraktiot |  |  | 3941 | 1947 | 100% | name | 100 |  |  | N[67] |  |  |  | Serum |  |
-| 2653 | u-prot-fr |  |  | 4807 | 4031 | 100% | name | 100 |  |  | N[283];A[27] |  | U -Proteiini, fraktiot |  | Urine | Fractions |
+| 2656 | kannab |  |  | 107 | 25 | 100% | name | 100 |  |  |  | POS 34%, NEG 54% |  |  |  |  |
+| 2657 | kannabis |  |  | 111 | 50 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2658 | kannabis(kval) |  |  | 965 | 445 | 100% | name | 100 |  |  |  | POS 8%, NEG 86% |  |  |  |  |
+| 2659 | kannabis,kval |  |  | 407 | 151 | 100% | name | 100 |  |  |  | POS 10%, NEG 87% |  |  |  |  |
+| 2660 | p-dnegab |  |  | 165 | 118 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 2661 | s-ana(ait) | titre | titre | 114 | 105 | 44% | name+unit+values | 0 | [200, 200, 200, 200, 400, 400, 400, 1600, 6400] |  | A[25] |  |  |  | Serum |  |
+| 2662 | s-ana(ait) |  |  | 148 | 140 | 56% | name | 100 |  |  |  | NEG 77% |  |  | Serum |  |
+| 2663 | s-ana-ab |  |  | 264 | 246 | 88% | name | 88.26 |  | AF[,320] AM[,320] | N[115];A[16] | NEG 46%, BELOW 33% |  |  | Serum | Antibodies |
+| 2664 | s-ana-ib |  |  | 333 | 303 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Serum |  |
+| 2665 | s-anaab | titre | titre | 703 | 642 | 13% | name+unit+values | 0 | [80, 80, 80, 320, 320, 320, 320, 640, 1280] | AF[,320] AM[,320] | N[7];A[65];H[79] |  |  |  | Serum |  |
+| 2666 | s-anaab |  |  | 4512 | 4035 | 87% | name+values | 88.72 | [80, 80, 80, 80, 320, 320, 320, 1280, 1280] | AF[,320] AM[,320] MF[,320] | N[92];A[60];H[99] | ABOVE 1%, BELOW 84% |  |  | Serum |  |
+| 2667 | s-anaab-a |  |  | 1886 | 1743 | 100% | name | 100 |  |  | N[869] |  |  |  | Serum |  |
+| 2668 | s-anaabbl |  |  | 2609 | 2218 | 100% | name | 100 |  |  | N[967] | POS 2%, NEG 10% |  |  | Serum |  |
+| 2669 | s-anca-t |  |  | 5079 | 4224 | 100% | name | 100 |  |  | N[26] |  |  |  | Serum |  |
+| 2670 | s-ancaab |  |  | 935 | 620 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2671 | s-ancabk |  |  | 422 | 394 | 100% | name | 100 |  |  | N[172] |  |  |  | Serum |  |
+| 2672 | s-ancak |  |  | 258 | 246 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2673 | s-ancatut |  |  | 603 | 510 | 100% | name | 100 |  |  | N[6] |  |  |  | Serum |  |
+| 2674 | s-ascaba |  |  | 285 | 260 | 78% | name | 96.49 |  |  | N[79];A[10] | BELOW 94% |  |  | Serum |  |
+| 2675 | s-ascabg |  |  | 302 | 281 | 83% | name | 97.68 |  |  | N[90];A[8] | BELOW 96% |  |  | Serum |  |
+| 2676 | s-denagab |  |  | 131 | 118 | 100% | name | 100 |  |  | N[16] |  |  |  | Serum |  |
+| 2677 | s-dnaab | iu/ml | iu/ml | 1338 | 347 | 17% | name+unit+values | 0 | [11, 14, 18, 23, 29, 38, 50, 66, 93] | AF[,10] AM[,10] | N[21];A[674];H[589] |  |  |  | Serum |  |
+| 2678 | s-dnaab |  |  | 6421 | 4632 | 83% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[3216];H[11] | ABOVE <1%, BELOW 99% |  |  | Serum |  |
+| 2679 | s-dnan-ab | iu/ml | iu/ml | 120 | 96 | 15% | name+unit+values | 0 | [1, 2, 2, 3, 4, 6, 8, 10, 20] |  | A[23] |  |  |  | Serum | Antibodies |
+| 2680 | s-dnan-ab |  |  | 612 | 489 | 78% | name | 100 |  |  | A[9] | BELOW 49% |  |  | Serum | Antibodies |
+| 2681 | s-dnanab. | kiu/l | kiu/l | 3598 | 2057 | 89% | name+unit+values | 0 | [0.6, 0.8, 1, 1.3, 1.8, 2.6, 4.5, 11, 32] | AF[0,10] AM[0,10] | A[754] |  |  |  | Serum |  |
+| 2682 | s-dnanab. |  |  | 450 | 369 | 11% | name | 100 |  | AF[0,10] AM[0,10] |  | BELOW 70% |  |  | Serum |  |
+| 2683 | s-ema-aba |  |  | 207 | 195 | 100% | name | 100 |  |  |  | NEG 96% |  |  | Serum | IgA antibodies |
+| 2684 | s-emaaba |  |  | 153 | 151 | 95% | name | 100 |  |  |  | NEG 88% |  |  | Serum |  |
+| 2685 | s-enaabj |  |  | 1078 | 652 | 100% | name | 100 |  |  | N[12] |  |  |  | Serum |  |
+| 2686 | s-enaabla |  |  | 3357 | 3031 | 100% | name | 99.79 |  |  | N[1634] | POS 14%, NEG 80% |  |  | Serum |  |
+| 2687 | s-enaabse |  |  | 627 | 566 | 100% | name | 100 |  |  | N[27] | POS 13%, NEG 82% |  |  | Serum |  |
+| 2688 | u-annat | u/field | u/field | 104 | 79 | 5% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[104] |  |  |  | Urine |  |
+| 2689 | u-annat |  |  | 2048 | 590 | 95% | name | 100 |  |  | N[2048] |  |  |  | Urine |  |
+| 2690 | u-canna-o | estimate | estimate | 206 | 140 | 0% | name+unit | 100 |  |  |  |  | U -Kannabis (kval) |  | Urine | Qualitative test (also semi-quantitative) |
+| 2691 | u-canna-o |  |  | 55784 | 26226 | 100% | name | 100 |  |  | N[8058];A[842] | POS 5%, NEG 91% | U -Kannabis (kval) |  | Urine | Qualitative test (also semi-quantitative) |
+| 2692 | u-kannabis(kval) |  |  | 2227 | 1753 | 100% | name | 100 |  |  | N[1361];A[8] | POS 3%, NEG 91% |  |  | Urine |  |
 

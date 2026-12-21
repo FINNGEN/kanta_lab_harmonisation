@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "row_id": 7042,
+      "loinc_name_guess": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7043,
+      "loinc_name_guess": "Candida albicans DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7044,
+      "loinc_name_guess": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7045,
+      "loinc_name_guess": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7046,
+      "loinc_name_guess": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7047,
+      "loinc_name_guess": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7048,
+      "loinc_name_guess": "Varicella zoster virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7049,
+      "loinc_name_guess": "BK virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7050,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7051,
+      "loinc_name_guess": "Norovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7052,
+      "loinc_name_guess": "Rotavirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 7053,
+      "loinc_name_guess": "JC virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7054,
+      "loinc_name_guess": "Coronavirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7055,
+      "loinc_name_guess": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7056,
+      "loinc_name_guess": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7057,
+      "loinc_name_guess": "Picornavirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7058,
+      "loinc_name_guess": "Polyomavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7059,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    }
+  ],
+  "reflection": "This group consists entirely of nucleic acid amplification tests (`nukleiinihappo` / `nho`), where `value_missing_p` is 100% across all rows. Two key ambiguities arise: first, most codes lack a specimen prefix (e.g., `-bocavirus,nukleenihappo`, `covid-19,nukleiinihappo`, `rs-virus,nukleiinihappo`), so they map to `Specimen`, even though many likely originate from respiratory swabs or urine/blood (such as `bk-virus` or `jc-virus` which share similar subject counts and could even be quantitative tests reported without numeric values here, as suggested by `AA[52]` flags and ~49% NEG in `bk-virus`). Second, codes like `koronavirus,nukleiinihappo(k` are truncated and `LongName` is missing for 16 of 18 rows. Including specimen metadata from Kanta sample records or clarifying whether `bk-virus` and `polyoomavirus` tests carry unparsed quantitative strings in text results would greatly disambiguate `Specimen` and `[Presence]` vs `[Units/volume]`."
+}

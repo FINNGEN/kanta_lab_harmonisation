@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,260 +142,160 @@ Here is group 132.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
-| 3025986 | Microscopic observation [Identifier] in Specimen by Cyto stain | LOINC | TRUE |  | 1.000 | 43,000 |
-| 42869527 | Mitogen stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 332,780 |
-| 3001490 | Nucleated erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 33,315,770 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 1.000 | 1,136,100 |
-| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 0.963 | 361,155,380 |
-| 36303746 | Microscopic observation [Identifier] in Bone marrow by Giemsa stain | LOINC | TRUE |  | 0.953 | 0 |
-| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.943 | 0 |
-| 3014837 | Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain | LOINC | TRUE |  | 0.940 | 46,710 |
-| 3008607 | Semen analysis panel | LOINC | TRUE |  | 0.933 | 6,430 |
-| 3028129 | Nucleated erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.923 | 12,080 |
-| 3050388 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.920 | 1,001,130 |
-| 42869529 | Mitogen stimulated gamma interferon [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.919 | 432,200 |
-| 1616424 | Nucleated erythrocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.918 | 0 |
-| 21493421 | Microscopic observation [Identifier] in Bone marrow by Toluidine blue O stain | LOINC | TRUE |  | 0.914 | 0 |
-| 3007238 | Nucleated erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.913 | 20,005,040 |
-| 3006135 | Nucleated erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.908 | 9,040,580 |
-| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
-| 3029511 | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.907 | 170,440 |
-| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
-| 3020963 | Microscopic observation [Identifier] in Specimen by Giemsa stain | LOINC | TRUE |  | 0.903 | 0 |
-| 36304997 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 66,300 |
-| 3016825 | Microscopic observation [Identifier] in Body fluid by Cyto stain | LOINC | TRUE |  | 0.900 | 2,530 |
-| 3011668 | Microscopic observation [Identifier] in Bone marrow by Myeloperoxidase stain | LOINC | TRUE |  | 0.899 | 2,850 |
-| 3051274 | Microscopic observation [Identifier] in Bone marrow by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.896 | 0 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.895 | 1,963,280 |
-| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 3018543 | Iron.microscopic observation [Identifier] in Bone marrow by Potassium ferrocyanide stain | LOINC | TRUE |  | 0.894 | 13,090 |
-| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.894 | 192,550 |
-| 40764157 | Human papilloma virus 56 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
-| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.893 | 43,730 |
-| 42528656 | Mycobacterium bovis tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.893 | 0 |
-| 36304954 | Microscopic observation [Identifier] in Bone marrow by Gram stain | LOINC | TRUE |  | 0.893 | 0 |
-| 3048446 | Mycobacterium tuberculosis tuberculin stimulated gamma interferon/Mitogen stimulated gamma interferon [Units/volume] in Control Blood | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 686,690 |
-| 42529524 | Mycobacterium avium tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.890 | 0 |
-| 3018156 | Microscopic observation [Identifier] in Specimen by Trichrome stain | LOINC | TRUE |  | 0.888 | 0 |
-| 36303378 | Microscopic observation [Identifier] in Bone marrow by Acid fast stain | LOINC | TRUE |  | 0.888 | 0 |
-| 40764143 | Human papilloma virus 52 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 40764156 | Human papilloma virus 42 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.886 | 0 |
-| 40764133 | Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.884 | 332,100 |
-| 40764144 | Human papilloma virus 53 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.884 | 0 |
-| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
-| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.884 | 17,660 |
-| 40764136 | Human papilloma virus 31 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.884 | 0 |
-| 1617039 | Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.884 | 0 |
-| 21493422 | Microscopic observation [Identifier] in Bone marrow by Oil red O stain | LOINC | TRUE |  | 0.883 | 0 |
-| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.881 | 2,280,550 |
-| 40764135 | Human papilloma virus 26 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.880 | 0 |
-| 3018042 | Microscopic observation [Identifier] in Specimen by Wright Giemsa stain | LOINC | TRUE |  | 0.879 | 0 |
-| 3011030 | Human papilloma virus rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.879 | 6,100 |
-| 3024226 | Microscopic observation [Identifier] in Specimen by Other stain | LOINC | TRUE |  | 0.878 | 2,881,070 |
-| 37019579 | Human papilloma virus DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.876 | 0 |
-| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.876 | 880,220 |
-| 3001019 | Free T4 and TSH panel - Serum or Plasma | LOINC | TRUE |  | 0.875 | 926,070 |
-| 3031677 | Microscopic observation [Identifier] in Bronchial specimen by Cyto stain | LOINC | TRUE |  | 0.874 | 0 |
-| 3036843 | Microscopic observation [Identifier] in Soft tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.873 | 0 |
-| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.873 | 0 |
-| 40765176 | Nucleated erythrocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.872 | 0 |
-| 40766800 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.871 | 1,258,310 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.869 | 989,750 |
-| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.867 | 9,850 |
-| 40765009 | Nucleated erythrocytes [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*9/L | 0.865 | 0 |
-| 36305335 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.865 | 935,450 |
-| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.865 | 362,010,460 |
-| 3006032 | Nucleated erythrocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.864 | 49,780 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 0.864 | 282,360 |
-| 3038351 | Mycobacterium bovis tuberculin stimulated gamma interferon-control stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.861 | 0 |
-| 42869528 | Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative | LOINC | TRUE |  | 0.860 | 754,360 |
-| 1092385 | Gamma interferon background [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.858 | 0 |
-| 21493420 | Microscopic observation [Identifier] in Bone marrow by Acetate esterase stain | LOINC | TRUE |  | 0.857 | 0 |
-| 42869531 | Gamma interferon background [Units/volume] in Blood by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.855 | 698,980 |
-| 36305197 | Thyroglobulin and thyroperoxidase Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.852 | 0 |
-| 3027661 | Interferon gamma [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
-| 40757362 | Semen analysis fertility panel | LOINC | TRUE |  | 0.847 | 3,960 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
-| 40760890 | Thyroglobulin and Thyroglobulin Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.846 | 45,150 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.842 | 0 |
-| 1175900 | Thyroxine and Thyroxine.free panel - Serum or Plasma | LOINC | TRUE |  | 0.841 | 0 |
-| 36660697 | Celiac disease serology panel - Serum | LOINC | TRUE |  | 0.838 | 0 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.835 | 18,125,380 |
-| 40761178 | Urinalysis complete W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.829 | 1,649,240 |
-| 40761511 | CBC panel - Blood by Automated count | LOINC | TRUE |  | 0.821 | 5,911,060 |
-| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.820 | 1,440 |
-| 1175464 | Levothyroxine absorption panel - Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.817 | 3,119,440 |
-| 44786923 | Mitogen stimulated gamma interferon positive control spot count [#] in Blood | LOINC | TRUE | 1 | 0.815 | 92,600 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.813 | 11,134,140 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.811 | 2,371,690 |
-| 42528654 | Gamma interferon.negative control [Units/volume] in Blood | LOINC | TRUE | 1 | 0.811 | 0 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
-| 4106543 | Complete semen analysis | SNOMED | TRUE |  | 0.810 | 652,380 |
-| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.810 | 0 |
-| 4040728 | Semen analysis | SNOMED | TRUE |  | 0.807 | 7,670 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.802 | 225,450 |
-| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.798 | 4,080 |
-| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.798 | 83,690 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.797 | 39,847,170 |
-| 1092282 | Methadone Confirmatory panel - Urine | LOINC | TRUE |  | 0.795 | 0 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.791 | 613,875,770 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.791 | 71,900 |
-| 21494434 | Karyotype in Bone marrow | LOINC | TRUE |  | 0.787 | 17,050 |
-| 1259758 | HLA-B gene.g.31431780T>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.787 | 0 |
-| 1091832 | Egg Comprehensive IgE Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.786 | 0 |
-| 36659953 | Connective tissue autoimmune IgG panel - Serum or Plasma | LOINC | TRUE |  | 0.785 | 0 |
-| 42529420 | Cytokines panel - Serum or Plasma | LOINC | TRUE |  | 0.785 | 0 |
-| 3042009 | Drugs identified in Urine by Confirmatory method | LOINC | TRUE |  | 0.784 | 340,180 |
-| 3964861 | Semen and urine analysis fertility panel - Specimen | LOINC | TRUE |  | 0.781 | 0 |
-| 36660223 | HLA-DQA1 and HLA-DQB1 typing panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.779 | 0 |
-| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.778 | 0 |
-| 3024471 | HLA-A [Type] | LOINC | TRUE |  | 0.778 | 34,740 |
-| 40765089 | Chromosome analysis panel - Blood by G-banded | LOINC | TRUE |  | 0.777 | 9,650 |
-| 40761809 | Adulterants panel - Urine | LOINC | TRUE |  | 0.775 | 0 |
-| 1988866 | Antipsychotics drug panel - Urine by Confirmatory method | LOINC | TRUE |  | 0.775 | 0 |
-| 1469682 | Chromosome analysis in Blood by Microarray | LOINC | TRUE |  | 0.774 | 0 |
-| 3004588 | Protein electrophoresis panel - Serum or Plasma | LOINC | TRUE |  | 0.774 | 76,920 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.773 | 1,890 |
-| 40765098 | Chromosome analysis overall interpretation Qualitative | LOINC | TRUE |  | 0.773 | 5,030 |
-| 46257465 | Fetal chromosomal aneuploidy (eg, trisomy 21, monosomy X) genomic sequence analysis panel, circulating cell-free fetal DNA in maternal blood, must include analysis of chromosomes 13, 18, and 21 | CPT4 | TRUE |  | 0.772 | 1,998,680 |
-| 40760409 | HLA-A [Type] by High resolution | LOINC | TRUE |  | 0.772 | 3,250 |
-| 3003823 | Parathyrin.intact and Calcium panel - Serum or Plasma | LOINC | TRUE |  | 0.770 | 23,980 |
-| 46236024 | Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics | LOINC | TRUE |  | 0.770 | 0 |
-| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 44,370 |
-| 36303490 | Coccidioides immitis IgG and IgM panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
-| 36660136 | Multiplex allergen panel - Serum or Plasma | LOINC | TRUE |  | 0.768 | 0 |
-| 1259859 | Cat epithelium IgE panel - Serum or Plasma | LOINC | TRUE |  | 0.767 | 0 |
-| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.766 | 59,584,140 |
-| 3042517 | Benzodiazepines panel - Urine | LOINC | TRUE |  | 0.764 | 1,470 |
-| 40766806 | Chromosome analysis overall interpretation in Specimen Qualitative by Molecular genetics method | LOINC | TRUE |  | 0.763 | 3,700 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.762 | 267,200 |
-| 3043232 | HLA-B SBT [Type] by High resolution | LOINC | TRUE |  | 0.761 | 0 |
-| 40760874 | Microscopic exam [Interpretation] of Bone marrow by Cytology | LOINC | TRUE |  | 0.761 | 2,770 |
-| 3040711 | Drugs identified in Urine | LOINC | TRUE |  | 0.760 | 700,180 |
-| 43533989 | Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA | LOINC | TRUE |  | 0.760 | 11,590 |
-| 3040316 | HLA-DRB1 SBT [Type] in Specimen by High resolution | LOINC | TRUE |  | 0.759 | 0 |
-| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.758 | 13,290 |
-| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.758 | 0 |
-| 40762143 | Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative | LOINC | TRUE |  | 0.758 | 8,070 |
-| 1470037 | Subepithelial autoimmune blistering disease panel - Serum or Plasma | LOINC | TRUE |  | 0.758 | 0 |
-| 40760410 | HLA-B [Type] by High resolution | LOINC | TRUE |  | 0.758 | 4,580 |
-| 42870592 | CBC W Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.758 | 15,180,960 |
-| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.756 | 2,670 |
-| 1002418 | Chromosome analysis in Blood or Tissue by Microarray | LOINC | TRUE |  | 0.754 | 0 |
-| 36031370 | Dermatology autoimmune Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.754 | 0 |
-| 3046192 | HLA-DRB1 SBT [Type] by High resolution | LOINC | TRUE |  | 0.754 | 0 |
-| 46236733 | Noninvasive prenatal fetal 18 and 21 aneuploidy panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.754 | 0 |
-| 3011482 | Spermatozoa motility and count panel | LOINC | TRUE |  | 0.753 | 6,330 |
-| 3032641 | Amino acids panel - Urine | LOINC | TRUE |  | 0.753 | 0 |
-| 1616954 | Amphetamines panel - Urine by Confirmatory method | LOINC | TRUE |  | 0.752 | 0 |
-| 4020714 | Drug, confirmation assay | SNOMED | TRUE |  | 0.752 | 1,600,860 |
-| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.752 | 655,680 |
-| 3013094 | Hepatic function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.752 | 275,740 |
-| 647250 | Thyrotropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.751 | 0 |
-| 40758321 | Chromosome analysis.interphase [Interpretation] in Amniotic fluid by FISH Narrative | LOINC | TRUE |  | 0.751 | 0 |
-| 43054946 | Parathyrin.intact intraoperative panel - Serum or Plasma | LOINC | TRUE |  | 0.751 | 13,940 |
-| 40765086 | Chromosome analysis.interphase panel - Blood by FISH | LOINC | TRUE |  | 0.750 | 0 |
-| 3046063 | HLA-A SBT [Type] by High resolution | LOINC | TRUE |  | 0.749 | 0 |
-| 40761143 | HLA-B SBT [Type] in Bone marrow by High resolution | LOINC | TRUE |  | 0.748 | 0 |
-| 46235198 | Antipsychotics drug panel - Urine by Screen method | LOINC | TRUE |  | 0.748 | 0 |
-| 4097590 | Human leukocyte antigen DRB1 genotype determination | SNOMED | TRUE |  | 0.746 | 0 |
-| 46236732 | Noninvasive prenatal fetal 13 and 18 and 21 aneuploidy panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.746 | 3,640 |
-| 3053279 | X and Y chromosome [Interpretation] in Blood or Marrow by FISH--post bone marrow transplant | LOINC | TRUE |  | 0.746 | 0 |
-| 3030682 | Semen analysis post vasectomy panel | LOINC | TRUE |  | 0.745 | 1,660 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.745 | 237,200 |
-| 37020081 | Noninvasive prenatal fetal aneuploidy and microdeletion panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.745 | 0 |
-| 40758322 | Chromosome analysis.interphase [Interpretation] in Chorionic villus sample by FISH Narrative | LOINC | TRUE |  | 0.745 | 0 |
-| 3025311 | HLA-B [Type] | LOINC | TRUE |  | 0.744 | 35,120 |
-| 1988185 | Stimulants drug panel - Urine by Screen method | LOINC | TRUE |  | 0.743 | 0 |
-| 40760412 | HLA-DRB1 [Type] by High resolution | LOINC | TRUE |  | 0.743 | 3,250 |
-| 40760413 | HLA-DRB3 [Type] by High resolution | LOINC | TRUE |  | 0.743 | 3,250 |
-| 4095326 | Human leukocyte antigen DRB3 genotype determination | SNOMED | TRUE |  | 0.743 | 0 |
-| 1469476 | Anti-hypertensive drug panel - Urine | LOINC | TRUE |  | 0.742 | 0 |
-| 3007245 | HLA-A+B [Type] | LOINC | TRUE |  | 0.741 | 0 |
-| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.739 | 0 |
-| 40760417 | HLA-DRB1 [Type] | LOINC | TRUE |  | 0.735 | 12,440 |
-| 46236982 | HLA-A [Type] by Low resolution | LOINC | TRUE |  | 0.734 | 11,720 |
-| 40767137 | KIR gene allele 3DL1 [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.734 | 0 |
-| 3040541 | Urinalysis other formed elements panel - Urine by Computer assisted method | LOINC | TRUE |  | 0.733 | 0 |
-| 3043464 | HLA-A2 SBT [Type] by High resolution | LOINC | TRUE |  | 0.733 | 0 |
-| 4236973 | HLA-A serotyping | SNOMED | TRUE |  | 0.732 | 0 |
-| 46236302 | HLA-C [Type] by High resolution typing | LOINC | TRUE |  | 0.732 | 3,220 |
-| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.731 | 2,795,540 |
-| 40765090 | Chromosome analysis panel - Blood from Fetus by G-banded | LOINC | TRUE |  | 0.730 | 0 |
-| 3049875 | Spermatozoa morphology panel | LOINC | TRUE |  | 0.730 | 0 |
-| 3047015 | HLA-C SBT [Type] by High resolution | LOINC | TRUE |  | 0.730 | 0 |
-| 1617363 | Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE |  | 0.728 | 0 |
-| 46236725 | Fetal Chromosome 21 trisomy [Presence] based on Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.728 | 0 |
-| 1092152 | HBG1 gene mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.727 | 0 |
-| 1617152 | Noninvasive prenatal fetal aneuploidy and 22q11.2 deletion panel - Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE |  | 0.727 | 0 |
-| 21493621 | Subtelomere analysis in Bone marrow by FISH | LOINC | TRUE |  | 0.727 | 0 |
-| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.723 | 0 |
-| 36032057 | Opioids panel - Urine by Screen method | LOINC | TRUE |  | 0.723 | 0 |
-| 4211232 | Semen analysis, motility and count | SNOMED | TRUE |  | 0.720 | 113,630 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.719 | 0 |
-| 3043937 | Drugs identified in Specimen by Confirmatory method | LOINC | TRUE |  | 0.714 | 1,700 |
-| 4043595 | Semen examination - general | SNOMED | TRUE |  | 0.709 | 232,050 |
-| 36660656 | CBC W Differential panel - Stem cell product | LOINC | TRUE |  | 0.694 | 0 |
-| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.686 | 0 |
-| 40768795 | Lymph node Pathology biopsy report | LOINC | TRUE |  | 0.679 | 0 |
-| 43533728 | Pathology report preliminary diagnosis [Interpretation] in Specimen | LOINC | TRUE |  | 0.670 | 716,020 |
-| 1617658 | Protocol used for examination of sentinel lymph nodes | LOINC | TRUE |  | 0.653 | 0 |
-| 37019862 | Sentinel lymph nodes with metastasis [#] in Cancer specimen | LOINC | TRUE | 1 | 0.648 | 0 |
-| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.645 | 0 |
-| 3027275 | Pathology report comments [Interpretation] Narrative | LOINC | TRUE |  | 0.643 | 10,175,810 |
-| 36203178 | Sentinel lymph nodes examined [#] in Cancer specimen by Light microscopy | LOINC | TRUE | 1 | 0.639 | 0 |
-| 4107184 | Cytopathology interpretation | SNOMED | TRUE |  | 0.636 | 0 |
-| 3039150 | Biopsy [Interpretation] in Specimen Narrative | LOINC | TRUE |  | 0.636 | 76,070 |
-| 36768184 | Sentinel Lymph Nodes | Cancer Modifier | TRUE |  | 0.631 | 0 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.624 | 0 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
+| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 394,272,380 |
+| 3023602 | Cholesterol in HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 3,073,020 |
+| 42868678 | Cholesterol non HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 483,670 |
+| 42868674 | Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma | LOINC | TRUE | /10*3 | 1.000 | 0 |
+| 3016087 | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 1,334,960 |
+| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 1.000 | 394,980,000 |
+| 3021466 | Microscopic observation [Identifier] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 1.000 | 17,550 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3045186 | Salmonella enteritidis H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3045198 | Salmonella typhimurium H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3044613 | Salmonella typhi H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3038085 | Salmonella paratyphi A H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3021820 | Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 3052884 | Salmonella typhi H D Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.980 | 0 |
+| 3030938 | Salmonella paratyphi A O Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.976 | 0 |
+| 3011418 | Salmonella paratyphi B O Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.974 | 0 |
+| 3002522 | Salmonella paratyphi A H Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.968 | 0 |
+| 3044332 | Salmonella typhimurium H Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.967 | 0 |
+| 3000250 | Salmonella paratyphi B H Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.966 | 0 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 3044323 | Salmonella enteritidis H Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.965 | 0 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
+| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.955 | 1,125,480 |
+| 3037615 | Salmonella typhi H Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.954 | 13,150 |
+| 3019444 | Salmonella typhimurium Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.952 | 0 |
+| 3000126 | Salmonella paratyphi A Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.951 | 6,060 |
+| 3045480 | Salmonella paratyphi C H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.950 | 0 |
+| 3003004 | Salmonella paratyphi B Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.948 | 13,150 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
+| 3023884 | Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.944 | 5,105,590 |
+| 3044808 | Salmonella paratyphi A O Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.944 | 0 |
+| 3044621 | Salmonella typhi O Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.943 | 0 |
+| 3020189 | Cholesterol in HDL 2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.939 | 9,530 |
+| 3008700 | Salmonella typhi H D Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.939 | 0 |
+| 3011163 | Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.938 | 75,064,970 |
+| 3033773 | Salmonella paratyphi A H Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.937 | 0 |
+| 3022667 | Microscopic observation [Identifier] in Cervix by Wet preparation | LOINC | TRUE |  | 0.936 | 0 |
+| 3033443 | Salmonella paratyphi B O Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.935 | 0 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 3003007 | Microscopic observation [Identifier] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.932 | 2,520 |
+| 3012702 | Salmonella paratyphi B H Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.930 | 0 |
+| 3005561 | Cholesterol in HDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.930 | 0 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3006595 | Microscopic observation [Identifier] in Genital specimen by Wet preparation | LOINC | TRUE |  | 0.922 | 50,450 |
+| 3037978 | Salmonella typhimurium Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.921 | 0 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
+| 3004652 | Salmonella typhi O D Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.915 | 0 |
+| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.915 | 9,094,230 |
+| 3000855 | Microscopic observation [Identifier] in Vaginal fluid by Gram stain | LOINC | TRUE |  | 0.914 | 0 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
+| 3044491 | Cholesterol non HDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.912 | 60,248,620 |
+| 3049783 | Cholesterol in HDL/Cholesterol in HDL+VLDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 0 |
+| 3037960 | Salmonella typhi O Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.908 | 0 |
+| 3007070 | Cholesterol in HDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.907 | 120,196,300 |
+| 3019900 | Cholesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.905 | 3,139,390 |
+| 40759253 | Cholesterol in HDL 2a [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.904 | 1,620 |
+| 3045001 | Cholesterol in LDL/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.900 | 71,410 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
+| 40757504 | Cholesterol.non-esterified [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.900 | 0 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 40759254 | Cholesterol in HDL 2b [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.894 | 0 |
+| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.892 | 3,170,000 |
+| 3040595 | Microscopic observation [Identifier] in Vaginal fluid by Cyto stain.thin prep | LOINC | TRUE |  | 0.889 | 0 |
+| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.888 | 6,720,790 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
+| 3001308 | Cholesterol in LDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.883 | 3,110,520 |
+| 3034773 | Microscopic observation [Identifier] in Vaginal fluid by Non-gynecological cytology method | LOINC | TRUE |  | 0.881 | 0 |
+| 3012236 | Microscopic observation [Identifier] in Specimen by Wet preparation | LOINC | TRUE |  | 0.881 | 175,490 |
+| 3025472 | Microscopic observation [Identifier] in Body fluid by Wet preparation | LOINC | TRUE |  | 0.881 | 0 |
+| 3013104 | Cholesterol.total/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.880 | 9,710 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 40760960 | Microscopic observation [Identifier] in Urethra by Wet preparation | LOINC | TRUE |  | 0.876 | 0 |
+| 3022487 | Cholesterol in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 28,650 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.873 | 34,820 |
+| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.872 | 544,310 |
+| 3030792 | Cholesterol in HDL [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.871 | 0 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.869 | 232,970 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.867 | 64,470 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.867 | 0 |
+| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.864 | 0 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.862 | 487,640 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 3036071 | Salmonella sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.859 | 0 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
+| 3027939 | Cholesterol in HDL/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 142,360 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.849 | 4,788,950 |
+| 3010132 | Cholesterol in LDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.849 | 111,830 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
+| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.845 | 78,560 |
+| 40758736 | Triglyceride/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.844 | 13,170 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
+| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.841 | 534,400 |
+| 3002109 | Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.839 | 11,690,630 |
+| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.838 | 350,670 |
+| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.834 | 1,267,800 |
+| 40758961 | Cholesterol esters [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.832 | 0 |
+| 40757500 | Chloride [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.821 | 6,590 |
+| 3028195 | Cholesterol.non-esterified [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.793 | 0 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
+| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
+| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
+| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
+| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5769 | -syto |  |  | 5695 | 4049 | 100% | name | 100 |  |  | N[356];A[16];AA[838] |  | -Irtosolututkimus, muu |  |  |  | Microscopic observation [Identifier] in Specimen by Cyto stain |
-| 5770 | b-erybla,osatutkimus(19978b-erybla) | e9/l | e9/l | 1577 | 976 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 5771 | b-erybla,osatutkimus(b-erybla) | e9/l | e9/l | 3732 | 1897 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 5772 | b-hlaad |  |  | 1527 | 1502 | 96% | name | 100 |  |  | N[358] |  | B -HLA-A, DNA-tutkimus |  | Blood |  | HLA-A [Type] in Blood by Molecular genetics method |
-| 5773 | b-hlabd |  |  | 1638 | 1537 | 96% | name | 100 |  |  | N[369] |  | B -HLA-B, DNA-tutkimus |  | Blood |  | HLA-B [Type] in Blood by Molecular genetics method |
-| 5774 | b-hladrbd |  |  | 1486 | 1463 | 96% | name | 100 |  |  | N[346] |  | B -HLA-DRB, DNA-tutkimus |  | Blood |  | HLA-DRB [Type] in Blood by Molecular genetics method |
-| 5775 | b-kromhem |  |  | 664 | 599 | 100% | name | 100 |  |  | N[35] |  | B -Kromosomitutkimus, hematologinen |  | Blood |  | Chromosome analysis [Interpretation] in Blood |
-| 5776 | b-kromos |  |  | 1994 | 1944 | 97% | name | 100 |  |  | N[398] |  | B -Kromosomitutkimus |  | Blood |  | Chromosome analysis [Interpretation] in Blood |
-| 5777 | b-mito,osatutkimus |  |  | 606 | 557 | 100% | name | 100 |  |  | N[29] |  |  |  | Blood |  | Mitogen stimulated gamma interferon [Units/volume] in Blood |
-| 5778 | b-nil,osatutkimus |  |  | 649 | 595 | 100% | name | 100 |  |  | N[29] |  |  |  | Blood |  | Unstimulated gamma interferon [Units/volume] in Blood |
-| 5779 | b-nipttri |  |  | 2476 | 2222 | 96% | name | 100 |  |  | N[399] |  | B -Sikiön trisomiatutkimus äidin verinäytteestä |  | Blood |  | Fetal trisomy panel - Maternal blood |
-| 5780 | b-pvk+t,osatutkimus |  |  | 1055 | 309 | 100% | name | 100 |  |  | N[1055] |  |  |  | Blood |  | CBC panel - Blood |
-| 5781 | b-pvk+t,osatutkimus2474 |  |  | 632 | 183 | 100% | name | 100 |  |  | N[632] |  |  |  | Blood |  | CBC panel - Blood |
-| 5782 | b-tb1,osatutkimus |  |  | 646 | 593 | 100% | name | 100 |  |  | N[143] | BELOW 48% |  |  | Blood |  | Mycobacterium tuberculosis TB1 stimulated gamma interferon [Units/volume] in Blood |
-| 5783 | b-tb2,osatutkimus |  |  | 648 | 595 | 100% | name | 100 |  |  | N[143] | BELOW 48% |  |  | Blood |  | Mycobacterium tuberculosis TB2 stimulated gamma interferon [Units/volume] in Blood |
-| 5784 | bm-kromos |  |  | 4235 | 3554 | 99% | name | 100 |  |  | N[839];A[34] |  | Bm-Kromosomitutkimus |  | Bone marrow |  | Chromosome analysis [Interpretation] in Bone marrow |
-| 5785 | bm-mggfe | form | form | 660 | 470 | 5% | name+unit | 100 |  |  |  |  | Bm-Luuydintutkimus, MGG- ja rautavärjäys |  | Bone marrow |  | Microscopic observation [Identifier] in Bone marrow by May-Grunwald-Giemsa and Iron stain |
-| 5786 | bm-mggfe |  |  | 12278 | 7151 | 95% | name | 100 |  |  | N[2124];A[106] |  | Bm-Luuydintutkimus, MGG- ja rautavärjäys |  | Bone marrow |  | Microscopic observation [Identifier] in Bone marrow by May-Grunwald-Giemsa and Iron stain |
-| 5787 | e-rdw,osatutkimus(19976e-rdw) | % | % | 1578 | 976 | 100% | name+unit+values | 0 | [12, 13, 13, 13, 13, 13, 14, 14, 14] | AF[0,15] AM[0,14] | N[1478];A[100] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 5788 | e-rdw,osatutkimus(e-rdw) | % | % | 3731 | 1897 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] | AF[0,15] AM[0,14] | N[3515];A[216] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 5789 | hpvaptimapanther,apututkimustulostensiirtoon |  |  | 649 | 447 | 100% | name | 100 |  |  |  | POS 37%, NEG 63% |  |  |  |  | Human papillomavirus high risk [Presence] in Specimen by NAA with probe detection |
-| 5790 | huume-jalääkeainetutkimus,laaja,varmistus |  |  | 749 | 181 | 100% | name | 100 |  |  | N[36] | NEG 3% |  |  |  |  | Drugs and medications confirmation panel |
-| 5791 | keliakiaperustutkimuspaketti |  |  | 2590 | 2548 | 100% | name | 100 |  |  | N[1278] |  |  |  |  |  | Celiac disease panel - Serum or Plasma |
-| 5792 | kilpirauhasentutkimuspaketti |  |  | 9919 | 7371 | 100% | name | 100 |  |  | N[4933] |  |  |  |  |  | Thyroid function panel - Serum or Plasma |
-| 5793 | laajatutkimuspaketti,mies |  |  | 5536 | 3990 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 5794 | laajatutkimuspaketti,nainen |  |  | 2800 | 2293 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 5795 | ln-padsent |  |  | 3157 | 2991 | 100% | name | 100 |  |  | N[151];A[61];AA[75] |  | Ln-Vartijaimusolmuketutkimus (sentinel node) |  | Lymph node |  | Pathology study [Interpretation] in Sentinel lymph node |
-| 5796 | p-krea,osatutki4600 | umol/l | umol/l | 589 | 161 | 98% | name+unit+values | 0 | [54, 62, 70, 77, 87, 98, 111, 127, 157] | AF[50,90] AM[60,100] | N[296];A[293] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 5797 | p-krea,osatutkimus | umol/l | umol/l | 914 | 283 | 99% | name+unit+values | 0 | [58, 64, 69, 73, 80, 87, 96, 107, 135] | AF[50,90] AM[60,100] | N[576];A[338] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 5798 | perusteellinentutkimuspaketti |  |  | 2925 | 2457 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 5799 | perustutkimus,esitiedot |  |  | 7384 | 4810 | 100% | name | 100 |  |  | N[982] |  |  |  |  |  |  |
-| 5800 | perustutkimus,esitiedot(u-tutkesi) |  |  | 655 | 486 | 100% | name | 100 |  |  | N[655] |  |  |  |  |  |  |
-| 5801 | pt-sper-1 |  |  | 766 | 664 | 99% | name | 98.83 |  |  | N[60];A[15] | POS 4%, NEG 21% | Pt-Siemennestetutkimus, suppea |  | Patient |  | Semen analysis panel - Semen |
-| 5802 | pt-sper-2 |  |  | 516 | 435 | 93% | name | 100 |  |  | N[28] |  | Pt-Siemennestetutkimus, laaja |  | Patient |  | Semen analysis panel - Semen |
-| 5803 | pt-sper-3 |  |  | 745 | 645 | 100% | name | 100 |  |  |  |  | Pt-Siemennestetutkimus, laaja lisätutkimuksin |  | Patient |  | Semen analysis panel - Semen |
-| 5804 | syto |  |  | 1107 | 814 | 100% | name | 100 |  |  |  |  |  | -Irtosolututkimus, muu; Peritoneaalinesteen irtosolututkimus; Bronkuseritteen irtosolututkimus; Likvorin irtosolututkimus; Mahalaukun irtosolututkimus; Nenän irtosolututkimus; Pleuranesteen irtosolututkimus; Rintarauhaseritteen irtosolututkimus; Virtsan irtosolututkimus; Ysköksen irtosolututkimus; Kohdun irtosolututkimus; Irtosolututkimus, nivelneste; Irtosolututkimus, poskiontelo; Irtosolututkimus, silmän sidekalvo |  |  | Microscopic observation [Identifier] in Specimen by Cyto stain |
-| 5805 | ts-kromhem |  |  | 895 | 734 | 100% | name | 100 |  |  | N[17] |  | Ts-Kromosomitutkimus, hematologinen |  | Tissue |  | Chromosome analysis [Interpretation] in Tissue |
-| 5806 | u-huumlct |  |  | 17848 | 4927 | 100% | name | 100 |  |  | N[8151] | POS <1%, NEG 5% | U -Huume- ja lääkeainetutkimus, laaja, varmistus |  | Urine |  | Drugs and medications confirmation panel - Urine |
-| 5807 | u-laajahuume-jalääkeainetutkimus |  |  | 709 | 90 | 100% | name | 100 |  |  |  | NEG 4% |  |  | Urine |  | Drugs and medications panel - Urine |
-| 5808 | u-laajahuume-jalääkeainetutkimus,semikvantitatiivinen |  |  | 771 | 157 | 100% | name | 100 |  |  |  | NEG 12% |  |  | Urine |  | Drugs and medications semiquantitative panel - Urine |
-| 5809 | u-tutk-1 |  |  | 10761 | 4570 | 100% | name+values | 93.26 | [0, 0, 1, 2, 5, 5, 5, 6, 7] |  | N[768];A[87] | POS 3%, NEG 3% | U -Virtsatutkimus 1 |  | Urine |  | Urinalysis panel - Urine |
-| 5810 | u-tutk-2 |  |  | 2373 | 1480 | 100% | name | 100 |  |  | N[53] |  | U -Virtsatutkimus 2 |  | Urine |  | Urinalysis complete panel - Urine |
+| 6058 | b-hkrhoi |  |  | 155 | 130 | 90% | name+values | 0 | [0.3, 0.32, 0.36, 0.38, 0.4, 0.42, 0.44, 0.46, 0.49] |  | A[65] |  |  |  | Blood |  | Hematocrit [Volume Fraction] of Blood |
+| 6059 | fl-gyn-hoi |  |  | 722 | 625 | 100% | name | 100 |  |  | N[54] |  |  |  | Vaginal discharge |  | Microscopic observation [Identifier] in Vaginal fluid by Wet preparation |
+| 6060 | fp-kolhdl | mmol/l | mmol/l | 1223 | 406 | 100% | name+unit+values | 0 | [0.97, 1.1, 1.22, 1.33, 1.44, 1.55, 1.7, 1.88, 2.12] | AF[1,] AM[1,] | A[148] |  |  |  | Fasting plasma |  | Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting |
+| 6061 | fs-kol/hdl/mbo |  |  | 163 | 135 | 100% | name+values | 0 | [2.1, 2.2, 2.4, 2.6, 2.8, 3.1, 3.3, 3.6, 4] |  |  |  |  |  | Fasting serum |  | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma --fasting |
+| 6062 | fs-non-hdl/mbo | mmol/l | mmol/l | 163 | 135 | 100% | name+unit+values | 0 | [2, 2.2, 2.4, 2.6, 2.8, 3.1, 3.3, 3.7, 4.2] |  |  |  |  |  | Fasting serum |  | Cholesterol non HDL [Moles/volume] in Serum or Plasma --fasting |
+| 6063 | kol-hdl/kol | mmol/l | mmol/l | 129 | 102 | 100% | name+unit+values | 0 | [0.2, 0.23, 0.26, 0.29, 0.31, 0.33, 0.35, 0.39, 0.44] |  | N[129] |  |  |  |  |  | Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma |
+| 6064 | kol/hdl |  | ratio | 397 | 276 | 100% | name+unit+values | 0 | [2.3, 2.7, 2.9, 3.2, 3.4, 3.7, 4, 4.5, 5] |  | N[207];A[71];H[36] |  |  |  |  |  | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma |
+| 6065 | kol/hdl-su |  | ratio | 980 | 739 | 100% | name+unit+values | 0.1 | [2.5, 2.7, 2.9, 3.1, 3.4, 3.6, 3.8, 4.3, 4.9] |  | H[249] |  |  |  |  |  | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma |
+| 6066 | kol/hdlsuh |  | ratio | 67038 | 40389 | 100% | name+unit+values | 0.06 | [2.3, 2.6, 2.9, 3.1, 3.4, 3.7, 4, 4.5, 5.3] |  | N[12];A[10] |  |  |  |  |  | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma |
+| 6067 | non-hdl(paasto) |  |  | 9008 | 7024 | 100% | name+values | 0.1 | [2.1, 2.5, 2.8, 3.1, 3.4, 3.6, 3.9, 4.3, 4.8] |  | N[3220];H[1510] |  |  |  |  |  | Cholesterol non HDL [Moles/volume] in Serum or Plasma --fasting |
+| 6068 | non-hdlvv65 |  |  | 250 | 226 | 100% | name+values | 0 | [2.1, 2.4, 2.6, 2.8, 3.2, 3.4, 3.6, 3.9, 4.5] |  | N[188];H[62] |  |  |  |  |  | Cholesterol non HDL [Moles/volume] in Serum or Plasma |
+| 6069 | p-clhoi | mmol/l | mmol/l | 161 | 125 | 100% | name+unit+values | 0 | [97, 99, 101, 102, 103, 105, 106, 107, 108] |  | A[17] |  |  |  | Plasma |  | Chloride [Moles/volume] in Serum or Plasma |
+| 6070 | p-khoi |  |  | 242 | 195 | 84% | name+values | 0 | [3.4, 3.6, 3.7, 3.9, 4, 4.1, 4.3, 4.5, 4.7] |  | A[28] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 6071 | p-ko-hdl | mmol/l | mmol/l | 298 | 275 | 83% | name+unit+values | 0 | [0.91, 1.03, 1.14, 1.24, 1.33, 1.42, 1.52, 1.65, 1.91] |  | N[215];L[83] |  |  |  | Plasma |  | Cholesterol in HDL [Moles/volume] in Serum or Plasma |
+| 6072 | p-nahoi | mmol/l | mmol/l | 289 | 235 | 100% | name+unit+values | 0 | [132, 134, 135, 137, 139, 140, 141, 142, 144] |  | A[121] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 6073 | p-non-hdl. |  |  | 9467 | 8794 | 100% | name+values | 0.41 | [1.6, 1.8, 2.1, 2.3, 2.6, 2.8, 3.2, 3.5, 4.1] |  |  |  |  |  | Plasma |  | Cholesterol non HDL [Moles/volume] in Serum or Plasma |
+| 6074 | p-tnt-hoi |  |  | 157 | 93 | 89% | name | 94.27 |  |  |  | BELOW 92% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 6075 | p-tnthoi |  |  | 202 | 174 | 95% | name | 100 |  |  |  | NEG 50%, BELOW 45% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 6076 | pt-ekghoi |  |  | 14150 | 4665 | 100% | name | 100 |  |  | N[89] |  |  |  | Patient |  | 12 lead EKG panel |
+| 6077 | s-kol/hdl |  |  | 744 | 435 | 100% | name+values | 37.5 | [2.1, 2.3, 2.6, 2.7, 2.9, 3.1, 3.4, 3.8, 4.4] |  |  |  |  |  | Serum |  | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma |
+| 6078 | s-w-h:a |  |  | 1091 | 1021 | 99% | name | 100 |  | AF[,320] AM[,320] | N[207] | BELOW 98% |  |  | Serum |  | Salmonella paratyphi A H Ab [Titer] in Serum by Agglutination |
+| 6079 | s-w-h:b | titre | titre | 338 | 318 | 31% | name+unit+values | 0 | [160, 160, 320, 320, 320, 320, 640, 640, 2500] | AF[,320] AM[,320] | N[14];A[110];H[23] |  |  |  | Serum |  | Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination |
+| 6080 | s-w-h:b |  |  | 761 | 726 | 69% | name | 95.8 |  | AF[,320] AM[,320] | N[179];H[14] | BELOW 92% |  |  | Serum |  | Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination |
+| 6081 | s-w-h:d | titre | titre | 161 | 144 | 15% | name+unit+values | 0 | [160, 160, 320, 320, 320, 640, 640, 1280, 2500] | AF[,320] | A[56];H[12] |  |  |  | Serum |  | Salmonella typhi H Ab [Titer] in Serum by Agglutination |
+| 6082 | s-w-h:d |  |  | 938 | 891 | 85% | name | 97.76 |  | AF[,320] AM[,320] | N[197];A[6] | BELOW 95% |  |  | Serum |  | Salmonella typhi H Ab [Titer] in Serum by Agglutination |
+| 6083 | s-w-h:g.m | titre | titre | 121 | 113 | 11% | name+unit+values | 0 | [160, 160, 160, 320, 320, 320, 640, 640, 1280] | AF[,320] | N[7];A[36];H[9] |  |  |  | Serum |  | Salmonella enteritidis H Ab [Titer] in Serum by Agglutination |
+| 6084 | s-w-h:g.m |  |  | 978 | 920 | 89% | name | 98.16 |  | AF[,320] AM[,320] | N[192] | BELOW 96% |  |  | Serum |  | Salmonella enteritidis H Ab [Titer] in Serum by Agglutination |
+| 6085 | s-w-h:i | titre | titre | 243 | 225 | 22% | name+unit+values | 0 | [160, 160, 160, 160, 320, 320, 320, 640, 640] | AF[,320] AM[,320] | N[15];A[42];H[17] |  |  |  | Serum |  | Salmonella typhimurium H Ab [Titer] in Serum by Agglutination |
+| 6086 | s-w-h:i |  |  | 856 | 811 | 78% | name | 97.78 |  | AF[,320] AM[,320] | N[177] | BELOW 95% |  |  | Serum |  | Salmonella typhimurium H Ab [Titer] in Serum by Agglutination |
 

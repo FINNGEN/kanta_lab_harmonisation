@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 7161,
+      "loinc_name_guess": "BK virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7162,
+      "loinc_name_guess": "JC virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7163,
+      "loinc_name_guess": "JC virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7164,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7165,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7166,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7167,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7168,
+      "loinc_name_guess": "BK virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7169,
+      "loinc_name_guess": "BK virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7170,
+      "loinc_name_guess": "JC virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7171,
+      "loinc_name_guess": "JC virus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7172,
+      "loinc_name_guess": "JC virus DNA [Units/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 7173,
+      "loinc_name_guess": "BK virus DNA [Units/volume] (viral load) in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 7174,
+      "loinc_name_guess": "BK virus DNA [Units/volume] (viral load) in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 7175,
+      "loinc_name_guess": "BK virus DNA [Units/volume] (viral load) in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 7176,
+      "loinc_name_guess": "HIV 1 RNA [Units/volume] (viral load) in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 7177,
+      "loinc_name_guess": "HIV 1 RNA [Units/volume] (viral load) in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 7178,
+      "loinc_name_guess": "JC virus DNA [Units/volume] (viral load) in Plasma by NAA with probe detection"
+    },
+    {
+      "row_id": 7179,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7180,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7181,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7182,
+      "loinc_name_guess": "BK virus DNA [Units/volume] (viral load) in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7183,
+      "loinc_name_guess": "BK virus DNA [Units/volume] (viral load) in Urine by NAA with probe detection"
+    },
+    {
+      "row_id": 7184,
+      "loinc_name_guess": "JC virus DNA [Units/volume] (viral load) in Urine by NAA with probe detection"
+    }
+  ],
+  "reflection": "This group consists entirely of viral nucleic acid tests (BK virus, JC virus, HIV-1, and RSV) with several data-quality quirks:\n\n- **Quantitative code vs. qualitative reporting:** Several BK and JC virus codes carry `(kvant)` in `LongName` or `TEST_NAME` (`-bkvnh`, `-jcvnh`, `bkvnh`, `jcvnh`), yet `pos_neg_p` shows 88–99% `POS`/`NEG` text results (rows 7161, 7163, 7169, 7171). Following the `pos_neg_p` threshold, those were mapped as `[Presence]`, whereas `bk-virus,nukleiinihappo(kvant)` (row 7168) sits right at `NEG 79%` (just below 80%), highlighting a borderline ambiguity where some labs may have encoded undetectable viral loads (`<limit`) as `Neg`.\n- **Unitless below-detection-limit rows:** Quantitative plasma and urine viral loads (`p-bkvnh`, `p-hiv1nh`, `p-jcvnh`, `u-bkvnh`, `u-jcvnh`) split into separate unitless rows containing 89–99% `BELOW` results (`<limit`). Also `u/ml` appears alongside `iu/ml` (rows 7173 vs 7174, 7176, 7182), where `u/ml` is likely a local abbreviation for `IU/ml` or `copies/ml`—knowing whether `u/ml` represents IU/mL or copies/mL (`[#/volume]`) would sharpen the property distinction.\n- **Missing specimen prefixes:** Many codes omit the specimen or use a leading hyphen (`-`) with several typos in RSV (`nukeliinihapon`, `(kav)`, `(kva)`), defaulting to `in Specimen` even when clinical specimens like respiratory tract or urine/plasma are typical."
+}

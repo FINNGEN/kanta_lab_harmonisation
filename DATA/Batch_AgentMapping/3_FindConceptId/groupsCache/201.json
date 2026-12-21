@@ -1,0 +1,424 @@
+{
+  "rows": [
+    {
+      "row_id": 8856,
+      "omop_concept_id": "36304378",
+      "omop_concept_name": "Cephalosporin resistance blaCTX-M gene [Presence] by Molecular method",
+      "reasoning": "Cephalosporin resistance blaCTX-M gene bcs ctx-m-geeni in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 96% ; no system in LOINC concept whereas TEST_NAME b- indicates Blood ; by Molecular method bcs geeni indicates genetic molecular detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies b- (Blood) whereas the LOINC concept has no specimen specified."
+        }
+      ]
+    },
+    {
+      "row_id": 8857,
+      "omop_concept_id": "36203847",
+      "omop_concept_name": "Colistin resistance mcr-1 gene [Presence] by Molecular method",
+      "reasoning": "Colistin resistance mcr-1 gene bcs mcr-1-geeni in TEST_NAME ; [Presence] bcs value_missing_p 100 and resistance gene screening test ; no system in LOINC concept whereas TEST_NAME b- indicates Blood ; by Molecular method bcs geeni indicates genetic molecular detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies b- (Blood) whereas the LOINC concept has no specimen specified."
+        }
+      ]
+    },
+    {
+      "row_id": 8858,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because the only mecA+mecC candidate (36203839) specifies in Nose which contradicts b- (Blood) in TEST_NAME, while 3050167 covers only mecA and omits mecC.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 8859,
+      "omop_concept_id": "40765022",
+      "omop_concept_name": "Vancomycin resistance vanA + vanB genes [Presence] by Molecular method",
+      "reasoning": "Vancomycin resistance vanA + vanB genes bcs vana/b-geeni in TEST_NAME ; [Presence] bcs value_missing_p 100 and resistance gene screening test ; no system in LOINC concept whereas TEST_NAME b- indicates Blood ; by Molecular method bcs geeni indicates genetic molecular detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies b- (Blood) whereas the LOINC concept has no specimen specified."
+        }
+      ]
+    },
+    {
+      "row_id": 8860,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs ca12-5antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and reference_ranges AF[0,35] ; in Serum or Plasma bcs no specimen stated in TEST_NAME but values and AF[0,35] match serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002384",
+          "reason": "No specimen is stated in TEST_NAME, though AF[0,35] strongly favors Serum or Plasma over Body fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 8861,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs ca15-3antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 11 to 345 ; in Serum or Plasma bcs no specimen stated in TEST_NAME but values match routine serum or plasma CA 15-3",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027089",
+          "reason": "No specimen is stated in TEST_NAME, though routine u/ml values favor Serum or Plasma over Body fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 8862,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs ca19-9antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 6 to 1140 ; in Serum or Plasma bcs no specimen stated in TEST_NAME but values match routine serum or plasma CA 19-9",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020472",
+          "reason": "No specimen is stated in TEST_NAME, though routine u/ml values favor Serum or Plasma over Body fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 8863,
+      "omop_concept_id": "3004762",
+      "omop_concept_name": "Giardia lamblia Ag [Presence] in Stool",
+      "reasoning": "Giardia lamblia Ag bcs giarag in TEST_NAME and F -Giardia, antigeeni in LongName ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 4%, NEG 90% ; in Stool bcs f- in TEST_NAME and Feces prefix_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014008",
+          "reason": "TEST_NAME and LongName state Giardia without naming the species lamblia, though human stool Giardia antigen assays target Giardia lamblia."
+        }
+      ]
+    },
+    {
+      "row_id": 8864,
+      "omop_concept_id": "3033888",
+      "omop_concept_name": "Pepsinogen I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Pepsinogen I bcs pepsin1 in TEST_NAME and Pepsinogeeni I in analyte_meaning ; [Mass/volume] bcs UNIT ug/l and value_deciles 39.9 to 113.4 ; in Serum or Plasma bcs fp- in TEST_NAME and Fasting plasma prefix_meaning with no fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME prefix fp- specifies fasting plasma, which is not represented in the candidate LOINC concept."
+        }
+      ]
+    },
+    {
+      "row_id": 8865,
+      "omop_concept_id": "3033888",
+      "omop_concept_name": "Pepsinogen I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Pepsinogen I bcs pepsin1 in TEST_NAME and fS-Pepsinogeeni I in LongName ; [Mass/volume] bcs UNIT ug/l and reference_ranges AF[30,160] AM[30,160] ; in Serum or Plasma bcs fs- in TEST_NAME and Fasting serum prefix_meaning with no fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME prefix fs- specifies fasting serum, which is not represented in the candidate LOINC concept."
+        }
+      ]
+    },
+    {
+      "row_id": 8866,
+      "omop_concept_id": "3033888",
+      "omop_concept_name": "Pepsinogen I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Pepsinogen I bcs pepsin1 in TEST_NAME and fS-Pepsinogeeni I in LongName ; [Mass/volume] bcs pos_neg_p ABOVE 59%, BELOW 12% and value_missing_p 77.67 indicating censored quantitative ug/l measurements ; in Serum or Plasma bcs fs- in TEST_NAME and Fasting serum prefix_meaning with no fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit is recorded in this row and the fasting qualifier from fs- is absent in the candidate."
+        }
+      ]
+    },
+    {
+      "row_id": 8867,
+      "omop_concept_id": "3022426",
+      "omop_concept_name": "Pepsinogen II [Mass/volume] in Serum or Plasma",
+      "reasoning": "Pepsinogen II bcs pepsin2 in TEST_NAME and fS-Pepsinogeeni II in LongName ; [Mass/volume] bcs UNIT ug/l and reference_ranges AF[3,15] AM[3,15] ; in Serum or Plasma bcs fs- in TEST_NAME and Fasting serum prefix_meaning with no fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME prefix fs- specifies fasting serum, which is not represented in the candidate LOINC concept."
+        }
+      ]
+    },
+    {
+      "row_id": 8868,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because Ly-Kudosantigeeni is a general HLA typing test whereas the candidate list contains only locus- or allele-specific HLA concepts (HLA-A, HLA-B, HLA-C, HLA-DR, HLA-B27) and HLA Ab, with no general HLA [Type] candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 8869,
+      "omop_concept_id": "3008898",
+      "omop_concept_name": "HLA-B27 [Presence]",
+      "reasoning": "HLA-B27 bcs hlab27 in TEST_NAME and Ly-Kudosantigeeni B27 in LongName ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 21%, NEG 76% ; no system in LOINC concept whereas ly- indicates Lymphocyte ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8870,
+      "omop_concept_id": "3008898",
+      "omop_concept_name": "HLA-B27 [Presence]",
+      "reasoning": "HLA-B27 bcs kudosantigeenib27 in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 77% ; no system in LOINC concept whereas ly- indicates Lymphocyte ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8871,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs p-ca12-5 in TEST_NAME and P -CA 12-5 antigeeni in LongName ; [Units/volume] bcs UNIT u/ml and reference_ranges AF[0,35] AM[0,35] ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8872,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs p-ca12-5 in TEST_NAME and P -CA 12-5 antigeeni in LongName ; [Units/volume] bcs value_deciles 7 to 52 and reference_ranges AF[,35] ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8873,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs ca12-5antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and reference_ranges AF[0,35] ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8874,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs p-ca15-3 in TEST_NAME and P -CA 15-3 antigeeni in LongName ; [Units/volume] bcs UNIT u/ml and reference_ranges AF[0,26] AM[0,25] ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8875,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs p-ca15-3 in TEST_NAME and P -CA 15-3 antigeeni in LongName ; [Units/volume] bcs reference_ranges AF[0,26] and value_missing_p 44.59 with pos_neg_p ABOVE 16% ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8876,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs ca15-3antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 10.6 to 297 ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8877,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs p-ca19-9 in TEST_NAME and P -CA 19-9 antigeeni in LongName ; [Units/volume] bcs UNIT u/ml and reference_ranges AF[0,27] AM[0,27] ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8878,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs p-ca19-9 in TEST_NAME and P -CA 19-9 antigeeni in LongName ; [Units/volume] bcs pos_neg_p ABOVE 8%, BELOW 82%, value_deciles 4 to 108, and reference_ranges AF[0,27] AM[0,27] ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8879,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs ca19-9antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 5.5 to 1148 ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8880,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs ca19-9antigeeni in TEST_NAME ; [Units/volume] bcs pos_neg_p BELOW 89% showing quantitative results cut at detection limit ; in Serum or Plasma bcs p- in TEST_NAME and Plasma prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8881,
+      "omop_concept_id": "3016407",
+      "omop_concept_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Fibrinogen bcs p-fibr in TEST_NAME and P -Fibrinogeeni in LongName ; [Mass/volume] bcs UNIT g/l and reference_ranges [2,4] ; in Platelet poor plasma bcs p- in TEST_NAME and Plasma prefix_meaning ; by Coagulation assay bcs no methodless LOINC candidate exists and standard fibrinogen is measured by coagulation assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052964",
+          "reason": "TEST_NAME does not explicitly state Clauss coagulation assay vs derived coagulation, though standard P-Fibr is the coagulation assay."
+        }
+      ]
+    },
+    {
+      "row_id": 8882,
+      "omop_concept_id": "3016407",
+      "omop_concept_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Fibrinogen bcs p-fibr in TEST_NAME and P -Fibrinogeeni in LongName ; [Mass/volume] bcs reference_ranges [2,4] and pos_neg_p ABOVE 7%, BELOW 25% ; in Platelet poor plasma bcs p- in TEST_NAME and Plasma prefix_meaning ; by Coagulation assay bcs no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052964",
+          "reason": "No unit or method is stated in the row, though reference_ranges [2,4] confirm g/l and standard P-Fibr uses coagulation assay."
+        }
+      ]
+    },
+    {
+      "row_id": 8883,
+      "omop_concept_id": "3016407",
+      "omop_concept_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Fibrinogen bcs p-fibrinogeeni in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 2.2 to 6.1 ; in Platelet poor plasma bcs p- in TEST_NAME and Plasma prefix_meaning ; by Coagulation assay bcs no methodless LOINC candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052964",
+          "reason": "TEST_NAME does not explicitly state Clauss coagulation assay vs derived coagulation."
+        }
+      ]
+    },
+    {
+      "row_id": 8884,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs s-ca12-5 in TEST_NAME and S -CA 12-5 antigeeni in LongName ; [Units/volume] bcs UNIT u/ml and reference_ranges [,35] ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8885,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs s-ca12-5 in TEST_NAME and S -CA 12-5 antigeeni in LongName ; [Units/volume] bcs pos_neg_p ABOVE 1%, BELOW 55%, value_deciles 8 to 100, and reference_ranges AF[,35] ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8886,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs ca12-5antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 7 to 281 ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8887,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs s-ca15-3 in TEST_NAME and S -CA 15-3 antigeeni in LongName ; [Units/volume] bcs UNIT u/ml and reference_ranges AF[,35] AM[,35] ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8888,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs s-ca15-3 in TEST_NAME and S -CA 15-3 antigeeni in LongName ; [Units/volume] bcs pos_neg_p ABOVE 7%, BELOW 67% and reference_ranges AF[,35] ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8889,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs ca15-3antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 7 to 45 ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8890,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs s-ca19-9 in TEST_NAME and S -CA 19-9 antigeeni in LongName ; [Units/volume] bcs UNIT u/ml and reference_ranges [,26] ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8891,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs s-ca19-9 in TEST_NAME and S -CA 19-9 antigeeni in LongName ; [Units/volume] bcs pos_neg_p ABOVE 2%, BELOW 89%, value_deciles 3 to 53, and reference_ranges [,26] ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8892,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs ca19-9antigeeni in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 5 to 571 ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8893,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs ca19-9antigeeni in TEST_NAME ; [Units/volume] bcs missing unit in extract and standard Finnish reporting in u/ml with pos_neg_p BELOW 20% ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8894,
+      "omop_concept_id": "3023763",
+      "omop_concept_name": "Trypsinogen [Mass/volume] in Serum or Plasma",
+      "reasoning": "Trypsinogen bcs trypg2 in TEST_NAME and S -Trypsinogeeni 2 in LongName with no Trypsinogen 2 candidate ; [Mass/volume] bcs UNIT ug/l and value_deciles 12.7 to 544.5 ; in Serum or Plasma bcs s- in TEST_NAME and Serum prefix_meaning",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME and LongName specify Trypsinogen 2 (isoform 2), whereas the candidate is unspecified Trypsinogen."
+        }
+      ]
+    },
+    {
+      "row_id": 8895,
+      "omop_concept_id": "3002395",
+      "omop_concept_name": "Porphobilinogen [Moles/volume] in Urine",
+      "reasoning": "Porphobilinogen bcs pbg in TEST_NAME and U -Porfobilinogeeni in LongName ; [Moles/volume] bcs UNIT umol/l and reference_ranges AF[0,9] ; in Urine bcs u- in TEST_NAME and Urine prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8896,
+      "omop_concept_id": "3034719",
+      "omop_concept_name": "Porphobilinogen [Presence] in Urine",
+      "reasoning": "Porphobilinogen bcs pbg in TEST_NAME and U -Porfobilinogeeni (kval) in LongName ; [Presence] bcs -o suffix, value_missing_p 100, and pos_neg_p NEG 90% ; in Urine bcs u- in TEST_NAME and Urine prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8897,
+      "omop_concept_id": "3016360",
+      "omop_concept_name": "Urobilinogen [Presence] in Urine",
+      "reasoning": "Urobilinogen bcs ubg in TEST_NAME and Urobilinogeeni in analyte_meaning ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 3%, NEG 97% ; in Urine bcs u- in TEST_NAME and Urine prefix_meaning ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8898,
+      "omop_concept_id": "3016360",
+      "omop_concept_name": "Urobilinogen [Presence] in Urine",
+      "reasoning": "Urobilinogen bcs ubg in TEST_NAME and U -Urobilinogeeni (kval) in LongName ; [Presence] bcs -o suffix, value_missing_p 100, and pos_neg_p POS 4%, NEG 56% ; in Urine bcs u- in TEST_NAME and Urine prefix_meaning ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 41 of 43 rows in group 201, leaving two unmapped due to candidate-list gaps: `ly-hla` (8868, general HLA typing) only had locus/allele-specific HLA candidates and no general `HLA [Type]`, and `b-meca/c-geeni` (8858) only had `mecA+mecC` specified `in Nose` (contradicting the blood prefix `b-`) or `mecA` alone. Other notable gaps in the candidates included no `--fasting` LOINC concepts for Pepsinogen I or II (`8864`-`8867`), no `Trypsinogen 2` isoform concept (`8894`, mapped cautiously to parent `Trypsinogen` at low certainty), and no `in Blood` specimen qualifier on the molecular resistance gene concepts (`8856`, `8857`, `8859`, where the earlier pass guessed `in Blood by NAA with probe detection` but only specimen-unspecified `by Molecular method` concepts exist). For `p-fibr` (`8881`-`8883`), LOINC lacks a methodless plasma fibrinogen concept so the standard `by Coagulation assay` (`3016407`) was chosen over `Coagulation.derived`."
+}

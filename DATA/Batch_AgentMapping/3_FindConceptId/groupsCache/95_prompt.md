@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,133 +142,166 @@ Here is group 95.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 4,132,310 |
-| 3041642 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 714,800 |
-| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.962 | 0 |
-| 723474 | SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.961 | 820,670 |
-| 3038546 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 714,730 |
-| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.956 | 0 |
-| 3040359 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 720,260 |
-| 40765160 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 720,310 |
-| 646724 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.948 | 0 |
-| 723479 | SARS-CoV-2 (COVID-19) IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.944 | 44,210 |
-| 645449 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.944 | 0 |
-| 1091602 | Human papilloma virus DNA [Presence] in Specimen | LOINC | TRUE |  | 0.936 | 0 |
-| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 16,821,960 |
-| 723473 | SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.935 | 28,850 |
-| 1988202 | SARS-CoV-2 (COVID-19) S protein IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.934 | 0 |
-| 36304464 | Human coronavirus OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 343,340 |
-| 3965970 | Human coronavirus 229E RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
-| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 109,410 |
-| 648299 | SARS-CoV-2 (COVID-19) IgA Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.933 | 0 |
-| 645895 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.930 | 0 |
-| 36304601 | Human coronavirus 229E RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 21,030 |
-| 1091424 | SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Specimen | LOINC | TRUE |  | 0.929 | 0 |
-| 1092421 | Human coronavirus OC43 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
-| 646769 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.929 | 0 |
-| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.926 | 134,970 |
-| 36305676 | Human coronavirus HKU1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 308,090 |
-| 3966673 | Human coronavirus OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 36304330 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 2,720 |
-| 1091709 | Human coronavirus NL63 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
-| 3964787 | Human coronavirus HKU1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.919 | 0 |
-| 706175 | SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 10,470 |
-| 36304548 | Human coronavirus NL63 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 316,240 |
-| 723475 | SARS-CoV-2 (COVID-19) IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.917 | 137,630 |
-| 706173 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
-| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 0 |
-| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.916 | 127,870 |
-| 723472 | SARS-related coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
-| 36660491 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.915 | 0 |
-| 1091933 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
-| 706181 | SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.914 | 39,930 |
-| 36305656 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 0 |
-| 36304961 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 2,720 |
-| 36660364 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.911 | 3,100 |
-| 586515 | SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.910 | 132,670 |
-| 757686 | SARS-CoV-2 (COVID-19) IgA+IgM [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.908 | 0 |
-| 3965395 | Human coronavirus NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
-| 36305349 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 2,720 |
-| 36660329 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.907 | 0 |
-| 21493148 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.906 | 110,260 |
-| 1091342 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
-| 37020776 | Human coronavirus 229E+NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
-| 1988397 | SARS-CoV-2 (COVID-19) N protein IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.903 | 0 |
-| 1091866 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 1091444 | Human coronavirus 229E RNA [Presence] in Specimen | LOINC | TRUE |  | 0.902 | 0 |
-| 586521 | SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.902 | 0 |
-| 36659667 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.901 | 0 |
-| 36303607 | Human coronavirus 229E RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 648157 | SARS-CoV-2 (COVID-19) IgG Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.899 | 0 |
-| 36661372 | SARS-CoV-2 (COVID-19) IgA Ab [Titer] in Serum or Plasma by Immunofluorescence | LOINC | TRUE | 1 | 0.899 | 0 |
-| 723459 | SARS-CoV-2 (COVID-19) IgA Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 49,310 |
-| 21493147 | Human coronavirus 229E RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.898 | 388,100 |
-| 36304729 | Human coronavirus OC43 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
-| 36305615 | Human coronavirus NL63 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 21493331 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 110,260 |
-| 36305386 | Human coronavirus HKU1 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.888 | 0 |
-| 21493330 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 110,260 |
-| 37019802 | Human coronavirus HKU1+OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 3020210 | Human papilloma virus Ag [Presence] in Genital specimen | LOINC | TRUE |  | 0.884 | 0 |
-| 3013072 | Human papilloma virus 5 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.884 | 0 |
-| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 0.883 | 17,080 |
-| 706179 | SARS-CoV-2 (COVID-19) Ab panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.881 | 0 |
-| 3021775 | Human papilloma virus 42 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.875 | 0 |
-| 723480 | SARS-CoV-2 (COVID-19) Ab [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.874 | 165,250 |
-| 3026252 | Human papilloma virus 45 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.873 | 0 |
-| 3043553 | Human papilloma virus 35 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.871 | 0 |
-| 3007564 | Human papilloma virus Ab [Presence] in Genital specimen | LOINC | TRUE |  | 0.871 | 0 |
-| 3004883 | Human papilloma virus 31 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.870 | 0 |
-| 3022999 | Human papilloma virus 16 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.869 | 102,730 |
-| 36033641 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.867 | 2,410 |
-| 723477 | SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.863 | 3,649,880 |
-| 3025708 | Human papilloma virus 44 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.863 | 0 |
-| 36661369 | SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.861 | 0 |
-| 757685 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.852 | 52,460 |
-| 3029511 | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.845 | 170,440 |
-| 586522 | SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 231,380 |
-| 645263 | SARS-CoV-2 (COVID-19) IgM Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.841 | 0 |
-| 3038083 | Human papilloma virus DNA [Presence] in Specimen by Probe with amplification | LOINC | TRUE |  | 0.832 | 52,330 |
-| 36660114 | Human papilloma virus E6+E7 mRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.827 | 1,520 |
-| 3965594 | SARS-CoV-2 Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.825 | 0 |
-| 40764156 | Human papilloma virus 42 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.824 | 0 |
-| 42868547 | Human papilloma virus 16 and 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.824 | 5,960 |
-| 37019579 | Human papilloma virus DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.824 | 0 |
-| 40764157 | Human papilloma virus 56 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.824 | 0 |
-| 40764143 | Human papilloma virus 52 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.823 | 0 |
-| 40764136 | Human papilloma virus 31 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.823 | 0 |
-| 40764133 | Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.823 | 332,100 |
-| 645339 | Human papilloma virus 16 E6+E7 mRNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.813 | 0 |
-| 645864 | Human papilloma virus 18+45 E6+E7 mRNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.792 | 0 |
-| 3011030 | Human papilloma virus rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.774 | 6,100 |
-| 3017921 | Human papilloma virus 16+18 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.771 | 4,340 |
+| 3014133 | Dog dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 483,290 |
+| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
+| 3005719 | IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 2,866,830 |
+| 3007368 | IgG [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 1.000 | 25,880 |
+| 3014326 | Insulin-like growth factor-I [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 17,620 |
+| 43533584 | Insulin-like growth factor-I [Z-score] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 156,640 |
+| 3027300 | Silver Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 214,120 |
+| 3019083 | Insulin-like growth factor [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.978 | 3,940 |
+| 3016848 | Dog dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 0 |
+| 3021886 | Globulin [Mass/volume] in Serum | LOINC | TRUE | g/L | 0.958 | 12,450,240 |
+| 648276 | Silver Birch IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.954 | 0 |
+| 40759832 | Dog dander+Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.948 | 0 |
+| 3010568 | Globulin [Mass/volume] in Plasma | LOINC | TRUE | g/L | 0.944 | 5,787,200 |
+| 36304449 | IgA, IgA1 and IgA2 panel - Serum or Plasma | LOINC | TRUE |  | 0.938 | 0 |
+| 3013273 | Insulin-like growth factor-I [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.935 | 397,450 |
+| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.933 | 2,355,980 |
+| 40765809 | Dog dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.932 | 0 |
+| 46234774 | IgG [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.930 | 0 |
+| 3052427 | Insulin-like growth factor-I [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.929 | 4,600 |
+| 3034683 | White Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.928 | 33,280 |
+| 3035624 | Silver Birch IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
+| 3002670 | Multiple inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 42,560 |
+| 3027065 | Silver Birch IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
+| 1091804 | Beta globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.924 | 0 |
+| 40759369 | Dog dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.923 | 0 |
+| 3021147 | House dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.921 | 143,900 |
+| 40763989 | Silver Birch IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.919 | 0 |
+| 3023430 | Cat dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.917 | 487,440 |
+| 40764094 | Dog dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.915 | 0 |
+| 3006706 | IgM [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.908 | 1,390 |
+| 42528737 | Food Allergen Mix 75 (Cow milk+Egg white+Cod+Wheat) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.907 | 0 |
+| 3012689 | House dust Allergopharma IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.904 | 0 |
+| 3011007 | Insulin-like growth factor-II [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.904 | 42,820 |
+| 46235426 | IgG [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.903 | 0 |
+| 3005199 | Silver Birch recombinant (rBet v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 0 |
+| 3036780 | American house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 554,860 |
+| 3000214 | Silver Birch recombinant (rBet v) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 2,700 |
+| 3008278 | IgA [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.894 | 2,310 |
+| 37169927 | IgG mass concentration in CSF | SNOMED | TRUE |  | 0.894 | 0 |
+| 3000568 | House dust AP IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 0 |
+| 42528750 | Silver Birch recombinant (rBet v) 6 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.892 | 0 |
+| 1989008 | Silver Birch IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.891 | 0 |
+| 3023351 | European house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.888 | 529,850 |
+| 1988791 | Gamma globulin [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.887 | 0 |
+| 3005184 | Globulin [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | g/L | 0.886 | 0 |
+| 44816755 | IgG.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.886 | 2,280 |
+| 3018469 | Dog Fennel IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 38,270 |
+| 21493175 | Inhalant Allergen Mix 7 (Dermatophagoides pteronyssinus+Cat dander+Cat epithelium+Horse dander+Dog dander+Rabbit epithelium) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.886 | 0 |
+| 649237 | Dog IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.886 | 0 |
+| 3008136 | Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 97,180 |
+| 36031523 | Indoor respiratory allergen IgE panel - Serum | LOINC | TRUE |  | 0.883 | 0 |
+| 647581 | Insulin-like growth factor-I [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.881 | 0 |
+| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 0.881 | 407,178,970 |
+| 36303746 | Microscopic observation [Identifier] in Bone marrow by Giemsa stain | LOINC | TRUE |  | 0.881 | 0 |
+| 3048248 | Gamma 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.880 | 0 |
+| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.879 | 31,430 |
+| 3028026 | IgM [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.878 | 2,325,670 |
+| 3007798 | IgG/Albumin [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.878 | 28,440 |
+| 21492784 | Miscellaneous allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.878 | 8,190 |
+| 3012099 | American house dust mite IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.875 | 5,030 |
+| 3033284 | Insulin-like growth factor-I [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.875 | 0 |
+| 3007361 | Insulin-like growth factor-I [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.873 | 0 |
+| 44816754 | IgG.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.873 | 2,450 |
+| 3008790 | European house dust mite IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.871 | 4,990 |
+| 3014146 | American house dust mite IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.869 | 0 |
+| 3036900 | European house dust mite IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.867 | 10,340 |
+| 3038463 | Food Allergen Mix 74 (Herring+Cod+Plaice+Mackerel) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.867 | 0 |
+| 3022785 | House dust Hollister Stier IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.867 | 20,030 |
+| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.865 | 1,936,440 |
+| 3034046 | IgD [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.864 | 0 |
+| 3007922 | Insulin-like growth factor-I [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.861 | 447,590 |
+| 3014837 | Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain | LOINC | TRUE |  | 0.861 | 46,710 |
+| 37208769 | Globulin mass concentration in serum | SNOMED | TRUE |  | 0.858 | 0 |
+| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.856 | 4,188,400 |
+| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 0.856 | 185,449,030 |
+| 3015390 | IgG [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.855 | 10,800 |
+| 3022852 | IgG/Protein.total in Cerebral spinal fluid | LOINC | TRUE | % | 0.855 | 0 |
+| 3027970 | Globulin [Mass/volume] in Serum by calculation | LOINC | TRUE | g/L | 0.855 | 82,530,300 |
+| 3043414 | Insulin-like growth factor binding protein 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.854 | 0 |
+| 40760155 | Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.854 | 0 |
+| 42870315 | Inhalant Allergen Mix 7 (Dermatophagoides pteronyssinus+Cat dander+Cat epithelium+Horse dander+Dog dander+Rabbit epithelium) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.854 | 0 |
+| 3047387 | IgG [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.854 | 485,610 |
+| 3022932 | Gamma globulin [Mass/volume] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE | mg/L | 0.853 | 1,460 |
+| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.853 | 12,293,620 |
+| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.853 | 300,519,620 |
+| 3020192 | Gamma globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.851 | 163,820 |
+| 3019781 | Globulin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.850 | 9,140 |
+| 3004817 | Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
+| 3030225 | Food Allergen Mix 26 (Peanut+Cow milk+Egg white+Mustard) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
+| 42868413 | Food Allergen Mix fx73 (Beef+Chicken+Pork) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.849 | 0 |
+| 42870314 | Inhalant Allergen Mix 6 (Alternaria tenuis+Mugwort+Silver birch+Cladosporium herbarum+Timothy grass) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.849 | 0 |
+| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.847 | 5,620,990 |
+| 3022011 | Globulin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.846 | 70,590 |
+| 3045431 | Immune complex.IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.845 | 0 |
+| 1259904 | Immunoglobulins and heavy-light chain panel - Serum or Plasma | LOINC | TRUE |  | 0.840 | 0 |
+| 44816894 | Food Allergen Mix 7A (Peanut+Cow milk+Egg white+Soybean+Wheat+Rice) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.840 | 0 |
+| 43533736 | Food Allergen Mix 18 (Peanut+Soybean+Peas) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 0 |
+| 3030714 | Food Allergen Mix 27 (Hazelnut+Codfish+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 0 |
+| 42870312 | Inhalant Allergen Mix 8 (Mugwort+Common silver birch+Cat dander+C herbarum+Dermatophagoides pteronyssinus+Dog dander+Timothy grass+Rye) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.838 | 0 |
+| 40760874 | Microscopic exam [Interpretation] of Bone marrow by Cytology | LOINC | TRUE |  | 0.836 | 2,770 |
+| 648592 | Complement C3+C4+ C1q Ab.IgG panel - Serum or Plasma | LOINC | FALSE |  | 0.826 | 0 |
+| 42868537 | Multiple inhalant allergen IgE Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.826 | 0 |
+| 1091931 | Rheumatoid Factor IgM and IgA antibody panel - Serum or Plasma | LOINC | TRUE |  | 0.825 | 0 |
+| 1092321 | Egg White IgE Panel - Serum | LOINC | TRUE |  | 0.824 | 0 |
+| 1091483 | SP100 and GP210 Ab.IgG panel - Serum or Plasma | LOINC | TRUE |  | 0.823 | 0 |
+| 40758524 | Phospholipid IgA and IgG and IgM panel - Serum | LOINC | TRUE |  | 0.823 | 7,260 |
+| 3025246 | Cytomegalovirus IgG and IgM panel - Serum or Plasma | LOINC | TRUE |  | 0.823 | 0 |
+| 36659953 | Connective tissue autoimmune IgG panel - Serum or Plasma | LOINC | TRUE |  | 0.820 | 0 |
+| 3028005 | Isocyanate IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.819 | 0 |
+| 40766216 | Nut allergen panel - Serum | LOINC | TRUE |  | 0.815 | 0 |
+| 46236305 | HLA class I and II IgG panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.812 | 0 |
+| 21493421 | Microscopic observation [Identifier] in Bone marrow by Toluidine blue O stain | LOINC | TRUE |  | 0.811 | 0 |
+| 3041250 | Core respiratory allergens panel - Serum | LOINC | TRUE |  | 0.810 | 0 |
+| 44816671 | Immunoglobulin light chains and heavy chains panel - Serum or Plasma | LOINC | TRUE |  | 0.806 | 0 |
+| 36304954 | Microscopic observation [Identifier] in Bone marrow by Gram stain | LOINC | TRUE |  | 0.801 | 0 |
+| 3011668 | Microscopic observation [Identifier] in Bone marrow by Myeloperoxidase stain | LOINC | TRUE |  | 0.799 | 2,850 |
+| 1469657 | Peanut components allergen IgE panel - Serum by Immunoassay | LOINC | TRUE |  | 0.796 | 0 |
+| 44816886 | Osteocalcin [Z-score] in Serum or Plasma | LOINC | TRUE | 1 | 0.796 | 0 |
+| 3051274 | Microscopic observation [Identifier] in Bone marrow by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.791 | 0 |
+| 1091832 | Egg Comprehensive IgE Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
+| 3018543 | Iron.microscopic observation [Identifier] in Bone marrow by Potassium ferrocyanide stain | LOINC | TRUE |  | 0.786 | 13,090 |
+| 37473904 | Insulin-like growth factor 1 mass concentration in serum | SNOMED | FALSE |  | 0.781 | 0 |
+| 36303378 | Microscopic observation [Identifier] in Bone marrow by Acid fast stain | LOINC | TRUE |  | 0.777 | 0 |
+| 21493420 | Microscopic observation [Identifier] in Bone marrow by Acetate esterase stain | LOINC | TRUE |  | 0.769 | 0 |
+| 3050426 | Respiratory allergen panel, US - Southern Florida - Serum | LOINC | TRUE |  | 0.761 | 0 |
+| 42742316 | IGH@ (Immunoglobulin heavy chain locus) (eg, leukemia and lymphoma, B-cell), variable region somatic mutation analysis | CPT4 | TRUE |  | 0.663 | 48,980 |
+| 21492166 | IGH gene rearrangements [Interpretation] in Blood or Tissue by FISH Narrative | LOINC | TRUE |  | 0.662 | 0 |
+| 3049502 | IgVH gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.634 | 4,070 |
+| 21492146 | BCL6 gene rearrangements [Interpretation] in Blood or Tissue by FISH Narrative | LOINC | TRUE |  | 0.630 | 0 |
+| 21492159 | IGH gene rearrangements [Presence] in Blood or Tissue by FISH | LOINC | TRUE |  | 0.627 | 2,410 |
+| 44806082 | Immunoglobulin heavy chain gene study | SNOMED | TRUE |  | 0.616 | 0 |
+| 3040037 | Lymphocyte proliferation [Interpretation] in Blood | LOINC | TRUE |  | 0.610 | 1,210 |
+| 21493692 | B-cell CD27 and IgD subsets [Interpretation] in Blood Narrative | LOINC | TRUE |  | 0.610 | 0 |
+| 3010795 | Immunoglobulin light chains [Interpretation] in Urine | LOINC | TRUE |  | 0.609 | 3,360 |
+| 44806439 | Immunoglobulin heavy chain locus mutation screening test | SNOMED | TRUE |  | 0.605 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4309 | -covid-19-koronavirustauti,nho(kval) |  |  | 1823 | 1074 | 100% | name | 100 |  |  |  | NEG 89% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4310 | -covid-19-koronavirustauti,nho-pikatesti(kval) |  |  | 971 | 687 | 100% | name | 100 |  |  | N[11];A[214] | POS 22%, NEG 76% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4311 | -covid-19-koronavirustauti,nukleiinihappo(kval) |  |  | 6315 | 3978 | 100% | name | 100 |  |  | N[150];A[848] | POS 13%, NEG 83% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4312 | -cv19ag |  |  | 12376 | 8088 | 99% | name | 99.12 |  | AF[4,8.2] | N[104];A[459] | POS 5%, NEG 93% | COVID-19-koronavirustauti, antigeeni |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen |
-| 4313 | -cv19nho |  |  | 900997 | 282535 | 100% | name | 100 |  |  | N[99921];A[36618];AA[9];POS[2245];NEG[4005] | POS 14%, NEG 83% | -COVID-19-koronavirustauti, nukleiinihappo (kval) |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4314 | -hpvseul |  |  | 10840 | 10758 | 100% | name | 100 |  |  | A[275] | POS 3%, NEG 29% | -Papilloomavirus, seulonta |  |  |  | Human papillomavirus [Presence] in Specimen |
-| 4315 | -koronavirus229e,nho |  |  | 1244 | 909 | 100% | name | 100 |  |  | N[14] | NEG 100% |  |  |  |  | Coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection |
-| 4316 | -koronavirushku1,nho |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[18] | NEG 99% |  |  |  |  | Coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection |
-| 4317 | -koronavirusnl63,nho |  |  | 1244 | 909 | 100% | name | 100 |  |  | N[13];A[6] | NEG 99% |  |  |  |  | Coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection |
-| 4318 | -koronavirusoc43,nho |  |  | 1143 | 837 | 100% | name | 100 |  |  | N[14];A[18] | NEG 98% |  |  |  |  | Coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection |
-| 4319 | -papilloomavirus(hpv),suurenriskin,dna-osoitus |  |  | 1702 | 1032 | 100% | name | 100 |  |  | N[225];A[689] | POS 40%, NEG 59% |  |  |  |  | Human papillomavirus high risk DNA [Presence] in Specimen |
-| 4320 | covid-19-koronavirustauti,nukleiinihappo |  |  | 1941 | 1470 | 100% | name | 100 |  |  | A[163] | NEG 49% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4321 | covid-19-koronavirustauti,nukleiinihappo(kval) |  |  | 2530 | 1866 | 100% | name | 100 |  |  | N[109];A[94] | POS 5%, NEG 65% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4322 | covid-19-koronavirustauti,nukleiinihappo,osatutkimus |  |  | 1271 | 786 | 100% | name | 100 |  |  | A[55] | POS 6%, NEG 64% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4323 | covid-19koronavirus,2019-ncov,pcr-tutkimus |  |  | 6668 | 4308 | 100% | name | 100 |  |  | N[1391];A[849] | POS 18%, NEG 81% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4324 | cv19ag |  |  | 984 | 736 | 100% | name | 100 |  |  |  | POS 3%, NEG 96% |  | COVID-19-koronavirustauti, antigeeni |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen |
-| 4325 | cv19nho |  |  | 71407 | 36178 | 100% | name | 100 |  |  | N[52];A[2542] | POS 11%, NEG 87% |  | -COVID-19-koronavirustauti, nukleiinihappo (kval) |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
-| 4326 | papilloomavirus(hpv),suurenriskin,mrna-osoitus |  |  | 523 | 334 | 100% | name | 100 |  |  | A[241] |  |  |  |  |  | Human papillomavirus high risk mRNA [Presence] in Specimen |
-| 4327 | papilloomavirus,seulonta |  |  | 572 | 539 | 100% | name | 100 |  |  | A[55] | POS 10%, NEG 88% |  |  |  |  | Human papillomavirus [Presence] in Specimen |
-| 4328 | papiloomavirusseulonta |  |  | 3763 | 3704 | 100% | name | 100 |  |  | A[340] | POS 9%, NEG 90% |  |  |  |  | Human papillomavirus [Presence] in Specimen |
-| 4329 | s-covid-19-koronavirustauti,iga-vasta-aineet |  |  | 2501 | 2213 | 100% | name | 100 |  |  |  | POS 4%, NEG <1% |  |  | Serum |  | SARS-CoV-2 (COVID-19) IgA Ab in Serum or Plasma |
-| 4330 | s-covid-19-koronavirustauti,igg-vasta-aineet |  |  | 2515 | 2216 | 100% | name | 100 |  |  |  | POS 6%, NEG 91% |  |  | Serum |  | SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma |
-| 4331 | s-cv19ab |  |  | 3692 | 3280 | 99% | name | 100 |  |  | N[2828];A[13] | POS 3%, NEG 13% | S -COVID-19 -koronavirustauti, vasta-aineet |  | Serum |  | SARS-CoV-2 (COVID-19) Ab in Serum or Plasma |
-| 4332 | s-cv19abg |  |  | 1278 | 1111 | 100% | name | 100 |  |  | N[311];A[34] | POS 38%, NEG 50% | S -COVID-19 -koronavirustauti, IgG-vasta-aineet |  | Serum |  | SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma |
+| 4339 | b-igshm |  |  | 166 | 149 | 100% | name | 100 |  |  | N[65] |  |  |  | Blood |  | IGHV gene somatic hypermutation [Interpretation] in Blood |
+| 4340 | bm-mgg |  |  | 314 | 81 | 100% | name | 100 |  |  | N[21] |  |  |  | Bone marrow |  | Microscopic observation [Interpretation] in Bone marrow by Giemsa stain |
+| 4341 | globul | mg/l | mg/l | 113 | 31 | 81% | name+unit | 0 |  |  |  |  |  |  |  |  | Globulin [Mass/volume] in Serum or Plasma |
+| 4342 | iga+g+m |  |  | 132 | 130 | 100% | name | 100 |  |  |  |  |  |  |  |  | IgA and IgG and IgM panel - Serum or Plasma |
+| 4343 | igekoira | u/ml | u/ml | 238 | 224 | 88% | name+unit+values | 0 | [0.16, 0.23, 0.34, 0.56, 0.8, 1.3, 2.2, 4.24, 8.59] |  | H[136] |  |  |  |  |  | Dog dander IgE Ab [Units/volume] in Serum |
+| 4344 | igekoivu | u/ml | u/ml | 241 | 236 | 84% | name+unit+values | 0 | [0.28, 0.74, 1.97, 3.4, 5.67, 7.2, 12, 20, 43.9] |  | H[169] |  |  |  |  |  | Silver birch IgE Ab [Units/volume] in Serum |
+| 4345 | igg-summa | g/l | g/l | 202 | 171 | 100% | name+unit+values | 0 | [7.03, 8.25, 9.41, 10.12, 10.91, 11.86, 12.9, 13.76, 16.25] |  | N[7] |  |  |  |  |  | IgG [Mass/volume] in Serum or Plasma |
+| 4346 | li-igg. | mg/l | mg/l | 603 | 566 | 95% | name+unit+values | 0 | [13, 17, 22, 26, 31, 37, 46, 59, 86] |  | N[237];A[47];L[51];H[211] |  |  |  | Cerebrospinal fluid |  | IgG [Mass/volume] in Cerebral spinal fluid |
+| 4347 | p-ig |  |  | 2169 | 1429 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | IgA and IgG and IgM panel - Serum or Plasma |
+| 4348 | p-iga+g+m |  |  | 376 | 318 | 100% | name | 100 |  |  | N[21] |  |  |  | Plasma |  | IgA and IgG and IgM panel - Serum or Plasma |
+| 4349 | pt-glomfr |  |  | 357 | 245 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glomerular filtration rate/1.73 sq M [Volume Rate/Area] |
+| 4350 | s-gglobul | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [3.6, 5.2, 6.5, 7.5, 8.4, 9.3, 10.5, 12.3, 16.2] |  | A[407] |  |  |  | Serum |  | Gamma globulin [Mass/volume] in Serum or Plasma |
+| 4351 | s-iga+g+m |  |  | 173 | 171 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | IgA and IgG and IgM panel - Serum or Plasma |
+| 4352 | s-ige2pöl | u/ml | u/ml | 504 | 460 | 77% | name+unit+values | 0 | [0.01, 0.02, 0.03, 0.04, 0.07, 0.16, 0.77, 3.6, 10] |  | N[18];A[170] |  |  |  | Serum |  | House dust allergen mix IgE Ab [Units/volume] in Serum |
+| 4353 | s-ige2pöl |  |  | 152 | 144 | 23% | name+values | 36.84 | [0.01, 0.05, 0.16, 0.35, 0.57, 1.31, 4.83, 16.2, 25.2] | AF[,0.35] AM[,0.35] | A[62] | BELOW 34% |  |  | Serum |  | House dust allergen mix IgE Ab [Units/volume] in Serum |
+| 4354 | s-ige2ruo | u/ml | u/ml | 405 | 385 | 77% | name+unit+values | 0 | [0.01, 0.02, 0.03, 0.05, 0.08, 0.09, 0.13, 0.19, 0.4] |  | N[21];A[47] |  |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
+| 4355 | s-ige2ruo |  |  | 120 | 116 | 23% | name+values | 48.33 | [0.02, 0.04, 0.05, 0.06, 0.11, 0.21, 0.47, 0.52, 1.15] | AF[,0.35] AM[,0.35] | A[22] | BELOW 47% |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
+| 4356 | s-ige3pöl |  |  | 198 | 182 | 100% | name | 100 |  |  | N[10] |  |  |  | Serum |  | Inhalant allergen mix IgE Ab [Units/volume] in Serum |
+| 4357 | s-igesiru |  |  | 179 | 174 | 100% | name | 100 |  |  | N[26] |  |  |  | Serum |  | Food and inhalant allergen IgE Ab panel - Serum |
+| 4358 | s-igf-1 | nmol/l | nmol/l | 135 | 93 | 85% | name+unit+values | 0 | [8, 10, 12, 14, 17, 19, 22, 25, 33] | AF[6,23] AM[6,23] | A[22] |  |  |  | Serum |  | Insulin-like growth factor-I [Moles/volume] in Serum or Plasma |
+| 4359 | s-igf1sds | nmol/l | nmol/l | 1410 | 857 | 100% | name+unit+values | 0 | [-2.3, -1.4, -0.9, -0.4, 0, 0.4, 0.9, 1.4, 2.3] | AF[-2,2] AM[-2,2] MF[-2,2] MM[-2,2] | A[351] |  |  |  | Serum |  | Insulin-like growth factor-I [Z-score] in Serum or Plasma |
+| 4360 | s-igg-sum | g/l | g/l | 1912 | 1318 | 99% | name+unit+values | 0 | [7.06, 8.28, 9.14, 9.9, 10.77, 11.67, 12.78, 14.31, 17.39] |  |  |  |  |  | Serum |  | IgG [Mass/volume] in Serum or Plasma |
 

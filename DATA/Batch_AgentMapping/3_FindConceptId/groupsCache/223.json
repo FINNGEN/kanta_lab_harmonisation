@@ -1,0 +1,339 @@
+{
+  "rows": [
+    {
+      "row_id": 9852,
+      "omop_concept_id": "3007869",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Specimen",
+      "reasoning": "Lactate dehydrogenase bcs ld in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [117..2377] ; in Specimen bcs no specimen stated in -ld and wide upper deciles could reflect body fluid or serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016436",
+          "reason": "If -ld is a serum/plasma LD code whose specimen prefix was stripped"
+        }
+      ]
+    },
+    {
+      "row_id": 9853,
+      "omop_concept_id": "3028564",
+      "omop_concept_name": "Alkaline phosphatase isoenz panel - Serum or Plasma",
+      "reasoning": "Alkaline phosphatase isoenz panel bcs alkalinenfosfataasi,isoentsyymit and 100% missing values with no unit indicating a panel order ; in Serum or Plasma bcs seerumista in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9854,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkalinenfosfataasi,kokonaispitoisuus ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [93..141] ; in Serum or Plasma bcs no specimen stated in code but reference_ranges AF[35,105] AM[40,130] match adult serum/plasma ALP",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9855,
+      "omop_concept_id": "3002069",
+      "omop_concept_name": "Alkaline phosphatase.bone/Alkaline phosphatase.total in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone/Alkaline phosphatase.total bcs alkalinenfosfataasi,luustoperäinenisoentsyymi ; fraction property bcs UNIT % and deciles [14.1..55.1] with AF[20,74] AM[23,75] ; in Serum or Plasma bcs no specimen stated in code, inferred from routine ALP isoenzyme reference ranges",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9856,
+      "omop_concept_id": "3036955",
+      "omop_concept_name": "Alkaline phosphatase.liver/Alkaline phosphatase.total in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver/Alkaline phosphatase.total bcs alkalinenfosfataasi,maksaperäinenisoentsyymi ; fraction property bcs UNIT % and deciles [30..82.5] with AF[19,86] AM[16,80] ; in Serum or Plasma bcs no specimen stated in code, inferred from routine ALP isoenzyme reference ranges",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9857,
+      "omop_concept_id": "3008581",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Peritoneal fluid",
+      "reasoning": "Lactate dehydrogenase bcs ld and LongName As-Laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [40..459] ; in Peritoneal fluid bcs prefix as- and prefix_meaning Ascitic fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9858,
+      "omop_concept_id": "3016436",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase bcs laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [167..327] ; in Serum or Plasma bcs no specimen stated in code, inferred from reference_ranges AF[115,255]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9859,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luustoisoentsyymi with reference_ranges AF[0,66] AM[0,77] matching bone ALP ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [30..132] ; in Serum or Plasma bcs no specimen stated in code, inferred from serum ALP isoenzyme reference ranges",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9860,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa-1-isoentsyymi with reference_ranges AF[0,68] AM[0,67] matching liver-1 ALP ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [33..172] ; in Serum or Plasma bcs no specimen stated in code, inferred from serum ALP isoenzyme reference ranges",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9861,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa-2-isoentsyymi with reference_ranges AF[0,12] AM[0,12] matching liver-2 ALP ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..76] ; in Serum or Plasma bcs no specimen stated in code, inferred from serum ALP isoenzyme reference ranges",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9862,
+      "omop_concept_id": "3016436",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase bcs laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [164..373] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9863,
+      "omop_concept_id": "3016436",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase bcs laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs deciles [165..289] and reference_ranges [115,255] matching U/L ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9864,
+      "omop_concept_id": "3016436",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase bcs ld and LongName P -Laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [166..410] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9865,
+      "omop_concept_id": "3016436",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase bcs ld and LongName P -Laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs reference_ranges [115,255] and pos_neg_p ABOVE 7% showing numeric U/L results ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9866,
+      "omop_concept_id": "3015054",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Lactate dehydrogenase bcs ld and LongName Pf-Laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [73..885.5] ; in Pleural fluid bcs prefix pf- and prefix_meaning Pleural fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9867,
+      "omop_concept_id": "3015054",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Lactate dehydrogenase bcs ld and LongName Pf-Laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs pos_neg_p ABOVE 14% and enzyme convention in Finnish labs ; in Pleural fluid bcs prefix pf- and prefix_meaning Pleural fluid",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9868,
+      "omop_concept_id": "3028089",
+      "omop_concept_name": "Alkaline phosphatase isoenzyme [Units/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase isoenzyme bcs afos-is and LongName S -Alkalinen fosfataasi, isoentsyymit ; [Units/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; no method stated so chose non-method concept over Heat stability or Levamisole inhibition",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001467",
+          "reason": "Reference range AF[0,66] matches bone ALP isoenzyme, so a component result may have been reported under the panel code"
+        },
+        {
+          "omop_concept_id": "3021952",
+          "reason": "Has exact [Enzymatic activity/volume] U/L target unit if measured by heat stability, though no method is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 9869,
+      "omop_concept_id": "3028564",
+      "omop_concept_name": "Alkaline phosphatase isoenz panel - Serum or Plasma",
+      "reasoning": "Alkaline phosphatase isoenz panel bcs afos-is, LongName S -Alkalinen fosfataasi, isoentsyymit, 100% missing values and empty UNIT ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9870,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs afosluu and LongName S -Alkalinen fosfataasi, luuspesifinen ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [26..98] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9871,
+      "omop_concept_id": "3028564",
+      "omop_concept_name": "Alkaline phosphatase isoenz panel - Serum or Plasma",
+      "reasoning": "Alkaline phosphatase isoenz panel bcs alkalinenfosfataasi,isoentsyymit, 100% missing values and empty UNIT ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9872,
+      "omop_concept_id": "4004875",
+      "omop_concept_name": "Amylase isoenzyme measurement",
+      "reasoning": "Amylase isoenzyme measurement bcs amyl-is and LongName S -Amylaasi, isoentsyymit with 100% missing values ; no generic LOINC Amylase isoenzymes panel in Serum or Plasma exists in candidates without inventing a band/panel number (3 or 7) or narrowing to Interpretation, so took SNOMED concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033598",
+          "reason": "LOINC Serum or Plasma concept if s-amyl-is only carries an interpretation rather than ordering a panel"
+        },
+        {
+          "omop_concept_id": "3009876",
+          "reason": "LOINC Amylase isoenzyme 3 panel - Serum or Plasma if the Finnish panel specifically has 3 components"
+        }
+      ]
+    },
+    {
+      "row_id": 9873,
+      "omop_concept_id": "3015620",
+      "omop_concept_name": "Creatine kinase panel - Serum or Plasma",
+      "reasoning": "Creatine kinase panel bcs ck-is and LongName S -Kreatiinikinaasi, isoentsyymit with 100% missing values and empty UNIT ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; closest panel concept since no separate LOINC CK isoenzymes panel is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017761",
+          "reason": "If s-ck-is records only a qualitative/narrative isoenzyme interpretation rather than a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 9874,
+      "omop_concept_id": "3016436",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase bcs ld and LongName S -Laktaattidehydrogenaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [144..307] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9875,
+      "omop_concept_id": "3006898",
+      "omop_concept_name": "Lactate dehydrogenase 1/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 1/Lactate dehydrogenase.total bcs ld-1, LongName S -Laktaattidehydrogenaasi, isoentsyymi 1, UNIT % and deciles [16.5..32.9] ; in Serum or Plasma bcs prefix s- ; by Electrophoresis bcs only Serum or Plasma % fraction concept available in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9876,
+      "omop_concept_id": "3012481",
+      "omop_concept_name": "Lactate dehydrogenase 5/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 5/Lactate dehydrogenase.total bcs ld-5, LongName S -Laktaattidehydrogenaasi, isoentsyymi 5, UNIT % and deciles [5..15.3] ; in Serum or Plasma bcs prefix s- ; by Electrophoresis bcs only Serum or Plasma % fraction concept available in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9877,
+      "omop_concept_id": "3034022",
+      "omop_concept_name": "Lactate dehydrogenase panel - Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase panel bcs ld-is, LongName S -Laktaattidehydrogenaasi, isoentsyymit, 100% missing values and empty UNIT ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009347",
+          "reason": "If s-ld-is reports only an isoenzyme interpretation rather than serving as a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 9878,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luustoisoentsyymi and deciles [33..105] matching ALP bone isoenzyme ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9879,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luustoisoentsyymi ; [Enzymatic activity/volume] bcs empty UNIT but deciles [27..92] match U/L bone ALP activity (rather than % or ug/L) ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9880,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luustoisoentsyymi(afos) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [28..106] with ref AF[,66] AM[,77] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9881,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa-1-isoentsyymi and deciles [30..174] matching ALP liver 1 isoenzyme ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9882,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa-1-isoentsyymi(afos) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [31..158] with ref AF[,68] AM[,67] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9883,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa-2-isoentsyymi and deciles [4..53] matching ALP liver 2 isoenzyme ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9884,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa-2-isoentsyymi(afos) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..56] with ref AF[,12] AM[,12] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9885,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolistoisoentsyymi and deciles [2..31] matching ALP intestinal isoenzyme ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9886,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolistoisoentsyymi ; [Enzymatic activity/volume] bcs no unit and NEG 76% is below the 80% threshold for qualitative scale so defaults to Finnish lab quantitative U/L reporting ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044539",
+          "reason": "76% of records are NEG and 100% lack numeric values, so this empty-unit row likely holds qualitative negative reports of intestinal ALP"
+        }
+      ]
+    },
+    {
+      "row_id": 9887,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolistoisoentsyymi(afos) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [2..33] with ref AF[,12] AM[,12] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9888,
+      "omop_concept_id": "3044539",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Presence] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolistoisoentsyymi(afos) ; [Presence] bcs pos_neg_p NEG 85% (>=80%) with 100% missing values and empty UNIT ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 37 rows in group 223 were mapped, covering lactate dehydrogenase (LD) and alkaline phosphatase (AFOS) isoenzymes plus two other serum isoenzyme panels (`s-amyl-is`, `s-ck-is`). Main candidate-list gaps: (1) no generic LOINC `Amylase isoenzymes panel - Serum or Plasma` exists in the candidates for row 9872 (`s-amyl-is`), forcing fallback to SNOMED `4004875` (`Amylase isoenzyme measurement`), while LOINC only offered numbered panels (3 or 7) or `[Interpretation]`; (2) `s-ld-is` (9877) and `s-ck-is` (9873) lacked dedicated isoenzyme panel concepts in LOINC and mapped to general `Lactate dehydrogenase panel` / `Creatine kinase panel`; (3) LOINC serum LD1/LD5 `%` concepts (`3006898`, `3012481`) only exist with `by Electrophoresis`, and LOINC ALP isoenzyme without method (`3028089` for row 9868) uses `[Units/volume]` (`[arb'U]/L`) rather than `U/L`. A notable data pattern was `s-suolistoisoentsyymi` split into a `u/l` quantitative row (9885/9887) and an empty-unit row dominated by `"
+}

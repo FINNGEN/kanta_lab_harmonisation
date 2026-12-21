@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,296 +142,151 @@ Here is group 108.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3036428 | Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 1.000 | 19,740 |
-| 3052649 | Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 9,710 |
-| 3006923 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 246,945,240 |
-| 3013721 | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 244,847,400 |
-| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 233,686,740 |
-| 3009991 | Angiotensin converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid | LOINC | TRUE | U/L | 1.000 | 12,630 |
-| 3034780 | Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 208,090 |
-| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 6,720,790 |
-| 3026910 | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 38,093,470 |
-| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 2,402,890 |
-| 3015054 | Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE |  | 1.000 | 31,940 |
-| 3016436 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 11,396,950 |
-| 3010600 | Phosphate [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 9,370 |
-| 3022229 | Phosphate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 16,340 |
-| 3003458 | Phosphate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 2,606,590 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
-| 3011985 | Renin [Units/volume] in Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 12,690 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
-| 3028564 | Alkaline phosphatase isoenz panel - Serum or Plasma | LOINC | TRUE |  | 0.978 | 1,180 |
-| 46236949 | Alanine aminotransferase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.975 | 12,980 |
-| 3045066 | Thymidine kinase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.970 | 0 |
-| 3005783 | Lactate dehydrogenase 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.964 | 1,060 |
-| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.960 | 64,100 |
-| 3017861 | Lactate dehydrogenase 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.959 | 21,760 |
-| 3021916 | Phosphate [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.955 | 1,320 |
-| 3006769 | Lactate dehydrogenase 3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.949 | 0 |
-| 3025124 | Lactate dehydrogenase 4 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.945 | 0 |
-| 3022250 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction | LOINC | TRUE | U/L | 0.944 | 16,976,410 |
-| 3027010 | Lactate dehydrogenase 5 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.942 | 0 |
-| 3041509 | Phosphate [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.940 | 0 |
-| 40763082 | Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction | LOINC | TRUE | U/L | 0.934 | 41,890 |
-| 46235106 | Alanine aminotransferase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.933 | 3,050,320 |
-| 3037310 | Renin [Mass/volume] in Plasma | LOINC | TRUE | ng/L | 0.932 | 36,120 |
-| 3032333 | Phosphate [Mass or Moles] in 24 hour Urine | LOINC | TRUE |  | 0.931 | 0 |
-| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.931 | 1,125,480 |
-| 44816559 | Phosphatidylethanol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.930 | 15,780 |
-| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.930 | 16,160 |
-| 3005225 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Pyruvate to lactate reaction | LOINC | TRUE | U/L | 0.929 | 404,010 |
-| 3009960 | Adenosine deaminase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.928 | 1,650 |
-| 37021550 | Renin [Units/volume] in Plasma --upright | LOINC | TRUE | 10*-3.[iU]/L | 0.926 | 0 |
-| 3012636 | Phosphate [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.926 | 142,950 |
-| 37019676 | Renin [Units/volume] in Plasma --supine | LOINC | TRUE | [iU]/L | 0.923 | 0 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.920 | 35,200 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.919 | 3,040,140 |
-| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.918 | 11,270 |
-| 3001110 | Alkaline phosphatase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.918 | 1,880,530 |
-| 3007869 | Lactate dehydrogenase [Enzymatic activity/volume] in Specimen | LOINC | TRUE | U/L | 0.917 | 150,490 |
-| 3036335 | Angiotensin converting enzyme [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.916 | 8,170 |
-| 3007808 | Renin [Enzymatic activity/volume] in Plasma | LOINC | TRUE | ng/mL/h | 0.915 | 267,720 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
-| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.913 | 0 |
-| 3020233 | Acid phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.913 | 8,620 |
-| 3052577 | Aspartate aminotransferase.macromolecular [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.912 | 0 |
-| 40763081 | Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Pyruvate to lactate reaction | LOINC | TRUE | U/L | 0.911 | 105,650 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
-| 3001467 | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.911 | 17,390 |
-| 3011904 | Phosphate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.909 | 54,640,470 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
-| 3052018 | Alanine aminotransferase.macromolecular [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.908 | 0 |
-| 3029213 | Adenosine deaminase [Enzymatic activity/volume] in Pericardial fluid | LOINC | TRUE | U/L | 0.908 | 22,240 |
-| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.907 | 102,780 |
-| 3005755 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by With P-5'-P | LOINC | TRUE | U/L | 0.907 | 5,494,120 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.905 | 534,400 |
-| 3002214 | Alkaline phosphatase.renal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.905 | 0 |
-| 3003860 | Alkaline phosphatase.regan [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U | 0.903 | 0 |
-| 646689 | Lactate dehydrogenase [Measurement] in Pleural fluid | LOINC | FALSE |  | 0.903 | 0 |
-| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 4,788,950 |
-| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 836,870 |
-| 3026729 | Phosphate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.903 | 36,670 |
-| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.902 | 4,651,140 |
-| 3016213 | Lactate dehydrogenase 2 [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.902 | 0 |
-| 3043712 | Lactate dehydrogenase [Enzymatic activity/volume] in Pericardial fluid | LOINC | TRUE |  | 0.901 | 1,980 |
-| 3033252 | Adenosine deaminase [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE | U/L | 0.899 | 7,600 |
-| 3037081 | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma by With P-5'-P | LOINC | TRUE | U/L | 0.896 | 5,489,070 |
-| 40762260 | Phosphate [Moles/time] in 24 hour Stool | LOINC | TRUE | mmol/(24.h) | 0.896 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
-| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.894 | 7,220 |
-| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
-| 40762125 | Lactate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.893 | 489,350 |
-| 3025776 | Phosphate [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.892 | 23,340 |
-| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.891 | 78,560 |
-| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.890 | 28,332,170 |
-| 3019056 | Alanine aminotransferase/Aspartate aminotransferase [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.890 | 20,710 |
-| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.889 | 350,670 |
-| 3003792 | Aspartate aminotransferase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.888 | 38,093,470 |
-| 3041244 | Adenosine deaminase [Enzymatic activity/volume] in Synovial fluid | LOINC | TRUE | U/L | 0.888 | 0 |
-| 3028465 | Gamma glutamyl transferase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.888 | 12,653,490 |
-| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.888 | 394,272,380 |
-| 3018913 | Phosphate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.887 | 0 |
-| 3036505 | Phosphoethanolamine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.886 | 0 |
-| 649315 | Aspartate aminotransferase [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.886 | 0 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.885 | 421,865,550 |
-| 3042781 | Aspartate aminotransferase [Enzymatic activity/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | U/L | 0.885 | 0 |
-| 3000784 | Alanine aminotransferase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.884 | 6,111,260 |
-| 645672 | Alanine aminotransferase [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.883 | 0 |
-| 3037437 | Adenosine deaminase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.883 | 4,130 |
-| 21493398 | Phosphate [Moles/volume] in Urine collected for unspecified duration | LOINC | TRUE | mmol/L | 0.882 | 0 |
-| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
-| 3008581 | Lactate dehydrogenase [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE |  | 0.879 | 14,500 |
-| 3028515 | Gamma glutamyl transferase [Enzymatic activity/volume] in Urine | LOINC | TRUE | U/L | 0.879 | 0 |
-| 3027388 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by No addition of P-5'-P | LOINC | TRUE | U/L | 0.878 | 3,425,910 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.878 | 410,617,930 |
-| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
-| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 0.877 | 197,850 |
-| 3008080 | Adenosine monophosphate deaminase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.877 | 0 |
-| 3049149 | Renin [Mass/volume] in Plasma --upright | LOINC | TRUE | ng/L | 0.874 | 0 |
-| 3002733 | Renin [Enzymatic activity/volume] in Plasma --baseline | LOINC | TRUE | ng/mL/h | 0.874 | 7,830 |
-| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.874 | 0 |
-| 648850 | Renin [Measurement] in Plasma | LOINC | FALSE |  | 0.874 | 0 |
-| 3001620 | Renin [Enzymatic activity/volume] in Plasma --supine | LOINC | TRUE | ng/mL/h | 0.872 | 2,660 |
-| 3025262 | Renin [Mass/volume] in Plasma --supine | LOINC | TRUE | ng/L | 0.872 | 0 |
-| 3013294 | Phosphate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.871 | 3,840 |
-| 3046505 | Aldolase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.870 | 0 |
-| 36305398 | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma by No addition of P-5'-P | LOINC | TRUE | U/L | 0.869 | 750,960 |
-| 3022893 | Aspartate aminotransferase/Alanine aminotransferase [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.868 | 4,675,240 |
-| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.868 | 144,830 |
-| 37172549 | Phosphate molar concentration in 24h urine | SNOMED | TRUE |  | 0.866 | 0 |
-| 3016675 | Lactate dehydrogenase [Enzymatic activity/volume] in Synovial fluid | LOINC | TRUE |  | 0.866 | 0 |
-| 3018086 | Chloride [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.865 | 28,740 |
-| 3010307 | Gamma glutamyl transferase/Aspartate aminotransferase [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE |  | 0.864 | 0 |
-| 3024848 | Renin [Enzymatic activity/volume] in Plasma --upright | LOINC | TRUE | ng/mL/h | 0.862 | 5,450 |
-| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
-| 3037908 | Alkaline phosphatase isoenzymes [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.858 | 3,590 |
-| 40759093 | Phosphate [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.856 | 0 |
-| 3008338 | Lactate dehydrogenase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE |  | 0.855 | 166,890 |
-| 649431 | Phosphate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.855 | 0 |
-| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
-| 3034552 | Adenosine deaminase [Enzymatic activity/volume] in Cerebral spinal fluid | LOINC | TRUE | U/L | 0.852 | 12,680 |
-| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
-| 3048752 | Lipase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.849 | 1,500 |
-| 3011732 | Aspartate aminotransferase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.848 | 0 |
-| 40762116 | Adenosine deaminase [Enzymatic activity/volume] in Peritoneal dialysis fluid | LOINC | TRUE | U/L | 0.848 | 0 |
-| 40771878 | Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting | LOINC | TRUE | U/L | 0.847 | 0 |
-| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.845 | 34,820 |
-| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
-| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 1,267,800 |
-| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.843 | 34,440 |
-| 40762254 | Phosphate [Moles/volume] in Stool | LOINC | TRUE | mmol/L | 0.840 | 0 |
-| 3000235 | Alkaline phosphatase.placental [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.839 | 11,240 |
-| 37151711 | ACE (angiotensin converting enzyme) enzyme activity in CSF | SNOMED | TRUE |  | 0.839 | 0 |
-| 44816943 | Adenosine deaminase [Enzymatic activity/volume] in DBS | LOINC | TRUE | umol/h/L | 0.835 | 0 |
-| 37208636 | Gamma-glutamyl transferase enzyme activity in plasma | SNOMED | TRUE |  | 0.834 | 0 |
-| 3022979 | Gamma glutamyl cysteine synthetase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.833 | 0 |
-| 3001740 | Acetylcholinesterase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.833 | 0 |
-| 3026160 | Phosphate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.832 | 0 |
-| 3040491 | Angiotensin converting enzyme [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.831 | 0 |
-| 3011562 | Phosphoethanolamine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.830 | 6,980 |
-| 37208490 | Alanine aminotransferase enzyme activity in plasma | SNOMED | TRUE |  | 0.830 | 0 |
-| 37208637 | Gamma-glutamyl transferase enzyme activity in serum | SNOMED | TRUE |  | 0.828 | 0 |
-| 3004706 | Phosphoserine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 4,340 |
-| 3028089 | Alkaline phosphatase isoenzyme [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.826 | 1,647,520 |
-| 3026365 | Gamma glutamyl transferase [Enzymatic activity/volume] in Semen | LOINC | TRUE | U/L | 0.821 | 0 |
-| 36032012 | Gamma glutamyl transferase [Enzymatic activity/volume] in DBS | LOINC | TRUE | U/L | 0.821 | 0 |
-| 3037140 | Angiotensin II [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.821 | 0 |
-| 3049552 | Phosphate [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.818 | 0 |
-| 3010866 | Cholinesterase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.817 | 33,080 |
-| 37165351 | ACE (angiotensin converting enzyme) enzyme activity in serum | SNOMED | TRUE |  | 0.817 | 0 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.814 | 6,801,420 |
-| 3039179 | Angiotensin converting enzyme [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE | U/L | 0.813 | 0 |
-| 3049181 | Alkaline phosphatase isoenzymes [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.807 | 0 |
-| 46235199 | Phosphatidylethanol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.806 | 1,050 |
-| 3964626 | Phosphatidylethanol panel - Blood | LOINC | TRUE |  | 0.806 | 0 |
-| 3027241 | Phosphoethanolamine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.795 | 0 |
-| 3000477 | Aspartate aminotransferase [Enzymatic activity/volume] in Cerebral spinal fluid | LOINC | TRUE | U/L | 0.792 | 0 |
-| 4220699 | Alkaline phosphatase isoenzymes measurement | SNOMED | TRUE |  | 0.791 | 287,460 |
-| 40761862 | Gamma glutamyl transferase [Enzymatic activity/time] in 24 hour Urine | LOINC | TRUE | U/(24.h) | 0.788 | 0 |
-| 4307042 | CSF: angiotensin-converting enzyme level | SNOMED | TRUE |  | 0.784 | 0 |
-| 3031441 | Tripeptide aminopeptidase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.781 | 0 |
-| 3021077 | Phosphoethanolamine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.781 | 1,540 |
-| 40757457 | Phosphoethanolamine [Moles/volume] in DBS | LOINC | TRUE | umol/L | 0.781 | 0 |
-| 3050450 | Phosphate [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.780 | 0 |
-| 3018180 | Pyruvate kinase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.780 | 0 |
-| 3006729 | Transketolase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.777 | 0 |
-| 3043435 | Alkaline phosphatase isoenzymes [Enzymatic activity/volume] in Serum or Plasma by Levamisole inhibition | LOINC | TRUE | U/L | 0.775 | 0 |
-| 3001574 | Phosphoethanolamine [Moles/volume] in Amniotic fluid | LOINC | TRUE | umol/L | 0.774 | 0 |
-| 3013614 | 5'-Nucleotidase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.774 | 13,820 |
-| 3020990 | Alkaline phosphatase.intestinal/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.773 | 103,530 |
-| 3007220 | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.772 | 25,107,120 |
-| 3002069 | Alkaline phosphatase.bone/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.772 | 107,140 |
-| 3044584 | Phosphoethanolamine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.770 | 0 |
-| 3008966 | Adenylate kinase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.769 | 0 |
-| 3021952 | Alkaline phosphatase isoenzymes [Enzymatic activity/volume] in Serum or Plasma by Heat stability | LOINC | TRUE | U/L | 0.769 | 6,650 |
-| 3052601 | Thymidine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.761 | 0 |
-| 44816949 | Thymidine phosphorylase [Enzymatic activity/volume] in DBS | LOINC | TRUE | umol/h/L | 0.755 | 0 |
-| 3015624 | Triokinase [Enzymatic activity/volume] in Plasma | LOINC | TRUE | U/L | 0.752 | 0 |
-| 4004235 | Carbohydrate deficient transferrin measurement | SNOMED | TRUE |  | 0.747 | 16,300 |
-| 3040026 | Transferrin.carbohydrate deficient panel - Serum or Plasma | LOINC | TRUE |  | 0.744 | 0 |
-| 1175924 | Transferrin.carbohydrate deficient and Apolipoprotein C-III panel - Serum or Plasma | LOINC | TRUE |  | 0.736 | 0 |
-| 37020917 | Transferrin.carbohydrate deficient.disialo/Transferrin.total standardized per IFCC-RMP for CDT in Serum or Plasma | LOINC | TRUE | % | 0.736 | 0 |
-| 3052708 | Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.729 | 5,860 |
-| 3003031 | Transferrin.carbohydrate deficient.disialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.727 | 10,830 |
-| 40762528 | Pathologist review of results | LOINC | TRUE |  | 0.725 | 430,610 |
-| 3034154 | Transferrin.carbohydrate deficient.trisialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.721 | 0 |
-| 3034238 | Transferrin.carbohydrate deficient.disialo/Transferrin.carbohydrate deficient.tetrasialo [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.721 | 5,460 |
-| 3005268 | Transferrin.carbohydrate deficient [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.715 | 17,440 |
-| 3038215 | Transferrin.carbohydrate deficient.tetrasialo/Transferrin.total in Serum or Plasma | LOINC | TRUE | % | 0.714 | 0 |
-| 3022227 | Pathologist review of Blood tests | LOINC | TRUE |  | 0.674 | 292,950 |
-| 4239190 | Autopsy review, consultation and report | SNOMED | TRUE |  | 0.656 | 0 |
-| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.653 | 0 |
-| 4107184 | Cytopathology interpretation | SNOMED | TRUE |  | 0.651 | 0 |
-| 40763621 | Comprehensive pathology report panel | LOINC | TRUE |  | 0.649 | 7,380 |
-| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.645 | 247,690 |
-| 3005941 | Pathology report relevant history Narrative | LOINC | TRUE |  | 0.639 | 11,390,660 |
-| 3027805 | Pathology report supplemental reports Narrative | LOINC | TRUE |  | 0.635 | 8,910,280 |
-| 3027275 | Pathology report comments [Interpretation] Narrative | LOINC | TRUE |  | 0.633 | 10,175,810 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 267,765,170 |
+| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 280,827,340 |
+| 3037511 | Lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 184,384,600 |
+| 3038058 | Lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 5,701,050 |
+| 3004437 | Lymphocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 1.000 | 61,580 |
+| 3005532 | Lymphocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 80,160 |
+| 3003329 | Lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 50,660 |
+| 40761896 | Mononuclear cells/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 1.000 | 20,300 |
+| 4172830 | Waist circumference | SNOMED | TRUE |  | 1.000 | 473,020 |
+| 3003540 | Lymphocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.939 | 88,370 |
+| 3016901 | Lambda lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.936 | 0 |
+| 3002006 | Lymphocytes/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.936 | 135,040 |
+| 3020927 | Lymphocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.931 | 113,720 |
+| 3002328 | Lymphocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.930 | 95,650 |
+| 1092204 | Epithelial cells.squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.927 | 0 |
+| 3013942 | Lymphocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.924 | 11,050 |
+| 3009220 | Epithelial cells.squamous [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.921 | 4,177,890 |
+| 3033622 | Lymphocytes/Leukocytes in Specimen by Automated count | LOINC | TRUE | % | 0.920 | 353,140 |
+| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.920 | 58,800 |
+| 40761895 | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.914 | 23,920 |
+| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.911 | 667,050 |
+| 3043989 | Variant lymphocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.909 | 21,010 |
+| 3046317 | Variant lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.905 | 3,660 |
+| 3016304 | Abnormal lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.904 | 0 |
+| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.903 | 158,057,640 |
+| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.902 | 0 |
+| 3046289 | Variant lymphocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.901 | 18,630 |
+| 3020392 | Lymphocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.898 | 1,400 |
+| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.897 | 0 |
+| 44786796 | Mononuclear cells [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.895 | 0 |
+| 3021753 | Lymphocytes clefted/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.893 | 0 |
+| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 2,008,570 |
+| 3028079 | Lymphocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.890 | 1,809,660 |
+| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,990,990 |
+| 3000518 | Abnormal lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.888 | 49,270 |
+| 1092089 | Epithelial cells.squamous [Presence] in Urine | LOINC | TRUE |  | 0.887 | 0 |
+| 3029162 | Epithelial cells.squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.887 | 6,848,910 |
+| 3021876 | Lymphocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.887 | 45,070 |
+| 3028895 | Lymphoblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.886 | 1,750 |
+| 1092035 | Epithelial cells.squamous [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.886 | 0 |
+| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.885 | 412,020 |
+| 1091665 | Lymphocytes [#/volume] in Specimen | LOINC | TRUE | 10*9/L | 0.885 | 0 |
+| 1092420 | Epithelial cells.non-squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.885 | 0 |
+| 3031759 | Lymphoblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.883 | 0 |
+| 3029879 | Epithelial cells.squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.881 | 208,750 |
+| 3032946 | Lymphoblasts [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
+| 3031729 | Lymphocytes Immunoblastic [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
+| 3020853 | Mononuclear cells/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.877 | 48,480 |
+| 44816740 | Lymphocytes/cells in Lymph node by Manual count | LOINC | TRUE | % | 0.877 | 0 |
+| 42868524 | Mononuclear cells/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.876 | 0 |
+| 3030833 | Lymphocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.876 | 7,670 |
+| 3034226 | Lambda lymphocytes/Lymphocytes in Blood | LOINC | TRUE | % | 0.874 | 11,540 |
+| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.873 | 27,380 |
+| 3016751 | Abnormal lymphocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.871 | 0 |
+| 3030845 | Lymphocytes [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.870 | 3,820 |
+| 3032064 | Lymphocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.865 | 4,660 |
+| 3031368 | Variant lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.862 | 287,160 |
+| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.861 | 88,370 |
+| 1761806 | Plasma cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.861 | 0 |
+| 3041920 | Lymphocytes/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.859 | 6,270 |
+| 3024595 | Lymphocytes/Leukocytes in Sputum | LOINC | TRUE | % | 0.857 | 0 |
+| 3046731 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.857 | 154,750 |
+| 3040477 | Monocytes/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.856 | 0 |
+| 3015233 | Abnormal lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.855 | 5,924,150 |
+| 3007357 | Lymphoma cells/Leukocytes in Blood | LOINC | TRUE | % | 0.852 | 0 |
+| 1091537 | Epithelial cells.squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.852 | 0 |
+| 3001008 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.850 | 11,910,750 |
+| 3047166 | Epithelial cells [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.847 | 162,840 |
+| 3033043 | Mononuclear cells/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.846 | 2,680 |
+| 3041412 | Epithelial cells.non-squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.845 | 186,910 |
+| 44786798 | Granulocytes/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.844 | 0 |
+| 40759893 | Lymphocytes/Leukocytes in Tissue | LOINC | TRUE | % | 0.841 | 0 |
+| 3017057 | Lymphocytes+Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.840 | 3,530 |
+| 3026462 | Lymphocytes clefted/Leukocytes in Blood | LOINC | TRUE | % | 0.840 | 0 |
+| 3040549 | Epithelial cells.squamous [Presence] in Urine by Automated | LOINC | TRUE |  | 0.839 | 833,830 |
+| 3030306 | Epithelial cells.non-squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.838 | 33,740 |
+| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.832 | 139,050 |
+| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.832 | 211,150 |
+| 3008325 | Epithelial cells.squamous [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.830 | 3,252,920 |
+| 1092007 | Epithelial cells.non-squamous [Presence] in Urine | LOINC | TRUE |  | 0.829 | 0 |
+| 903122 | Waist circumference location | PPI | FALSE |  | 0.821 | 0 |
+| 3031745 | Lymphocytes Plasmacytoid/Leukocytes in Blood | LOINC | TRUE | % | 0.820 | 20,370 |
+| 3013498 | Variant lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.818 | 7,261,480 |
+| 4245376 | Abdominal circumference | SNOMED | TRUE |  | 0.806 | 534,530 |
+| 1091041 | Epithelial cells.non-squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.805 | 0 |
+| 40759238 | Waist Circumference by WHI | LOINC | TRUE |  | 0.801 | 0 |
+| 36303790 | Epithelial cells [Presence] in Urine | LOINC | TRUE |  | 0.796 | 34,860 |
+| 1092033 | Epithelial cells [Presence] in Urine sediment | LOINC | TRUE |  | 0.783 | 0 |
+| 40483362 | Measurement of circumference of waist | SNOMED | TRUE |  | 0.773 | 754,130 |
+| 37160496 | Waist circumference at narrowest point | SNOMED | TRUE |  | 0.772 | 0 |
+| 40759235 | Waist Circumference by NHANES | LOINC | TRUE |  | 0.767 | 0 |
+| 648800 | Abdomen Circumference | LOINC | FALSE |  | 0.762 | 0 |
+| 40759236 | Waist Circumference by NCFS | LOINC | TRUE |  | 0.757 | 0 |
+| 1616635 | Waist circumference score for risk calculation | LOINC | TRUE |  | 0.751 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4838 | -glutamyylitransferaasi-desialotransferriini-indeksi |  |  | 1029 | 732 | 100% | name+values | 1.07 | [2.5, 2.7, 2.9, 3.1, 3.3, 3.6, 3.8, 4.2, 4.6] |  | N[685] |  |  |  |  |  | Gamma glutamyl transferase and Carbohydrate deficient transferrin index in Serum or Plasma |
-| 4839 | alaniiniaminotransferaasi | u/l | u/l | 31547 | 15318 | 94% | name+unit+values | 0 | [13, 16, 18, 21, 23, 26, 30, 36, 48] | AF[,35] AM[,50] | N[26954];A[93];H[4500] |  |  |  |  |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4840 | alaniiniaminotransferaasi |  |  | 2016 | 827 | 6% | name | 100 |  | AF[,35] AM[,50] | N[600] | BELOW 3% |  |  |  |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4841 | alkalinenfosfataasi | u/l | u/l | 7240 | 4832 | 94% | name+unit+values | 0 | [52, 59, 66, 72, 79, 86, 96, 111, 143] | AF[35,105] AM[35,105] | N[5495];A[29];L[62];H[1593] |  |  |  |  |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
-| 4842 | angiotensiini-1-konvertaasi | u/l | u/l | 604 | 460 | 94% | name+unit+values | 0 | [21, 27, 34, 40, 46, 53, 61, 70, 81] | AF[0,70] AM[0,70] | N[307];A[55];H[64] |  |  |  |  |  | Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma |
-| 4843 | aspartaattiaminotransferaasi | u/l | u/l | 620 | 442 | 85% | name+unit+values | 0 | [20, 22, 25, 27, 29, 32, 37, 42, 65] | AF[15,35] AM[15,45] | N[466];H[142] |  |  |  |  |  | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4844 | b-fosfatidyylietanoli | umol/l | umol/l | 7580 | 4210 | 48% | name+unit+values | 0.07 | [0.06, 0.1, 0.15, 0.21, 0.29, 0.41, 0.6, 0.89, 1.48] | AF[0,0.3] AM[0,0.3] | N[2460];A[1749];H[1910] |  |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4845 | b-fosfatidyylietanoli |  |  | 8332 | 6260 | 52% | name+values | 90.59 | [0.08, 0.12, 0.19, 0.28, 0.39, 0.57, 0.79, 1.13, 1.86] | AF[0,0.3] AM[0,0.3] | N[4361];A[510];H[24] | ABOVE <1%, BELOW 84% |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4846 | b-fosfatidyylietanoli,verestä | umol/l | umol/l | 2216 | 1304 | 43% | name+unit+values | 0 | [0.07, 0.1, 0.14, 0.2, 0.28, 0.41, 0.57, 0.86, 1.42] | AF[,0.3] AM[0,0.3] | N[527];A[988];H[81] |  |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4847 | b-fosfatidyylietanoli,verestä |  |  | 2918 | 1979 | 57% | name | 98.25 |  | AF[0,0.3] AM[0,0.3] | N[801];A[55] | ABOVE <1%, BELOW 48% |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4848 | b-laktaatti,päivystystutkimus | mmol/l | mmol/l | 13581 | 3850 | 99% | name+unit+values | 0 | [0.6, 0.7, 0.9, 1, 1.1, 1.3, 1.6, 2, 2.8] | AF[0.5,1.7] AM[0.5,1.7] | N[2891];A[2449];L[83];H[1116] |  |  |  | Blood |  | Lactate [Moles/volume] in Blood |
-| 4849 | du-pi | mmol | mmol | 629 | 488 | 84% | name+unit+values | 0.16 | [14, 19.6, 22.8, 26.8, 30, 33.3, 37.9, 43.4, 51.8] | AF[20,50] AM[20,50] | N[100];A[147];L[43];H[13] |  | dU-Fosfaatti, epäorgaaninen |  | 24-hour urine |  | Phosphate [Moles/time] in 24 hour Urine |
-| 4850 | fosfaatti,epäorgaaninen | mmol/l | mmol/l | 546 | 379 | 97% | name+unit+values | 0 | [0.82, 0.91, 0.98, 1.04, 1.09, 1.14, 1.19, 1.29, 1.45] | AF[0.76,1.41] | N[437];H[78] |  |  |  |  |  | Phosphate [Moles/volume] in Serum or Plasma |
-| 4851 | fosfatidyylietanoli | umol/l | umol/l | 2589 | 1587 | 47% | name+unit+values | 0 | [0.05, 0.08, 0.13, 0.19, 0.26, 0.39, 0.56, 0.89, 1.53] | AF[0,0.3] AM[0,0.3] | N[1001];A[707];H[476] |  |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4852 | fosfatidyylietanoli |  |  | 2973 | 2191 | 53% | name+values | 95.9 | [0.07, 0.18, 0.3, 0.41, 0.59, 0.87, 1.13, 1.38, 1.76] | AF[0,0.3] AM[0,0.3] | N[1396];A[93];H[7] | ABOVE <1%, BELOW 85% |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4853 | fosfatidyylietanoli,verestä | umol/l | umol/l | 4935 | 3369 | 48% | name+unit+values | 0 | [0.06, 0.08, 0.11, 0.15, 0.21, 0.29, 0.42, 0.64, 1.13] | AF[,0.3] AM[,0.3] | N[2442];A[641];H[1240] |  |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4854 | fosfatidyylietanoli,verestä |  |  | 5412 | 4636 | 52% | name | 99.21 |  | AF[0,0.3] AM[,0.3] | N[2545];A[30] | ABOVE <1%, BELOW 23% |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
-| 4855 | fp-afos | u/l | u/l | 595 | 339 | 100% | name+unit+values | 0 | [48, 55, 60, 64, 68, 74, 82, 90, 106] |  | A[71] |  |  | Alkalinen fosfataasi | Fasting plasma |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma --fasting |
-| 4856 | fp-alat | u/l | u/l | 1830 | 732 | 100% | name+unit+values | 0 | [15, 17, 20, 22, 25, 29, 35, 42, 58] |  | A[363] |  |  | Alaniiniaminotransferaasi | Fasting plasma |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma --fasting |
-| 4857 | fp-fosfaatti,epäorgaaninen | mmol/l | mmol/l | 2289 | 561 | 99% | name+unit+values | 0 | [0.83, 0.94, 1.03, 1.12, 1.2, 1.3, 1.42, 1.61, 1.95] | AF[0.76,1.41] AM[0.71,1.23] | N[12];A[990] |  |  |  | Fasting plasma |  | Phosphate [Moles/volume] in Serum or Plasma --fasting |
-| 4858 | fp-gt | u/l | u/l | 772 | 452 | 99% | name+unit+values | 0 | [16, 20, 24, 28, 33, 40, 50, 67, 104] |  | A[218] |  |  | Glutamyylitransferaasi | Fasting plasma |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma --fasting |
-| 4859 | fp-pi | mmol/l | mmol/l | 197986 | 35518 | 99% | name+unit+values | 0.09 | [0.78, 0.9, 0.99, 1.07, 1.15, 1.24, 1.37, 1.54, 1.84] | AF[0.76,1.41] AM[0.71,1.23] MF[0.9,1.5] MM[1.1,1.8] | N[20309];A[67993];L[2280];H[6880] |  | fP-Fosfaatti, epäorgaaninen |  | Fasting plasma |  | Phosphate [Moles/volume] in Serum or Plasma --fasting |
-| 4860 | fp-pi |  |  | 1610 | 1089 | 1% | name | 100 |  | AF[0.76,1.41] AM[0.71,1.23] | N[20];A[36] | BELOW <1% | fP-Fosfaatti, epäorgaaninen |  | Fasting plasma |  | Phosphate [Moles/volume] in Serum or Plasma --fasting |
-| 4861 | fp-reninm | mu/l | mu/l | 1660 | 1119 | 91% | name+unit+values | 0.54 | [3, 5, 8.8, 12.3, 17.5, 25.9, 39.3, 68.7, 151.3] | AF[4.4,46] AM[4.4,46] | N[23];A[498];L[53];H[59] |  | fP-Reniini, konsentraatio |  | Fasting plasma |  | Renin [Units/volume] in Plasma --fasting |
-| 4862 | fs-ace | u/l | u/l | 35702 | 17530 | 91% | name+unit+values | 0.04 | [20, 27, 32, 37, 42, 47, 54, 63, 77] | AF[9,65] AM[9,65] MF[9,70] MM[,65] | N[8078];A[5704];L[53];H[1602] |  | fS-Angiotensiini-1-konvertaasi |  | Fasting serum |  | Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma --fasting |
-| 4863 | fs-ace |  |  | 3563 | 2171 | 9% | name+values | 90.18 | [12, 22, 29, 34, 39, 45, 50, 61, 75] | AF[9,65] AM[9,65] | N[1136];A[705];L[39];H[31] | ABOVE <1%, BELOW 79% | fS-Angiotensiini-1-konvertaasi |  | Fasting serum |  | Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma --fasting |
-| 4864 | fs-pi | mmol/l | mmol/l | 3171 | 2458 | 100% | name+unit+values | 0 | [0.91, 0.99, 1.04, 1.09, 1.14, 1.18, 1.23, 1.29, 1.38] | AF[0.85,1.5] AM[0.75,1.35] | N[1643];A[46];L[101];H[84] |  | fS-Fosfaatti, epäorgaaninen |  | Fasting serum |  | Phosphate [Moles/volume] in Serum or Plasma --fasting |
-| 4865 | glutamyylitransferaasi | u/l | u/l | 2092 | 1405 | 93% | name+unit+values | 0 | [15, 19, 23, 30, 38, 49, 66, 101, 188] | AF[0,40] | N[1258];A[59];H[775] |  |  |  |  |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4866 | kalium,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
-| 4867 | kloridi,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Chloride [Moles/volume] in Blood |
-| 4868 | laktaatti,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Lactate [Moles/volume] in Blood |
-| 4869 | laktaatti,päivystystutkimus,verestä | mmol/l | mmol/l | 575 | 153 | 100% | name+unit+values | 0 | [0.7, 0.8, 1, 1.1, 1.4, 1.7, 2, 2.4, 3.2] |  | A[231] |  |  |  |  |  | Lactate [Moles/volume] in Blood |
-| 4870 | laktaatti,verestä,pikatesti | mmol/l | mmol/l | 975 | 665 | 99% | name+unit+values | 0 | [0.7, 0.9, 1, 1.2, 1.4, 1.6, 1.8, 2.2, 3] |  | A[202] |  |  |  |  |  | Lactate [Moles/volume] in Blood |
-| 4871 | li-ace | u/l | u/l | 1244 | 1149 | 40% | name+unit+values | 2.73 | [0.8, 0.8, 0.9, 0.9, 1, 1, 1.1, 1.2, 1.6] | AF[,1.2] AM[,1.2] | N[194];A[157];H[72] |  | Li-Angiotensiini-1-konvertaasi |  | Cerebrospinal fluid |  | Angiotensin converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid |
-| 4872 | li-ace |  |  | 1848 | 1758 | 60% | name | 97.4 |  | AF[,1.2] AM[,1.2] | N[264];A[11] | BELOW 94% | Li-Angiotensiini-1-konvertaasi |  | Cerebrospinal fluid |  | Angiotensin converting enzyme [Enzymatic activity/volume] in Cerebral spinal fluid |
-| 4873 | natrium,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
-| 4874 | p-afos | u/l | u/l | 2824237 | 327096 | 99% | name+unit+values | 0.01 | [49, 57, 64, 70, 77, 85, 95, 111, 150] | AF[35,105] AM[35,105] MF[35,125] MM[55,330] | N[587189];A[455675];L[10753];H[205274] |  | P -Alkalinen fosfataasi |  | Plasma |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
-| 4875 | p-afos |  |  | 30127 | 16070 | 1% | name | 100 |  | AF[35,105] AM[35,105] | N[374];A[3636];L[16];H[29] | ABOVE <1%, BELOW <1% | P -Alkalinen fosfataasi |  | Plasma |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
-| 4876 | p-alaniiniaminotransferaasi | u/l | u/l | 95658 | 29710 | 97% | name+unit+values | 0 | [13, 16, 18, 21, 23, 27, 31, 39, 55] | AF[0,35] AM[0,50] MF[,35] | N[4375];A[16679];H[314] |  |  |  | Plasma |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4877 | p-alaniiniaminotransferaasi |  |  | 3230 | 1827 | 3% | name+values | 82.94 | [37, 41, 46, 52, 56, 62, 69, 81, 117] | AF[,35] AM[,50] | N[92];A[533] | BELOW 60% |  |  | Plasma |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4878 | p-alat | u/l | u/l | 5213295 | 428778 | 97% | name+unit+values | 0.01 | [13, 16, 19, 21, 24, 28, 33, 41, 60] | AF[0,35] AM[0,50] MF[0,40] MM[,40] | N[1194494];A[658430];AA[345];L[1125];H[368870];HH[192] |  | P -Alaniiniaminotransferaasi |  | Plasma |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4879 | p-alat |  |  | 149071 | 64729 | 3% | name | 100 |  | AF[,35] AM[,50] MF[,40] MM[,40] | N[31679];A[5797];H[46] | ABOVE <1%, BELOW 42% | P -Alaniiniaminotransferaasi |  | Plasma |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4880 | p-alkalinenfosfataasi | u/l | u/l | 44236 | 12931 | 99% | name+unit+values | 0 | [52, 61, 67, 74, 81, 89, 99, 114, 154] | AF[35,105] AM[35,105] | N[1111];A[11557] |  |  |  | Plasma |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
-| 4881 | p-alkalinenfosfataasi |  |  | 564 | 459 | 1% | name+values | 35.11 | [54, 60, 67, 74, 81, 92, 104, 118, 169] | AF[35,105] AM[35,105] | N[250];L[6];H[105] |  |  |  | Plasma |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
-| 4882 | p-asat | u/l | u/l | 493773 | 147005 | 97% | name+unit+values | 0.01 | [17, 20, 22, 24, 27, 30, 35, 45, 70] | AF[15,35] AM[15,45] MF[15,50] MM[,50] | N[98292];A[95902];L[8753];H[32318] |  | P -Aspartaattiaminotransferaasi |  | Plasma |  | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4883 | p-asat |  |  | 15407 | 7872 | 3% | name | 100 |  | AF[15,35] AM[15,45] MF[,35] MM[,50] | N[477];A[1963];L[603];H[55] | ABOVE <1%, BELOW 7% | P -Aspartaattiaminotransferaasi |  | Plasma |  | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4884 | p-aspartaattiaminotransferaasi | u/l | u/l | 13617 | 8088 | 98% | name+unit+values | 0 | [15, 18, 20, 22, 25, 27, 31, 37, 54] | AF[15,35] AM[15,45] | N[828];A[3522];H[26] |  |  |  | Plasma |  | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4885 | p-fosfaatti,epäorgaaninen | mmol/l | mmol/l | 630 | 162 | 100% | name+unit+values | 0 | [0.88, 0.98, 1.05, 1.12, 1.19, 1.27, 1.37, 1.49, 1.68] |  | A[242] |  |  |  | Plasma |  | Phosphate [Moles/volume] in Serum or Plasma |
-| 4886 | p-glutamyylitransferaasi | u/l | u/l | 9755 | 6046 | 99% | name+unit+values | 0 | [15, 19, 23, 28, 35, 47, 65, 99, 199] | AF[0,40] AM[0,60] | N[1204];A[3746];H[60] |  |  |  | Plasma |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4887 | p-gt | u/l | u/l | 868237 | 255488 | 98% | name+unit+values | 0.02 | [15, 19, 23, 29, 37, 48, 67, 102, 195] | AF[0,40] AM[0,60] MF[,50] MM[,50] | N[161449];A[240265];AA[113];L[158];H[95421];HH[55] |  | P -Glutamyylitransferaasi |  | Plasma |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4888 | p-gt |  |  | 17251 | 11371 | 2% | name | 100 |  | AF[,40] AM[0,60] MF[,50] MM[,50] | N[1119];A[2795];H[31] | ABOVE <1%, BELOW 11% | P -Glutamyylitransferaasi |  | Plasma |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4889 | p-laktaattidehydrogenaasi | u/l | u/l | 5474 | 1534 | 96% | name+unit+values | 0 | [164, 179, 191, 204, 218, 233, 255, 287, 373] | AF[115,255] AM[115,255] | N[16];A[1905] |  |  |  | Plasma |  | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma |
-| 4890 | p-ld | u/l | u/l | 239597 | 53783 | 99% | name+unit+values | 0.04 | [166, 183, 197, 211, 226, 243, 267, 308, 410] | AF[115,235] AM[115,235] | N[47600];A[77170];L[287];H[31227] |  | P -Laktaattidehydrogenaasi |  | Plasma |  | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma |
-| 4891 | p-ld |  |  | 3166 | 1810 | 1% | name | 100 |  | AF[115,255] AM[115,255] | N[120];A[727];H[30] | ABOVE 7% | P -Laktaattidehydrogenaasi |  | Plasma |  | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma |
-| 4892 | p-pi | mmol/l | mmol/l | 199521 | 29258 | 99% | name+unit+values | 0 | [0.74, 0.87, 0.96, 1.05, 1.13, 1.22, 1.34, 1.5, 1.78] | AF[0.76,1.41] AM[0.71,1.23] MF[1.2,1.8] MM[1.2,1.8] | N[53414];A[39531];L[10522];H[25642];HH[7] |  | P -Fosfaatti, epäorgaaninen |  | Plasma |  | Phosphate [Moles/volume] in Serum or Plasma |
-| 4893 | p-pi |  |  | 2778 | 968 | 1% | name | 100 |  | AF[0.76,1.41] AM[0.71,1.23] MF[0.76,1.41] | N[19];A[1107];L[23] | BELOW 3% | P -Fosfaatti, epäorgaaninen |  | Plasma |  | Phosphate [Moles/volume] in Serum or Plasma |
-| 4894 | p-reninm | mu/l | mu/l | 8339 | 5310 | 91% | name+unit+values | 0.32 | [3.1, 5.9, 9.8, 14.8, 21, 31.5, 48.7, 84, 184.3] | AF[4.4,46.1] AM[4.4,46.1] | N[1269];A[1261];L[213];H[464] |  | P -Reniini, konsentraatio |  | Plasma |  | Renin [Units/volume] in Plasma |
-| 4895 | p-reninm |  |  | 838 | 700 | 9% | name+values | 49.05 | [3.3, 5.5, 8.4, 13.2, 19, 26.7, 39, 65, 150] | AF[4.4,46] AM[4.4,46] | N[35];A[267];H[9] | ABOVE 12%, BELOW 13% | P -Reniini, konsentraatio |  | Plasma |  | Renin [Units/volume] in Plasma |
-| 4896 | pf-ada | u/l | u/l | 3896 | 3102 | 90% | name+unit+values | 0.13 | [4, 5, 7, 8, 9, 11, 14, 17, 25] |  | N[904] |  | Pf-Adenosiinideaminaasi |  | Pleural fluid |  | Adenosine deaminase [Enzymatic activity/volume] in Pleural fluid |
-| 4897 | pf-ld | u/l | u/l | 5239 | 4019 | 93% | name+unit+values | 0.15 | [73, 95, 121, 153, 194, 250, 337, 496, 885.5] |  | N[880];A[21] |  | Pf-Laktaattidehydrogenaasi |  | Pleural fluid |  | Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid |
-| 4898 | pt-konsulp |  |  | 3588 | 3317 | 100% | name | 100 |  |  | N[45];A[27];AA[22] |  | Pt-Patologian konsultaatio |  | Patient |  | Pathology consultation |
-| 4899 | s-ace | u/l | u/l | 2203 | 1402 | 74% | name+unit+values | 0.18 | [20, 28, 34, 38, 43, 48, 54, 61, 75] | AF[20,60] AM[20,60] | N[27];A[721] |  |  | Angiotensiini-1-konvertaasi | Serum |  | Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma |
-| 4900 | s-ace |  |  | 782 | 684 | 26% | name+values | 20.46 | [22, 31, 35, 39, 43, 47, 52, 58, 66] | AF[20,60] AM[20,60] | N[9];A[287] | BELOW 18% |  | Angiotensiini-1-konvertaasi | Serum |  | Angiotensin converting enzyme [Enzymatic activity/volume] in Serum or Plasma |
-| 4901 | s-ada | u/l | u/l | 4425 | 3204 | 94% | name+unit+values | 1.24 | [7, 8, 9, 10, 12, 13, 15, 17, 21] | AF[,15] AM[,15] | N[564];A[1019];H[171] |  | S -Adenosiinideaminaasi |  | Serum |  | Adenosine deaminase [Enzymatic activity/volume] in Serum or Plasma |
-| 4902 | s-afos | u/l | u/l | 72425 | 47232 | 98% | name+unit+values | 0 | [49, 57, 63, 69, 75, 81, 90, 103, 128] | AF[35,105] AM[35,105] MF[80,210] | N[26003];A[3763];L[664];H[9192] |  | S -Alkalinen fosfataasi |  | Serum |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
-| 4903 | s-afos |  |  | 1161 | 1028 | 2% | name+values | 43.41 | [69, 105, 115, 124, 134, 142, 154, 180, 245] | AF[35,105] AM[35,105] | N[70];A[244];L[104];H[150] |  | S -Alkalinen fosfataasi |  | Serum |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
-| 4904 | s-afos-is |  |  | 9621 | 7565 | 99% | name | 100 |  |  | N[1525] |  | S -Alkalinen fosfataasi, isoentsyymit |  | Serum | Isoenzymes | Alkaline phosphatase isoenzymes panel - Serum or Plasma |
-| 4905 | s-alaniiniaminotransferaasi | u/l | u/l | 1879 | 1427 | 97% | name+unit+values | 0 | [14, 17, 20, 23, 26, 30, 35, 42, 55] | AF[0,35] AM[0,50] | N[1583];A[296] |  |  |  | Serum |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4906 | s-alat | u/l | u/l | 367414 | 137876 | 99% | name+unit+values | 0 | [14, 17, 20, 23, 26, 30, 35, 43, 57] | AF[,35] AM[,50] MF[,35] MM[,50] | N[114134];A[3924];L[211];H[69154] |  | S -Alaniiniaminotransferaasi |  | Serum |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4907 | s-alat |  |  | 4778 | 3825 | 1% | name+values | 83.76 | [14, 17, 21, 24, 27, 33, 40, 48, 67] | AF[,35] AM[,50] MF[,35] | N[590];A[125];L[40];H[34] | BELOW 61% | S -Alaniiniaminotransferaasi |  | Serum |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4908 | s-alkalinenfosfataasi,isoentsyymit |  |  | 528 | 440 | 100% | name | 100 |  |  | N[24] |  |  |  | Serum |  | Alkaline phosphatase isoenzymes panel - Serum or Plasma |
-| 4909 | s-asat | u/l | u/l | 24809 | 16379 | 98% | name+unit+values | 0 | [18, 21, 23, 25, 27, 29, 33, 38, 50] | AF[15,35] AM[15,45] MF[15,35] | N[5802];A[573];L[358];H[3771] |  | S -Aspartaattiaminotransferaasi |  | Serum |  | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4910 | s-aspartaattiaminotransferaasi | u/l | u/l | 557 | 478 | 99% | name+unit+values | 0 | [18, 20, 22, 23, 25, 27, 30, 33, 40] | AF[15,35] AM[15,45] | N[500];A[57] |  |  |  | Serum |  | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4911 | s-glutamyylitransferaasi | u/l | u/l | 866 | 742 | 100% | name+unit+values | 0 | [12, 15, 17, 20, 24, 29, 38, 51, 84] | AF[0,40] AM[0,60] | N[690];A[167] |  |  |  | Serum |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4912 | s-glutamyylitransferaasi-desialotransferriini |  |  | 755 | 482 | 100% | name+values | 34.04 | [2.7, 3, 3.2, 3.4, 3.5, 3.7, 3.9, 4.1, 4.5] |  | N[151];A[89];H[40] |  |  |  | Serum |  | Gamma glutamyl transferase and Carbohydrate deficient transferrin index in Serum or Plasma |
-| 4913 | s-gt | u/l | u/l | 195067 | 100360 | 99% | name+unit+values | 0 | [13, 16, 19, 22, 27, 33, 41, 55, 85] | AF[,40] AM[,60] MF[,40] | N[48116];A[2967];L[36];H[40514] |  | S -Glutamyylitransferaasi |  | Serum |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4914 | s-gt |  |  | 1284 | 1104 | 1% | name+values | 44.55 | [12, 16, 19, 22, 27, 32, 43, 58, 98] | AF[,40] AM[10,60] | N[348];A[97];L[9];H[29] | BELOW 15% | S -Glutamyylitransferaasi |  | Serum |  | Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma |
-| 4915 | s-ld | u/l | u/l | 5496 | 2515 | 99% | name+unit+values | 0 | [144, 159, 170, 181, 193, 206, 223, 247, 307] | AF[105,205] AM[105,205] | N[527];A[1257];H[446] |  | S -Laktaattidehydrogenaasi |  | Serum |  | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma |
-| 4916 | s-tymidk | u/l | u/l | 1895 | 1027 | 90% | name+unit+values | 0.11 | [4, 5.6, 6.7, 7.9, 9.2, 11, 14.3, 21.2, 43.7] | AF[,8] AM[,8] | N[102];A[928];H[165] |  | S -Tymidiinikinaasi |  | Serum |  | Thymidine kinase [Enzymatic activity/volume] in Serum or Plasma |
-| 4917 | u-pi | mmol/l | mmol/l | 828 | 356 | 90% | name+unit+values | 0.12 | [5.1, 7.8, 10.8, 13.4, 16.6, 20.4, 24.9, 31.4, 40] |  | N[198] |  | U -Fosfaatti, epäorgaaninen |  | Urine |  | Phosphate [Moles/volume] in Urine |
+| 4851 | -lymph | % | % | 1159 | 333 | 100% | name+unit+values | 0 | [0.167, 0.216, 0.245, 0.272, 0.298, 0.322, 0.352, 0.383, 0.424] |  | A[251] |  |  |  |  |  | Lymphocytes/Leukocytes in Blood |
+| 4852 | as-lymf |  |  | 166 | 62 | 71% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  | Lymphocytes/100 leukocytes in Peritoneal fluid |
+| 4853 | b-lym | % | % | 2560 | 1108 | 51% | name+unit+values | 0 | [16, 20, 23, 26, 29, 32, 36, 40, 46] | AF[20,45] AM[20,45] MF[20,45] | A[807] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood |
+| 4854 | b-lym | e9/l | e9/l | 2469 | 1034 | 49% | name+unit+values | 0 | [0.98, 1.21, 1.42, 1.61, 1.82, 2.05, 2.32, 2.66, 3.24] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[767] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
+| 4855 | b-lymf | % | % | 4435 | 971 | 1% | name+unit+values | 0 | [15.6, 20.1, 23.6, 26.6, 29.1, 32, 35, 38.4, 43] | AF[20,45] AM[20,45] | A[596] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood |
+| 4856 | b-lymf | e9/l | e9/l | 293224 | 54598 | 98% | name+unit+values | 0.1 | [0.87, 1.14, 1.36, 1.56, 1.75, 1.95, 2.2, 2.5, 3] | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[15363];A[56351];L[15855];H[4091] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
+| 4857 | b-lymf |  |  | 2934 | 1772 | 1% | name | 100 |  | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[29];A[58];L[11] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
+| 4858 | b-lymf-m | % | % | 131 | 63 | 90% | name+unit+values | 0 | [13, 20, 27, 36, 42, 46, 52, 61, 68] |  | A[61] |  |  |  | Blood | Supine (lying down) | Lymphocytes/100 leukocytes in Blood by Manual count |
+| 4859 | b-lymfo | e9/l | e9/l | 324 | 216 | 79% | name+unit+values | 0 | [1.14, 1.46, 1.66, 1.85, 1.99, 2.16, 2.26, 2.44, 2.66] |  | A[10] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
+| 4860 | b-lymfos | % | % | 173 | 146 | 1% | name+unit+values | 0 | [23.1, 27.5, 29.4, 31.1, 33.6, 36.2, 39.2, 41.6, 47.3] |  |  |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood |
+| 4861 | b-lymfos | e9/l | e9/l | 25991 | 10225 | 99% | name+unit+values | 0 | [0.92, 1.15, 1.34, 1.51, 1.68, 1.87, 2.09, 2.38, 2.88] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[8139] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
+| 4862 | b-lymfosy | e9/l | e9/l | 7752 | 6035 | 100% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.77, 1.9, 2.1, 2.3, 2.5, 2.9] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | L[965];H[221] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
+| 4863 | b-lyp | % | % | 175 | 153 | 100% | name+unit+values | 0 | [17, 22, 26, 29, 33, 36, 39, 42, 46] |  | L[18];H[22] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood |
+| 4864 | l-lym | % | % | 178 | 152 | 100% | name+unit+values | 0 | [18.4, 23, 26.1, 29, 30, 33, 35, 40, 44] | AF[20,40] AM[20,40] | N[19];A[14];L[15];H[13] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
+| 4865 | l-lymf | % | % | 312096 | 57895 | 99% | name+unit+values | 0.09 | [12, 18, 21, 25, 28, 31, 34, 38, 44] | AF[23,53] AM[23,53] MF[25,45] MM[25,45] | N[18595];A[83799];L[21243];H[2247] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
+| 4866 | l-lymf | e9/l | e9/l | 2327 | 847 | 1% | name+unit+values | 0 | [1.05, 1.39, 1.62, 1.82, 2.03, 2.23, 2.46, 2.77, 3.31] | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[94];A[513] |  |  |  | Leukocyte |  | Lymphocytes [#/volume] in Blood |
+| 4867 | l-lymf |  |  | 2024 | 1462 | 1% | name | 100 |  | AF[23,53] AM[23,53] MF[25,45] | N[72];A[57];L[6] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
+| 4868 | l-lymf(a) | % | % | 681212 | 85653 | 99% | name+unit+values | 0 | [12, 17, 21, 24, 27, 30, 34, 38, 44] | AF[20,45] AM[20,45] MF[13,48] MM[13,48] | N[206402];A[96570];L[107655];H[31236] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood by Automated count |
+| 4869 | l-lymf(a) |  |  | 3488 | 1313 | 1% | name | 100 |  | AF[20,45] AM[20,45] MM[13,48] | N[1062];A[44];L[11] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood by Automated count |
+| 4870 | l-lymf-hy | % | % | 146 | 123 | 100% | name+unit+values | 1.37 | [12, 16, 20, 23, 26, 28, 32, 35, 41] |  | A[50] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
+| 4871 | l-lymf-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[20,45] | N[80];L[14];H[17] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood by Automated count |
+| 4872 | l-lymf-m | % | % | 6722 | 2040 | 90% | name+unit+values | 0 | [8, 13, 20, 27, 34, 40, 47, 56, 69] | AF[18,52] AM[18,52] | N[15];A[3337] |  |  |  | Leukocyte | Supine (lying down) | Lymphocytes/100 leukocytes in Blood by Manual count |
+| 4873 | l-lymf-m |  |  | 767 | 353 | 10% | name+values | 47.98 | [12, 21, 31, 42, 51, 61.5, 70, 75, 84] | AF[18,52] AM[18,52] | N[46];A[481] |  |  |  | Leukocyte | Supine (lying down) | Lymphocytes/100 leukocytes in Blood by Manual count |
+| 4874 | l-lymfos | % | % | 105186 | 22513 | 100% | name+unit+values | 0 | [13, 18, 21, 24, 27, 30, 33, 36, 42] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | A[32488] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
+| 4875 | l-lymfos |  |  | 303 | 215 | 0% | name | 100 |  | AF[20,45] AM[20,45] | A[8] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood |
+| 4876 | lym | % | % | 687 | 115 | 50% | name+unit+values | 0 | [18.9, 22.4, 27.2, 29.8, 32.6, 36.2, 39.7, 43.8, 48.2] |  | A[93] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
+| 4877 | lym | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.4, 2.9, 3.2, 3.7] |  |  |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
+| 4878 | lymf | % | % | 60722 | 17633 | 74% | name+unit+values | 0 | [13, 18, 22, 25, 28, 31, 34, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | N[7642];A[17179];L[1907];H[642] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
+| 4879 | lymf | e9/l | e9/l | 20585 | 8761 | 25% | name+unit+values | 0 | [0.99, 1.22, 1.42, 1.6, 1.79, 1.98, 2.21, 2.5, 3] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | N[173];A[5839];L[13] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
+| 4880 | lymf |  |  | 269 | 194 | 0% | name | 100 |  | AF[20,45] AM[20,45] | N[16] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
+| 4881 | lymfo | % | % | 7686 | 5975 | 100% | name+unit+values | 0 | [17, 21, 25, 27, 30, 33, 35, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | L[1178];H[456] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
+| 4882 | lymfos | % | % | 18429 | 13252 | 99% | name+unit+values | 0 | [21, 24.8, 27.6, 29.9, 32.1, 34.3, 36.6, 39.5, 43.6] | AF[20,45] AM[20,45] MF[20,45] | L[1475];H[1414] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
+| 4883 | lymfos |  |  | 221 | 55 | 1% | name | 21.27 |  | AF[20,45] AM[20,45] | A[189];L[18] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
+| 4884 | lymph | % | % | 7960 | 1526 | 64% | name+unit+values | 0 | [16.5, 21.7, 25, 28, 30.7, 33, 36, 39.5, 44.4] | AF[20,45] AM[20,45] MF[20,45] | A[2008] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood |
+| 4885 | lymph | e9/l | e9/l | 4350 | 591 | 35% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1.2,3.5] AM[1.2,3.5] | A[758] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
+| 4886 | lymängd | e9/l | e9/l | 10719 | 1993 | 100% | name+unit+values | 0 | [1, 1.3, 1.5, 1.68, 1.85, 2.03, 2.26, 2.56, 3.01] | AF[1.3,3.6] AM[1.3,3.6] | N[8211];A[2508] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
+| 4887 | pd-lymf+mo | % | % | 145 | 25 | 45% | name+unit | 6.9 |  |  |  |  |  |  | Peritoneal dialysis fluid |  | Mononuclear cells/100 leukocytes in Peritoneal dialysis fluid |
+| 4888 | pd-lymf+mo |  |  | 175 | 36 | 55% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  | Mononuclear cells/100 leukocytes in Peritoneal dialysis fluid |
+| 4889 | pf-lymf | % | % | 173 | 136 | 55% | name+unit+values | 2.31 | [10, 18, 38, 57, 73, 83, 89.5, 95, 97] |  |  |  |  |  | Pleural fluid |  | Lymphocytes/100 leukocytes in Pleural fluid |
+| 4890 | pf-lymf |  |  | 142 | 117 | 45% | name | 100 |  |  |  |  |  |  | Pleural fluid |  | Lymphocytes/100 leukocytes in Pleural fluid |
+| 4891 | sy-lymf | % | % | 525 | 353 | 50% | name+unit+values | 2.48 | [4, 6, 8, 10, 16, 22, 30, 53, 81] |  |  |  |  |  | Synovial fluid |  | Lymphocytes/100 leukocytes in Synovial fluid |
+| 4892 | sy-lymf |  |  | 521 | 439 | 50% | name+values | 77.35 | [4, 7, 10, 13, 17, 24, 34, 60, 76] |  |  |  |  |  | Synovial fluid |  | Lymphocytes/100 leukocytes in Synovial fluid |
+| 4893 | u-levyep | e6/l | e6/l | 235415 | 74712 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0.6, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[139283];A[6803];H[16371] |  |  |  | Urine |  | Squamous epithelial cells [#/volume] in Urine |
+| 4894 | u-levyep | u/field | u/field | 396 | 341 | 0% | name+unit+values | 2.27 | [0, 1, 1, 1, 1, 1, 1, 2, 3] |  |  |  |  |  | Urine |  | Squamous epithelial cells [#/area] in Urine |
+| 4895 | u-levyep |  |  | 11335 | 8478 | 5% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[2793];A[155];H[797] | ABOVE 8%, BELOW <1% |  |  | Urine |  | Squamous epithelial cells [#/volume] in Urine |
+| 4896 | u-levyepi | u/field | u/field | 1272 | 519 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 1, 2] |  |  |  |  |  | Urine |  | Squamous epithelial cells [#/area] in Urine |
+| 4897 | u-levyepi |  |  | 131 | 102 | 9% | name | 100 |  |  |  | ABOVE 40% |  |  | Urine |  | Squamous epithelial cells in Urine |
+| 4898 | vymp | cm | cm | 181 | 178 | 100% | name+unit+values | 0 | [80, 86, 90, 96, 100, 103, 109, 114, 119] |  | H[109] |  |  |  |  |  | Waist circumference |
 

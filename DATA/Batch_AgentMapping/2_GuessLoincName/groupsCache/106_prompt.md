@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,64 +158,52 @@ Here is group 106 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4764 | -sienna |  |  | 1334 | 1250 | 100% | name | 100 |  |  | N[27];A[52] | NEG 42% | -Sieni, natiivivalmiste |  |  |  |
-| 4765 | -trvaag |  |  | 774 | 696 | 100% | name | 100 |  |  | N[134];A[10] | POS 2%, NEG 92% | -Trichomonas vaginalis, antigeeni |  |  |  |
-| 4766 | -trvanho |  |  | 960 | 817 | 100% | name | 100 |  |  | N[225] | NEG 93% | -Trichomonas vaginalis, nukleiinihappo (kval) |  |  |  |
-| 4767 | albumiininjakreatiininsuhde(virtsa) | mg/mmol | mg/mmol | 693 | 440 | 60% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 1, 1.6, 4.1] | AF[0,2.3] AM[0,2.3] | N[591];A[102] |  |  |  |  |  |
-| 4768 | albumiininjakreatiniininsuhde |  |  | 797 | 533 | 67% | name | 100 |  | AF[0,2.3] AM[0,2.3] | N[483] | BELOW 26% |  |  |  |  |
-| 4769 | clostridiumdifficile,toksiinigeeni,nukleiinihappo |  |  | 850 | 640 | 100% | name | 100 |  |  | N[16];A[91] | NEG 56% |  |  |  |  |
-| 4770 | clostridiumdifficile,toksiinigeeni,nukleiinihappo(kval),␤ulosteesta |  |  | 627 | 458 | 100% | name | 100 |  |  | A[65] | POS 10%, NEG 89% |  |  |  |  |
-| 4771 | cu-alb-mi | ug/min | ug/min | 7267 | 3631 | 80% | name+unit+values | 0 | [2, 3, 5, 7, 12, 22, 45.3, 98, 247.6] | AF[,20] AM[,20] | N[789];A[2757];H[234] |  | cU-Albumiini, mikroalbuminuria |  | Collected urine | Micro |
-| 4772 | cu-alb-mi |  |  | 1840 | 1256 | 20% | name | 100 |  | AF[,20] AM[,20] | N[187] | BELOW 62% | cU-Albumiini, mikroalbuminuria |  | Collected urine | Micro |
-| 4773 | f-clditox |  |  | 1085 | 902 | 100% | name | 100 |  |  | N[9];A[29] | NEG 7% | F -Clostridium difficile -toksiini |  | Feces |  |
-| 4774 | f-cldivi |  |  | 1848 | 1539 | 100% | name | 100 |  |  | N[19];A[71] | NEG 9% | F -Clostridium difficile, viljely |  | Feces |  |
-| 4775 | f-cldivit |  |  | 992 | 791 | 100% | name | 100 |  |  | N[114];A[68] | NEG 15% | F -Clostridium difficile, viljely ja toksiinin osoittaminen |  | Feces |  |
-| 4776 | f-cldtnho |  |  | 58410 | 34926 | 100% | name | 100 |  |  | N[8027];A[3482] | POS 10%, NEG 78% | F -Clostridium difficile, toksiinigeeni, nukleiinihappo (kval); F -Clostridioides difficile, nukleiinihappo (kval) |  | Feces |  |
-| 4777 | f-clostridiumdifficile,toksiinigeeni,nukleiinihappo(kval) |  |  | 597 | 499 | 100% | name | 100 |  |  | N[116];A[63] | POS 10%, NEG 77% |  |  | Feces |  |
-| 4778 | f-plesiomonasshigelloidesnukl.haponos. |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  |
-| 4779 | f-plesnho |  |  | 3800 | 2908 | 100% | name | 100 |  |  | N[179];A[6] | NEG 98% | F -Plesiomonas shigelloides, nukleiinihappo (kval) |  | Feces |  |
-| 4780 | f-tricna |  |  | 552 | 464 | 100% | name | 100 |  |  | N[256] | NEG 98% | F -Trichomonas, natiivivalmiste |  | Feces |  |
-| 4781 | fl-trihina |  |  | 1691 | 1161 | 100% | name | 98.58 |  |  | N[998];A[37] |  | Fl-Trichomonas ja hiiva, natiivivalmiste |  | Vaginal discharge |  |
-| 4782 | koriongonadotropiini | u/l | u/l | 593 | 300 | 45% | name+unit+values | 0 | [1.5, 3.4, 16, 65, 183, 391, 1070, 3381, 19820] | AF[0,1] | N[67];A[462] |  |  |  |  |  |
-| 4783 | koriongonadotropiini |  |  | 732 | 483 | 55% | name | 100 |  | AF[0,1] | N[82] | BELOW 96% |  |  |  |  |
-| 4784 | nu-albkre |  |  | 2493 | 1336 | 85% | name+values | 64.54 | [0.4, 0.5, 0.7, 0.9, 1.2, 1.7, 2.8, 6.2, 19] | AF[,3] AM[,3] | N[1267];A[8];H[248] | BELOW 44% |  | Albumiinin ja kreatiniinin suhde | Night (morning) urine |  |
-| 4785 | p-alaniiniaminotransferaasi,paikallisanalytiikka,kuivakemia | u/l | u/l | 647 | 532 | 93% | name+unit+values | 0 | [13, 15, 16, 19, 22, 25, 30, 34, 49] | AF[,35] AM[,50] | N[322];A[9];H[78] |  |  |  | Plasma |  |
-| 4786 | p-hcg | iu/l | iu/l | 932 | 406 | 3% | name+unit+values | 0 | [3.6, 10.3, 26.6, 65.5, 184.8, 467.6, 1384, 5083, 14820] | AF[,5] | N[21];A[652] |  | P -Koriongonadotropiini |  | Plasma |  |
-| 4787 | p-hcg | u/l | u/l | 13836 | 6252 | 44% | name+unit+values | 11.13 | [0, 1.8, 5.4, 25, 103, 348, 1115, 3737, 18600] | AF[0,5] AM[0,5] MF[,1] | N[374];A[3640];H[2020] |  | P -Koriongonadotropiini |  | Plasma |  |
-| 4788 | p-hcg |  |  | 16479 | 8931 | 53% | name+values | 94.95 | [2, 12, 34, 96, 269, 806, 2791, 7190, 31360] | AF[0,5] AM[0,5] MF[0,5] | N[2063];A[96];H[264] | BELOW 91% | P -Koriongonadotropiini |  | Plasma |  |
-| 4789 | p-hcg-tot | iu/l | iu/l | 9807 | 4263 | 42% | name+unit+values | 0 | [4.1, 10.3, 31.1, 84.5, 207.8, 494.4, 1176, 3478, 15170] | AF[,5] MF[,5] | N[624];A[3177];H[5333] |  | P -Koriongonadotropiini, totaali |  | Plasma |  |
-| 4790 | p-hcg-tot |  |  | 13512 | 8283 | 58% | name | 100 |  | AF[,5] MF[,5] | N[8289];H[12] | ABOVE <1%, BELOW 98% | P -Koriongonadotropiini, totaali |  | Plasma |  |
-| 4791 | p-kalium,paikallisanalytiikka,kuivakemia | mmol/l | mmol/l | 2880 | 1560 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.4, 4.7] | AF[3.4,4.7] AM[3.4,4.7] | N[1176];A[47];L[161];H[213] |  |  |  | Plasma |  |
-| 4792 | p-koriongonadotropiini |  |  | 1169 | 729 | 76% | name | 96.75 |  | AF[0,5] | N[924] | BELOW 96% |  |  | Plasma |  |
-| 4793 | p-koriongonadotropiini,ihmisen |  |  | 568 | 415 | 62% | name | 100 |  | AF[0,1] | N[165] |  |  |  | Plasma |  |
-| 4794 | p-kreatiniini,paikallisanalytiikka,kuivakemia | umol/l | umol/l | 1756 | 1026 | 100% | name+unit+values | 0 | [48, 54, 59, 64, 69, 75, 84, 97, 120] | AF[50,90] AM[60,100] | N[813];A[184];L[244];H[269] |  |  |  | Plasma |  |
-| 4795 | p-kreatiniini,paikallisanalytiikka,kuivakemiap-kreatiniini,paikallisanalytiikka,kuivakemia | umol/l | umol/l | 936 | 482 | 100% | name+unit+values | 0 | [47, 55, 60, 66, 72, 83, 96, 119, 170] |  | L[178];H[276] |  |  |  | Plasma |  |
-| 4796 | p-natrium,paikallisanalytiikka,kuivakemia | mmol/l | mmol/l | 2848 | 1551 | 100% | name+unit+values | 0 | [134, 137, 139, 140, 141, 142, 143, 144, 145] | AF[137,144] AM[137,144] | N[992];A[124];L[463];H[290] |  |  |  | Plasma |  |
-| 4797 | plesiomonasshigelloides |  |  | 1909 | 1542 | 100% | name | 100 |  |  | N[432] | NEG 99% |  |  |  |  |
-| 4798 | plesnho |  |  | 7819 | 5522 | 100% | name | 100 |  |  | N[248];A[6] | POS <1%, NEG 99% |  | Plesiomonas shigelloides, nukleiinihappo (kval) |  |  |
-| 4799 | s-hcg | iu/l | iu/l | 2282 | 1179 | 9% | name+unit+values | 0 | [2, 4, 11.1, 40.8, 137, 385, 942, 3009, 13610] | AF[0,5] AM[0,1] | N[168];A[733];H[485] |  | S -Koriongonadotropiini |  | Serum |  |
-| 4800 | s-hcg | u/l | u/l | 6048 | 2835 | 24% | name+unit+values | 0.08 | [6, 20.6, 67, 173, 360, 659, 1450, 4172, 16210] | AF[,5] | N[72];A[305];H[967] |  | S -Koriongonadotropiini |  | Serum |  |
-| 4801 | s-hcg |  |  | 17084 | 9468 | 67% | name+values | 96.34 | [8.2, 18.4, 41, 113, 308.3, 899, 3196, 10000, 38880] | AF[0,5] AM[0,1] MF[,5] MM[0,1] | N[2809];A[204];H[11] | ABOVE <1%, BELOW 89% | S -Koriongonadotropiini |  | Serum |  |
-| 4802 | s-hcg-b-v | pmol/l | pmol/l | 1175 | 464 | 5% | name+unit+values | 1.45 | [1.1, 1.4, 1.9, 3, 5.5, 18, 51.6, 138, 1485] | AF[,2] AM[,2] | N[245];A[392];H[273] |  | S -Koriongonadotropiini-B-alayksikkö, vapaa |  | Serum | Free or unconjugated |
-| 4803 | s-hcg-b-v | ug/l | ug/l | 18797 | 11787 | 84% | name+unit+values | 0 | [22, 30.4, 38, 45, 53.82, 63.4, 75.84, 93, 123.8] | AF[0,2] AM[0,2] | N[443];A[10] |  | S -Koriongonadotropiini-B-alayksikkö, vapaa |  | Serum | Free or unconjugated |
-| 4804 | s-hcg-b-v |  |  | 2338 | 655 | 10% | name | 100 |  | AF[,2] AM[,2] | N[674] | BELOW 92% | S -Koriongonadotropiini-B-alayksikkö, vapaa |  | Serum | Free or unconjugated |
-| 4805 | s-hcg-o |  |  | 11307 | 7397 | 100% | name | 100 |  |  | N[1243];A[173] | POS 5%, NEG 72%, BELOW <1% | S -Koriongonadotropiini (kval) |  | Serum | Qualitative test (also semi-quantitative) |
-| 4806 | s-koriongonadotropiini-b-alayksikkö,ihmisen,vapaa | ug/l | ug/l | 630 | 565 | 96% | name+unit+values | 0 | [21, 28, 35, 42, 51, 62, 73, 92, 121] |  |  |  |  |  | Serum |  |
-| 4807 | s-koriongonadotropiini-b-alayksikkö,vapaa1.trimesterinseula | ug/l | ug/l | 593 | 563 | 100% | name+unit+values | 0 | [21.6, 29.7, 36.8, 43.6, 51.3, 59, 69.8, 89.8, 119.5] |  |  |  |  |  | Serum |  |
-| 4808 | s-koriongonadotropiini-b-alayksikkö,vapaaxmom,down-seulassa | mom | mom | 526 | 503 | 100% | name+unit+values | 0 | [0.45, 0.56, 0.69, 0.81, 0.97, 1.11, 1.3, 1.53, 2.03] |  |  |  |  |  | Serum |  |
-| 4809 | u-alb-mi | mg/l | mg/l | 7488 | 2787 | 71% | name+unit+values | 0 | [3, 4, 5.1, 7, 10.6, 17, 32, 75.2, 290] | AF[,25] AM[,25] | N[1299];A[89] |  |  | Albumiini, mikroalbuminuria | Urine | Micro |
-| 4810 | u-alb-mi |  |  | 3032 | 1676 | 29% | name | 100 |  | AF[,25] AM[,25] | N[542] | ABOVE <1%, BELOW 96% |  | Albumiini, mikroalbuminuria | Urine | Micro |
-| 4811 | u-albkre | mg/mmol | mg/mmol | 328695 | 101566 | 59% | name+unit+values | 0.23 | [0.3, 0.5, 0.7, 1, 1.6, 2.7, 5.5, 13.5, 49.7] | AF[0,3] AM[0,3] MF[0,3] MM[0,3] | N[56186];A[90988];H[36846] |  | U -Albumiinin ja kreatiniinin suhde |  | Urine |  |
-| 4812 | u-albkre |  |  | 224218 | 86223 | 41% | name | 100 |  | AF[,3] AM[0,3] MF[,3] MM[,3] | N[40212];A[688];H[51] | ABOVE <1%, BELOW 55% | U -Albumiinin ja kreatiniinin suhde |  | Urine |  |
-| 4813 | u-albumiini-kreatiniini-suhde,osatutk. |  |  | 716 | 534 | 100% | name+values | 44.97 | [0.3, 0.5, 0.6, 0.8, 1, 1.7, 2.7, 4.9, 19.1] | AF[,3] AM[,3] | N[605];A[111] | BELOW 23% |  |  | Urine |  |
-| 4814 | u-albumiinimikroalbuminuriamg/l(u-albkre) | mg/l | mg/l | 1114 | 762 | 68% | name+unit+values | 0 | [3.7, 4.7, 6.2, 8.3, 11.5, 18.5, 32.5, 72.3, 245.3] |  | N[20];A[412] |  |  |  | Urine |  |
-| 4815 | u-albumiinimikroalbuminuriamg/l(u-albkre) |  |  | 529 | 445 | 32% | name | 100 |  |  | N[9] | BELOW 96% |  |  | Urine |  |
-| 4816 | u-albumiininjakreatiniininsuhde | mg/mmol | mg/mmol | 9337 | 6231 | 58% | name+unit+values | 0 | [0.4, 0.5, 0.7, 1, 1.4, 2.2, 3.7, 7.8, 24.5] | AF[,3] AM[,3] | N[285];A[3152];H[7] |  |  |  | Urine |  |
-| 4817 | u-albumiininjakreatiniininsuhde |  |  | 6865 | 5106 | 42% | name | 100 |  | AF[,3] AM[,3] | N[251];A[9] | BELOW 96% |  |  | Urine |  |
-| 4818 | u-albumiininjakreatiniininsuhde(mikroalbumiini) |  |  | 518 | 403 | 96% | name | 100 |  |  | N[117] |  |  |  | Urine |  |
-| 4819 | u-albumiininjakreatiniininsuhde,klooni |  |  | 3513 | 3371 | 100% | name+values | 41.87 | [0.4, 0.5, 0.7, 1, 1.4, 2, 3.2, 5.4, 12.3] | AF[,3] AM[,3] | N[2866];A[634] | BELOW 42% |  |  | Urine |  |
-| 4820 | u-hcg-o |  |  | 15372 | 11258 | 100% | name | 99.95 |  |  | N[2127];A[447] | POS 8%, NEG 83% | U -Koriongonadotropiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4821 | u-prokre | g/mol | g/mol | 1078 | 237 | 26% | name+unit+values | 0.37 | [5, 7, 9, 11, 14, 19, 26.7, 48.1, 143] | AF[0,20] AM[0,20] | N[98];A[181];H[142] |  | U -Proteiinin ja kreatiniinin suhde |  | Urine |  |
-| 4822 | u-prokre | mg/mmol | mg/mmol | 2295 | 652 | 56% | name+unit+values | 0 | [9, 12, 15, 18, 25, 36, 64, 185, 758] |  | N[686];A[433];H[923] |  | U -Proteiinin ja kreatiniinin suhde |  | Urine |  |
-| 4823 | u-prokre |  |  | 703 | 254 | 17% | name | 100 |  |  | N[117];A[56] | BELOW 33% | U -Proteiinin ja kreatiniinin suhde |  | Urine |  |
+| 4780 | -tpmt |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
+| 4781 | as-pmn | % | % | 152 | 97 | 81% | name+unit+values | 0 | [4, 7, 10, 14, 17, 23, 27, 41, 57] |  |  |  |  |  | Ascitic fluid |  |
+| 4782 | b-mxd | % | % | 479 | 189 | 12% | name+unit+values | 0 | [0.077, 0.091, 0.098, 0.106, 0.118, 0.133, 6, 9, 11] |  | N[411] |  |  |  | Blood |  |
+| 4783 | b-mxd | e9/l | e9/l | 3612 | 938 | 88% | name+unit+values | 0 | [0.5, 0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.2] |  |  |  |  |  | Blood |  |
+| 4784 | b-mxdp | % | % | 183 | 161 | 100% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 12, 14] |  | H[45] |  |  |  | Blood |  |
+| 4785 | bm-mm-ift |  |  | 703 | 572 | 100% | name | 100 |  |  | N[247] |  |  |  | Bone marrow |  |
+| 4786 | bmind | kg/m2 | kg/m2 | 2203 | 2104 | 100% | name+unit+values | 0 | [22.3, 23.9, 25.3, 26.7, 28.1, 29.6, 31.3, 33.6, 37.4] | AF[19,25] AM[19,25] | L[13];H[1600] |  |  |  |  |  |
+| 4787 | f-mm-o |  |  | 138 | 91 | 100% | name | 100 |  |  | N[54] |  |  |  | Feces | Qualitative test (also semi-quantitative) |
+| 4788 | fp-aminohh |  |  | 127 | 26 | 100% | name | 100 |  |  | N[82] |  |  |  | Fasting plasma |  |
+| 4789 | immi |  |  | 183 | 156 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4790 | immii |  |  | 118 | 101 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4791 | immuno |  |  | 385 | 274 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4792 | l-mid | % | % | 1929 | 1326 | 100% | name+unit+values | 0 | [4, 5, 5, 6, 6, 7, 8, 9, 11] |  | L[20];H[17] |  |  |  | Leukocyte |  |
+| 4793 | l-mxd | % | % | 901 | 522 | 59% | name+unit+values | 0 | [5.8, 7, 8, 9, 9.9, 10.7, 11.9, 13.2, 15.2] | AF[1,18] AM[1,18] MF[0,9] MM[0,9] | N[124];H[35] |  |  |  | Leukocyte |  |
+| 4794 | l-mxd | e9/l | e9/l | 634 | 292 | 41% | name+unit+values | 0 | [0.4, 0.5, 0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1.1] |  |  |  |  |  | Leukocyte |  |
+| 4795 | mes |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4796 | mmse |  |  | 524 | 255 | 100% | name | 94.66 |  |  |  |  |  |  |  |  |
+| 4797 | mns | % | % | 204 | 151 | 100% | name+unit+values | 0 | [28, 33, 39, 44, 49, 54, 58, 67, 74] |  |  |  |  |  |  |  |
+| 4798 | mpd |  |  | 386 | 78 | 100% | name | 100 |  |  |  | NEG 89% |  |  |  |  |
+| 4799 | mtd |  |  | 218 | 70 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  |
+| 4800 | mxd | % | % | 14327 | 2926 | 100% | name+unit+values | 0 | [6.7, 8.1, 9.3, 10.2, 11.1, 12, 13.1, 14.5, 16.7] | AF[1,18] AM[1,18] | N[10056];A[1150] |  |  |  |  |  |
+| 4801 | p-aminoh |  |  | 534 | 197 | 97% | name | 100 |  |  | N[70] |  | P -Aminohapot |  | Plasma |  |
+| 4802 | pf-pmn | % | % | 562 | 398 | 92% | name+unit+values | 0 | [2, 3, 5, 8, 11, 16, 25, 39, 64] |  |  |  |  |  | Pleural fluid |  |
+| 4803 | pt-bmi | kg/m2 | kg/m2 | 325 | 317 | 100% | name+unit+values | 0 | [22.1, 23.5, 25.5, 26.7, 28.2, 29.7, 31.3, 33.4, 35.9] |  | H[237] |  |  |  | Patient |  |
+| 4804 | pt-imutieg |  |  | 198 | 133 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4805 | pt-miesl |  |  | 890 | 682 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4806 | pt-miesp |  |  | 260 | 225 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4807 | pt-miestp |  |  | 153 | 135 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4808 | s-gbmif |  |  | 286 | 247 | 95% | name | 100 |  | AM[,10] | N[31] | BELOW 98% |  |  | Serum |  |
+| 4809 | s-pmdm-t |  |  | 313 | 297 | 100% | name | 100 |  |  |  | NEG 5% |  |  | Serum |  |
+| 4810 | s-timospe | u/ml | u/ml | 739 | 706 | 73% | name+unit+values | 6.36 | [0.02, 0.1, 0.27, 0.6, 1.32, 2.72, 5.11, 9.11, 21.8] |  | A[349] |  |  |  | Serum |  |
+| 4811 | s-timospe |  |  | 273 | 250 | 27% | name+values | 73.99 | [0.12, 0.25, 0.4, 0.89, 1.97, 3.68, 5.18, 8.76, 18.5] |  | A[17] | BELOW 67% |  |  | Serum |  |
+| 4812 | sy-pmn | % | % | 1206 | 793 | 78% | name+unit+values | 0 | [8, 19, 33, 49, 62, 73, 81, 88, 92] |  |  |  |  |  | Synovial fluid |  |
+| 4813 | sy-pmn |  |  | 334 | 302 | 22% | name+values | 75.45 | [5, 19, 36, 50, 61, 79, 82, 86, 93] |  |  |  |  |  | Synovial fluid |  |
+| 4814 | timotei | u/ml | u/ml | 221 | 213 | 28% | name+unit+values | 0 | [0.46, 0.78, 1.2, 2.2, 3.3, 4.7, 7.5, 12, 30] |  | A[212] |  |  |  |  |  |
+| 4815 | timotei |  |  | 541 | 521 | 67% | name+values | 61.74 | [0.46, 0.72, 1.1, 1.8, 3.2, 5.3, 8, 15, 30] | AF[,0.35] AM[,0.35] | N[12];A[204] | ABOVE 2%, BELOW 60% |  |  |  |  |
+| 4816 | toimitusdg |  |  | 194 | 185 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4817 | ts-mgmtmet |  |  | 297 | 281 | 95% | name | 100 |  |  | N[84] |  |  |  | Tissue |  |
+| 4818 | u-aminoh |  |  | 109 | 87 | 100% | name | 100 |  |  | N[14] |  | U -Aminohapot |  | Urine |  |
+| 4819 | u-huum-10,ominaispaino |  |  | 392 | 13 | 100% | name | 21.68 |  |  |  | BELOW 11% |  |  | Urine |  |
+| 4820 | u-huum-7,ominaispaino |  |  | 325 | 6 | 100% | name | 20.92 |  |  |  |  |  |  | Urine |  |
+| 4821 | u-mtd |  |  | 144 | 11 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Urine |  |
+| 4822 | u-omin.p- |  |  | 421 | 273 | 100% | name+values | 14.25 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 2%, BELOW 1% |  |  | Urine |  |
+| 4823 | u-omin.p-pika |  |  | 247 | 185 | 100% | name+values | 11.74 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  | Urine |  |
+| 4824 | u-ominaisp |  |  | 325 | 234 | 100% | name+values | 8.31 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  | Urine |  |
+| 4825 | u-ominaispaino |  |  | 50834 | 22254 | 100% | name+values | 82.85 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  | N[10388] | ABOVE 2%, BELOW <1% |  |  | Urine |  |
+| 4826 | u-ominaispainovv65 |  |  | 122 | 118 | 100% | name+values | 15.57 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 12% |  |  | Urine |  |
+| 4827 | u-ominp-h |  |  | 13503 | 5153 | 100% | name+values | 3.5 | [1.005, 1.007, 1.01, 1.012, 1.015, 1.017, 1.02, 1.022, 1.026] |  | N[3961] | ABOVE <1%, BELOW <1% |  |  | Urine |  |
 

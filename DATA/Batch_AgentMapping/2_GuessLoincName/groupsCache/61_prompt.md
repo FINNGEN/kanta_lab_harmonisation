@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,39 +158,24 @@ Here is group 61 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2829 | -palovvi |  |  | 715 | 174 | 100% | name | 100 |  |  | N[199];A[89] |  |  |  |  |  |
-| 2830 | -stauvi |  |  | 681 | 635 | 100% | name | 100 |  |  | A[123] | NEG 9% |  |  |  |  |
-| 2831 | -tbvrvi |  |  | 10031 | 6360 | 100% | name | 100 |  |  | N[2634];A[44] |  |  |  |  |  |
-| 2832 | b-cl-vt | mmol/l | mmol/l | 26055 | 3633 | 100% | name+unit+values | 0 | [98, 102, 104, 105, 106, 108, 109, 110, 112] | AF[99,111] AM[99,111] MM[99,111] | N[20046];L[2712];H[3297] |  |  |  | Blood |  |
-| 2833 | b-tb1 |  |  | 5401 | 4790 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  |
-| 2834 | b-tb2 |  |  | 5402 | 4791 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  |
-| 2835 | bm-mrd-vs |  |  | 666 | 185 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
-| 2836 | ex-kolonvi |  |  | 2250 | 997 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  |
-| 2837 | ex-tbvivr |  |  | 808 | 250 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  |
-| 2838 | ex-tbvrvi |  |  | 16995 | 4296 | 100% | name | 100 |  |  | N[5169];A[586] |  |  |  | Expectorate (sputum) |  |
-| 2839 | f-salm-vi |  |  | 607 | 410 | 100% | name | 100 |  |  |  | NEG 18% |  |  | Feces | Culture |
-| 2840 | kt/v |  |  | 1964 | 191 | 100% | name+values | 0.36 | [1.15, 1.26, 1.32, 1.37, 1.42, 1.46, 1.51, 1.57, 1.64] |  |  |  |  |  |  |  |
-| 2841 | l-sauv | % | % | 4062 | 1063 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3, 6] | AF[0,5] AM[0,5] | A[464] |  |  |  | Leukocyte |  |
-| 2842 | l-sauva | % | % | 4828 | 1346 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3.5, 6] | AF[1,6] AM[1,6] MM[1,5] | N[63];A[1648] |  |  |  | Leukocyte |  |
-| 2843 | l-sauvat | % | % | 3143 | 1179 | 93% | name+unit+values | 0.03 | [0, 0, 0, 0, 1, 1, 2, 3, 4] | AF[1,6] AM[1,6] | A[1334] |  |  |  | Leukocyte |  |
-| 2844 | nottocovid |  |  | 1701 | 945 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2845 | ns-staurvi |  |  | 1641 | 1211 | 100% | name | 100 |  |  | A[73] |  |  |  | Nasal secretion |  |
-| 2846 | oma-covid-o |  |  | 1412 | 975 | 100% | name | 100 |  |  |  | POS 19%, NEG 78% |  |  |  | Qualitative test (also semi-quantitative) |
-| 2847 | p-t4v | pmol/l | pmol/l | 110932 | 30444 | 95% | name+unit+values | 0 | [12.6, 13.7, 14.5, 15.2, 15.9, 16.6, 17.4, 18.4, 20] | AF[11,22] AM[11,22] MF[11.4,21] MM[11.4,21] | N[630];A[1939];L[1526];LL[14];H[2842] |  |  |  | Plasma |  |
-| 2848 | p-t4v |  |  | 5757 | 4154 | 5% | name | 100 |  | AF[11,22] AM[11,22] | A[19] | ABOVE <1%, BELOW <1% |  |  | Plasma |  |
-| 2849 | ps-str-vi |  |  | 2795 | 1824 | 100% | name | 100 |  |  | A[84] | POS <1%, NEG 3% |  |  | Pharyngeal secretion | Culture |
-| 2850 | pt-kt/v |  |  | 2375 | 150 | 100% | name+values | 4.17 | [1.18, 1.28, 1.32, 1.36, 1.39, 1.41, 1.45, 1.49, 1.53] |  | N[6];A[48] |  |  |  | Patient |  |
-| 2851 | pt-kt/v1 |  |  | 6200 | 635 | 100% | name+values | 5.34 | [1.107, 1.28, 1.398, 1.487, 1.568, 1.655, 1.744, 1.853, 2.025] |  | N[1925] |  |  |  | Patient |  |
-| 2852 | pt-pef-vrk |  |  | 1075 | 865 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2853 | s-t4v | pmol/l | pmol/l | 1087 | 647 | 100% | name+unit+values | 0 | [13, 13, 14, 14, 15, 16, 16, 17, 18] | AF[10.2,21] AM[10.2,21] MF[10.2,21] | A[37] |  |  |  | Serum |  |
-| 2854 | s-tes-vlik | pmol/l | pmol/l | 3054 | 2284 | 98% | name+unit+values | 0 | [132, 163, 184, 200, 217, 234, 255, 280, 327] | AM[220,800] | L[1402];H[13] |  |  |  | Serum |  |
-| 2855 | strvi1.vrk |  |  | 508 | 312 | 100% | name | 100 |  |  |  | POS 7%, NEG 59% |  |  |  |  |
-| 2856 | strvi1vrk |  |  | 1079 | 921 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  |
-| 2857 | strvi2vrk |  |  | 977 | 840 | 100% | name | 100 |  |  |  | NEG 87% |  |  |  |  |
-| 2858 | tb1 |  |  | 5855 | 5165 | 98% | name+values | 98.26 | [0.43, 0.61, 0.77, 0.84, 1.37, 1.93, 2.81, 3.85, 6.35] | AF[,0.35] AM[,0.35] | A[104] | BELOW 80% |  |  |  |  |
-| 2859 | tb2 |  |  | 5800 | 5126 | 98% | name+values | 98.09 | [0.4, 0.47, 0.59, 0.84, 1.11, 1.74, 2.68, 3.62, 5.12] | AF[,0.35] AM[,0.35] | A[113] | BELOW 81% |  |  |  |  |
-| 2860 | vb-be-vt |  |  | 649 | 422 | 62% | name+values | 0.92 | [-3.3, -2, -1.2, -0.6, -0.2, 0.4, 1.2, 1.8, 3.2] |  | A[159] |  |  |  | Venous blood |  |
-| 2861 | vb-pco2-vt |  |  | 817 | 605 | 70% | name+values | 1.47 | [4.42, 4.83, 5.17, 5.45, 5.66, 5.93, 6.38, 7.17, 24] |  | A[187] |  |  |  | Venous blood |  |
-| 2862 | vb-ph-vt |  |  | 1058 | 647 | 98% | name+values | 0.38 | [7.345, 7.368, 7.379, 7.39, 7.4, 7.413, 7.422, 7.438, 7.457] |  | N[30];A[219] |  |  |  | Venous blood |  |
-| 2863 | vre-vi |  |  | 1349 | 498 | 100% | name | 100 |  |  |  | NEG 1% |  |  |  | Culture |
+| 2845 | ab-laaj-he |  |  | 951 | 548 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood | Antibiotic sensitivity |
+| 2846 | amp |  |  | 238 | 81 | 100% | name | 100 |  |  |  | POS 11%, NEG 79% |  |  |  |  |
+| 2847 | b-adp | auc | auc | 392 | 103 | 100% | name+unit+values | 0 | [9, 14, 18, 24, 30, 36, 47, 61, 83] |  | N[111];A[6];L[243] |  |  |  | Blood |  |
+| 2848 | b-aspi | auc | auc | 392 | 103 | 100% | name+unit+values | 0 | [7, 11, 17, 24, 35, 50, 62, 80, 105] |  | N[62];A[9];L[284];H[18] |  |  |  | Blood |  |
+| 2849 | bm-aspir |  |  | 2021 | 1112 | 100% | name | 98.66 |  |  |  |  |  |  | Bone marrow |  |
+| 2850 | cladosp.he |  |  | 680 | 650 | 89% | name | 93.82 |  | AF[,0.35] AM[,0.35] | N[12];A[14] | BELOW 94% |  |  |  |  |
+| 2851 | happi | % | % | 838 | 168 | 48% | name+unit+values | 0.24 | [26, 30, 35, 40, 45, 50, 55, 65, 85] |  |  |  |  |  |  |  |
+| 2852 | happi | l | l | 132 | 107 | 8% | name+unit+values | 0 | [1, 1.5, 2, 2, 2, 3, 3, 4, 6] |  |  |  |  |  |  |  |
+| 2853 | happi |  |  | 774 | 418 | 44% | name | 93.54 |  |  |  |  |  |  |  |  |
+| 2854 | p-psasäde | ug/l | ug/l | 1491 | 327 | 63% | name+unit+values | 0 | [0.08, 0.11, 0.16, 0.23, 0.31, 0.4, 0.57, 0.88, 1.73] |  | A[27] |  |  |  | Plasma |  |
+| 2855 | p-psasäde |  |  | 876 | 207 | 37% | name | 100 |  |  |  | BELOW 99% |  |  | Plasma |  |
+| 2856 | s-afospit | u/l | u/l | 179 | 157 | 96% | name+unit+values | 0 | [96, 105, 113, 118, 128, 140, 153, 190, 324] | AF[35,105] AM[40,130] | N[7];A[79];H[48] |  |  |  | Serum |  |
+| 2857 | s-afp/d | u/ml | u/ml | 236 | 232 | 83% | name+unit+values | 0 | [15.1, 17.2, 19.4, 21.7, 23.7, 26.2, 29.3, 33.2, 39.4] |  | N[76] |  |  |  | Serum |  |
+| 2858 | s-caspähe | u/ml | u/ml | 972 | 892 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.04, 0.12, 1.29] |  | N[590];A[60];H[85] |  |  |  | Serum |  |
+| 2859 | s-caspähe |  |  | 113 | 110 | 10% | name | 79.65 |  |  | N[13];A[11];H[6] | ABOVE 5%, BELOW 65% |  |  | Serum |  |
+| 2860 | s-dharipi | ug/l | ug/l | 107 | 89 | 68% | name+unit+values | 0 | [38, 59, 76, 83, 100, 114, 123, 147, 175] |  | N[50] |  |  |  | Serum |  |
+| 2861 | s-hasspäe | u/ml | u/ml | 476 | 453 | 87% | name+unit+values | 1.05 | [0, 0.01, 0.03, 0.3, 1.09, 3.33, 6.57, 13.3, 30.5] | AF[,0.35] | N[61];A[202];H[50] |  |  |  | Serum |  |
+| 2862 | s-pensppe | u/ml | u/ml | 160 | 150 | 80% | name+unit+values | 0 | [0.01, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.07] |  | N[13] |  |  |  | Serum |  |
+| 2863 | s-sakspäe | u/ml | u/ml | 961 | 889 | 91% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.19, 1.39] |  | N[574];A[56];H[93] |  |  |  | Serum |  |
+| 2864 | u-amp |  |  | 158 | 21 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,50 +158,53 @@ Here is group 127 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5547 | -leuk | e6/l | e6/l | 712 | 619 | 88% | name+unit+values | 0 | [133, 335, 654, 1153, 2063, 4200, 11000, 30000, 79300] |  | N[320] |  |  |  |  |  |
-| 5548 | as-leuk | e6/l | e6/l | 3089 | 1580 | 94% | name+unit+values | 0 | [60, 102, 148, 200, 288, 394, 582, 986, 2312] |  | N[799];A[175];HH[9] |  | As-Leukosyytit |  | Ascitic fluid |  |
-| 5549 | b-leuk | e9/l | e9/l | 10999117 | 474065 | 99% | name+unit+values | 0.02 | [4.4, 5.1, 5.7, 6.3, 6.9, 7.6, 8.4, 9.5, 11.6] | AF[3.4,8.2] AM[3.4,8.2] MF[4.5,13.5] MM[4.5,13.5] | N[2174939];A[2496987];AA[373];L[121416];LL[5496];H[1205870];HH[1565] |  | B -Leukosyytit |  | Blood |  |
-| 5550 | b-leuk | g/l | g/l | 776 | 637 | 0% | name+unit+values | 0 | [4.7, 5.3, 5.7, 6.1, 6.5, 7, 7.6, 8.3, 9.7] |  | N[612] |  | B -Leukosyytit |  | Blood |  |
-| 5551 | b-leuk |  |  | 93207 | 41163 | 1% | name | 100 |  | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] MM[4.5,13] | N[2295];A[22665];AA[16];L[238];H[72] | ABOVE <1%, BELOW 1% | B -Leukosyytit |  | Blood |  |
-| 5552 | b-leukosyytit | e9/l | e9/l | 557709 | 106803 | 99% | name+unit+values | 0 | [4.4, 5.2, 5.7, 6.3, 6.85, 7.5, 8.3, 9.3, 11.3] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] MM[3.4,8.2] | N[62247];A[165972];AA[68];L[2007];H[16885];HH[14] |  |  |  | Blood |  |
-| 5553 | b-leukosyytit |  |  | 3062 | 2209 | 1% | name | 100 |  | AF[3.4,8.2] AM[3.4,8.2] | N[109];A[46] |  |  |  | Blood |  |
-| 5554 | cb-leuk | e9/l | e9/l | 915 | 541 | 95% | name+unit+values | 0 | [4.8, 5.7, 6.4, 7, 7.7, 8.3, 9.3, 10.4, 12.3] | AF[4,10] AM[4,10] | N[668];A[247] |  |  | Leukosyytit | Capillary blood |  |
-| 5555 | di-leuk | e6/l | e6/l | 534 | 62 | 75% | name+unit+values | 0.56 | [5, 9, 17, 33, 70, 135, 342, 747, 3298] |  | A[128] |  | Di-Leukosyytit |  | Dialysis fluid |  |
-| 5556 | erytrosyytit,virtsa | e6/l | e6/l | 9501 | 3275 | 97% | name+unit+values | 0 | [1.4, 2.2, 3.1, 4.3, 5.9, 8.3, 12.4, 23.2, 74.4] | AF[0,18] AM[0,18] MF[0,18] | N[27];A[2202] |  |  |  |  |  |
-| 5557 | fb-leuk | e9/l | e9/l | 405590 | 43721 | 99% | name+unit+values | 0 | [4.5, 5.1, 5.7, 6.1, 6.6, 7.2, 7.9, 8.8, 10.4] | AF[3.4,8.2] AM[3.4,8.2] MF[3.4,8.2] MM[3.4,8.2] | N[19007];A[17692];AA[46];L[5829];H[87024];HH[52] |  |  | Leukosyytit | Fasting blood; Foreign body / implant |  |
-| 5558 | fb-leuk |  |  | 2978 | 2508 | 1% | name | 100 |  | AF[3.4,8.2] AM[3.4,8.2] | N[10];A[17];H[29] |  |  | Leukosyytit | Fasting blood; Foreign body / implant |  |
-| 5559 | fb-leukosyytit | e9/l | e9/l | 82339 | 24920 | 100% | name+unit+values | 0 | [4.5, 5.2, 5.7, 6.2, 6.7, 7.2, 7.9, 8.8, 10.3] | AF[3.4,8.2] AM[3.4,8.2] MF[4.5,13] | N[54782];A[4379];L[979];H[16744];HH[21] |  |  |  | Fasting blood; Foreign body / implant |  |
-| 5560 | fl-leuk |  |  | 661 | 370 | 100% | name | 100 |  |  | A[121] | POS 38%, NEG 11%, ABOVE 4%, BELOW 36% | Fl-Leukosyytit |  | Vaginal discharge |  |
-| 5561 | leuk | e6/l | e6/l | 7422 | 4494 | 77% | name+unit+values | 0 | [0.5, 0.9, 1.2, 2, 3.3, 5.8, 10.8, 24.4, 69.2] | AF[0,10] AM[0,10] | A[590];H[1623];HH[74] |  |  | Leukosyytit |  |  |
-| 5562 | leuk |  |  | 2176 | 1341 | 23% | name | 100 |  | AF[0,10] AM[0,10] | A[364];H[1437];HH[112] | NEG <1%, ABOVE 88% |  | Leukosyytit |  |  |
-| 5563 | leuk-o |  |  | 8377 | 2076 | 100% | name | 100 |  |  | A[1892] | POS 23%, NEG 77% |  | Leukosyytit (kval) |  | Qualitative test (also semi-quantitative) |
-| 5564 | leukosyytit | e6/l | e6/l | 561 | 462 | 2% | name+unit+values | 0 | [0.4, 0.7, 1.1, 1.6, 2.4, 4, 7.9, 19.1, 108.4] | AF[0,10] AM[0,10] | N[304];A[72] |  |  |  |  |  |
-| 5565 | leukosyytit | e9/l | e9/l | 31100 | 9546 | 96% | name+unit+values | 0 | [4.6, 5.2, 5.7, 6.2, 6.7, 7.3, 8, 8.9, 10.4] | AF[3.4,8.2] AM[3.4,8.2] | N[11700];A[4777];L[224];H[3826] |  |  |  |  |  |
-| 5566 | leukosyytit |  |  | 664 | 502 | 2% | name+values | 49.7 | [2, 4.3, 5.2, 5.9, 6.5, 7, 7.9, 9.2, 10.4] | AF[3.4,8.2] AM[3.4,8.2] | N[173];A[117] | POS 2%, NEG 17%, ABOVE 1% |  |  |  |  |
-| 5567 | leukosyytit(kval) | estimate | estimate | 2276 | 1605 | 71% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1325] |  |  |  |  |  |
-| 5568 | leukosyytit(kval) |  |  | 910 | 534 | 29% | name+values | 28.02 | [1, 1, 2, 2, 2, 3, 3, 3, 3] |  | N[263] | POS 79%, NEG 13% |  |  |  |  |
-| 5569 | leukosyytit,pikatesti,verestä | e9/l | e9/l | 630 | 281 | 100% | name+unit+values | 0 | [4.9, 5.6, 6.1, 6.7, 7.3, 7.8, 8.5, 9.3, 10.9] |  | A[214] |  |  |  |  |  |
-| 5570 | leukosyytit,verestä,osatutk.2474 | e9/l | e9/l | 3673 | 1419 | 99% | name+unit+values | 0 | [4.5, 5.3, 5.9, 6.5, 7, 7.7, 8.6, 9.8, 12.1] | AF[3.4,8.2] AM[3.4,8.2] | L[69];H[1226] |  |  |  |  |  |
-| 5571 | leukosyytit,virtsa | e6/l | e6/l | 8314 | 2994 | 98% | name+unit+values | 0 | [0.6, 1.2, 1.9, 3.1, 5.5, 11.5, 28.4, 96.8, 589.4] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[13];A[3432] |  |  |  |  |  |
-| 5572 | leukosyytit,virtsasta | e6/l | e6/l | 2922 | 1308 | 99% | name+unit+values | 0 | [0.5, 1, 1.8, 3, 5.4, 10.7, 26.9, 87.4, 437.5] | AF[,10] AM[,10] | A[539] |  |  |  |  |  |
-| 5573 | li-leuk | e6/l | e6/l | 14895 | 10215 | 94% | name+unit+values | 1.39 | [0, 0, 1, 1, 2, 3, 5, 11, 60] | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[2911];A[3073];H[1136];HH[29] |  | Li-Leukosyytit |  | Cerebrospinal fluid |  |
-| 5574 | li-leuk |  |  | 1019 | 866 | 6% | name+values | 85.87 | [0, 0, 1, 1, 1, 2, 3, 6, 25] | AF[0,5] AM[0,5] | N[6];A[100];H[11] | BELOW 49% | Li-Leukosyytit |  | Cerebrospinal fluid |  |
-| 5575 | pd-leuk | e6/l | e6/l | 2579 | 240 | 99% | name+unit+values | 0 | [10, 22, 45, 80, 153, 307, 642, 1502, 4194] |  | N[579];A[259] |  | Pd-Leukosyytit |  | Peritoneal dialysis fluid |  |
-| 5576 | pf-leuk | e6/l | e6/l | 7574 | 5228 | 95% | name+unit+values | 0 | [133, 243, 386, 563, 800, 1160, 1695, 2601, 4999] | AF[,1000] AM[0,1000] | N[1941];A[1003];L[62];H[92];HH[11] |  | Pf-Leukosyytit |  | Pleural fluid |  |
-| 5577 | se-leuk | e6/l | e6/l | 739 | 149 | 99% | name+unit+values | 0.14 | [10, 20, 41, 70, 130, 286, 755, 2024, 5801] |  | N[23] |  | Se-Leukosyytit |  | Secretion |  |
-| 5578 | sy-leuk | e6/l | e6/l | 15655 | 10167 | 87% | name+unit+values | 0 | [109, 240, 509, 1314, 3164, 6300, 11080, 19300, 37560] | AF[10,200] AM[10,200] | N[2779];A[4987];H[353] |  | Sy-Leukosyytit |  | Synovial fluid |  |
-| 5579 | sy-leuk |  |  | 2292 | 2000 | 13% | name+values | 56.54 | [100, 240, 440, 1140, 2850, 4896, 8440, 14510, 27570] | AF[10,200] AM[10,200] | N[324];A[608] | ABOVE <1%, BELOW 6% | Sy-Leukosyytit |  | Synovial fluid |  |
-| 5580 | u-leuk | e6/l | e6/l | 487309 | 146668 | 93% | name+unit+values | 0.06 | [0.8, 1, 2, 3, 5, 9.1, 20.6, 59, 277.3] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[110916];A[85236];H[81022] | POS <1% | U -Leukosyytit |  | Urine |  |
-| 5581 | u-leuk | u/field | u/field | 2587 | 1406 | 0% | name+unit+values | 0.08 | [0, 0, 0, 0, 1, 2, 3, 5, 10] | AF[0,5] AM[0,5] | N[837];A[107];H[6] |  | U -Leukosyytit |  | Urine |  |
-| 5582 | u-leuk |  |  | 33631 | 19773 | 6% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3137];A[6956];H[7433] | POS 9%, NEG 14%, ABOVE 46%, BELOW 2% | U -Leukosyytit |  | Urine |  |
-| 5583 | u-leuk-o | estimate | estimate | 110421 | 40092 | 15% | name+unit+values | 4.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[5718] |  | U -Leukosyytit (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 5584 | u-leuk-o | form | form | 898 | 609 | 0% | name+unit+values | 0.11 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AM[0,0] | N[835];A[9] |  | U -Leukosyytit (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 5585 | u-leuk-o |  |  | 627136 | 176970 | 85% | name+values | 81.67 | [0, 0, 0, 1, 1, 2, 2, 3, 3] | AF[0,0] AM[0,0] MM[0,0] | N[63015];A[100523] | POS 30%, NEG 61%, ABOVE <1% | U -Leukosyytit (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 5586 | u-leukosyytit | e6/l | e6/l | 32822 | 15376 | 91% | name+unit+values | 0 | [0.5, 1, 1.7, 3, 5, 10.3, 26, 83, 379.8] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[4672];A[7925];H[3055] |  |  |  | Urine |  |
-| 5587 | u-leukosyytit |  |  | 3257 | 2158 | 9% | name+values | 89.68 | [0, 1, 1, 3, 5, 11.8, 36, 174, 567] | AF[0,10] AM[0,10] | N[336];A[945];H[1613] | POS 1%, NEG 5%, ABOVE 74% |  |  | Urine |  |
-| 5588 | u-leukosyytit(kval) | estimate | estimate | 19150 | 10761 | 21% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[272] |  |  |  | Urine |  |
-| 5589 | u-leukosyytit(kval) |  |  | 71168 | 30628 | 79% | name+values | 85.59 | [1, 1, 2, 2, 2, 3, 3, 3, 3] |  | N[10805];A[6906] | POS 44%, NEG 56% |  |  | Urine |  |
-| 5590 | u-leukosyytit,kval |  |  | 1486 | 771 | 100% | name | 100 |  |  | A[408] | POS 28%, NEG 71% |  |  | Urine |  |
-| 5591 | u-leukosyytit,laus |  |  | 1009 | 794 | 100% | name+values | 72.75 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  |  | POS 40%, NEG 44% |  |  | Urine |  |
-| 5592 | u-leukosyytitstix |  |  | 1517 | 1012 | 100% | name+values | 93.14 | [1, 1, 2, 3, 3, 3, 3, 4, 4] |  | N[1057] | POS 49%, NEG 30% |  |  | Urine |  |
+| 5783 | astmatesti | u | u | 138 | 63 | 49% | name+unit+values | 0 | [14, 16, 18, 19, 20, 21, 22, 23, 24] |  |  |  |  |  |  |  |
+| 5784 | astmatesti |  |  | 144 | 116 | 51% | name+values | 0.69 | [12, 15, 17, 19, 20, 22, 23, 24, 25] |  |  |  |  |  |  |  |
+| 5785 | astmatesti,tk |  |  | 161 | 124 | 100% | name+values | 0 | [13, 17, 18, 19, 21, 21, 22, 23, 24] |  |  |  |  |  |  |  |
+| 5786 | omaastmat |  |  | 198 | 155 | 100% | name+values | 32.32 | [13, 15, 18, 19, 20, 21, 22, 23, 24] |  |  |  |  |  |  |  |
+| 5787 | omaastmatesti |  |  | 193 | 178 | 100% | name+values | 20.21 | [11, 13, 16, 17, 19, 20, 22, 23, 24] |  |  |  |  |  |  |  |
+| 5788 | osmolaliteetinestimaatti | mosm/kgh2o | mosm/kgh2o | 8791 | 5090 | 95% | name+unit+values | 0 | [197, 251, 295, 335, 378, 421, 476, 548, 656] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[8401] |  |  |  |  |  |
+| 5789 | osmolaliteetinestimaatti |  |  | 471 | 416 | 5% | name | 100 |  |  | N[6] | BELOW 46% |  |  |  |  |
+| 5790 | osmolaliteetti,seerumi | mosm/kgh2o | mosm/kgh2o | 177 | 129 | 95% | name+unit+values | 0 | [254, 263, 269, 276, 281, 287, 293, 297, 303] |  | A[119] |  |  |  |  |  |
+| 5791 | osmolaliteetti,seerumista | mosm/kgh2o | mosm/kgh2o | 104 | 81 | 100% | name+unit+values | 0 | [246, 252, 261, 267, 272, 280, 288, 295, 299] |  | A[71] |  |  |  |  |  |
+| 5792 | osmolaliteetti,virtsa | mosm/kgh2o | mosm/kgh2o | 456 | 363 | 96% | name+unit+values | 0 | [190, 232, 275, 310, 346, 390, 439, 505, 600] |  |  |  |  |  |  |  |
+| 5793 | osmolaliteetti,virtsasta | mosm/kgh2o | mosm/kgh2o | 246 | 193 | 100% | name+unit+values | 0 | [167, 220, 255, 287, 322, 360, 401, 487, 564] |  | A[22] |  |  |  |  |  |
+| 5794 | osmolaliteettiestimoitu | mosm/kgh2o | mosm/kgh2o | 213 | 163 | 81% | name+unit+values | 0 | [410, 480, 550, 630, 700, 740, 850, 920, 1000] |  | N[168];A[45] |  |  |  |  |  |
+| 5795 | p-fs-mix |  |  | 1905 | 1519 | 100% | name+values | 95.7 | [28.6, 29, 29.6, 30, 30.6, 31, 31.9, 34, 37.6] |  | N[33] |  |  |  | Plasma |  |
+| 5796 | p-fsl-mix |  |  | 1904 | 1517 | 100% | name+values | 89.55 | [27.7, 28.2, 29, 29.4, 30, 30, 31, 32, 34] |  | N[33] |  |  |  | Plasma |  |
+| 5797 | p-la1-mix |  |  | 1904 | 1518 | 100% | name+values | 92.44 | [37, 38, 39, 40, 41, 41.7, 43, 44.7, 47] |  | N[33] |  |  |  | Plasma |  |
+| 5798 | p-la2-mix |  |  | 1903 | 1518 | 100% | name+values | 96.22 | [33.9, 34.6, 35.4, 36.6, 38, 40, 42, 43.7, 50] |  | N[33] |  |  |  | Plasma |  |
+| 5799 | p-osmol | mosm/kgh2o | mosm/kgh2o | 1028 | 700 | 89% | name+unit+values | 0 | [255, 266, 276, 283, 289, 294, 298, 305, 321] |  | N[173];A[342];L[255];H[111] |  | P -Osmolaliteetti |  | Plasma |  |
+| 5800 | p-osmol |  |  | 131 | 121 | 11% | name+values | 3.82 | [252, 262, 267, 276, 279, 288, 292, 296, 299] | AF[285,300] AM[285,300] | L[63];H[12] |  | P -Osmolaliteetti |  | Plasma |  |
+| 5801 | p-viskos | mpas | mpas | 408 | 227 | 92% | name+unit+values | 0 | [1.29, 1.4, 1.48, 1.57, 1.71, 1.9, 2.17, 2.5, 3.27] |  | N[105];A[100];H[89] |  | P -Viskositeetti |  | Plasma |  |
+| 5802 | s-osmol | mosm/kgh2o | mosm/kgh2o | 5706 | 3865 | 87% | name+unit+values | 0.12 | [254, 264, 272, 279, 285, 289, 292, 296, 302] | AF[285,300] AM[285,300] MF[285,300] MM[285,300] | N[437];A[2770];L[333];H[94] |  | S -Osmolaliteetti |  | Serum |  |
+| 5803 | s-osmol |  |  | 815 | 675 | 12% | name+values | 19.39 | [255, 263, 267, 272, 277, 283, 288, 292, 297] | AF[280,300] AM[280,300] | N[30];A[321];L[108];H[27] |  | S -Osmolaliteetti |  | Serum |  |
+| 5804 | s-osmolaliteetti | mosm/kgh2o | mosm/kgh2o | 286 | 217 | 83% | name+unit+values | 0 | [257, 262, 269, 273, 278, 283, 288, 294, 305] |  | N[7];A[182];L[19] |  |  |  | Serum |  |
+| 5805 | sisäilmayhteydenotto |  |  | 193 | 127 | 100% | name+values | 12.44 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  |
+| 5806 | u-alb-stix |  |  | 346 | 291 | 100% | name | 84.68 |  |  |  | POS 34%, NEG 42% |  |  | Urine |  |
+| 5807 | u-albstix |  |  | 989 | 728 | 100% | name+values | 76.04 | [1, 1, 1, 1, 2, 2, 2, 3, 5] |  |  | POS 32%, NEG 46% |  |  | Urine |  |
+| 5808 | u-glukstix |  |  | 1434 | 1006 | 100% | name+values | 92.05 | [2, 2, 3, 3, 3, 3, 4, 4, 50] |  |  | POS 13%, NEG 56% |  |  | Urine |  |
+| 5809 | u-leukstix |  |  | 1441 | 1010 | 100% | name+values | 72.1 | [1, 1, 2, 2, 3, 3, 3, 4, 25] |  |  | POS 48%, NEG 38% |  |  | Urine |  |
+| 5810 | u-nitrstix |  |  | 1443 | 1011 | 100% | name | 100 |  |  |  | POS 19%, NEG 67% |  |  | Urine |  |
+| 5811 | u-niturstix |  |  | 1522 | 1016 | 100% | name | 100 |  |  | N[1061] | POS 16%, NEG 52% |  |  | Urine |  |
+| 5812 | u-osmest | mosm/kgh2o | mosm/kgh2o | 100007 | 33720 | 98% | name+unit+values | 0.24 | [262, 327, 378, 425, 476, 526, 584, 660, 768] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[3091];A[90] |  |  |  | Urine |  |
+| 5813 | u-osmest |  |  | 2326 | 1932 | 2% | name | 100 |  | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[22] | BELOW 30% |  |  | Urine |  |
+| 5814 | u-osmoe | mosm/kgh2o | mosm/kgh2o | 398 | 290 | 97% | name+unit+values | 0 | [309, 385, 439, 479, 530, 580, 642, 739, 848] | AF[100,900] | N[367];A[31] |  |  |  | Urine |  |
+| 5815 | u-osmoest | e6/l | e6/l | 2426 | 581 | 5% | name+unit+values | 0 | [330, 380, 480, 520, 590, 660, 700, 810, 920] | AF[500,] AM[500,] | N[1767];A[659] |  |  |  | Urine |  |
+| 5816 | u-osmoest | mosm/kgh2o | mosm/kgh2o | 31197 | 8629 | 63% | name+unit+values | 0 | [335, 440, 520, 550, 630, 700, 740, 850, 1000] | AF[500,] AM[500,] MF[500,] MM[500,] | N[9518];A[7922] |  |  |  | Urine |  |
+| 5817 | u-osmoest | mosm/l | mosm/kgh2o | 14299 | 5124 | 29% | name+unit+values | 0.03 | [170, 300, 340, 380, 460, 550, 590, 720, 840] | AF[400,] AM[400,] | N[2032];A[6170] |  |  |  | Urine |  |
+| 5818 | u-osmoest |  |  | 1464 | 1149 | 3% | name | 100 |  | AF[400,] AM[500,] | N[89];A[6] | BELOW <1% |  |  | Urine |  |
+| 5819 | u-osmoet | mosm/kgh2o | mosm/kgh2o | 356 | 218 | 100% | name+unit+values | 0 | [170, 260, 300, 380, 420, 460, 590, 630, 800] | AF[400,] AM[400,] | N[184];A[172] |  |  |  | Urine |  |
+| 5820 | u-osmoie | mosm/kgh2o | mosm/kgh2o | 281 | 129 | 47% | name+unit+values | 0 | [284, 353, 396, 429, 457, 508, 552, 619, 721] |  | A[11] |  |  |  | Urine |  |
+| 5821 | u-osmoie |  |  | 323 | 260 | 53% | name+values | 13.93 | [402, 448, 508, 553, 597, 656, 711, 793, 944] | AF[300,900] AM[300,900] | N[52] |  |  |  | Urine |  |
+| 5822 | u-osmol | mosm/kgh2o | mosm/kgh2o | 11357 | 8195 | 97% | name+unit+values | 0.09 | [172, 230, 278, 321, 367, 415, 471, 543, 642] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[2580];A[1086];L[45];LL[11] |  | U -Osmolaliteetti |  | Urine |  |
+| 5823 | u-osmol |  |  | 350 | 288 | 3% | name | 100 |  | AF[50,1200] AM[50,1200] | N[13];A[57] |  | U -Osmolaliteetti |  | Urine |  |
+| 5824 | u-osmolaliteetti | mosm/kgh2o | mosm/kgh2o | 5218 | 2852 | 94% | name+unit+values | 0 | [226, 280, 324, 366, 407, 447, 496, 562, 653] | AF[50,1200] AM[50,1200] | N[39];A[22] |  |  |  | Urine |  |
+| 5825 | u-osmolaliteetti |  |  | 314 | 280 | 6% | name+values | 42.36 | [243, 288, 325, 355, 383, 429, 473, 544, 649] | AF[50,1200] AM[50,1200] | N[54];A[10] | BELOW 16% |  |  | Urine |  |
+| 5826 | u-osmolaliteetti,estimoitu | mosm/kgh2o | mosm/kgh2o | 217 | 173 | 90% | name+unit+values | 0 | [388, 453, 498, 546, 597, 639, 704, 793, 913] |  | N[217] |  |  |  | Urine |  |
+| 5827 | u-osmole | mosm/kgh2o | mosm/kgh2o | 84024 | 35853 | 90% | name+unit+values | 0 | [347, 419, 474, 525, 573, 628, 687, 762, 869] | AF[100,900] AM[100,900] MF[100,900] MM[100,900] | N[1170];A[267] |  |  |  | Urine |  |
+| 5828 | u-osmole |  |  | 9240 | 6527 | 10% | name | 100 |  | AF[100,900] AM[100,900] | N[1059];A[12] | BELOW <1% |  |  | Urine |  |
+| 5829 | u-phstix |  |  | 2895 | 1912 | 100% | name+values | 1.14 | [5, 5, 5.5, 6, 6, 6, 6.5, 6.5, 7] |  | N[1055] | NEG <1% |  |  | Urine |  |
+| 5830 | u-sokeristix |  |  | 1522 | 1017 | 100% | name | 97.24 |  |  | N[1061] | POS 11%, NEG 56% |  |  | Urine |  |
+| 5831 | u-stix |  |  | 865 | 649 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

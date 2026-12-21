@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 10152,
+      "loinc_name_guess": "Blood gas panel - Arterial blood"
+    },
+    {
+      "row_id": 10153,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 10154,
+      "loinc_name_guess": "Genetic analysis panel - Blood"
+    },
+    {
+      "row_id": 10155,
+      "loinc_name_guess": "Metanephrine and Normetanephrine panel - 24 hour Urine"
+    },
+    {
+      "row_id": 10156,
+      "loinc_name_guess": "Renin [Units/volume] in Plasma --upright --fasting"
+    },
+    {
+      "row_id": 10157,
+      "loinc_name_guess": "Renin [Units/volume] in Plasma --upright --fasting"
+    },
+    {
+      "row_id": 10158,
+      "loinc_name_guess": "Genetic analysis panel - Blood"
+    },
+    {
+      "row_id": 10159,
+      "loinc_name_guess": "Genetic analysis panel"
+    },
+    {
+      "row_id": 10160,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 10161,
+      "loinc_name_guess": "Metanephrine and Normetanephrine panel - Serum"
+    },
+    {
+      "row_id": 10162,
+      "loinc_name_guess": "Metanephrine and Normetanephrine panel - Serum"
+    },
+    {
+      "row_id": 10163,
+      "loinc_name_guess": "Metanephrine+Normetanephrine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10164,
+      "loinc_name_guess": "Metanephrine and Normetanephrine panel - Serum"
+    },
+    {
+      "row_id": 10165,
+      "loinc_name_guess": "Amphetamine enantiomers panel - Urine"
+    },
+    {
+      "row_id": 10166,
+      "loinc_name_guess": "Amphetamine and Methamphetamine enantiomers panel - Urine"
+    },
+    {
+      "row_id": 10167,
+      "loinc_name_guess": "Amphetamines [Presence] in Urine by Confirmatory method"
+    },
+    {
+      "row_id": 10168,
+      "loinc_name_guess": "Calculi [Identifier] in Calculus"
+    },
+    {
+      "row_id": 10169,
+      "loinc_name_guess": "Calculi [Identifier] in Calculus"
+    },
+    {
+      "row_id": 10170,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 10171,
+      "loinc_name_guess": "Blood gas panel - Venous blood"
+    }
+  ],
+  "reflection": "This group contains several multi-analyte orders and non-numeric tests that create mapping ambiguities: 1) `s-metnor` appears both without a unit (panel order, row 10164) and with `nmol/l` (row 10163, 13% unit_share and 100% missing values), where it is unclear whether the unit reflects a combined sum (`Metanephrine+Normetanephrine`) or one individual component reported under the panel code. 2) `u-kivi` / `u-kivianalyysi` uses the Finnish `U-` urine prefix even though stone analysis is performed on a urinary calculus (`Calculus` system in LOINC) rather than liquid urine. 3) Generic genetic order codes (`b-geenipaneelitutkimusverestä`, `geenipaneeli,veri`, `genetiikanyleispyyntö`) lack specific gene or syndrome names, making them too broad for a specific LOINC panel. 4) `u-amfetct` and the enantiomer tests (`u-amfetamiini,enantiomeerit`, `u-amfetamiinijametamfetamiini,enantiomeerienerittely`) have partial `POS`/`NEG` flags or no values, so it is uncertain whether they are reported as a multi-analyte panel or a single qualitative confirmation."
+}

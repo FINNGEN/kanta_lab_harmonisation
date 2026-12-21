@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "row_id": 9687,
+      "loinc_name_guess": "Bone marrow aspirate [Interpretation] in Bone marrow"
+    },
+    {
+      "row_id": 9688,
+      "loinc_name_guess": "Bone marrow biopsy [Interpretation] in Bone marrow"
+    },
+    {
+      "row_id": 9689,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Bone marrow by May-Grunwald-Giemsa and Iron stain"
+    },
+    {
+      "row_id": 9690,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Bone marrow by May-Grunwald-Giemsa and Iron stain"
+    },
+    {
+      "row_id": 9691,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Bone marrow by May-Grunwald-Giemsa and Iron stain"
+    },
+    {
+      "row_id": 9692,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Bone marrow by May-Grunwald-Giemsa and Iron stain"
+    },
+    {
+      "row_id": 9693,
+      "loinc_name_guess": "Drugs identified by Confirmatory method"
+    },
+    {
+      "row_id": 9694,
+      "loinc_name_guess": "Drugs of abuse and medications semiquantitative panel - Urine"
+    },
+    {
+      "row_id": 9695,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 9696,
+      "loinc_name_guess": "DXA Bone density [Interpretation]"
+    },
+    {
+      "row_id": 9697,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Bone marrow by May-Grunwald-Giemsa and Iron stain"
+    },
+    {
+      "row_id": 9698,
+      "loinc_name_guess": "DXA Bone density panel"
+    },
+    {
+      "row_id": 9699,
+      "loinc_name_guess": "Drugs of abuse and medications screen and confirmation panel - Urine"
+    },
+    {
+      "row_id": 9700,
+      "loinc_name_guess": "Drugs identified in Urine by Confirmatory method"
+    },
+    {
+      "row_id": 9701,
+      "loinc_name_guess": "Drugs of abuse and medications semiquantitative panel - Urine"
+    },
+    {
+      "row_id": 9702,
+      "loinc_name_guess": "Drugs identified in Urine by Confirmatory method"
+    },
+    {
+      "row_id": 9703,
+      "loinc_name_guess": "Drugs of abuse and medications panel - Urine"
+    },
+    {
+      "row_id": 9704,
+      "loinc_name_guess": "Drugs of abuse and medications semiquantitative panel - Urine"
+    }
+  ],
+  "reflection": "This group consists mostly of narrative/qualitative procedures (`value_missing_p = 100` for every row): bone marrow morphology/iron-stain evaluations, DXA bone densitometry (including Finnish radiology procedure code `NK6SA`), and broad urine drug/medication screens and confirmations (`U-HuumLct` and local text variants). Ambiguities arose around whether broad drug-and-medication tests (`laaja huume- ja lääkeainetutkimus`, `semikvantitatiivinen`, `varmistus`) are ordered as panels or reported as single multi-drug identification concepts (`Drugs identified in Urine by Confirmatory method`), and whether bone marrow MGG+Fe staining with unit `form` (`9691`) represents a structured report form rather than a single microscopic observation. Row `9695` (`lausuntotutkimusvsvalausunto`) appears to be a generic local administrative/reporting code with no identifiable analyte or specimen, so it was left empty. Note also `9697` (`luuydintutkimus,mgg-jarautavärjäys`) and `9694` (`laajasemikvantitatiivinenhuume-jalääkeainetutkimus,virtsasta`) carry the specimen in Finnish words rather than a prefix, while `9693` omits the specimen altogether."
+}

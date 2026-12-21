@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 8170,
+      "loinc_name_guess": "Ketones [Presence]"
+    },
+    {
+      "row_id": 8171,
+      "loinc_name_guess": "Ketones [Presence]"
+    },
+    {
+      "row_id": 8172,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8173,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8174,
+      "loinc_name_guess": "Crystals [Presence] in Synovial fluid"
+    },
+    {
+      "row_id": 8175,
+      "loinc_name_guess": "Crystals [Presence] in Synovial fluid"
+    },
+    {
+      "row_id": 8176,
+      "loinc_name_guess": "Ketones [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 8177,
+      "loinc_name_guess": "Crystals [Presence] in Synovial fluid"
+    },
+    {
+      "row_id": 8178,
+      "loinc_name_guess": "Crystals [Presence] in Synovial fluid"
+    },
+    {
+      "row_id": 8179,
+      "loinc_name_guess": "Crystals [Presence] in Synovial fluid"
+    },
+    {
+      "row_id": 8180,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8181,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8182,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8183,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8184,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8185,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8186,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8187,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8188,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8189,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8190,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8191,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 8192,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    }
+  ],
+  "reflection": "This group contains two distinct analytes grouped by `(kval)` string similarity: ketones (`asetoniaineet`/`keto`/`ketoaineet`/`ketoniaineet`) and synovial fluid crystals (`kiteet`/`kide`). Two systematic data patterns stood out: (1) qualitative dipstick/ordinal tests (`u-keto-o`, `u-asetoniaineet(kval)`, `asetoniaineet(kval)`) frequently arrive with pseudo-units like `estimate`, `form`, or misparsed `l` and `value_deciles` of `[0, 0, 0, 0, 0, 0, 0, 0, 0]` (or `[1, 1, ..., 2]` in row 8181), which represent ordinal dipstick scores (`0` = negative, `1`/`2` = `+`/`++`) rather than quantitative concentrations—explicitly treating `estimate`/`form` as ordinal `[Presence]` avoids misclassifying these under the `value_missing_p <= 80` quantitative rule; (2) rows 8170 and 8171 (`asetoniaineet(kval)`) lack a specimen in the code itself (unlike `virtsasta` or `s-`/`u-` rows), so omitting the system in `Ketones [Presence]` avoids guessing between urine and serum without row-level evidence, though in practice urine dipsticks are far more common."
+}

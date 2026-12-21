@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,238 +142,192 @@ Here is group 23.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 1.000 | 10,283,980 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 1.000 | 545,330 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 1.000 | 622,250 |
-| 3052318 | Alpha-1-Microglobulin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 1.000 | 0 |
-| 3013201 | Beta-2-Microglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 409,800 |
-| 3021322 | Cryoglobulin [Presence] in Serum | LOINC | TRUE |  | 1.000 | 96,950 |
-| 3012336 | Haptoglobin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 605,260 |
-| 3006217 | Methemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 1.000 | 4,375,210 |
-| 3007930 | Methemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 785,300 |
-| 3024889 | Methemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 1.000 | 331,590 |
-| 3005895 | Myoglobin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 972,310 |
-| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 1.000 | 52,179,580 |
-| 3021901 | Oxygen saturation in Capillary blood | LOINC | TRUE |  | 1.000 | 682,180 |
-| 1616373 | Oxygen saturation in Central venous blood | LOINC | TRUE | % | 1.000 | 0 |
-| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 1.000 | 3,100,570 |
-| 3036535 | Thyroglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 473,520 |
-| 3024193 | Cryoglobulin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.974 | 0 |
-| 40758969 | Cryoglobulin.IgG [Presence] in Serum | LOINC | TRUE |  | 0.961 | 0 |
-| 3052615 | Alpha-1-Microglobulin [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.958 | 0 |
-| 1988513 | Alpha-1-Microglobulin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.949 | 0 |
-| 3025412 | Methemoglobin/Hemoglobin.total in Red Blood Cells | LOINC | TRUE | % | 0.945 | 0 |
-| 42529195 | Beta-2-Microglobulin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.942 | 13,620 |
-| 21492876 | Cryoglobulin.IgM [Presence] in Serum | LOINC | TRUE |  | 0.939 | 0 |
-| 3024966 | Hemoglobin.gastrointestinal [Mass/mass] in Stool | LOINC | TRUE | /10*9 | 0.939 | 192,270 |
-| 46237005 | Alpha-1-Microglobulin [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.938 | 0 |
-| 3006278 | Deoxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.932 | 81,480 |
-| 3004839 | Deoxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.928 | 555,650 |
-| 3007446 | Thyroglobulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.927 | 0 |
-| 37208995 | Cryoglobulin presence in serum | SNOMED | TRUE |  | 0.927 | 0 |
-| 21492875 | Cryoglobulin.IgA [Presence] in Serum | LOINC | TRUE |  | 0.926 | 0 |
-| 46234769 | Beta-2-Microglobulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.925 | 0 |
-| 40760006 | Myoglobin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.924 | 0 |
-| 42529223 | Myoglobin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.921 | 0 |
-| 3043000 | Haptoglobin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.921 | 33,980 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.920 | 126,150 |
-| 3049125 | Alpha-1-Microglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.919 | 0 |
-| 3025543 | Methemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.916 | 4,740 |
-| 646324 | Alpha-1-Microglobulin [Measurement] in Urine | LOINC | FALSE |  | 0.916 | 0 |
-| 3018081 | Beta-2-Microglobulin [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.913 | 142,840 |
-| 42869914 | Cryoglobulin [Presence] in Serum by Hypotonic dilution | LOINC | TRUE |  | 0.912 | 0 |
-| 1617445 | Oxygen content in Central venous blood | LOINC | TRUE | mol/L | 0.909 | 0 |
-| 3031282 | Methemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 0.908 | 2,840 |
-| 1616557 | Methemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.908 | 0 |
-| 40762499 | Oxygen saturation in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.907 | 430,503,000 |
-| 3048467 | Beta-2-Microglobulin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.907 | 0 |
-| 648835 | Beta-2-Microglobulin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.907 | 0 |
-| 42868683 | Haptoglobin [Moles/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.906 | 8,270 |
-| 1761631 | Thyroglobulin [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.905 | 0 |
-| 1616317 | Hemoglobin [Mass/volume] in Capillary blood by Oximetry | LOINC | TRUE | g/L | 0.903 | 0 |
-| 1091321 | Hemoglobin [Mass/volume] in Venous blood by calculation | LOINC | TRUE | g/L | 0.903 | 0 |
-| 42869637 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.899 | 0 |
-| 1002216 | Hemoglobin [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.899 | 0 |
-| 3009759 | Haptoglobin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.899 | 3,400 |
-| 647588 | Myoglobin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.898 | 0 |
-| 3051245 | Myoglobin [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.898 | 9,000 |
-| 42529193 | Beta-2-Microglobulin [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.897 | 0 |
-| 21490721 | Hemoglobin [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.896 | 0 |
-| 3025890 | Beta-2-Microglobulin [Moles/volume] in Serum | LOINC | TRUE | nmol/L | 0.896 | 2,190 |
-| 3016703 | Haptoglobin [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.892 | 0 |
-| 42869634 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.892 | 0 |
-| 43054992 | Methemoglobin/Hemoglobin.total in Venous cord blood | LOINC | TRUE | % | 0.891 | 0 |
-| 40758968 | Cryoglobulin.IgG.monoclonal [Presence] in Serum | LOINC | TRUE |  | 0.890 | 0 |
-| 3006239 | Hemoglobin [Mass/volume] in Arterial blood by Oximetry | LOINC | TRUE | g/L | 0.890 | 934,310 |
-| 46235392 | Hemoglobin [Mass/volume] in Venous blood by Oximetry | LOINC | TRUE | g/L | 0.889 | 97,550 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 646803 | Haptoglobin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.888 | 0 |
-| 43054993 | Methemoglobin/Hemoglobin.total in Arterial cord blood | LOINC | TRUE | % | 0.888 | 0 |
-| 40758970 | Cryoglobulin.IgM.monoclonal [Presence] in Serum | LOINC | TRUE |  | 0.887 | 0 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 3051409 | Alpha-1-Microglobulin/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*3 | 0.886 | 0 |
-| 37169162 | Thyroglobulin mass concentration in plasma | SNOMED | TRUE |  | 0.884 | 0 |
-| 37171080 | Myoglobin mass concentration in serum | SNOMED | TRUE |  | 0.883 | 0 |
-| 37168109 | Thyroglobulin mass concentration in serum | SNOMED | TRUE |  | 0.883 | 0 |
-| 3005166 | Alpha 1 globulin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.883 | 55,930 |
-| 3006919 | Alpha-2-Microglobulin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.883 | 0 |
-| 42869591 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood | LOINC | TRUE |  | 0.882 | 12,030 |
-| 3020924 | Thyroxine binding globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.882 | 29,680 |
-| 40757487 | Beta-2-Microglobulin [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.882 | 0 |
-| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 0.881 | 156,950 |
-| 42869594 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood | LOINC | TRUE |  | 0.880 | 5,200 |
-| 40483539 | Capillary oxygen saturation | SNOMED | TRUE |  | 0.879 | 0 |
-| 3004097 | Oxygen content in Capillary blood | LOINC | TRUE | mol/L | 0.878 | 29,550 |
-| 3006031 | Cryoglobulin [Presence] in Serum by 4 hour cold incubation | LOINC | TRUE |  | 0.878 | 0 |
-| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.878 | 1,080,290 |
-| 3011066 | Myoglobin [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.878 | 42,840 |
-| 36306084 | Beta-2-Microglobulin [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.876 | 0 |
-| 42869638 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE | % | 0.874 | 0 |
-| 1616573 | Alpha-2-Macroglobulin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.874 | 0 |
-| 40759063 | Methemoglobin/Hemoglobin.total in Cord blood | LOINC | TRUE | % | 0.871 | 0 |
-| 645703 | Hemoglobin [Measurement] in Arterial blood | LOINC | FALSE |  | 0.871 | 0 |
-| 649284 | Hemoglobin [Measurement] in Venous blood | LOINC | FALSE |  | 0.868 | 0 |
-| 1617410 | Deoxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.865 | 0 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.865 | 2,069,150 |
-| 3022023 | Deoxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 0.864 | 0 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 37163394 | Haptoglobin mass concentration in serum | SNOMED | TRUE |  | 0.861 | 0 |
-| 37169096 | Haptoglobin mass concentration in plasma | SNOMED | TRUE |  | 0.860 | 0 |
-| 1988702 | Alpha-1-Microglobulin/Creatinine [Mass Ratio] in 24 hour Urine | LOINC | TRUE | /10*3 | 0.859 | 0 |
-| 3025547 | Thyroglobulin Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.859 | 1,417,220 |
-| 1469947 | Hemoglobin.gastrointestinal [Mass/volume] in Stool --1st specimen | LOINC | TRUE | ug/L | 0.859 | 0 |
-| 36031650 | Thyroglobulin [Mass/volume] in Serum or Plasma by Immunoassay --post thyroglobulin antibody neutralization | LOINC | TRUE | ug/L | 0.859 | 0 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 42869636 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE | % | 0.855 | 0 |
-| 3006346 | Myoglobin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.855 | 132,490 |
-| 3016991 | Thyroxine (T4) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.853 | 7,550,590 |
-| 3027901 | Hemoglobin [Mass/volume] in Arterial cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
-| 42869635 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE | % | 0.852 | 0 |
-| 3026820 | Hemoglobin [Mass/volume] in Venous cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
-| 3038887 | Thyroglobulin [Mass/volume] in Tissue fine needle aspirate | LOINC | TRUE | ug/L | 0.851 | 1,720 |
-| 646927 | Hemoglobin [Measurement] in Stool from gastrointestinal | LOINC | FALSE |  | 0.850 | 0 |
-| 3010517 | Carboxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.848 | 328,480 |
-| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.847 | 2,545,970 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.846 | 3,919,530 |
-| 3040752 | Haptoglobin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.845 | 8,010 |
-| 1616654 | Oxygen [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.844 | 0 |
-| 36305091 | Oxyhemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.844 | 0 |
-| 3000173 | Oxyhemoglobin/Hemoglobin.total (8 hour minimum) in Arterial blood | LOINC | TRUE |  | 0.844 | 0 |
-| 3028653 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.842 | 4,826,990 |
-| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.841 | 0 |
-| 3018465 | Oxygen saturation in Mixed venous blood | LOINC | TRUE |  | 0.841 | 2,218,670 |
-| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.840 | 107,300,520 |
-| 42869592 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE |  | 0.840 | 0 |
-| 3014204 | Oxygen saturation in Venous cord blood | LOINC | TRUE | % | 0.839 | 104,540 |
-| 1470053 | Hemoglobin.gastrointestinal [Mass/volume] in Stool --2nd specimen | LOINC | TRUE | ug/L | 0.839 | 0 |
-| 3020837 | Myoglobin [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.837 | 0 |
-| 3013502 | Oxygen saturation in Blood | LOINC | TRUE |  | 0.836 | 2,836,020,740 |
-| 3001257 | Free Hemoglobin [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.836 | 1,036,190 |
-| 1469504 | Hemoglobin.gastrointestinal [Mass/volume] in Stool --3rd specimen | LOINC | TRUE | ug/L | 0.836 | 0 |
-| 40483108 | Venous oxygen saturation | SNOMED | TRUE |  | 0.836 | 0 |
-| 40483579 | Arterial oxygen saturation | SNOMED | TRUE |  | 0.835 | 140,470 |
-| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.833 | 32,190 |
-| 3038170 | Oxyhemoglobin/Hemoglobin.total (8 hour maximum) in Arterial blood | LOINC | TRUE |  | 0.832 | 110,050 |
-| 36303940 | Free Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.832 | 0 |
-| 42869606 | Oxygen saturation [Pure mass fraction] in Capillary blood | LOINC | TRUE | % | 0.831 | 1,070 |
-| 40761554 | Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay | LOINC | TRUE | ug/L | 0.830 | 389,550 |
-| 3011689 | Deoxyhemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.829 | 336,840 |
-| 3007998 | Deoxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.828 | 0 |
-| 42869609 | Deoxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood | LOINC | TRUE |  | 0.827 | 0 |
-| 1616855 | Fractional oxyhemoglobin in Central venous blood | LOINC | TRUE | % | 0.819 | 0 |
-| 3029461 | Hemoglobin [Mass/volume] in Arterial cord blood by calculation | LOINC | TRUE | g/L | 0.818 | 5,240 |
-| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.817 | 242,730 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.815 | 3,880,820 |
-| 42869595 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.814 | 149,840 |
-| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.813 | 417,580 |
-| 42869593 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE |  | 0.813 | 0 |
-| 3014295 | Oxygen saturation in Arterial cord blood | LOINC | TRUE | % | 0.807 | 248,660 |
-| 3016251 | Hemoglobin.gastrointestinal [Presence] in Stool | LOINC | TRUE |  | 0.804 | 11,360,700 |
-| 1469805 | Hemoglobin-haptoglobin complex [Mass/volume] in Stool | LOINC | TRUE | ug/L | 0.802 | 0 |
-| 3041041 | Hemoglobin [Mass/volume] in Cord blood | LOINC | TRUE | g/L | 0.802 | 2,080 |
-| 4095045 | Capillary oxygen saturation measurement | SNOMED | TRUE |  | 0.801 | 7,127,730 |
-| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.796 | 124,890 |
-| 37017020 | Central venous oxygenation saturation | SNOMED | TRUE |  | 0.793 | 0 |
-| 3039986 | Oxygen saturation Calculated from oxygen partial pressure in Capillary blood | LOINC | TRUE | % | 0.793 | 544,030 |
-| 37171097 | Myoglobin mass concentration in urine | SNOMED | TRUE |  | 0.792 | 0 |
-| 4160052 | Capillary oxygen content | SNOMED | TRUE |  | 0.790 | 0 |
-| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.788 | 55,160 |
-| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.786 | 682,270 |
-| 40767503 | Oxygen content in Capillary blood by calculation | LOINC | TRUE | % | 0.784 | 0 |
-| 3019230 | Fractional oxyhemoglobin in Venous blood | LOINC | TRUE | % | 0.783 | 855,820 |
-| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.781 | 37,940 |
-| 3003309 | Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.777 | 22,940 |
-| 3028671 | Hemopexin [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.776 | 0 |
-| 40762508 | Oxygen saturation in Arterial blood by Pulse oximetry --resting | LOINC | TRUE |  | 0.774 | 0 |
-| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.774 | 0 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.773 | 30,240,600 |
-| 1092073 | Hemoglobin.gastrointestinal.lower [Presence] in Stool | LOINC | TRUE |  | 0.771 | 0 |
-| 40762501 | Oxygen saturation in Arterial blood by Pulse oximetry --on room air | LOINC | TRUE |  | 0.769 | 0 |
-| 36032094 | Hemoglobin A1c/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.765 | 23,240 |
-| 3012471 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.753 | 8,500,280 |
+| 3004376 | Choriogonadotropin [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 23,990 |
+| 3005785 | Creatine kinase.MB [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 8,158,990 |
+| 3008558 | Creatine kinase.MM/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 1.000 | 5,890 |
+| 3033236 | Creatine kinase.MB [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 12,645,080 |
+| 3010375 | cycloSPORINE [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 293,940 |
+| 40758897 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 1.000 | 19,000 |
+| 40758898 | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 1.000 | 0 |
+| 40758896 | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 1.000 | 2,180 |
+| 3011372 | Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.970 | 0 |
+| 3022907 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.969 | 88,920 |
+| 40758895 | Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.957 | 2,280 |
+| 3018950 | cycloSPORINE [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.954 | 31,440 |
+| 3008714 | Choriogonadotropin [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.953 | 205,500 |
+| 42529209 | Creatine kinase.MB [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.947 | 957,450 |
+| 40759592 | Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.947 | 0 |
+| 3042505 | cycloSPORINE [Mass/volume] in Blood --trough | LOINC | TRUE | ug/L | 0.946 | 157,500 |
+| 3010612 | cycloSPORINE [Mass/volume] in Serum | LOINC | TRUE |  | 0.944 | 7,920 |
+| 3029790 | Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.942 | 756,270 |
+| 3020219 | cycloSPORINE+Metabolites [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.942 | 8,390 |
+| 40757541 | Direct antiglobulin test.complement C3 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.942 | 18,900 |
+| 40762049 | Direct antiglobulin test.complement C3b+C4d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.941 | 6,500 |
+| 649335 | Creatine kinase.MB [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.940 | 0 |
+| 3021888 | Direct antiglobulin test.IgG specific reagent [Interpretation] on Red Blood Cells | LOINC | TRUE |  | 0.935 | 87,420 |
+| 3043871 | Choriogonadotropin.intact [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.934 | 0 |
+| 3016311 | Creatine kinase.MB/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.933 | 829,190 |
+| 40758989 | Choriogonadotropin.beta subunit [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.933 | 12,870 |
+| 3040003 | cycloSPORINE [Mass/volume] in Blood --post dose | LOINC | TRUE | ug/L | 0.932 | 0 |
+| 3019462 | cycloSPORINE [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.932 | 0 |
+| 3048252 | Creatine kinase.MiMi/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.927 | 0 |
+| 3007220 | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.926 | 25,107,120 |
+| 3040985 | Direct antiglobulin test.IgG specific reagent [presence] on Cord red blood cells | LOINC | TRUE |  | 0.926 | 62,350 |
+| 1175791 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.926 | 0 |
+| 3013480 | cycloSPORINE [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ug/L | 0.924 | 57,870 |
+| 40758926 | cycloSPORINE [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 0.923 | 18,700 |
+| 3016913 | Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.923 | 10,080 |
+| 40757540 | Direct antiglobulin test.complement C3+C4 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.922 | 0 |
+| 3027833 | Creatine kinase.MM/Creatine kinase.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.921 | 79,840 |
+| 3015040 | Creatine kinase.BB/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.920 | 8,830 |
+| 43055007 | Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.917 | 13,340 |
+| 46237011 | cycloSPORINE [Mass/volume] in Blood --1 hour post dose | LOINC | TRUE | ug/L | 0.917 | 0 |
+| 3029984 | BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.916 | 3,380 |
+| 3048150 | Creatine kinase.MB [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 2,250 |
+| 3015531 | Creatine kinase.macromolecular [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.909 | 0 |
+| 3048559 | Fetal Nuchal fold [Multiple of the median] Thickness US | LOINC | TRUE |  | 0.908 | 145,370 |
+| 3030170 | Creatine kinase [Mass/volume] in Blood | LOINC | TRUE |  | 0.905 | 0 |
+| 43055396 | Creatine kinase.MM/Creatine kinase.total [Pure catalytic fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.904 | 0 |
+| 3045564 | Choriogonadotropin.intact [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.903 | 0 |
+| 3965683 | Creatine kinase.MB [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mmol/L | 0.902 | 0 |
+| 3052303 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.902 | 33,610 |
+| 3010164 | Choriogonadotropin.beta subunit [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.901 | 60,790 |
+| 3010475 | Direct antiglobulin test.complement specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.897 | 21,140 |
+| 36306041 | Hepatitis C virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.896 | 0 |
+| 3014635 | Creatine Kinase.macromolecular type 2/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.892 | 54,110 |
+| 3002832 | BRCA1 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.891 | 3,300 |
+| 3049254 | BRCA2 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.890 | 3,420 |
+| 40762134 | BRCA1+BRCA2 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.889 | 3,200 |
+| 3041269 | Direct antiglobulin test.polyspecific reagent [presence] on Cord red blood cells | LOINC | TRUE |  | 0.888 | 22,270 |
+| 3002751 | Creatine Kinase.macromolecular type 1/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.888 | 54,250 |
+| 3029581 | Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.886 | 928,130 |
+| 3016070 | Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.882 | 42,220 |
+| 648227 | cycloSPORINE [Moles/volume] in Blood by LC/MS/MS | LOINC | FALSE |  | 0.882 | 0 |
+| 3027227 | Creatine kinase.BB/Creatine kinase.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.882 | 81,190 |
+| 3008994 | Creatine kinase.BB [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.882 | 10,080 |
+| 1260040 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells from Fetus | LOINC | TRUE |  | 0.879 | 0 |
+| 36660362 | BRCA1+BRCA2 gene deletion+duplication and full mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.879 | 39,790 |
+| 648986 | Creatine kinase.MM [Enzymatic activity/volume] in DBS | LOINC | FALSE |  | 0.878 | 0 |
+| 1616323 | Hereditary breast and gynecologic cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.872 | 0 |
+| 44807138 | Nuchal translucency multiple of median | SNOMED | TRUE |  | 0.872 | 0 |
+| 3006044 | Creatine kinase.total/Creatine kinase.MB [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.869 | 268,020 |
+| 3048863 | Creatine kinase.MB/Creatine kinase.total [Ratio] in Serum or Plasma | LOINC | TRUE | % | 0.869 | 91,670 |
+| 21492350 | BRCA1 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.868 | 0 |
+| 3011465 | Choriogonadotropin.beta subunit free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.868 | 17,610 |
+| 21492351 | BRCA2 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.866 | 0 |
+| 3019497 | Choriogonadotropin.beta subunit free [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.864 | 2,860 |
+| 3045854 | Choriogonadotropin [Multiple of the median] in Amniotic fluid | LOINC | TRUE | 1 | 0.863 | 0 |
+| 3019145 | Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.861 | 53,260 |
+| 3018171 | Choriogonadotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.859 | 8,059,370 |
+| 3013801 | Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.858 | 5,576,950 |
+| 3031166 | Choriogonadotropin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.857 | 12,330 |
+| 3030960 | Fetal nuchal translucency measured by US | LOINC | TRUE |  | 0.855 | 0 |
+| 43055399 | Creatine kinase.BB/Creatine kinase.total [Pure catalytic fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.855 | 0 |
+| 1092197 | Hereditary nonpolyposis colorectal cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.852 | 0 |
+| 3966100 | ESR1 gene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.848 | 0 |
+| 1616537 | Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.847 | 0 |
+| 37208598 | Cyclosporin mass concentration in whole blood | SNOMED | TRUE |  | 0.843 | 0 |
+| 46234931 | Hepatitis B virus surface Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.841 | 0 |
+| 21492332 | Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.841 | 0 |
+| 645830 | Hereditary gastrointestinal cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.838 | 0 |
+| 3030282 | Creatine kinase.total/Creatine kinase.MB [Enzymatic activity ratio] in Blood | LOINC | TRUE | 1 | 0.837 | 0 |
+| 3965879 | Gastrointestinal stromal tumor multigene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.836 | 0 |
+| 3048544 | cycloSPORINE [Mass/volume] in Blood by Immunoassay --trough | LOINC | TRUE | ug/L | 0.834 | 0 |
+| 3041870 | Hepatitis C virus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.833 | 332,110 |
+| 1989047 | Myeloproliferative neoplasm multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.833 | 0 |
+| 46234899 | Hepatitis B virus core Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.832 | 0 |
+| 46234930 | Hepatitis B virus surface Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.830 | 15,810 |
+| 40763531 | Fetal Nuchal fold [Multiple of the median] Thickness adjusted for maternal weight | LOINC | TRUE |  | 0.830 | 0 |
+| 21494565 | Hepatitis C virus core Ab+Ag [Presence] in Serum | LOINC | TRUE |  | 0.828 | 0 |
+| 3017143 | Hepatitis C virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.825 | 11,539,260 |
+| 43533999 | Cancer related multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.814 | 2,080 |
+| 3005033 | Fetal Nuchal fold Thickness US | LOINC | TRUE |  | 0.807 | 160,580 |
+| 3014662 | BRCA2 gene c.6174delT [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.807 | 0 |
+| 647789 | Hematologic malignancy gene fusion panel - Specimen by Molecular genetics method | LOINC | FALSE |  | 0.796 | 0 |
+| 1469923 | Hereditary pancreatic cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.795 | 0 |
+| 3049122 | Sequencing methodology panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.794 | 0 |
+| 1091656 | Hereditary multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.793 | 0 |
+| 21493868 | CYP3A4 and CYP3A5 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.791 | 0 |
+| 1469760 | Hereditary renal cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.788 | 0 |
+| 40757578 | FLT3 gene targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.788 | 1,840 |
+| 1091097 | Acute myeloid Leukemia multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.787 | 0 |
+| 43534060 | CYP2D6 gene and CYP2C19 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.786 | 0 |
+| 1260009 | Histiocytic neoplasm multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.784 | 0 |
+| 3051704 | Genechip kit panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.783 | 0 |
+| 3030515 | HPA-1 [Type] in Blood | LOINC | TRUE |  | 0.783 | 3,380 |
+| 3040040 | HTT gene mutation panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.780 | 0 |
+| 3025311 | HLA-B [Type] | LOINC | TRUE |  | 0.778 | 35,120 |
+| 1617723 | MLH1 gene methylation analysis in Blood by Molecular genetics method | LOINC | TRUE |  | 0.777 | 0 |
+| 3024471 | HLA-A [Type] | LOINC | TRUE |  | 0.775 | 34,740 |
+| 3007245 | HLA-A+B [Type] | LOINC | TRUE |  | 0.775 | 0 |
+| 1469948 | Hereditary thyroid cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.774 | 0 |
+| 3049172 | Sequence variation panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.774 | 0 |
+| 40758363 | Alpha thalassemia gene panel - Blood by Molecular genetics method | LOINC | TRUE |  | 0.771 | 0 |
+| 3029285 | HLA Ab [Type] in Serum | LOINC | TRUE |  | 0.771 | 9,140 |
+| 646344 | Bone marrow failure multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.770 | 0 |
+| 44816924 | MPL gene mutations tested for in Bone marrow by Molecular genetics method Nominal | LOINC | TRUE |  | 0.766 | 0 |
+| 3029295 | HPA-1a [Type] in Blood | LOINC | TRUE |  | 0.766 | 0 |
+| 46235504 | MSH2 gene+MLH1 gene+MSH6 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.764 | 0 |
+| 3027924 | HLA-A+B+C (class I) [Type] | LOINC | TRUE |  | 0.762 | 10,020 |
+| 42869858 | Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.761 | 0 |
+| 3049135 | FLT3 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.759 | 1,200 |
+| 36660194 | Myeloid neoplasm chromosome analysis in Blood or Marrow by Mate pair sequencing | LOINC | TRUE |  | 0.757 | 0 |
+| 1092341 | POLE targeted gene mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.754 | 0 |
+| 36031489 | HLA-A [Type] in Donor | LOINC | TRUE |  | 0.749 | 0 |
+| 3026777 | HLA-C [Type] | LOINC | TRUE |  | 0.748 | 33,690 |
+| 44816925 | NPM1 gene mutations found [Identifier] in Bone marrow by Molecular genetics method Nominal | LOINC | TRUE |  | 0.748 | 0 |
+| 1259483 | Plasma cell myeloma multigene analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.747 | 0 |
+| 1091239 | IDH1 and IDH2 genes and TERT genes targeted mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.745 | 0 |
+| 3002529 | ABO group [Type] in Blood | LOINC | TRUE |  | 0.741 | 5,546,280 |
+| 3015370 | Fetal Nuchal fold Study observation US | LOINC | TRUE |  | 0.740 | 0 |
+| 3966328 | TCRB gene and TCRG gene rearrangements in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.730 | 0 |
+| 40763634 | TCRG gene rearrangements [Presence] in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.722 | 2,390 |
+| 3037009 | MLL gene rearrangements in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.717 | 0 |
+| 21494290 | RMRP gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.715 | 3,440 |
+| 1552090 | Oncology (minimal residual disease [MRD]), next-generation targeted sequencing analysis of a patient-specific panel, cell-free DNA, subsequent assessment with comparison to previously analyzed patient specimens to evaluate for MRD | CPT4 | TRUE |  | 0.714 | 0 |
+| 3008803 | Fetal Nuchal fold Narrative Study observation US | LOINC | TRUE |  | 0.705 | 0 |
+| 44807243 | Alpha fetoprotein multiple of median measurement | SNOMED | TRUE |  | 0.698 | 0 |
+| 44807240 | Human chorionic gonadotrophin multiple of median measurement | SNOMED | TRUE |  | 0.689 | 0 |
+| 3004943 | Alpha-1-Fetoprotein [Multiple of the median] in Amniotic fluid | LOINC | TRUE | 1 | 0.681 | 4,620 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 919 | ab-happikyllästeisyys(hemoglobiini),eitilattava | % | % | 11655 | 2802 | 100% | name+unit+values | 0 | [94.1, 96.2, 97.1, 98, 98.7, 99, 99, 99.8, 100] | AF[94,98] AM[94,98] | N[1482];A[5159];L[325];H[1785] |  |  |  | Arterial blood |  | Oxygen saturation in Arterial blood |
-| 920 | ab-hb | g/l | g/l | 329964 | 31049 | 97% | name+unit+values | 0 | [87, 94, 99, 104, 109, 116, 122, 130, 140] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[64637];A[6488];L[200019];H[1805] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
-| 921 | ab-hb |  |  | 9323 | 2128 | 3% | name | 99.84 |  | AF[117,155] AM[134,167] | N[75] | BELOW <1% |  | Hemoglobiini; Hemoglobiini, kokonais | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
-| 922 | ab-hb-met | % | % | 319219 | 29708 | 100% | name+unit+values | 0 | [0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1] | AF[0,2] AM[0,2] MF[0,2] MM[0,2] | N[261576];A[41];L[6542];H[1085] |  |  | Methemoglobiini | Arterial blood |  | Methemoglobin/Hemoglobin.total in Arterial blood |
-| 923 | ab-hb-met |  |  | 561 | 431 | 0% | name+values | 82.71 | [-1, -0.6, -0.3, -0.1, 0.1, 0.2, 0.3, 0.4, 0.9] | AF[0,1.5] AM[0,2] | N[41];A[26] | BELOW 13% |  | Methemoglobiini | Arterial blood |  | Methemoglobin/Hemoglobin.total in Arterial blood |
-| 924 | ab-hbo2 | % | % | 323634 | 30441 | 100% | name+unit+values | 0 | [90.7, 93, 94, 95, 95.5, 96, 97, 97, 98] | AF[94,98] AM[94,98] MF[94,98] MM[94,98] | N[163379];A[6366];L[78133];H[25017] |  | aB-Oksihemoglobiini |  | Arterial blood |  | Oxyhemoglobin/Hemoglobin.total in Arterial blood |
-| 925 | ab-hbo2sat | % | % | 126419 | 27477 | 92% | name+unit+values | 0 | [92, 94.7, 96, 97, 97.7, 98.2, 98.8, 99.2, 99.6] | AF[95,98.5] AM[95,98] MF[97,100] MM[94,98] | N[2188];A[60961];L[6117];H[81];HH[205] |  | aB-Happikyllästeisyys (hemoglobiini) |  | Arterial blood |  | Oxygen saturation in Arterial blood |
-| 926 | ab-hbo2sat |  |  | 10975 | 3238 | 8% | name+values | 98.03 | [79.8, 88, 91.4, 93.5, 94.4, 95.3, 96.6, 98, 99] | AF[91.9,98.5] AM[91.9,98.5] MM[91.9,98.5] | N[12];A[5507];L[66] | ABOVE 9% | aB-Happikyllästeisyys (hemoglobiini) |  | Arterial blood |  | Oxygen saturation in Arterial blood |
-| 927 | ab-hemoglobiini | g/l | g/l | 13076 | 3504 | 100% | name+unit+values | 0 | [88, 95, 102, 108, 114, 121, 127, 134, 144] | AF[117,155] AM[134,167] | N[1306];A[4113];L[2575];H[77] |  |  |  | Arterial blood |  | Hemoglobin [Mass/volume] in Arterial blood |
-| 928 | ab-methemoglobiini | % | % | 5709 | 2666 | 97% | name+unit+values | 0 | [0.2, 0.4, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] | AF[0,1] AM[0,1] | N[2886];A[250];H[14] |  |  |  | Arterial blood |  | Methemoglobin/Hemoglobin.total in Arterial blood |
-| 929 | b-hb | e9/l | e9/l | 1228 | 686 | 0% | name+unit+values | 0 | [106, 114, 121, 126, 132, 136, 141, 146, 152] |  | N[793] |  | B -Hemoglobiini |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 930 | b-hb | g/l | g/l | 11790216 | 477115 | 99% | name+unit+values | 0.02 | [99, 111, 119, 125, 131, 135, 140, 145, 152] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[2081934];A[2983161];AA[181];L[1425414];LL[25924];H[107624] |  | B -Hemoglobiini |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 931 | b-hb |  |  | 95871 | 43925 | 1% | name | 100 |  | AF[117,155] AM[134,167] MF[117,155] MM[130,161] | N[2584];A[24002];AA[16];L[302];H[20] |  | B -Hemoglobiini |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 932 | b-hb-met | % | % | 83981 | 17246 | 90% | name+unit+values | 0 | [0.4, 0.6, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5] | AF[,3] AM[,3] MF[,2] MM[,2] | N[3490];A[706];H[24] |  | B -Methemoglobiini |  | Blood |  | Methemoglobin/Hemoglobin.total in Blood |
-| 933 | b-hb-met |  |  | 9025 | 2256 | 10% | name+values | 98.98 | [-0.9, -0.4, -0.3, -0.2, -0.1, -0.1, -0.1, 0.5, 0.8] | AF[,3] AM[,3] MM[,3] | A[22] |  | B -Methemoglobiini |  | Blood |  | Methemoglobin/Hemoglobin.total in Blood |
-| 934 | b-hemoglobiini | g/l | g/l | 298093 | 74632 | 100% | name+unit+values | 0 | [103, 114, 122, 128, 132, 137, 141, 146, 153] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | N[89287];A[82782];L[18249];LL[31];H[2278] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 935 | b-hemoglobiini |  |  | 829 | 693 | 0% | name | 100 |  | AF[117,155] AM[134,167] | N[100];A[16] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
-| 936 | cb-hb | g/l | g/l | 16463 | 6313 | 87% | name+unit+values | 0 | [97, 107, 115, 121, 128, 134, 140, 147, 157] | AF[125,160] MF[114,145] | N[128];A[141];L[16] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Capillary blood |  | Hemoglobin [Mass/volume] in Capillary blood |
-| 937 | cb-hb |  |  | 2547 | 2040 | 13% | name | 100 |  |  | N[18] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Capillary blood |  | Hemoglobin [Mass/volume] in Capillary blood |
-| 938 | cb-hbo2sat | % | % | 30431 | 9811 | 96% | name+unit+values | 0 | [81.5, 86, 88.7, 90.4, 92, 93, 94.2, 95.3, 96.6] | AF[95,100] AM[95,100] MF[95,98] MM[95,98] | N[1190];A[15044];L[7260] |  | cB-Happikyllästeisyys (hemoglobiini) |  | Capillary blood |  | Oxygen saturation in Capillary blood |
-| 939 | cb-hbo2sat |  |  | 1426 | 1072 | 4% | name+values | 80.08 | [81, 86, 88.6, 90.4, 91.9, 93, 94, 94.6, 95.7] | AF[95,100] AM[95,100] MF[95,100] MM[95,100] | N[20];A[155];L[102] |  | cB-Happikyllästeisyys (hemoglobiini) |  | Capillary blood |  | Oxygen saturation in Capillary blood |
-| 940 | cu-a1miglo | ug/min | ug/min | 1437 | 498 | 38% | name+unit+values | 0 | [9, 13, 17, 22, 28, 35, 45, 62, 90] | AF[0,7] AM[0,7] | N[12];A[1187];H[170] |  | cU-Alfa-1-mikroglobuliini |  | Collected urine |  | Alpha-1-microglobulin [Mass/time] in Urine |
-| 941 | cu-a1miglo |  |  | 2310 | 666 | 62% | name | 100 |  |  | N[12];A[231];H[28] | BELOW 11% | cU-Alfa-1-mikroglobuliini |  | Collected urine |  | Alpha-1-microglobulin [Mass/time] in Urine |
-| 942 | happikyllästeisyys(hemoglobiini),laskimoveri | % | % | 3123 | 1590 | 93% | name+unit+values | 0 | [25.7, 34.3, 41.9, 49, 56.5, 63.2, 70.9, 78.8, 88.3] | AF[65,80] AM[65,80] | A[2532] |  |  |  |  |  | Oxygen saturation in Venous blood |
-| 943 | hb |  |  | 969 | 702 | 98% | name+values | 0.62 | [102, 112, 120, 125, 129, 134, 138, 143, 149] |  |  |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  | Hemoglobin [Mass/volume] in Blood |
-| 944 | hemoglobiini | g/l | g/l | 1399 | 1069 | 95% | name+unit+values | 0 | [122, 128, 133, 136, 139, 142, 145, 148, 154] | AF[117,155] AM[134,167] | N[1196];A[203] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 945 | hoitajienhemoglobiini-a1c |  |  | 605 | 320 | 83% | name+values | 0 | [46, 50, 53, 56, 58, 61, 65, 70, 78] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
-| 946 | methemoglobiini,veri | % | % | 8243 | 4095 | 95% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2] | AF[,2] AM[,2] MF[,2] MM[,2] | N[298];A[89] |  |  |  |  |  | Methemoglobin/Hemoglobin.total in Blood |
-| 947 | p-haptog | g/l | g/l | 21792 | 13387 | 87% | name+unit+values | 0 | [0.43, 0.71, 0.93, 1.13, 1.34, 1.56, 1.81, 2.15, 2.67] | AF[0.29,2] AM[0.29,2] MF[0.29,2] MM[0.29,2] | N[7607];A[2586];L[940];H[3042] |  |  | Haptoglobiini | Plasma |  | Haptoglobin [Mass/volume] in Serum or Plasma |
-| 948 | p-haptog |  |  | 3246 | 1323 | 13% | name | 100 |  | AF[0.29,2] AM[0.29,2] MM[0.29,2] | A[1271];L[1611];H[286] | ABOVE 10%, BELOW 88% |  | Haptoglobiini | Plasma |  | Haptoglobin [Mass/volume] in Serum or Plasma |
-| 949 | p-haptoglobiini | g/l | g/l | 3202 | 2485 | 87% | name+unit+values | 0 | [0.5, 0.8, 1, 1.2, 1.4, 1.65, 1.9, 2.3, 2.9] | AF[0.3,2] AM[0.3,2] | N[1449];A[893];L[7];H[91] |  |  |  | Plasma |  | Haptoglobin [Mass/volume] in Serum or Plasma |
-| 950 | p-hb | mg/l | mg/l | 8610 | 1572 | 91% | name+unit+values | 0.12 | [31, 39, 46, 53, 60, 69, 80, 96, 133] | AF[,50] AM[,50] MF[,50] MM[,50] | N[867];A[3808];H[1657] |  | P -Hemoglobiini |  | Plasma |  | Hemoglobin [Mass/volume] in Plasma |
-| 951 | p-hb |  |  | 857 | 678 | 9% | name+values | 53.91 | [58, 89, 111, 124, 133, 140, 148, 153, 159] | AF[10,50] AM[10,50] | N[82];A[63];H[16];HH[10] | BELOW 4% | P -Hemoglobiini |  | Plasma |  | Hemoglobin [Mass/volume] in Plasma |
-| 952 | p-myogl | ug/l | ug/l | 36693 | 16044 | 95% | name+unit+values | 0.22 | [35, 48, 66, 93, 135, 212, 362, 694, 1848] | AF[0,50] AM[0,70] MF[0,50] MM[0,70] | N[3255];A[18090];L[64];H[8232] |  | P -Myoglobiini |  | Plasma |  | Myoglobin [Mass/volume] in Serum or Plasma |
-| 953 | p-myogl |  |  | 1989 | 1432 | 5% | name+values | 63 | [34, 45, 58, 79, 106, 141, 214, 359, 929] | AF[25,58] AM[28,72] MF[,58] MM[,70] | N[55];A[725];L[71];H[163] | ABOVE 3%, BELOW 44% | P -Myoglobiini |  | Plasma |  | Myoglobin [Mass/volume] in Serum or Plasma |
-| 954 | p-myoglobiini | ug/l | ug/l | 760 | 468 | 97% | name+unit+values | 0 | [38, 52, 70, 105, 151, 264, 478, 989, 2086] |  | A[587] |  |  |  | Plasma |  | Myoglobin [Mass/volume] in Serum or Plasma |
-| 955 | s-b2miglo | mg/l | mg/l | 6171 | 3523 | 94% | name+unit+values | 0.02 | [1.6, 1.8, 2.1, 2.3, 2.6, 3, 3.5, 4.4, 6.5] | AF[0.8,2.2] AM[0.8,2.2] | N[528];A[2617];H[1005] |  | S -Beeta-2-mikroglobuliini |  | Serum |  | Beta-2-Microglobulin [Mass/volume] in Serum or Plasma |
-| 956 | s-haptog | g/l | g/l | 12218 | 7873 | 87% | name+unit+values | 0.67 | [0.48, 0.71, 0.93, 1.12, 1.32, 1.55, 1.8, 2.16, 2.7] | AF[0.3,2] AM[0.29,2] MF[0.3,2] | N[590];A[3282];L[46];H[188] |  | S -Haptoglobiini |  | Serum |  | Haptoglobin [Mass/volume] in Serum or Plasma |
-| 957 | s-haptog |  |  | 1766 | 838 | 13% | name | 100 |  | AF[0.29,2] AM[0.29,2] | A[1446];L[114] | ABOVE 3%, BELOW 84% | S -Haptoglobiini |  | Serum |  | Haptoglobin [Mass/volume] in Serum or Plasma |
-| 958 | s-kryog |  |  | 1797 | 1593 | 86% | name | 100 |  |  | N[438] | NEG 95% | S -Kryoglobuliini |  | Serum |  | Cryoglobulin [Presence] in Serum |
-| 959 | s-kryog-o |  |  | 1690 | 1550 | 100% | name | 100 |  | AF[0,0] | N[114];A[17] | POS 2%, NEG 93% | S -Kryoglobuliini (kval) |  | Serum | Qualitative test (also semi-quantitative) | Cryoglobulin [Presence] in Serum |
-| 960 | s-myogl | ug/l | ug/l | 583 | 318 | 94% | name+unit+values | 0 | [43, 57, 76, 108, 175, 318, 677, 1617, 5510] | AF[19,55] AM[23,65] | A[371];H[12];HH[69] |  | S -Myoglobiini |  | Serum |  | Myoglobin [Mass/volume] in Serum or Plasma |
-| 961 | s-tygl | ug/l | ug/l | 9453 | 1812 | 48% | name+unit+values | 2.59 | [0.3, 0.4, 0.7, 1.1, 1.9, 3.4, 7.2, 18, 75.7] | AF[0,55] AM[0,55] MF[,55] | N[2373];A[793];L[82];H[348] |  | S -Tyreoglobuliini |  | Serum |  | Thyroglobulin [Mass/volume] in Serum or Plasma |
-| 962 | s-tygl |  |  | 10238 | 1923 | 52% | name+values | 97.53 | [0.2, 0.3, 0.4, 0.6, 1.4, 2.3, 4.6, 13.4, 45.4] | AF[0,55] AM[0,55] | N[3069];A[140];L[19];H[13] | ABOVE <1%, BELOW 92% | S -Tyreoglobuliini |  | Serum |  | Thyroglobulin [Mass/volume] in Serum or Plasma |
-| 963 | u-a1miglo | mg/l | mg/l | 1822 | 688 | 76% | name+unit+values | 0.49 | [6.9, 9.1, 11.4, 14.7, 18.9, 25.2, 33.6, 45.5, 69.8] | AF[0,8] AM[0,8] | N[57];A[114];H[270] |  | U -Alfa-1-mikroglobuliini, kertavirtsa |  | Urine |  | Alpha-1-microglobulin [Mass/volume] in Urine |
-| 964 | u-a1miglo |  |  | 587 | 314 | 24% | name | 100 |  |  | N[69] | BELOW 72% | U -Alfa-1-mikroglobuliini, kertavirtsa |  | Urine |  | Alpha-1-microglobulin [Mass/volume] in Urine |
-| 965 | ulosteenhemoglobiini |  |  | 1281 | 950 | 93% | name | 100 |  |  | N[1252];H[14] | ABOVE 2%, BELOW 90% |  |  |  |  | Hemoglobin.gastrointestinal [Mass/mass] in Stool |
-| 966 | vb-happikyllästeisyys(hemoglobiini) | % | % | 1633 | 875 | 100% | name+unit+values | 0 | [23, 32, 40, 48.3, 57, 65, 72, 80, 87] | AF[65,80] AM[65,80] | N[18];L[87];H[29] |  |  |  | Venous blood |  | Oxygen saturation in Venous blood |
-| 967 | vb-hb | g/l | g/l | 65623 | 18443 | 96% | name+unit+values | 0 | [89, 96, 103, 109, 116, 124, 133, 141, 152] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[11704];A[10466];L[22081];H[1472] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
-| 968 | vb-hb |  |  | 2888 | 1181 | 4% | name+values | 96.05 | [113, 121, 129, 132, 135, 139, 143, 146, 154] | AF[117,155] AM[134,167] | N[19];A[30] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
-| 969 | vb-hb-met | % | % | 66702 | 21355 | 99% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1] | AF[0,2] AM[0,2] MF[0,2] MM[0,2] | N[35134];A[36];L[357];H[91] |  |  | Methemoglobiini | Venous blood |  | Methemoglobin/Hemoglobin.total in Venous blood |
-| 970 | vb-hbo2 | % | % | 36606 | 10881 | 100% | name+unit+values | 0 | [41, 54, 61, 66, 70, 74, 79, 86, 94] | AF[64,80] AM[64,80] MF[64,80] MM[64,80] | N[12702];A[429];L[12820];H[9891] |  | vB-Oksihemoglobiini |  | Venous blood |  | Oxyhemoglobin/Hemoglobin.total in Venous blood |
-| 971 | vb-hbo2sat | % | % | 80099 | 23883 | 98% | name+unit+values | 0 | [27.2, 36.6, 45, 53, 60.5, 67.6, 74.6, 81.9, 89.6] | AF[65,80] AM[65,80] MF[65,80] MM[65,80] | N[2450];A[48423];L[7561];H[2773] |  | vB-Happikyllästeisyys (hemoglobiini) |  | Venous blood |  | Oxygen saturation in Venous blood |
-| 972 | vb-hbo2sat |  |  | 1578 | 1267 | 2% | name+values | 89.67 | [32.9, 45, 52.3, 64.1, 70, 74.9, 80.8, 87.3, 92.5] | AF[65,80] AM[65,80] MF[65,80] MM[65,80] | N[26];A[80];L[16];H[13] |  | vB-Happikyllästeisyys (hemoglobiini) |  | Venous blood |  | Oxygen saturation in Venous blood |
-| 973 | vb-hemoglobiini | g/l | g/l | 2782 | 988 | 98% | name+unit+values | 0 | [89, 97, 103, 109, 115, 121, 129, 139, 150] | AM[134,167] | N[407];A[611];L[717];H[46] |  |  |  | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
-| 974 | vb-methemoglobiini | % | % | 17874 | 6409 | 99% | name+unit+values | 0.01 | [0.3, 0.4, 0.5, 0.6, 0.6, 0.7, 0.8, 0.9, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[9942];A[877] |  |  |  | Venous blood |  | Methemoglobin/Hemoglobin.total in Venous blood |
-| 975 | zb-hbo2sat | % | % | 4476 | 606 | 80% | name+unit+values | 0 | [58, 62.5, 65.8, 68.4, 71, 73.4, 76.1, 79.3, 84] | AF[70,80] AM[70,80] | A[2667] |  |  | Happikyllästeisyys (hemoglobiini) | Central blood |  | Oxygen saturation in Central venous blood |
-| 976 | zb-hbo2sat |  |  | 1107 | 148 | 20% | name | 100 |  |  | A[41] | ABOVE 4% |  | Happikyllästeisyys (hemoglobiini) | Central blood |  | Oxygen saturation in Central venous blood |
+| 1075 | b-brcamut |  |  | 130 | 129 | 100% | name | 100 |  |  | N[30] |  |  |  | Blood |  | BRCA1 and BRCA2 gene mutations tested in Blood or Tissue by Molecular genetics method |
+| 1076 | b-brovmut |  |  | 975 | 973 | 100% | name | 100 |  |  | N[524] |  |  |  | Blood |  | Hereditary breast and ovarian cancer gene panel - Blood by Molecular genetics method |
+| 1077 | b-ckmbmv |  |  | 265 | 155 | 100% | name+values | 34.34 | [1.1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.1, 3, 4.5] |  | A[18] | BELOW 34% |  |  | Blood |  | Creatine kinase.MB [Mass/volume] in Blood |
+| 1078 | b-crcmut |  |  | 159 | 158 | 100% | name | 100 |  |  | N[117] |  |  |  | Blood |  | Hereditary colorectal cancer gene panel - Blood by Molecular genetics method |
+| 1079 | b-cya-mit | ug/l | ug/l | 765 | 163 | 99% | name+unit+values | 0 | [88, 119, 146, 170, 202, 228, 259, 291, 337] |  |  |  |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood |
+| 1080 | b-cya-ms | ug/l | ug/l | 34823 | 1175 | 97% | name+unit+values | 0.01 | [59, 73, 84, 96, 112, 137, 170, 212, 270] |  | N[10400] |  |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry |
+| 1081 | b-cya-ms |  |  | 992 | 545 | 3% | name | 94.66 |  |  | N[336] | BELOW 85% |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry |
+| 1082 | b-hla1mun |  |  | 863 | 810 | 100% | name | 100 |  |  | N[142] |  |  |  | Blood |  | HLA class I [Type] in Blood |
+| 1083 | b-myelmut |  |  | 510 | 424 | 100% | name | 100 |  |  | N[269] |  |  |  | Blood |  | Myeloid neoplasm gene mutation panel - Blood by Molecular genetics method |
+| 1084 | bm-mrdmut |  |  | 227 | 41 | 100% | name | 100 |  |  | N[138] |  |  |  | Bone marrow |  | Minimal residual disease gene mutation analysis in Bone marrow by Molecular genetics method |
+| 1085 | bm-myelmut |  |  | 603 | 517 | 100% | name | 100 |  |  | N[332] |  |  |  | Bone marrow |  | Myeloid neoplasm gene mutation panel - Bone marrow by Molecular genetics method |
+| 1086 | coombs,suora |  |  | 161 | 121 | 100% | name | 100 |  |  |  | POS 8%, NEG 75% |  |  |  |  | Direct antiglobulin test [Presence] on Red Blood Cells |
+| 1087 | e-cmbc3c |  |  | 875 | 783 | 100% | name | 100 |  |  | N[247] | NEG 99% |  |  | Erythrocyte |  | Direct antiglobulin test.C3c specific reagent [Presence] on Red Blood Cells |
+| 1088 | e-cmbc3d |  |  | 891 | 797 | 100% | name | 100 |  |  | N[251] | POS 2%, NEG 96% |  |  | Erythrocyte |  | Direct antiglobulin test.C3d specific reagent [Presence] on Red Blood Cells |
+| 1089 | e-cmbiga |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells |
+| 1090 | e-cmbigg |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254];A[11] | POS 9%, NEG 88% |  |  | Erythrocyte |  | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells |
+| 1091 | e-cmbigm |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells |
+| 1092 | e-coombs,suora(kval) |  |  | 155 | 106 | 100% | name | 100 |  |  |  | POS 19%, NEG 52% |  |  | Erythrocyte |  | Direct antiglobulin test.poly specific reagent [Presence] on Red Blood Cells |
+| 1093 | e-coombs-c3d |  |  | 296 | 244 | 100% | name | 100 |  |  |  | POS 12% |  |  | Erythrocyte |  | Direct antiglobulin test.C3d specific reagent [Presence] on Red Blood Cells |
+| 1094 | e-coombs-igg |  |  | 296 | 244 | 100% | name | 100 |  |  |  | POS 20% |  |  | Erythrocyte |  | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells |
+| 1095 | e-coombso |  |  | 150 | 119 | 100% | name | 100 |  |  |  | POS 14%, NEG 81% |  |  | Erythrocyte |  | Direct antiglobulin test [Presence] on Red Blood Cells |
+| 1096 | e-coomc3d |  |  | 3676 | 2365 | 100% | name | 100 |  |  | N[1394];A[75] | POS 11%, NEG 15% |  |  | Erythrocyte |  | Direct antiglobulin test.C3d specific reagent [Presence] on Red Blood Cells |
+| 1097 | e-coomigg |  |  | 3678 | 2366 | 100% | name | 100 |  |  | N[1391];A[190] | POS 32%, NEG 6% |  |  | Erythrocyte |  | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells |
+| 1098 | e-coomspr |  |  | 385 | 257 | 100% | name | 100 |  |  |  | NEG 59% |  |  | Erythrocyte |  | Direct antiglobulin test [Presence] on Red Blood Cells |
+| 1099 | hcgbvkmom |  | ratio | 22241 | 14861 | 100% | name+unit+values | 5.3 | [0.48, 0.62, 0.74, 0.87, 1.01, 1.18, 1.39, 1.68, 2.19] |  | N[4345] |  |  |  |  |  | Choriogonadotropin.beta free [Multiple of the median] in Serum or Plasma |
+| 1100 | ntkmom |  | ratio | 22336 | 14900 | 100% | name+unit+values | 5.3 | [0.67, 0.75, 0.83, 0.89, 0.95, 1.02, 1.09, 1.19, 1.35] |  | N[4346] |  |  |  |  |  | Fetal Nuchal translucency [Multiple of the median] by US |
+| 1101 | p-ckmbm | ug/l | ug/l | 372 | 292 | 98% | name+unit+values | 0 | [1, 2, 2, 3, 3, 4, 5, 6, 9] |  | A[94] |  |  |  | Plasma |  | Creatine kinase.MB [Mass/volume] in Serum or Plasma |
+| 1102 | s-ck-bb |  |  | 266 | 148 | 78% | name | 94.36 |  |  | N[76] | BELOW 89% |  |  | Serum |  | Creatine kinase.BB in Serum or Plasma |
+| 1103 | s-ck-mm | % | % | 114 | 105 | 34% | name+unit+values | 0 | [91, 95, 96, 97, 98, 98, 99, 99, 100] |  | N[33] |  |  |  | Serum |  | Creatine kinase.MM/Creatine kinase.total in Serum or Plasma |
+| 1104 | s-ck-mm | u/l | u/l | 172 | 163 | 51% | name+unit+values | 0 | [56, 76, 108, 140, 201, 277, 361, 446, 641] |  | N[33];A[10] |  |  |  | Serum |  | Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma |
+| 1105 | s-hcgxmom | mom | mom | 478 | 453 | 100% | name+unit+values | 0 | [0.45, 0.59, 0.71, 0.83, 1, 1.18, 1.38, 1.73, 2.16] |  |  |  |  |  | Serum |  | Choriogonadotropin [Multiple of the median] in Serum or Plasma |
+| 1106 | s-ntmom | mom | mom | 987 | 857 | 100% | name+unit+values | 0 | [0.8, 0.89, 0.96, 1.02, 1.08, 1.16, 1.21, 1.3, 1.45] |  |  |  |  |  | Serum |  | Fetal Nuchal translucency [Multiple of the median] by US |
+| 1107 | ts-brcamut |  |  | 544 | 480 | 100% | name | 100 |  |  | N[362] |  |  |  | Tissue |  | BRCA1 and BRCA2 gene mutations tested in Blood or Tissue by Molecular genetics method |
+| 1108 | ts-ca1mut |  |  | 944 | 839 | 100% | name | 100 |  |  | N[696] |  |  |  | Tissue |  | Cancer gene mutation panel - Tissue by Molecular genetics method |
+| 1109 | ts-hs1mut |  |  | 265 | 183 | 100% | name | 100 |  |  | N[92] |  |  |  | Tissue |  | Solid tumor hotspot gene mutation panel - Tissue by Molecular genetics method |
+| 1110 | vt-hcvkomb |  |  | 319 | 285 | 100% | name | 100 |  |  | N[94] |  |  |  | Point-of-care test |  | Hepatitis C virus Ab and Ag [Presence] in Blood by Rapid immunoassay |
 

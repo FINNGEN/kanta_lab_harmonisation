@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,175 +142,115 @@ Here is group 21.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 42868766 | Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,340 |
-| 1988744 | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 1988730 | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3965812 | Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3965321 | Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3965648 | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3044254 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.992 | 666,060 |
-| 3005156 | Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.988 | 59,790 |
-| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.987 | 0 |
-| 3000108 | Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.986 | 59,780 |
-| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.983 | 13,580 |
-| 37019683 | Rhinovirus+Enterovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.983 | 0 |
-| 21493350 | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.977 | 14,420 |
-| 3965617 | Respiratory syncytial virus A RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
-| 21493351 | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.975 | 14,420 |
-| 1092373 | Respiratory syncytial virus B RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
-| 3040684 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 721,700 |
-| 37021212 | Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
-| 37021152 | Respiratory syncytial virus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.973 | 1,529,540 |
-| 3966285 | Trichophyton benhamiae (Afr.) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 3966646 | Respiratory syncytial virus B RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 36203323 | Respiratory syncytial virus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 263,600 |
-| 37019510 | Respiratory syncytial virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 0 |
-| 1091042 | Respiratory syncytial virus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 0 |
-| 1091048 | Respiratory syncytial virus A RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 0 |
-| 1616605 | Rhinovirus+Enterovirus A+B+C RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.969 | 0 |
-| 36304133 | Respiratory syncytial virus B RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
-| 37019752 | Respiratory syncytial virus B RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 19,790 |
-| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 16,821,960 |
-| 36303588 | Respiratory syncytial virus A RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
-| 1176171 | Respiratory syncytial virus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
-| 648689 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.961 | 0 |
-| 647875 | Respiratory pathogens DNA and RNA panel - Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.960 | 0 |
-| 37020146 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
-| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 4,132,310 |
-| 1988643 | Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 40763620 | Respiratory pathogens DNA and RNA 12b panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 3,990 |
-| 649026 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.955 | 0 |
-| 37020792 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.954 | 10,940 |
-| 36660039 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 3029826 | Respiratory pathogens DNA and RNA 12a panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 40,080 |
-| 21491816 | Respiratory pathogens DNA and RNA panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.948 | 1,550 |
-| 46234983 | Respiratory syncytial virus B RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.943 | 24,090 |
-| 36304423 | Rhinovirus+Enterovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.941 | 14,450 |
-| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.940 | 127,870 |
-| 36659876 | Respiratory viral pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
-| 37021437 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 706164 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 706162 | Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection | LOINC | TRUE |  | 0.933 | 15,350 |
-| 21493348 | Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.933 | 8,850 |
-| 3965727 | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.931 | 0 |
-| 37021116 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 3042515 | Neisseria meningitidis DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.928 | 6,820 |
-| 37019747 | Rhinovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 0 |
-| 37020003 | Rhinovirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
-| 3964938 | Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
-| 46235394 | Respiratory pathogens RNA 8 panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
-| 3964624 | Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
-| 706159 | SARS-related coronavirus+MERS coronavirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 3966223 | Trichophyton eriotrephon DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 37020753 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.922 | 0 |
-| 3030388 | Neisseria meningitidis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 4,010 |
-| 3966334 | Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.919 | 0 |
-| 3025023 | Rhinovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.919 | 139,720 |
-| 3965975 | Dermatophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
-| 3966496 | Trichophyton concentricum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
-| 3965357 | Trichophyton bullosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
-| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.910 | 134,970 |
-| 37021547 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 647635 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.910 | 0 |
-| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.909 | 3,940 |
-| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.907 | 0 |
-| 37020181 | Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.905 | 0 |
-| 706160 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 220,570 |
-| 706161 | SARS-CoV-2 (COVID-19) N gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 11,070 |
-| 1002168 | Neisseria meningitidis DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.903 | 0 |
-| 1092116 | Bacteria DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.902 | 0 |
-| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.901 | 109,410 |
-| 1470026 | Neisseria meningitidis DNA [Presence] in Body fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.900 | 1,380 |
-| 36303657 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 44787116 | Middle East respiratory syndrome coronavirus (MERS-CoV) N2 gene RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.897 | 2,160 |
-| 21494892 | Influenza virus types A and B and subtypes RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.897 | 0 |
-| 1091498 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.896 | 0 |
-| 757677 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.896 | 6,690 |
-| 706158 | SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.895 | 40,630 |
-| 44787115 | Middle East respiratory syndrome coronavirus (MERS-CoV) N3 gene RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
-| 1988899 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
-| 40764130 | Listeria monocytogenes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.894 | 17,860 |
-| 3966093 | Adenovirus DNA and Human Metapneumovirus and Rhinovirus RNA panel - Respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
-| 1988894 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
-| 37020949 | Neisseria meningitidis DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
-| 36304096 | Influenza virus types A and B panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 36305353 | Listeria monocytogenes DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 1091287 | Listeria sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 36305830 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 36203226 | Neisseria meningitidis DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.885 | 18,730 |
-| 44817210 | Neisseria meningitidis serogroup C DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
-| 1617384 | Influenza virus types A and B and subtypes RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
-| 1259863 | Entamoeba hartmanni DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.881 | 0 |
-| 37020300 | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.878 | 0 |
-| 1259851 | Entamoeba coli DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.877 | 0 |
-| 37020933 | Listeria monocytogenes DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.871 | 2,190 |
-| 21493352 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.870 | 14,420 |
-| 3965803 | Influenza virus A+B RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.868 | 0 |
-| 37020635 | Influenza virus A RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.868 | 10,705,630 |
-| 37020688 | Human metapneumovirus and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
-| 36305662 | Influenza virus A RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.865 | 0 |
-| 36203321 | Influenza virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.864 | 191,140 |
-| 3001391 | Mycobacterium sp DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.861 | 0 |
-| 3031996 | Naegleria fowleri DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.860 | 0 |
-| 36305477 | Microsporidia DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.858 | 0 |
-| 1989596 | Streptococcus pyogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.857 | 0 |
-| 21493475 | Entamoeba histolytica DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.856 | 69,620 |
-| 647688 | Rhinovirus+Enterovirus RNA [Presence] in Bronchoalveolar aspirate by NAA with non-probe detection | LOINC | FALSE |  | 0.855 | 0 |
-| 42868763 | Blastocystis hominis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.853 | 0 |
-| 40765163 | Bordetella sp DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.852 | 113,860 |
-| 3039534 | Rhinovirus+Enterovirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.850 | 0 |
-| 37020937 | Giardia lamblia DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.850 | 0 |
-| 1175392 | Giardia sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.848 | 0 |
-| 37021231 | Human coronavirus 229E+HKU1+NL63+OC43 and Parainfluenza virus 1+2+3+4 RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.845 | 0 |
-| 37020812 | Human metapneumovirus and Respiratory syncytial virus RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.845 | 0 |
-| 37020086 | Enterovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.844 | 0 |
-| 40764159 | Escherichia coli DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.842 | 231,800 |
-| 3035833 | XXX microorganism DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.840 | 765,270 |
-| 3032674 | Salmonella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.839 | 87,540 |
-| 1091951 | Staphylococcus sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.837 | 0 |
-| 1616599 | Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.837 | 0 |
-| 3032845 | Brucella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.833 | 0 |
-| 46235541 | Streptobacillus moniliformis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.831 | 0 |
-| 40764131 | Salmonella enterica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.831 | 48,390 |
-| 1091300 | Yersinia enterocolitica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.831 | 0 |
-| 40764165 | Staphylococcus aureus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.830 | 28,060 |
+| 3027923 | C peptide [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 25,620 |
+| 3032836 | C peptide [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3049479 | C peptide [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 1.000 | 164,060 |
+| 3025156 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain | LOINC | TRUE |  | 1.000 | 17,230 |
+| 40761606 | C peptide [Moles/volume] in Serum or Plasma --2.5 hours post dose glucose | LOINC | TRUE | nmol/L | 0.981 | 0 |
+| 3048845 | C peptide [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | nmol/L | 0.971 | 0 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
+| 40761617 | C peptide [Moles/volume] in Serum or Plasma --4 hours post dose glucose | LOINC | TRUE | nmol/L | 0.963 | 0 |
+| 3051746 | C peptide [Moles/volume] in Serum or Plasma --1.5 hours post dose glucose | LOINC | TRUE | nmol/L | 0.963 | 0 |
+| 3052365 | C peptide [Moles/volume] in Serum or Plasma --3 hours post dose glucose | LOINC | TRUE | nmol/L | 0.962 | 0 |
+| 40761786 | C peptide [Mass/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | ug/L | 0.962 | 0 |
+| 40761619 | C peptide [Moles/volume] in Serum or Plasma --5 hours post dose glucose | LOINC | TRUE | nmol/L | 0.958 | 0 |
+| 3035364 | C peptide [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | ug/L | 0.956 | 15,970 |
+| 3025991 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative | LOINC | TRUE |  | 0.955 | 47,800 |
+| 3049810 | C peptide [Moles/volume] in Serum or Plasma --1 minute post dose glucose | LOINC | TRUE | nmol/L | 0.955 | 0 |
+| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.952 | 2,280,550 |
+| 40761613 | C peptide [Moles/volume] in Serum or Plasma --4.5 hours post dose glucose | LOINC | TRUE | nmol/L | 0.951 | 0 |
+| 21494697 | CYP3A5 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.950 | 1,100 |
+| 43534056 | CYP2B6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.946 | 0 |
+| 3049082 | CYP2C9 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.944 | 5,770 |
+| 3010084 | C peptide [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.944 | 510,920 |
+| 3018006 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep | LOINC | TRUE |  | 0.928 | 2,172,990 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 40759040 | C peptide [Moles/volume] in Serum or Plasma --post meal | LOINC | TRUE | nmol/L | 0.916 | 0 |
+| 3035330 | Microscopic observation [Identifier] in Cervix by Other stain | LOINC | TRUE |  | 0.914 | 17,760 |
+| 3050769 | C peptide [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | nmol/L | 0.913 | 0 |
+| 21494696 | CYP3A4 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.909 | 0 |
+| 3049840 | Microscopic observation [Identifier] in Endocervical brush by Cyto stain | LOINC | TRUE |  | 0.908 | 0 |
+| 3030808 | C peptide [Moles/volume] in Serum or Plasma --6th specimen | LOINC | TRUE | nmol/L | 0.907 | 0 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
+| 3030298 | C peptide [Moles/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | nmol/L | 0.905 | 0 |
+| 3029605 | C peptide [Moles/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | nmol/L | 0.904 | 0 |
+| 3030208 | C peptide [Moles/volume] in Serum or Plasma --7th specimen | LOINC | TRUE | nmol/L | 0.902 | 0 |
+| 3029593 | C peptide [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | nmol/L | 0.902 | 0 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 43055531 | CYP3A5 gene c.6986A>G(*3) [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.893 | 0 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
+| 3022667 | Microscopic observation [Identifier] in Cervix by Wet preparation | LOINC | TRUE |  | 0.889 | 0 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 1091494 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep.computer assisted | LOINC | TRUE |  | 0.887 | 0 |
+| 3052060 | C peptide [Moles/volume] in Serum or Plasma --5 minutes pre dose glucose | LOINC | TRUE | nmol/L | 0.887 | 0 |
+| 3053233 | C peptide [Moles/volume] in Serum or Plasma --10 minutes post dose glucose | LOINC | TRUE | nmol/L | 0.886 | 0 |
+| 3964707 | CYP2C Cluster Allele [Genotype] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.886 | 0 |
+| 3041162 | CYP2D6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.883 | 3,940 |
+| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 21491851 | CYP2C8 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.881 | 0 |
+| 3001529 | Microscopic observation [Identifier] in Cervix by Gram stain | LOINC | TRUE |  | 0.881 | 179,440 |
+| 3018559 | Microscopic observation [Identifier] in Buccal smear by Cyto stain | LOINC | TRUE |  | 0.880 | 0 |
+| 1001906 | CYP4F2 gene c.1297G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.876 | 0 |
+| 43534058 | CYP1A2 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.872 | 0 |
+| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
+| 40760251 | CYP2C19 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.868 | 2,750 |
+| 21493567 | CYP2C9 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.861 | 0 |
+| 40759285 | CYP2C9 gene allele 2 [Identifier] in Blood by Molecular genetics method Nominal | LOINC | TRUE |  | 0.859 | 2,230 |
+| 43055138 | CYP2B6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.847 | 0 |
+| 3964652 | VKORC1 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.829 | 0 |
+| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
+| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 864 | -inrscvnho |  |  | 893 | 653 | 100% | name | 100 |  |  |  | POS 36%, NEG 62% |  |  |  |  | Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 865 | -ncovnho |  |  | 12235 | 7551 | 100% | name | 100 |  |  | N[245];A[212] | POS 4%, NEG 44% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 866 | -rbaktnho |  |  | 4663 | 3206 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory bacteria DNA panel - Respiratory specimen by NAA with probe detection |
-| 867 | -rcomnho |  |  | 3844 | 2891 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection |
-| 868 | -resnho |  |  | 1493 | 898 | 100% | name | 100 |  |  |  | POS 11%, NEG 30% |  |  |  |  | Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection |
-| 869 | -respnho |  |  | 3056 | 2416 | 100% | name | 100 |  |  | N[391];A[12] |  |  |  |  |  | Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection |
-| 870 | -riennho |  |  | 818 | 610 | 100% | name | 100 |  |  | N[10];A[29] | NEG 92% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 871 | -rievnho |  |  | 2192 | 1714 | 100% | name | 100 |  |  | N[350];A[172] | POS 8%, NEG 90% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 872 | -rino/enterovirus,nho |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[16];A[100] | NEG 92% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 873 | -rsvanho |  |  | 1761 | 1320 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  | Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 874 | -rsvbnho |  |  | 1760 | 1320 | 100% | name | 100 |  |  | A[9] | POS <1%, NEG 99% |  |  |  |  | Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 875 | -tbennho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  | Trichophyton benhamiae DNA [Presence] in Specimen by NAA with probe detection |
-| 876 | -tmennho |  |  | 558 | 487 | 100% | name | 100 |  |  | N[76] | NEG 98% |  |  |  |  | Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection |
-| 877 | -ttonnho |  |  | 561 | 487 | 100% | name | 100 |  |  | N[61] | NEG 98% |  |  |  |  | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection |
-| 878 | -zoonnho |  |  | 1616 | 1514 | 100% | name | 100 |  |  | N[631];A[20] | POS 13%, NEG 85% |  |  |  |  | Zoonotic bacteria DNA [Presence] in Specimen by NAA with probe detection |
-| 879 | enrirsvnho |  |  | 835 | 586 | 100% | name | 100 |  |  | A[65] |  |  |  |  |  | Enterovirus and Rhinovirus and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection |
-| 880 | f-diennho |  |  | 1880 | 1526 | 100% | name | 100 |  |  | N[29];A[96] | POS 10%, NEG 82% |  |  | Feces |  | Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection |
-| 881 | infrsvnho |  |  | 1501 | 1122 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection |
-| 882 | li-ecolnho |  |  | 614 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Escherichia coli DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 883 | li-lmonnho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 884 | li-nmennho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
-| 885 | mersnho |  |  | 537 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  | MERS coronavirus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 886 | resbaktnho |  |  | 771 | 660 | 100% | name | 100 |  |  | A[11] |  |  |  |  |  | Respiratory bacteria DNA panel - Respiratory specimen by NAA with probe detection |
-| 887 | respnho |  |  | 538 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection |
-| 888 | rin/entnho |  |  | 537 | 438 | 100% | name | 100 |  |  | A[9] | NEG 90% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 889 | rinoentero |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen |
-| 890 | rsnho |  |  | 7093 | 5030 | 100% | name | 100 |  |  |  | POS <1%, NEG 2% |  |  |  |  | Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 891 | rsvanho |  |  | 3215 | 1620 | 100% | name | 100 |  |  | A[22] | POS <1%, NEG 99% |  |  |  |  | Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 892 | rsvbnho |  |  | 3214 | 1619 | 100% | name | 100 |  |  | A[49] | POS 2%, NEG 98% |  |  |  |  | Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 893 | rsvnhho |  |  | 969 | 567 | 100% | name | 100 |  |  |  | POS 2%, NEG 96% |  |  |  |  | Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 994 | -cyp2b6 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | CYP2B6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method |
+| 995 | -cyp2c9 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | CYP2C9 gene allele [Genotype] in Blood or Tissue by Molecular genetics method |
+| 996 | -cyp3a5 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | CYP3A5 gene allele [Genotype] in Blood or Tissue by Molecular genetics method |
+| 997 | -cyp4f2 |  |  | 3121 | 3016 | 100% | name+values | 46.78 | [11, 11, 11, 11, 11, 11, 13, 13, 13] |  | N[1450] |  |  |  |  |  | CYP4F2 gene allele [Genotype] in Blood or Tissue by Molecular genetics method |
+| 998 | b-crp-0 | mg/l | mg/l | 280 | 137 | 64% | name+unit+values | 0 | [6, 8, 10, 13, 19, 26, 38, 55, 95] | AF[,10] | N[86];H[194] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 999 | b-crp-0 |  |  | 159 | 92 | 36% | name | 100 |  | AF[,10] | N[150] | BELOW 95% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1000 | b-crp-os |  |  | 722 | 395 | 100% | name+values | 36.01 | [8, 12, 17, 22, 29, 39, 58, 72, 103] |  |  | ABOVE 2%, BELOW 33% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1001 | b-crp-ospkl |  |  | 718 | 401 | 100% | name+values | 33.29 | [7, 10, 13, 20, 29, 42, 58, 85, 116] |  |  | ABOVE 3%, BELOW 29% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1002 | b-crp-poc | mg/l | mg/l | 3324 | 1408 | 66% | name+unit+values | 0.15 | [6, 9, 12, 16, 21, 29, 40, 56, 85] |  |  |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1003 | b-crp-poc |  |  | 1709 | 1044 | 34% | name | 98.89 |  |  |  | ABOVE 2%, BELOW 93% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1004 | b-crp-pt | mg/l | mg/l | 479 | 383 | 35% | name+unit+values | 0 | [7, 9, 13, 18, 26, 36, 49, 69, 108] | AF[0,9] AM[0,10] | N[68];A[372] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1005 | b-crp-pt |  |  | 895 | 696 | 65% | name+values | 71.06 | [7, 10, 13, 18, 26, 38, 55, 87, 119] | AF[0,10] AM[0,10] | N[447];A[94] | ABOVE 1%, BELOW 67% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1006 | b-crp-v | mg/l | mg/l | 1836 | 881 | 66% | name+unit+values | 0 | [4.8, 9.5, 12, 17, 23, 35, 49, 68, 107] | AF[0,10] AM[0,10] | A[1326] |  |  |  | Blood | Free or unconjugated | C reactive protein [Mass/volume] in Blood |
+| 1007 | b-crp-v |  |  | 961 | 617 | 34% | name+values | 78.88 | [1.3, 1.6, 2.1, 2.7, 3.3, 4.1, 5.2, 6.1, 7.9] | AF[0,10] AM[0,10] |  | ABOVE 3%, BELOW 75% |  |  | Blood | Free or unconjugated | C reactive protein [Mass/volume] in Blood |
+| 1008 | b-crpp | mg/l | mg/l | 6755 | 4559 | 55% | name+unit+values | 0.03 | [6, 7, 9, 12, 16, 22, 31, 46, 76] | AF[,10] AM[,10] MF[,10] | N[51];H[4418] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1009 | b-crpp |  |  | 5630 | 4184 | 45% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[104];H[23] | ABOVE 2%, BELOW 98% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
+| 1010 | cb-crp(qr) | mg/l | mg/l | 3605 | 1138 | 64% | name+unit+values | 0.08 | [6, 8, 10, 14, 19, 25, 35, 50, 81] | AF[0,10] | N[1087];A[2518] |  |  |  | Capillary blood |  | C reactive protein [Mass/volume] in Capillary blood |
+| 1011 | cb-crp(qr) |  |  | 2040 | 923 | 36% | name | 100 |  | AF[0,10] | N[2011];A[29] | ABOVE 2%, BELOW 97% |  |  | Capillary blood |  | C reactive protein [Mass/volume] in Capillary blood |
+| 1012 | crp-p | mg/l | mg/l | 1050 | 388 | 74% | name+unit+values | 0 | [7, 11, 15, 21, 28, 36, 49, 68, 105] | AF[0,10] AM[0,10] | N[205];A[845] |  |  | Metakoliinialtistuskoe, keuhkoputket |  | Upright (standing) | C reactive protein [Mass/volume] in Blood |
+| 1013 | crp-p |  |  | 364 | 251 | 26% | name | 100 |  | AF[0,10] AM[0,10] | N[350];A[14] | ABOVE 4%, BELOW 93% |  | Metakoliinialtistuskoe, keuhkoputket |  | Upright (standing) | C reactive protein [Mass/volume] in Blood |
+| 1014 | fs-jc-pept | nmol/l | nmol/l | 166 | 166 | 100% | name+unit+values | 0 | [0.37, 0.52, 0.64, 0.74, 0.85, 0.98, 1.16, 1.38, 1.8] |  | A[66] |  |  |  | Fasting serum |  | C peptide [Moles/volume] in Serum or Plasma --fasting |
+| 1015 | j-papa |  |  | 185 | 138 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
+| 1016 | p-c-pept-120min |  |  | 128 | 121 | 100% | name+values | 0 | [0.44, 0.7, 0.86, 1.1, 1.3, 1.6, 2, 2.3, 2.7] |  |  |  |  |  | Plasma |  | C peptide [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 1017 | p-c-peptidi | nmol/l | nmol/l | 232 | 169 | 86% | name+unit+values | 0 | [0.45, 0.61, 0.81, 1, 1.2, 1.5, 1.8, 2.4, 3] |  | N[52] |  |  |  | Plasma |  | C peptide [Moles/volume] in Serum or Plasma |
+| 1018 | p-crp-hoi | mg/l | mg/l | 1174 | 336 | 75% | name+unit+values | 0 | [5, 7, 9.1, 14, 20, 30, 44, 66, 106] |  | A[533] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1019 | p-crp-hoi |  |  | 391 | 199 | 25% | name | 100 |  |  |  | BELOW 89% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1020 | p-crp-hy | mg/l | mg/l | 9241 | 5378 | 57% | name+unit+values | 0 | [7, 9, 12, 16, 21, 30, 42, 60, 94] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[3456];H[2217] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1021 | p-crp-hy |  |  | 6857 | 4518 | 43% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[116];H[8] | ABOVE 2%, BELOW 95% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1022 | p-crp-oma | mg/l | mg/l | 1613 | 702 | 55% | name+unit+values | 0 | [6, 8, 11, 15, 20, 26, 35, 52, 83] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[301];H[1169] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1023 | p-crp-oma |  |  | 1306 | 763 | 45% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[578];H[22] | ABOVE 1%, BELOW 97% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1024 | p-crp-p | mg/l | mg/l | 197 | 133 | 16% | name+unit+values | 0 | [1.2, 2.5, 4.6, 8.6, 15, 21, 30, 45, 70] | AF[,10] AM[,10] | A[107] |  |  |  | Plasma | Upright (standing) | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1025 | p-crp-p |  |  | 1066 | 588 | 84% | name+values | 29.27 | [4.3, 6, 9, 13, 18, 26, 37, 54, 89] | AF[,10] AM[,10] | A[489] | ABOVE <1%, BELOW 28% |  |  | Plasma | Upright (standing) | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1026 | p-crp-poc | mg/l | mg/l | 281 | 142 | 52% | name+unit+values | 0 | [4.4, 8, 12, 17, 24, 35, 50, 70, 100] |  | A[45] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1027 | p-crp-poc |  |  | 257 | 150 | 48% | name+values | 46.3 | [1.3, 2.3, 3.8, 6, 9.4, 14, 27, 42, 79] |  |  | BELOW 45% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1028 | p-crp-päi | mg/l | mg/l | 122 | 92 | 95% | name+unit+values | 0 | [0, 0, 1, 1, 3, 6, 12, 24, 44] |  | A[38] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1029 | p-crp. | mg/l | mg/l | 761 | 332 | 73% | name+unit+values | 0 | [2, 4, 9, 13, 19, 27, 40, 62, 106] | AF[,10] | A[502] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1030 | p-crp. |  |  | 275 | 214 | 27% | name | 100 |  | AF[,10] AM[,10] |  |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1031 | p-crphoi | mg/l | mg/l | 6246 | 3193 | 57% | name+unit+values | 0 | [6, 8, 12, 16, 22, 31, 45, 63, 97] | AF[,8] AM[,8] MF[,8] MM[,8] | A[4021];H[27] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1032 | p-crphoi |  |  | 4708 | 2741 | 43% | name+values | 95.92 | [9, 12, 16, 21, 28, 32, 40, 59, 91] | AF[,8] AM[,8] MF[,8] MM[,8] | N[14] | ABOVE 2%, BELOW 93% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1033 | p-crpos | mg/l | mg/l | 385 | 230 | 60% | name+unit+values | 1.56 | [7, 9, 12, 15, 21, 29, 37, 57, 81] |  | A[280] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1034 | p-crpos |  |  | 259 | 180 | 40% | name | 100 |  |  |  | BELOW 97% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1035 | s-c-pep-a | nmol/l | nmol/l | 3004 | 2351 | 84% | name+unit+values | 0.03 | [0.3, 0.49, 0.68, 0.85, 1.03, 1.295, 1.58, 1.96, 2.5] | AF[0.7,1.6] AM[0.7,1.6] MM[0.7,1.6] | N[415];A[415];L[698];H[645] |  |  |  | Serum |  | C peptide [Moles/volume] in Serum or Plasma |
+| 1036 | s-c-pep-a |  |  | 558 | 429 | 16% | name+values | 39.96 | [0.3, 0.52, 0.704, 0.88, 1.05, 1.304, 1.51, 1.88, 2.37] | AF[0.7,1.6] AM[0.7,1.6] | N[95];A[66];L[99];H[73] | BELOW 9% |  |  | Serum |  | C peptide [Moles/volume] in Serum or Plasma |
+| 1037 | s-c-pept | nmol/l | nmol/l | 1585 | 1171 | 84% | name+unit+values | 0 | [0.25, 0.44, 0.63, 0.79, 0.94, 1.13, 1.38, 1.73, 2.34] | AF[0.25,0.7] AM[0.25,0.7] | N[34];A[62] |  | S -C-peptidi |  | Serum |  | C peptide [Moles/volume] in Serum or Plasma |
+| 1038 | s-c-pept |  |  | 300 | 264 | 16% | name+values | 48.67 | [0.29, 0.48, 0.65, 0.85, 0.99, 1.21, 1.51, 1.93, 2.61] |  | N[46];A[47] | BELOW 23% | S -C-peptidi |  | Serum |  | C peptide [Moles/volume] in Serum or Plasma |
 

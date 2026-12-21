@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,161 +142,328 @@ Here is group 101.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3036481 | Cortisol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 59,840 |
-| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 4,188,400 |
-| 3009471 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.991 | 125,160 |
-| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.970 | 2,174,130 |
-| 3023030 | Cortisol Free [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 0.970 | 5,250 |
-| 46235129 | Cortisol Free [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.946 | 0 |
-| 3016103 | Fatty acids [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.938 | 3,620 |
-| 3002924 | Fatty acids.nonesterified [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.936 | 14,880 |
-| 3017626 | IgA.secretory [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.936 | 0 |
-| 3020911 | Cortisol [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 0.932 | 0 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
-| 3009682 | Cortisol [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.923 | 921,300 |
-| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.922 | 0 |
-| 3027328 | Cortisol Free [Moles/time] in 24 hour Urine by HPLC | LOINC | TRUE | nmol/(24.h) | 0.922 | 0 |
-| 46234772 | IgA [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.922 | 0 |
-| 3016976 | Cortisol [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.920 | 3,360 |
-| 3964962 | Cortisol [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | nmol/L | 0.919 | 0 |
-| 44816756 | IgA.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.918 | 2,270 |
-| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.918 | 0 |
-| 3007720 | Cortisol Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.915 | 0 |
-| 42529207 | Cortisol [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.914 | 0 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
-| 3014564 | Cortisol Free [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.911 | 74,100 |
-| 3029054 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --5th specimen fasting | LOINC | TRUE | mmol/L | 0.911 | 0 |
-| 3032218 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --3rd specimen fasting | LOINC | TRUE | mmol/L | 0.910 | 0 |
-| 3029555 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --1st specimen fasting | LOINC | TRUE | mmol/L | 0.910 | 0 |
-| 3003222 | Cortisone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.909 | 0 |
-| 40761580 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --6th specimen fasting | LOINC | TRUE | mmol/L | 0.908 | 0 |
-| 40765159 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --10th specimen fasting | LOINC | TRUE | mmol/L | 0.907 | 0 |
-| 3030823 | Cortisol [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.906 | 0 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
-| 3027184 | Lupus anticoagulant [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.905 | 113,720 |
-| 3017427 | Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.903 | 16,880 |
-| 3026283 | Cortisol Free [Moles/volume] in 24 hour Urine by HPLC | LOINC | TRUE | nmol/L | 0.902 | 0 |
-| 3037739 | Cortisol Free [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.902 | 4,930 |
-| 44816757 | IgA.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.901 | 2,270 |
-| 40765157 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --8th specimen fasting | LOINC | TRUE | mmol/L | 0.899 | 0 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
-| 40761579 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --7th specimen fasting | LOINC | TRUE | mmol/L | 0.899 | 0 |
-| 3018725 | Cortisol [Moles/volume] in Serum or Plasma --PM trough specimen | LOINC | TRUE | nmol/L | 0.898 | 0 |
-| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
-| 3012503 | Cortisol Free [Moles/time] in 24 hour Urine by Radioimmunoassay (RIA) | LOINC | TRUE | nmol/(24.h) | 0.893 | 0 |
-| 3038697 | Lupus anticoagulant neutralization platelet [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.893 | 2,790 |
-| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
-| 3045741 | Immune complex IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.890 | 0 |
-| 3046858 | Cortisol Free [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.889 | 7,390 |
-| 40761756 | Cortisol [Moles/volume] in Serum or Plasma --2 PM specimen | LOINC | TRUE | nmol/L | 0.887 | 0 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.886 | 0 |
-| 3047712 | IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.881 | 9,720 |
-| 3048861 | Cortisol [Moles/volume] in Serum or Plasma --pre dose corticotropin | LOINC | TRUE | nmol/L | 0.879 | 0 |
-| 3039443 | Prostate specific Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.877 | 219,780 |
-| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.873 | 0 |
-| 3025467 | IgA.secretory [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.872 | 0 |
-| 3021479 | IgA [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.869 | 14,020 |
-| 40759242 | IgA [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.867 | 0 |
-| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.861 | 3,770 |
-| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.852 | 1,397,470 |
-| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.852 | 0 |
-| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.842 | 109,040 |
-| 40762328 | Prostate Specific Ag Free/Prostate specific Ag.total in Pleural fluid | LOINC | TRUE | % | 0.834 | 0 |
-| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
-| 3025954 | Urinalysis specimen collection method | LOINC | TRUE |  | 0.827 | 397,190 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
-| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.825 | 0 |
-| 3015749 | Type of Urine collection method | LOINC | TRUE |  | 0.824 | 153,390 |
-| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
-| 3036349 | Prostate Specific Ag Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.821 | 7,430 |
-| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.820 | 73,930 |
-| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.816 | 58,100 |
-| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
-| 36660087 | Specimen Collection procedure comment | LOINC | TRUE |  | 0.814 | 0 |
-| 3039189 | Lupus anticoagulant neutralization dilute phospholipid [Time] in Platelet poor plasma | LOINC | TRUE |  | 0.813 | 28,000 |
-| 40760300 | Lupus anticoagulant neutralization dilute phospholipid/Lupus anticoagulant neutralization.high phospholipid [Ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.808 | 28,260 |
-| 44810401 | Lupus anticoagulant positive | SNOMED | TRUE |  | 0.796 | 0 |
-| 3033295 | Lupus anticoagulant neutralization dilute phospholipid actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.790 | 0 |
-| 1259791 | Lupus anticoagulant aPTT screening panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.787 | 0 |
-| 1616395 | dRVVT/dRVVT.excess phospholipid [Ratio] normalized in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.786 | 0 |
-| 3027627 | Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.786 | 2,440 |
-| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.785 | 0 |
-| 1176375 | Specimen collection setting type | LOINC | TRUE |  | 0.784 | 87,350 |
-| 3046082 | Antithrombin Ag [Presence] in Platelet poor plasma by Immunoassay | LOINC | TRUE |  | 0.784 | 1,190 |
-| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.784 | 0 |
-| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.782 | 0 |
-| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.779 | 0 |
-| 42529562 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.777 | 33,990 |
-| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.773 | 7,160 |
-| 36660198 | dRVVT/dRVVT.excess phospholipid [Ratio] in Platelet poor plasma by Coagulation assay --post DOAC neutralization | LOINC | TRUE | 1 | 0.771 | 0 |
-| 46235717 | Delta dRVVT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.762 | 0 |
-| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.762 | 0 |
-| 3047091 | Lupus anticoagulant neutralization buffer [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.759 | 0 |
-| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.747 | 1,655,540 |
-| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.747 | 0 |
-| 40769406 | Specimen type | LOINC | TRUE |  | 0.747 | 2,876,440 |
-| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.745 | 554,540 |
-| 3027112 | dRVVT actual/normal [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.744 | 20,130 |
-| 3044947 | aPTT.lupus sensitive in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.739 | 11,420 |
-| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.738 | 0 |
-| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.735 | 207,270 |
-| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.733 | 1,005,460 |
-| 40760947 | dRVVT W excess phospholipid (LA confirm) | LOINC | TRUE | s | 0.733 | 57,620 |
-| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.733 | 2,080,280 |
-| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.731 | 5,934,010 |
-| 3026893 | Collection duration of Specimen | LOINC | TRUE | h | 0.715 | 47,710 |
-| 3042242 | Collection method - Specimen | LOINC | TRUE |  | 0.714 | 66,180 |
-| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.707 | 37,530 |
-| 1989324 | Specimen collection supervision level | LOINC | TRUE |  | 0.689 | 0 |
-| 43055006 | Microscopic method - Urine | LOINC | TRUE |  | 0.675 | 141,290 |
-| 3003891 | Specimen preparation [Type] | LOINC | TRUE |  | 0.666 | 92,200 |
-| 37394449 | Urine specimen observable | SNOMED | TRUE |  | 0.657 | 0 |
-| 21492828 | Urine collection device | LOINC | TRUE |  | 0.656 | 0 |
-| 4014026 | Specimen volume measurement for timed urine collection | SNOMED | TRUE |  | 0.651 | 1,795,890 |
-| 40480572 | Fatigue impact scale | SNOMED | TRUE |  | 0.648 | 0 |
-| 4330074 | Examination of midstream urine specimen | SNOMED | TRUE |  | 0.633 | 78,360 |
-| 21493650 | Physical activity panel | LOINC | TRUE |  | 0.605 | 0 |
-| 4101715 | General health panel | SNOMED | TRUE |  | 0.599 | 61,285,320 |
-| 40758534 | Heart failure tracking panel | LOINC | TRUE |  | 0.599 | 0 |
-| 21493011 | Fluid intake panel | LOINC | TRUE |  | 0.598 | 0 |
-| 3031443 | Body temperature panel | LOINC | TRUE |  | 0.598 | 1,450 |
-| 740917 | Brief fatigue inventory | OMOP Extension | TRUE |  | 0.593 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.592 | 0 |
-| 4089930 | Leg fatigue rating | SNOMED | TRUE |  | 0.590 | 0 |
-| 44812274 | Symptom Assessment Scale - fatigue score | SNOMED | TRUE |  | 0.589 | 0 |
+| 3016436 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 11,396,950 |
+| 3003577 | Lead [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 23,430 |
+| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 1.000 | 85,270 |
+| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 1.000 | 102,610 |
+| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,420 |
+| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 1.000 | 58,800 |
+| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 1.000 | 88,370 |
+| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 36,910 |
+| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 48,290 |
+| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,120 |
+| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
+| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 18,073,290 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 3005783 | Lactate dehydrogenase 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.964 | 1,060 |
+| 3017861 | Lactate dehydrogenase 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.959 | 21,760 |
+| 3018977 | Spermatozoa Progressive/Spermatozoa in Semen | LOINC | TRUE | % | 0.954 | 8,430 |
+| 3028597 | Spermatozoa Immotile/Spermatozoa in Semen | LOINC | TRUE | % | 0.950 | 8,410 |
+| 1092008 | Casts [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.949 | 0 |
+| 3006769 | Lactate dehydrogenase 3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.949 | 0 |
+| 3035848 | Granulocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.948 | 53,320 |
+| 3023099 | Granulocytes/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.947 | 28,640 |
+| 3017840 | Spermatozoa Motile/Spermatozoa in Semen | LOINC | TRUE | % | 0.946 | 34,470 |
+| 3025124 | Lactate dehydrogenase 4 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.945 | 0 |
+| 3022250 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction | LOINC | TRUE | U/L | 0.944 | 16,976,410 |
+| 3020853 | Mononuclear cells/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.944 | 48,480 |
+| 3037429 | Mononuclear cells/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.943 | 26,140 |
+| 3027010 | Lactate dehydrogenase 5 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.942 | 0 |
+| 3034152 | Mononuclear cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.941 | 16,830 |
+| 3009490 | Mononuclear cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.941 | 33,060 |
+| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 25,690 |
+| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.934 | 7,427,620 |
+| 3022005 | Segmented neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.933 | 680,130 |
+| 42868524 | Mononuclear cells/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
+| 3036468 | Granulocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.932 | 19,520 |
+| 42868526 | Granulocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
+| 42868525 | Granulocytes/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.931 | 0 |
+| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
+| 3005225 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Pyruvate to lactate reaction | LOINC | TRUE | U/L | 0.929 | 404,010 |
+| 3014043 | Spermatozoa Nonprogressive/Spermatozoa in Semen | LOINC | TRUE | % | 0.927 | 2,840 |
+| 42868549 | Mononuclear cells/Leukocytes in Pleural fluid by Automated count | LOINC | TRUE | % | 0.927 | 0 |
+| 40768448 | T-cell subsets CD4 and CD8 panel - Blood | LOINC | TRUE |  | 0.927 | 21,710 |
+| 42868550 | Granulocytes/Leukocytes in Pleural fluid by Automated count | LOINC | TRUE | % | 0.923 | 0 |
+| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.922 | 10,781,090 |
+| 42868528 | Mononuclear cells/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.920 | 0 |
+| 40761896 | Mononuclear cells/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.920 | 20,300 |
+| 40761895 | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.919 | 23,920 |
+| 3004905 | Lipase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.919 | 23,907,220 |
+| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.918 | 27,380 |
+| 3007869 | Lactate dehydrogenase [Enzymatic activity/volume] in Specimen | LOINC | TRUE | U/L | 0.917 | 150,490 |
+| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.913 | 2,660 |
+| 3018562 | Neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.911 | 68,730 |
+| 3033043 | Mononuclear cells/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.909 | 2,680 |
+| 3002285 | Spermatozoa Slow/Spermatozoa in Semen | LOINC | TRUE | % | 0.906 | 6,890 |
+| 3000919 | Neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.906 | 79,580 |
+| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
+| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.904 | 919,580 |
+| 3001951 | Fetal Crown Rump length US | LOINC | TRUE |  | 0.902 | 160,500 |
+| 3016213 | Lactate dehydrogenase 2 [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.902 | 0 |
+| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.899 | 483,130 |
+| 3033483 | Monocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.899 | 28,960 |
+| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.899 | 3,280 |
+| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.897 | 20,710 |
+| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
+| 3037577 | Monocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.892 | 68,730 |
+| 3025450 | Polymorphonuclear cells/100 leukocytes in Body fluid | LOINC | FALSE |  | 0.890 | 67,960 |
+| 3000292 | Spermatozoa Rapid/Spermatozoa in Semen | LOINC | TRUE | % | 0.887 | 1,760 |
+| 3020331 | Lead [Mass/volume] in Blood | LOINC | TRUE |  | 0.887 | 485,840 |
+| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
+| 3037285 | Segmented neutrophils/cells in Bone marrow | LOINC | TRUE | % | 0.886 | 22,720 |
+| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 14,850 |
+| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 11,070 |
+| 3043387 | Monocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.885 | 78,870 |
+| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
+| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.882 | 13,205,110 |
+| 3033861 | Mononuclear cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.882 | 28,650 |
+| 3031467 | Mononuclear cells [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.880 | 0 |
+| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
+| 3030884 | Polymorphonuclear cells [#/volume] in Cerebral spinal fluid | LOINC | FALSE |  | 0.876 | 53,660 |
+| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
+| 3019580 | Neutrophils/Leukocytes in Cerebral spinal fluid by Microscopy | LOINC | TRUE | % | 0.874 | 0 |
+| 40768447 | T-cell helper (CD4) subset panel - Blood | LOINC | TRUE |  | 0.874 | 14,730 |
+| 3042424 | Monocytoid cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.873 | 17,060 |
+| 3030619 | Spermatozoa Progressive [Presence] in Semen | LOINC | TRUE |  | 0.873 | 2,410 |
+| 3023500 | Segmented neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.872 | 71,460 |
+| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
+| 3006776 | Lead [Moles/volume] in Red Blood Cells | LOINC | TRUE | umol/L | 0.871 | 0 |
+| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.870 | 0 |
+| 3030345 | Segmented neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.869 | 0 |
+| 3042847 | Granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.869 | 4,810 |
+| 3033815 | Lead [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.868 | 0 |
+| 3021855 | Mononuclear cells [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.865 | 4,680 |
+| 3026397 | Monocytes+Macrophages/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.865 | 40,970 |
+| 3017900 | Segmented neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.864 | 6,520 |
+| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.861 | 2,326,960 |
+| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
+| 1175604 | T-cell regulatory (Treg) subsets panel - Blood | LOINC | TRUE |  | 0.858 | 0 |
+| 3002480 | Lead [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.857 | 0 |
+| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
+| 40759126 | Platelet aggregation ADP induced in Blood --5 umol/L | LOINC | TRUE |  | 0.853 | 0 |
+| 3048773 | Triglyceride [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 0.852 | 0 |
+| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
+| 46234782 | Granulocytes [#] in Cerebral spinal fluid by Manual count | LOINC | TRUE | 1 | 0.846 | 0 |
+| 40771878 | Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting | LOINC | TRUE | U/L | 0.844 | 0 |
+| 3003624 | Lipids [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.843 | 282,740 |
+| 3026842 | Granulocytes [Presence] in Cerebral spinal fluid by Wright stain | LOINC | TRUE |  | 0.843 | 0 |
+| 3050452 | Leukogram panel - Blood | LOINC | TRUE |  | 0.842 | 0 |
+| 40759127 | Platelet aggregation ADP induced in Blood --10 umol/L | LOINC | TRUE |  | 0.841 | 3,830 |
+| 3030467 | Casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.840 | 211,150 |
+| 3023221 | Lipoprotein lipase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.839 | 274,120 |
+| 40761995 | Spermatozoa Progressive [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.836 | 0 |
+| 21493687 | Lymphocyte TCR gamma delta and alpha beta subsets panel - Blood | LOINC | TRUE |  | 0.833 | 0 |
+| 21495041 | Spermatozoa Nonprogressive [#] in Semen by Microscopy | LOINC | TRUE | 10*6 | 0.828 | 1,000 |
+| 21493690 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood | LOINC | TRUE |  | 0.827 | 0 |
+| 37208812 | Lipase enzyme activity in serum | SNOMED | TRUE |  | 0.825 | 0 |
+| 40771460 | Spermatozoa Progressive/Spermatozoa in Semen --post concentration | LOINC | TRUE | % | 0.824 | 0 |
+| 36304468 | Casts [Presence] in Urine | LOINC | TRUE |  | 0.824 | 11,270 |
+| 36303515 | Broad casts [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.823 | 0 |
+| 36031400 | T-cell naive and memory and activated subsets panel - Blood | LOINC | TRUE |  | 0.823 | 0 |
+| 1260004 | Spermatozoa.progressive.slow/Spermatozoa in Urine --post ejaculation | LOINC | TRUE | % | 0.822 | 0 |
+| 3048281 | Spermatozoa Immature/Spermatozoa in Semen | LOINC | TRUE | % | 0.822 | 0 |
+| 46236017 | Lead [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.821 | 142,170 |
+| 3031160 | Spermatozoa Immotile [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.821 | 0 |
+| 21491244 | Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.820 | 0 |
+| 3025839 | Triglyceride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.820 | 3,225,460 |
+| 21493685 | T-cell activated (CD38+HLA-DR+) subsets panel - Blood | LOINC | TRUE |  | 0.818 | 0 |
+| 4172711 | Crown rump length of fetus | SNOMED | TRUE |  | 0.817 | 0 |
+| 646616 | Lead [Measurement] in Blood | LOINC | FALSE |  | 0.817 | 0 |
+| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.816 | 6,530 |
+| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 0 |
+| 3026286 | Lipase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.814 | 30,930 |
+| 3006469 | Lipase [Enzymatic activity/volume] in Urine | LOINC | TRUE | U/L | 0.814 | 4,020 |
+| 3002435 | Spermatozoa Motile [Presence] in Semen by Light microscopy | LOINC | TRUE |  | 0.814 | 34,210 |
+| 1259741 | Spermatozoa.progressive.rapid/Spermatozoa in Urine --post ejaculation | LOINC | TRUE | % | 0.813 | 0 |
+| 3017055 | Platelet aggregation ADP induced in Platelet rich plasma | LOINC | TRUE | % | 0.813 | 8,060 |
+| 3045874 | Casts [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.813 | 221,840 |
+| 3029083 | Spermatozoa Motile [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.812 | 44,440 |
+| 3035037 | Phospholipid [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.812 | 0 |
+| 645540 | Spermatozoa Motile [#] in Semen | LOINC | FALSE |  | 0.811 | 0 |
+| 40761508 | Leukocyte morphology panel - Blood | LOINC | TRUE |  | 0.810 | 0 |
+| 3013678 | Triglyceride [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mg/L | 0.810 | 4,620 |
+| 40760558 | Spermatozoa Immotile/Spermatozoa in Semen --post concentration | LOINC | TRUE | % | 0.809 | 0 |
+| 3016103 | Fatty acids [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.808 | 3,620 |
+| 1092199 | Hyaline casts [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.808 | 0 |
+| 3019038 | Triglyceride [Moles/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mmol/L | 0.808 | 0 |
+| 3044018 | Lead [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.806 | 0 |
+| 3023411 | Lipase [Enzymatic activity/volume] in 24 hour Urine | LOINC | TRUE | U/L | 0.805 | 0 |
+| 1176291 | B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.805 | 0 |
+| 3014833 | Spermatozoa Motile/Spermatozoa in Semen --1 hour post ejaculation | LOINC | TRUE | % | 0.804 | 5,260 |
+| 1259705 | Spermatozoa.progressive.slow+rapid/Spermatozoa in Urine --post ejaculation | LOINC | TRUE | % | 0.803 | 0 |
+| 3048139 | Spermatozoa Progressive Grade 3/Spermatozoa in Semen | LOINC | TRUE | % | 0.803 | 0 |
+| 40759123 | Platelet aggregation ADP induced ATP secretion in Blood --5 umol/L | LOINC | TRUE |  | 0.803 | 0 |
+| 1092319 | Casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.801 | 0 |
+| 3016252 | Lead [Presence] in Blood | LOINC | TRUE |  | 0.801 | 52,990 |
+| 3049954 | Spermatozoa Nonviable/Spermatozoa in Semen | LOINC | TRUE | % | 0.801 | 0 |
+| 3019900 | Cholesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.801 | 3,139,390 |
+| 40759132 | Platelet aggregation ADP induced ATP secretion in Blood --10 umol/L | LOINC | TRUE |  | 0.800 | 0 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 21493689 | T-cell naive and memory and effector (CD27 and CD45RA) subsets panel - Blood | LOINC | TRUE |  | 0.800 | 0 |
+| 3039976 | Spermatozoa Slow/Spermatozoa in Semen --1 hour post ejaculation | LOINC | TRUE | % | 0.800 | 0 |
+| 43055237 | Amylase and triacylglycerol lipase panel - Serum or Plasma | LOINC | TRUE |  | 0.799 | 0 |
+| 3049266 | Spermatozoa Progressive Grade 1/Spermatozoa in Semen | LOINC | TRUE | % | 0.799 | 0 |
+| 1259621 | Platelet aggregation ADP induced ATP secretion in Blood --2 umol/L | LOINC | TRUE | % | 0.799 | 0 |
+| 3052143 | Spermatozoa Progressive Grade 2/Spermatozoa in Semen | LOINC | TRUE | % | 0.798 | 0 |
+| 36304467 | Waxy casts [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.797 | 39,310 |
+| 1175938 | Lymphocyte subset and B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.797 | 0 |
+| 3032218 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --3rd specimen fasting | LOINC | TRUE | mmol/L | 0.796 | 0 |
+| 40758961 | Cholesterol esters [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.795 | 0 |
+| 3029054 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --5th specimen fasting | LOINC | TRUE | mmol/L | 0.794 | 0 |
+| 3028690 | Spermatozoa Motile/Spermatozoa in Semen --12 hours post ejaculation | LOINC | TRUE | % | 0.794 | 0 |
+| 36306016 | Hyaline casts [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.794 | 78,630 |
+| 40759134 | Platelet aggregation arachidonate induced ATP secretion in Blood --500 umol/L | LOINC | TRUE |  | 0.793 | 0 |
+| 3007709 | Spermatozoa Motile/Spermatozoa in Semen --3 hours post ejaculation | LOINC | TRUE | % | 0.793 | 2,600 |
+| 3964960 | Lymphocyte TCR alpha beta double negative subsets panel - Blood | LOINC | TRUE |  | 0.793 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 3022692 | Spermatozoa Motile/Spermatozoa in Semen --6 hours post ejaculation | LOINC | TRUE | % | 0.792 | 1,830 |
+| 21493539 | Spermatozoa Progressive Grade 1+2/Spermatozoa in Semen | LOINC | TRUE | % | 0.792 | 0 |
+| 3039874 | Casts type not specified [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.792 | 1,280 |
+| 1091094 | Granular casts [#/area] in Urine | LOINC | TRUE | /[HPF] | 0.791 | 0 |
+| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
+| 3042209 | Waxy casts [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.791 | 560,830 |
+| 3036766 | Lead [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.790 | 0 |
+| 21491005 | Platelet aggregation ADP induced in Platelet rich plasma --5 umol/L | LOINC | TRUE | % | 0.790 | 0 |
+| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.790 | 871,840 |
+| 3032697 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --4th specimen fasting | LOINC | TRUE | mmol/L | 0.789 | 0 |
+| 3029555 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --1st specimen fasting | LOINC | TRUE | mmol/L | 0.789 | 0 |
+| 40765159 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --10th specimen fasting | LOINC | TRUE | mmol/L | 0.788 | 0 |
+| 3966664 | Spermatozoa Immotile/Spermatozoa in Semen --post vasectomy | LOINC | TRUE | % | 0.787 | 0 |
+| 40761579 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --7th specimen fasting | LOINC | TRUE | mmol/L | 0.786 | 0 |
+| 40761580 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma --6th specimen fasting | LOINC | TRUE | mmol/L | 0.786 | 0 |
+| 3004147 | Gestational age estimated from Crown rump length on US | LOINC | TRUE |  | 0.784 | 8,180 |
+| 3022192 | Triglyceride [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.784 | 122,062,100 |
+| 36304684 | WBC casts [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.783 | 39,310 |
+| 1259874 | Spermatozoa Immotile/Spermatozoa in Urine --post ejaculation | LOINC | TRUE | % | 0.782 | 0 |
+| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 3035372 | Lipase [Enzymatic activity/time] in 24 hour Urine | LOINC | TRUE | U/(24.h) | 0.778 | 0 |
+| 3035536 | Lipase [Enzymatic activity/volume] in Body fluid --1st specimen post Sincalide | LOINC | TRUE | U/L | 0.778 | 0 |
+| 3020432 | Chylomicrons [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.775 | 2,290 |
+| 1259644 | Spermatozoa Nonprogressive/Spermatozoa in Urine --post ejaculation | LOINC | TRUE | % | 0.774 | 0 |
+| 3009471 | Fatty acids.nonesterified [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.773 | 125,160 |
+| 21491346 | Pathologic casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.773 | 0 |
+| 3002225 | Fatty acids [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.771 | 25,590 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 3041694 | Casts type not specified [#/volume] in Urine by Computer assisted method | LOINC | TRUE | 10*6/L | 0.764 | 0 |
+| 3002656 | Lipoproteins [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.764 | 33,730 |
+| 3040799 | Casts [Presence] in Urine by Automated | LOINC | TRUE |  | 0.764 | 31,820 |
+| 3027114 | Cholesterol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.760 | 125,403,880 |
+| 40761537 | Casts [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.759 | 633,130 |
+| 3026876 | Triglyceride+ester in LDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.758 | 0 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 3966204 | Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC) | LOINC | TRUE |  | 0.752 | 0 |
+| 1988263 | Crown Rump length Measured | LOINC | TRUE |  | 0.751 | 0 |
+| 3030665 | Fetal Crown Rump length estimated from gestational age by method of Australian Society of Ultrasound Medicine 2000 (US) | LOINC | TRUE |  | 0.750 | 0 |
+| 42870522 | Lymphocyte proliferation antigen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.748 | 0 |
+| 40762156 | Lymphocyte proliferation panel - Blood | LOINC | TRUE |  | 0.747 | 0 |
+| 3013094 | Hepatic function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.743 | 275,740 |
+| 3019016 | Fetal Femur length/Head circumference derived by US | LOINC | TRUE |  | 0.743 | 0 |
+| 3044045 | Cell count and Differential panel - Body fluid | LOINC | TRUE |  | 0.743 | 130,020 |
+| 44806458 | Leukaemia/lymphoma cell marker test | SNOMED | TRUE |  | 0.741 | 0 |
+| 3036978 | Fetal Foot [Length] US | LOINC | TRUE |  | 0.741 | 0 |
+| 21494138 | Phytanate and pristanate panel - Serum or Plasma | LOINC | TRUE |  | 0.738 | 0 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 3045592 | Acute leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.734 | 1,250 |
+| 3029787 | Gestational age estimated from Crown rump length on US by Rempen 1991 method | LOINC | TRUE |  | 0.733 | 0 |
+| 37393316 | Differential white cell count | SNOMED | TRUE |  | 0.733 | 0 |
+| 3047123 | Acylcarnitine panel - Serum or Plasma | LOINC | TRUE |  | 0.733 | 104,100 |
+| 3010441 | Fetal Femur length/Abdominal circumference derived by US | LOINC | TRUE |  | 0.732 | 0 |
+| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.724 | 613,875,770 |
+| 3002155 | Fetal Femur diaphysis [Length] US | LOINC | TRUE |  | 0.721 | 0 |
+| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.720 | 684,850 |
+| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.714 | 237,200 |
+| 3044282 | Cell count and Differential panel - Pleural fluid | LOINC | TRUE |  | 0.713 | 0 |
+| 4013251 | Differential white blood cell count procedure | SNOMED | TRUE |  | 0.712 | 120,780 |
+| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 0.712 | 3,040 |
+| 1617567 | Carnitine free and total and acylcarnitine panel - Serum or Plasma | LOINC | TRUE |  | 0.703 | 0 |
+| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.701 | 0 |
+| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.699 | 2,250 |
+| 3047142 | Chronic leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.698 | 0 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4539 | ab-vklaaja |  |  | 4877 | 2373 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolytes panel - Arterial blood |
-| 4540 | cb-vklaaja |  |  | 1672 | 576 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas and electrolytes panel - Capillary blood |
-| 4541 | crpvastaanotolla |  |  | 1455 | 545 | 83% | name+values | 46.94 | [6, 7, 9, 10, 14, 18, 25, 36, 56] |  |  | BELOW 40% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 4542 | du-kors-v | nmol | nmol/24h | 2523 | 1745 | 85% | name+unit+values | 0.2 | [26, 38, 50, 63, 76, 95, 121, 164, 256] | AF[30,144] AM[30,144] MF[30,144] | N[397];A[671];L[78];H[165] |  | dU-Kortisoli, vapaa |  | 24-hour urine | Free or unconjugated | Cortisol.free [Moles/time] in 24 hour Urine |
-| 4543 | kortisoli | nmol/l | nmol/l | 644 | 409 | 97% | name+unit+values | 0 | [63, 199, 278, 320, 370, 417, 455, 506, 589] | AF[133,537] | N[34];A[142] |  |  |  |  |  | Cortisol [Moles/volume] in Serum or Plasma |
-| 4544 | ottotapa |  |  | 73400 | 24977 | 99% | name | 100 |  |  | N[3574] |  |  |  |  |  | Specimen collection method |
-| 4545 | p-korsol | nmol/l | nmol/l | 58830 | 25648 | 98% | name+unit+values | 0.07 | [86, 206, 268, 313, 353, 393, 436, 488, 570] | AF[133,537] AM[133,537] MF[172,497] MM[172,497] | N[4889];A[4101];L[987];H[1037] |  | P -Kortisoli |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma |
-| 4546 | p-korsol |  |  | 934 | 686 | 2% | name | 100 |  | AF[140,420] AM[140,420] | N[11];A[187];L[22] | BELOW 38% | P -Kortisoli |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma |
-| 4547 | p-kortisoli | nmol/l | nmol/l | 518 | 426 | 100% | name+unit+values | 0 | [209, 266, 305, 337, 369, 409, 446, 490, 554] | AF[133,537] AM[133,537] | N[250];A[16] |  |  |  | Plasma |  | Cortisol [Moles/volume] in Serum or Plasma |
-| 4548 | p-laaptct |  |  | 7460 | 5591 | 100% | name | 100 |  |  | N[2756];A[30] | POS <1%, NEG 3% | P -Lupusantikoagulantti, aPTT, varmistus |  | Plasma |  | Lupus anticoagulant [Presence] in Platelet poor plasma by aPTT confirm |
-| 4549 | p-larvvct |  |  | 7399 | 5548 | 100% | name | 100 |  |  | N[2752];A[40] | POS 1%, NEG 2% | P -Lupusantikoagulantti, dRVVT, varmistus |  | Plasma |  | Lupus anticoagulant [Presence] in Platelet poor plasma by dRVVT confirm |
-| 4550 | p-luakptt | ratio | ratio | 3215 | 2822 | 95% | name+unit+values | 0.16 | [0.97, 1, 1.02, 1.03, 1.05, 1.06, 1.08, 1.12, 1.18] | AF[,1.15] AM[,1.15] MF[,1.15] | N[28];A[313];H[23] |  | P -Lupusantikoagulantti, PTT |  | Plasma |  | Lupus anticoagulant [Ratio] in Platelet poor plasma by aPTT |
-| 4551 | p-luakrvv | ratio | ratio | 3187 | 2798 | 95% | name+unit+values | 0.16 | [0.89, 0.92, 0.95, 0.97, 0.98, 1.01, 1.03, 1.07, 1.16] | AF[,1.15] AM[,1.15] MF[,1.15] | N[20];A[232];H[18] |  | P -Lupusantikoagulantti, dRVVT |  | Plasma |  | Lupus anticoagulant [Ratio] in Platelet poor plasma by dRVVT |
-| 4552 | p-lupusak |  |  | 3055 | 2537 | 100% | name | 100 |  |  | N[146];A[10] | POS 4%, NEG 69% | P -Lupusantikoagulantti |  | Plasma |  | Lupus anticoagulant [Presence] in Platelet poor plasma |
-| 4553 | p-psavapaanosuustotaalista | % | % | 1613 | 1019 | 100% | name+unit+values | 0 | [10, 14, 16, 19, 21, 24, 27, 30, 36] |  |  |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 4554 | psatotaali+vapaa |  |  | 4929 | 3712 | 98% | name | 100 |  |  |  |  |  |  |  |  | Prostate specific Ag.total and Prostate specific Ag.free panel - Serum or Plasma |
-| 4555 | pt-näysaap |  |  | 6879 | 1553 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 4556 | pt-vainaja |  |  | 1763 | 1750 | 100% | name | 100 |  |  | N[612] |  |  |  | Patient |  |  |
-| 4557 | s-ffa | mmol/l | mmol/l | 518 | 96 | 100% | name+unit+values | 0 | [0.03, 0.04, 0.08, 0.13, 0.19, 0.28, 0.44, 0.58, 0.75] |  |  |  |  | Rasvahapot, vapaat | Serum |  | Fatty acids.non-esterified [Moles/volume] in Serum or Plasma |
-| 4558 | s-keliakia,totaaliiga |  |  | 1052 | 970 | 100% | name | 100 |  |  | N[241] | ABOVE 24% |  |  | Serum |  | IgA [Mass/volume] in Serum or Plasma |
-| 4559 | s-korsol | nmol/l | nmol/l | 49018 | 22429 | 95% | name+unit+values | 0 | [139, 245, 308, 359, 408, 457, 513, 583, 693] | AF[150,650] AM[150,650] MF[150,650] MM[150,650] | N[14500];A[5044];L[832];LL[727];H[3751] |  | S -Kortisoli |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma |
-| 4560 | s-korsol |  |  | 2353 | 1697 | 5% | name | 100 |  | AF[150,650] AM[150,650] MF[150,650] | N[38];A[789];L[129];LL[229];H[17] | ABOVE <1%, BELOW 53% | S -Kortisoli |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma |
-| 4561 | s-kortisoli | nmol/l | nmol/l | 821 | 367 | 98% | name+unit+values | 0 | [189, 331, 396, 440, 487, 531, 590, 654, 778] | AF[150,650] | N[17];A[239] |  |  |  | Serum |  | Cortisol [Moles/volume] in Serum or Plasma |
-| 4562 | u-tutk/ottotapa |  |  | 5923 | 4065 | 100% | name | 100 |  |  | N[1556] |  |  |  | Urine |  | Specimen collection method in Urine |
-| 4563 | ultramaxtutkimusvastaanotolla |  |  | 1028 | 428 | 100% | name | 100 |  |  |  | NEG 8% |  |  |  |  |  |
-| 4564 | vb-vklaaja |  |  | 1213 | 527 | 100% | name | 100 |  |  | A[494] |  |  |  | Venous blood |  | Blood gas and electrolytes panel - Venous blood |
-| 4565 | väsymyslaaja |  |  | 780 | 761 | 100% | name | 100 |  |  |  |  |  |  |  |  | Fatigue panel |
-| 4566 | zb-vklaaja |  |  | 1833 | 586 | 100% | name | 100 |  |  |  |  |  |  | Central blood |  | Blood gas and electrolytes panel - Central venous blood |
+| 4544 | -liik.ab | % | % | 112 | 95 | 85% | name+unit+values | 0 | [16, 26, 33, 36, 39, 43, 48, 56, 64] |  | N[85];L[27] |  |  |  |  |  | Spermatozoa.progressive/Spermatozoa in Semen |
+| 4545 | -liik.abc | % | % | 112 | 95 | 85% | name+unit+values | 0 | [30, 40, 47, 49, 53, 57, 61, 67, 71] |  | N[88];L[24] |  |  |  |  |  | Spermatozoa.motile/Spermatozoa in Semen |
+| 4546 | -liik.im | % | % | 4159 | 1283 | 100% | name+unit+values | 0.05 | [2, 7, 18, 29, 38, 46, 54, 62, 74] |  | N[2232] |  |  |  |  |  | Spermatozoa.immotile/Spermatozoa in Semen |
+| 4547 | -liik.np | % | % | 4158 | 1282 | 100% | name+unit+values | 0 | [1, 2, 4, 5, 6, 8, 9, 12, 15] |  | N[2231] |  |  |  |  |  | Spermatozoa.non-progressive/Spermatozoa in Semen |
+| 4548 | -liik.pr | % | % | 4165 | 1283 | 98% | name+unit+values | 0 | [16, 27, 36, 44, 53, 62, 74, 88, 96] | AM[32,] MM[32,] | N[1793];A[360];L[605] |  |  |  |  |  | Spermatozoa.progressive/Spermatozoa in Semen |
+| 4549 | -liikk.a | % | % | 410 | 159 | 89% | name+unit+values | 0 | [0, 0, 0, 1, 2, 5, 8, 12, 19] |  |  |  |  |  |  |  | Spermatozoa.rapid progressive/Spermatozoa in Semen |
+| 4550 | -liikk.b | % | % | 414 | 160 | 90% | name+unit+values | 0 | [22, 32, 37, 43, 50, 57, 63, 73, 82] |  |  |  |  |  |  |  | Spermatozoa.slow progressive/Spermatozoa in Semen |
+| 4551 | -liikk.c | % | % | 414 | 160 | 90% | name+unit+values | 0 | [2, 3, 5, 6, 8, 10, 12, 14, 17] |  |  |  |  |  |  |  | Spermatozoa.non-progressive/Spermatozoa in Semen |
+| 4552 | -liikk.d | % | % | 416 | 160 | 90% | name+unit+values | 0 | [1, 4, 11, 24, 32, 39, 45, 52, 64] |  |  |  |  |  |  |  | Spermatozoa.immotile/Spermatozoa in Semen |
+| 4553 | -llajitt |  |  | 369 | 322 | 100% | name | 100 |  |  | N[144] |  |  |  |  |  | Leukocyte differential panel - Blood |
+| 4554 | as-l/liusk | % | % | 221 | 100 | 55% | name+unit+values | 0 | [4, 7, 12, 17, 34, 51, 64, 75, 86] |  |  |  |  |  | Ascitic fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal fluid |
+| 4555 | as-l/liusk |  |  | 182 | 83 | 45% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal fluid |
+| 4556 | as-l/yksit | % | % | 221 | 100 | 55% | name+unit+values | 0 | [14, 25, 36, 49, 66, 83, 89, 93, 96] |  |  |  |  |  | Ascitic fluid |  | Mononuclear cells/100 leukocytes in Peritoneal fluid |
+| 4557 | as-l/yksit |  |  | 182 | 83 | 45% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  | Mononuclear cells/100 leukocytes in Peritoneal fluid |
+| 4558 | b-liuskat | e9/l | e9/l | 28127 | 8520 | 99% | name+unit+values | 0 | [1.93, 2.47, 2.91, 3.34, 3.79, 4.31, 4.97, 5.87, 7.59] | AF[1.6,6.2] AM[1.6,6.2] MF[1.6,6.2] MM[1.6,6.2] | A[6390] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 4559 | b-liuskat |  |  | 282 | 233 | 1% | name+values | 74.82 | [2.05, 2.48, 2.81, 3.25, 3.58, 4.05, 5.55, 6.05, 8.22] | AF[1.6,6.2] AM[1.6,6.2] | A[16] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
+| 4560 | b-lydiff-t |  |  | 2267 | 1104 | 100% | name | 100 |  |  | N[738] |  |  |  | Blood |  | T-cell subsets panel - Blood |
+| 4561 | b-lydikll |  |  | 737 | 589 | 100% | name | 100 |  |  | N[265] |  |  |  | Blood |  | Leukemia/Lymphoma immunophenotyping panel - Blood |
+| 4562 | b-multiplateadp |  |  | 152 | 137 | 100% | name+values | 1.97 | [16, 23, 27, 30, 34, 41, 50, 58, 74] |  | N[33];A[119] |  |  |  | Blood |  | Platelet aggregation.adenosine diphosphate induced in Blood |
+| 4563 | b-pb | umol/l | umol/l | 225 | 150 | 33% | name+unit+values | 1.33 | [0.06, 0.09, 0.11, 0.12, 0.15, 0.17, 0.25, 0.41, 0.91] | AF[,0.06] AM[0,0.09] | N[46];A[18];H[56] |  | B -Lyijy |  | Blood |  | Lead [Moles/volume] in Blood |
+| 4564 | b-pb |  |  | 415 | 314 | 61% | name | 100 |  | AM[,0.09] | N[63];A[8] | BELOW 53% | B -Lyijy |  | Blood |  | Lead [Moles/volume] in Blood |
+| 4565 | bm-lydikll |  |  | 521 | 450 | 100% | name | 100 |  |  | N[166] |  |  |  | Bone marrow |  | Leukemia/Lymphoma immunophenotyping panel - Bone marrow |
+| 4566 | crl-mitta |  |  | 105 | 105 | 54% | name | 100 |  |  |  |  |  |  |  |  | Crown rump length [Length] in Fetus by US |
+| 4567 | fp-lipaas | u/l | u/l | 2257 | 508 | 96% | name+unit+values | 0 | [20, 26, 31, 34, 37, 41, 46, 54, 71] | AF[,50] AM[,50] MM[,50] | N[697];A[420];H[48] |  |  | Lipaasi | Fasting plasma |  | Lipase [Enzymatic activity/volume] in Serum or Plasma --fasting |
+| 4568 | fp-lipaasi | u/l | u/l | 110 | 51 | 100% | name+unit | 0 |  |  | N[19];A[38];H[17] |  |  |  | Fasting plasma |  | Lipase [Enzymatic activity/volume] in Serum or Plasma --fasting |
+| 4569 | fp-lipider |  |  | 1068 | 760 | 100% | name | 100 |  |  | N[1068] |  |  |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
+| 4570 | fp-lipidi |  |  | 1818 | 941 | 100% | name | 100 |  |  |  |  |  |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
+| 4571 | fp-lipidit |  |  | 364650 | 127247 | 100% | name | 100 |  |  | N[65522] |  | fP-Lipidit |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
+| 4572 | fp-lipidit(pi) |  |  | 1068 | 628 | 100% | name | 100 |  |  | N[1068] |  |  |  | Fasting plasma |  | Lipid panel - Serum or Plasma --fasting |
+| 4573 | fs-lipaas | u/l | u/l | 2067 | 381 | 99% | name+unit+values | 0 | [17, 22, 26, 30, 35, 41, 48, 61, 95] | AF[13,60] AM[13,60] | N[386];A[402];H[56] |  | fS-Lipaasi |  | Fasting serum |  | Lipase [Enzymatic activity/volume] in Serum or Plasma --fasting |
+| 4574 | fs-lipalat |  |  | 2055 | 1547 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  | Lipid and Alanine aminotransferase panel - Serum or Plasma --fasting |
+| 4575 | fs-lipider |  |  | 297 | 172 | 100% | name | 96.63 |  | AF[0,5] |  |  |  |  | Fasting serum |  | Lipid panel - Serum or Plasma --fasting |
+| 4576 | fs-lipidit | g/l | g/l | 161 | 124 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,5] | N[150];A[11] |  | fS-Lipidit |  | Fasting serum |  | Lipids.total [Mass/volume] in Serum or Plasma --fasting |
+| 4577 | fs-lipidit | mmol/l | mmol/l | 512 | 127 | 0% | name+unit+values | 0 | [0.94, 1.23, 1.5, 1.79, 2.44, 3.4, 4, 5, 5.6] | AF[0,5] | N[8];A[20];L[12];H[162] |  | fS-Lipidit |  | Fasting serum |  | Lipids.total [Moles/volume] in Serum or Plasma --fasting |
+| 4578 | fs-lipidit | paketti | paketti | 259 | 220 | 0% | name+unit+values | 0 | [0, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[131] |  | fS-Lipidit |  | Fasting serum |  | Lipid panel - Serum or Plasma --fasting |
+| 4579 | fs-lipidit |  |  | 147640 | 72060 | 99% | name | 99.95 |  |  | N[28807];A[70] | POS <1% | fS-Lipidit |  | Fasting serum |  | Lipid panel - Serum or Plasma --fasting |
+| 4580 | l-liusk | % | % | 2756 | 855 | 95% | name+unit+values | 0 | [13, 27, 36, 44, 50, 56, 62, 69, 77] | AF[40,75] AM[40,75] | A[1272] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 4581 | l-liusk |  |  | 149 | 88 | 5% | name+values | 12.75 | [11, 15, 18, 23, 28, 33, 37, 41, 77] | AF[40,75] AM[40,75] | A[121] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 4582 | l-liuska | % | % | 4519 | 1275 | 98% | name+unit+values | 0 | [10, 22.5, 35, 44, 51, 58, 64, 71, 79] | AF[40,75] AM[40,75] | N[63];A[2126] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 4583 | l-liuska |  |  | 112 | 78 | 2% | name | 24.11 |  | AF[40,75] AM[40,75] | N[34];A[42] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 4584 | l-liuskat | % | % | 31510 | 8828 | 99% | name+unit+values | 0 | [40, 47, 52, 55, 59, 62, 66, 71, 78] | AF[37,75] AM[37,75] MF[37,75] MM[37,75] | A[5983] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 4585 | l-liuskat |  |  | 208 | 167 | 1% | name | 100 |  | AF[37,75] AM[37,75] |  |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 4586 | li-l/liusk | % | % | 148 | 94 | 11% | name+unit+values | 0 | [0, 4, 10, 30, 46, 55, 68, 76, 89] |  |  |  |  |  | Cerebrospinal fluid |  | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 4587 | li-l/liusk |  |  | 1177 | 936 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 4588 | li-l/yksit | % | % | 148 | 94 | 11% | name+unit+values | 0 | [11, 24, 32, 45, 54, 70, 90, 96, 100] |  |  |  |  |  | Cerebrospinal fluid |  | Mononuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 4589 | li-l/yksit |  |  | 1176 | 935 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Mononuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 4590 | li-liuskat |  |  | 101 | 93 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Polymorphonuclear cells in Cerebral spinal fluid |
+| 4591 | lieriöt | e6/l | e6/l | 32470 | 15827 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.28, 0.42, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[12895];A[1004];H[1826] |  |  |  |  |  | Casts [#/volume] in Urine |
+| 4592 | lieriöt |  |  | 1087 | 982 | 3% | name | 100 |  |  | N[516] | BELOW 45% |  |  |  |  | Casts [#/volume] in Urine |
+| 4593 | lipidit | mmol/l | mmol/l | 119 | 112 | 1% | name+unit+values | 0 | [2.4, 2.8, 3, 3.3, 3.6, 4, 4.4, 4.8, 5.2] |  | H[14] |  |  | Lipidit |  |  | Lipids.total [Moles/volume] in Serum or Plasma |
+| 4594 | lipidit |  |  | 12272 | 8353 | 99% | name | 100 |  |  | N[1068] |  |  | Lipidit |  |  | Lipid panel - Serum or Plasma |
+| 4595 | lipidit,paasto |  |  | 1810 | 1169 | 100% | name | 100 |  |  | N[30] |  |  |  |  |  | Lipid panel - Serum or Plasma --fasting |
+| 4596 | lipidit,plasma |  |  | 17803 | 8642 | 100% | name | 100 |  |  | N[1278] |  |  |  |  |  | Lipid panel - Serum or Plasma |
+| 4597 | p-lipidit |  |  | 77378 | 33956 | 100% | name | 100 |  |  | N[6370] |  | P -Lipidit |  | Plasma |  | Lipid panel - Serum or Plasma |
+| 4598 | pf-l/liusk | % | % | 332 | 252 | 75% | name+unit+values | 0 | [2, 4, 6, 11, 17, 26, 40, 58, 77] |  | A[53] |  |  |  | Pleural fluid |  | Polymorphonuclear cells/100 leukocytes in Pleural fluid |
+| 4599 | pf-l/liusk |  |  | 108 | 88 | 25% | name | 100 |  |  |  |  |  |  | Pleural fluid |  | Polymorphonuclear cells/100 leukocytes in Pleural fluid |
+| 4600 | pf-l/yksit | % | % | 332 | 252 | 75% | name+unit+values | 0 | [23, 42, 60, 74, 83, 89, 94, 96, 98] |  | A[53] |  |  |  | Pleural fluid |  | Mononuclear cells/100 leukocytes in Pleural fluid |
+| 4601 | pf-l/yksit |  |  | 108 | 88 | 25% | name | 100 |  |  |  |  |  |  | Pleural fluid |  | Mononuclear cells/100 leukocytes in Pleural fluid |
+| 4602 | pt-lis |  |  | 258 | 228 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4603 | s-ldpit | u/l | u/l | 146 | 140 | 81% | name+unit+values | 0.68 | [154, 168, 188, 197, 205, 213, 233, 252, 301] |  | N[13];A[40];H[7] |  |  |  | Serum |  | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma |
+| 4604 | s-lipalat |  |  | 4025 | 2974 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Lipid and Alanine aminotransferase panel - Serum or Plasma |
+| 4605 | s-lipidit |  |  | 8341 | 6704 | 100% | name | 100 |  |  | N[2232] |  | S -Lipidit |  | Serum |  | Lipid panel - Serum or Plasma |
+| 4606 | s-lipiditeipaast |  |  | 331 | 276 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Lipid panel - Serum or Plasma |
+| 4607 | sy-l/liusk | % | % | 683 | 518 | 65% | name+unit+values | 0 | [10, 23, 45, 62, 74, 81, 87, 91, 95] |  | A[59] |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
+| 4608 | sy-l/liusk |  |  | 360 | 313 | 35% | name | 96.94 |  |  | N[23] |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
+| 4609 | sy-l/yksit | % | % | 683 | 518 | 65% | name+unit+values | 0 | [5, 9, 13, 19, 26, 38, 55, 77, 90] |  | A[59] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
+| 4610 | sy-l/yksit |  |  | 360 | 313 | 35% | name | 96.94 |  |  | N[23] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
+| 4611 | u-lier | e6/l | e6/l | 370269 | 108127 | 98% | name+unit+values | 0.06 | [0, 0, 0, 0, 0, 0, 0.13, 1, 2] | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[151019];A[8860];H[6158] |  |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4612 | u-lier |  |  | 5661 | 4569 | 2% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1783];A[163];H[107] | NEG <1%, ABOVE 5%, BELOW <1% |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4613 | u-lieri?t | e6/l | e6/l | 408 | 296 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,1] | N[380];A[28] |  |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4614 | u-lieriö | e6/l | e6/l | 5122 | 1640 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.1, 1] | AF[,1] AM[,1] MF[,1] | N[17];A[733] |  |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4615 | u-lieriö |  | e6/l | 2459 | 1022 | 32% | name+unit+values | 14.4 | [0, 0, 0, 0, 0.11, 0.11, 0.23, 0.34, 0.81] | AF[,1] AM[,1] | N[25];A[395] | POS <1% |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4616 | u-lieriöt | e6/l | e6/l | 83480 | 34112 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.14, 0.42, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[15783];A[5341];H[1040] |  |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4617 | u-lieriöt | u/field | u/field | 278 | 201 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  | Urine |  | Casts [#/area] in Urine |
+| 4618 | u-lieriöt |  |  | 1415 | 1171 | 2% | name | 100 |  | AF[0,1] AM[0,1] | N[388];A[45] | ABOVE 2%, BELOW 7% |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4619 | u-lierla | e6/l | e6/l | 2609 | 1465 | 97% | name+unit+values | 0.04 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[,10] AM[,10] | A[15] |  |  |  | Urine |  | Casts [#/volume] in Urine |
+| 4620 | u-liuska |  |  | 1678 | 1203 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
+| 4621 | u-liuska- |  |  | 402 | 261 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
 

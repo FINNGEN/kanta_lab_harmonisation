@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,57 +158,67 @@ Here is group 76 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3502 | -bakteeri,viljely |  |  | 826 | 614 | 100% | name | 100 |  |  | A[55] |  |  |  |  |  |
-| 3503 | -bakteeri,värjäys |  |  | 1429 | 762 | 100% | name | 100 |  |  | A[53] |  |  |  |  |  |
-| 3504 | -bakteeriviljely,aerobi |  |  | 6373 | 2808 | 100% | name | 100 |  |  | N[119] | NEG 90% |  |  |  |  |
-| 3505 | -bakteeriviljely,anaerobi |  |  | 6364 | 2805 | 100% | name | 100 |  |  | N[130] | NEG 90% |  |  |  |  |
-| 3506 | -baktvi |  |  | 1842 | 1440 | 100% | name | 100 |  |  | N[94] |  | -Bakteeri, viljely |  |  |  |
-| 3507 | -baktvr |  |  | 22911 | 13298 | 100% | name | 100 |  |  | N[1111];A[642] | POS <1%, NEG <1% | -Bakteeri, värjäys |  |  |  |
-| 3508 | -strjvi |  |  | 4358 | 3639 | 100% | name | 100 |  |  | N[1091];A[1346] | NEG 3% | -Streptococcus, jatkoviljely (seulottu näyte) |  |  |  |
-| 3509 | b-bakteeri,jatkoviljely |  |  | 1113 | 534 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Blood |  |
-| 3510 | b-bakteeri,jatkoviljely(verestä),seulottunäyte |  |  | 745 | 315 | 100% | name | 100 |  |  | A[513] |  |  |  | Blood |  |
-| 3511 | b-bakteeri,jatkoviljely,seulottunäyte |  |  | 1027 | 459 | 100% | name | 100 |  |  | N[97];A[854] | NEG 1% |  |  | Blood |  |
-| 3512 | b-bakteeri,veriviljely |  |  | 3494 | 1791 | 100% | name | 100 |  |  | N[46] | NEG 16% |  |  | Blood |  |
-| 3513 | b-bakteeri,veriviljely,seulonta |  |  | 753 | 327 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3514 | b-bakteeri,viljely |  |  | 4673 | 2272 | 100% | name | 100 |  |  | N[574];A[38] | POS 2%, NEG 36% |  |  | Blood |  |
-| 3515 | b-bakteeri,viljely,seulonta |  |  | 7807 | 2297 | 100% | name | 100 |  |  |  | NEG 90% |  |  | Blood |  |
-| 3516 | b-bakteeri,viljelyverestä |  |  | 5977 | 2497 | 100% | name | 100 |  |  | N[38] | POS <1%, NEG 9% |  |  | Blood |  |
-| 3517 | b-baktjvi |  |  | 31163 | 14815 | 100% | name | 100 |  |  | N[3461];A[7300] | NEG <1% | B -Bakteeri, jatkoviljely |  | Blood |  |
-| 3518 | b-baktvi |  |  | 536752 | 126945 | 100% | name | 100 |  |  | N[95458];A[4115] | POS <1%, NEG 63% | B -Bakteeri, viljely |  | Blood |  |
-| 3519 | bakteeri,jatkoviljelyvirtsasta |  |  | 5410 | 2089 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
-| 3520 | bakteeri,jatkoviljelyvirtsastakäytössä |  |  | 1253 | 551 | 100% | name | 100 |  |  | A[468] | NEG <1% |  |  |  |  |
-| 3521 | bakteeri,maljaviljely,virtsasta |  |  | 1132 | 714 | 100% | name | 100 |  |  | A[172] | NEG <1% |  |  |  |  |
-| 3522 | bakteeri,seulontajaviljely |  |  | 12989 | 4371 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
-| 3523 | bakteeri,viljely(verestä) |  |  | 4372 | 1442 | 100% | name | 100 |  |  |  | NEG 63% |  |  |  |  |
-| 3524 | bakteeri,viljely(virtsasta) |  |  | 11308 | 5206 | 100% | name | 100 |  |  |  | NEG 6% |  |  |  |  |
-| 3525 | bakteeri,viljely,verestä |  |  | 7627 | 2441 | 100% | name | 100 |  |  |  | NEG <1% |  |  |  |  |
-| 3526 | bakteeri,viljely,virtsasta |  |  | 3297 | 1305 | 100% | name | 100 |  |  | N[16] | NEG 3% |  |  |  |  |
-| 3527 | bakteeri,viljelyvirtsasta |  |  | 12744 | 4291 | 100% | name | 100 |  |  | N[13] | NEG 27% |  |  |  |  |
-| 3528 | bakteeri,värjäys |  |  | 1102 | 559 | 100% | name | 100 |  |  | A[24] |  |  |  |  |  |
-| 3529 | bakteerit,virtsa |  |  | 9687 | 3292 | 100% | name | 100 |  |  | N[34] | NEG 67% |  |  |  |  |
-| 3530 | bakteeritvirtsasta |  |  | 6814 | 5260 | 100% | name | 100 |  |  | A[673] | POS 18%, NEG 77% |  |  |  |  |
-| 3531 | bakteeriviljelyverestä |  |  | 752 | 406 | 100% | name | 100 |  |  |  | POS 1%, NEG 7% |  |  |  |  |
-| 3532 | ex-baktvi |  |  | 15349 | 5822 | 100% | name | 100 |  |  | N[773];A[3006] | NEG <1% | Ex-Bakteeri, viljely |  | Expectorate (sputum) |  |
-| 3533 | ex-baktvr |  |  | 3217 | 1442 | 100% | name | 100 |  |  | N[28];A[51] |  |  | Bakteeri, värjäys; -Bakteeri, värjäys | Expectorate (sputum) |  |
-| 3534 | fl-bakteeri,värjäys(jorvinpyyntö) |  |  | 605 | 471 | 100% | name | 100 |  |  | A[195] |  |  |  | Vaginal discharge |  |
-| 3535 | fl-baktvr |  |  | 12518 | 7927 | 100% | name | 100 |  |  | N[2164];A[3113] |  | Fl-Bakteeri, värjäys |  | Vaginal discharge |  |
-| 3536 | li-baktvi |  |  | 7493 | 4953 | 100% | name | 100 |  |  | N[776];A[147] | NEG 11% | Li-Bakteeri, viljely |  | Cerebrospinal fluid |  |
-| 3537 | li-baktvr |  |  | 3826 | 2441 | 100% | name | 100 |  |  | N[801] | NEG 31% | Li-Bakteeri, värjäys |  | Cerebrospinal fluid |  |
-| 3538 | ps-baktvi |  |  | 4056 | 3708 | 100% | name | 100 |  |  | N[424];A[206] |  | Ps-Bakteeri, viljely |  | Pharyngeal secretion |  |
-| 3539 | ps-strjvi |  |  | 8075 | 6309 | 100% | name | 100 |  |  | N[80];A[3297] | POS <1%, NEG 2% |  | -Streptococcus, jatkoviljely (seulottu näyte) | Pharyngeal secretion |  |
-| 3540 | pu-bakteeri,viljely1 |  |  | 858 | 451 | 100% | name | 100 |  |  |  |  |  |  | Pus |  |
-| 3541 | sy-baktvr |  |  | 1233 | 955 | 100% | name | 100 |  |  |  | NEG 87% |  | Bakteeri, värjäys; -Bakteeri, värjäys | Synovial fluid |  |
-| 3542 | u-baktalv |  |  | 2264 | 1606 | 100% | name | 99.43 |  |  | N[26];A[38] | NEG 11% | U -Bakteeri, aluslasiviljely |  | Urine |  |
-| 3543 | u-bakteeri,jatkoviljely |  |  | 15912 | 7949 | 100% | name | 100 |  |  | N[252];A[5208] | NEG 2% |  |  | Urine |  |
-| 3544 | u-bakteeri,jatkoviljely,herkkyydet |  |  | 557 | 296 | 100% | name | 100 |  |  |  | NEG 14% |  |  | Urine |  |
-| 3545 | u-bakteeri,jatkoviljely,seulottunäyte |  |  | 10854 | 5348 | 100% | name | 100 |  |  | N[1908];A[6600] | POS <1%, NEG 7% |  |  | Urine |  |
-| 3546 | u-bakteeri,jatkoviljelyseulottunäyte |  |  | 988 | 394 | 100% | name | 100 |  |  | A[229] |  |  |  | Urine |  |
-| 3547 | u-bakteeri,viljely |  |  | 61500 | 27838 | 100% | name | 100 |  |  | N[5172];A[55] | POS 3%, NEG 13%, ABOVE <1%, BELOW <1% |  |  | Urine |  |
-| 3548 | u-bakteeri,viljely(virtsa) |  |  | 1056 | 577 | 100% | name | 100 |  |  |  | NEG 5% |  |  | Urine |  |
-| 3549 | u-bakteeri,viljelyvirtsasta |  |  | 5966 | 2111 | 100% | name | 100 |  |  | N[796] | POS 7%, NEG 34% |  |  | Urine |  |
-| 3550 | u-bakteerijatkoviljely,seulottunäyte |  |  | 7315 | 3737 | 100% | name | 100 |  |  | N[283];A[269] | NEG <1% |  |  | Urine |  |
-| 3551 | u-bakteerit,lausunt |  |  | 22902 | 9235 | 100% | name | 100 |  |  | N[14026] | NEG 62% |  |  | Urine |  |
-| 3552 | u-baktevi |  |  | 19430 | 7823 | 100% | name | 100 |  |  | N[1059];A[625] | NEG 4% | U -Bakteeri, erikoisviljely |  | Urine |  |
-| 3553 | u-baktjvi |  |  | 421434 | 133768 | 100% | name | 100 |  |  | N[39824];A[100986] | POS <1%, NEG 6% | U -Bakteeri, jatkoviljely |  | Urine |  |
-| 3554 | u-baktvi |  |  | 1406212 | 298630 | 100% | name | 100 |  |  | N[193752];A[19790] | POS 4%, NEG 28%, ABOVE <1%, BELOW <1% | U -Bakteeri, viljely |  | Urine |  |
+| 3336 | -vainajansäilytys |  |  | 329 | 329 | 100% | name | 100 |  |  | N[66] |  |  |  |  |  |
+| 3337 | -väri |  |  | 1757 | 1266 | 100% | name | 100 |  |  | N[801] |  |  |  |  |  |
+| 3338 | ab-vklaaja |  |  | 4877 | 2373 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3339 | b-6-tgn | pmol/02ml | pmol/02ml | 369 | 251 | 25% | name+unit+values | 0 | [77, 102, 129, 148, 176, 201, 226, 271, 363] |  |  |  |  |  | Blood |  |
+| 3340 | b-6-tgn | umol/l | umol/l | 116 | 83 | 8% | name+unit+values | 0 | [1.5, 2, 2.5, 2.7, 3, 3.2, 3.8, 4.4, 6.1] |  | A[9] |  |  |  | Blood |  |
+| 3341 | b-6-tgn |  |  | 967 | 554 | 67% | name+values | 23.68 | [79, 110, 130, 157, 182, 211, 242, 289, 386] |  | N[317] | BELOW 6% |  |  | Blood |  |
+| 3342 | b-verensokeripikatesti |  |  | 146 | 118 | 100% | name+values | 0.68 | [5.9, 6.3, 6.7, 7.6, 8.1, 9.2, 10.3, 12.7, 17.3] |  | N[94] |  |  |  | Blood |  |
+| 3343 | b-vervi1 |  |  | 514 | 328 | 100% | name | 100 |  |  | A[14] | NEG 93% |  |  | Blood |  |
+| 3344 | b-vervi2 |  |  | 575 | 363 | 100% | name | 100 |  |  | A[9] | NEG 95% |  |  | Blood |  |
+| 3345 | b-xveri |  |  | 896 | 442 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3346 | cb-vklaaja |  |  | 1672 | 576 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3347 | e-vr-ty2 |  |  | 113 | 111 | 100% | name | 100 |  |  | N[36] |  |  |  | Erythrocyte |  |
+| 3348 | e-vrtark |  |  | 285513 | 116230 | 100% | name | 100 |  |  | N[75863] |  |  |  | Erythrocyte |  |
+| 3349 | hb-vieri |  |  | 396 | 229 | 100% | name+values | 0 | [97, 109, 118, 126, 131, 135, 140, 145, 152] | AF[117,168] | N[280];L[108];H[8] |  |  |  | Hemoglobin |  |
+| 3350 | li-vireia |  |  | 173 | 164 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3351 | li-väri |  |  | 162 | 135 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3352 | li-värinat |  |  | 393 | 254 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3353 | li-värisup |  |  | 139 | 113 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 3354 | pf-väri |  |  | 163 | 119 | 100% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 3355 | pt-vainaja |  |  | 1763 | 1750 | 100% | name | 100 |  |  | N[612] |  |  |  | Patient |  |
+| 3356 | pt-vitrif |  |  | 276 | 147 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3357 | rr |  |  | 7446 | 4591 | 100% | name | 100 |  |  | N[8] |  | Verenpaine |  |  |  |
+| 3358 | s-vehnjae | u/ml | u/ml | 480 | 439 | 56% | name+unit+values | 0 | [0.02, 0.03, 0.05, 0.09, 0.14, 0.28, 0.61, 1.2, 3.13] | AF[0,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[28];A[133];H[43] |  |  |  | Serum |  |
+| 3359 | s-vehnjae |  |  | 372 | 366 | 44% | name | 84.95 |  | AF[0,0.35] AM[,0.35] | N[51];H[17] | BELOW 38% |  |  | Serum |  |
+| 3360 | s-verensokeri |  |  | 267 | 245 | 100% | name+values | 0 | [74, 80, 84, 86, 90, 91, 92, 93, 95] |  |  |  |  |  | Serum |  |
+| 3361 | s-verialt |  |  | 169 | 137 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3362 | s-verikoh |  |  | 793 | 452 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3363 | s-veriläh |  |  | 936 | 824 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3364 | s-vet-koh |  |  | 875 | 475 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3365 | s-vireia |  |  | 224 | 207 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3366 | sensori | mmol/l | mmol/l | 1257 | 501 | 28% | name+unit+values | 0.08 | [5.6, 6.7, 7.4, 8.3, 8.9, 9.8, 10.7, 11.9, 13.9] |  |  |  |  |  |  |  |
+| 3367 | sensori |  |  | 3215 | 2140 | 72% | name | 99.07 |  |  |  |  |  |  |  |  |
+| 3368 | sp-vital |  |  | 115 | 102 | 86% | name | 100 |  |  |  |  |  |  | Sperm / semen |  |
+| 3369 | sy-väri |  |  | 507 | 309 | 100% | name | 100 |  |  | N[9] |  |  |  | Synovial fluid |  |
+| 3370 | ts-värj |  |  | 4902 | 3986 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 3371 | u-veri-0 |  |  | 129 | 83 | 100% | name | 100 |  |  | A[24] | POS 19%, NEG 81% |  |  | Urine |  |
+| 3372 | u-veri-ou |  |  | 1081 | 562 | 100% | name | 100 |  |  | A[295] | NEG 72% |  |  | Urine |  |
+| 3373 | u-väliepi | u/field | u/field | 194 | 155 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  |
+| 3374 | u-välimep | u/field | u/field | 200 | 179 | 71% | name+unit+values | 4.5 | [1, 1, 1, 1, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  |
+| 3375 | v-ica |  |  | 294 | 171 | 100% | name+values | 0.68 | [1.08, 1.12, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.27] |  | N[294] |  |  |  |  |  |
+| 3376 | v-na |  |  | 265 | 149 | 100% | name+values | 0.75 | [130, 134, 136, 138, 138, 139, 140, 141, 142] |  | N[265] |  |  | Natrium |  | Native preparation |
+| 3377 | vainaja |  |  | 148 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3378 | varanäytepyyntö,likvori |  |  | 301 | 155 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3379 | varanäytepyyntö,seerumi |  |  | 354 | 161 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3380 | vb-vklaaja |  |  | 1213 | 527 | 100% | name | 100 |  |  | A[494] |  |  |  | Venous blood |  |
+| 3381 | vehnä,ruok |  |  | 144 | 143 | 77% | name | 90.28 |  |  | A[14] | BELOW 90% |  |  |  |  |
+| 3382 | verenkuva+konediffi |  |  | 262 | 122 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3383 | verensokeri,tk:ntekemä |  |  | 300 | 255 | 100% | name+values | 0 | [5.1, 5.5, 5.9, 6.2, 6.5, 7, 7.6, 8.7, 10.8] |  | N[52] |  |  |  |  |  |
+| 3384 | verenvalkosolut | e9/l | e9/l | 3682 | 868 | 100% | name+unit+values | 0 | [4.7, 5.5, 6.2, 6.7, 7.3, 7.9, 8.6, 9.7, 11.2] | AF[3.4,8.2] AM[3.4,8.2] | N[2321];L[53];H[1308] |  |  |  |  |  |
+| 3385 | veri |  |  | 140 | 113 | 100% | name | 86.43 |  |  | N[57] | POS 6%, NEG 77% |  |  |  |  |
+| 3386 | veri-toim |  |  | 198 | 97 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3387 | veritapaturma,kohde |  |  | 137 | 87 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3388 | veritapaturma,lähde |  |  | 127 | 120 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3389 | veritapaturmatutk,kohde |  |  | 264 | 150 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3390 | veritartunnankohde |  |  | 347 | 190 | 100% | name | 100 |  |  | N[31] |  |  |  |  |  |
+| 3391 | vieri-crp |  |  | 624 | 228 | 100% | name+values | 11.86 | [2, 3.1, 5.2, 7.8, 11, 16, 27, 45, 77] |  |  | BELOW 11% |  |  |  |  |
+| 3392 | vieri-inr | inr | inr | 564 | 534 | 93% | name+unit+values | 1.6 | [0.9, 1, 1, 1, 1, 1.1, 1.1, 1.1, 1.4] |  | A[65] |  |  |  |  |  |
+| 3393 | virtaus |  |  | 157 | 75 | 96% | name | 100 |  |  |  |  |  |  |  |  |
+| 3394 | virtsam. | ml | ml | 1044 | 503 | 75% | name+unit+values | 0.48 | [460, 650, 900, 1100, 1500, 1700, 2000, 2400, 2900] |  | N[11] |  |  |  |  |  |
+| 3395 | virtsam. |  |  | 348 | 209 | 25% | name+values | 12.07 | [300, 440, 510, 600, 700, 850, 1100, 1700, 2400] |  | N[312] |  |  |  |  |  |
+| 3396 | virtsamärä? | ml | ml | 710 | 375 | 100% | name+unit+values | 0 | [1050, 1400, 1600, 1800, 2000, 2200, 2450, 2660, 3000] |  |  |  |  |  |  |  |
+| 3397 | virtsamäärä | ml | ml | 5138 | 3021 | 100% | name+unit+values | 0 | [1100, 1400, 1600, 1800, 2000, 2200, 2410, 2700, 3160] |  |  |  |  |  |  |  |
+| 3398 | zb-vklaaja |  |  | 1833 | 586 | 100% | name | 100 |  |  |  |  |  |  | Central blood |  |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,72 +158,67 @@ Here is group 123 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5330 | ab-hb-co | % | % | 316133 | 29488 | 100% | name+unit+values | 0 | [0.4, 0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1] | AF[0.4,2] AM[0.4,2] MF[0.4,2] MM[0.4,2] | N[222782];A[286];L[25804];H[17556] |  |  | Hemoglobiini, hiilimonoksidi | Arterial blood |  |
-| 5331 | ab-hb-co |  |  | 639 | 461 | 0% | name | 86.07 |  | AF[0.4,2] AM[0.4,2] | N[78];A[76] | BELOW 17% |  | Hemoglobiini, hiilimonoksidi | Arterial blood |  |
-| 5332 | ab-hemoglobiini,hiilimonoksidi | % | % | 657 | 408 | 98% | name+unit+values | 0 | [0.8, 1, 1.1, 1.3, 1.4, 1.6, 1.8, 2.1, 2.7] |  | H[131] |  |  |  | Arterial blood |  |
-| 5333 | ab-hiilimonoksidi-hb | % | % | 4809 | 2139 | 98% | name+unit+values | 0 | [0.4, 0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4, 1.8] | AF[0,3] AM[0,3] | N[3083];A[75] |  |  |  | Arterial blood |  |
-| 5334 | ab-kokonaishemoglobiini,verikaasuanalysaattorista | g/l | g/l | 4918 | 2178 | 100% | name+unit+values | 0 | [90, 98, 105, 113, 119, 125, 131, 138, 148] | AF[117,155] AM[134,167] | N[1163];A[2110];L[818];H[61] |  |  |  | Arterial blood |  |
-| 5335 | b-hb-a1c | % | % | 62555 | 36564 | 87% | name+unit+values | 0 | [5.3, 5.4, 5.6, 5.8, 5.9, 6.2, 6.5, 7, 7.8] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[5967];A[15680];H[12196] |  | B -Hemoglobiini-A1C, glykoitunut |  | Blood |  |
-| 5336 | b-hb-a1c | mmol/mol | mmol/mol | 7687 | 3578 | 11% | name+unit+values | 0 | [34, 36, 38, 39, 41, 43, 47, 52, 62] | AF[20,42] AM[20,42] MF[20,42] | N[1675];A[3310];H[68] |  | B -Hemoglobiini-A1C, glykoitunut |  | Blood |  |
-| 5337 | b-hb-a1c |  |  | 1238 | 1143 | 2% | name | 100 |  | AF[4,6] AM[4,6] | N[73];A[13];L[25] |  | B -Hemoglobiini-A1C, glykoitunut |  | Blood |  |
-| 5338 | b-hb-co | % | % | 85107 | 17740 | 90% | name+unit+values | 0 | [0.9, 1.2, 1.4, 1.6, 1.7, 1.9, 2, 2.3, 2.6] | AF[,3] AM[,3] MF[,2.3] MM[,2.3] | N[3389];A[5208];H[117] |  | B -Hemoglobiini, hiilimonoksidi |  | Blood |  |
-| 5339 | b-hb-co |  |  | 9351 | 2377 | 10% | name+values | 97.66 | [-0.4, -0.2, -0.2, -0.1, 0, 1, 1, 1, 2] | AF[,3] AM[,3] MF[,3] MM[,3] | A[273] |  | B -Hemoglobiini, hiilimonoksidi |  | Blood |  |
-| 5340 | b-hb-f | % | % | 645 | 135 | 53% | name+unit+values | 1.09 | [0, 0.8, 2, 5.5, 12.4, 22, 25, 27, 30] |  | N[206];A[88];H[322] |  | B -Hemoglobiini, fetaali |  | Blood |  |
-| 5341 | b-hb-f |  |  | 575 | 271 | 47% | name | 100 |  |  | N[433] | BELOW 97% | B -Hemoglobiini, fetaali |  | Blood |  |
-| 5342 | b-hb-vt | g/l | g/l | 6685 | 3535 | 100% | name+unit+values | 0 | [103, 113, 120, 126, 130, 135, 140, 146, 154] | AF[117,155] AM[134,167] | N[396];A[182];L[164];H[29] |  | B -Hemoglobiini, vieritutkimus |  | Blood |  |
-| 5343 | b-hba1c | % | % | 848 | 629 | 0% | name+unit+values | 0 | [5.3, 5.6, 5.8, 5.9, 6.1, 6.4, 6.8, 7.4, 8.5] | AF[4,6] AM[4,6] | N[21];A[320];H[57] |  | B -Hemoglobiini-A1c |  | Blood |  |
-| 5344 | b-hba1c | mmol | mmol | 1357 | 649 | 0% | name+unit+values | 0 | [34, 36, 38, 39, 41, 43, 46, 51, 61] | AF[20,42] AM[20,42] | A[438] |  | B -Hemoglobiini-A1c |  | Blood |  |
-| 5345 | b-hba1c | mmol/mol | mmol/mol | 2160569 | 405478 | 94% | name+unit+values | 0 | [33, 35, 37, 38, 40, 42, 45, 50, 60] | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[413656];A[502076];L[154];H[317096] |  | B -Hemoglobiini-A1c |  | Blood |  |
-| 5346 | b-hba1c |  |  | 140698 | 68255 | 6% | name | 100 |  | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[1291];A[1470];L[789];H[328] | ABOVE <1%, BELOW <1% | B -Hemoglobiini-A1c |  | Blood |  |
-| 5347 | b-hba1cvt | % | % | 7633 | 1183 | 32% | name+unit+values | 0 | [5.8, 6.1, 6.4, 6.6, 6.9, 7.2, 7.6, 8, 8.7] | AF[4,6] AM[4,6] | N[930];A[5127] |  | B -Hemoglobiini-A1c, vieritutkimus |  | Blood |  |
-| 5348 | b-hba1cvt | mmol/mol | mmol/mol | 15288 | 3739 | 65% | name+unit+values | 0.01 | [42, 46, 49, 52, 56, 59, 63, 68, 77] | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[1660];A[7039];H[1213] |  | B -Hemoglobiini-A1c, vieritutkimus |  | Blood |  |
-| 5349 | b-hba1cvt |  |  | 594 | 292 | 3% | name | 100 |  | AF[20,41] AM[20,41] | N[79];A[84] | ABOVE 4% | B -Hemoglobiini-A1c, vieritutkimus |  | Blood |  |
-| 5350 | b-hemoglobiini(oma) | g/l | g/l | 2852 | 1982 | 100% | name+unit+values | 0 | [102, 114, 121, 127, 131, 135, 139, 144, 151] | AF[117,155] AM[134,167] | N[1859];L[897];LL[40];H[56] |  |  |  | Blood |  |
-| 5351 | b-hemoglobiini,poc-tutkimus | g/l | g/l | 528 | 148 | 100% | name+unit+values | 0 | [116, 128, 132, 135, 138, 142, 145, 148, 155] | AF[117,155] AM[134,167] | N[398];L[107];H[23] |  |  |  | Blood |  |
-| 5352 | b-hemoglobiini,vieritutkimus |  |  | 510 | 355 | 87% | name+values | 0.2 | [97, 108, 117, 124, 129, 134, 141, 147, 155] |  |  |  |  |  | Blood |  |
-| 5353 | b-hemoglobiini-a1c | mmol/mol | mmol/mol | 112723 | 69273 | 100% | name+unit+values | 0 | [33, 35, 37, 38, 39, 41, 44, 48, 57] | AF[20,42] AM[20,42] MF[20,42] MM[20,42] | N[44084];A[24562];H[14561] |  |  |  | Blood |  |
-| 5354 | b-hemoglobiinipikahoitoyksiköt | g/l | g/l | 682 | 467 | 100% | name+unit+values | 0 | [92, 102, 110, 119, 125, 131, 137, 143, 153] |  | A[51];L[276];H[36] |  |  |  | Blood |  |
-| 5355 | b-hhb | % | % | 580 | 265 | 93% | name+unit+values | 0 | [0.4, 0.8, 1.3, 1.9, 2.5, 3.4, 4.5, 6.2, 9.3] |  |  |  |  | Hemoglobiini, ihmisen (kvant) | Blood |  |
-| 5356 | e-hemoglobiini(massa) | pg | pg | 115376 | 16506 | 100% | name+unit+values | 0 | [28, 29, 30, 30, 31, 31, 31, 32, 33] | AF[27,33] AM[27,33] MF[27,33] | N[4064];A[17259] |  |  |  | Erythrocyte |  |
-| 5357 | e-hemoglobiini(massakonsentraatio) | g/l | g/l | 45365 | 7875 | 100% | name+unit+values | 0 | [314, 320, 324, 327, 329, 332, 335, 339, 344] | AF[320,355] AM[320,355] | N[3478];A[9422] |  |  |  | Erythrocyte |  |
-| 5358 | e-hemoglobiini,keskimassa | pg | pg | 108774 | 45272 | 100% | name+unit+values | 0 | [28, 29, 29, 30, 30, 31, 31, 32, 33] | AF[27,33] AM[27,33] MF[25,33] MM[25,33] | N[98106];A[3635];L[3433];H[3303] |  |  |  | Erythrocyte |  |
-| 5359 | e-hemoglobiini,keskimassa,poc-tutkimus | pg | pg | 583 | 151 | 100% | name+unit+values | 0 | [28.1, 29, 29.6, 30, 30.5, 30.9, 31.4, 31.9, 32.4] | AF[27,33] AM[27,33] | N[536];L[27];H[20] |  |  |  | Erythrocyte |  |
-| 5360 | e-hemoglobiini,keskimassakonsentraatio | g/l | g/l | 162880 | 39427 | 100% | name+unit+values | 0 | [314, 320, 324, 327, 330, 332, 335, 339, 343] | AF[320,355] AM[320,355] MF[315,355] MM[320,355] | N[80653];A[15532];L[9401];H[138] |  |  |  | Erythrocyte |  |
-| 5361 | e-hemoglobiini,keskimassakonsentraatiopoc-tutkimus | g/l | g/l | 583 | 151 | 100% | name+unit+values | 0 | [318, 323, 325, 328, 331, 333, 337, 340, 344] | AF[320,355] AM[320,355] | N[510] |  |  |  | Erythrocyte |  |
-| 5362 | e-mch | fl | fl | 772 | 636 | 0% | name+unit+values | 0 | [29, 29, 30, 30, 30, 31, 31, 32, 32] |  | N[749] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  |
-| 5363 | e-mch | pg | pg | 11775191 | 477026 | 99% | name+unit+values | 0.02 | [28, 29, 29, 30, 30, 31, 31, 32, 33] | AF[27,33] AM[27,33] MF[25,33] MM[25,33] | N[2896991];A[965546];L[240610];H[302934] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  |
-| 5364 | e-mch | pg/cell | pg/cell | 21295 | 2115 | 0% | name+unit+values | 0 | [27.4, 28.6, 29.2, 29.8, 30.2, 30.7, 31, 31.7, 32.4] | AF[27,33] | N[18633];A[2662] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  |
-| 5365 | e-mch |  |  | 97379 | 44253 | 1% | name | 100 |  | AF[27,33] AM[27,33] MF[27,33] MM[27,33] | N[2904];A[7637];L[223];H[25] |  | E -Hemoglobiini, keskimassa |  | Erythrocyte |  |
-| 5366 | e-mchc | g/l | g/l | 7596794 | 376152 | 99% | name+unit+values | 0 | [314, 320, 324, 328, 331, 333, 337, 340, 346] | AF[320,355] AM[320,355] MF[310,370] MM[310,370] | N[1948676];A[705820];L[636276];LL[5779];H[48937];HH[190] |  | E -Hemoglobiini, keskimassakonsentraatio |  | Erythrocyte |  |
-| 5367 | e-mchc |  |  | 69271 | 26156 | 1% | name | 100 |  | AF[320,355] AM[320,355] MF[320,355] MM[320,355] | N[2316];A[7164];L[311] | NEG <1%, ABOVE <1% | E -Hemoglobiini, keskimassakonsentraatio |  | Erythrocyte |  |
-| 5368 | f-hb-o |  |  | 2083 | 1054 | 100% | name | 100 |  |  | N[263];A[188] | POS 25%, NEG 68%, BELOW <1% | F -Hemoglobiini (kval) |  | Feces | Qualitative test (also semi-quantitative) |
-| 5369 | f-hemoglobiini,ihmisen(kval) |  |  | 667 | 521 | 100% | name | 100 |  |  | N[86];A[49] | POS 23%, NEG 73% |  |  | Feces |  |
-| 5370 | f-hemoglobiini,ihmisen(kvant) |  |  | 3089 | 2164 | 100% | name | 100 |  |  | N[47] | NEG 3%, ABOVE 8%, BELOW 65% |  |  | Feces |  |
-| 5371 | f-hemoglobiini,uloste(kvant) |  |  | 760 | 364 | 100% | name | 100 |  |  |  | BELOW 53% |  |  | Feces |  |
-| 5372 | f-hhb |  |  | 9523 | 6762 | 96% | name | 100 |  | AF[,15] AM[,15] | N[501] | NEG 5%, ABOVE 4%, BELOW 79% | F -Hemoglobiini, ihmisen (kvant) |  | Feces |  |
-| 5373 | f-hhb-o |  |  | 52417 | 22026 | 100% | name | 100 |  |  | N[9209];A[4224] | POS 25%, NEG 70%, BELOW <1% | F -Hemoglobiini, ihmisen (kval) |  | Feces | Qualitative test (also semi-quantitative) |
-| 5374 | f-hhbseul |  |  | 19209 | 19182 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% | F-Hemoglobiini, ihmisen, seulontatutkimus |  | Feces |  |
-| 5375 | hba1c |  |  | 2372 | 935 | 100% | name | 100 |  |  |  |  |  | Hemoglobiini-A1c |  |  |
-| 5376 | hemoglobiini(totaali),kapill | g/l | g/l | 3888 | 1545 | 95% | name+unit+values | 0 | [95, 104, 112, 120, 127, 133, 141, 149, 159] |  |  |  |  |  |  |  |
-| 5377 | hemoglobiini(totaali),kapillaariveri | g/l | g/l | 3565 | 1566 | 92% | name+unit+values | 0 | [99, 108, 116, 123, 129, 136, 142, 150, 160] |  | N[21] |  |  |  |  |  |
-| 5378 | hemoglobiini(totaali),koneveri | g/l | g/l | 503 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 5379 | hemoglobiini(totaali),laskimoveri | g/l | g/l | 7650 | 3840 | 95% | name+unit+values | 0 | [97, 108, 116, 123, 129, 135, 140, 146, 155] | AF[117,155] AM[134,167] | N[93];A[3549];L[35];H[7] |  |  |  |  |  |
-| 5380 | hemoglobiini(totaali),valtim | g/l | g/l | 750 | 303 | 88% | name+unit+values | 0 | [87, 92, 99, 106, 112, 121, 131, 143, 154] | AF[117,155] AM[134,167] | N[228];A[433] |  |  |  |  |  |
-| 5381 | hemoglobiini(totaali),valtimoveri | g/l | g/l | 1379 | 690 | 92% | name+unit+values | 0 | [89, 99, 108, 115, 123, 129, 135, 142, 153] | AF[117,155] AM[134,167] | N[82];A[438];L[346];H[34] |  |  |  |  |  |
-| 5382 | hemoglobiini,hiilimonoksidi,veri | % | % | 7839 | 3951 | 95% | name+unit+values | 0.01 | [0.8, 1, 1.1, 1.1, 1.2, 1.3, 1.5, 1.6, 2] | AF[,2.3] AM[,2.3] MF[,2.3] MM[,2.3] | N[221];A[547];H[26] |  |  |  |  |  |
-| 5383 | hemoglobiini,keskimassa | pg | pg | 1360 | 1054 | 100% | name+unit+values | 0 | [28, 29, 30, 30, 30, 31, 31, 32, 32] | AF[27,33] | N[1278];A[82] |  |  |  |  |  |
-| 5384 | hemoglobiini,pikatesti | g/l | g/l | 530 | 298 | 100% | name+unit+values | 0 | [114, 123, 129, 133, 137, 141, 145, 150, 158] |  | A[164] |  |  |  |  |  |
-| 5385 | hemoglobiini,verestä,vieritesti | g/l | g/l | 828 | 621 | 100% | name+unit+values | 0 | [90, 101, 111, 119, 125, 130, 137, 143, 152] |  |  |  |  |  |  |  |
-| 5386 | hemoglobiini-a1c | mmol/mol | mmol/mol | 535 | 472 | 60% | name+unit+values | 0 | [33, 35, 36, 37, 38, 40, 41, 44, 49] | AF[20,42] AM[20,42] | N[395];A[140] |  |  |  |  |  |
-| 5387 | hemoglobiini-a1c,glykoitunut(6128b-hba1c) | mmol/mol | mmol/mol | 754 | 522 | 100% | name+unit+values | 0 | [34, 36, 37, 38, 39, 40, 42, 44, 48] | AF[20,42] AM[20,42] | N[560];A[194] |  |  |  |  |  |
-| 5388 | hemoglobiini-a1c,glykoitunut(b-hba1c) | mmol/mol | mmol/mol | 1452 | 796 | 98% | name+unit+values | 0 | [33, 35, 36, 37, 38, 39, 41, 44, 50] | AM[20,42] | N[1109];A[343] |  |  |  |  |  |
-| 5389 | hemoglobiini-a1c,verestä | mmol/mol | mmol/mol | 1766 | 1278 | 99% | name+unit+values | 0 | [33, 35, 36, 38, 39, 42, 45, 50, 58] | AF[20,42] AM[20,42] | A[658] |  |  |  |  |  |
-| 5390 | u-hb-o | form | estimate | 3871 | 2713 | 1% | name+unit+values | 0 | [1, 1, 1, 1, 1, 2, 2, 2, 3] |  | N[88];A[606] | POS 81% | U -Hemoglobiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 5391 | u-hb-o |  |  | 380771 | 99995 | 99% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[116476];A[55154] | POS 28%, NEG 70% | U -Hemoglobiini (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 5392 | u-hemoglobiini(kval) |  |  | 17664 | 9015 | 100% | name+values | 98.14 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[1438];A[5164] | POS 32%, NEG 66% |  |  | Urine |  |
-| 5393 | vb-hb-co | % | % | 66974 | 21473 | 99% | name+unit+values | 0 | [0.3, 0.6, 0.8, 0.9, 1.1, 1.2, 1.4, 1.7, 2.2] | AF[0.4,2] AM[0.4,2] MF[0.4,2] MM[0.4,2] | N[26299];A[198];L[6813];H[2469] |  |  | Hemoglobiini, hiilimonoksidi | Venous blood |  |
-| 5394 | vb-hb-vt | g/l | g/l | 789 | 483 | 62% | name+unit+values | 0 | [111, 125, 132, 138, 143, 147, 152, 159, 166] |  | A[289] |  |  | Hemoglobiini, vieritutkimus | Venous blood |  |
-| 5395 | vb-hemoglobiini,hiilimonoksidi | % | % | 1362 | 561 | 98% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1, 1.1, 1.2, 1.4, 1.6, 2.2] |  |  |  |  |  | Venous blood |  |
-| 5396 | vb-hiilimonoksidi-hb | % | % | 16516 | 5878 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1, 1.1, 1.3, 1.4, 1.6, 2] | AF[0,3] AM[0,3] MF[0,3] MM[0,3] | N[10410];A[436] |  |  |  | Venous blood |  |
-| 5397 | vb-kokonaishemoglobiini,verikaasuanalysaattorista | g/l | g/l | 18294 | 6575 | 100% | name+unit+values | 0 | [95, 106, 115, 122, 129, 135, 141, 148, 157] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | N[5323];A[6483];L[2207];H[439] |  |  |  | Venous blood |  |
+| 5598 | -matolm |  |  | 166 | 136 | 100% | name | 100 |  |  | N[28];A[8] | NEG 14% | -Mato, lajimääritys |  |  |  |
+| 5599 | -sienlm |  |  | 200 | 162 | 100% | name | 100 |  |  | N[37] |  | -Sieni, lajimääritys |  |  |  |
+| 5600 | ab-be | mmol/l | mmol/l | 412646 | 49343 | 98% | name+unit+values | 0 | [-5.1, -2.9, -1.6, -0.6, 0.4, 1.3, 2.4, 3.7, 5.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[135778];A[76456];L[52005];LL[8];H[78847];HH[137] |  | aBE-emäsylimäärä |  | Arterial blood |  |
+| 5601 | ab-be |  |  | 6985 | 2241 | 2% | name | 100 |  | AF[-2.5,2.5] AM[-2.5,2.5] | N[49];A[3389] |  | aBE-emäsylimäärä |  | Arterial blood |  |
+| 5602 | ab-emäsylimäärä | mmol/l | mmol/l | 19174 | 6270 | 100% | name+unit+values | 0 | [-5.9, -3.3, -1.9, -0.8, 0.3, 1.3, 2.4, 4, 6.6] | AF[-2.5,2.5] AM[-2.5,2.5] | N[3429];A[7360];L[1462];H[1701] |  |  |  | Arterial blood |  |
+| 5603 | baktlm |  |  | 897 | 357 | 100% | name | 100 |  |  |  |  |  | -Bakteeri, aerobinen lajimääritys |  |  |
+| 5604 | basofiilienabs.määrä | e9/l | e9/l | 178 | 80 | 100% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.05, 0.06] |  | N[178] |  |  |  |  |  |
+| 5605 | cb-be | mmol/l | mmol/l | 101016 | 25864 | 99% | name+unit+values | 0 | [-4.8, -2.7, -1.3, -0.3, 0.6, 1.5, 2.6, 4, 6.5] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[3342];A[45865];L[1783];H[2997] |  | cBE-emäsylimäärä |  | Capillary blood |  |
+| 5606 | cb-be |  |  | 1262 | 1032 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MF[-2.5,2.5] MM[-2.5,2.5] | N[12];A[74] |  | cBE-emäsylimäärä |  | Capillary blood |  |
+| 5607 | cb-emäsylimäärä | mmol/l | mmol/l | 15666 | 6549 | 95% | name+unit+values | 0 | [-5, -2.4, -1, 0, 0.8, 1.6, 2.7, 4.2, 6.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] | N[7482];A[7760];H[152] |  |  |  | Capillary blood |  |
+| 5608 | cb-emäsylimäärä |  |  | 749 | 436 | 5% | name+values | 12.82 | [-7.3, -5.4, -3.8, -3, -2.3, -1.7, -1.2, -0.7, -0.2] | AF[-2.5,2.5] AM[-2.5,2.5] | N[91];A[325] |  |  |  | Capillary blood |  |
+| 5609 | cb-inr,pikamääritys |  |  | 201 | 198 | 100% | name+values | 0.5 | [1, 1, 1, 1, 1, 1.1, 1.1, 1.1, 1.2] |  | N[181];A[20] |  |  |  | Capillary blood |  |
+| 5610 | crp-pikamääritys | mg/l | mg/l | 670 | 289 | 86% | name+unit+values | 0 | [2, 6, 10, 17, 27, 40, 54, 80, 107] | AF[0,8] AM[0,8] | N[185];H[485] |  |  |  |  |  |
+| 5611 | crp-pikamääritys |  |  | 106 | 95 | 14% | name | 100 |  | AF[0,8] AM[0,8] | N[87];H[19] | ABOVE 16%, BELOW 84% |  |  |  |  |
+| 5612 | e-abo-jarh-veriryhmämääritys |  |  | 294 | 253 | 100% | name | 100 |  |  | N[252] |  |  |  | Erythrocyte |  |
+| 5613 | e-abo-jarh-veriryhmämääritys,neuvolanäyte |  |  | 273 | 219 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
+| 5614 | emäsylimäärä,kapillaariveri | mmol/l | mmol/l | 7701 | 2922 | 97% | name+unit+values | 0 | [-6.4, -4, -2.2, -0.9, 0.2, 1.5, 2.9, 4.8, 7.8] | AF[3,3] AM[3,3] MF[-3,3] MM[-3,3] | N[2076];A[1660];L[1106];H[1684] |  |  |  |  |  |
+| 5615 | emäsylimäärä,kapillaariveri |  |  | 263 | 235 | 3% | name | 100 |  | AF[-3,3] AM[-3,3] |  |  |  |  |  |  |
+| 5616 | emäsylimäärä,koneveri | mmol/l | mmol/l | 221 | 31 | 44% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 5617 | emäsylimäärä,koneveri |  |  | 285 | 26 | 56% | name | 1.05 |  |  |  |  |  |  |  |  |
+| 5618 | emäsylimäärä,laskimoveri | mmol/l | mmol/l | 5321 | 3216 | 63% | name+unit+values | 0 | [0.5, 1.2, 1.7, 2.3, 2.9, 3.5, 4.2, 5.3, 6.9] | AF[-3,3] AM[-3,3] MM[3,3] | N[121];A[2600];L[21];H[45] |  |  |  |  |  |
+| 5619 | emäsylimäärä,laskimoveri |  |  | 3118 | 1613 | 37% | name+values | 13.44 | [-8, -5.5, -4.1, -3.2, -2.5, -1.8, -1.2, -0.8, -0.4] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[1130] |  |  |  |  |  |
+| 5620 | emäsylimäärä,valtimoveri | mmol/l | mmol/l | 1740 | 766 | 74% | name+unit+values | 0 | [-1.9, 0, 0.9, 1.7, 2.4, 3.4, 4.4, 6, 8.2] | AF[3,3] AM[3,3] | N[232];A[854];L[38];H[308] |  |  |  |  |  |
+| 5621 | emäsylimäärä,valtimoveri |  |  | 606 | 408 | 26% | name+values | 29.54 | [-10.5, -6.5, -4.6, -3.6, -2.8, -2.2, -1.7, -1.1, -0.6] | AF[-3,3] AM[-3,3] | A[194] |  |  |  |  |  |
+| 5622 | fp-rf |  |  | 130 | 119 | 79% | name | 95.38 |  |  | A[6] | BELOW 95% |  | Reumafaktori, määritys | Fasting plasma |  |
+| 5623 | fs-reumafaktori |  |  | 228 | 215 | 83% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 5624 | fs-rf | iu/ml | iu/ml | 1088 | 966 | 21% | name+unit+values | 0 | [7, 9, 10, 12, 15, 18, 25.2, 41, 107.9] | AF[0,14] AM[,14] | A[527];H[41] |  |  | Reumafaktori, määritys | Fasting serum |  |
+| 5625 | fs-rf |  |  | 3875 | 3364 | 77% | name+values | 91.02 | [6, 7, 8, 9, 9, 10, 12, 17, 29] | AF[,14] AM[,14] MF[,14] MM[,14] | A[88] | BELOW 90% |  | Reumafaktori, määritys | Fasting serum |  |
+| 5626 | lymfosyyttienabsol.määrä | e9/l | e9/l | 178 | 80 | 100% | name+unit+values | 0 | [0.86, 1.1, 1.33, 1.48, 1.73, 1.93, 2.11, 2.38, 2.93] |  | N[178] |  |  |  |  |  |
+| 5627 | monosyyttienabs.määrä | e9/l | e9/l | 178 | 80 | 100% | name+unit+values | 0 | [0.42, 0.48, 0.53, 0.59, 0.64, 0.69, 0.78, 0.89, 1.02] |  | N[178] |  |  |  |  |  |
+| 5628 | p-inr(pikamittari) |  |  | 481 | 69 | 100% | name+values | 0.42 | [1.7, 1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 3, 3.3] |  |  |  |  |  | Plasma |  |
+| 5629 | p-reumafaktori | iu/ml | iu/ml | 1616 | 1459 | 29% | name+unit+values | 0 | [5, 6, 8, 10, 10.8, 12.1, 15, 22, 47.4] | AF[0,14] AM[0,14] | N[853];A[385];H[128] |  |  |  | Plasma |  |
+| 5630 | p-reumafaktori |  |  | 3823 | 3355 | 69% | name | 99.48 |  | AF[0,14] AM[0,14] | N[3206];H[7] | BELOW 76% |  |  | Plasma |  |
+| 5631 | p-reumafaktori,määritys | iu/ml | iu/ml | 696 | 641 | 28% | name+unit+values | 0 | [6, 10, 11, 12, 13, 14, 16, 23, 50] | AF[0,15] AM[0,15] | N[307];A[228];H[7] |  |  |  | Plasma |  |
+| 5632 | p-reumafaktori,määritys |  |  | 1763 | 1613 | 72% | name | 96.65 |  | AF[0,14] AM[0,14] | N[1397];A[33] | BELOW 85% |  |  | Plasma |  |
+| 5633 | p-reumafaktori,rf | iu/ml | iu/ml | 441 | 367 | 42% | name+unit+values | 0 | [10.3, 10.9, 11.6, 12.6, 14.5, 17.3, 24.7, 38.7, 85.8] | AF[0,14] AM[0,14] | H[231] |  |  |  | Plasma |  |
+| 5634 | p-reumafaktori,rf |  |  | 615 | 555 | 58% | name | 100 |  | AF[0,14] AM[0,14] |  |  |  |  | Plasma |  |
+| 5635 | p-rf | iu/ml | iu/ml | 18603 | 15479 | 31% | name+unit+values | 4.26 | [6, 8, 10, 11.2, 13.4, 17, 24, 43, 99] | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[3500];A[5095];H[3276] |  | P -Reumafaktori, määritys |  | Plasma |  |
+| 5636 | p-rf | u/ml | u/ml | 823 | 727 | 1% | name+unit+values | 0 | [10, 11, 13, 15, 20, 27, 42, 75, 145] | AF[,14] AM[,14] | N[42];A[513] |  | P -Reumafaktori, määritys |  | Plasma |  |
+| 5637 | p-rf |  |  | 40266 | 33643 | 67% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[9928];A[46];H[22] | ABOVE <1%, BELOW 99% | P -Reumafaktori, määritys |  | Plasma |  |
+| 5638 | pf-rf | iu/ml | iu/ml | 127 | 117 | 37% | name+unit+values | 19.69 | [0, 0, 3, 5, 7, 9, 16, 27, 57] |  | A[18] |  |  | Reumafaktori, määritys | Pleural fluid |  |
+| 5639 | pf-rf |  |  | 218 | 210 | 63% | name | 100 |  |  |  | BELOW 37% |  | Reumafaktori, määritys | Pleural fluid |  |
+| 5640 | raskauksienmäärä,g |  |  | 8015 | 4395 | 100% | name+values | 0.05 | [1, 1, 1, 2, 2, 2, 3, 3, 4] |  |  |  |  |  |  |  |
+| 5641 | reumafaktori | iu/ml | iu/ml | 126 | 113 | 22% | name+unit+values | 0 | [11, 13, 14, 17, 21, 27, 37, 57, 104] |  | A[87] |  |  |  |  |  |
+| 5642 | reumafaktori |  |  | 451 | 433 | 78% | name | 100 |  | AF[0,] AM[0,] | N[34] | BELOW 97% |  |  |  |  |
+| 5643 | reumafaktori,määritys,seerumista | kiu/l | kiu/l | 148 | 140 | 52% | name+unit+values | 0 | [4, 5, 5, 6, 7, 9, 13, 20, 42] |  | A[33];H[10] |  |  |  |  |  |
+| 5644 | reumafaktori,määritys,seerumista |  |  | 134 | 127 | 48% | name | 100 |  |  |  |  |  |  |  |  |
+| 5645 | s-adalimumabipitoisuusmääritys | mg/l | mg/l | 126 | 74 | 100% | name+unit+values | 0 | [5.3, 7.4, 8.9, 9.8, 11.2, 12.3, 13.5, 15.1, 17.3] |  |  |  |  |  | Serum |  |
+| 5646 | s-adalimumabivasta-ainemääritys |  |  | 119 | 75 | 84% | name | 100 |  |  | N[38] |  |  |  | Serum |  |
+| 5647 | s-reumafaktori,määritys | kiu/l | kiu/l | 249 | 236 | 39% | name+unit+values | 0 | [4, 5, 5, 6, 7, 8, 9, 16, 41] |  | N[10];A[56] |  |  |  | Serum |  |
+| 5648 | s-reumafaktori,määritys |  |  | 352 | 343 | 56% | name | 100 |  | AF[0,14] AM[0,14] | N[104] | BELOW 82% |  |  | Serum |  |
+| 5649 | s-rf | iu/ml | iu/ml | 12892 | 11581 | 28% | name+unit+values | 0 | [7, 8.8, 9.6, 10.3, 11, 12, 14, 21, 52.8] | AF[0,14] AM[0,14] MF[0,14] MM[,14] | N[2060];A[1259];H[2112] |  | S -Reumafaktori, määritys |  | Serum |  |
+| 5650 | s-rf | kiu/l | kiu/l | 6015 | 5299 | 13% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 12, 16, 34] | AF[,14] AM[,14] MF[,14] | N[724];A[1076];H[243] |  | S -Reumafaktori, määritys |  | Serum |  |
+| 5651 | s-rf | u/ml | u/ml | 275 | 261 | 1% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 15.8, 36] | AF[0,14] | N[26];A[47] |  | S -Reumafaktori, määritys |  | Serum |  |
+| 5652 | s-rf |  |  | 26737 | 23619 | 58% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[8175];A[61] | ABOVE <1%, BELOW 95% | S -Reumafaktori, määritys |  | Serum |  |
+| 5653 | synnytystenmäärä,p |  |  | 6910 | 4104 | 100% | name+values | 0.06 | [0, 0, 0, 0, 1, 1, 1, 1, 2] |  |  |  |  |  |  |  |
+| 5654 | u-baktlm |  |  | 1437 | 559 | 100% | name | 100 |  |  |  |  |  | -Bakteeri, aerobinen lajimääritys | Urine |  |
+| 5655 | vb-be | mmol/l | mmol/l | 181353 | 41795 | 99% | name+unit+values | 0 | [-5.1, -2.9, -1.5, -0.4, 0.5, 1.4, 2.3, 3.4, 5.2] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[33676];A[48058];L[16113];LL[58];H[24022];HH[153] |  | vBE-emäsylimäärä |  | Venous blood |  |
+| 5656 | vb-be |  |  | 1969 | 1417 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] | N[123];A[292] |  | vBE-emäsylimäärä |  | Venous blood |  |
+| 5657 | vb-emäsylimäärä | mmol/l | mmol/l | 23825 | 8817 | 99% | name+unit+values | 0 | [-4.8, -2.3, -0.8, 0.3, 1.2, 2.1, 3, 4.1, 6] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] MM[-2.5,2.5] | N[5911];A[8611];L[1169];H[2404] |  |  |  | Venous blood |  |
+| 5658 | vb-emäsylimäärä |  |  | 120 | 98 | 1% | name | 100 |  | AF[-2.5,2.5] AM[-2.5,2.5] | N[29] |  |  |  | Venous blood |  |
+| 5659 | zb-emäsylimäärä | mmol/l | mmol/l | 230 | 90 | 46% | name+unit+values | 0 | [0.1, 0.5, 0.9, 1.2, 1.6, 2.3, 3.2, 4.3, 6.2] |  | N[40];A[68];H[27] |  |  |  | Central blood |  |
+| 5660 | zb-emäsylimäärä |  |  | 270 | 120 | 54% | name+values | 0.37 | [-5.5, -4.4, -3.6, -3, -2.6, -2.2, -1.6, -1.2, -0.6] |  | N[46];A[88];L[49] |  |  |  | Central blood |  |
 

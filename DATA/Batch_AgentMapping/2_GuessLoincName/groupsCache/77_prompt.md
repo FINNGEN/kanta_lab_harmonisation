@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,43 +158,41 @@ Here is group 77 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3555 | p-prostataspesifinenantigeeni | ug/l | ug/l | 10259 | 5634 | 90% | name+unit+values | 0.06 | [0.21, 0.43, 0.68, 0.98, 1.37, 1.92, 2.9, 4.48, 7.98] | AM[0,6.5] | N[804];A[1640] |  |  |  | Plasma |  |
-| 3556 | p-prostataspesifinenantigeeni |  |  | 1137 | 486 | 10% | name | 99.03 |  | AM[0,6.5] | N[14] | BELOW 93% |  |  | Plasma |  |
-| 3557 | p-prostataspesifinenantigeeni,kokonais | ug/l | ug/l | 726 | 569 | 100% | name+unit+values | 0 | [0, 0.3, 0.6, 0.9, 1.3, 1.9, 2.7, 4, 6.8] |  | N[66];A[8];H[89] |  |  |  | Plasma |  |
-| 3558 | p-prostataspesifinenantigeeni,suhde | % | % | 1671 | 1074 | 51% | name+unit+values | 0 | [10.1, 13, 16, 18.6, 21.2, 24.3, 27.5, 31.4, 38.3] | AM[26,100] | N[180];A[129];L[70] |  |  |  | Plasma |  |
-| 3559 | p-prostataspesifinenantigeeni,suhde |  |  | 1621 | 1103 | 49% | name | 100 |  | AM[26,100] | N[435] |  |  |  | Plasma |  |
-| 3560 | p-prostataspesifinenantigeeni,suhde,plasmasta | % | % | 520 | 390 | 28% | name+unit+values | 0 | [12, 16, 20, 23, 26, 29, 33, 37, 44] |  | A[87] |  |  |  | Plasma |  |
-| 3561 | p-prostataspesifinenantigeeni,suhde,plasmasta |  |  | 1307 | 1058 | 72% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 3562 | p-prostataspesifinenantigeeni,vapaa | ug/l | ug/l | 1819 | 1224 | 41% | name+unit+values | 0 | [0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.1, 1.35, 1.7] |  | N[118] |  |  |  | Plasma |  |
-| 3563 | p-prostataspesifinenantigeeni,vapaa |  |  | 2659 | 2268 | 59% | name+values | 77.62 | [0.38, 0.52, 0.62, 0.7, 0.8, 0.93, 1.1, 1.3, 1.6] |  | N[286] |  |  |  | Plasma |  |
-| 3564 | p-prostataspesifinenantigeeni,vapaa,osuus |  |  | 657 | 549 | 67% | name | 100 |  |  | N[19] |  |  |  | Plasma |  |
-| 3565 | p-prostataspesifinenantigeeni,vapaajakokonais |  |  | 1563 | 1496 | 99% | name+values | 2.56 | [0.3, 0.59, 0.84, 1.1, 1.5, 2, 2.8, 4.1, 6.4] | AM[,6.5] | N[1370];A[187] | BELOW 3% |  |  | Plasma |  |
-| 3566 | p-prostataspesifinenantigeenivapaa/kokonais-suh |  |  | 653 | 517 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 3567 | p-psa | ug/l | ug/l | 469764 | 94516 | 88% | name+unit+values | 0.19 | [0.26, 0.53, 0.82, 1.2, 1.7, 2.47, 3.6, 5.6, 9.64] | AM[0,6.5] | N[101761];A[59291];H[27798];HH[27] |  | P -Prostataspesifinen antigeeni |  | Plasma |  |
-| 3568 | p-psa |  |  | 66771 | 18537 | 12% | name | 100 |  | AM[0,6.5] | N[18461];A[68] | ABOVE <1%, BELOW 68% | P -Prostataspesifinen antigeeni |  | Plasma |  |
-| 3569 | p-psa-suh | % | % | 122704 | 34466 | 49% | name+unit+values | 0.01 | [8, 11, 14, 16.1, 19, 21.9, 25, 29, 35] | AM[15,] | N[14696];A[10711];L[2526];H[1787] |  | P -Prostataspesifinen antigeeni, suhde |  | Plasma |  |
-| 3570 | p-psa-suh | form | form | 1066 | 375 | 0% | name+unit+values | 0 | [10, 13, 15, 17, 20, 22, 25, 29, 35] | AM[18,] | N[666];A[387] |  | P -Prostataspesifinen antigeeni, suhde |  | Plasma |  |
-| 3571 | p-psa-suh |  |  | 126447 | 39655 | 50% | name | 100 |  | AM[15,] | N[14278];A[12];L[135] | BELOW <1% | P -Prostataspesifinen antigeeni, suhde |  | Plasma |  |
-| 3572 | p-psa-v | ug/l | ug/l | 158627 | 49035 | 87% | name+unit+values | 0.01 | [0.23, 0.34, 0.45, 0.56, 0.69, 0.8, 1, 1.2, 1.7] | AM[0,4.5] | N[26029];A[16] |  | P -Prostataspesifinen antigeeni, vapaa |  | Plasma | Free or unconjugated |
-| 3573 | p-psa-v |  |  | 24278 | 12360 | 13% | name | 100 |  |  | N[2833] | ABOVE <1%, BELOW 34% | P -Prostataspesifinen antigeeni, vapaa |  | Plasma | Free or unconjugated |
-| 3574 | prostataspesifinenantigeeni | ug/l | ug/l | 5107 | 3703 | 95% | name+unit+values | 0 | [0.33, 0.57, 0.81, 1.1, 1.5, 1.9, 2.5, 3.5, 5.4] | AM[,6.5] | N[4627];H[403] |  |  |  |  |  |
-| 3575 | prostataspesifinenantigeeni,suhde | % | % | 2853 | 2026 | 60% | name+unit+values | 0 | [11.3, 15, 17.5, 20, 22.5, 25.2, 28.1, 32.3, 37.8] | AM[26,100] |  |  |  |  |  |  |
-| 3576 | prostataspesifinenantigeeni,suhde |  |  | 1871 | 1454 | 40% | name | 100 |  |  |  |  |  |  |  |  |
-| 3577 | prostataspesifinenantigeeni,vapaa,osuus,seerumista |  |  | 2087 | 850 | 100% | name | 100 |  |  | N[140] |  |  |  |  |  |
-| 3578 | prostataspesifinenantigeeni,vapaanosuus(vainlaboratorionkäytössä) | % | % | 1664 | 712 | 100% | name+unit+values | 0 | [10, 13, 16, 19, 21, 24, 26, 29, 35] |  |  |  |  |  |  |  |
-| 3579 | s-prostataspesifinenantigeeni,kokonais | ug/l | ug/l | 8455 | 4334 | 86% | name+unit+values | 0.05 | [0.3, 0.5, 0.8, 1.1, 1.6, 2.2, 3.2, 4.9, 8] | AM[,6.5] | N[1720];A[1075];H[427] |  |  |  | Serum |  |
-| 3580 | s-prostataspesifinenantigeeni,kokonais |  |  | 1402 | 569 | 14% | name+values | 95.15 | [0.3, 0.6, 0.7, 0.9, 1.2, 1.7, 2.3, 3.4, 5.3] | AM[,6.5] | N[387] | BELOW 94% |  |  | Serum |  |
-| 3581 | s-prostataspesifinenantigeeni,vapaa | ug/l | ug/l | 1262 | 816 | 94% | name+unit+values | 0 | [0.39, 0.49, 0.6, 0.69, 0.8, 0.97, 1.1, 1.3, 1.8] |  | N[704] |  |  |  | Serum |  |
-| 3582 | s-prostataspesifinenantigeeni,vapaa,osuus |  |  | 4299 | 2945 | 100% | name | 100 |  |  | N[112] |  |  |  | Serum |  |
-| 3583 | s-prostataspesifinenantigeeni,vapaa/kokonais-su | % | % | 832 | 603 | 100% | name+unit+values | 0 | [13, 16, 18, 21, 24, 28, 31, 35, 42] |  | A[131] |  |  |  | Serum |  |
-| 3584 | s-prostataspesifinenantigeeni,vapaa/kokonais-suhde | % | % | 1719 | 913 | 95% | name+unit+values | 0.06 | [10, 13, 15, 18, 20, 23, 26, 31, 37] | AM[15,] | N[528];A[274];L[155] |  |  |  | Serum |  |
-| 3585 | s-prostataspesifinenantigeeni,vapaa/totaali | % | % | 5329 | 2539 | 89% | name+unit+values | 0 | [7.9, 10.4, 12.9, 15, 17.6, 20.3, 23.6, 27.7, 34] |  | N[1564] |  |  |  | Serum |  |
-| 3586 | s-prostataspesifinenantigeeni,vapaa/totaali |  |  | 640 | 586 | 11% | name+values | 7.19 | [10.8, 13.2, 16.3, 19.4, 21.6, 23.7, 26.2, 29, 32.6] |  |  |  |  |  | Serum |  |
-| 3587 | s-prostataspesifinenantigeenivap/tot-suhde | % | % | 522 | 304 | 100% | name+unit+values | 0 | [10, 13, 15, 17, 20, 22, 25, 30, 36] |  | N[7];A[176] |  |  |  | Serum |  |
-| 3588 | s-psa | ug/l | ug/l | 103374 | 44515 | 95% | name+unit+values | 0 | [0.39, 0.57, 0.75, 0.96, 1.24, 1.63, 2.26, 3.3, 5.4] | AM[,4.5] | N[30083];A[3829];AA[13];H[7924];HH[24] |  | S -Prostataspesifinen antigeeni |  | Serum |  |
-| 3589 | s-psa |  |  | 5115 | 2118 | 5% | name | 100 |  | AM[,6.5] | N[752];A[17];AA[16];L[6] | ABOVE <1%, BELOW 51% | S -Prostataspesifinen antigeeni |  | Serum |  |
-| 3590 | s-psa-suh | % | % | 16800 | 8352 | 15% | name+unit+values | 0.01 | [11.19, 14.35, 17, 19, 21.02, 24, 27, 30.93, 37] | AM[15,] | N[3616];A[397];L[3343];H[173] |  | S -Prostataspesifinen antigeeni, vapaa, osuus; S -Prostataspesifinen antigeeni, suhde |  | Serum |  |
-| 3591 | s-psa-suh |  |  | 97294 | 32235 | 85% | name+values | 99.28 | [0.33, 8, 10, 11, 13, 14, 15, 20, 28] | AM[15,] | N[10263];A[385];L[1516] |  | S -Prostataspesifinen antigeeni, vapaa, osuus; S -Prostataspesifinen antigeeni, suhde |  | Serum |  |
-| 3592 | s-psa-v | ug/l | ug/l | 24580 | 11128 | 36% | name+unit+values | 0 | [0.4, 0.5, 0.588, 0.67, 0.767, 0.88, 1, 1.2, 1.59] |  | N[2409] |  | S -Prostataspesifinen antigeeni, vapaa |  | Serum | Free or unconjugated |
-| 3593 | s-psa-v |  |  | 43048 | 23686 | 64% | name+values | 99.69 | [0.2, 0.26, 0.35, 0.45, 0.55, 0.65, 0.81, 1.09, 1.67] |  | N[6361] | BELOW <1% | S -Prostataspesifinen antigeeni, vapaa |  | Serum | Free or unconjugated |
+| 3399 | b-krea-pt | umol/l | umol/l | 568 | 460 | 82% | name+unit+values | 0 | [60, 69, 76, 84, 91, 98, 112, 129, 167] | AF[50,90] AM[60,100] | N[275];A[270] |  |  |  | Blood |  |
+| 3400 | b-krea-pt |  |  | 124 | 102 | 18% | name+values | 0.81 | [60, 69, 73, 80, 85, 92, 104, 121, 155] | AF[50,90] | N[78];A[46] |  |  |  | Blood |  |
+| 3401 | b-kreases | umol/l | umol/l | 446 | 142 | 97% | name+unit+values | 0 | [54, 64, 71, 78, 90, 101, 117, 139, 198] |  | A[241] |  |  |  | Blood |  |
+| 3402 | b-urea-vt | mmol/l | mmol/l | 1121 | 851 | 100% | name+unit+values | 0 | [3.6, 4.5, 5.3, 5.9, 6.6, 7.6, 8.8, 10.9, 15.1] |  | N[650];L[54];H[417] |  |  |  | Blood |  |
+| 3403 | di-urea | mmol/l | mmol/l | 443 | 62 | 100% | name+unit+values | 0 | [8.7, 11.5, 13, 14.5, 16, 17, 18, 19.5, 22.4] |  |  |  | Di-Urea |  | Dialysis fluid |  |
+| 3404 | du-urea | mmol | mmol | 1272 | 516 | 59% | name+unit+values | 0.39 | [18, 32, 45, 59, 75, 95, 117, 147, 197] | AF[300,600] AM[300,600] | N[8];A[1010];L[47] |  | dU-Urea |  | 24-hour urine |  |
+| 3405 | du-urea |  |  | 876 | 312 | 41% | name | 96.46 |  | AF[7.35,7.45] | N[21];A[9] |  | dU-Urea |  | 24-hour urine |  |
+| 3406 | fp-urea | mmol/l | mmol/l | 140204 | 17885 | 98% | name+unit+values | 0.12 | [5, 6.9, 8.9, 11.3, 13.8, 16.3, 19, 22.3, 27.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,6.4] MM[3.2,8.1] | N[4005];A[95961];L[90];H[10596] |  | fP-Urea |  | Fasting plasma |  |
+| 3407 | fp-urea |  |  | 3149 | 1149 | 2% | name | 100 |  | AF[3.1,7.9] AM[3.5,8.1] | N[6];A[1348] | BELOW <1% | fP-Urea |  | Fasting plasma |  |
+| 3408 | fp-ureaed | mmol/l | mmol/l | 161 | 11 | 100% | name+unit | 0 |  |  |  |  |  |  | Fasting plasma |  |
+| 3409 | fp-ureajd | mmol/l | mmol/l | 153 | 8 | 100% | name+unit | 0 |  |  |  |  |  |  | Fasting plasma |  |
+| 3410 | fs-urea | mmol/l | mmol/l | 819 | 615 | 99% | name+unit+values | 0 | [3.8, 4.4, 4.8, 5.3, 5.7, 6.2, 6.9, 8.3, 12.7] | AF[3.1,7.9] AM[3.5,8.1] | N[246];A[30];L[18];H[163] |  | fS-Urea |  | Fasting serum |  |
+| 3411 | p-krea+gfr |  |  | 164 | 143 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 3412 | p-krea-pa | umol/l | umol/l | 349 | 263 | 100% | name+unit+values | 0 | [47, 54, 62, 67, 75, 85, 93, 112, 152] | AF[60,100] AM[60,100] | L[84];H[95] |  |  |  | Plasma | Long-term / prolonged |
+| 3413 | p-krea-pt | umol/l | umol/l | 530 | 309 | 100% | name+unit+values | 0 | [58, 67, 72, 77, 82, 89, 94, 102, 115] |  | A[121] |  |  |  | Plasma |  |
+| 3414 | p-krea. | umol/l | umol/l | 1719 | 861 | 100% | name+unit+values | 0 | [55, 62, 68, 72, 78, 85, 94, 107, 142] |  | A[525] |  |  |  | Plasma |  |
+| 3415 | p-kreaed | umol/l | umol/l | 227 | 11 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 3416 | p-kreahoi | umol/l | umol/l | 282 | 229 | 100% | name+unit+values | 0 | [51, 60, 68, 73, 82, 93, 102, 121, 170] |  | A[125] |  |  |  | Plasma |  |
+| 3417 | p-kreajd | umol/l | umol/l | 153 | 8 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 3418 | p-kreap | umol/l | umol/l | 344 | 109 | 100% | name+unit+values | 0 | [49, 58, 64, 72, 78, 84, 98, 112, 151] | AF[50,90] AM[60,100] | N[193];L[46];H[105] |  |  |  | Plasma |  |
+| 3419 | p-urea | mmol/l | mmol/l | 184105 | 25109 | 100% | name+unit+values | 0 | [4.2, 5.6, 7, 8.7, 10.9, 13.4, 16.4, 20, 25.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,5.9] MM[3,5.9] | N[23248];A[71032];L[2311];H[53503];HH[22] |  | P -Urea |  | Plasma |  |
+| 3420 | p-urea |  |  | 821 | 611 | 0% | name | 100 |  | AF[2.6,6.4] AM[3.5,8.1] MF[3,5.9] MM[3,5.9] | N[240];A[84];L[199] | BELOW 39% | P -Urea |  | Plasma |  |
+| 3421 | p-urea-de | mmol/l | mmol/l | 1912 | 94 | 98% | name+unit+values | 0 | [13.3, 15.3, 16.7, 18, 19.1, 20.3, 21.6, 23.3, 25.9] |  |  |  |  |  | Plasma |  |
+| 3422 | p-urea-dj | mmol/l | mmol/l | 7790 | 711 | 97% | name+unit+values | 0.01 | [2.8, 3.4, 3.8, 4.3, 4.8, 5.3, 5.8, 6.6, 8.2] |  | N[1932] |  |  |  | Plasma |  |
+| 3423 | p-urea-dj |  |  | 245 | 143 | 3% | name | 66.53 |  |  | N[57] | BELOW 38% |  |  | Plasma |  |
+| 3424 | p-urea-ed | mmol/l | mmol/l | 745 | 83 | 90% | name+unit+values | 0 | [12.7, 14.8, 16.1, 17.5, 18.7, 20.2, 21.7, 23.2, 25.1] |  | A[168] |  |  |  | Plasma |  |
+| 3425 | p-urea-jd | mmol/l | mmol/l | 711 | 82 | 89% | name+unit+values | 0 | [3, 3.5, 4, 4.4, 4.7, 5.2, 5.9, 6.6, 8] |  | A[37] |  |  |  | Plasma |  |
+| 3426 | p-ureaed | mmol/l | mmol/l | 233 | 35 | 90% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 3427 | p-ureajd | mmol/l | mmol/l | 213 | 34 | 89% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 3428 | pd-urea | mmol/l | mmol/l | 969 | 166 | 93% | name+unit+values | 0.52 | [8.6, 12.3, 14.1, 15.8, 17.3, 19, 20.8, 22.5, 25.4] |  | N[96] |  | Pd-Urea |  | Peritoneal dialysis fluid |  |
+| 3429 | pt-ureaind |  |  | 790 | 85 | 100% | name+values | 11.39 | [1.2, 1.3, 1.4, 1.4, 1.5, 1.5, 1.6, 1.6, 1.6] |  |  |  |  |  | Patient |  |
+| 3430 | se-urea | mmol/l | mmol/l | 511 | 113 | 93% | name+unit+values | 0 | [3.2, 7.5, 9.9, 11.7, 13.2, 14.9, 16.7, 19.3, 22.3] |  | N[17] |  | Se-Urea |  | Secretion |  |
+| 3431 | u-kreahu |  |  | 197 | 131 | 91% | name | 100 |  |  | N[15] |  |  |  | Urine |  |
+| 3432 | u-kreahuu | mmol/l | mmol/l | 213 | 84 | 88% | name+unit+values | 0 | [2, 3, 4.2, 7.2, 8.9, 10.7, 13.5, 16, 19.8] | AF[2,] | N[47];A[21] |  |  |  | Urine |  |
+| 3433 | u-kreat | mmol/l | mmol/l | 2905 | 1917 | 99% | name+unit+values | 0 | [3.6, 4.5, 5.4, 6.2, 7.1, 8.1, 9.4, 11.3, 14] |  | N[2905] |  |  |  | Urine |  |
+| 3434 | u-urea | mmol/l | mmol/l | 768 | 476 | 91% | name+unit+values | 0.65 | [64, 79, 98, 117, 141, 175, 219, 280, 356] |  | N[35] |  | U -Urea |  | Urine |  |
+| 3435 | vb-urea-vt |  |  | 172 | 142 | 100% | name+values | 0 | [3.7, 4.4, 5.3, 5.9, 6.7, 7.4, 8.8, 9.8, 13.9] |  |  |  |  |  | Venous blood |  |
 

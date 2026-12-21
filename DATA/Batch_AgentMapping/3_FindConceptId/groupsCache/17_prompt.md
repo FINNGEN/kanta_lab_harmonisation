@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,93 +142,283 @@ Here is group 17.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3044331 | Calcium.ionized [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 2,055,570 |
-| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 5,502,240 |
-| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,440,160 |
-| 3032271 | Calcium.ionized [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 1.000 | 68,400 |
-| 3033705 | Calcium.ionized [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.974 | 349,580 |
-| 3016431 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma | LOINC | TRUE | mmol/L | 0.973 | 288,870 |
-| 3041671 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood | LOINC | TRUE | mmol/L | 0.969 | 0 |
-| 3039602 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood | LOINC | TRUE | mmol/L | 0.967 | 0 |
-| 3041706 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Arterial blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
-| 3027694 | Calcium.ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.940 | 1,648,920 |
-| 3048816 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood | LOINC | TRUE | mmol/L | 0.937 | 10,440 |
-| 3015774 | Calcium.ionized [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.934 | 71,120 |
-| 40762532 | Calcium.ionized [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.932 | 1,625,070 |
-| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.932 | 544,330 |
-| 3013784 | Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.930 | 42,760 |
-| 3036426 | Calcium.ionized [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.927 | 24,992,550 |
-| 40762533 | Calcium.ionized [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.923 | 1,691,830 |
-| 647174 | Calcium.ionized [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
-| 3029431 | Calcium.ionized [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.911 | 0 |
-| 1092214 | Calcium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 0 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 6,801,420 |
-| 3039352 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Nonbiological fluid | LOINC | TRUE | mmol/L | 0.898 | 0 |
-| 40757498 | Calcium.ionized [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.891 | 0 |
-| 40757497 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Cord blood | LOINC | TRUE | mmol/L | 0.890 | 0 |
-| 3031020 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Body fluid | LOINC | TRUE | mmol/L | 0.890 | 0 |
-| 3015205 | Calcium.ionized [Moles/volume] in Serum or Plasma --5th specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.884 | 0 |
-| 3032543 | Calcium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.881 | 0 |
-| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 0.877 | 2,714,570 |
-| 3013523 | Calcium.ionized [Moles/volume] in Serum or Plasma --2nd specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.865 | 0 |
-| 3019474 | Glucose [Mass/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mg/L | 0.727 | 0 |
-| 3024762 | Glucose [Mass/volume] in Serum or Plasma --8 hours fasting | LOINC | TRUE | mg/L | 0.720 | 437,840 |
-| 3025211 | Glucose [Mass/volume] in Serum or Plasma --10 hours fasting | LOINC | TRUE | mg/L | 0.715 | 82,150 |
-| 1002133 | Osmolality of Serum or Plasma--5 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.714 | 0 |
-| 3002009 | Glucose [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mg/L | 0.713 | 161,860 |
-| 3009482 | Gastrin [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | ng/L | 0.711 | 0 |
-| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.710 | 0 |
-| 1002379 | Osmolality of Serum or Plasma--7 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.709 | 0 |
-| 1002040 | Osmolality of Serum or Plasma--6 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.709 | 0 |
+| 3023596 | Amphetamines [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 8,191,070 |
+| 3011402 | Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 246,110 |
+| 3007682 | Benzodiazepines [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 22,087,550 |
+| 3010503 | CD19 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 1.000 | 208,520 |
+| 3016228 | CD19 cells/cells in Blood | LOINC | TRUE | % | 1.000 | 204,270 |
+| 3018060 | Cocaine [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 5,203,540 |
+| 3013023 | Jo-1 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 100,380 |
+| 40759850 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 1.000 | 8,580 |
+| 3028707 | Methadone [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 6,580,830 |
+| 3002148 | Methylenedioxymethamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 113,560 |
+| 3015066 | Potassium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 4,900 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 1.000 | 5,800 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 5,770 |
+| 4147583 | Specific gravity of urine | SNOMED | TRUE |  | 1.000 | 0 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
+| 3013542 | traMADol [Presence] in Urine by Screen method | LOINC | TRUE |  | 1.000 | 223,770 |
+| 3045238 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.973 | 1,540 |
+| 3000144 | Amphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.972 | 3,980,010 |
+| 723477 | SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.972 | 3,649,880 |
+| 3034662 | Methadone+Metabolite [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.958 | 7,670 |
+| 36033641 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.956 | 2,410 |
+| 40762905 | Methylenedioxyethylamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.953 | 9,980 |
+| 3018576 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.948 | 14,630 |
+| 3035048 | Amphetamines [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.945 | 0 |
+| 757685 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.944 | 52,460 |
+| 3004603 | Methylenedioxyamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.941 | 13,250 |
+| 46234777 | Amphetamine+Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.940 | 0 |
+| 3006250 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.939 | 0 |
+| 21492216 | traMADol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.938 | 21,860 |
+| 3039691 | Amphetamines [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.934 | 24,500 |
+| 3028841 | Benzodiazepine metabolites [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.933 | 317,090 |
+| 1175868 | Methamphetamine+Methylenedioxymethamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.931 | 0 |
+| 3009272 | traMADol [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.930 | 728,920 |
+| 3045284 | traMADol [Presence] in Urine | LOINC | TRUE |  | 0.930 | 23,580 |
+| 42529053 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.929 | 0 |
+| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 0.928 | 17,080 |
+| 1001641 | Benzodiazepines panel [Presence] - Urine by Screen method | LOINC | TRUE |  | 0.928 | 0 |
+| 21492418 | Benzodiazepines [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.928 | 0 |
+| 36304682 | CD19+IgM+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.922 | 0 |
+| 3011672 | Amphetamines [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.921 | 33,090 |
+| 43055031 | Methadone [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.920 | 31,380 |
+| 36304345 | CD19+21- cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.920 | 0 |
+| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
+| 21491449 | Amphetamine [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.919 | 0 |
+| 3017916 | Jo-1 extractable nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.918 | 27,120 |
+| 40766262 | Jo-1 extractable nuclear Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.918 | 0 |
+| 1092118 | CD19 cells/Lymphocytes in Blood | LOINC | TRUE | % | 0.917 | 0 |
+| 1259611 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen | LOINC | TRUE |  | 0.917 | 0 |
+| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 1,380 |
+| 1001608 | traMADol [Presence] in Meconium by Screen method | LOINC | TRUE |  | 0.915 | 2,330 |
+| 44786767 | traMADol [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.915 | 44,600 |
+| 647285 | Jo-1 extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.915 | 0 |
+| 3014505 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.914 | 1,220 |
+| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.913 | 0 |
+| 43533390 | Methadone [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.913 | 45,780 |
+| 40762240 | CD19+CD38+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.913 | 0 |
+| 3051596 | Benzodiazepines [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.912 | 80,740 |
+| 40763489 | CD19+CD103+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.912 | 0 |
+| 40762236 | CD19+CD38+ cells/cells in Blood | LOINC | TRUE | % | 0.912 | 0 |
+| 3022551 | Methylenedioxymethamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.911 | 157,010 |
+| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.911 | 0 |
+| 3020993 | Methylenedioxymethamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.909 | 113,380 |
+| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 2,160 |
+| 36303696 | CD19+CD27+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.908 | 0 |
+| 3000599 | CD19+CD23+ cells/cells in Blood | LOINC | TRUE | % | 0.907 | 0 |
+| 3025815 | CD19 cells [#/volume] in Specimen | LOINC | TRUE | 10*6/L | 0.907 | 187,610 |
+| 3040665 | CD19+CD103+ cells/cells in Blood | LOINC | TRUE | % | 0.907 | 0 |
+| 3032259 | Cocaine+Benzoylecgonine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.906 | 317,120 |
+| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.906 | 3,940 |
+| 3034793 | CD19 cells [#/volume] in Bone marrow | LOINC | TRUE | 10*6/L | 0.905 | 0 |
+| 42868622 | Benzodiazepines [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.904 | 53,360 |
+| 3014814 | Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.904 | 252,300 |
+| 3013368 | CD19 cells/cells in Body fluid | LOINC | TRUE | % | 0.904 | 6,220 |
+| 40762766 | Methadone [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.903 | 19,450 |
+| 3004929 | Amphetamines [Presence] in Stool by Screen method | LOINC | TRUE |  | 0.902 | 0 |
+| 3010226 | CD19+Kappa+ cells/cells in Blood | LOINC | TRUE | % | 0.902 | 7,310 |
+| 21492212 | Methcathinone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.902 | 2,060 |
+| 3029929 | CD19+CD43+ cells/cells in Blood | LOINC | TRUE | % | 0.901 | 0 |
+| 3035732 | Benzodiazepines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.901 | 645,360 |
+| 36305810 | CD19+CD27+IgD+IgM+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.901 | 0 |
+| 3011065 | CD19+Lambda+ cells/cells in Blood | LOINC | TRUE | % | 0.900 | 7,240 |
+| 36303232 | CD19+CD38+IgM- cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.899 | 0 |
+| 42868623 | Benzodiazepines [Presence] in Urine by Screen method >200 ng/mL | LOINC | TRUE |  | 0.899 | 170,000 |
+| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
+| 3017655 | Dimetamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.898 | 0 |
+| 3014028 | Methamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.898 | 155,360 |
+| 3000764 | Benzodiazepines [Presence] in Urine | LOINC | TRUE |  | 0.898 | 3,467,410 |
+| 3965594 | SARS-CoV-2 Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.898 | 0 |
+| 3026225 | Cocaine [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.896 | 21,210 |
+| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.896 | 0 |
+| 3002824 | MethylePHEDrine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.895 | 0 |
+| 42868624 | Benzodiazepines [Presence] in Urine by Screen method >300 ng/mL | LOINC | TRUE |  | 0.895 | 223,320 |
+| 36303765 | Methylenedioxymethamphetamine [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.893 | 31,640 |
+| 42868627 | Methadone [Presence] in Urine by Screen method >300 ng/mL | LOINC | TRUE |  | 0.892 | 214,870 |
+| 3013830 | Methadone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.891 | 770,660 |
+| 3016879 | Cocaine [Presence] in Urine | LOINC | TRUE |  | 0.889 | 14,571,980 |
+| 43533391 | Methadone [Presence] in Urine by Screen method >150 ng/mL | LOINC | TRUE |  | 0.888 | 0 |
+| 3036180 | Methadone [Presence] in Urine | LOINC | TRUE |  | 0.887 | 9,729,720 |
+| 21492215 | traMADol [Presence] in Blood by Confirmatory method | LOINC | TRUE |  | 0.887 | 2,480 |
+| 3011418 | Salmonella paratyphi B O Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.886 | 0 |
+| 3035722 | Cocaine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.885 | 617,240 |
+| 43533712 | Methylenedioxypyrovalerone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.885 | 4,380 |
+| 3010648 | Cocaethylene [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.882 | 0 |
+| 1175660 | Methamphetamine+Methylenedioxymethamphetamine [Presence] in Body fluid by Screen method | LOINC | TRUE |  | 0.878 | 0 |
+| 3000307 | PM-SCL extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.876 | 8,210 |
+| 1260020 | traMADol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.874 | 0 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 410,617,930 |
+| 40759093 | Phosphate [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.872 | 0 |
+| 3036071 | Salmonella sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.872 | 0 |
+| 3004652 | Salmonella typhi O D Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.871 | 0 |
+| 3044607 | Salmonella paratyphi C O Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.870 | 0 |
+| 40763881 | PM-SCL-100 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.870 | 8,040 |
+| 3020512 | Cocaine [Presence] in Unknown substance by Screen method | LOINC | TRUE |  | 0.869 | 0 |
+| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.868 | 16,821,960 |
+| 1616432 | traMADol [Presence] in Cord tissue by Screen method | LOINC | TRUE |  | 0.867 | 2,130 |
+| 3003810 | PM-SCL extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.865 | 2,040 |
+| 3014798 | Benzoylecgonine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.865 | 5,713,170 |
+| 645740 | traMADol [Measurement] in Urine | LOINC | FALSE |  | 0.864 | 0 |
+| 36661377 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by Sequencing | LOINC | TRUE |  | 0.864 | 101,230 |
+| 3042303 | Cocaine [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.864 | 62,700 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.863 | 421,865,550 |
+| 3023334 | Salmonella sp Ab [Titer] in Serum by Latex agglutination | LOINC | TRUE | 1 | 0.862 | 0 |
+| 40757500 | Chloride [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.862 | 6,590 |
+| 1617495 | Sodium [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 1617300 | Sodium [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | mmol/L | 0.858 | 0 |
+| 3045480 | Salmonella paratyphi C H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.858 | 0 |
+| 3019444 | Salmonella typhimurium Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.856 | 0 |
+| 40762241 | Calcium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.856 | 0 |
+| 646531 | Influenza virus A and Influenza virus B and SARS coronavirus 2 and Respiratory syncytial virus Ag panel - Nose by Rapid immunoassay | LOINC | FALSE |  | 0.856 | 0 |
+| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.855 | 134,970 |
+| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.855 | 0 |
+| 3004595 | Liver cytosol Ab [Presence] in Serum | LOINC | TRUE |  | 0.854 | 0 |
+| 3032091 | Cocaine [Presence] in Hair by Screen method | LOINC | TRUE |  | 0.854 | 0 |
+| 3033385 | SARS coronavirus [Presence] in Specimen | LOINC | TRUE |  | 0.854 | 15,930 |
+| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.853 | 127,870 |
+| 3044621 | Salmonella typhi O Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.853 | 0 |
+| 1092287 | PM-SCL-100 Ab [Units/volume] in Serum | LOINC | TRUE | [iU]/L | 0.852 | 0 |
+| 3030938 | Salmonella paratyphi A O Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.851 | 0 |
+| 36031213 | SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory system specimen by Sequencing | LOINC | TRUE |  | 0.850 | 0 |
+| 3035717 | Potassium [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.849 | 0 |
+| 3002190 | Sodium [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.849 | 0 |
+| 40759058 | Magnesium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.849 | 0 |
+| 3021820 | Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.848 | 0 |
+| 723476 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.848 | 321,360 |
+| 1616723 | Sodium [Moles/volume] in Dialysis fluid --4 hour specimen | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.847 | 35,200 |
+| 3045198 | Salmonella typhimurium H Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.845 | 0 |
+| 3033443 | Salmonella paratyphi B O Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.844 | 0 |
+| 723465 | SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.840 | 0 |
+| 3028857 | Salmonella paratyphi C O Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.838 | 0 |
+| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.837 | 0 |
+| 36661369 | SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.836 | 0 |
+| 37170701 | Pm-1 (polymyositis-scleroderma) antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.836 | 0 |
+| 3051709 | JAK3 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.835 | 0 |
+| 3041679 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.835 | 0 |
+| 3010645 | SCL-70 extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.835 | 372,910 |
+| 40759840 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.834 | 0 |
+| 3043892 | Salmonella typhi O D Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.834 | 0 |
+| 40757626 | Glucose [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.834 | 0 |
+| 3965405 | PM-SCL-100 extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.834 | 0 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.834 | 3,040,140 |
+| 3048870 | JAK2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.832 | 82,490 |
+| 3017651 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.832 | 8,090 |
+| 1617634 | SARS-CoV-2 (COVID-19) Ab [Presence] in Saliva (oral fluid) by Rapid immunoassay | LOINC | TRUE |  | 0.830 | 0 |
+| 40758430 | JAK2 gene exon 13 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.830 | 11,900 |
+| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.828 | 0 |
+| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.826 | 13,580 |
+| 715272 | SARS-CoV-2 (COVID-19) N gene [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.825 | 38,660 |
+| 40758429 | JAK2 gene exon 12 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.825 | 21,690 |
+| 3014568 | SCL-70 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.825 | 109,190 |
+| 3037978 | Salmonella typhimurium Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.824 | 0 |
+| 3034076 | Specific gravity of 24 hour Urine | LOINC | TRUE |  | 0.823 | 8,130 |
+| 21494670 | JAK2 gene exon 14 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.823 | 0 |
+| 35609595 | Urine specific gravity | SNOMED | TRUE |  | 0.820 | 0 |
+| 43055558 | PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.819 | 0 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.819 | 0 |
+| 3020458 | Soluble liver Ab [Presence] in Serum | LOINC | TRUE |  | 0.819 | 0 |
+| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.819 | 3,768,370 |
+| 3029064 | Salmonella paratyphi C H Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.817 | 0 |
+| 40760858 | Liver cytosol Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.816 | 0 |
+| 1002415 | Sodium [Moles/volume] in Serum or Plasma --2 hours post dose vasopressin | LOINC | TRUE | mmol/L | 0.816 | 0 |
+| 3039815 | Urea [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.816 | 0 |
+| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.816 | 0 |
+| 646665 | PM-SCL extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.815 | 0 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
+| 3052524 | SCL-70 extractable nuclear IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.814 | 69,650 |
+| 3038346 | JAK2 gene.p.Val617Phe mutant/Normal in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.812 | 9,670 |
+| 36304411 | PM-SCL-100 Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | [arb'U]/L | 0.811 | 3,060 |
+| 3025245 | SCL-70 extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.810 | 175,860 |
+| 3025726 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.804 | 0 |
+| 3046498 | JAK2 gene p.Val617Phe [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.802 | 57,540 |
+| 40766152 | JAK2 gene exon 12 mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.801 | 4,100 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 0.801 | 125,016,930 |
+| 4175470 | Specific gravity | SNOMED | TRUE |  | 0.801 | 108,390 |
+| 3042156 | PTPN11 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.799 | 0 |
+| 3002708 | Liver kidney microsomal 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.798 | 7,800 |
+| 40759838 | Liver cytosol Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.797 | 0 |
+| 3009731 | Liver kidney microsomal Ab [Presence] in Serum | LOINC | TRUE |  | 0.797 | 190,160 |
+| 42529059 | PM-SCL-100 IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.796 | 0 |
+| 3021478 | WT1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.792 | 0 |
+| 3000049 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.791 | 27,120 |
+| 3005386 | K Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.791 | 2,180 |
+| 3010350 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.789 | 29,030 |
+| 3041131 | U1 small nuclear ribonucleoprotein 70kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.787 | 0 |
+| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.786 | 0 |
+| 3044715 | Alkaline phosphatase.liver [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.781 | 0 |
+| 3032249 | Soluble liver Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.777 | 0 |
+| 645820 | Liver cytosol Ab [Measurement] in Serum | LOINC | FALSE |  | 0.777 | 0 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.775 | 130,388,900 |
+| 3046619 | Specific gravity of Specimen | LOINC | TRUE |  | 0.771 | 396,160 |
+| 3022761 | Ku Ab [Presence] in Serum | LOINC | TRUE |  | 0.769 | 30,750 |
+| 3011628 | Adrenal Ab [Presence] in Serum | LOINC | TRUE |  | 0.769 | 1,930 |
+| 3031757 | Liver cytosol Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.768 | 0 |
+| 40768023 | Ku Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.768 | 2,160 |
+| 3966341 | Kx Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.768 | 0 |
+| 3037850 | Specific gravity of Body fluid | LOINC | TRUE |  | 0.763 | 217,740 |
+| 3018359 | Ovary Ab [Presence] in Serum | LOINC | TRUE |  | 0.758 | 0 |
+| 3965285 | Dr^a Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.757 | 0 |
+| 3016608 | B Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.753 | 0 |
+| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.738 | 4,910 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.736 | 83,500 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 667 | ab-ca++ | mmol/l | mmol/l | 1087 | 613 | 97% | name+unit+values | 0 | [1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.21, 1.24] |  |  |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] in Arterial blood |
-| 668 | ab-ca++7.4 | mmol/l | mmol/l | 1106 | 618 | 100% | name+unit+values | 0 | [1.08, 1.12, 1.14, 1.16, 1.18, 1.2, 1.21, 1.23, 1.26] | AM[1.18,1.3] | A[550] |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] in Arterial blood --adjusted to pH 7.4 |
-| 669 | ab-ca-i7.4 | mmol/l | mmol/l | 52782 | 8383 | 87% | name+unit+values | 0 | [1, 1.05, 1.08, 1.11, 1.13, 1.15, 1.17, 1.2, 1.24] | AF[1.15,1.27] AM[1.15,1.27] MF[1.15,1.27] MM[1.15,1.27] | A[32695] |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] in Arterial blood --adjusted to pH 7.4 |
-| 670 | ab-ca-i7.4 |  |  | 8124 | 1528 | 13% | name | 99.85 |  | AF[1.16,1.32] AM[1.16,1.32] | A[5387] |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] in Arterial blood --adjusted to pH 7.4 |
-| 671 | ap-ca-ion | mmol/l | mmol/l | 1484 | 747 | 94% | name+unit+values | 0 | [1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.2, 1.23] | AF[1.18,1.3] AM[1.18,1.3] | A[908] |  |  | Kalsium, ionisoitunut |  | Ionized | Calcium.ionized [Moles/volume] in Arterial plasma |
-| 672 | b-caionpf | mmol/l | mmol/l | 647 | 35 | 85% | name+unit | 0 |  |  | A[265] |  |  |  | Blood |  | Calcium.ionized [Moles/volume] in Blood |
-| 673 | ca++ | mmol/l | mmol/l | 16710 | 4218 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.3] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[756];A[3796] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 674 | ca++/7.40 | mmol/l | mmol/l | 126654 | 31319 | 100% | name+unit+values | 0 | [1.15, 1.18, 1.2, 1.22, 1.23, 1.25, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[2795];A[29473] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 675 | ca++/7.40 |  |  | 570 | 510 | 0% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] | N[7] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 676 | ca++/ph7.4 | mmol/l | mmol/l | 20208 | 4881 | 97% | name+unit+values | 0 | [1.11, 1.16, 1.18, 1.2, 1.22, 1.23, 1.25, 1.27, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] | N[77];A[6267] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 677 | ca++/ph7.4 |  |  | 606 | 446 | 3% | name+values | 16.34 | [1.08, 1.12, 1.13, 1.14, 1.15, 1.16, 1.21, 1.26, 1.34] | AF[1.16,1.3] AM[1.16,1.3] | A[385] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 678 | ca++ph7.4 | mmol/l | mmol/l | 16678 | 4213 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.29] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[757];A[3556] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 679 | cb-ca-i7.4 | mmol/l | mmol/l | 1462 | 648 | 89% | name+unit+values | 0 | [1.11, 1.15, 1.17, 1.19, 1.21, 1.22, 1.23, 1.26, 1.29] |  | A[425] |  |  |  | Capillary blood |  | Calcium.ionized [Moles/volume] in Capillary blood --adjusted to pH 7.4 |
-| 680 | fp-ca-ion. | mmol/l | mmol/l | 24113 | 4344 | 99% | name+unit+values | 0.12 | [1.05, 1.09, 1.11, 1.13, 1.15, 1.16, 1.18, 1.2, 1.23] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | L[12620];LL[635];H[581] |  |  |  | Fasting plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 681 | fs-ca++/7.40 |  |  | 10907 | 6526 | 100% | name+values | 3.63 | [1.18, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.28, 1.32] | AF[1.16,1.3] AM[1.16,1.3] | A[1791] |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 --fasting |
-| 682 | fs-ca++7.4 | mmol/l | mmol/l | 8088 | 2339 | 99% | name+unit+values | 0 | [1.15, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.28, 1.33] | AF[1.18,1.3] AM[1.18,1.3] MF[1.18,1.3] MM[1.18,1.3] | A[2409] |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 --fasting |
-| 683 | fs-ca-7.40 | mmol/l | mmol/l | 987 | 387 | 100% | name+unit+values | 0 | [1.19, 1.23, 1.25, 1.26, 1.28, 1.29, 1.31, 1.34, 1.38] |  | A[297] |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 --fasting |
-| 684 | fs-ca-ion/ph7.40 | mmol/l | mmol/l | 38397 | 12776 | 99% | name+unit+values | 0 | [1.13, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] | N[25825];A[10103] |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 --fasting |
-| 685 | fs-ca-iona | mmol/l | mmol/l | 1060 | 408 | 87% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.22, 1.23, 1.26, 1.28, 1.35] |  |  |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 686 | fs-ph(ca-ion) |  |  | 2651 | 998 | 100% | name+values | 0.49 | [7.33, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] | AF[7.32,7.42] AM[7.32,7.42] MM[7.32,7.42] | N[21];A[108];L[138];H[396] |  |  |  | Fasting serum |  | pH of Serum or Plasma --fasting |
-| 687 | mb-ca(7.4) | mmol/l | mmol/l | 2504 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Mixed venous blood --adjusted to pH 7.4 |
-| 688 | mb-ca-ion | mmol/l | mmol/l | 2506 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Kalsium, ionisoitunut |  | Ionized | Calcium.ionized [Moles/volume] in Mixed venous blood |
-| 689 | p-ca(7.4) | mmol/l | mmol/l | 23254 | 8840 | 95% | name+unit+values | 0 | [1.1, 1.14, 1.16, 1.17, 1.18, 1.2, 1.21, 1.23, 1.26] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | A[6094];L[258];H[24] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 690 | p-ca(7.4) |  |  | 1269 | 1007 | 5% | name | 98.5 |  | AF[1.15,1.3] AM[1.15,1.3] |  |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 691 | p-ca-ion. | mmol/l | mmol/l | 393534 | 42639 | 100% | name+unit+values | 0 | [1.03, 1.08, 1.11, 1.13, 1.16, 1.18, 1.2, 1.22, 1.25] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[140195];A[40789];L[156471];H[8134] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 692 | p-ca-ion. |  |  | 809 | 624 | 0% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] MM[1.16,1.3] | N[161];A[23] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 693 | p-ca-ion: | mmol/l | mmol/l | 626 | 281 | 100% | name+unit+values | 0 | [1.1, 1.14, 1.15, 1.17, 1.18, 1.19, 1.2, 1.22, 1.24] |  | A[207] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 694 | p-ca-iona | mmol/l | mmol/l | 442718 | 48820 | 100% | name+unit+values | 0.01 | [1.04, 1.08, 1.11, 1.13, 1.15, 1.17, 1.19, 1.21, 1.25] |  | N[234167] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 695 | p-ca-iona |  |  | 995 | 861 | 0% | name | 100 |  |  | N[167] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 696 | p-caio7.4: | mmol/l | mmol/l | 608 | 277 | 100% | name+unit+values | 0 | [1.09, 1.13, 1.15, 1.17, 1.19, 1.2, 1.21, 1.23, 1.25] |  | A[209] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 697 | s-ca(7.4) | mmol/l | mmol/l | 134637 | 34536 | 99% | name+unit+values | 0.38 | [1.13, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.27, 1.31] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[9291];A[12714];L[245];H[902] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 698 | s-ca(7.4) |  |  | 1639 | 1234 | 1% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[21] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 699 | s-ca++/7.40 |  |  | 7463 | 5333 | 100% | name+values | 0.4 | [1.18, 1.2, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29, 1.32] | AF[1.16,1.3] AM[1.16,1.3] | A[1345] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 700 | s-ca-17.4 | mmol/l | mmol/l | 835 | 393 | 100% | name+unit+values | 0 | [1.18, 1.21, 1.22, 1.24, 1.25, 1.27, 1.28, 1.3, 1.33] | AF[1.2,1.33] AM[1.2,1.33] | N[164];A[204] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 701 | s-ca-i7.4 | mmol/l | mmol/l | 48174 | 15157 | 92% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.24, 1.25, 1.27, 1.28, 1.3, 1.34] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] MM[1.2,1.33] | N[1339];A[13288] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 702 | s-ca-i7.4 |  |  | 4123 | 1723 | 8% | name | 100 |  | AF[1.2,1.33] AM[1.2,1.33] MM[1.16,1.32] | N[11];A[1252] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 703 | s-ca-ion/ph7.40 |  |  | 1644 | 1464 | 100% | name+values | 0.3 | [1.19, 1.21, 1.22, 1.24, 1.25, 1.26, 1.28, 1.3, 1.33] | AF[1.16,1.3] | N[1297] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 704 | s-ca-iona | mmol/l | mmol/l | 416822 | 95675 | 99% | name+unit+values | 0 | [1.14, 1.18, 1.2, 1.22, 1.23, 1.25, 1.27, 1.29, 1.32] |  | N[116346] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 705 | s-ca-iona |  |  | 3056 | 1883 | 1% | name | 100 |  |  | N[187] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 706 | s-caio7.4 | mmol/l | mmol/l | 860 | 372 | 100% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.23, 1.25, 1.26, 1.28, 1.3, 1.35] |  | A[270] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 707 | s-caion7.4 | mmol/l | mmol/l | 5309 | 1512 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29] | AF[1.16,1.3] AM[1.16,1.3] | A[847] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 708 | s-caionac | mmol/l | mmol/l | 863 | 372 | 98% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.23, 1.24, 1.26, 1.28, 1.3, 1.34] |  | A[256] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 709 | s-caph7.4 | mmol/l | mmol/l | 5238 | 2741 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.28, 1.31] | AF[1.15,1.3] AM[1.15,1.3] | A[915] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --adjusted to pH 7.4 |
-| 710 | vb-ca-i7.4 | mmol/l | mmol/l | 2473 | 948 | 81% | name+unit+values | 0 | [0.99, 1.06, 1.1, 1.13, 1.15, 1.17, 1.19, 1.22, 1.26] | AF[1.15,1.27] AM[1.15,1.27] MF[1.15,1.27] MM[1.15,1.27] | A[1360] |  |  |  | Venous blood |  | Calcium.ionized [Moles/volume] in Venous blood --adjusted to pH 7.4 |
-| 711 | vb-ca-i7.4 |  |  | 580 | 185 | 19% | name | 98.45 |  |  | A[234] |  |  |  | Venous blood |  | Calcium.ionized [Moles/volume] in Venous blood --adjusted to pH 7.4 |
-| 712 | vp-ca-ion | mmol/l | mmol/l | 10808 | 4526 | 98% | name+unit+values | 0 | [1.13, 1.16, 1.17, 1.19, 1.2, 1.21, 1.23, 1.24, 1.27] | AF[1.15,1.3] AM[1.15,1.3] | A[2110] |  |  | Kalsium, ionisoitunut |  | Ionized | Calcium.ionized [Moles/volume] in Venous plasma |
+| 761 | -inabcv19 |  |  | 803 | 592 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) panel - Respiratory specimen |
+| 762 | -jo-1 |  |  | 819 | 714 | 100% | name | 100 |  |  | A[17] | NEG 97% |  |  |  |  | Jo-1 extractable nuclear Ab [Presence] in Serum |
+| 763 | -paksucv19 |  |  | 675 | 582 | 100% | name | 100 |  |  |  |  |  |  |  |  | SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen |
+| 764 | -pmscl10 |  |  | 194 | 176 | 100% | name | 100 |  |  |  |  |  |  |  |  | PM-Scl 100kD Ab [Presence] in Serum |
+| 765 | -pmscl75 |  |  | 271 | 240 | 100% | name | 100 |  |  |  |  |  |  |  |  | PM-Scl 75kD Ab [Presence] in Serum |
+| 766 | -poccv19 |  |  | 10089 | 7106 | 100% | name | 100 |  |  | N[6323];A[200] | POS 2%, NEG 97% |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay |
+| 767 | -rajcv19 |  |  | 1207 | 846 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen |
+| 768 | 12510 | umol/l | umol/l | 161 | 120 | 37% | name+unit+values | 0 | [0.05, 0.08, 0.13, 0.18, 0.29, 0.39, 0.53, 0.9, 1.4] |  | A[78] |  |  |  |  |  |  |
+| 769 | 12510 |  |  | 279 | 174 | 63% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 770 | amp300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Amphetamines [Presence] in Urine by Screen method |
+| 771 | b-b-cd19 | e6/l | e6/l | 931 | 587 | 20% | name+unit+values | 0 | [11, 31, 55, 88, 120, 154, 201, 263, 394] | AF[80,616] AM[80,616] MM[80,616] | A[398] |  |  |  | Blood |  | CD19 cells [#/volume] in Blood |
+| 772 | b-b-cd19 | e9/l | e9/l | 3236 | 1402 | 68% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.06, 0.12, 0.2, 0.3, 0.47] |  | N[722];A[743];L[539];H[23] |  |  |  | Blood |  | CD19 cells [#/volume] in Blood |
+| 773 | b-b-cd19 |  |  | 572 | 312 | 12% | name | 89.51 |  | AF[80,616] AM[80,616] | N[8];A[377] | BELOW 52% |  |  | Blood |  | CD19 cells [#/volume] in Blood |
+| 774 | b-cd19 | e6/l | e6/l | 3907 | 1263 | 55% | name+unit+values | 0 | [0, 2, 17, 43, 73, 112, 164, 233, 363] | AF[90,660] AM[90,660] | A[2228] |  |  |  | Blood |  | CD19 cells [#/volume] in Blood |
+| 775 | b-cd19 | e9/l | e9/l | 3034 | 1466 | 43% | name+unit+values | 0.56 | [0, 0, 0.01, 0.03, 0.06, 0.09, 0.14, 0.2, 0.31] | AF[0.09,0.51] AM[0.09,0.51] MF[0.09,0.51] MM[0.09,0.51] | N[87];A[1733];L[52] |  |  |  | Blood |  | CD19 cells [#/volume] in Blood |
+| 776 | b-cd19 |  |  | 191 | 160 | 3% | name | 72.25 |  | AF[0.09,0.51] AM[0.09,0.51] | A[33] |  |  |  | Blood |  | CD19 cells [#/volume] in Blood |
+| 777 | bzd300 |  |  | 506 | 22 | 100% | name | 100 |  |  |  | POS 10%, NEG 90% |  |  |  |  | Benzodiazepines [Presence] in Urine by Screen method |
+| 778 | coc300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cocaine [Presence] in Urine by Screen method |
+| 779 | jak1 |  |  | 117 | 64 | 100% | name | 100 |  |  |  |  |  |  |  |  | JAK1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method |
+| 780 | jo-1 |  |  | 1509 | 1322 | 98% | name | 100 |  |  | N[26];A[7] | POS 1%, NEG 85%, BELOW 4% |  | Fonokardiografia, suppea |  |  | Jo-1 extractable nuclear Ab [Presence] in Serum |
+| 781 | jo-1-ib |  |  | 113 | 109 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot |
+| 782 | jäku |  |  | 849 | 836 | 100% | name | 100 |  |  | N[680] |  |  |  |  |  |  |
+| 783 | ly-b-cd19 | % | % | 1523 | 756 | 60% | name+unit+values | 0 | [0, 0, 1, 3, 6, 8, 10, 13, 19] | AF[5,22] AM[5,22] MM[5,22] | A[799];L[23] |  |  |  | Lymphocyte |  | CD19 cells/100 cells in Blood |
+| 784 | ly-b-cd19 |  |  | 1000 | 508 | 40% | name | 99.3 |  | AF[5,22] AM[5,22] | N[190];A[399] | BELOW 34% |  |  | Lymphocyte |  | CD19 cells/100 cells in Blood |
+| 785 | ly-cd19 | % | % | 3462 | 1701 | 97% | name+unit+values | 0.49 | [0, 0, 1, 3, 6, 8, 11, 14, 20] | AF[6,25] AM[6,25] MM[6,25] | A[1929] |  |  |  | Lymphocyte |  | CD19 cells/100 cells in Blood |
+| 786 | ly-cd19 |  |  | 107 | 94 | 3% | name | 91.59 |  | AF[6,25] AM[6,25] |  |  |  |  | Lymphocyte |  | CD19 cells/100 cells in Blood |
+| 787 | met300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Methamphetamine [Presence] in Urine by Screen method |
+| 788 | mtd300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Methadone [Presence] in Urine by Screen method |
+| 789 | np-pikcv19 |  |  | 4239 | 3248 | 100% | name | 100 |  |  | A[91] | POS 1%, NEG 90% |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Nasopharynx by Rapid immunoassay |
+| 790 | p-ked. | mmol/l | mmol/l | 346 | 12 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma --pre dialysis |
+| 791 | p-kjd. | mmol/l | mmol/l | 160 | 9 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma --post dialysis |
+| 792 | p-naed. | mmol/l | mmol/l | 308 | 11 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma --pre dialysis |
+| 793 | p-najd. | mmol/l | mmol/l | 154 | 8 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma --post dialysis |
+| 794 | p-nkäs10 |  |  | 804 | 490 | 100% | name | 100 |  |  | N[205] |  |  |  | Plasma |  |  |
+| 795 | pm-sc1100 |  |  | 376 | 361 | 100% | name | 100 |  |  |  | NEG 67% |  |  |  |  | PM-Scl 100kD Ab [Presence] in Serum |
+| 796 | pm-sc175 |  |  | 376 | 361 | 100% | name | 100 |  |  |  | NEG 66% |  |  |  |  | PM-Scl 75kD Ab [Presence] in Serum |
+| 797 | pm-scl100 |  |  | 2199 | 1857 | 100% | name | 100 |  |  | N[53];A[13] | POS 2%, NEG 97% |  |  |  |  | PM-Scl 100kD Ab [Presence] in Serum |
+| 798 | pm-scl75 |  |  | 2197 | 1857 | 100% | name | 100 |  |  | N[52];A[13] | POS 3%, NEG 96% |  |  |  |  | PM-Scl 75kD Ab [Presence] in Serum |
+| 799 | rajcv19 |  |  | 409 | 329 | 100% | name | 100 |  |  |  |  |  |  |  |  | SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen |
+| 800 | s-kid10 |  |  | 729 | 413 | 100% | name | 100 |  |  | N[8] |  |  |  | Serum |  | Kidney Ab [Presence] in Serum |
+| 801 | s-liv2x10 |  |  | 1269 | 580 | 100% | name | 100 |  |  | N[20] |  |  |  | Serum |  | Liver Ab [Presence] in Serum |
+| 802 | s-o4.5.12 |  |  | 1135 | 1070 | 95% | name | 99.38 |  | AF[,160] AM[,160] | N[191] | BELOW 83% |  |  | Serum |  | Salmonella sp group B O Ab [Titer] in Serum by Agglutination |
+| 803 | s-pm-scl | u/ml | u/ml | 166 | 161 | 56% | name+unit+values | 0 | [1, 1, 1, 1, 1, 1, 2, 2, 3] | AF[,7] AM[,7] | A[6] |  |  |  | Serum |  | PM-Scl Ab [Units/volume] in Serum |
+| 804 | s-pm-scl |  |  | 129 | 126 | 44% | name | 100 |  |  |  |  |  |  | Serum |  | PM-Scl Ab [Units/volume] in Serum |
+| 805 | s-pm100-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | NEG 97% |  |  | Serum | Qualitative test (also semi-quantitative) | PM-Scl 100kD Ab [Presence] in Serum |
+| 806 | s-w-o6.7 |  |  | 981 | 921 | 93% | name | 98.47 |  | AF[,160] AM[,160] | N[195] | BELOW 97% |  |  | Serum |  | Salmonella sp group C1 O Ab [Titer] in Serum by Agglutination |
+| 807 | s-w-o9.12 | titre | titre | 172 | 153 | 16% | name+unit+values | 0 | [80, 80, 80, 160, 160, 160, 160, 160, 320] | AF[,160] | N[20];A[20];H[9] |  |  |  | Serum |  | Salmonella sp group D O Ab [Titer] in Serum by Agglutination |
+| 808 | s-w-o9.12 |  |  | 886 | 843 | 84% | name | 97.18 |  | AF[,160] AM[,160] | N[178] | BELOW 96% |  |  | Serum |  | Salmonella sp group D O Ab [Titer] in Serum by Agglutination |
+| 809 | tml100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  | Tramadol [Presence] in Urine by Screen method |
+| 810 | u-om.p. |  |  | 864 | 435 | 100% | name+values | 9.72 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 2%, BELOW <1% |  |  | Urine |  | Specific gravity of Urine |
+| 811 | u-om.p.-o |  |  | 4377 | 3367 | 100% | name+values | 95.8 | [1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  | N[60] |  |  |  | Urine | Qualitative test (also semi-quantitative) | Specific gravity of Urine by Test strip |
+| 812 | xtc/mdm500 |  |  | 495 | 22 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Methylenedioxymethamphetamine [Presence] in Urine by Screen method |
 

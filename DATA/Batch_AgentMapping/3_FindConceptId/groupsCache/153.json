@@ -1,0 +1,309 @@
+{
+  "rows": [
+    {
+      "row_id": 6870,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME beeta-2-glykoproteiini,iggvasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [1..7] ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Serum or Plasma candidate exists and immunoassay is standard for U/ml B2GP1 Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Methodless concept with higher record_count, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6871,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME beeta-2-glykoproteiini,iggvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 85% indicating numeric values censored at detection limit ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Methodless concept, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6872,
+      "omop_concept_id": "3046171",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME beeta-2-glykoproteiini,igmvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 91% indicating censored numeric reporting ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014300",
+          "reason": "Methodless concept, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6873,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs p-b2gpabg and LongName Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [1..11], and reference_ranges [,10] ; in Serum or Plasma bcs prefix p- (Plasma) ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Methodless concept with higher record_count, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6874,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs p-b2gpabg and LongName Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [1..22], reference_ranges [,10], and pos_neg_p BELOW 94% ; in Serum or Plasma bcs prefix p- (Plasma) ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Methodless concept with higher record_count, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6875,
+      "omop_concept_id": "3046171",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs p-b2gpabm and LongName Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [3..29] ; in Serum or Plasma bcs prefix p- (Plasma) ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014300",
+          "reason": "Methodless concept with higher record_count, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6876,
+      "omop_concept_id": "3046171",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs p-b2gpabm and LongName Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 96% indicating quantitative units ; in Serum or Plasma bcs prefix p- (Plasma) ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014300",
+          "reason": "Methodless concept with higher record_count, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6877,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs p-beeta-2-glykoproteiini,iggvasta-aine ; [Units/volume] bcs UNIT u/ml and value_deciles [1..6] ; in Serum or Plasma bcs prefix p- (Plasma) ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Methodless concept, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6878,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs p-beeta-2-glykoproteiini,iggvasta-aine ; [Units/volume] bcs pos_neg_p BELOW 65% indicating censored numeric reporting ; in Serum or Plasma bcs prefix p- (Plasma) ; by Immunoassay bcs no methodless Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Methodless concept, though specimen is Serum rather than Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6879,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs TEST_NAME ribonukleoproteiini,nukleaarinen,vasta-aineet ; [Units/volume] bcs standard Finnish quantitative reporting for RNP Ab (no unit or values present) ; in Serum bcs TEST_NAME seerumista ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021168",
+          "reason": "Could be [Titer] if reported as a dilution titer rather than U/ml"
+        },
+        {
+          "omop_concept_id": "3018510",
+          "reason": "Could be IgG-specific if the assay only detects IgG"
+        }
+      ]
+    },
+    {
+      "row_id": 6880,
+      "omop_concept_id": "3018658",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs s-b2gpabg and LongName S -Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [1..26] ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6881,
+      "omop_concept_id": "3018658",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs s-b2gpabg and LongName S -Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs reference_ranges [0,7] and pos_neg_p BELOW 85% indicating quantitative units ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6882,
+      "omop_concept_id": "3014300",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs s-b2gpabm and LongName S -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs UNIT u/ml ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6883,
+      "omop_concept_id": "3014300",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs s-b2gpabm and LongName S -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs reference_ranges [0,7] and pos_neg_p BELOW 78% indicating quantitative units ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6884,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs TEST_NAME ribonukeliiniproteiini70,vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [1..4] ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6885,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs TEST_NAME ribonukeliiniproteiini70,vasta-aineet ; [Units/volume] bcs standard Finnish quantitative reporting and pos_neg_p BELOW 11% ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041131",
+          "reason": "Could be [Presence] if reported purely qualitatively without numeric units"
+        }
+      ]
+    },
+    {
+      "row_id": 6886,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs TEST_NAME ribonukleoproteiini,70kdaantigeeni,vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 68% indicating censored numeric reporting ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6887,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs TEST_NAME ribonukleoproteiini,70kdaantigeenivasta-ain ; [Units/volume] bcs standard Finnish quantitative reporting for RNP70 Ab (no unit or values present) ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041131",
+          "reason": "Could be [Presence] if reported qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 6888,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs TEST_NAME ribonukleoproteiini,70kdaantigeenivasta-aineet ; [Units/volume] bcs standard Finnish quantitative reporting for RNP70 Ab (no unit or values present) ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041131",
+          "reason": "Could be [Presence] if reported qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 6889,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs TEST_NAME ribonukleoproteiini,nukleaarinen,vasta-aineet ; [Units/volume] bcs reference_ranges [,5] and pos_neg_p BELOW 16% ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6890,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs TEST_NAME ribonukleoproteiini,nukleaarinen,vasta-aineet(u1rnp) without IgG qualifier ; [Units/volume] bcs UNIT u/ml and value_deciles [1.1..16] ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043986",
+          "reason": "Explicitly names U1 small nuclear ribonucleoprotein, though adds unstated IgG Ab"
+        }
+      ]
+    },
+    {
+      "row_id": 6891,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs TEST_NAME ribonukleoproteiini,vasta-aineet ; [Units/volume] bcs standard Finnish quantitative reporting for RNP Ab (no unit or values present) ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021168",
+          "reason": "Could be [Titer] if reported as dilution titer"
+        },
+        {
+          "omop_concept_id": "40759842",
+          "reason": "Could be [Presence] if immunoblot qualitative"
+        }
+      ]
+    },
+    {
+      "row_id": 6892,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs TEST_NAME ribonukleoproteiinit,nukleaarinen,vasta-ainee ; [Units/volume] bcs standard Finnish quantitative reporting for RNP Ab (no unit or values present) ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021168",
+          "reason": "Could be [Titer] if reported as dilution titer"
+        }
+      ]
+    },
+    {
+      "row_id": 6893,
+      "omop_concept_id": "40759851",
+      "omop_concept_name": "Ribosomal P Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribosomal P Ab bcs TEST_NAME ribosomip-proteiini,vasta-aineet ; [Presence] bcs pos_neg_p NEG 100% and immunoblott ; in Serum bcs prefix s- (Serum) ; by Immunoblot bcs TEST_NAME immunoblott",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6894,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs s-rnp70ab and LongName S -Ribonukleoproteiini, 70 kDa -antigeeni, vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 30% indicating quantitative units ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6895,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs s-rnpab and LongName S -Ribonukleoproteiini, nukleaarinen, vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [1..22], and reference_ranges [,5] ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6896,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs s-rnpab and LongName S -Ribonukleoproteiini, nukleaarinen, vasta-aineet ; [Units/volume] bcs value_deciles [1..6], reference_ranges [,5], and pos_neg_p BELOW 35% ; in Serum bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 27 rows in group 153 could be mapped to standard in-target LOINC concepts covering Beta 2 glycoprotein 1 IgG/IgM antibodies, nuclear RNP antibodies, U1 snRNP 70kD antibodies, and Ribosomal P antibodies. Two recurring tensions appeared in the candidate list: first, plasma Beta 2 glycoprotein 1 rows (`p-b2gpabg`, `p-b2gpabm`, and long plasma names) had no methodless `in Serum or Plasma` LOINC candidate, forcing a choice between `in Serum or Plasma by Immunoassay` (3044355, 3046171) and methodless `in Serum` (3018658, 3014300); second, `s-ribonukleoproteiini,nukleaarinen,vasta-aineet(u1rnp)` (6890) explicitly mentions U1RNP, whereas the only U1 snRNP candidate without `70kD` specifies `IgG Ab` (3043986). For the 70kD RNP rows, the earlier pass's literal guess `Ribonucleoprotein 70 kD Ab` did not exist verbatim in LOINC, so semantic search successfully surfaced `U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum` (40762119)."
+}

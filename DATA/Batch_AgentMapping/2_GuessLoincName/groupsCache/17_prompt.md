@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,50 +158,56 @@ Here is group 17 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 667 | ab-ca++ | mmol/l | mmol/l | 1087 | 613 | 97% | name+unit+values | 0 | [1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.21, 1.24] |  |  |  |  |  | Arterial blood |  |
-| 668 | ab-ca++7.4 | mmol/l | mmol/l | 1106 | 618 | 100% | name+unit+values | 0 | [1.08, 1.12, 1.14, 1.16, 1.18, 1.2, 1.21, 1.23, 1.26] | AM[1.18,1.3] | A[550] |  |  |  | Arterial blood |  |
-| 669 | ab-ca-i7.4 | mmol/l | mmol/l | 52782 | 8383 | 87% | name+unit+values | 0 | [1, 1.05, 1.08, 1.11, 1.13, 1.15, 1.17, 1.2, 1.24] | AF[1.15,1.27] AM[1.15,1.27] MF[1.15,1.27] MM[1.15,1.27] | A[32695] |  |  |  | Arterial blood |  |
-| 670 | ab-ca-i7.4 |  |  | 8124 | 1528 | 13% | name | 99.85 |  | AF[1.16,1.32] AM[1.16,1.32] | A[5387] |  |  |  | Arterial blood |  |
-| 671 | ap-ca-ion | mmol/l | mmol/l | 1484 | 747 | 94% | name+unit+values | 0 | [1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.2, 1.23] | AF[1.18,1.3] AM[1.18,1.3] | A[908] |  |  | Kalsium, ionisoitunut |  | Ionized |
-| 672 | b-caionpf | mmol/l | mmol/l | 647 | 35 | 85% | name+unit | 0 |  |  | A[265] |  |  |  | Blood |  |
-| 673 | ca++ | mmol/l | mmol/l | 16710 | 4218 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.3] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[756];A[3796] |  |  |  |  |  |
-| 674 | ca++/7.40 | mmol/l | mmol/l | 126654 | 31319 | 100% | name+unit+values | 0 | [1.15, 1.18, 1.2, 1.22, 1.23, 1.25, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[2795];A[29473] |  |  |  |  |  |
-| 675 | ca++/7.40 |  |  | 570 | 510 | 0% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] | N[7] |  |  |  |  |  |
-| 676 | ca++/ph7.4 | mmol/l | mmol/l | 20208 | 4881 | 97% | name+unit+values | 0 | [1.11, 1.16, 1.18, 1.2, 1.22, 1.23, 1.25, 1.27, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] | N[77];A[6267] |  |  |  |  |  |
-| 677 | ca++/ph7.4 |  |  | 606 | 446 | 3% | name+values | 16.34 | [1.08, 1.12, 1.13, 1.14, 1.15, 1.16, 1.21, 1.26, 1.34] | AF[1.16,1.3] AM[1.16,1.3] | A[385] |  |  |  |  |  |
-| 678 | ca++ph7.4 | mmol/l | mmol/l | 16678 | 4213 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.29] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[757];A[3556] |  |  |  |  |  |
-| 679 | cb-ca-i7.4 | mmol/l | mmol/l | 1462 | 648 | 89% | name+unit+values | 0 | [1.11, 1.15, 1.17, 1.19, 1.21, 1.22, 1.23, 1.26, 1.29] |  | A[425] |  |  |  | Capillary blood |  |
-| 680 | fp-ca-ion. | mmol/l | mmol/l | 24113 | 4344 | 99% | name+unit+values | 0.12 | [1.05, 1.09, 1.11, 1.13, 1.15, 1.16, 1.18, 1.2, 1.23] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | L[12620];LL[635];H[581] |  |  |  | Fasting plasma |  |
-| 681 | fs-ca++/7.40 |  |  | 10907 | 6526 | 100% | name+values | 3.63 | [1.18, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.28, 1.32] | AF[1.16,1.3] AM[1.16,1.3] | A[1791] |  |  |  | Fasting serum |  |
-| 682 | fs-ca++7.4 | mmol/l | mmol/l | 8088 | 2339 | 99% | name+unit+values | 0 | [1.15, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.28, 1.33] | AF[1.18,1.3] AM[1.18,1.3] MF[1.18,1.3] MM[1.18,1.3] | A[2409] |  |  |  | Fasting serum |  |
-| 683 | fs-ca-7.40 | mmol/l | mmol/l | 987 | 387 | 100% | name+unit+values | 0 | [1.19, 1.23, 1.25, 1.26, 1.28, 1.29, 1.31, 1.34, 1.38] |  | A[297] |  |  |  | Fasting serum |  |
-| 684 | fs-ca-ion/ph7.40 | mmol/l | mmol/l | 38397 | 12776 | 99% | name+unit+values | 0 | [1.13, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] | N[25825];A[10103] |  |  |  | Fasting serum |  |
-| 685 | fs-ca-iona | mmol/l | mmol/l | 1060 | 408 | 87% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.22, 1.23, 1.26, 1.28, 1.35] |  |  |  |  |  | Fasting serum |  |
-| 686 | fs-ph(ca-ion) |  |  | 2651 | 998 | 100% | name+values | 0.49 | [7.33, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] | AF[7.32,7.42] AM[7.32,7.42] MM[7.32,7.42] | N[21];A[108];L[138];H[396] |  |  |  | Fasting serum |  |
-| 687 | mb-ca(7.4) | mmol/l | mmol/l | 2504 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 688 | mb-ca-ion | mmol/l | mmol/l | 2506 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Kalsium, ionisoitunut |  | Ionized |
-| 689 | p-ca(7.4) | mmol/l | mmol/l | 23254 | 8840 | 95% | name+unit+values | 0 | [1.1, 1.14, 1.16, 1.17, 1.18, 1.2, 1.21, 1.23, 1.26] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | A[6094];L[258];H[24] |  |  |  | Plasma |  |
-| 690 | p-ca(7.4) |  |  | 1269 | 1007 | 5% | name | 98.5 |  | AF[1.15,1.3] AM[1.15,1.3] |  |  |  |  | Plasma |  |
-| 691 | p-ca-ion. | mmol/l | mmol/l | 393534 | 42639 | 100% | name+unit+values | 0 | [1.03, 1.08, 1.11, 1.13, 1.16, 1.18, 1.2, 1.22, 1.25] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[140195];A[40789];L[156471];H[8134] |  |  |  | Plasma |  |
-| 692 | p-ca-ion. |  |  | 809 | 624 | 0% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] MM[1.16,1.3] | N[161];A[23] |  |  |  | Plasma |  |
-| 693 | p-ca-ion: | mmol/l | mmol/l | 626 | 281 | 100% | name+unit+values | 0 | [1.1, 1.14, 1.15, 1.17, 1.18, 1.19, 1.2, 1.22, 1.24] |  | A[207] |  |  |  | Plasma |  |
-| 694 | p-ca-iona | mmol/l | mmol/l | 442718 | 48820 | 100% | name+unit+values | 0.01 | [1.04, 1.08, 1.11, 1.13, 1.15, 1.17, 1.19, 1.21, 1.25] |  | N[234167] |  |  |  | Plasma |  |
-| 695 | p-ca-iona |  |  | 995 | 861 | 0% | name | 100 |  |  | N[167] |  |  |  | Plasma |  |
-| 696 | p-caio7.4: | mmol/l | mmol/l | 608 | 277 | 100% | name+unit+values | 0 | [1.09, 1.13, 1.15, 1.17, 1.19, 1.2, 1.21, 1.23, 1.25] |  | A[209] |  |  |  | Plasma |  |
-| 697 | s-ca(7.4) | mmol/l | mmol/l | 134637 | 34536 | 99% | name+unit+values | 0.38 | [1.13, 1.17, 1.19, 1.21, 1.23, 1.24, 1.25, 1.27, 1.31] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[9291];A[12714];L[245];H[902] |  |  |  | Serum |  |
-| 698 | s-ca(7.4) |  |  | 1639 | 1234 | 1% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[21] |  |  |  | Serum |  |
-| 699 | s-ca++/7.40 |  |  | 7463 | 5333 | 100% | name+values | 0.4 | [1.18, 1.2, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29, 1.32] | AF[1.16,1.3] AM[1.16,1.3] | A[1345] |  |  |  | Serum |  |
-| 700 | s-ca-17.4 | mmol/l | mmol/l | 835 | 393 | 100% | name+unit+values | 0 | [1.18, 1.21, 1.22, 1.24, 1.25, 1.27, 1.28, 1.3, 1.33] | AF[1.2,1.33] AM[1.2,1.33] | N[164];A[204] |  |  |  | Serum |  |
-| 701 | s-ca-i7.4 | mmol/l | mmol/l | 48174 | 15157 | 92% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.24, 1.25, 1.27, 1.28, 1.3, 1.34] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] MM[1.2,1.33] | N[1339];A[13288] |  |  |  | Serum |  |
-| 702 | s-ca-i7.4 |  |  | 4123 | 1723 | 8% | name | 100 |  | AF[1.2,1.33] AM[1.2,1.33] MM[1.16,1.32] | N[11];A[1252] |  |  |  | Serum |  |
-| 703 | s-ca-ion/ph7.40 |  |  | 1644 | 1464 | 100% | name+values | 0.3 | [1.19, 1.21, 1.22, 1.24, 1.25, 1.26, 1.28, 1.3, 1.33] | AF[1.16,1.3] | N[1297] |  |  |  | Serum |  |
-| 704 | s-ca-iona | mmol/l | mmol/l | 416822 | 95675 | 99% | name+unit+values | 0 | [1.14, 1.18, 1.2, 1.22, 1.23, 1.25, 1.27, 1.29, 1.32] |  | N[116346] |  |  |  | Serum |  |
-| 705 | s-ca-iona |  |  | 3056 | 1883 | 1% | name | 100 |  |  | N[187] |  |  |  | Serum |  |
-| 706 | s-caio7.4 | mmol/l | mmol/l | 860 | 372 | 100% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.23, 1.25, 1.26, 1.28, 1.3, 1.35] |  | A[270] |  |  |  | Serum |  |
-| 707 | s-caion7.4 | mmol/l | mmol/l | 5309 | 1512 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29] | AF[1.16,1.3] AM[1.16,1.3] | A[847] |  |  |  | Serum |  |
-| 708 | s-caionac | mmol/l | mmol/l | 863 | 372 | 98% | name+unit+values | 0 | [1.17, 1.2, 1.22, 1.23, 1.24, 1.26, 1.28, 1.3, 1.34] |  | A[256] |  |  |  | Serum |  |
-| 709 | s-caph7.4 | mmol/l | mmol/l | 5238 | 2741 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.28, 1.31] | AF[1.15,1.3] AM[1.15,1.3] | A[915] |  |  |  | Serum |  |
-| 710 | vb-ca-i7.4 | mmol/l | mmol/l | 2473 | 948 | 81% | name+unit+values | 0 | [0.99, 1.06, 1.1, 1.13, 1.15, 1.17, 1.19, 1.22, 1.26] | AF[1.15,1.27] AM[1.15,1.27] MF[1.15,1.27] MM[1.15,1.27] | A[1360] |  |  |  | Venous blood |  |
-| 711 | vb-ca-i7.4 |  |  | 580 | 185 | 19% | name | 98.45 |  |  | A[234] |  |  |  | Venous blood |  |
-| 712 | vp-ca-ion | mmol/l | mmol/l | 10808 | 4526 | 98% | name+unit+values | 0 | [1.13, 1.16, 1.17, 1.19, 1.2, 1.21, 1.23, 1.24, 1.27] | AF[1.15,1.3] AM[1.15,1.3] | A[2110] |  |  | Kalsium, ionisoitunut |  | Ionized |
+| 761 | -inabcv19 |  |  | 803 | 592 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 762 | -jo-1 |  |  | 819 | 714 | 100% | name | 100 |  |  | A[17] | NEG 97% |  |  |  |  |
+| 763 | -paksucv19 |  |  | 675 | 582 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 764 | -pmscl10 |  |  | 194 | 176 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 765 | -pmscl75 |  |  | 271 | 240 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 766 | -poccv19 |  |  | 10089 | 7106 | 100% | name | 100 |  |  | N[6323];A[200] | POS 2%, NEG 97% |  |  |  |  |
+| 767 | -rajcv19 |  |  | 1207 | 846 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 768 | 12510 | umol/l | umol/l | 161 | 120 | 37% | name+unit+values | 0 | [0.05, 0.08, 0.13, 0.18, 0.29, 0.39, 0.53, 0.9, 1.4] |  | A[78] |  |  |  |  |  |
+| 769 | 12510 |  |  | 279 | 174 | 63% | name | 100 |  |  |  |  |  |  |  |  |
+| 770 | amp300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 771 | b-b-cd19 | e6/l | e6/l | 931 | 587 | 20% | name+unit+values | 0 | [11, 31, 55, 88, 120, 154, 201, 263, 394] | AF[80,616] AM[80,616] MM[80,616] | A[398] |  |  |  | Blood |  |
+| 772 | b-b-cd19 | e9/l | e9/l | 3236 | 1402 | 68% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.06, 0.12, 0.2, 0.3, 0.47] |  | N[722];A[743];L[539];H[23] |  |  |  | Blood |  |
+| 773 | b-b-cd19 |  |  | 572 | 312 | 12% | name | 89.51 |  | AF[80,616] AM[80,616] | N[8];A[377] | BELOW 52% |  |  | Blood |  |
+| 774 | b-cd19 | e6/l | e6/l | 3907 | 1263 | 55% | name+unit+values | 0 | [0, 2, 17, 43, 73, 112, 164, 233, 363] | AF[90,660] AM[90,660] | A[2228] |  |  |  | Blood |  |
+| 775 | b-cd19 | e9/l | e9/l | 3034 | 1466 | 43% | name+unit+values | 0.56 | [0, 0, 0.01, 0.03, 0.06, 0.09, 0.14, 0.2, 0.31] | AF[0.09,0.51] AM[0.09,0.51] MF[0.09,0.51] MM[0.09,0.51] | N[87];A[1733];L[52] |  |  |  | Blood |  |
+| 776 | b-cd19 |  |  | 191 | 160 | 3% | name | 72.25 |  | AF[0.09,0.51] AM[0.09,0.51] | A[33] |  |  |  | Blood |  |
+| 777 | bzd300 |  |  | 506 | 22 | 100% | name | 100 |  |  |  | POS 10%, NEG 90% |  |  |  |  |
+| 778 | coc300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 779 | jak1 |  |  | 117 | 64 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 780 | jo-1 |  |  | 1509 | 1322 | 98% | name | 100 |  |  | N[26];A[7] | POS 1%, NEG 85%, BELOW 4% |  | Fonokardiografia, suppea |  |  |
+| 781 | jo-1-ib |  |  | 113 | 109 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 782 | jäku |  |  | 849 | 836 | 100% | name | 100 |  |  | N[680] |  |  |  |  |  |
+| 783 | ly-b-cd19 | % | % | 1523 | 756 | 60% | name+unit+values | 0 | [0, 0, 1, 3, 6, 8, 10, 13, 19] | AF[5,22] AM[5,22] MM[5,22] | A[799];L[23] |  |  |  | Lymphocyte |  |
+| 784 | ly-b-cd19 |  |  | 1000 | 508 | 40% | name | 99.3 |  | AF[5,22] AM[5,22] | N[190];A[399] | BELOW 34% |  |  | Lymphocyte |  |
+| 785 | ly-cd19 | % | % | 3462 | 1701 | 97% | name+unit+values | 0.49 | [0, 0, 1, 3, 6, 8, 11, 14, 20] | AF[6,25] AM[6,25] MM[6,25] | A[1929] |  |  |  | Lymphocyte |  |
+| 786 | ly-cd19 |  |  | 107 | 94 | 3% | name | 91.59 |  | AF[6,25] AM[6,25] |  |  |  |  | Lymphocyte |  |
+| 787 | met300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 788 | mtd300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 789 | np-pikcv19 |  |  | 4239 | 3248 | 100% | name | 100 |  |  | A[91] | POS 1%, NEG 90% |  |  |  |  |
+| 790 | p-ked. | mmol/l | mmol/l | 346 | 12 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 791 | p-kjd. | mmol/l | mmol/l | 160 | 9 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 792 | p-naed. | mmol/l | mmol/l | 308 | 11 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 793 | p-najd. | mmol/l | mmol/l | 154 | 8 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 794 | p-nkäs10 |  |  | 804 | 490 | 100% | name | 100 |  |  | N[205] |  |  |  | Plasma |  |
+| 795 | pm-sc1100 |  |  | 376 | 361 | 100% | name | 100 |  |  |  | NEG 67% |  |  |  |  |
+| 796 | pm-sc175 |  |  | 376 | 361 | 100% | name | 100 |  |  |  | NEG 66% |  |  |  |  |
+| 797 | pm-scl100 |  |  | 2199 | 1857 | 100% | name | 100 |  |  | N[53];A[13] | POS 2%, NEG 97% |  |  |  |  |
+| 798 | pm-scl75 |  |  | 2197 | 1857 | 100% | name | 100 |  |  | N[52];A[13] | POS 3%, NEG 96% |  |  |  |  |
+| 799 | rajcv19 |  |  | 409 | 329 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 800 | s-kid10 |  |  | 729 | 413 | 100% | name | 100 |  |  | N[8] |  |  |  | Serum |  |
+| 801 | s-liv2x10 |  |  | 1269 | 580 | 100% | name | 100 |  |  | N[20] |  |  |  | Serum |  |
+| 802 | s-o4.5.12 |  |  | 1135 | 1070 | 95% | name | 99.38 |  | AF[,160] AM[,160] | N[191] | BELOW 83% |  |  | Serum |  |
+| 803 | s-pm-scl | u/ml | u/ml | 166 | 161 | 56% | name+unit+values | 0 | [1, 1, 1, 1, 1, 1, 2, 2, 3] | AF[,7] AM[,7] | A[6] |  |  |  | Serum |  |
+| 804 | s-pm-scl |  |  | 129 | 126 | 44% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 805 | s-pm100-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | NEG 97% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 806 | s-w-o6.7 |  |  | 981 | 921 | 93% | name | 98.47 |  | AF[,160] AM[,160] | N[195] | BELOW 97% |  |  | Serum |  |
+| 807 | s-w-o9.12 | titre | titre | 172 | 153 | 16% | name+unit+values | 0 | [80, 80, 80, 160, 160, 160, 160, 160, 320] | AF[,160] | N[20];A[20];H[9] |  |  |  | Serum |  |
+| 808 | s-w-o9.12 |  |  | 886 | 843 | 84% | name | 97.18 |  | AF[,160] AM[,160] | N[178] | BELOW 96% |  |  | Serum |  |
+| 809 | tml100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  |
+| 810 | u-om.p. |  |  | 864 | 435 | 100% | name+values | 9.72 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 2%, BELOW <1% |  |  | Urine |  |
+| 811 | u-om.p.-o |  |  | 4377 | 3367 | 100% | name+values | 95.8 | [1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  | N[60] |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 812 | xtc/mdm500 |  |  | 495 | 22 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
 

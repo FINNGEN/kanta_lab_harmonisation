@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,37 +158,41 @@ Here is group 73 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3410 | hepatiittib-virus,c-antigeeni,vasta-aineet |  |  | 849 | 548 | 100% | name | 100 |  |  | N[27] | NEG 4% |  |  |  |  |
-| 3411 | hepatiittic-virus,antigeeniavasta-aineet,yhdistelmätut |  |  | 609 | 444 | 100% | name | 100 |  |  |  | POS 1%, NEG 72% |  |  |  |  |
-| 3412 | hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätut |  |  | 2550 | 2038 | 100% | name | 100 |  |  | N[148] | POS <1%, NEG 27% |  |  |  |  |
-| 3413 | hepatiitticvirus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 887 | 607 | 100% | name | 100 |  |  |  | NEG 3% |  |  |  |  |
-| 3414 | hi-virus,antigeenijavasta-aineet,seerumista |  |  | 888 | 654 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
-| 3415 | hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 1756 | 1211 | 100% | name | 100 |  |  | N[43] | NEG 96% |  |  |  |  |
-| 3416 | s-anca |  |  | 14769 | 11566 | 100% | name | 100 |  |  | N[2434] | NEG <1%, BELOW <1% | S -Neutrofiilien sytoplasma-antigeeni, vasta-aineet |  | Serum |  |
-| 3417 | s-enaab | u/ml | u/ml | 3667 | 3151 | 15% | name+unit+values | 0 | [0.1, 0.1, 0.17, 0.2, 0.2, 0.2, 0.3, 0.4, 0.9] | AF[,0.7] AM[,0.7] | N[39];A[247];H[167] |  | S -Tuma, liukoiset antigeenit, vasta-aineet |  | Serum |  |
-| 3418 | s-enaab |  |  | 20345 | 16357 | 84% | name | 100 |  | AF[,0.7] AM[,0.7] | N[1879];A[410];H[11] | POS 10%, NEG 56%, ABOVE <1%, BELOW 6% | S -Tuma, liukoiset antigeenit, vasta-aineet |  | Serum |  |
-| 3419 | s-hbcab |  |  | 64114 | 42338 | 100% | name | 100 |  |  | N[17429];A[201] | POS 3%, NEG 93% | S -Hepatiitti B -virus, c-antigeeni, vasta-aineet |  | Serum |  |
-| 3420 | s-hbcabm |  |  | 19199 | 14571 | 100% | name | 100 |  |  | N[10604];A[11] | POS <1%, NEG 13% | S -Hepatiitti B -virus, c-antigeeni, IgM-vasta-aineet |  | Serum |  |
-| 3421 | s-hbsab | iu/l | iu/l | 1741 | 1624 | 7% | name+unit+values | 0 | [19, 32, 55, 86, 125, 178, 260, 397, 594] | AF[10,1000] | N[1327];A[15] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
-| 3422 | s-hbsab | miu/ml | miu/ml | 7817 | 6146 | 32% | name+unit+values | 0 | [19, 32, 49, 77, 120, 183, 278, 413, 633] | AF[,10] AM[0,10] | N[3752];A[591];H[1138] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
-| 3423 | s-hbsab | u/l | u/l | 1364 | 1251 | 6% | name+unit+values | 6.09 | [10, 21, 40, 73, 117, 183, 283, 448, 652] |  | N[969] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
-| 3424 | s-hbsab |  |  | 13434 | 10677 | 55% | name+values | 95.41 | [12.78, 23, 41, 68, 98, 158, 232, 344, 595] | AF[0,10] AM[0,10] | N[5804];A[472];H[107] | POS <1%, NEG <1%, ABOVE 28%, BELOW 46% | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
-| 3425 | s-hepatiittib-virus,c-antigeeni,vasta-aineet |  |  | 1194 | 762 | 100% | name | 100 |  |  | N[634] | POS <1%, NEG 97% |  |  | Serum |  |
-| 3426 | s-hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 1572 | 1307 | 100% | name | 100 |  |  | N[13];A[35] | NEG 98% |  |  | Serum |  |
-| 3427 | s-hepatitisbvirus,c-antigeeni,vasta-aineet |  |  | 639 | 580 | 100% | name | 100 |  |  | N[47] | NEG 30% |  |  | Serum |  |
-| 3428 | s-hi-viruksenantigeenijavasta-aineet |  |  | 2192 | 1630 | 100% | name | 100 |  |  |  | NEG 73% |  |  | Serum |  |
-| 3429 | s-hi-virus,antigeenijavasta-aine,yhdistekmätutkimus |  |  | 991 | 782 | 100% | name | 100 |  |  |  | NEG 83% |  |  | Serum |  |
-| 3430 | s-hi-virus,antigeenijavasta-aineet |  |  | 1238 | 935 | 100% | name | 100 |  |  | N[131] | NEG 98% |  |  | Serum |  |
-| 3431 | s-hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 2028 | 1404 | 100% | name | 100 |  |  | N[761] | NEG 98% |  |  | Serum |  |
-| 3432 | s-hivagab |  |  | 225882 | 105688 | 100% | name | 100 |  |  | N[44084];A[202] | POS <1%, NEG 96% | S -HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus |  | Serum |  |
-| 3433 | s-hivirus,antigeenijavasta-aine |  |  | 687 | 628 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 3434 | s-hivirus,antigeenijavasta-aine,yhdistelmätutkimus |  |  | 1937 | 1252 | 100% | name | 100 |  |  | N[9] | NEG 27% |  |  | Serum |  |
-| 3435 | s-hivirus,antigeenijavasta-aineet,yhdistelmä |  |  | 1059 | 919 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 3436 | s-lc1ab-o |  |  | 3148 | 2271 | 100% | name | 100 |  |  | N[1094] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 3437 | s-neutrofiiliensytoplasma-antigeeni,vasta-ainetutkimus |  |  | 1127 | 1029 | 100% | name | 100 |  |  | N[220] |  |  |  | Serum |  |
-| 3438 | s-pemfiab | u/ml | u/ml | 1342 | 590 | 25% | name+unit+values | 0 | [9, 11, 14, 17, 21, 28, 37, 50, 77] | AF[,9] AM[,9] | N[14];A[892];H[296] |  | S -Pemfigoidi, BP180-antigeeni, vasta-aineet |  | Serum |  |
-| 3439 | s-pemfiab |  |  | 3781 | 2988 | 71% | name | 98.94 |  | AF[,9] AM[,9] | N[1095];A[83];H[28] | ABOVE 1%, BELOW 81% | S -Pemfigoidi, BP180-antigeeni, vasta-aineet |  | Serum |  |
-| 3440 | s-slaab-o |  |  | 3147 | 2270 | 100% | name | 100 |  |  | N[1093] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 3441 | s-tuma,liukoisetantigeenit,vasta-aineet |  |  | 1131 | 937 | 94% | name | 100 |  | AF[,0.7] AM[,0.7] | N[211];A[20] | POS 10%, NEG 49%, BELOW 5% |  |  | Serum |  |
-| 3442 | vt-hivagab |  |  | 802 | 716 | 100% | name | 100 |  |  | N[142] |  |  | -HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus; HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus | Point-of-care test |  |
+| 3260 | b-edt |  |  | 123 | 119 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3261 | b-edta |  |  | 1443 | 1380 | 100% | name | 100 |  |  | N[1102] |  |  |  | Blood |  |
+| 3262 | b-edta-blo |  |  | 764 | 745 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3263 | b-edta-nä |  |  | 185 | 146 | 100% | name | 100 |  |  | N[38] |  |  |  | Blood |  |
+| 3264 | b-edta-näy |  |  | 2102 | 1403 | 100% | name | 100 |  |  | N[266] |  |  |  | Blood |  |
+| 3265 | b-edta10ml |  |  | 2369 | 1391 | 100% | name | 100 |  |  | N[303] |  |  |  | Blood |  |
+| 3266 | b-edta2 |  |  | 474 | 473 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3267 | b-edta20 |  |  | 123 | 117 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3268 | b-edta20ml |  |  | 787 | 446 | 100% | name | 100 |  |  | N[97] |  |  |  | Blood |  |
+| 3269 | b-edta5/4 |  |  | 568 | 408 | 100% | name | 100 |  |  | N[320] |  |  |  | Blood |  |
+| 3270 | b-edtanäy |  |  | 3177 | 1960 | 100% | name | 100 |  |  | N[974] |  |  |  | Blood |  |
+| 3271 | b-edtaproj |  |  | 580 | 407 | 100% | name | 100 |  |  | N[257] |  |  |  | Blood |  |
+| 3272 | b-edtaputk |  |  | 215 | 106 | 100% | name | 100 |  |  | N[89] |  |  |  | Blood |  |
+| 3273 | b-edtatutk |  |  | 702 | 554 | 100% | name | 100 |  |  | N[298] |  |  |  | Blood |  |
+| 3274 | beeta-1 | g/l | g/l | 1630 | 746 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.8, 3.9, 4.1, 4.2, 4.4, 4.7, 5] |  | A[133] |  |  |  |  |  |
+| 3275 | beeta-2 | g/l | g/l | 1631 | 745 | 100% | name+unit+values | 0 | [2, 2.3, 2.6, 2.9, 3.2, 3.6, 4, 4.5, 5.5] |  | A[62] |  |  |  |  |  |
+| 3276 | edta-vara |  |  | 136 | 58 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3277 | edta-veril |  |  | 336 | 113 | 100% | name | 100 |  |  | N[83] |  |  |  |  |  |
+| 3278 | extra |  |  | 145 | 117 | 100% | name | 100 |  |  | N[145] |  |  |  |  |  |
+| 3279 | p-edta |  |  | 141 | 138 | 100% | name | 100 |  |  | N[99] |  |  |  | Plasma |  |
+| 3280 | p-edta2 |  |  | 474 | 473 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 3281 | p-edtapak |  |  | 761 | 293 | 100% | name | 100 |  |  | N[26] |  |  |  | Plasma |  |
+| 3282 | pt-hertta |  |  | 152 | 144 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3283 | pt-pentaca |  |  | 426 | 30 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3284 | pt-terta |  |  | 456 | 362 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3285 | s-beeta-1 | g/l | g/l | 274 | 235 | 98% | name+unit+values | 0 | [3.6, 3.8, 4, 4.2, 4.3, 4.4, 4.6, 4.7, 5.2] |  | N[15];L[7];H[9] |  |  |  | Serum |  |
+| 3286 | s-beeta-2 | g/l | g/l | 273 | 234 | 98% | name+unit+values | 0 | [2.5, 2.7, 3, 3.2, 3.5, 3.6, 3.9, 4.1, 4.7] |  | N[13];H[13] |  |  |  | Serum |  |
+| 3287 | s-beta-1 | g/l | g/l | 32472 | 14041 | 100% | name+unit+values | 0 | [3.3, 3.6, 3.7, 3.9, 4, 4.2, 4.4, 4.6, 5] | AF[3.3,5.7] AM[3.3,5.7] MF[3.3,5.7] | N[13502];A[1905];L[1652];H[558] |  |  |  | Serum |  |
+| 3288 | s-beta-2 | g/l | g/l | 32421 | 14013 | 100% | name+unit+values | 0 | [2.2, 2.6, 2.8, 3.1, 3.3, 3.6, 4, 4.5, 5.4] | AF[2.1,5.2] AM[2.1,5.2] MF[2.1,5.2] | N[12785];A[2272];L[648];H[2408] |  |  |  | Serum |  |
+| 3289 | s-beta1 | g/l | g/l | 1836 | 1021 | 95% | name+unit+values | 0 | [3.6, 3.8, 4.1, 4.2, 4.5, 4.6, 4.9, 5.1, 5.5] | AF[2,8] AM[2,8] | N[362];A[190] |  |  |  | Serum |  |
+| 3290 | s-beta2 | g/l | g/l | 1843 | 1029 | 95% | name+unit+values | 0 | [2, 2.2, 2.5, 2.8, 3, 3.4, 3.8, 4.3, 5.3] | AF[2,8] AM[2,8] | N[347];A[219] |  |  |  | Serum |  |
+| 3291 | s-ena |  |  | 1476 | 1345 | 100% | name+values | 62.4 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.5, 1.2] |  | N[56];A[49];H[66] | POS 8%, NEG 53%, BELOW <1% |  |  | Serum |  |
+| 3292 | s-enal |  |  | 841 | 730 | 100% | name | 100 |  |  | N[117];A[121] | POS 16%, NEG 80% |  |  | Serum |  |
+| 3293 | s-extra |  |  | 1550 | 1484 | 100% | name | 100 |  |  | N[1129] |  |  |  | Serum |  |
+| 3294 | s-extra2 |  |  | 474 | 473 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3295 | s-sentabb |  |  | 4619 | 3935 | 100% | name | 100 |  |  | N[2000] | POS 4%, NEG 96% |  |  | Serum |  |
+| 3296 | u-fenta-o |  |  | 4023 | 1802 | 100% | name | 100 |  |  | N[1545];A[15] | POS 3%, NEG 96% |  |  | Urine | Qualitative test (also semi-quantitative) |
 

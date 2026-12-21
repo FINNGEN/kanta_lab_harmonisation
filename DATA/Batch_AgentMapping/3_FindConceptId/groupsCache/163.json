@@ -1,0 +1,130 @@
+{
+  "rows": [
+    {
+      "row_id": 7226,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no high-risk HPV DNA [Presence] concept in unspecified Specimen ; 3029511 omits 'high risk' (conflating -hhpvnho with -hpvnho) ; 36031337 is a panel in Cervix rather than a single POS/NEG qualitative result in unspecified Specimen ; 42870370 covers only non-16/18 genotypes in Cervix",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7227,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs -hpvnho and LongName Papilloomavirus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 10%, NEG 47% ; in Specimen bcs leading - prefix for unspecified specimen ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7228,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papilloomavirus(hpv),nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs leading - prefix for unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7229,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papilloomavirus(hpv),nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs generic fallback as no Mouth or Oral specimen concept is in candidates (code states suu) ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME ends with ',suu' (mouth/oral specimen), which is missing from the candidate list; 3029511 uses generic Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 7230,
+      "omop_concept_id": "40764133",
+      "omop_concept_name": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 DNA bcs papilloomavirus,tyyppi16,nukleiinihappo ; [Presence] bcs (kval) and NEG 98% ; in Specimen bcs leading - prefix for unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7231,
+      "omop_concept_id": "40764134",
+      "omop_concept_name": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18 DNA bcs papilloomavirus,tyyppi18,nukleiinihappo ; [Presence] bcs (kval) and NEG 97% ; in Specimen bcs leading - prefix for unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7232,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code states quantitative PCR for both JCV and BKV (polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.) ; search returned only qualitative [Presence] concepts (1176173) and no quantitative concept or quantitative panel for BK and JC virus DNA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7233,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no high-risk HPV DNA [Presence] concept in Specimen ; analyte_meaning states suuren riskin (kval) with POS 23%, NEG 49%, whereas 3029511 omits high risk and 36031337 is a Cervix panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7234,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpvnh and analyte_meaning Papilloomavirus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and NEG 61% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7235,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papillomavirus,nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7236,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papilloomavirus(hpv),nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7237,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papilloomavirus,nukleiinihappo ; [Presence] bcs (kval) and POS 22%, NEG 54% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7238,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs papilloomavirus,nukleiinihappo ; [Presence] bcs (kval) and NEG 60% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7239,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no high-risk HPV DNA [Presence] concept in Specimen ; TEST_NAME specifies suurenriskin(kval), whereas 3029511 omits high risk and 36031337 is a Cervix panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7240,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs pt-papahpv and LongName Gynekologinen irtosolututkimus ja papilloomavirus, nukleiinihappo, suuren riskin (kval) ; in Cervix bcs Gynekologinen irtosolututkimus (cervical Pap cytology)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 163, 11 of 15 rows could be mapped: the general qualitative HPV DNA tests (7227, 7228, 7234-7238) mapped cleanly to 3029511, types 16 and 18 (7230, 7231) mapped to 40764133 and 40764134, and the combined Pap + high-risk HPV code `pt-papahpv` (7240) matched 3966445. Row 7229 (`suu`, mouth) had to fall back to generic `Specimen` (3029511) because no oral/mouth HPV DNA concept was in the candidate list. Four rows were left unmapped due to candidate gaps: rows 7226, 7233, and 7239 specifically test for high-risk HPV DNA qualitatively in an unspecified specimen (POS/NEG results), but the candidate list lacked any `high risk` HPV DNA `[Presence]` concept in `Specimen` (offering only generic HPV DNA 3029511 or Cervix-specific panels/non-16/18 pools); and row 7232 is a quantitative JCV/BKV PCR (`kvant.`) for which the earlier guess omitted `kvant.` and the search returned only qualitative `[Presence]` concepts."
+}

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,172 +142,224 @@ Here is group 51.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 535,060 |
-| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
-| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
-| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
-| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
-| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
-| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
-| 3002348 | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.913 | 6,310 |
-| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
-| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
-| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
-| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
-| 3006109 | Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.906 | 44,230 |
-| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
-| 3001850 | Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.904 | 10,350 |
-| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.901 | 7,810 |
-| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
-| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
-| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
-| 3011547 | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.898 | 8,740 |
-| 3005757 | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.897 | 14,530 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.896 | 1,355,120 |
-| 3026785 | Coagulation factor VII activity actual/normal [Molar ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.894 | 0 |
-| 3019250 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.890 | 358,790 |
-| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.889 | 10,082,680 |
-| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.888 | 0 |
-| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.886 | 4,275,810 |
-| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
-| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
-| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
-| 36031617 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --1H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.883 | 0 |
-| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
-| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.882 | 0 |
-| 3044947 | aPTT.lupus sensitive in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.882 | 11,420 |
-| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
-| 36032410 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.880 | 0 |
-| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
-| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.874 | 21,201,480 |
-| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
-| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.873 | 0 |
-| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
-| 3030959 | Coagulation factor X activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.872 | 4,170 |
-| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
-| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.870 | 0 |
-| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.868 | 30,113,660 |
-| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
-| 3001036 | Coagulation factor VII+Coagulation factor X actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.867 | 0 |
-| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
-| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
-| 36304905 | Coagulation factor IX activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.864 | 0 |
-| 3020066 | Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.863 | 5,040 |
-| 3032768 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE |  | 0.860 | 0 |
-| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
-| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.858 | 702,620 |
-| 3026136 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation.2 stage | LOINC | TRUE | % | 0.858 | 1,060 |
-| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.857 | 3,715,640 |
-| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
-| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
-| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
-| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.850 | 0 |
-| 3017528 | Coagulation factor IX Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.850 | 0 |
-| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
-| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
-| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
-| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 73,560,830 |
-| 3024402 | Coagulation factor VII+Acarboxy Ag activity actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.848 | 0 |
-| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
-| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.847 | 39,235,080 |
-| 3013178 | Coagulation factor XIII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.845 | 0 |
-| 3002907 | Coagulation factor XII activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.844 | 0 |
-| 3034792 | Coagulation factor XII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.844 | 0 |
-| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
-| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
-| 1002269 | aPTT.lupus sensitive in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.842 | 61,100 |
-| 3005075 | Coagulation factor X+Acarboxy Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.841 | 0 |
-| 3023945 | Coagulation factor V Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.841 | 0 |
-| 3033904 | Coagulation factor XI Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.840 | 0 |
-| 3038606 | aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.839 | 0 |
-| 3030424 | Coagulation factor VII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.839 | 1,530 |
-| 3020783 | Coagulation factor X Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.838 | 0 |
-| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.837 | 94,940 |
-| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
-| 3007204 | Coagulation factor IX activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.836 | 0 |
-| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.835 | 827,210 |
-| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
-| 3025317 | Coagulation factor VII activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.832 | 0 |
-| 3035613 | Coagulation factor XIII activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.830 | 1,190 |
-| 3005445 | Coagulation factor X activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.829 | 9,000 |
-| 1002376 | aPTT.lupus sensitive.excess phospholipid actual/normal in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | % | 0.829 | 0 |
-| 3052074 | Coagulation factor VIII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.829 | 2,770 |
-| 3041934 | Coagulation factor XI activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.829 | 0 |
-| 3045961 | aPTT in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.829 | 36,980 |
-| 3035484 | aPTT in Pooled Platelet poor plasma by Coagulation assay --1 hour post incubation | LOINC | TRUE | s | 0.828 | 1,530 |
-| 46235123 | aPTT.lupus sensitive with 1:1 PNP (LA mix) | LOINC | TRUE | s | 0.824 | 90,980 |
-| 4016516 | Russell viper venom time | SNOMED | TRUE |  | 0.822 | 85,240 |
-| 3013176 | aPTT normal/actual in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.822 | 1,148,610 |
-| 46235122 | aPTT.lupus sensitive with 1:1 PNP actual/Normal (normalized LA mix) | LOINC | TRUE | % | 0.821 | 2,050 |
-| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
-| 3006924 | Coagulation factor V activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.817 | 3,390 |
-| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.817 | 359,320 |
-| 3042436 | aPTT in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.817 | 0 |
-| 1092350 | aPTT.factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.816 | 0 |
-| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.814 | 58,100 |
-| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.813 | 211,150 |
-| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.811 | 1,410 |
-| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.809 | 29,280 |
-| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.808 | 0 |
-| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 0.805 | 125,271,600 |
-| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.804 | 3,715,660 |
-| 1002443 | aPTT.lupus sensitive.excess phospholipid in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.804 | 0 |
-| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
-| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
-| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.797 | 754,820 |
-| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.796 | 0 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
-| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
-| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
-| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.785 | 0 |
-| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
-| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.770 | 15,200 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
-| 4289228 | Dilute Russell viper venom time | SNOMED | TRUE |  | 0.764 | 1,406,830 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
-| 46235717 | Delta dRVVT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.737 | 0 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 4306273 | Dilute Russell viper venom ratio measurement | SNOMED | TRUE |  | 0.713 | 0 |
-| 3011893 | Reptilase time in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.696 | 0 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
-| 3019174 | dRVVT (LA screen) | LOINC | TRUE | s | 0.669 | 330,650 |
-| 3008561 | Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.664 | 29,200 |
-| 3030949 | Reptilase time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of normal plasma | LOINC | TRUE | s | 0.664 | 0 |
-| 3035969 | Recalcification time in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.658 | 1,840 |
-| 3039363 | dRVVT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.649 | 0 |
+| 42868555 | Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 1.000 | 0 |
+| 1091200 | Bacteria [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 0 |
+| 36304419 | Bacteria [Presence] in Urine | LOINC | TRUE |  | 1.000 | 560,830 |
+| 3023368 | Bacteria identified in Blood by Culture | LOINC | TRUE |  | 1.000 | 6,429,010 |
+| 3042736 | Bacteria [Presence] in Specimen | LOINC | TRUE |  | 1.000 | 0 |
+| 3016727 | Bacteria identified in Body fluid by Culture | LOINC | TRUE |  | 1.000 | 598,290 |
+| 3027247 | Bacteria identified in Specimen | LOINC | TRUE |  | 1.000 | 85,160 |
+| 3025941 | Bacteria identified in Stool by Culture | LOINC | TRUE |  | 1.000 | 307,380 |
+| 3026008 | Bacteria identified in Urine by Culture | LOINC | TRUE |  | 1.000 | 49,285,820 |
+| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 252,239,060 |
+| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 262,177,290 |
+| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 16,728,500 |
+| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 164,852,120 |
+| 3002568 | Complement factor B [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 5,710 |
+| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 28,332,170 |
+| 1617024 | Amyloid beta 42 peptide/Amyloid beta 40 peptide [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.981 | 2,500 |
+| 3025255 | Bacteria [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.980 | 17,025,660 |
+| 3022392 | Complement factor Bb [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.960 | 0 |
+| 3042810 | Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.949 | 0 |
+| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.947 | 17,330 |
+| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.940 | 1,900 |
+| 3009923 | Basophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.931 | 8,390 |
+| 3021302 | Basophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.924 | 1,744,760 |
+| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 140,363,950 |
+| 3042151 | Tau protein/Amyloid beta 42 peptide [Ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.918 | 1,850 |
+| 46236183 | Bacillus cereus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.917 | 0 |
+| 3009451 | Bacteria identified in 24 hour Urine by Culture | LOINC | TRUE |  | 0.916 | 46,470 |
+| 3009107 | Complement factor B [Mass/volume] in Body fluid | LOINC | TRUE |  | 0.915 | 0 |
+| 1761482 | Bacteria [#/volume] in Urine by Culture | LOINC | TRUE | 10*6/L | 0.913 | 0 |
+| 3023470 | Bacteria # 2 identified in Stool by Culture | LOINC | TRUE |  | 0.913 | 0 |
+| 3020138 | Lactate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.913 | 1,082,580 |
+| 3006550 | Complement factor Ba [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 0 |
+| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.909 | 5,629,740 |
+| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.908 | 9,500 |
+| 3007783 | Galactose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.908 | 0 |
+| 21491077 | Lactyl lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.907 | 0 |
+| 3030548 | Basophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.903 | 1,330,220 |
+| 3016114 | Bacteria identified in Body fluid by Aerobe culture | LOINC | TRUE |  | 0.901 | 63,050 |
+| 3005940 | Basophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.900 | 2,500 |
+| 3010332 | Basophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.900 | 0 |
+| 40762097 | Lactate [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.900 | 0 |
+| 3002619 | Bacteria identified in Specimen by Culture | LOINC | TRUE |  | 0.899 | 12,736,890 |
+| 3020156 | D-Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 3003776 | Bacteria # 4 identified in Stool by Culture | LOINC | TRUE |  | 0.899 | 0 |
+| 3010316 | Galactose [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.897 | 0 |
+| 3019479 | Bacteria # 2 identified in Urine by Culture | LOINC | TRUE |  | 0.896 | 9,020 |
+| 3000521 | Bacteria # 3 identified in Stool by Culture | LOINC | TRUE |  | 0.896 | 0 |
+| 3031040 | Bacteria [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.895 | 2,363,030 |
+| 3000455 | Bacteria identified in Stool by Anaerobe culture | LOINC | TRUE |  | 0.894 | 0 |
+| 3026119 | Basophils/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.893 | 8,670 |
+| 3014320 | Bacteria identified in Urethra by Culture | LOINC | TRUE |  | 0.893 | 45,780 |
+| 3002687 | Bacteria # 5 identified in Stool by Culture | LOINC | TRUE |  | 0.893 | 0 |
+| 37174109 | Complement factor B mass concentration in plasma | SNOMED | TRUE |  | 0.893 | 0 |
+| 3001028 | Bacteria # 6 identified in Stool by Culture | LOINC | TRUE |  | 0.891 | 0 |
+| 3053320 | Bacteria # 2 identified in Blood by Culture | LOINC | TRUE |  | 0.891 | 0 |
+| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.890 | 2,402,890 |
+| 3045498 | Galactose [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.888 | 0 |
+| 3026621 | Complement factor H [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.887 | 2,400 |
+| 42868556 | Amyloid beta 40 peptide [Mass/volume] in Plasma | LOINC | TRUE | ng/L | 0.886 | 3,790 |
+| 3003392 | Bacteria # 4 identified in Urine by Culture | LOINC | TRUE |  | 0.885 | 8,980 |
+| 36303984 | Clostridium botulinum [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.885 | 0 |
+| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.883 | 144,830 |
+| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 0.881 | 197,850 |
+| 1092182 | Bacteria [Presence] in Urine sediment by Microscopy | LOINC | TRUE |  | 0.881 | 0 |
+| 44787049 | Basophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
+| 3046484 | Bacteria # 8 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
+| 3045335 | Bacteria # 7 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
+| 3014990 | Bacteria identified in Specimen by Sterile body fluid culture | LOINC | TRUE |  | 0.878 | 19,430 |
+| 3003113 | Bacteria # 5 identified in Urine by Culture | LOINC | TRUE |  | 0.878 | 0 |
+| 3019001 | Bacteria identified in Body fluid by Anaerobe culture | LOINC | TRUE |  | 0.877 | 58,330 |
+| 3005024 | Bacteria # 3 identified in Urine by Culture | LOINC | TRUE |  | 0.877 | 8,980 |
+| 3005745 | Bacteria identified in Blood by Aerobe culture | LOINC | TRUE |  | 0.876 | 69,300 |
+| 3021056 | Basophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.876 | 0 |
+| 3002013 | Bacteria # 6 identified in Urine by Culture | LOINC | TRUE |  | 0.876 | 0 |
+| 3049876 | Bacteria # 3 identified in Blood by Culture | LOINC | TRUE |  | 0.872 | 0 |
+| 3022126 | Complement C3b [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.868 | 0 |
+| 40762910 | Lactate [Moles/volume] in Serum or Plasma --post exercise | LOINC | TRUE | mmol/L | 0.868 | 0 |
+| 3008721 | Complement factor I [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.867 | 2,410 |
+| 3021423 | Complement factor D [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.865 | 0 |
+| 1617650 | Phosphorylated tau 181/Amyloid beta 42 peptide [Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.864 | 0 |
+| 1092248 | Bacteria [#/area] in Urine sediment by Microscopy | LOINC | TRUE | /[HPF] | 0.863 | 0 |
+| 3032172 | Bacteria [Presence] in Urine by Automated | LOINC | TRUE |  | 0.862 | 2,897,760 |
+| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.860 | 7,220 |
+| 3032890 | Immature basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.860 | 0 |
+| 1091309 | Bacteria [#/area] in Urine sediment | LOINC | TRUE | 10*6/L | 0.859 | 0 |
+| 3014390 | Basophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.857 | 9,610 |
+| 3030571 | Basophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.853 | 57,750 |
+| 3019415 | Bacteria identified in Food by Culture | LOINC | TRUE |  | 0.853 | 0 |
+| 3050954 | Galactose [Moles/volume] in DBS | LOINC | TRUE | mmol/L | 0.853 | 0 |
+| 3004562 | Bacteria [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.852 | 16,579,350 |
+| 3045560 | Bacteria # 2 identified in Specimen by Culture | LOINC | TRUE |  | 0.852 | 191,810 |
+| 3043102 | Amyloid beta 42 peptide [Mass/volume] in Plasma | LOINC | TRUE | ng/L | 0.852 | 3,850 |
+| 3001793 | Complement C2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.851 | 8,240 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.851 | 3,902,940 |
+| 3010897 | Bacteria # 2 identified in Body fluid by Aerobe culture | LOINC | TRUE |  | 0.851 | 0 |
+| 3046136 | Bacteria # 7 identified in Specimen by Culture | LOINC | TRUE |  | 0.851 | 0 |
+| 40770955 | Bacteria identified in Blood product unit by Culture | LOINC | TRUE |  | 0.850 | 3,860 |
+| 3043867 | Bacteria # 8 identified in Specimen by Culture | LOINC | TRUE |  | 0.850 | 0 |
+| 3045058 | Bacteria # 3 identified in Specimen by Culture | LOINC | TRUE |  | 0.848 | 149,150 |
+| 3009602 | Bacteria # 4 identified in Body fluid by Aerobe culture | LOINC | TRUE |  | 0.848 | 0 |
+| 3046647 | Bacteria # 4 identified in Specimen by Culture | LOINC | TRUE |  | 0.848 | 119,400 |
+| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 255,264,390 |
+| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.846 | 211,920 |
+| 3030902 | Basophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.846 | 0 |
+| 3013566 | Clostridioides difficile [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.845 | 60,350 |
+| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
+| 3043578 | Bacteria # 5 identified in Specimen by Culture | LOINC | TRUE |  | 0.844 | 108,580 |
+| 3023764 | Bacteria identified in Specimen by Respiratory culture | LOINC | TRUE |  | 0.843 | 1,460,670 |
+| 3006673 | Bacteria identified in Blood by Anaerobe culture | LOINC | TRUE |  | 0.842 | 8,950 |
+| 3027689 | Bacteria # 3 identified in Body fluid by Aerobe culture | LOINC | TRUE |  | 0.842 | 0 |
+| 3013867 | Bacteria identified in Specimen by Aerobe culture | LOINC | TRUE |  | 0.842 | 1,859,200 |
+| 3010121 | Bacteria # 5 identified in Body fluid by Aerobe culture | LOINC | TRUE |  | 0.840 | 0 |
+| 3045490 | Galactose [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.840 | 0 |
+| 3046905 | Bacteria [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.840 | 1,030 |
+| 3043614 | Bacteria identified in Aspirate by Culture | LOINC | TRUE |  | 0.840 | 55,840 |
+| 3040827 | Bacteria identified in Anal by Culture | LOINC | TRUE |  | 0.839 | 32,680 |
+| 1469579 | Amyloid beta 42 peptide/Amyloid beta 40 peptide [Mass Ratio] in Plasma by LC/MS/MS | LOINC | TRUE | 1 | 0.839 | 0 |
+| 1469525 | Bacteria identified in Pus by Culture | LOINC | TRUE |  | 0.838 | 0 |
+| 3039448 | Bacteria identified in Bile fluid by Culture | LOINC | TRUE |  | 0.837 | 33,310 |
+| 645382 | Bacteria [Measurement] in Urine | LOINC | FALSE |  | 0.836 | 0 |
+| 1761492 | Campylobacter sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.832 | 0 |
+| 3026950 | Bacteria [#/area] in Synovial fluid by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.828 | 0 |
+| 3037244 | Yeast [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.827 | 4,990,050 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.824 | 0 |
+| 1091758 | Aeromonas sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.822 | 0 |
+| 36304847 | Helicobacter pylori [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.822 | 0 |
+| 3023207 | Escherichia coli O157:H7 [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.821 | 29,610 |
+| 3028923 | Bacteria [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.816 | 6,735,360 |
+| 1092178 | Bacteria [Presence] in Urine by Computer assisted method | LOINC | TRUE |  | 0.815 | 0 |
+| 3006687 | Galactose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.815 | 48,070 |
+| 37169940 | Galactose molar concentration in serum | SNOMED | TRUE |  | 0.812 | 0 |
+| 3004684 | Galactose [Presence] in Blood | LOINC | TRUE |  | 0.812 | 0 |
+| 3027190 | Salmonella enteritidis [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.812 | 0 |
+| 3010189 | Epithelial cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.808 | 71,435,870 |
+| 3015093 | Bacteria [Presence] in Genital specimen by Wet preparation | LOINC | TRUE |  | 0.807 | 8,220 |
+| 3035583 | Leukocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.805 | 76,162,200 |
+| 3029742 | Clostridium botulinum [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.805 | 0 |
+| 3006284 | Serpulina hyodysenteria [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.803 | 0 |
+| 3051303 | Mucus [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.801 | 1,335,990 |
+| 1989355 | Bacilliform bacteria [#/volume] in Urine sediment by Automated count | LOINC | TRUE | 10*6/L | 0.800 | 0 |
+| 3034949 | Yeast.hyphae [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.800 | 2,126,950 |
+| 1091634 | Fungus [Presence] in Specimen | LOINC | TRUE |  | 0.798 | 0 |
+| 3022036 | Colony count [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.795 | 131,340 |
+| 1617460 | Apolipoprotein E [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.786 | 0 |
+| 3013641 | Bacteroides fragilis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.780 | 0 |
+| 1092202 | Streptococcus pyogenes [Presence] in Specimen | LOINC | TRUE |  | 0.776 | 0 |
+| 3965570 | Beta-Amyloid [Ratio] in Plasma by LC/MS/MS | LOINC | FALSE |  | 0.776 | 0 |
+| 1091801 | Beta-Amyloid 1-42 and 1-40 panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.776 | 0 |
+| 3028855 | Bacteria [Presence] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.775 | 54,870 |
+| 1988166 | Bacteria [Presence] in Body fluid by Automated | LOINC | TRUE |  | 0.774 | 0 |
+| 648891 | Bacteria [Measurement] in Urine sediment | LOINC | FALSE |  | 0.771 | 0 |
+| 40767123 | Mycobacterium sp [Presence] in Blood by Organism specific culture | LOINC | TRUE |  | 0.756 | 0 |
+| 1092057 | Bacteria [#/volume] in Semen by Culture | LOINC | TRUE | 10*9/L | 0.745 | 0 |
+| 3024474 | Albumin [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.742 | 109,580 |
+| 3006581 | Other Antibiotic [Susceptibility] | LOINC | TRUE |  | 0.730 | 13,564,150 |
+| 3023143 | Ciprofloxacin [Susceptibility] | LOINC | TRUE |  | 0.709 | 1,740,340 |
+| 3025242 | Penicillin [Susceptibility] | LOINC | TRUE |  | 0.704 | 225,940 |
+| 3965612 | Streptococcus agalactiae [Susceptibility] in Urine by Culture | LOINC | TRUE |  | 0.704 | 0 |
+| 3034838 | Amoxicillin [Susceptibility] | LOINC | TRUE |  | 0.703 | 58,660 |
+| 3042086 | Cefuroxime [Susceptibility] | LOINC | TRUE |  | 0.700 | 81,560 |
+| 3009403 | Ampicillin [Susceptibility] | LOINC | TRUE |  | 0.700 | 1,371,460 |
+| 3027141 | Cefotaxime [Susceptibility] | LOINC | TRUE |  | 0.700 | 269,690 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2366 | p-fix | % | % | 1519 | 1158 | 95% | name+unit+values | 0 | [46, 71, 83, 93, 101, 110, 118, 128, 143] | AF[70,140] AM[70,140] | N[439];A[260];L[101];H[74] |  | P -Hyytymistekijä IX |  | Plasma |  | Coagulation factor IX activity actual/normal [Relative time] in Platelet poor plasma |
-| 2367 | p-fs-mix |  |  | 1905 | 1519 | 100% | name+values | 95.7 | [28.6, 29, 29.6, 30, 30.6, 31, 31.9, 34, 37.6] |  | N[33] |  |  |  | Plasma |  | aPTT [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay |
-| 2368 | p-fsl-mix |  |  | 1904 | 1517 | 100% | name+values | 89.55 | [27.7, 28.2, 29, 29.4, 30, 30, 31, 32, 34] |  | N[33] |  |  |  | Plasma |  | aPTT.lupus sensitive [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay |
-| 2369 | p-fv | % | % | 7244 | 3039 | 96% | name+unit+values | 0.04 | [44, 59, 70, 80, 90, 100, 111, 123, 140] | AF[65,140] AM[65,140] MF[65,140] MM[65,140] | N[1716];A[1556];L[886];H[275] |  | P -Hyytymistekijä V |  | Plasma |  | Coagulation factor V activity actual/normal [Relative time] in Platelet poor plasma |
-| 2370 | p-fvii | % | % | 1891 | 1605 | 90% | name+unit+values | 0.16 | [48, 69, 86, 96, 104, 113, 123, 135, 151] | AF[76,170] AM[76,170] | N[379];A[300];L[157];H[29] |  | P -Hyytymistekijä VII |  | Plasma |  | Coagulation factor VII activity actual/normal [Relative time] in Platelet poor plasma |
-| 2371 | p-fviii | % | % | 6596 | 4380 | 89% | name+unit+values | 0.05 | [82, 107, 127, 150, 171, 195, 224, 263, 325] | AF[70,160] AM[70,160] MF[70,160] MM[70,160] | N[1318];A[1066];L[214];H[2771] |  | P -Hyytymistekijä VIII |  | Plasma |  | Coagulation factor VIII activity actual/normal [Relative time] in Platelet poor plasma |
-| 2372 | p-fviii |  |  | 821 | 600 | 11% | name+values | 54.93 | [86, 101, 113, 125, 140, 162, 180, 202, 234] | AF[60,160] AM[70,160] | N[37];A[134];L[12];H[119] | ABOVE 8%, BELOW <1% | P -Hyytymistekijä VIII |  | Plasma |  | Coagulation factor VIII activity actual/normal [Relative time] in Platelet poor plasma |
-| 2373 | p-fx | % | % | 932 | 789 | 48% | name+unit+values | 0.32 | [46, 65, 76, 83, 91, 98, 105, 112, 123] | AF[73,128] AM[73,128] | N[89];A[223];L[81] |  | P -Hyytymistekijä X |  | Plasma |  | Coagulation factor X activity actual/normal [Relative time] in Platelet poor plasma |
-| 2374 | p-fx |  |  | 997 | 924 | 52% | name+values | 88.06 | [66, 79, 83, 90, 95, 99, 106, 113, 121] | AF[73,128] AM[73,128] | N[228];A[20] |  | P -Hyytymistekijä X |  | Plasma |  | Coagulation factor X activity actual/normal [Relative time] in Platelet poor plasma |
-| 2375 | p-fxi |  |  | 923 | 855 | 70% | name | 98.92 |  |  | N[255];H[11] | ABOVE 1% | P -Hyytymistekijä XI |  | Plasma |  | Coagulation factor XI activity actual/normal [Relative time] in Platelet poor plasma |
-| 2376 | p-fxii |  |  | 930 | 862 | 71% | name | 98.82 |  | AF[60,150] | N[257];A[10] | BELOW 1% | P -Hyytymistekijä XII |  | Plasma |  | Coagulation factor XII activity actual/normal [Relative time] in Platelet poor plasma |
-| 2377 | p-fxiii | % | % | 2289 | 1288 | 93% | name+unit+values | 0.13 | [47, 57, 68, 78, 90, 100, 114, 127, 142] | AF[76,156] AM[76,156] | N[516];A[418];L[449];H[24] |  | P -Hyytymistekijä XIII |  | Plasma |  | Coagulation factor XIII activity actual/normal [Relative time] in Platelet poor plasma |
-| 2378 | p-la1-mix |  |  | 1904 | 1518 | 100% | name+values | 92.44 | [37, 38, 39, 40, 41, 41.7, 43, 44.7, 47] |  | N[33] |  |  |  | Plasma |  | Russell viper venom time.screen [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay |
-| 2379 | p-la2-mix |  |  | 1903 | 1518 | 100% | name+values | 96.22 | [33.9, 34.6, 35.4, 36.6, 38, 40, 42, 43.7, 50] |  | N[33] |  |  |  | Plasma |  | Russell viper venom time.confirm [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay |
-| 2380 | u-albstix |  |  | 989 | 728 | 100% | name+values | 76.04 | [1, 1, 1, 1, 2, 2, 2, 3, 5] |  |  | POS 32%, NEG 46% |  |  | Urine |  | Albumin [Presence] in Urine by Test strip |
-| 2381 | u-erytstix |  |  | 1439 | 1006 | 100% | name+values | 73.8 | [1, 2, 2, 2, 3, 3, 3, 4, 25] |  |  | POS 44%, NEG 31% |  |  | Urine |  | Erythrocytes [Presence] in Urine by Test strip |
-| 2382 | u-glukstix |  |  | 1434 | 1006 | 100% | name+values | 92.05 | [2, 2, 3, 3, 3, 3, 4, 4, 50] |  |  | POS 13%, NEG 56% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
-| 2383 | u-ketostix |  |  | 1046 | 767 | 100% | name | 94.84 |  |  |  | POS 8%, NEG 72% |  |  | Urine |  | Ketones [Presence] in Urine by Test strip |
-| 2384 | u-leukstix |  |  | 1441 | 1010 | 100% | name+values | 72.1 | [1, 1, 2, 2, 3, 3, 3, 4, 25] |  |  | POS 48%, NEG 38% |  |  | Urine |  | Leukocytes [Presence] in Urine by Test strip |
-| 2385 | u-nitrstix |  |  | 1443 | 1011 | 100% | name | 100 |  |  |  | POS 19%, NEG 67% |  |  | Urine |  | Nitrite [Presence] in Urine by Test strip |
-| 2386 | u-niturstix |  |  | 1522 | 1016 | 100% | name | 100 |  |  | N[1061] | POS 16%, NEG 52% |  |  | Urine |  | Nitrite [Presence] in Urine by Test strip |
-| 2387 | u-phstix |  |  | 2895 | 1912 | 100% | name+values | 1.14 | [5, 5, 5.5, 6, 6, 6, 6.5, 6.5, 7] |  | N[1055] | NEG <1% |  |  | Urine |  | pH of Urine by Test strip |
-| 2388 | u-sokeristix |  |  | 1522 | 1017 | 100% | name | 97.24 |  |  | N[1061] | POS 11%, NEG 56% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
-| 2389 | u-stix |  |  | 865 | 649 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
+| 2334 | -bakt-he |  |  | 111 | 65 | 100% | name | 100 |  |  |  |  |  |  |  | Antibiotic sensitivity | Bacteria [Susceptibility] in Specimen |
+| 2335 | -bakt-lm |  |  | 545 | 265 | 100% | name | 100 |  |  |  |  |  |  |  | Species identification | Bacteria identified in Specimen |
+| 2336 | b-ba/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.03, 0.03, 0.04, 0.05, 0.05, 0.07] |  |  |  |  |  | Blood |  | Basophils [#/volume] in Blood |
+| 2337 | b-bakt-vi |  |  | 1756 | 907 | 100% | name | 100 |  |  |  | NEG 20% |  |  | Blood | Culture | Bacteria identified in Blood by Culture |
+| 2338 | b-baktsvi |  |  | 6515 | 2453 | 100% | name | 100 |  |  |  | POS 2%, NEG 92% |  |  | Blood |  | Bacteria [Presence] in Blood by Culture |
+| 2339 | b-baktvi. |  |  | 2240 | 934 | 100% | name | 100 |  |  |  | NEG 3% |  |  | Blood |  | Bacteria identified in Blood by Culture |
+| 2340 | b-baktvij |  |  | 1818 | 537 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Bacteria identified in Blood by Culture |
+| 2341 | b-bas | % | % | 15327 | 10586 | 59% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 1, 1] | AF[0,1] AM[0,1] | H[1509] |  |  |  | Blood |  | Basophils/100 leukocytes in Blood |
+| 2342 | b-bas | e9/l | e9/l | 10542 | 1961 | 41% | name+unit+values | 0 | [0.01, 0.01, 0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06] | AF[0,0.2] AM[0,0.2] MF[0,0.2] | N[9907];A[19];H[46] |  |  |  | Blood |  | Basophils [#/volume] in Blood |
+| 2343 | b-bas |  |  | 119 | 111 | 0% | name | 100 |  | AF[0,0.2] AM[0,0.2] | N[6] |  |  |  | Blood |  | Basophils [#/volume] in Blood |
+| 2344 | b-basabs | e9/l | e9/l | 108 | 88 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.03, 0.04, 0.04, 0.04, 0.05, 0.06, 0.07] |  |  |  |  |  | Blood |  | Basophils [#/volume] in Blood |
+| 2345 | b-basof | e9/l | e9/l | 25863 | 10127 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.06, 0.07, 0.08] | AF[0,0.1] AM[0,0.1] MF[0,0.1] | A[1042] |  |  |  | Blood |  | Basophils [#/volume] in Blood |
+| 2346 | b-gal | mmol/l | mmol/l | 1067 | 126 | 99% | name+unit+values | 2.16 | [0.48, 0.87, 1.32, 1.91, 2.55, 3.13, 3.7, 4.44, 5.25] |  |  |  | B -Galaktoosi |  | Blood |  | Galactose [Moles/volume] in Blood |
+| 2347 | bakteerit |  |  | 9313 | 5285 | 100% | name | 100 |  |  | N[1217] | POS <1%, NEG 65% |  |  |  |  | Bacteria [Presence] in Specimen |
+| 2348 | basof | % | % | 18762 | 13271 | 100% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.4, 0.5, 0.5, 0.6, 0.8, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[7];H[1524] |  |  |  |  |  | Basophils/100 leukocytes in Blood |
+| 2349 | d-baktvi |  |  | 120 | 107 | 100% | name | 100 |  |  |  |  |  | Bakteeri, viljely; -Bakteeri, viljely; Bakteeri, viljely suonikanyylista; Bakteeri, viljely peritoneaalidialyysinesteestä |  |  | Bacteria identified in Body fluid by Culture |
+| 2350 | f-bacevi |  |  | 118 | 115 | 100% | name | 100 |  |  |  |  |  |  | Feces |  | Bacillus cereus [Presence] in Stool by Organism specific culture |
+| 2351 | f-baktvip |  |  | 17335 | 13603 | 100% | name | 100 |  |  | N[6527];A[1010] | NEG <1% |  |  | Feces |  | Bacteria identified in Stool by Culture |
+| 2352 | l-bas | % | % | 9123 | 2482 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.6, 0.7, 0.9] | AF[0,1] AM[0,1] MF[0,1] | N[5789];A[520] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
+| 2353 | l-bas |  |  | 106 | 67 | 1% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
+| 2354 | l-baso-hy | % | % | 144 | 121 | 96% | name+unit+values | 0.69 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
+| 2355 | l-baso-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[0,1] |  |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood by Automated count |
+| 2356 | l-baso-m | % | % | 6826 | 2076 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[,1] AM[,1] MF[,1] MM[,1] | N[26];A[1342] |  |  |  | Leukocyte | Supine (lying down) | Basophils/100 leukocytes in Blood by Manual count |
+| 2357 | l-baso-m |  |  | 765 | 352 | 10% | name+values | 47.06 | [0, 0, 0, 0, 0, 1, 1, 1, 2] | AF[0,1] AM[,1] MF[,1] | N[71];A[115] |  |  |  | Leukocyte | Supine (lying down) | Basophils/100 leukocytes in Blood by Manual count |
+| 2358 | l-basof | % | % | 105413 | 22698 | 100% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | A[5933] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
+| 2359 | l-basof |  |  | 306 | 217 | 0% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
+| 2360 | li-ba42/40 |  |  | 358 | 351 | 100% | name+values | 0.56 | [0.042, 0.053, 0.061, 0.08, 0.09, 0.105, 0.13, 0.16, 0.2] | AF[0.07,] AM[0.07,] | A[169] |  |  |  | Cerebrospinal fluid |  | Amyloid beta 42 peptide/Amyloid beta 40 peptide [Ratio] in Cerebral spinal fluid |
+| 2361 | li-bam40 |  |  | 109 | 109 | 62% | name+values | 3.67 | [5130, 6474, 7710, 8350, 9310, 10100, 11200, 12400, 13900] |  |  |  |  |  | Cerebrospinal fluid |  | Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid |
+| 2362 | p-fakb | g/l | g/l | 120 | 114 | 77% | name+unit+values | 0 | [0.14, 0.16, 0.18, 0.2, 0.21, 0.21, 0.23, 0.26, 0.3] |  |  |  | P -Faktori B |  | Plasma |  | Complement factor B [Mass/volume] in Serum or Plasma |
+| 2363 | p-lakthoi |  |  | 228 | 188 | 88% | name+values | 0 | [0.75, 0.9, 1.02, 1.13, 1.22, 1.38, 1.59, 1.91, 2.56] |  | A[36] |  |  |  | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
+| 2364 | ts-basave |  |  | 591 | 527 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |  |
+| 2365 | u-bact |  |  | 4569 | 3399 | 100% | name+values | 19.15 | [0.9, 2.9, 4.9, 9.2, 17.8, 36.4, 89, 322.4, 1910] |  | N[31] |  |  |  | Urine |  | Bacteria [#/volume] in Urine |
+| 2366 | u-bakt | e6/l | e6/l | 12886 | 3692 | 3% | name+unit+values | 0 | [1, 2, 4, 6, 13, 30, 94, 551, 5242] | AF[0,70] AM[0,70] MF[0,70] MM[0,70] | A[4145];H[10] |  |  |  | Urine |  | Bacteria [#/volume] in Urine |
+| 2367 | u-bakt | estimate | estimate | 14086 | 7463 | 3% | name+unit | 99.67 |  |  |  |  |  |  | Urine |  | Bacteria [Presence] in Urine |
+| 2368 | u-bakt |  |  | 398476 | 120981 | 94% | name+values | 99.75 | [0, 0, 0, 0, 0, 0, 0, 1, 3] | AF[0,70] AM[0,70] | N[110163];A[5074] | POS 27%, NEG 55%, ABOVE <1% |  |  | Urine |  | Bacteria [Presence] in Urine |
+| 2369 | u-bakt-vi |  |  | 14927 | 4992 | 100% | name | 100 |  |  | A[868] | POS <1%, NEG 27%, ABOVE 12%, BELOW <1% |  |  | Urine | Culture | Bacteria identified in Urine by Culture |
+| 2370 | u-bakt. | u/field | u/field | 554 | 314 | 25% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[554] |  |  |  | Urine |  | Bacteria [#/area] in Urine by Microscopy high power field |
+| 2371 | u-bakt. |  |  | 1622 | 514 | 75% | name | 100 |  |  | N[1622] | POS 1% |  |  | Urine |  | Bacteria [Presence] in Urine |
+| 2372 | u-baktb |  |  | 210 | 145 | 100% | name+values | 4.29 | [1.7, 6, 11.7, 19.5, 30.2, 63.8, 182.2, 2103, 10880] |  | N[210] |  |  |  | Urine |  | Bacteria [#/volume] in Urine |
+| 2373 | u-baktbv | e6/l | e6/l | 3962 | 1595 | 98% | name+unit+values | 0 | [1, 2, 4, 7, 16, 44, 169, 1231, 12900] |  |  |  |  |  | Urine |  | Bacteria [#/volume] in Urine |
+| 2374 | u-bakteeri |  |  | 3074 | 2144 | 100% | name | 100 |  |  |  | POS 36%, NEG 44% |  |  | Urine |  | Bacteria [Presence] in Urine |
+| 2375 | u-bakteerit | e6/l | e6/l | 2619 | 1164 | 9% | name+unit+values | 0 | [1, 4, 7, 16, 45, 173, 950, 7155, 27360] | AF[0,70] AM[0,70] | N[23];A[12];H[1202] |  |  |  | Urine |  | Bacteria [#/volume] in Urine |
+| 2376 | u-bakteerit |  |  | 28089 | 14366 | 91% | name | 99.97 |  | AF[0,70] AM[0,70] | N[1514];A[130] | POS 15%, NEG 54% |  |  | Urine |  | Bacteria [#/volume] in Urine |
+| 2377 | u-baktjvi. |  |  | 11571 | 3971 | 100% | name | 100 |  |  | N[20];A[1815] |  |  |  | Urine |  | Bacteria identified in Urine by Culture |
+| 2378 | u-baktla |  |  | 4577 | 2146 | 100% | name | 100 |  |  |  | POS 15%, NEG 77% |  |  | Urine |  | Bacteria [Presence] in Urine |
+| 2379 | u-baktnim |  |  | 111 | 66 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Bacteria identified in Urine |
+| 2380 | u-bakts |  |  | 1045 | 571 | 100% | name | 100 |  |  | N[1045] | NEG 24% |  |  | Urine |  | Bacteria [Presence] in Urine |
+| 2381 | u-baktseu |  |  | 39889 | 9826 | 100% | name | 100 |  |  | N[15801] | NEG 28% |  |  | Urine |  | Bacteria [Presence] in Urine |
+| 2382 | u-baktsjvi |  |  | 560 | 478 | 100% | name | 100 |  |  | A[32] |  |  |  | Urine |  | Bacteria identified in Urine by Culture |
+| 2383 | u-bakttun |  |  | 653 | 297 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Bacteria identified in Urine |
+| 2384 | u-baktv |  |  | 1155 | 311 | 100% | name | 100 |  |  |  | NEG 39%, ABOVE 29%, BELOW 7% |  |  | Urine |  | Bacteria identified in Urine by Culture |
+| 2385 | u-baktvi/ |  |  | 563 | 245 | 100% | name | 100 |  |  |  | NEG 44%, ABOVE 16%, BELOW 7% |  |  | Urine |  | Bacteria identified in Urine by Culture |
+| 2386 | u-baktvtk |  |  | 1638 | 697 | 100% | name | 100 |  |  |  | NEG 41%, ABOVE 9%, BELOW 3% |  |  | Urine |  | Bacteria identified in Urine by Culture |
 

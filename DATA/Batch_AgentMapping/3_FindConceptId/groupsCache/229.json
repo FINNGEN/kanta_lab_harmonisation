@@ -1,0 +1,175 @@
+{
+  "rows": [
+    {
+      "row_id": 10075,
+      "omop_concept_id": "44786924",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon and spot count panel - Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon and spot count panel bcs TEST_NAME b-lytbifn and LongName M. tuberculosis-herkistyneet solut, gammainterferoni, erittävät solut (secreting cells = ELISPOT/spot count) with value_missing_p 100 and no unit ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869528",
+          "reason": "test_outcome N[378] may indicate that b-lytbifn carries the qualitative interpretation directly while ESAT-6 and CFP-10 spot counts are reported under separate subcodes"
+        },
+        {
+          "omop_concept_id": "3046425",
+          "reason": "if the ELISPOT result under this main code is reported simply as present/absent"
+        }
+      ]
+    },
+    {
+      "row_id": 10076,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME m.tuberculosis-herkistyneetsolut,gammainterferoni,eritys (sensitized cells, gamma interferon release, standard Finnish IGRA assay) ; [Units/volume] bcs Finnish IGRA secretion assays are normally reported in IU/mL although no unit or values are present ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "has 1,258,310 records in OHDSI vs 0 for 1617039, though TEST_NAME does not specify CD4+ T-cells"
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "no unit or numeric values are present in this row, so it could hold qualitative interpretations"
+        }
+      ]
+    },
+    {
+      "row_id": 10077,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME m.tuberculosis-herksolut,y-interferoni,eritys (sensitized cells, gamma interferon release) ; [Units/volume] bcs Finnish IGRA secretion assays are normally reported in IU/mL although no unit or values are present ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "has 1,258,310 records in OHDSI vs 0 for 1617039, though TEST_NAME does not specify CD4+ T-cells"
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "no unit or numeric values are present in this row, so it could hold qualitative interpretations"
+        }
+      ]
+    },
+    {
+      "row_id": 10078,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME mycobacteriumtuberculosis-herkistyneetsolut,gammainterferoni,eritys and deciles [0, 0, 0, 0, 0, 0.01, 0.01, 0.02, 0.07] with ref range AF[,0.35] indicating Nil-subtracted values ; [Units/volume] bcs UNIT iu/ml and ref range 0.35 ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "widely used OHDSI concept (1,258,310 records) for background-corrected QuantiFERON CD4+ T-cell release, though TEST_NAME does not restrict to CD4+"
+        },
+        {
+          "omop_concept_id": "36305335",
+          "reason": "widely used OHDSI concept (935,450 records) if the assay is QFT-Plus TB2 measuring CD4+ and CD8+ T-cells"
+        }
+      ]
+    },
+    {
+      "row_id": 10079,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME mycobacteriumtuberculosis-herkistyneetsolut,gammainterferoni,eritys ; [Units/volume] bcs Finnish IGRA secretion assays are normally reported in IU/mL although no unit or values are present ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "has 1,258,310 records in OHDSI vs 0 for 1617039, though TEST_NAME does not specify CD4+ T-cells"
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "no unit or numeric values are present in this row, so it could hold qualitative interpretations"
+        }
+      ]
+    },
+    {
+      "row_id": 10080,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME b-tbifng, LongName M. tuberculosis-herkistyneet solut, gammainterferoni, eritys, deciles [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.08, 0.43] and ref range [0,0.35] ; [Units/volume] bcs values and ref range [0,0.35] match IU/mL (UNIT iu/l at 1% share is a unit typo for iu/ml) ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "widely used OHDSI concept (1,258,310 records) for background-corrected QuantiFERON CD4+ T-cell release, though TEST_NAME does not restrict to CD4+"
+        },
+        {
+          "omop_concept_id": "36305335",
+          "reason": "widely used OHDSI concept (935,450 records) if the assay is QFT-Plus TB2 measuring CD4+ and CD8+ T-cells"
+        }
+      ]
+    },
+    {
+      "row_id": 10081,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME b-tbifng, LongName M. tuberculosis-herkistyneet solut, gammainterferoni, eritys, deciles [0, 0, 0, 0, 0, 0.01, 0.02, 0.03, 0.13] and ref range [,0.35] ; [Units/volume] bcs UNIT iu/ml and ref range [,0.35] ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "widely used OHDSI concept (1,258,310 records) for background-corrected QuantiFERON CD4+ T-cell release, though TEST_NAME does not restrict to CD4+"
+        },
+        {
+          "omop_concept_id": "36305335",
+          "reason": "widely used OHDSI concept (935,450 records) if the assay is QFT-Plus TB2 measuring CD4+ and CD8+ T-cells"
+        }
+      ]
+    },
+    {
+      "row_id": 10082,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME b-tbifng, LongName M. tuberculosis-herkistyneet solut, gammainterferoni, eritys, and ref range [0,0.35] ; [Units/volume] bcs ref range [0,0.35], H[15], and BELOW 36% censored numeric results despite missing UNIT and 12% NEG ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "widely used OHDSI concept (1,258,310 records) for background-corrected QuantiFERON CD4+ T-cell release"
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "value_missing_p is 100 and pos_neg_p shows 12% NEG, so some laboratories may report qualitative interpretations alongside censored numeric strings under the missing-unit row"
+        }
+      ]
+    },
+    {
+      "row_id": 10083,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME m.tuberculosis-herkistyneetsolut,gammainterferoni,eritys,verestä(igra) ; [Units/volume] bcs Finnish IGRA secretion assays are normally reported in IU/mL although no unit or values are present ; in Blood bcs Finnish specimen word verestä in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "has 1,258,310 records in OHDSI vs 0 for 1617039, though TEST_NAME does not specify CD4+ T-cells"
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "no unit or numeric values are present in this row, so it could hold qualitative interpretations"
+        }
+      ]
+    },
+    {
+      "row_id": 10084,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME mycobacteriumtuberculosis-herkistyneetsolut,gammainterferoni,eritys ; [Units/volume] bcs Finnish IGRA secretion assays are normally reported in IU/mL although no unit or values are present ; in Blood bcs standard specimen for IGRA although no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "has 1,258,310 records in OHDSI vs 0 for 1617039, though TEST_NAME does not specify CD4+ T-cells"
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "no unit or numeric values are present in this row, so it could hold qualitative interpretations"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 10 rows in group 229 could be mapped, cleanly separating into two Finnish IGRA tests: `b-lytbifn` (row 10075, the ELISPOT/spot-count assay `erittävät solut`, mapped to the spot count panel `44786924`) and nine `B-TbIFNg` / `gammainterferoni, eritys` rows (10076–10084, the quantitative IU/mL IGRA secretion assay). For the quantitative rows, the deciles starting at `0` and reference ranges `[0, 0.35]` confirm background-corrected (TB minus Nil) IU/mL measurements, and row 10080's `iu/l` unit (1% share) is clearly a manual unit error for `iu/ml`. A notable gap/trade-off in the candidate list is that there is no LOINC `[Units/volume]` concept without either `CD4+` or `corrected for background`: `1617039` (`by T-cells [Units/volume] corrected for background in Blood`) avoids inventing a `CD4+` restriction not present in the Finnish names, but has `record_count` = 0 compared to `40766800` (`by CD4+ T-cells ... corrected for background`, 1.26M records). Meanwhile, the six `evidence_level = name` secretion rows (10076, 10077, 10079, 10083, 10084) have low certainty because missing units/values prevent confirming whether they carry quantitative IU/mL values or qualitative interpretations."
+}

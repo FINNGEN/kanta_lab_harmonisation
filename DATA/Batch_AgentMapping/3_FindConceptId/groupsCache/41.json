@@ -1,375 +1,269 @@
 {
   "rows": [
     {
-      "row_id": 1861,
-      "omop_concept_id": "3028597",
-      "omop_concept_name": "Spermatozoa Immotile/Spermatozoa in Semen",
-      "reasoning": "Spermatozoa Immotile bcs liik.im (liikkumattomat siittiöt) ; /Spermatozoa (%) bcs UNIT is % and values [2..74] ; in Semen bcs spermatozoa motility fractions apply to semen (no specimen prefix in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1862,
-      "omop_concept_id": "3014043",
-      "omop_concept_name": "Spermatozoa Nonprogressive/Spermatozoa in Semen",
-      "reasoning": "Spermatozoa Nonprogressive bcs liik.np (non-progressive motility) ; /Spermatozoa (%) bcs UNIT is % and values [1..15] ; in Semen bcs spermatozoa motility fractions apply to semen (no specimen prefix in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1863,
-      "omop_concept_id": "3018977",
-      "omop_concept_name": "Spermatozoa Progressive/Spermatozoa in Semen",
-      "reasoning": "Spermatozoa Progressive bcs liik.pr (progressive motility) ; /Spermatozoa (%) bcs UNIT is % and values [16..96] with AM[32,] ; in Semen bcs WHO semen progressive motility threshold >=32% (no specimen prefix in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1864,
-      "omop_concept_id": "3015183",
-      "omop_concept_name": "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells",
-      "reasoning": "Erythrocyte sedimentation rate bcs b-la and LongName B -Lasko ; [Velocity] bcs UNIT is mm/h and values [2..38] with AF[0,30] AM[0,20] ; in Red Blood Cells bcs b- prefix (Blood) ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1865,
-      "omop_concept_id": "3015183",
-      "omop_concept_name": "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells",
-      "reasoning": "Erythrocyte sedimentation rate bcs b-la and LongName B -Lasko ; [Velocity] bcs reference_ranges AF[0,25] AM[1,16] match mm/h (no UNIT in row) ; in Red Blood Cells bcs b- prefix (Blood) ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1866,
-      "omop_concept_id": "3015183",
-      "omop_concept_name": "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells",
-      "reasoning": "Erythrocyte sedimentation rate bcs b-lasko (lasko = ESR) ; [Velocity] bcs UNIT is mm/h and values [2..41] with AF[0,30] AM[0,25] ; in Red Blood Cells bcs b- prefix (Blood) ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1867,
-      "omop_concept_id": "3015183",
-      "omop_concept_name": "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells",
-      "reasoning": "Erythrocyte sedimentation rate bcs b-lasko (lasko = ESR) ; [Velocity] bcs reference_ranges AF[0,30] AM[0,20] match mm/h (no UNIT in row) ; in Red Blood Cells bcs b- prefix (Blood) ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1868,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs leuc in b-leuc ; [#/volume] bcs UNIT is e9/l and values [4.6..11.2] with AF[3.4,8.2] ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1869,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs leuc in b-leuc-v (-v is an unclear local suffix, not free/unconjugated) ; [#/volume] bcs values [4.4..14.6] match adult blood leukocyte 10*9/L counts (no UNIT in row) ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The -v suffix is unexplained (possibly venous or a local variant), though values [4.4..14.6] fit routine blood leukocytes in 10*9/L."
-        }
-      ]
-    },
-    {
-      "row_id": 1870,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs leuk in b-leuk-pt (-pt likely pikatesti/point-of-care) ; [#/volume] bcs UNIT is e9/l and values [4.8..11.9] with AF[3.4,8.2] ; in Blood bcs b- prefix ; no specific method candidate",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1871,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs leuk in b-leukp ; [#/volume] bcs UNIT is e9/l and values [4.7..11.1] with AF[3.3,8.2] ; in Blood bcs b- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1872,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs leuk in b-leukvt (vt = vieritestaus/POC) ; [#/volume] bcs UNIT is e9/l and values [4.6..12.7] with AF[3.4,8.2] ; in Blood bcs b- prefix ; no POC method concept in candidates",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1873,
-      "omop_concept_id": "3015586",
-      "omop_concept_name": "Segmented neutrophils [#/volume] in Blood",
-      "reasoning": "Segmented neutrophils bcs liuskat (liuskatumaiset neutrofiilit = segmented neutrophils) ; [#/volume] bcs UNIT is e9/l and values [1.93..7.59] with AF[1.6,6.2] ; in Blood bcs b- prefix ; no method stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3017732",
-          "reason": "Some Finnish laboratories use B-Liuskat with reference range [1.6, 6.2] as the name for total Neutrophils [#/volume] in Blood."
-        }
-      ]
-    },
-    {
-      "row_id": 1874,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs lipider (Swedish for lipids/lipidit) with 100% missing values ; Serum or Plasma bcs fp- prefix (fasting plasma, no --fasting lipid panel candidate available)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No fasting-qualified Lipid panel concept exists in the candidate list."
-        }
-      ]
-    },
-    {
       "row_id": 1875,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs lipidi in fp-lipidi with 100% missing values ; Serum or Plasma bcs fp- prefix (fasting plasma, no --fasting lipid panel candidate available)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No fasting-qualified Lipid panel concept exists in the candidate list."
-        }
-      ]
+      "omop_concept_id": "40763480",
+      "omop_concept_name": "Human metapneumovirus Ag [Presence] in Specimen",
+      "reasoning": "Human metapneumovirus Ag bcs hmpvag in TEST_NAME ; [Presence] bcs NEG 94% in pos_neg_p and 100% missing numeric values ; in Specimen bcs leading dash with no specimen prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1876,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs fp-lipidit and LongName fP-Lipidit with 100% missing values ; Serum or Plasma bcs fp- prefix (fasting plasma, no --fasting lipid panel candidate available)",
+      "omop_concept_id": "40757376",
+      "omop_concept_name": "Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Respiratory virus Ag bcs hvag (hengitystievirus antigeeni) in TEST_NAME ; [Identifier] bcs qualitative virus identification without numeric values ; in Specimen bcs leading dash with no specimen prefix ; by Immunofluorescence bcs only matching Respiratory virus Ag candidate in list (method not stated in code)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "No fasting-qualified Lipid panel concept exists in the candidate list."
+          "reason": "hvag does not state Immunofluorescence and is commonly ordered as a multiplex antigen panel rather than [Identifier]"
         }
       ]
     },
     {
       "row_id": 1877,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs fp-lipidit(pi) with 100% missing values ; Serum or Plasma bcs fp- prefix (fasting plasma, no --fasting lipid panel candidate available)",
-      "certainty": "medium",
+      "omop_concept_id": "648704",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and Respiratory syncytial virus panel bcs infrpak (influenssa + RSV paketti) in TEST_NAME ; in Specimen bcs leading dash with no specimen prefix (chosen over in_target Upper respiratory specimen to avoid narrowing specimen) ; RNA by NAA with probe detection bcs standard PCR implementation of this bundle (not explicitly stated in code)",
+      "certainty": "low",
       "alternatives": [
         {
+          "omop_concept_id": "36203320",
+          "reason": "in_target=TRUE and high record_count, though narrows Specimen to Upper respiratory specimen"
+        },
+        {
           "omop_concept_id": "",
-          "reason": "No fasting-qualified Lipid panel concept exists in the candidate list and local (pi) suffix is unclear."
+          "reason": "infrpak does not state whether the bundle uses RNA NAA or antigen detection"
         }
       ]
     },
     {
       "row_id": 1878,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "fS-Lipidit is a lipid panel code, yet this 0% unit-share subset carries quantitative mmol/l values [0.94..5.6] and AF[0,5]; no Lipids [Moles/volume] concept exists in LOINC/candidates, Lipids [Mass/volume] in Serum has the wrong property (mg/L), and a panel concept cannot represent quantitative mmol/l values",
-      "certainty": "",
+      "omop_concept_id": "40763480",
+      "omop_concept_name": "Human metapneumovirus Ag [Presence] in Specimen",
+      "reasoning": "Human metapneumovirus Ag bcs mpvag in TEST_NAME ; [Presence] bcs NEG 97% in pos_neg_p ; in Specimen bcs leading dash with no specimen prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1879,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs fs-lipidit and LongName fS-Lipidit with 99.95% missing values ; Serum or Plasma bcs fs- prefix (fasting serum, no --fasting lipid panel candidate available)",
-      "certainty": "medium",
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs heräpak (heräämöpaketti, recovery room blood gas and electrolyte bundle) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "No fasting-qualified Lipid panel concept exists in the candidate list."
+          "omop_concept_id": "3019060",
+          "reason": "Gas panel - Arterial blood if the local recovery room bundle excludes electrolytes"
+        },
+        {
+          "omop_concept_id": "1259511",
+          "reason": "Gas and Lactate panel - Arterial blood if lactate is included without electrolytes"
         }
       ]
     },
     {
       "row_id": 1880,
-      "omop_concept_id": "3017354",
-      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
-      "reasoning": "Segmented neutrophils bcs liusk in l-liusk (liuskatumaiset neutrofiilit) ; /Leukocytes (%) bcs UNIT is %, values [13..77], AF[40,75], and l- prefix (Leukocyte) ; in Blood bcs standard leukocyte differential specimen",
-      "certainty": "high",
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs tehopak (teho-osastopaketti, ICU blood gas and electrolyte bundle) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3018010",
-          "reason": "Could represent total Neutrophils/Leukocytes in Blood if the local lab did not separate band forms."
+          "omop_concept_id": "3019060",
+          "reason": "Gas panel - Arterial blood if the local ICU bundle excludes electrolytes"
+        },
+        {
+          "omop_concept_id": "1259511",
+          "reason": "Gas and Lactate panel - Arterial blood if lactate is included without electrolytes"
         }
       ]
     },
     {
       "row_id": 1881,
-      "omop_concept_id": "3017354",
-      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
-      "reasoning": "Segmented neutrophils bcs liuska in l-liuska (liuskatumaiset neutrofiilit) ; /Leukocytes (%) bcs UNIT is %, values [10..79], AF[40,75], and l- prefix (Leukocyte) ; in Blood bcs standard leukocyte differential specimen",
+      "omop_concept_id": "3008838",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME and percentage UNIT % ; in Peritoneal fluid bcs as- prefix (Ascitic fluid)",
       "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3018010",
-          "reason": "Could represent total Neutrophils/Leukocytes in Blood if the local lab did not separate band forms."
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 1882,
-      "omop_concept_id": "3017354",
-      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
-      "reasoning": "Segmented neutrophils bcs liuskat in l-liuskat (liuskatumaiset neutrofiilit) ; /Leukocytes (%) bcs UNIT is %, values [40..78], AF[37,75], and l- prefix (Leukocyte) ; in Blood bcs standard leukocyte differential specimen",
+      "omop_concept_id": "3008838",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME and standard percentage reporting for Finnish ascitic fluid differential ; in Peritoneal fluid bcs as- prefix (Ascitic fluid)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3018010",
-          "reason": "High count (n=31510) and tight distribution [40..78] with AF[37,75] may represent automated total Neutrophils/Leukocytes in Blood."
+          "omop_concept_id": "3031154",
+          "reason": "Granulocytes [#/volume] in Peritoneal fluid if this empty-unit row held absolute counts rather than percentages"
         }
       ]
     },
     {
       "row_id": 1883,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code laushetr appears to be an unidentifiable local statement/comment code (laus = lausunto) with no LongName, unit, values, or matching candidate",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1884,
-      "omop_concept_id": "3018562",
-      "omop_concept_name": "Neutrophils/Leukocytes in Cerebral spinal fluid",
-      "reasoning": "Neutrophils bcs liusk in li-l/liusk (polymorphonuclear/neutrophilic leukocytes in CSF) ; /Leukocytes bcs l/liusk ratio ; in Cerebral spinal fluid bcs li- prefix ; no unit or values in row",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022356",
-          "reason": "Literal translation of liuskatumaiset vs yksitumaiset in CSF is Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid (in_target FALSE)."
-        },
-        {
-          "omop_concept_id": "3017900",
-          "reason": "Segmented neutrophils/Leukocytes in Cerebral spinal fluid if liusk is taken strictly as segmented."
-        }
-      ]
-    },
-    {
-      "row_id": 1885,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lieriöt (urinary casts) ; [#/volume] bcs UNIT is e6/l and values [0..1] with AF[0,1] ; in Urine bcs casts in e6/l apply to urine (no specimen prefix in code) ; by Automated count bcs fractional values 0.28, 0.42 and no un-methoded Casts [#/volume] in Urine candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without Automated count method is missing from the candidate list."
-        }
-      ]
-    },
-    {
-      "row_id": 1886,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lieriöt (urinary casts) ; [#/volume] bcs quantitative censoring BELOW 45% (no UNIT in row) ; in Urine bcs casts apply to urine (no specimen prefix in code) ; by Automated count bcs only general quantitative casts [#/volume] candidate available",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without method is missing from the candidate list, and row lacks both unit and specimen prefix."
-        }
-      ]
-    },
-    {
-      "row_id": 1887,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs lipidit and analyte_meaning Lipidit with 100% missing values ; Serum or Plasma bcs standard specimen for lipid panel (no specimen prefix in code)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1888,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code lisäpyyntö (additional request) is an administrative ordering code, not a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1889,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code lisävast (lisävastaus = additional response) is an administrative reporting code, not a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1890,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code lisävast2 (additional response 2) is an administrative reporting code, not a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1891,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs p-lipidit and LongName P -Lipidit with 100% missing values ; Serum or Plasma bcs p- prefix (Plasma)",
+      "omop_concept_id": "3035715",
+      "omop_concept_name": "Granulocytes [#/volume] in Blood",
+      "reasoning": "Granulocytes bcs gran in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 3 to 8 ; in Blood bcs b- prefix and prefix_meaning Blood",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1892,
+      "row_id": 1884,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs k in b-k-pt ; [Moles/volume] bcs UNIT mmol/l, value_deciles 3.5 to 4.6, and reference_ranges 3.5 to 4.8 ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1885,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs k in b-k-pt ; [Moles/volume] bcs value_deciles 3.4 to 4.6 and reference_ranges 3.5 to 4.8 ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1886,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code pt-lausklf (patient clinical physiology statement/report) is a non-laboratory clinical physiology report code with no matching candidate",
+      "reasoning": "b-mkvan is an opaque truncated local code whose analyte cannot be identified from TEST_NAME alone (no LongName, no UNIT, no values, no loinc_name_guess), and no candidate corresponds to it",
       "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1887,
+      "omop_concept_id": "3014837",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain",
+      "reasoning": "Microscopic observation [Identifier] bcs valm (valmiste, smear/preparation) in bm-bpvalm ; in Bone marrow bcs bm- prefix and prefix_meaning Bone marrow ; by Wright Giemsa stain bcs no stain-free bone marrow microscopy candidate exists and Wright Giemsa is the standard routine marrow stain with highest record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303746",
+          "reason": "Giemsa stain if May-Grunwald-Giemsa is mapped without Wright"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The exact meaning of bp in bm-bpvalm and the stain used are not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 1888,
+      "omop_concept_id": "40758528",
+      "omop_concept_name": "Diabetes tracking panel",
+      "reasoning": "Diabetes tracking panel bcs dmpak (diabetes mellitus paketti) in TEST_NAME, representing routine Finnish diabetes follow-up panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4064918",
+          "reason": "SNOMED Diabetes mellitus screening if the bundle is used for screening rather than tracking"
+        }
+      ]
+    },
+    {
+      "row_id": 1889,
+      "omop_concept_id": "40758528",
+      "omop_concept_name": "Diabetes tracking panel",
+      "reasoning": "Diabetes tracking panel bcs dmvuk (diabetes mellitus vuosikontrolli, annual diabetes follow-up panel) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1890,
+      "omop_concept_id": "3033942",
+      "omop_concept_name": "Copper [Moles/time] in 24 hour Urine",
+      "reasoning": "Copper bcs cu in TEST_NAME and LongName dU-Kupari ; [Moles/time] bcs UNIT umol/24h and value_deciles 0.13 to 8.91 ; in 24 hour Urine bcs du- prefix and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1891,
+      "omop_concept_id": "3033942",
+      "omop_concept_name": "Copper [Moles/time] in 24 hour Urine",
+      "reasoning": "Copper bcs cu in TEST_NAME and LongName dU-Kupari ; [Moles/time] bcs standard Finnish 24-hour urine copper reporting in umol/d ; in 24 hour Urine bcs du- prefix and prefix_meaning 24-hour urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026738",
+          "reason": "Copper [Moles/volume] in 24 hour Urine if reported as concentration (umol/L) instead of 24-hour excretion"
+        }
+      ]
+    },
+    {
+      "row_id": 1892,
+      "omop_concept_id": "3044640",
+      "omop_concept_name": "Blood type and Crossmatch panel - Blood",
+      "reasoning": "Blood type and Crossmatch panel bcs abo (ABO blood type) and xko (ristikoe, crossmatch) in TEST_NAME ; in Blood bcs standard system for blood grouping and crossmatch (e- prefix for erythrocyte)",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1893,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code pt-lisäla2 (additional statement 2) is an administrative/narrative report code, not a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3040167",
+      "omop_concept_name": "Schistocytes/1000 erythrocytes in Blood by Light microscopy",
+      "reasoning": "Schistocytes bcs fragm (erythrocyte fragments) in e-fragm ; /1000 erythrocytes bcs only quantitative blood schistocyte LOINC candidate (harmonized to target_unit %, matching UNIT % and deciles 0.2 to 2.4) ; in Blood bcs e- prefix (Erythrocyte) ; by Light microscopy bcs no methodless quantitative schistocyte candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (/100 erythrocytes) while LOINC concept denominator is /1000 erythrocytes, and microscopy method is not stated in e-fragm"
+        }
+      ]
     },
     {
       "row_id": 1894,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code pt-lisälau (lisälausunto = additional statement) is an administrative/narrative report code, not a laboratory measurement",
-      "certainty": "",
+      "omop_concept_id": "3052347",
+      "omop_concept_name": "Giardia lamblia+Cryptosporidium sp Ag [Presence] in Stool",
+      "reasoning": "Giardia lamblia+Cryptosporidium sp Ag bcs gicrag in TEST_NAME ; [Presence] bcs qualitative antigen test with 100% missing values ; in Stool bcs f- prefix and prefix_meaning Feces",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1895,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code pt-lisäsyt (additional cytology) is an administrative/pathology supplementary code with no matching candidate",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3001496",
+      "omop_concept_name": "Yeast [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Yeast bcs hiiva in TEST_NAME ; [Presence] bcs POS 25% in pos_neg_p ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs no methodless Vaginal fluid yeast candidate exists and Wet preparation has highest record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034456",
+          "reason": "Yeast [Presence] in Genital specimen by Organism specific culture if fl-hiiva represents culture"
+        },
+        {
+          "omop_concept_id": "40758442",
+          "reason": "Yeast [Presence] in Vaginal fluid by KOH preparation if KOH prep is used"
+        }
+      ]
     },
     {
       "row_id": 1896,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code s-leu-eo is too abbreviated/unidentifiable without LongName, unit, or values, and no matching serum candidate exists in the table",
-      "certainty": "",
+      "omop_concept_id": "3001496",
+      "omop_concept_name": "Yeast [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Yeast bcs hiiva in TEST_NAME ; [Presence] bcs POS 14%, NEG 85% in pos_neg_p ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs na (natiivitutkimus) in fl-hiivana",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1897,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code s-leu-es is too abbreviated/unidentifiable without LongName, unit, or values, and no matching serum candidate exists in the table",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3034456",
+      "omop_concept_name": "Yeast [Presence] in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast bcs hiiva in TEST_NAME ; [Presence] bcs N/A abnormality flags and 100% missing numeric values ; in Genital specimen bcs fl- prefix (Vaginal discharge, closest culture candidate) ; by Organism specific culture bcs vi (viljely) in fl-hiivavi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042263",
+          "reason": "Yeast identified in Genital specimen by Organism specific culture if species identification rather than presence is reported"
+        }
+      ]
     },
     {
       "row_id": 1898,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code s-leuk-abo denotes qualitative leukocyte antibodies in serum, but Leukocyte Ab [Presence] in Serum is missing from the candidate list (only specific Neutrophil Ab and HLA Ab are present)",
+      "reasoning": "fs-mbopak6 is a local Finnish metabolic syndrome panel (metabolinen oireyhtyma paketti, 6 tests) whose exact analytes are unspecified; retrieved US Basic/Comprehensive metabolic 2000 panels cover electrolytes and renal/hepatic tests and do not match a fasting MBO bundle",
       "certainty": "",
       "alternatives": []
     },
@@ -377,237 +271,399 @@
       "row_id": 1899,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code s-leukab denotes leukocyte antibodies in serum, but Leukocyte Ab [Presence] in Serum is missing from the candidate list (only specific Neutrophil Ab and HLA Ab are present)",
+      "reasoning": "fs-mbopak7 is a local Finnish metabolic syndrome panel (metabolinen oireyhtyma paketti, 7 tests) whose exact analytes are unspecified; retrieved US Basic/Comprehensive metabolic 2000 panels cover electrolytes and renal/hepatic tests and do not match a fasting MBO bundle",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1900,
-      "omop_concept_id": "1761868",
-      "omop_concept_name": "Lipid panel - Serum or Plasma",
-      "reasoning": "Lipid panel bcs s-lipidit and LongName S -Lipidit with 100% missing values ; Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-mbopak9 is a local Finnish metabolic syndrome panel (metabolinen oireyhtyma paketti, 9 tests) whose exact analytes are unspecified; retrieved US Basic/Comprehensive metabolic 2000 panels cover electrolytes and renal/hepatic tests and do not match a fasting MBO bundle",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1901,
-      "omop_concept_id": "3013166",
-      "omop_concept_name": "Neutrophils/Leukocytes in Synovial fluid",
-      "reasoning": "Neutrophils bcs liusk in sy-l/liusk (polymorphonuclear/neutrophilic leukocytes in synovial fluid) ; /Leukocytes (%) bcs UNIT is %, values [10..95], and l/liusk ; in Synovial fluid bcs sy- prefix ; no method stated",
-      "certainty": "medium",
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs glukr1 (Finnish Pt-Gluk-R1 gestational 2h OGTT) in glukr1valm ; in Serum or Plasma bcs standard OGTT specimen (no specimen prefix stated)",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3030913",
-          "reason": "Segmented neutrophils/Leukocytes in Synovial fluid if liusk is mapped strictly as segmented neutrophils."
+          "omop_concept_id": "43054914",
+          "reason": "Glucose tolerance 2 hours panel - Serum or Plasma if glukr1 denotes a non-gestational 2h OGTT"
+        },
+        {
+          "omop_concept_id": "3030753",
+          "reason": "Glucose tolerance 3 hours gestational panel - Serum or Plasma if 3-hour protocol is used"
         }
       ]
     },
     {
       "row_id": 1902,
-      "omop_concept_id": "3013794",
-      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
-      "reasoning": "Leukocytes other bcs leukmuu (muut leukosyytit = other leukocytes) ; /Leukocytes (%) bcs UNIT is % and values [2..47] ; in Synovial fluid bcs sy- prefix ; no method stated",
-      "certainty": "high",
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukr (Finnish Pt-Gluk-R standard 2h OGTT) in glukrvalm ; in Serum or Plasma bcs standard OGTT specimen (no specimen prefix stated)",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "46234831",
-          "reason": "Other cells/Leukocytes in Synovial fluid by Manual count if leukmuu includes non-leukocytic cells, though it adds an unstated manual count method."
+          "omop_concept_id": "21492888",
+          "reason": "Glucose tolerance 2 hours gestational panel - Serum or Plasma if used for gestational screening"
         }
       ]
     },
     {
       "row_id": 1903,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code ts-lisähis (tissue additional histology) is a pathology supplementary/administrative code with no matching candidate",
-      "certainty": "",
+      "omop_concept_id": "3035933",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood",
+      "reasoning": "Granulocytes/Leukocytes bcs gra in TEST_NAME and UNIT % ; in Blood bcs value_deciles 45.9 to 77% matching blood leukocyte differential (no specimen stated in code)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 1904,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leuk-0 ; [Presence] bcs -0 typo for -O suffix, 90.49% missing values, ordinal values [0..4], and POS 19%, NEG 32% ; in Urine bcs u- prefix ; no method stated",
-      "certainty": "high",
+      "omop_concept_id": "3035715",
+      "omop_concept_name": "Granulocytes [#/volume] in Blood",
+      "reasoning": "Granulocytes bcs gra in TEST_NAME ; [#/volume] bcs UNIT e9/l and value_deciles 2.3 to 6.4 ; in Blood bcs deciles matching peripheral blood count (no specimen stated in code)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 1905,
-      "omop_concept_id": "3018095",
-      "omop_concept_name": "Leukocytes [#/volume] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leuk-bv ; [#/volume] bcs UNIT is e6/l and values [0.9..598.2] with AF[,10] ; in Urine bcs u- prefix ; no method stated",
-      "certainty": "high",
+      "omop_concept_id": "3035933",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME and UNIT % ; in Blood bcs value_deciles 26 to 74% matching blood leukocyte differential (no specimen stated in code)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 1906,
-      "omop_concept_id": "3018095",
-      "omop_concept_name": "Leukocytes [#/volume] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leuk-bv ; [#/volume] bcs reference_ranges AF[,10] AM[,10] MF[,10] match e6/l (no UNIT in row) ; in Urine bcs u- prefix ; no method stated",
+      "omop_concept_id": "40763480",
+      "omop_concept_name": "Human metapneumovirus Ag [Presence] in Specimen",
+      "reasoning": "Human metapneumovirus Ag bcs hmpvag in TEST_NAME ; [Presence] bcs NEG 97% in pos_neg_p ; in Specimen bcs no specimen stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1907,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leuk-hy ; [Presence] bcs 100% missing values, NEG 56%, and only A abnormality flags ; in Urine bcs u- prefix ; no method stated",
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs kipa (kilpirauhaspaketti, standard Finnish TSH + Free T4 panel) in TEST_NAME ; in Serum or Plasma bcs standard thyroid panel specimen (no specimen stated in code)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "The -hy suffix in u-leuk-hy is unexplained."
+          "omop_concept_id": "1175900",
+          "reason": "Thyroxine and Thyroxine.free panel - Serum or Plasma if total and free T4 rather than TSH+fT4 are bundled"
         }
       ]
     },
     {
       "row_id": 1908,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leuk-o. ; [Presence] bcs -o suffix, 99.96% missing values, and POS 36%, NEG 62% ; in Urine bcs u- prefix ; no method stated",
+      "omop_concept_id": "3035933",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in l-gran, UNIT %, and reference_ranges 40 to 75 ; in Blood bcs l- prefix (Leukocyte differential in blood) and value_deciles 49 to 76",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1909,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leuk-ov ; [Presence] bcs -o suffix, 97.56% missing values, and POS 48%, NEG 52% ; in Urine bcs u- prefix ; no method stated",
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME, UNIT %, and value_deciles 0 to 78 ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning Cerebrospinal fluid",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1910,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leuk. ; [Presence] bcs POS 29%, NEG 69% (>=80%) and 99.79% missing values ; in Urine bcs u- prefix ; no method stated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1911,
-      "omop_concept_id": "3018095",
-      "omop_concept_name": "Leukocytes [#/volume] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leukbv ; [#/volume] bcs UNIT is e6/l and values [1..958] ; in Urine bcs u- prefix ; no method stated",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1912,
-      "omop_concept_id": "3018095",
-      "omop_concept_name": "Leukocytes [#/volume] in Urine",
-      "reasoning": "Leukocytes bcs leuk in u-leukla ; [#/volume] bcs UNIT is e6/l and values [1..550] with AF[,10] ; in Urine bcs u- prefix ; no clear method stated (-la suffix unclear)",
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME and standard percentage reporting for Finnish CSF differential ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning Cerebrospinal fluid",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3005489",
-          "reason": "Leukocytes [#/volume] in Urine by Manual count if -la stands for laskettu (counted)."
-        },
-        {
-          "omop_concept_id": "3029315",
-          "reason": "Leukocytes [#/volume] in Urine by Automated count if -la stands for laite (instrument)."
+          "omop_concept_id": "3030862",
+          "reason": "Granulocytes [#/volume] in Cerebral spinal fluid if this empty-unit row held absolute cell counts"
         }
       ]
     },
     {
+      "row_id": 1911,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mbopak-7 is a local Finnish metabolic syndrome panel (metabolinen oireyhtyma paketti, 7 tests) whose exact analytes are unspecified; retrieved US Basic/Comprehensive metabolic 2000 panels cover electrolytes and renal/hepatic tests and do not match a local MBO bundle",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1912,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mbopak-9 is a local Finnish metabolic syndrome panel (metabolinen oireyhtyma paketti, 9 tests) whose exact analytes are unspecified; retrieved US Basic/Comprehensive metabolic 2000 panels cover electrolytes and renal/hepatic tests and do not match a local MBO bundle",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
       "row_id": 1913,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lier in u-lier (lieriöt) ; [#/volume] bcs UNIT is e6/l and values [0..2] with AF[0,10] ; in Urine bcs u- prefix ; by Automated count bcs value 0.13 and no un-methoded Casts [#/volume] in Urine candidate",
-      "certainty": "medium",
+      "omop_concept_id": "3007452",
+      "omop_concept_name": "Citrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Citrate bcs citrat in p-citratm ; [Moles/volume] bcs standard Finnish SI molar reporting for small molecules (no unit or values present) ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without Automated count method is missing from the candidate list."
+          "omop_concept_id": "3037553",
+          "reason": "Citrate [Mass/volume] in Serum or Plasma if reported in mg/L (trailing m could indicate mass)"
         }
       ]
     },
     {
       "row_id": 1914,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lier in u-lier (lieriöt) ; [#/volume] bcs reference_ranges AF[0,10] AM[0,10] and ABOVE 5% match quantitative e6/l (no UNIT in row) ; in Urine bcs u- prefix ; by Automated count bcs no un-methoded Casts [#/volume] in Urine candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without method is missing from the candidate list."
-        }
-      ]
+      "omop_concept_id": "3001186",
+      "omop_concept_name": "Copper [Moles/volume] in Serum or Plasma",
+      "reasoning": "Copper bcs cu in p-cu and LongName P -Kupari ; [Moles/volume] bcs UNIT umol/l, value_deciles 11.74 to 20.9, and reference_ranges 10.7 to 26.6 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1915,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lieriö in u-lieriö ; [#/volume] bcs UNIT is e6/l and values [0..1] with AF[,1] ; in Urine bcs u- prefix ; by Automated count bcs fractional values 0.1 and no un-methoded Casts [#/volume] in Urine candidate",
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII activity actual/normal bcs f8 in p-f8paiv, UNIT %, and value_deciles 40 to 246 ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard one-stage clotting assay for stat (paiv) factor VIII (method not explicitly stated in code)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without Automated count method is missing from the candidate list."
+          "omop_concept_id": "3032768",
+          "reason": "Chromogenic method if this stat assay uses a chromogenic substrate rather than a one-stage clotting assay"
         }
       ]
     },
     {
       "row_id": 1916,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lieriö in u-lieriö ; [#/volume] bcs corrected UNIT e6/l and values [0..0.81] with AF[,1] ; in Urine bcs u- prefix ; by Automated count bcs fractional increments (0.11, 0.23, 0.34) and no un-methoded Casts [#/volume] in Urine candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without Automated count method is missing from the candidate list."
-        }
-      ]
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel [Moles/volume] bcs k+na in TEST_NAME and 100% missing values (panel order) ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1917,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lieriöt in u-lieriöt ; [#/volume] bcs UNIT is e6/l and values [0..1] with AF[0,1] ; in Urine bcs u- prefix ; by Automated count bcs fractional increments (0.14, 0.42) and no un-methoded Casts [#/volume] in Urine candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without Automated count method is missing from the candidate list."
-        }
-      ]
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel [Moles/volume] bcs k,na in TEST_NAME and 100% missing values (panel order) ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1918,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lieriöt in u-lieriöt ; [#/volume] bcs reference_ranges AF[0,1] AM[0,1] and ABOVE 2%, BELOW 7% (no UNIT in row) ; in Urine bcs u- prefix ; by Automated count bcs no un-methoded Casts [#/volume] in Urine candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without method is missing from the candidate list."
-        }
-      ]
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel [Moles/volume] bcs k-na in TEST_NAME, UNIT mmol/l, and 100% missing values (panel order; suffix_meaning Native preparation is a misparse of -na) ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1919,
-      "omop_concept_id": "3030467",
-      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
-      "reasoning": "Casts bcs lier in u-lierla ; [#/volume] bcs UNIT is e6/l and values [0..1] with AF[,10] ; in Urine bcs u- prefix ; by Automated count bcs only general quantitative casts [#/volume] candidate available (-la suffix unclear)",
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel [Moles/volume] bcs k-na in TEST_NAME and 100% missing values (panel order; suffix_meaning Native preparation is a misparse of -na) ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1920,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in p-k-pa ; [Moles/volume] bcs UNIT mmol/l, value_deciles 3.5 to 4.6, and reference_ranges 3.4 to 4.7 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1921,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in p-k-pt ; [Moles/volume] bcs UNIT mmol/l and value_deciles 3.5 to 4.4 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1922,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel [Moles/volume] bcs k/na in TEST_NAME and 100% missing values (panel order) ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Plain Casts [#/volume] in Urine without method is missing from the candidate list, and -la suffix might indicate manual counting."
+          "reason": "The slash in p-k/na could suggest a ratio, though 100% missing values and clinical practice point to a plasma Na+K panel order"
         }
       ]
     },
     {
-      "row_id": 1920,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs liuska (test strip/dipstick) with 100% missing values ; Urine bcs u- prefix ; no automated method stated",
+      "row_id": 1923,
+      "omop_concept_id": "3048863",
+      "omop_concept_name": "Creatine kinase.MB/Creatine kinase.total [Ratio] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB/Creatine kinase.total bcs mb/ck in p-mb/ck ; [Ratio] bcs value_deciles 0.06 to 0.38 and reference_ranges 0 to 0.05 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
       "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016311",
+          "reason": "Creatine kinase.MB/Creatine kinase.total in Serum or Plasma (target_unit %, higher record_count)"
+        }
+      ]
+    },
+    {
+      "row_id": 1924,
+      "omop_concept_id": "3965350",
+      "omop_concept_name": "Soluble urokinase plasminogen activator receptor [Mass/volume] in Plasma",
+      "reasoning": "Soluble urokinase plasminogen activator receptor bcs supar in p-supar ; [Mass/volume] bcs UNIT ug/l and value_deciles 2.9 to 8.3 ; in Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966146",
+          "reason": "Soluble urokinase plasminogen activator receptor [Mass/volume] in Serum or Plasma (broader routine chemistry system)"
+        }
+      ]
+    },
+    {
+      "row_id": 1925,
+      "omop_concept_id": "3036035",
+      "omop_concept_name": "von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor bcs vwf in p-vwfpaiv and UNIT % (Ag chosen over activity by higher record_count as code does not specify Ag vs activity) ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs only LOINC method available in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40770918",
+          "reason": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay if this stat assay measures vWF activity rather than antigen"
+        },
+        {
+          "omop_concept_id": "37174018",
+          "reason": "SNOMED von Willebrand factor arbitrary concentration in plasma (unspecified Ag vs activity)"
+        }
+      ]
+    },
+    {
+      "row_id": 1926,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME, UNIT %, and value_deciles 1 to 80 ; in Pleural fluid bcs pf- prefix and prefix_meaning Pleural fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1927,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME and standard percentage reporting for Finnish pleural fluid differential ; in Pleural fluid bcs pf- prefix and prefix_meaning Pleural fluid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030872",
+          "reason": "Granulocytes [#/volume] in Pleural fluid if this empty-unit row held absolute cell counts"
+        }
+      ]
+    },
+    {
+      "row_id": 1928,
+      "omop_concept_id": "4242700",
+      "omop_concept_name": "Pulmonary ventilation perfusion study",
+      "reasoning": "Pulmonary ventilation perfusion study bcs keupv-g (keuhkojen perfuusio-ventilaatiogammakuvaus) and pt- prefix (Patient); SNOMED chosen because no LOINC candidate represents the imaging study itself",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1929,
+      "omop_concept_id": "3001186",
+      "omop_concept_name": "Copper [Moles/volume] in Serum or Plasma",
+      "reasoning": "Copper bcs cu in s-cu and LongName S -Kupari ; [Moles/volume] bcs UNIT umol/l, value_deciles 11.5 to 22, and reference_ranges 10.7 to 26.6 / 11 to 24 ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1930,
+      "omop_concept_id": "3001186",
+      "omop_concept_name": "Copper [Moles/volume] in Serum or Plasma",
+      "reasoning": "Copper bcs cu in s-cu and LongName S -Kupari ; [Moles/volume] bcs value_deciles 11.8 to 25.9 and reference_ranges 12.6 to 24.4 ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1931,
+      "omop_concept_id": "37020905",
+      "omop_concept_name": "Hepatitis B virus core Ab and surface and little e Ab and Ag panel - Serum or Plasma",
+      "reasoning": "Hepatitis B virus panel bcs hbvpak in s-hbvpak (broadest HBV-only serology panel in candidates, though exact bundled markers are not listed in code) ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660125",
+          "reason": "Hepatitis B virus surface Ag and Hepatitis B virus e Ab and Ag panel - Serum or Plasma if HBcAb is excluded"
+        },
+        {
+          "omop_concept_id": "36660011",
+          "reason": "Hepatitis B virus surface Ag panel - Serum or Plasma if only HBsAg-related tests are included"
+        }
+      ]
+    },
+    {
+      "row_id": 1932,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs kipa (kilpirauhaspaketti, standard Finnish TSH + Free T4 panel) in s-kipa ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175900",
+          "reason": "Thyroxine and Thyroxine.free panel - Serum or Plasma if total and free T4 rather than TSH+fT4 are bundled"
+        }
+      ]
+    },
+    {
+      "row_id": 1933,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME, UNIT %, and value_deciles 6 to 94 ; in Synovial fluid bcs sy- prefix and prefix_meaning Synovial fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1934,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME, value_deciles 7 to 93, and reference_ranges <25 ; in Synovial fluid bcs sy- prefix and prefix_meaning Synovial fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1935,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-gran with UNIT u/field and deciles 0 to 6 requires Granulocytes [#/area] in Urine [sediment], which is missing from the candidate list (candidates only offer Leukocytes [#/area] in Urine sediment, Granulocytes/Leukocytes in Urine [%], and Neutrophils [#/volume] in Urine)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1936,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-gran with deciles 0 to 5 and ABOVE 16% represents urine granulocytes per microscopic field ([#/area]), which is missing from the candidate list (candidates only offer Leukocytes [#/area] in Urine sediment, Granulocytes/Leukocytes in Urine [%], and Neutrophils [#/volume] in Urine)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1937,
+      "omop_concept_id": "36303326",
+      "omop_concept_name": "Yeast [Presence] in Urine",
+      "reasoning": "Yeast bcs hiiva in u-hiiva ; [Presence] bcs POS 73% in pos_neg_p and 100% missing numeric values ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1938,
+      "omop_concept_id": "3965213",
+      "omop_concept_name": "Electrolytes panel - Venous blood",
+      "reasoning": "Electrolytes panel bcs ionpak (ionipaketti) in vb-ionpak ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "In group 41 (60 rows), 46 rows could be mapped and 14 were left unmapped.\n\n- **Mapped rows**: Spermatozoa motility fractions (`-liik.im`, `-liik.np`, `-liik.pr`), ESR (`b-la`, `b-lasko`), blood leukocytes (`b-leuc*`), neutrophil/segmented neutrophil counts and differentials (`b-liuskat`, `l-liusk*`, `li-l/liusk`, `sy-l/liusk`, `sy-leukmuu`), lipid panels (`fp-lipid*`, `fs-lipidit` without unit, `lipidit`, `p-lipidit`, `s-lipidit`), urine leukocytes (both quantitative `e6/l` and qualitative `[Presence]` via `-O`/`-0` and `POS`/`NEG` shares), urine casts (`lieriöt`, `u-lier*`), and urine dipstick panel (`u-liuska`).\n- **Unmapped rows**: Eight administrative/report/pathology codes (`lisäpyyntö`, `lisävast`, `lisävast2`, `pt-lausklf`, `pt-lisäla2`, `pt-lisälau`, `pt-lisäsyt`, `ts-lisähis`) and three unidentifiable local codes (`laushetr`, `s-leu-eo`, `s-leu-es`). Two leukocyte antibody codes (`s-leuk-abo`, `s-leukab`) could not be mapped because `Leukocyte Ab [Presence] in Serum` was absent from the candidate list. Row 1878 (`fs-lipidit` with `mmol/l` and values `[0.94..5.6]`) was left unmapped because `fS-Lipidit` is a panel code whereas these 512 records carry quantitative `mmol/l` values (likely individual lipid components misfiled under the panel code) and no `Lipids [Moles/volume]` concept exists.\n- **Candidate list gaps**: (1) `Casts [#/volume] in Urine` without a method was missing, forcing fallback to `Casts [#/volume] in Urine by Automated count` (`3030467`); (2) `Lipid panel - Serum or Plasma --fasting` was missing for `fP`/`fS-Lipidit`; (3) `Leukocyte Ab [Presence] in Serum` was missing for `s-leuk-abo`/`s-leukab`; (4) `Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid` (`3022356`) was out-of-target (`in_target=FALSE`), so `li-l/liusk` was mapped to `Neutrophils/Leukocytes in Cerebral spinal fluid` (`3018562`).\n- **Earlier guess / data notes**: The earlier pass worked well on most analytes, though it guessed `Leukocytes [Presence] in Serum` / `Leukocytes in Serum` for the opaque `s-leu-eo`/`s-leu-es` codes and `Lipids [Moles/volume] in Serum or Plasma --fasting` (a non-existent concept) for the anomalous `fs-lipidit` `mmol/l` row."
+  "reflection": "### Group 41 Mapping Summary\n\n- **Mapped rows (56 / 64):** Routine single-analyte chemistry and hematology codes (`du-cu`, `p-cu`, `s-cu`, `b-k-pt`, `p-k-pa`, `p-k-pt`, `b-gran`, `gra`, `gran`, `l-gran`, `as-gran`, `li-gran`, `pf-gran`, `sy-gran`, `p-supar`, `p-f8paiv`, `p-mb/ck`, `e-fragm`), microbiology/serology tests (`-hmpvag`, `-mpvag`, `hmpvag`, `-hvag`, `-infrpak`, `f-gicrag`, `fl-hiiva`, `fl-hiivana`, `fl-hiivavi`, `u-hiiva`), and clear panels (`ab-heräpak`, `ab-tehopak`, `dmpak`, `dmvuk`, `e-abo/xko`, `glukrvalm`, `glukr1valm`, `kipa`, `s-kipa`, `p-k+na`, `p-k,na`, `p-k-na`, `p-k/na`, `s-hbvpak`, `vb-ionpak`, `pt-keupv-g`) could be mapped.\n- **Unmapped rows (8 / 64):**\n  - `1886` (`b-mkvan`): Too truncated/opaque to identify the analyte, with no `LongName`, `UNIT`, values, or `loinc_name_guess`.\n  - `1898`, `1899`, `1900`, `1911`, `1912` (`fs-mbopak6/7/9`, `mbopak-7/9`): These are Finnish metabolic syndrome panels (*metabolinen oireyhtymä paketti* with 6/7/9 tests). The earlier pass guessed `Metabolic panel - Serum [--fasting]`, which retrieved US `Basic metabolic 2000 panel` / `Comprehensive metabolic 2000 panel` (electrolytes, renal, liver)—a false friend that does not match a fasting Finnish MBO panel.\n  - `1935`, `1936` (`u-gran` in `u/field` and unitless `0–5` deciles): The candidate list lacked `Granulocytes [#/area] in Urine` (or `Neutrophils [#/area] in Urine`), offering only `Leukocytes [#/area]` (different analyte), `Granulocytes/Leukocytes [%]` (wrong property), and `Neutrophils [#/volume]` (wrong property).\n\n### Candidate List & Process Observations\n- **Candidate gaps:** Missing a generic `Hepatitis B virus panel - Serum or Plasma` (for `s-hbvpak`), a methodless `Yeast [Presence] in Vaginal fluid` (for `fl-hiiva`), a methodless `Microscopic observation [Identifier] in Bone marrow` (for `bm-bpvalm`), and `Granulocytes [#/area] in Urine` (for `u-gran`). Also `648704` (`Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection`) is `in_target = FALSE`, leaving only `Upper respiratory specimen` (`36203320`) in target for `-infrpak`.\n- **Suffix misparsing:** For `p-k-na` (`1918`, `1919`), `suffix_meaning` decoded `-na` as `Native preparation`, whereas in `p-k-na` it is `Natrium` (Sodium)."
 }

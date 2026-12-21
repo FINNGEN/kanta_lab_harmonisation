@@ -1,0 +1,404 @@
+{
+  "rows": [
+    {
+      "row_id": 10256,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in TEST_NAME and deciles 0.006-0.067 ; percentage/ratio property bcs UNIT ratio and MEASUREMENT_UNIT % with deciles matching 0.6-6.7% ; in Blood bcs deciles 0.006-0.067 fit normal blood differential (no specimen prefix stated in -eos)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002272",
+          "reason": "No specimen prefix is present in -eos, so Specimen could apply if the source includes non-blood samples."
+        }
+      ]
+    },
+    {
+      "row_id": 10257,
+      "omop_concept_id": "3003221",
+      "omop_concept_name": "Pneumocystis jirovecii Ag [Presence] in Specimen",
+      "reasoning": "Pneumocystis jirovecii Ag bcs -pnjiag and LongName Pneumocystis jirovecii, antigeeni ; [Presence] bcs antigen detection with no numeric values ; in Specimen bcs no specimen stated in code or LongName ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022369",
+          "reason": "Pneumocystis jirovecii antigen testing is often performed by immunofluorescence, though the code does not state the method."
+        }
+      ]
+    },
+    {
+      "row_id": 10258,
+      "omop_concept_id": "3009595",
+      "omop_concept_name": "Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Pneumocystis jirovecii DNA bcs -pnjinho and LongName nukleiinihappo ; [Presence] bcs suffix -o and LongName (kval) and pos_neg_p POS 6%, NEG 22% with value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in -pnjinho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10259,
+      "omop_concept_id": "3049056",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript bcs kroonisen myeloisen leukemian kvantitatiivinen jäännöstautianalyysi ; [# Ratio] bcs kvantitatiivinen jäännöstautianalyysi (CML MRD ratio) with no isoform or log scale stated ; in Blood or Tissue bcs prefix b- ; by Molecular genetics method bcs MRD molecular transcript analysis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40771901",
+          "reason": "Standard CML MRD in Finland is typically reported as b2a2+b3a2 on the International Scale (%), though the code does not specify the transcript isoform or scale."
+        },
+        {
+          "omop_concept_id": "3029271",
+          "reason": "Some laboratories report BCR-ABL1 MRD as a log reduction/log ratio."
+        }
+      ]
+    },
+    {
+      "row_id": 10260,
+      "omop_concept_id": "3000121",
+      "omop_concept_name": "Eosinophils/Leukocytes in Bronchial specimen",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in bf-eos and analyte_meaning Eosinofiilit ; percentage property bcs only quantitative bronchial candidates offered (no Bronchial specimen [Presence] candidate exists) ; in Bronchial specimen bcs prefix bf- (Bronchial fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469786",
+          "reason": "Bronchoalveolar lavage is closely related if bf- includes BAL samples, though bf- translates to Bronchial fluid."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is NEG 54% with value_missing_p 100, suggesting qualitative [Presence] reporting, but no Eosinophils [Presence] in Bronchial specimen candidate is in the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 10261,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cytomegalovirus,dna-osoitus ; [Units/volume] bcs kvant. with BELOW 9% and standard Finnish CMV viral load reporting in IU/mL ; in Serum or Plasma bcs plasmasta in TEST_NAME ; by NAA with probe detection bcs dna-osoitus,kvant.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "No unit is recorded on this row, so copies/volume (#/volume) is also possible."
+        },
+        {
+          "omop_concept_id": "43055121",
+          "reason": "No unit is recorded on this row, so log units/volume is also possible."
+        }
+      ]
+    },
+    {
+      "row_id": 10262,
+      "omop_concept_id": "40760949",
+      "omop_concept_name": "Eosinophils/Leukocytes in Dialysis fluid by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in di-eos and analyte_meaning Eosinofiilit ; percentage property bcs UNIT % ; in Dialysis fluid bcs prefix di- (Dialysis fluid) ; by Manual count bcs no methodless Dialysis fluid candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038413",
+          "reason": "If di- specifically represents peritoneal dialysis fluid, this matches, though di- decodes to Dialysis fluid."
+        },
+        {
+          "omop_concept_id": "3021453",
+          "reason": "Methodless Body fluid concept avoids adding Manual count, which is unstated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 10263,
+      "omop_concept_id": "40760949",
+      "omop_concept_name": "Eosinophils/Leukocytes in Dialysis fluid by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in di-eos and analyte_meaning Eosinofiilit ; percentage property bcs standard differential reporting of Di-Eos in Finnish labs despite missing unit ; in Dialysis fluid bcs prefix di- ; by Manual count bcs no methodless Dialysis fluid candidate in table",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021453",
+          "reason": "Methodless Body fluid concept avoids assuming Manual count when no unit or method is given."
+        },
+        {
+          "omop_concept_id": "3038413",
+          "reason": "If di- specifically denotes peritoneal dialysis fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 10264,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and analyte_meaning Eosinofiilit ; percentage property bcs UNIT % and deciles 0-7 and reference_ranges AF[1,5] AM[1,5] ; in Blood bcs reference_ranges 1-5% match blood differential despite no specimen prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10265,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eos and analyte_meaning Eosinofiilit ; [#/volume] bcs UNIT e9/l and deciles 0-0.41 and reference_ranges AF[0.01,0.4] ; in Blood bcs blood eosinophil reference range 0.01-0.4 e9/l despite no specimen prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10266,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and analyte_meaning Eosinofiilit ; percentage property bcs reference_ranges AF[0,6] AM[0,6] despite missing unit ; in Blood bcs blood differential reference range 0-6% despite no specimen prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10267,
+      "omop_concept_id": "3050079",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs epstein-barrvirus(ebv),nh ; [#/volume] bcs kvantitatiivinen with no unit stated (higher record_count than [Units/volume]) ; in Serum or Plasma bcs plasmasta in TEST_NAME ; by NAA with probe detection bcs nhkvantitatiivinen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043849",
+          "reason": "Without a unit on this row, quantitative EBV DNA may be reported in IU/mL ([Units/volume]) rather than copies/mL (#/volume)."
+        }
+      ]
+    },
+    {
+      "row_id": 10268,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fras,oksidatiivinenstressi denotes the Free Radical Analytical System (FRAS / d-ROMs) reactive oxygen metabolites test for oxidative stress, and no candidate concept represents reactive oxygen metabolites or d-ROMs (only unrelated redox analytes such as AOPP, antioxidants, oxidized glutathione, and oxidized LDL are present).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10269,
+      "omop_concept_id": "3021125",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs hepatiittic-virus,nh ; [Presence] bcs jatkotutkimus (reflex/confirmatory test without kvant) and pos_neg_p NEG 23% with value_missing_p 100 ; in Serum or Plasma bcs plasmasta in TEST_NAME ; by NAA with probe detection bcs nh in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018447",
+          "reason": "If the follow-up HCV nucleic acid test reports quantitative viral load with undetectable results written as negative text."
+        }
+      ]
+    },
+    {
+      "row_id": 10270,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs liuskatumaisetneutrofiilit ; percentage property bcs UNIT % and deciles 12-78 and reference_ranges AM[40,75] ; in Blood bcs prefix l- (Leukocyte blood differential) and AM[40,75] ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10271,
+      "omop_concept_id": "3022640",
+      "omop_concept_name": "Eosinophils/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in li-eos and analyte_meaning Eosinofiilit ; percentage property bcs UNIT % and deciles 0-7 ; in Cerebral spinal fluid bcs prefix li- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10272,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs liuskatumaisetneutrofiilit ; percentage property bcs UNIT % and deciles 43-73 ; in Blood bcs blood differential values 43-73% despite no specimen prefix ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10273,
+      "omop_concept_id": "3032183",
+      "omop_concept_name": "Eosinophils [Presence] in Nose by Hansel stain",
+      "reasoning": "Eosinophils bcs ns-eos and LongName Ns-Eosinofiilit nenän limakalvolta ; [Presence] bcs value_missing_p 92.01 (>80%) and pos_neg_p POS 10%, NEG 47% ; in Nose bcs prefix ns- and LongName nenän limakalvolta ; by Hansel stain bcs no methodless [Presence] in Nose candidate in table",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028754",
+          "reason": "The stain is not stated in ns-eos, so Wright stain is equally possible among the offered [Presence] concepts."
+        },
+        {
+          "omop_concept_id": "3002845",
+          "reason": "Methodless Eosinophils/Leukocytes in Nose, if the 8% numeric values represent percentages rather than semiquantitative grades."
+        }
+      ]
+    },
+    {
+      "row_id": 10274,
+      "omop_concept_id": "3038413",
+      "omop_concept_name": "Eosinophils/Leukocytes in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in pd-eos and analyte_meaning Eosinofiilit ; percentage property bcs UNIT % ; in Peritoneal dialysis fluid bcs prefix pd- ; by Manual count bcs no methodless Peritoneal dialysis fluid candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019298",
+          "reason": "Methodless Peritoneal fluid concept avoids adding Manual count, though Peritoneal dialysis fluid matches pd- more closely."
+        }
+      ]
+    },
+    {
+      "row_id": 10275,
+      "omop_concept_id": "3001893",
+      "omop_concept_name": "Eosinophils/Leukocytes in Pleural fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in pf-eos and analyte_meaning Eosinofiilit ; percentage property bcs UNIT % and deciles 0-7 ; in Pleural fluid bcs prefix pf- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10276,
+      "omop_concept_id": "3001893",
+      "omop_concept_name": "Eosinophils/Leukocytes in Pleural fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in pf-eos and analyte_meaning Eosinofiilit ; percentage property bcs standard pleural fluid eosinophil differential reporting in Finland despite missing unit and values ; in Pleural fluid bcs prefix pf- ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032072",
+          "reason": "With no unit or values on this row, an absolute eosinophil count [#/volume] in Pleural fluid cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 10277,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-konsn-1 (LongName Pt-Lausunto neurofysiologisesta tutkimuksesta, tavallinen) is a non-laboratory clinical neurophysiology consultation/report code, and no neurophysiology study interpretation concept is present in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10278,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-konsnh (LongName Pt-Neurofysiologinen konsultaatio, hoitajan tekemä) is a non-laboratory nurse neurophysiology consultation code, and no matching concept exists in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10279,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-lausuntoneurofysiologisestatutkimuksesta,hälytysindikaatiot is a non-laboratory clinical neurophysiology study report code, and no neurophysiology study interpretation concept is present in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10280,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-nmus-1 (LongName Pt-Neuromuskulaarinen ultraäänitutkimus, tavallinen) is a non-laboratory neuromuscular ultrasound imaging procedure code, and no neuromuscular ultrasound concept is present in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10281,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "raskaudenaikaineninfektioseula,seerumista is the Finnish prenatal infectious disease screening panel (HIV, hepatitis B, syphilis) in serum, and no candidate panel matches that bundle (Routine prenatal assessment panel is broader, Prenatal hepatitis B and C panel omits HIV/syphilis, and Sexually transmitted blood borne infections panel is out-of-target and non-prenatal).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10282,
+      "omop_concept_id": "3005791",
+      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
+      "reasoning": "Eosinophil cationic protein (ECP) bcs s-ecp and LongName S -Eosinofiilisten granulosyyttien kationinen proteiini ; [Mass/volume] bcs UNIT ug/l and deciles 6.8-43.2 and reference_ranges [,16] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10283,
+      "omop_concept_id": "3005791",
+      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
+      "reasoning": "Eosinophil cationic protein (ECP) bcs s-ecp and LongName S -Eosinofiilisten granulosyyttien kationinen proteiini ; [Mass/volume] bcs deciles 6.2-44.7 and reference_ranges AF[,16] AM[,16] matching ug/L despite missing unit ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10284,
+      "omop_concept_id": "3028531",
+      "omop_concept_name": "Enolase.neuron specific [Mass/volume] in Serum or Plasma",
+      "reasoning": "Enolase.neuron specific bcs neuronispesifinenenolaasi in TEST_NAME ; [Mass/volume] bcs UNIT ug/l ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10285,
+      "omop_concept_id": "3028531",
+      "omop_concept_name": "Enolase.neuron specific [Mass/volume] in Serum or Plasma",
+      "reasoning": "Enolase.neuron specific bcs s-nse and LongName S -Neuronispesifinen enolaasi ; [Mass/volume] bcs UNIT ug/l and deciles 9.3-44.4 and reference_ranges AF[0,17] AM[0,17] ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10286,
+      "omop_concept_id": "3028531",
+      "omop_concept_name": "Enolase.neuron specific [Mass/volume] in Serum or Plasma",
+      "reasoning": "Enolase.neuron specific bcs s-nse and LongName S -Neuronispesifinen enolaasi ; [Mass/volume] bcs deciles 8.6-29.1 and reference_ranges AF[0,16] AM[0,16] matching ug/L despite missing unit ; in Serum or Plasma bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10287,
+      "omop_concept_id": "21491979",
+      "omop_concept_name": "Prolactin monomeric [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin monomeric bcs prlbio,biologisestiaktiivinenprolaktiini (bioactive/monomeric prolactin) ; [Units/volume] bcs UNIT mu/l and deciles 116-1004 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10288,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-raskaudenaikaisetinfektioseulonnat is the Finnish prenatal infectious disease screening panel (HIV, hepatitis B, syphilis) in serum, and no candidate panel matches that bundle in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10289,
+      "omop_concept_id": "3036073",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs sytoplasminenneutrofiiliensytoplasmava (c-ANCA) ; [Presence] bcs value_missing_p 100 and BELOW 20% (not >=50%) with no numeric values ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "BELOW 20% could reflect negative titers written as <20, though this candidate lacks the .classic (c-ANCA) specificity."
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "If reported in U/mL below a cutoff, though this candidate lacks the .classic (c-ANCA) specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 10290,
+      "omop_concept_id": "3035611",
+      "omop_concept_name": "Eosinophils/Leukocytes in Synovial fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos in sy-eos and analyte_meaning Eosinofiilit ; percentage property bcs UNIT % and deciles 0-1.9 ; in Synovial fluid bcs prefix sy- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10291,
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs u-bakteerit ; [#/volume] bcs UNIT e6/l and deciles 1-16370 ; in Urine bcs prefix u- ; no method bcs virtsatieinfektionseulonta does not state Automated count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031040",
+          "reason": "Urine UTI particle screening in e6/l is typically performed by automated flow cytometry, though the method is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 10292,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs u-leukosyytit ; [#/volume] bcs UNIT e6/l and deciles 1-818 ; in Urine bcs prefix u- ; no method bcs virtsatieinfektionseulonta does not state Automated count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029315",
+          "reason": "Urine UTI particle screening in e6/l is typically performed by automated flow cytometry, though the method is not stated in TEST_NAME."
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 30 of 37 rows in group 238, with strong unit/value/reference-range alignment across eosinophil differentials (`eos`, `l-liuskatumaisetneutrofiilit`, `li-eos`, `pf-eos`, `sy-eos`), `s-ecp`, `s-nse`, `s-prlbio`, and urine UTI screening counts (`u-bakteerit`, `u-leukosyytit`). Seven rows were left unmapped: four non-laboratory clinical neurophysiology consultation/report/ultrasound codes (`pt-konsn-1`, `pt-konsnh`, `pt-lausuntoneurofysiologisestatutkimuksesta,hälytysindikaatiot`, `pt-nmus-1`), the FRAS oxidative stress assay (`fras,oksidatiivinenstressi`, no reactive oxygen metabolites concept in candidates), and two prenatal infectious disease screening panel codes (`raskaudenaikaineninfektioseula,seerumista`, `s-raskaudenaikaisetinfektioseulonnat`, where no candidate panel matches the Finnish HIV+HBV+syphilis bundle). Key candidate gaps include a methodless `Eosinophils [Presence] in Nose` (forcing choice of a stained concept at low certainty for `ns-eos`), a methodless `Eosinophils/Leukocytes in Dialysis fluid` / `Peritoneal dialysis fluid`, and `Eosinophils [Presence] in Bronchial specimen` for `bf-eos` (which had `NEG 54%` text results)."
+}

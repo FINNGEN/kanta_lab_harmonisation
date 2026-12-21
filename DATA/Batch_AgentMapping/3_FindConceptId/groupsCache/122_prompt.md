@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,107 +142,140 @@ Here is group 122.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3041706 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3048816 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood | LOINC | TRUE | mmol/L | 1.000 | 10,440 |
-| 3041671 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3044331 | Calcium.ionized [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 2,055,570 |
-| 3016431 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 288,870 |
-| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 5,502,240 |
-| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,440,160 |
-| 3033705 | Calcium.ionized [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 349,580 |
-| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 544,330 |
-| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 1.000 | 2,714,570 |
-| 3021197 | Magnesium Ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.973 | 249,540 |
-| 3039602 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood | LOINC | TRUE | mmol/L | 0.950 | 0 |
-| 40762533 | Calcium.ionized [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.944 | 1,691,830 |
-| 3027694 | Calcium.ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.940 | 1,648,920 |
-| 3015774 | Calcium.ionized [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.934 | 71,120 |
-| 3031020 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Body fluid | LOINC | TRUE | mmol/L | 0.932 | 0 |
-| 40762532 | Calcium.ionized [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.932 | 1,625,070 |
-| 3039352 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Nonbiological fluid | LOINC | TRUE | mmol/L | 0.931 | 0 |
-| 3013784 | Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.930 | 42,760 |
-| 3036426 | Calcium.ionized [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.927 | 24,992,550 |
-| 3032271 | Calcium.ionized [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.922 | 68,400 |
-| 40757497 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Cord blood | LOINC | TRUE | mmol/L | 0.918 | 0 |
-| 3042811 | Magnesium Ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.917 | 2,808,100 |
-| 3032543 | Calcium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.915 | 0 |
-| 647174 | Calcium.ionized [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
-| 3029431 | Calcium.ionized [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.911 | 0 |
-| 1092214 | Calcium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 0 |
-| 3012095 | Magnesium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.906 | 4,765,280 |
-| 3034988 | Calcium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.905 | 1,230 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 6,801,420 |
-| 40760451 | Calcium.ionized [Mass/volume] adjusted to pH 7.4 in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mg/L | 0.897 | 98,890 |
-| 40757498 | Calcium.ionized [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.891 | 0 |
-| 3015205 | Calcium.ionized [Moles/volume] in Serum or Plasma --5th specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.884 | 0 |
-| 3013523 | Calcium.ionized [Moles/volume] in Serum or Plasma --2nd specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.865 | 0 |
-| 3001420 | Magnesium [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.836 | 79,472,720 |
-| 43533595 | Magnesium Ionized [Moles/volume] in Blood by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.834 | 91,290 |
-| 43533596 | Magnesium Ionized [Moles/volume] adjusted to pH 7.4 in Blood by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.811 | 0 |
-| 3033836 | Magnesium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.799 | 312,000 |
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.754 | 3,403,090 |
-| 40491344 | Measurement of pH of serum or plasma of fetal blood specimen | SNOMED | TRUE |  | 0.732 | 0 |
-| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.730 | 0 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.730 | 682,320 |
-| 40485069 | Measurement of pH of plasma of arterial blood specimen at 37 degrees Celsius | SNOMED | TRUE |  | 0.728 | 0 |
-| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.720 | 3,876,790 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.720 | 1,537,530 |
-| 3019225 | pH of Specimen | LOINC | TRUE | [pH] | 0.713 | 881,140 |
-| 3030171 | Hydrogen ion [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.712 | 0 |
+| 3010189 | Epithelial cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 71,435,870 |
+| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 667,050 |
+| 3009220 | Epithelial cells.squamous [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.974 | 4,177,890 |
+| 3001008 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.950 | 11,910,750 |
+| 3043366 | Epithelial cells [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.928 | 463,900 |
+| 3015023 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.925 | 3,211,370 |
+| 3042062 | Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.924 | 4,094,730 |
+| 3030306 | Epithelial cells.non-squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.921 | 33,740 |
+| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.919 | 211,150 |
+| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.915 | 139,050 |
+| 3029879 | Epithelial cells.squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.915 | 208,750 |
+| 3029071 | Hemoglobin F/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.909 | 18,170 |
+| 3011760 | Epithelial cells.extrarenal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.906 | 50,240 |
+| 1092204 | Epithelial cells.squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.905 | 0 |
+| 1092420 | Epithelial cells.non-squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.905 | 0 |
+| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.897 | 0 |
+| 3020322 | Bladder cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.891 | 0 |
+| 3018738 | Hemoglobin F/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.888 | 990,390 |
+| 3020277 | Hemoglobin F1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.877 | 0 |
+| 3043863 | Epithelial casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.876 | 0 |
+| 1092089 | Epithelial cells.squamous [Presence] in Urine | LOINC | TRUE |  | 0.873 | 0 |
+| 3020297 | Epithelial cells.renal [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.870 | 71,820 |
+| 3046731 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.869 | 154,750 |
+| 40768448 | T-cell subsets CD4 and CD8 panel - Blood | LOINC | TRUE |  | 0.868 | 21,710 |
+| 1092007 | Epithelial cells.non-squamous [Presence] in Urine | LOINC | TRUE |  | 0.867 | 0 |
+| 36031367 | Epithelial cells.squamous [#/volume] in Sputum by Manual count | LOINC | TRUE | 10*6/L | 0.866 | 0 |
+| 3045405 | Hemoglobin F/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.861 | 108,140 |
+| 1091537 | Epithelial cells.squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.859 | 0 |
+| 3041412 | Epithelial cells.non-squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.856 | 186,910 |
+| 3966064 | B-cell CD19 and CD20 subsets panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.856 | 0 |
+| 3029162 | Epithelial cells.squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.854 | 6,848,910 |
+| 3019724 | CD34 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.853 | 8,190 |
+| 1091041 | Epithelial cells.non-squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.853 | 0 |
+| 3024867 | Hemoglobin F/Hemoglobin.total in Blood from Newborn | LOINC | TRUE | % | 0.847 | 0 |
+| 3047166 | Epithelial cells [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.844 | 162,840 |
+| 42869619 | Hemoglobin F/Hemoglobin.total [Pure mass fraction] in Blood by HPLC | LOINC | TRUE |  | 0.842 | 0 |
+| 36032396 | Epithelial cells.squamous [#/volume] in Bronchial specimen by Manual count | LOINC | TRUE | 10*6/L | 0.842 | 0 |
+| 3018663 | Hemoglobin F/Hemoglobin.total in Amniotic fluid | LOINC | TRUE | % | 0.841 | 0 |
+| 40768447 | T-cell helper (CD4) subset panel - Blood | LOINC | TRUE |  | 0.836 | 14,730 |
+| 3003515 | Hemoglobin F/Hemoglobin.total in Blood by Kleihauer-Betke method | LOINC | TRUE | % | 0.835 | 67,410 |
+| 647537 | Epithelial cells [Measurement] in Urine sediment | LOINC | FALSE |  | 0.833 | 0 |
+| 3966204 | Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC) | LOINC | TRUE |  | 0.826 | 0 |
+| 1175604 | T-cell regulatory (Treg) subsets panel - Blood | LOINC | TRUE |  | 0.826 | 0 |
+| 3051554 | Hemoglobin F/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.824 | 0 |
+| 21493686 | B-cell CD27 and IgD subsets panel - Blood | LOINC | TRUE |  | 0.818 | 0 |
+| 1176291 | B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.816 | 0 |
+| 40762032 | CD34 cells [#/volume] in Body fluid | LOINC | TRUE | 10*6/L | 0.815 | 14,500 |
+| 44816730 | CD34 cells [#/volume] in Specimen | LOINC | TRUE | 10*6/L | 0.815 | 8,440 |
+| 40763402 | Viable CD34 cells [#/volume] in Body fluid | LOINC | TRUE | 10*6/L | 0.812 | 5,960 |
+| 1175938 | Lymphocyte subset and B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.810 | 0 |
+| 36303681 | Cells.CD4-CD8-CD45R+TCR alpha beta+ [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*6/L | 0.810 | 0 |
+| 42869620 | Hemoglobin F/Hemoglobin.total [Pure mass fraction] in Blood by Electrophoresis | LOINC | TRUE |  | 0.808 | 0 |
+| 1175706 | B-cell TACI and BAFF-R subsets panel - Blood | LOINC | TRUE |  | 0.807 | 0 |
+| 42870522 | Lymphocyte proliferation antigen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.799 | 0 |
+| 21493685 | T-cell activated (CD38+HLA-DR+) subsets panel - Blood | LOINC | TRUE |  | 0.799 | 0 |
+| 3045389 | CD34 cells [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*6/L | 0.797 | 4,080 |
+| 21493687 | Lymphocyte TCR gamma delta and alpha beta subsets panel - Blood | LOINC | TRUE |  | 0.796 | 0 |
+| 3023256 | CD34 cells/cells in Blood | LOINC | TRUE | % | 0.792 | 25,530 |
+| 3965374 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.791 | 0 |
+| 36031400 | T-cell naive and memory and activated subsets panel - Blood | LOINC | TRUE |  | 0.790 | 0 |
+| 3045592 | Acute leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.788 | 1,250 |
+| 40757357 | Lymphoma panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.788 | 66,260 |
+| 3007972 | CD3-CD19+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.787 | 5,640 |
+| 3036429 | Epithelial cells/cells in Body fluid | LOINC | TRUE | % | 0.787 | 8,610 |
+| 3023834 | CD24 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.785 | 0 |
+| 40757359 | Lymphoma - CLL screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.783 | 2,190 |
+| 3047142 | Chronic leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.783 | 0 |
+| 40757360 | Lymphoma - T-cell screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.781 | 0 |
+| 21493690 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood | LOINC | TRUE |  | 0.780 | 0 |
+| 3046551 | Epithelial cells.squamous [#/area] in Vaginal fluid by Light microscopy | LOINC | TRUE |  | 0.777 | 0 |
+| 40757358 | Lymphoma - acute screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.774 | 0 |
+| 21493689 | T-cell naive and memory and effector (CD27 and CD45RA) subsets panel - Blood | LOINC | TRUE |  | 0.774 | 0 |
+| 3044481 | Immunodeficiency panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.763 | 0 |
+| 40768449 | Lymphocyte subset interpretation in Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.760 | 2,090 |
+| 3965049 | Monocyte subsets panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.740 | 0 |
+| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.739 | 2,250 |
+| 3044298 | Cell count and Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.738 | 30,610 |
+| 3044290 | Cell count panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.735 | 15,300 |
+| 3966039 | B-cell precursors in Bone marrow by Flow cytometry (FC) | LOINC | TRUE | % | 0.724 | 0 |
+| 42870519 | Lymphocyte proliferation mitogen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.721 | 0 |
+| 3036663 | Lymphocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.717 | 2,620,500 |
+| 1616714 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Lower respiratory specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.717 | 0 |
+| 645119 | Cells.CD20+/Cells.CD19+ in Bone marrow by Flow cytometry (FC) | LOINC | FALSE |  | 0.685 | 0 |
+| 647663 | Cells.CD200+CD19+/Cells in Blood by Flow cytometry (FC) | LOINC | FALSE |  | 0.684 | 0 |
+| 647208 | CD20 cells/Cells in Bone marrow by Flow cytometry (FC) | LOINC | FALSE |  | 0.683 | 0 |
+| 36303804 | IgM cells/Cells.CD19 in Blood | LOINC | TRUE | % | 0.679 | 0 |
+| 646164 | Blasts/Cells in Blood by Flow cytometry (FC) | LOINC | FALSE |  | 0.677 | 0 |
+| 3012323 | Lymphocytes/Leukocytes in Blood by Flow cytometry (FC) | LOINC | TRUE | % | 0.677 | 8,090 |
+| 36032287 | B cell median channel shift in Patient serum and Donor blood by Flow cytometry (FC) | LOINC | TRUE | [arb'U] | 0.676 | 0 |
+| 1091851 | CD40 cells [Presence] in Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.671 | 0 |
+| 647561 | Cells.CD123+CD19+/Cells in Blood by Flow cytometry (FC) | LOINC | FALSE |  | 0.670 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5279 | ab-ca-ion | mmol/l | mmol/l | 52852 | 8408 | 87% | name+unit+values | 0 | [1, 1.04, 1.07, 1.1, 1.12, 1.14, 1.16, 1.18, 1.22] |  |  |  |  | Kalsium, ionisoitunut | Arterial blood | Ionized | Calcium.ionized [Moles/volume] in Arterial blood |
-| 5280 | ab-ca-ion |  |  | 8108 | 1516 | 13% | name | 100 |  |  |  |  |  | Kalsium, ionisoitunut | Arterial blood | Ionized | Calcium.ionized [Moles/volume] in Arterial blood |
-| 5281 | ab-kalsium,ionisoitunut,aktuaalinen | mmol/l | mmol/l | 656 | 404 | 99% | name+unit+values | 0 | [1.07, 1.1, 1.12, 1.14, 1.15, 1.17, 1.19, 1.21, 1.23] |  |  |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] in Arterial blood |
-| 5282 | ab-kalsium,ionisoitunut,eitilattava | mmol/l | mmol/l | 11752 | 2781 | 100% | name+unit+values | 0 | [1.02, 1.07, 1.1, 1.12, 1.14, 1.16, 1.18, 1.2, 1.24] |  |  |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] in Arterial blood |
-| 5283 | ab-kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 11750 | 2780 | 100% | name+unit+values | 0 | [1.01, 1.07, 1.1, 1.13, 1.15, 1.17, 1.19, 1.22, 1.26] | AF[1.15,1.27] AM[1.15,1.27] | N[1697];A[4517];L[1538];H[255] |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Arterial blood |
-| 5284 | ab-kalsium,ionisoitunut,ph7.4:ssa | mmol/l | mmol/l | 630 | 399 | 100% | name+unit+values | 0 | [1.07, 1.11, 1.14, 1.16, 1.17, 1.19, 1.21, 1.23, 1.25] |  | L[316];H[16] |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Arterial blood |
-| 5285 | ca-ion | mmol/l | mmol/l | 126947 | 31397 | 100% | name+unit+values | 0 | [1.15, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.29, 1.33] |  | N[2976] |  |  |  |  | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5286 | ca-ion |  |  | 550 | 506 | 0% | name | 100 |  |  | N[6] |  |  |  |  | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5287 | cb-ca-ion | mmol/l | mmol/l | 1892 | 749 | 88% | name+unit+values | 0 | [1.11, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.26, 1.3] |  | A[38] |  |  | Kalsium, ionisoitunut | Capillary blood | Ionized | Calcium.ionized [Moles/volume] in Capillary blood |
-| 5288 | fp-ca-ion | mmol/l | mmol/l | 1040 | 557 | 99% | name+unit+values | 0 | [1.12, 1.15, 1.17, 1.19, 1.2, 1.21, 1.23, 1.25, 1.28] |  | A[257] |  |  | Kalsium, ionisoitunut | Fasting plasma | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 5289 | fs-ca-ion | mmol/l | mmol/l | 21962 | 10714 | 39% | name+unit+values | 0 | [1.18, 1.2, 1.22, 1.24, 1.25, 1.26, 1.28, 1.3, 1.34] | AF[1.16,1.3] AM[1.16,1.3] | N[138];A[341];L[11];H[37] |  |  | Kalsium, ionisoitunut | Fasting serum | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 5290 | fs-ca-ion |  |  | 33897 | 16425 | 61% | name | 100 |  | AF[1.16,1.3] AM[1.16,1.3] | N[278] |  |  | Kalsium, ionisoitunut | Fasting serum | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 5291 | fs-kalsium,ionisoitunut |  | mmol/l | 7101 | 4272 | 100% | name+unit | 100 |  |  | N[2606] |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 5292 | fs-kalsium,ionisoitunut,aktuaal. | mmol/l | mmol/l | 2661 | 1019 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.23, 1.24, 1.26, 1.27, 1.3, 1.35] |  | N[39] |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 5293 | fs-kalsium,ionisoitunut,ph7.4:ssa | mmol/l | mmol/l | 2653 | 1018 | 99% | name+unit+values | 0 | [1.16, 1.19, 1.21, 1.22, 1.23, 1.25, 1.26, 1.29, 1.34] | AF[1.18,1.3] AM[1.18,1.3] MM[1.18,1.3] | N[50];L[402];H[428] |  |  |  | Fasting serum |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma --fasting |
-| 5294 | kalsium,ionisoitunut(7.4) | mmol/l | mmol/l | 16091 | 6593 | 98% | name+unit+values | 0 | [1.11, 1.16, 1.19, 1.21, 1.22, 1.24, 1.25, 1.28, 1.32] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[6443];A[2937];L[1022];H[675] |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5295 | kalsium,ionisoitunut(7.4),pl | mmol/l | mmol/l | 1264 | 707 | 90% | name+unit+values | 0 | [1.07, 1.1, 1.12, 1.14, 1.15, 1.17, 1.19, 1.2, 1.23] | AM[1.15,1.3] | N[676];A[341];L[229];H[18] |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5296 | kalsium,ionisoitunut(7.4),plasma | mmol/l | mmol/l | 8505 | 4327 | 94% | name+unit+values | 0 | [1.1, 1.13, 1.15, 1.17, 1.19, 1.2, 1.22, 1.23, 1.26] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[321];A[2139];L[282];H[22] |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5297 | kalsium,ionisoitunut(7.4),plasma |  |  | 501 | 410 | 6% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] |  |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5298 | kalsium,ionisoitunut(7.4),seerumi | mmol/l | mmol/l | 13402 | 4903 | 98% | name+unit+values | 0 | [1.15, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.28, 1.32] | AF[1.15,1.3] AM[1.15,1.3] | N[99];A[2669];L[193];H[182] |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5299 | kalsium,ionisoitunut(akt) | mmol/l | mmol/l | 3798 | 1874 | 97% | name+unit+values | 0 | [1.07, 1.12, 1.16, 1.19, 1.21, 1.23, 1.24, 1.27, 1.31] | AF[1.15,1.3] AM[1.15,1.3] | N[2227];A[1416] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5300 | kalsium,ionisoitunut(akt),plasma | mmol/l | mmol/l | 2981 | 1556 | 94% | name+unit+values | 0 | [1.13, 1.16, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.28] | AF[1.15,1.3] AM[1.15,1.3] | A[597] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5301 | kalsium,ionisoitunut(s-) | mmol/l | mmol/l | 1739 | 1290 | 100% | name+unit+values | 0 | [1.18, 1.2, 1.21, 1.22, 1.23, 1.24, 1.25, 1.27, 1.29] | AF[1.16,1.3] AM[1.16,1.3] | N[1600];A[139] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5302 | kalsium,ionisoitunut,aktuaaliosatutk. | mmol/l | mmol/l | 1749 | 599 | 99% | name+unit+values | 0 | [1.13, 1.17, 1.18, 1.2, 1.21, 1.23, 1.24, 1.27, 1.31] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5303 | kalsium,ionisoitunut,koneveri | mmol/l | mmol/l | 503 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Blood |
-| 5304 | kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 545 | 403 | 100% | name+unit+values | 0 | [1.2, 1.23, 1.24, 1.25, 1.26, 1.27, 1.29, 1.3, 1.34] | AF[1.2,1.33] AM[1.2,1.33] | N[440];A[105] |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5305 | kalsium,ionisoitunut,ph7.4-korjattu,seerumista,osatutk | mmol/l | mmol/l | 1747 | 598 | 99% | name+unit+values | 0 | [1.15, 1.18, 1.19, 1.21, 1.22, 1.24, 1.25, 1.27, 1.31] | AF[1.2,1.33] AM[1.2,1.33] | A[551];L[82];H[14] |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5306 | kalsium,ionisoitunutph | ph | ph | 5806 | 1862 | 98% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  | N[77] |  |  |  |  |  | pH of Serum or Plasma |
-| 5307 | kalsium,ionsoitunut(7.4),koneveri | mmol/l | mmol/l | 502 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood |
-| 5308 | p-ca-ion | mmol/l | mmol/l | 40367 | 17244 | 30% | name+unit+values | 0.13 | [1.09, 1.13, 1.15, 1.17, 1.18, 1.2, 1.21, 1.23, 1.27] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[2637];A[11600];L[1413];LL[8];H[233];HH[20] |  | P -Kalsium, ionisoitunut |  | Plasma | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5309 | p-ca-ion |  |  | 93498 | 24402 | 70% | name+values | 99.74 | [1.1, 1.13, 1.16, 1.18, 1.2, 1.21, 1.25, 1.29, 1.33] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] | N[588];A[57];L[14];H[15] |  | P -Kalsium, ionisoitunut |  | Plasma | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5310 | p-kalsium,ionisoitunut | mmol/l | mmol/l | 17656 | 6173 | 96% | name+unit+values | 0 | [1.04, 1.08, 1.1, 1.12, 1.14, 1.16, 1.17, 1.2, 1.23] | AF[1.16,1.32] AM[1.16,1.32] MF[1.16,1.32] MM[1.16,1.3] | N[5049];A[10614];L[37];H[20] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5311 | p-kalsium,ionisoitunut |  |  | 655 | 518 | 4% | name | 100 |  | AF[1.16,1.32] AM[1.16,1.3] | N[33] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5312 | p-kalsium,ionisoitunut,aktuaalinen | mmol/l | mmol/l | 1881 | 942 | 100% | name+unit+values | 0 | [1.09, 1.13, 1.15, 1.17, 1.19, 1.2, 1.22, 1.23, 1.26] |  |  |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5313 | pt-kalsium,ionisoitunut | mmol/l | mmol/l | 978 | 590 | 100% | name+unit+values | 0 | [1.15, 1.19, 1.21, 1.23, 1.24, 1.25, 1.27, 1.28, 1.33] |  | N[39];L[87];H[140] |  |  |  | Patient |  | Calcium.ionized [Moles/volume] in Blood |
-| 5314 | pt-kalsiumionisoitunutph7.4 | mmol/l | mmol/l | 976 | 589 | 99% | name+unit+values | 0 | [1.14, 1.18, 1.2, 1.22, 1.23, 1.24, 1.26, 1.28, 1.31] |  | N[39];L[99];H[103] |  |  |  | Patient |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood |
-| 5315 | s-ca-ion | mmol/l | mmol/l | 548003 | 136849 | 73% | name+unit+values | 4.03 | [1.14, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.28, 1.32] | AF[1.16,1.3] AM[1.16,1.3] MF[1.16,1.3] MM[1.16,1.3] | N[157144];A[71283];L[26449];LL[117];H[27856];HH[734] |  | S -Kalsium, ionisoitunut |  | Serum | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5316 | s-ca-ion |  |  | 204269 | 57359 | 27% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[5521];A[20];L[59] |  | S -Kalsium, ionisoitunut |  | Serum | Ionized | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5317 | s-kalsium,ionisoitunut | mmol/l | mmol/l | 52615 | 19297 | 91% | name+unit+values | 0.01 | [1.14, 1.18, 1.21, 1.22, 1.24, 1.25, 1.27, 1.29, 1.33] | AF[1.16,1.3] AM[1.16,1.3] | N[8988];A[2840] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5318 | s-kalsium,ionisoitunut |  |  | 5004 | 3526 | 9% | name | 100 |  | AF[1.15,1.3] AM[1.15,1.3] | N[2236] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5319 | s-kalsium,ionisoitunut,aktuaali | mmol/l | mmol/l | 22839 | 8197 | 97% | name+unit+values | 0 | [1.13, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.31] |  | N[376] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5320 | s-kalsium,ionisoitunut,aktuaali |  |  | 728 | 493 | 3% | name+values | 28.98 | [1.1, 1.15, 1.17, 1.18, 1.2, 1.21, 1.23, 1.25, 1.28] |  | N[530] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5321 | s-kalsium,ionisoitunut,aktuaalinen | mmol/l | mmol/l | 18492 | 8127 | 100% | name+unit+values | 0 | [1.18, 1.2, 1.22, 1.23, 1.25, 1.26, 1.27, 1.29, 1.33] |  | N[2115] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 5322 | s-kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 22806 | 7944 | 99% | name+unit+values | 0.01 | [1.14, 1.17, 1.19, 1.21, 1.22, 1.24, 1.25, 1.27, 1.31] | AF[1.2,1.33] AM[1.2,1.33] | N[3767];A[5995];L[2365];H[373] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5323 | s-kalsium,ionisoitunut,ph7.4korjattu | mmol/l | mmol/l | 9007 | 3036 | 99% | name+unit+values | 0 | [1.16, 1.2, 1.21, 1.22, 1.24, 1.25, 1.26, 1.28, 1.31] | AF[1.16,1.3] AM[1.16,1.3] | N[447];A[1617];L[40];H[52] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5324 | s-kalsium,ionisoitunutph7.4korjattu |  |  | 529 | 320 | 100% | name+values | 1.7 | [1.12, 1.16, 1.18, 1.19, 1.2, 1.22, 1.24, 1.26, 1.28] | AF[1.2,1.33] | N[302] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma |
-| 5325 | s-mg-ion | mmol/l | mmol/l | 4664 | 1644 | 95% | name+unit+values | 0 | [0.5, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64, 0.67, 0.71] | AF[0.57,0.7] AM[0.57,0.7] | N[247];A[1747];L[103];H[57] |  |  | Magnesium, ionisoitunut | Serum | Ionized | Magnesium.ionized [Moles/volume] in Serum or Plasma |
-| 5326 | vb-ca-ion | mmol/l | mmol/l | 2474 | 949 | 81% | name+unit+values | 0 | [1.02, 1.08, 1.12, 1.14, 1.16, 1.18, 1.2, 1.23, 1.27] |  |  |  |  | Kalsium, ionisoitunut | Venous blood | Ionized | Calcium.ionized [Moles/volume] in Venous blood |
-| 5327 | vb-ca-ion |  |  | 567 | 172 | 19% | name | 100 |  |  |  |  |  | Kalsium, ionisoitunut | Venous blood | Ionized | Calcium.ionized [Moles/volume] in Venous blood |
-| 5328 | vb-kalsium,ionisoitunut,eitilattava | mmol/l | mmol/l | 804 | 490 | 99% | name+unit+values | 0 | [1.07, 1.13, 1.16, 1.18, 1.2, 1.22, 1.23, 1.25, 1.28] |  |  |  |  |  | Venous blood |  | Calcium.ionized [Moles/volume] in Venous blood |
-| 5329 | vb-kalsium,ionisoitunut,ph7.4-korjattu | mmol/l | mmol/l | 818 | 493 | 98% | name+unit+values | 0 | [1.04, 1.11, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.27] |  | N[270];A[160];L[109];H[50] |  |  |  | Venous blood |  | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood |
+| 5558 | b-cd34-fc | e6/l | e6/l | 152 | 56 | 14% | name+unit | 0 |  |  |  |  | B -Immunofenotyypitys, kantasolut |  | Blood | Flow cytometry | Cells.CD34 [#/volume] in Blood by Flow cytometry |
+| 5559 | b-cd34-fc |  |  | 926 | 437 | 86% | name | 100 |  |  | N[191] |  | B -Immunofenotyypitys, kantasolut |  | Blood | Flow cytometry | Cells.CD34 [#/volume] in Blood by Flow cytometry |
+| 5560 | b-hbf-fc |  |  | 237 | 223 | 85% | name | 100 |  |  | N[79] | BELOW 70% | B -Immunofenotyypitys, fetaalihemoglobiini |  | Blood | Flow cytometry | Hemoglobin F/Hemoglobin.total in Blood by Flow cytometry |
+| 5561 | b-hemafc |  |  | 860 | 700 | 95% | name | 100 |  |  |  |  | B -Immunofenotyypitys, veritauti |  | Blood |  | Leukemia and lymphoma immunophenotyping panel - Blood by Flow cytometry |
+| 5562 | b-lmark |  |  | 186 | 162 | 100% | name | 100 |  |  | N[75] |  |  | Immunofenotyypitys, veritauti | Blood |  | Leukemia and lymphoma immunophenotyping panel - Blood by Flow cytometry |
+| 5563 | b-smb-fc |  |  | 324 | 254 | 100% | name | 100 |  |  | N[29] |  | B -Immunofenotyypitys, B-muistisolut |  | Blood | Flow cytometry | B cells.memory in Blood by Flow cytometry |
+| 5564 | bm-hemafc | form | form | 379 | 260 | 11% | name+unit | 100 |  |  |  |  | Bm-Immunofenotyypitys, veritauti |  | Bone marrow |  | Leukemia and lymphoma immunophenotyping panel - Bone marrow by Flow cytometry |
+| 5565 | bm-hemafc |  |  | 3229 | 2089 | 89% | name | 100 |  |  |  |  | Bm-Immunofenotyypitys, veritauti |  | Bone marrow |  | Leukemia and lymphoma immunophenotyping panel - Bone marrow by Flow cytometry |
+| 5566 | bm-immunofenotyypitys,veritauti(luuydin) |  |  | 111 | 78 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Leukemia and lymphoma immunophenotyping panel - Bone marrow by Flow cytometry |
+| 5567 | bm-lmark |  |  | 162 | 144 | 100% | name | 100 |  |  |  |  |  | Immunofenotyypitys, veritauti | Bone marrow |  | Leukemia and lymphoma immunophenotyping panel - Bone marrow by Flow cytometry |
+| 5568 | eitullut |  |  | 443 | 410 | 100% | name | 100 |  |  | N[21] |  |  |  |  |  |  |
+| 5569 | epit.solut |  |  | 319 | 289 | 97% | name+values | 0.94 | [0.1, 0.4, 0.7, 1, 1.5, 2, 3.1, 4.8, 9.6] |  |  |  |  |  |  |  | Epithelial cells [#/volume] |
+| 5570 | epiteelit | e6/l | e6/l | 8173 | 4592 | 96% | name+unit+values | 0.06 | [0.3, 0.6, 1, 1.5, 2.2, 3.2, 5, 8.9, 18.9] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[6487];A[890];H[572] |  |  |  |  |  | Epithelial cells [#/volume] |
+| 5571 | epiteelit |  |  | 377 | 332 | 4% | name+values | 59.68 | [0.3, 0.7, 1.1, 1.4, 2, 2.8, 4.2, 6.8, 17.1] |  |  |  |  |  |  |  | Epithelial cells [#/volume] |
+| 5572 | immunofenotyypitys,veritauti |  |  | 115 | 80 | 100% | name | 100 |  |  |  |  |  |  |  |  | Leukemia and lymphoma immunophenotyping panel by Flow cytometry |
+| 5573 | levyepiteelit | e6/l | e6/l | 444 | 411 | 37% | name+unit+values | 0 | [1.1, 1.3, 1.5, 1.8, 2.2, 2.8, 3.5, 5.2, 8.8] | AF[,10] AM[,10] | N[397];H[39] |  |  |  |  |  | Epithelial cells.squamous [#/volume] |
+| 5574 | levyepiteelit |  |  | 728 | 639 | 61% | name | 100 |  |  | N[369] |  |  |  |  |  | Epithelial cells.squamous [#/volume] |
+| 5575 | li-lmark |  |  | 120 | 93 | 100% | name | 100 |  |  |  |  | Li-Immunofenotyypitys, veritauti |  | Cerebrospinal fluid |  | Leukemia and lymphoma immunophenotyping panel - Cerebral spinal fluid by Flow cytometry |
+| 5576 | ly-bsc-fc |  |  | 138 | 128 | 89% | name | 100 |  |  | N[18] |  | Ly-Immunofenotyypitys, B-solut alaluokat, laaja |  | Lymphocyte | Flow cytometry | B cell subset panel - Blood by Flow cytometry |
+| 5577 | ly-tsc-fc |  |  | 122 | 110 | 88% | name | 100 |  |  | N[12] |  | Ly-Immunofenotyypitys, T-solut alaluokat, laaja |  | Lymphocyte | Flow cytometry | T cell subset panel - Blood by Flow cytometry |
+| 5578 | pienetepiteelisolut | e6/l | e6/l | 370 | 341 | 19% | name+unit+values | 0 | [1, 1.2, 1.3, 1.5, 1.8, 2.1, 2.7, 3.9, 6] | AF[,10] AM[,10] | N[348];H[13] |  |  |  |  |  | Epithelial cells.non-squamous [#/volume] |
+| 5579 | pienetepiteelisolut |  |  | 1545 | 1201 | 81% | name | 99.48 |  |  | N[603] | POS 42%, BELOW 56% |  |  |  |  | Epithelial cells.non-squamous [#/volume] |
+| 5580 | ts-hemafc | form | form | 226 | 194 | 17% | name+unit | 100 |  |  |  |  | Ts-Immunofenotyypitys, veritauti |  | Tissue |  | Leukemia and lymphoma immunophenotyping panel - Tissue by Flow cytometry |
+| 5581 | ts-hemafc |  |  | 1087 | 848 | 83% | name | 100 |  |  | N[87];AA[19] |  | Ts-Immunofenotyypitys, veritauti |  | Tissue |  | Leukemia and lymphoma immunophenotyping panel - Tissue by Flow cytometry |
+| 5582 | ts-lmark |  |  | 640 | 555 | 100% | name | 100 |  |  |  |  |  | Immunofenotyypitys, veritauti | Tissue |  | Leukemia and lymphoma immunophenotyping panel - Tissue by Flow cytometry |
+| 5583 | u-epilevy | e6/l | e6/l | 15950 | 8480 | 98% | name+unit+values | 0 | [0, 0.1, 0.3, 0.6, 1, 1.4, 2.5, 4.8, 11.6] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[771];H[1052] |  |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
+| 5584 | u-epilevy |  |  | 248 | 233 | 2% | name | 100 |  | AF[0,10] | A[9];H[8] | ABOVE 7% |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
+| 5585 | u-epipien | e6/l | e6/l | 17739 | 9134 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.4, 0.6, 0.9, 1.1, 1.7, 2.7, 5.2] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | A[3247];H[3945] |  |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
+| 5586 | u-epipien |  |  | 240 | 226 | 1% | name | 100 |  |  |  |  |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
+| 5587 | u-epiteelisolu | e6/l | e6/l | 4732 | 2483 | 99% | name+unit+values | 0 | [0.3, 0.7, 1.2, 1.7, 2.5, 3.6, 5.6, 9.5, 18.8] | AF[0,10] AM[0,10] | A[774] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5588 | u-epiteelisolut | e6/l | e6/l | 35320 | 13964 | 99% | name+unit+values | 0 | [0.3, 0.6, 1, 1.4, 2, 3, 4.7, 7.9, 16.1] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[17282];A[2542];H[2552] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5589 | u-epiteelisolut |  |  | 358 | 312 | 1% | name+values | 58.66 | [0, 0, 0, 0, 0, 0.3, 0.9, 1.6, 3.3] | AF[0,10] AM[0,10] | N[117];A[27];H[17] | ABOVE 11% |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5590 | u-epiteelit | e6/l | e6/l | 4206 | 2401 | 99% | name+unit+values | 0.02 | [0.2, 0.4, 0.8, 1.2, 1.7, 2.5, 3.7, 6, 12.9] | AF[0,10] AM[0,10] | N[771];A[462] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5591 | u-epitel |  | u/field | 1994 | 844 | 59% | name+unit+values | 43.78 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[0,4] AM[0,4] | N[1937];A[57] | ABOVE <1% |  |  | Urine |  | Epithelial cells [#/area] in Urine sediment by Microscopy high power field |
+| 5592 | u-epitel | u/field | u/field | 1382 | 506 | 41% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  | N[1382] |  |  |  | Urine |  | Epithelial cells [#/area] in Urine sediment by Microscopy high power field |
+| 5593 | u-epitla | e6/l | e6/l | 2612 | 1465 | 98% | name+unit+values | 0.04 | [0, 1, 1, 2, 3, 3, 5, 8, 14] | AF[,10] AM[,10] | A[393] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
+| 5594 | u-levyepiteelisolut | e6/l | e6/l | 13133 | 6844 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[612];A[1292];H[34] |  |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
+| 5595 | u-levyepiteelisolut |  |  | 502 | 383 | 4% | name | 97.01 |  | AF[,10] | N[168];A[41] | ABOVE 8%, BELOW 7% |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
+| 5596 | u-pienetepiteelisolut | e6/l | e6/l | 13016 | 6734 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 2, 4] | AF[,10] AM[,10] MF[,10] MM[,10] | N[489];A[381];H[8] |  |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
+| 5597 | u-pienetepiteelisolut |  |  | 509 | 395 | 4% | name | 98.04 |  |  | N[201] | POS 2%, BELOW 3% |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
 

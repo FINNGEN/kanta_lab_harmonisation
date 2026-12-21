@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,32 +158,82 @@ Here is group 101 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4539 | ab-vklaaja |  |  | 4877 | 2373 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 4540 | cb-vklaaja |  |  | 1672 | 576 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
-| 4541 | crpvastaanotolla |  |  | 1455 | 545 | 83% | name+values | 46.94 | [6, 7, 9, 10, 14, 18, 25, 36, 56] |  |  | BELOW 40% |  |  |  |  |
-| 4542 | du-kors-v | nmol | nmol/24h | 2523 | 1745 | 85% | name+unit+values | 0.2 | [26, 38, 50, 63, 76, 95, 121, 164, 256] | AF[30,144] AM[30,144] MF[30,144] | N[397];A[671];L[78];H[165] |  | dU-Kortisoli, vapaa |  | 24-hour urine | Free or unconjugated |
-| 4543 | kortisoli | nmol/l | nmol/l | 644 | 409 | 97% | name+unit+values | 0 | [63, 199, 278, 320, 370, 417, 455, 506, 589] | AF[133,537] | N[34];A[142] |  |  |  |  |  |
-| 4544 | ottotapa |  |  | 73400 | 24977 | 99% | name | 100 |  |  | N[3574] |  |  |  |  |  |
-| 4545 | p-korsol | nmol/l | nmol/l | 58830 | 25648 | 98% | name+unit+values | 0.07 | [86, 206, 268, 313, 353, 393, 436, 488, 570] | AF[133,537] AM[133,537] MF[172,497] MM[172,497] | N[4889];A[4101];L[987];H[1037] |  | P -Kortisoli |  | Plasma |  |
-| 4546 | p-korsol |  |  | 934 | 686 | 2% | name | 100 |  | AF[140,420] AM[140,420] | N[11];A[187];L[22] | BELOW 38% | P -Kortisoli |  | Plasma |  |
-| 4547 | p-kortisoli | nmol/l | nmol/l | 518 | 426 | 100% | name+unit+values | 0 | [209, 266, 305, 337, 369, 409, 446, 490, 554] | AF[133,537] AM[133,537] | N[250];A[16] |  |  |  | Plasma |  |
-| 4548 | p-laaptct |  |  | 7460 | 5591 | 100% | name | 100 |  |  | N[2756];A[30] | POS <1%, NEG 3% | P -Lupusantikoagulantti, aPTT, varmistus |  | Plasma |  |
-| 4549 | p-larvvct |  |  | 7399 | 5548 | 100% | name | 100 |  |  | N[2752];A[40] | POS 1%, NEG 2% | P -Lupusantikoagulantti, dRVVT, varmistus |  | Plasma |  |
-| 4550 | p-luakptt | ratio | ratio | 3215 | 2822 | 95% | name+unit+values | 0.16 | [0.97, 1, 1.02, 1.03, 1.05, 1.06, 1.08, 1.12, 1.18] | AF[,1.15] AM[,1.15] MF[,1.15] | N[28];A[313];H[23] |  | P -Lupusantikoagulantti, PTT |  | Plasma |  |
-| 4551 | p-luakrvv | ratio | ratio | 3187 | 2798 | 95% | name+unit+values | 0.16 | [0.89, 0.92, 0.95, 0.97, 0.98, 1.01, 1.03, 1.07, 1.16] | AF[,1.15] AM[,1.15] MF[,1.15] | N[20];A[232];H[18] |  | P -Lupusantikoagulantti, dRVVT |  | Plasma |  |
-| 4552 | p-lupusak |  |  | 3055 | 2537 | 100% | name | 100 |  |  | N[146];A[10] | POS 4%, NEG 69% | P -Lupusantikoagulantti |  | Plasma |  |
-| 4553 | p-psavapaanosuustotaalista | % | % | 1613 | 1019 | 100% | name+unit+values | 0 | [10, 14, 16, 19, 21, 24, 27, 30, 36] |  |  |  |  |  | Plasma |  |
-| 4554 | psatotaali+vapaa |  |  | 4929 | 3712 | 98% | name | 100 |  |  |  |  |  |  |  |  |
-| 4555 | pt-näysaap |  |  | 6879 | 1553 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 4556 | pt-vainaja |  |  | 1763 | 1750 | 100% | name | 100 |  |  | N[612] |  |  |  | Patient |  |
-| 4557 | s-ffa | mmol/l | mmol/l | 518 | 96 | 100% | name+unit+values | 0 | [0.03, 0.04, 0.08, 0.13, 0.19, 0.28, 0.44, 0.58, 0.75] |  |  |  |  | Rasvahapot, vapaat | Serum |  |
-| 4558 | s-keliakia,totaaliiga |  |  | 1052 | 970 | 100% | name | 100 |  |  | N[241] | ABOVE 24% |  |  | Serum |  |
-| 4559 | s-korsol | nmol/l | nmol/l | 49018 | 22429 | 95% | name+unit+values | 0 | [139, 245, 308, 359, 408, 457, 513, 583, 693] | AF[150,650] AM[150,650] MF[150,650] MM[150,650] | N[14500];A[5044];L[832];LL[727];H[3751] |  | S -Kortisoli |  | Serum |  |
-| 4560 | s-korsol |  |  | 2353 | 1697 | 5% | name | 100 |  | AF[150,650] AM[150,650] MF[150,650] | N[38];A[789];L[129];LL[229];H[17] | ABOVE <1%, BELOW 53% | S -Kortisoli |  | Serum |  |
-| 4561 | s-kortisoli | nmol/l | nmol/l | 821 | 367 | 98% | name+unit+values | 0 | [189, 331, 396, 440, 487, 531, 590, 654, 778] | AF[150,650] | N[17];A[239] |  |  |  | Serum |  |
-| 4562 | u-tutk/ottotapa |  |  | 5923 | 4065 | 100% | name | 100 |  |  | N[1556] |  |  |  | Urine |  |
-| 4563 | ultramaxtutkimusvastaanotolla |  |  | 1028 | 428 | 100% | name | 100 |  |  |  | NEG 8% |  |  |  |  |
-| 4564 | vb-vklaaja |  |  | 1213 | 527 | 100% | name | 100 |  |  | A[494] |  |  |  | Venous blood |  |
-| 4565 | väsymyslaaja |  |  | 780 | 761 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4566 | zb-vklaaja |  |  | 1833 | 586 | 100% | name | 100 |  |  |  |  |  |  | Central blood |  |
+| 4544 | -liik.ab | % | % | 112 | 95 | 85% | name+unit+values | 0 | [16, 26, 33, 36, 39, 43, 48, 56, 64] |  | N[85];L[27] |  |  |  |  |  |
+| 4545 | -liik.abc | % | % | 112 | 95 | 85% | name+unit+values | 0 | [30, 40, 47, 49, 53, 57, 61, 67, 71] |  | N[88];L[24] |  |  |  |  |  |
+| 4546 | -liik.im | % | % | 4159 | 1283 | 100% | name+unit+values | 0.05 | [2, 7, 18, 29, 38, 46, 54, 62, 74] |  | N[2232] |  |  |  |  |  |
+| 4547 | -liik.np | % | % | 4158 | 1282 | 100% | name+unit+values | 0 | [1, 2, 4, 5, 6, 8, 9, 12, 15] |  | N[2231] |  |  |  |  |  |
+| 4548 | -liik.pr | % | % | 4165 | 1283 | 98% | name+unit+values | 0 | [16, 27, 36, 44, 53, 62, 74, 88, 96] | AM[32,] MM[32,] | N[1793];A[360];L[605] |  |  |  |  |  |
+| 4549 | -liikk.a | % | % | 410 | 159 | 89% | name+unit+values | 0 | [0, 0, 0, 1, 2, 5, 8, 12, 19] |  |  |  |  |  |  |  |
+| 4550 | -liikk.b | % | % | 414 | 160 | 90% | name+unit+values | 0 | [22, 32, 37, 43, 50, 57, 63, 73, 82] |  |  |  |  |  |  |  |
+| 4551 | -liikk.c | % | % | 414 | 160 | 90% | name+unit+values | 0 | [2, 3, 5, 6, 8, 10, 12, 14, 17] |  |  |  |  |  |  |  |
+| 4552 | -liikk.d | % | % | 416 | 160 | 90% | name+unit+values | 0 | [1, 4, 11, 24, 32, 39, 45, 52, 64] |  |  |  |  |  |  |  |
+| 4553 | -llajitt |  |  | 369 | 322 | 100% | name | 100 |  |  | N[144] |  |  |  |  |  |
+| 4554 | as-l/liusk | % | % | 221 | 100 | 55% | name+unit+values | 0 | [4, 7, 12, 17, 34, 51, 64, 75, 86] |  |  |  |  |  | Ascitic fluid |  |
+| 4555 | as-l/liusk |  |  | 182 | 83 | 45% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  |
+| 4556 | as-l/yksit | % | % | 221 | 100 | 55% | name+unit+values | 0 | [14, 25, 36, 49, 66, 83, 89, 93, 96] |  |  |  |  |  | Ascitic fluid |  |
+| 4557 | as-l/yksit |  |  | 182 | 83 | 45% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  |
+| 4558 | b-liuskat | e9/l | e9/l | 28127 | 8520 | 99% | name+unit+values | 0 | [1.93, 2.47, 2.91, 3.34, 3.79, 4.31, 4.97, 5.87, 7.59] | AF[1.6,6.2] AM[1.6,6.2] MF[1.6,6.2] MM[1.6,6.2] | A[6390] |  |  |  | Blood |  |
+| 4559 | b-liuskat |  |  | 282 | 233 | 1% | name+values | 74.82 | [2.05, 2.48, 2.81, 3.25, 3.58, 4.05, 5.55, 6.05, 8.22] | AF[1.6,6.2] AM[1.6,6.2] | A[16] |  |  |  | Blood |  |
+| 4560 | b-lydiff-t |  |  | 2267 | 1104 | 100% | name | 100 |  |  | N[738] |  |  |  | Blood |  |
+| 4561 | b-lydikll |  |  | 737 | 589 | 100% | name | 100 |  |  | N[265] |  |  |  | Blood |  |
+| 4562 | b-multiplateadp |  |  | 152 | 137 | 100% | name+values | 1.97 | [16, 23, 27, 30, 34, 41, 50, 58, 74] |  | N[33];A[119] |  |  |  | Blood |  |
+| 4563 | b-pb | umol/l | umol/l | 225 | 150 | 33% | name+unit+values | 1.33 | [0.06, 0.09, 0.11, 0.12, 0.15, 0.17, 0.25, 0.41, 0.91] | AF[,0.06] AM[0,0.09] | N[46];A[18];H[56] |  | B -Lyijy |  | Blood |  |
+| 4564 | b-pb |  |  | 415 | 314 | 61% | name | 100 |  | AM[,0.09] | N[63];A[8] | BELOW 53% | B -Lyijy |  | Blood |  |
+| 4565 | bm-lydikll |  |  | 521 | 450 | 100% | name | 100 |  |  | N[166] |  |  |  | Bone marrow |  |
+| 4566 | crl-mitta |  |  | 105 | 105 | 54% | name | 100 |  |  |  |  |  |  |  |  |
+| 4567 | fp-lipaas | u/l | u/l | 2257 | 508 | 96% | name+unit+values | 0 | [20, 26, 31, 34, 37, 41, 46, 54, 71] | AF[,50] AM[,50] MM[,50] | N[697];A[420];H[48] |  |  | Lipaasi | Fasting plasma |  |
+| 4568 | fp-lipaasi | u/l | u/l | 110 | 51 | 100% | name+unit | 0 |  |  | N[19];A[38];H[17] |  |  |  | Fasting plasma |  |
+| 4569 | fp-lipider |  |  | 1068 | 760 | 100% | name | 100 |  |  | N[1068] |  |  |  | Fasting plasma |  |
+| 4570 | fp-lipidi |  |  | 1818 | 941 | 100% | name | 100 |  |  |  |  |  |  | Fasting plasma |  |
+| 4571 | fp-lipidit |  |  | 364650 | 127247 | 100% | name | 100 |  |  | N[65522] |  | fP-Lipidit |  | Fasting plasma |  |
+| 4572 | fp-lipidit(pi) |  |  | 1068 | 628 | 100% | name | 100 |  |  | N[1068] |  |  |  | Fasting plasma |  |
+| 4573 | fs-lipaas | u/l | u/l | 2067 | 381 | 99% | name+unit+values | 0 | [17, 22, 26, 30, 35, 41, 48, 61, 95] | AF[13,60] AM[13,60] | N[386];A[402];H[56] |  | fS-Lipaasi |  | Fasting serum |  |
+| 4574 | fs-lipalat |  |  | 2055 | 1547 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 4575 | fs-lipider |  |  | 297 | 172 | 100% | name | 96.63 |  | AF[0,5] |  |  |  |  | Fasting serum |  |
+| 4576 | fs-lipidit | g/l | g/l | 161 | 124 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,5] | N[150];A[11] |  | fS-Lipidit |  | Fasting serum |  |
+| 4577 | fs-lipidit | mmol/l | mmol/l | 512 | 127 | 0% | name+unit+values | 0 | [0.94, 1.23, 1.5, 1.79, 2.44, 3.4, 4, 5, 5.6] | AF[0,5] | N[8];A[20];L[12];H[162] |  | fS-Lipidit |  | Fasting serum |  |
+| 4578 | fs-lipidit | paketti | paketti | 259 | 220 | 0% | name+unit+values | 0 | [0, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[131] |  | fS-Lipidit |  | Fasting serum |  |
+| 4579 | fs-lipidit |  |  | 147640 | 72060 | 99% | name | 99.95 |  |  | N[28807];A[70] | POS <1% | fS-Lipidit |  | Fasting serum |  |
+| 4580 | l-liusk | % | % | 2756 | 855 | 95% | name+unit+values | 0 | [13, 27, 36, 44, 50, 56, 62, 69, 77] | AF[40,75] AM[40,75] | A[1272] |  |  |  | Leukocyte |  |
+| 4581 | l-liusk |  |  | 149 | 88 | 5% | name+values | 12.75 | [11, 15, 18, 23, 28, 33, 37, 41, 77] | AF[40,75] AM[40,75] | A[121] |  |  |  | Leukocyte |  |
+| 4582 | l-liuska | % | % | 4519 | 1275 | 98% | name+unit+values | 0 | [10, 22.5, 35, 44, 51, 58, 64, 71, 79] | AF[40,75] AM[40,75] | N[63];A[2126] |  |  |  | Leukocyte |  |
+| 4583 | l-liuska |  |  | 112 | 78 | 2% | name | 24.11 |  | AF[40,75] AM[40,75] | N[34];A[42] |  |  |  | Leukocyte |  |
+| 4584 | l-liuskat | % | % | 31510 | 8828 | 99% | name+unit+values | 0 | [40, 47, 52, 55, 59, 62, 66, 71, 78] | AF[37,75] AM[37,75] MF[37,75] MM[37,75] | A[5983] |  |  |  | Leukocyte |  |
+| 4585 | l-liuskat |  |  | 208 | 167 | 1% | name | 100 |  | AF[37,75] AM[37,75] |  |  |  |  | Leukocyte |  |
+| 4586 | li-l/liusk | % | % | 148 | 94 | 11% | name+unit+values | 0 | [0, 4, 10, 30, 46, 55, 68, 76, 89] |  |  |  |  |  | Cerebrospinal fluid |  |
+| 4587 | li-l/liusk |  |  | 1177 | 936 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 4588 | li-l/yksit | % | % | 148 | 94 | 11% | name+unit+values | 0 | [11, 24, 32, 45, 54, 70, 90, 96, 100] |  |  |  |  |  | Cerebrospinal fluid |  |
+| 4589 | li-l/yksit |  |  | 1176 | 935 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 4590 | li-liuskat |  |  | 101 | 93 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 4591 | lieriöt | e6/l | e6/l | 32470 | 15827 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.28, 0.42, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[12895];A[1004];H[1826] |  |  |  |  |  |
+| 4592 | lieriöt |  |  | 1087 | 982 | 3% | name | 100 |  |  | N[516] | BELOW 45% |  |  |  |  |
+| 4593 | lipidit | mmol/l | mmol/l | 119 | 112 | 1% | name+unit+values | 0 | [2.4, 2.8, 3, 3.3, 3.6, 4, 4.4, 4.8, 5.2] |  | H[14] |  |  | Lipidit |  |  |
+| 4594 | lipidit |  |  | 12272 | 8353 | 99% | name | 100 |  |  | N[1068] |  |  | Lipidit |  |  |
+| 4595 | lipidit,paasto |  |  | 1810 | 1169 | 100% | name | 100 |  |  | N[30] |  |  |  |  |  |
+| 4596 | lipidit,plasma |  |  | 17803 | 8642 | 100% | name | 100 |  |  | N[1278] |  |  |  |  |  |
+| 4597 | p-lipidit |  |  | 77378 | 33956 | 100% | name | 100 |  |  | N[6370] |  | P -Lipidit |  | Plasma |  |
+| 4598 | pf-l/liusk | % | % | 332 | 252 | 75% | name+unit+values | 0 | [2, 4, 6, 11, 17, 26, 40, 58, 77] |  | A[53] |  |  |  | Pleural fluid |  |
+| 4599 | pf-l/liusk |  |  | 108 | 88 | 25% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 4600 | pf-l/yksit | % | % | 332 | 252 | 75% | name+unit+values | 0 | [23, 42, 60, 74, 83, 89, 94, 96, 98] |  | A[53] |  |  |  | Pleural fluid |  |
+| 4601 | pf-l/yksit |  |  | 108 | 88 | 25% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 4602 | pt-lis |  |  | 258 | 228 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4603 | s-ldpit | u/l | u/l | 146 | 140 | 81% | name+unit+values | 0.68 | [154, 168, 188, 197, 205, 213, 233, 252, 301] |  | N[13];A[40];H[7] |  |  |  | Serum |  |
+| 4604 | s-lipalat |  |  | 4025 | 2974 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4605 | s-lipidit |  |  | 8341 | 6704 | 100% | name | 100 |  |  | N[2232] |  | S -Lipidit |  | Serum |  |
+| 4606 | s-lipiditeipaast |  |  | 331 | 276 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4607 | sy-l/liusk | % | % | 683 | 518 | 65% | name+unit+values | 0 | [10, 23, 45, 62, 74, 81, 87, 91, 95] |  | A[59] |  |  |  | Synovial fluid |  |
+| 4608 | sy-l/liusk |  |  | 360 | 313 | 35% | name | 96.94 |  |  | N[23] |  |  |  | Synovial fluid |  |
+| 4609 | sy-l/yksit | % | % | 683 | 518 | 65% | name+unit+values | 0 | [5, 9, 13, 19, 26, 38, 55, 77, 90] |  | A[59] |  |  |  | Synovial fluid |  |
+| 4610 | sy-l/yksit |  |  | 360 | 313 | 35% | name | 96.94 |  |  | N[23] |  |  |  | Synovial fluid |  |
+| 4611 | u-lier | e6/l | e6/l | 370269 | 108127 | 98% | name+unit+values | 0.06 | [0, 0, 0, 0, 0, 0, 0.13, 1, 2] | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[151019];A[8860];H[6158] |  |  |  | Urine |  |
+| 4612 | u-lier |  |  | 5661 | 4569 | 2% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1783];A[163];H[107] | NEG <1%, ABOVE 5%, BELOW <1% |  |  | Urine |  |
+| 4613 | u-lieri?t | e6/l | e6/l | 408 | 296 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,1] | N[380];A[28] |  |  |  | Urine |  |
+| 4614 | u-lieriö | e6/l | e6/l | 5122 | 1640 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.1, 1] | AF[,1] AM[,1] MF[,1] | N[17];A[733] |  |  |  | Urine |  |
+| 4615 | u-lieriö |  | e6/l | 2459 | 1022 | 32% | name+unit+values | 14.4 | [0, 0, 0, 0, 0.11, 0.11, 0.23, 0.34, 0.81] | AF[,1] AM[,1] | N[25];A[395] | POS <1% |  |  | Urine |  |
+| 4616 | u-lieriöt | e6/l | e6/l | 83480 | 34112 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.14, 0.42, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[15783];A[5341];H[1040] |  |  |  | Urine |  |
+| 4617 | u-lieriöt | u/field | u/field | 278 | 201 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  | Urine |  |
+| 4618 | u-lieriöt |  |  | 1415 | 1171 | 2% | name | 100 |  | AF[0,1] AM[0,1] | N[388];A[45] | ABOVE 2%, BELOW 7% |  |  | Urine |  |
+| 4619 | u-lierla | e6/l | e6/l | 2609 | 1465 | 97% | name+unit+values | 0.04 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[,10] AM[,10] | A[15] |  |  |  | Urine |  |
+| 4620 | u-liuska |  |  | 1678 | 1203 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Urine |  |
+| 4621 | u-liuska- |  |  | 402 | 261 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

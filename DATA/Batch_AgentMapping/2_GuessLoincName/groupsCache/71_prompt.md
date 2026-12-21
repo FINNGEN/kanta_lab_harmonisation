@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,61 +158,31 @@ Here is group 71 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3334 | li-mypnab |  |  | 663 | 594 | 100% | name | 100 |  |  | N[16] |  | Li-Mycoplasma pneumoniae, vasta-aineet |  | Cerebrospinal fluid |  |
-| 3335 | li-mypnabg |  |  | 1340 | 1208 | 98% | name | 100 |  |  | N[29] | NEG 21%, BELOW 76% | Li-Mycoplasma pneumoniae, IgG-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3336 | li-mypnabm |  |  | 1363 | 1230 | 100% | name | 100 |  |  | N[28] | NEG 98% | Li-Mycoplasma pneumoniae, IgM-vasta-aineet |  | Cerebrospinal fluid |  |
-| 3337 | s-allige | u/ml | u/ml | 1771 | 666 | 38% | name+unit+values | 0 | [0.12, 0.18, 0.31, 0.5, 0.83, 1.38, 2.4, 4.5, 12] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[33];A[12];H[1055] |  | S -Allergeeni, IgE-vasta-aineet |  | Serum |  |
-| 3338 | s-allige |  |  | 2885 | 2256 | 62% | name | 100 |  | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[152] | NEG 2%, ABOVE <1%, BELOW 66% | S -Allergeeni, IgE-vasta-aineet |  | Serum |  |
-| 3339 | s-chpnab |  |  | 8967 | 7412 | 100% | name | 100 |  |  | N[1212];A[37] | NEG <1% | S -Chlamydia pneumoniae, vasta-aineet |  | Serum |  |
-| 3340 | s-chpnaba | u/ml | u/ml | 1789 | 1562 | 40% | name+unit+values | 0 | [0.1, 5.9, 7.8, 10.1, 13, 16.3, 20.3, 29.2, 45] | AF[,18] AM[,18] | N[368];A[80];H[589] |  | S -Chlamydia pneumoniae, IgA-vasta-aineet |  | Serum |  |
-| 3341 | s-chpnaba |  |  | 2375 | 2210 | 53% | name+values | 71.79 | [2.2, 2.6, 3.1, 3.5, 4, 4.7, 5.4, 6.4, 8.4] |  | N[344];A[6];H[60] | POS 2%, NEG 11%, ABOVE <1%, BELOW 55% | S -Chlamydia pneumoniae, IgA-vasta-aineet |  | Serum |  |
-| 3342 | s-chpnabg | eiu | eiu | 2033 | 1866 | 23% | name+unit+values | 0 | [44, 51, 59, 70, 81, 95, 112, 140, 182] |  | N[286];A[26];H[222] |  | S -Chlamydia pneumoniae, IgG-vasta-aineet |  | Serum |  |
-| 3343 | s-chpnabg | u/ml | u/ml | 2940 | 2590 | 33% | name+unit+values | 0 | [6.4, 9.7, 12.9, 18.2, 32, 48, 64, 88, 160.9] | AF[,18] AM[,18] | N[213];A[99];H[1524] |  | S -Chlamydia pneumoniae, IgG-vasta-aineet |  | Serum |  |
-| 3344 | s-chpnabg |  |  | 2860 | 2698 | 33% | name | 100 |  | AF[0,10] | N[388];A[31];H[20] | NEG 11%, ABOVE 8%, BELOW 77% | S -Chlamydia pneumoniae, IgG-vasta-aineet |  | Serum |  |
-| 3345 | s-chpnabm | index | index | 953 | 845 | 11% | name+unit+values | 0 | [0.05, 0.06, 0.08, 0.09, 0.11, 0.13, 0.16, 0.2, 0.28] | AF[,0.9] AM[,0.9] MM[,0.9] | N[543];H[9] |  | S -Chlamydia pneumoniae, IgM-vasta-aineet |  | Serum |  |
-| 3346 | s-chpnabm |  |  | 7775 | 6997 | 89% | name+values | 82.59 | [0.1, 0.14, 0.2, 0.29, 0.64, 2.9, 3.9, 5.2, 7.5] | AF[,0.9] AM[,0.9] | N[954];A[23];H[95] | POS <1%, NEG 62%, BELOW 18% | S -Chlamydia pneumoniae, IgM-vasta-aineet |  | Serum |  |
-| 3347 | s-haspähe | u/ml | u/ml | 789 | 751 | 82% | name+unit+values | 0.13 | [0, 0.01, 0.01, 0.06, 0.3, 1.21, 2.95, 7.16, 18] | AF[,0.35] | N[360];A[95];H[290] |  | S -Hasselpähkinä (f17), IgE-vasta-aineet |  | Serum |  |
-| 3348 | s-hevohie | u/ml | u/ml | 3754 | 3462 | 44% | name+unit+values | 2.85 | [0, 0.01, 0.02, 0.05, 0.12, 0.24, 0.54, 1.3, 4.32] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1641];A[409];H[806] |  | S -Hevosen hilse (e3), IgE-vasta-aineet |  | Serum |  |
-| 3349 | s-hevohie |  |  | 4753 | 4556 | 56% | name+values | 95.41 | [0, 0.1, 0.18, 0.36, 0.61, 0.95, 1.49, 3.04, 9.53] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1022];A[60];H[61] | NEG <1%, ABOVE <1%, BELOW 89% | S -Hevosen hilse (e3), IgE-vasta-aineet |  | Serum |  |
-| 3350 | s-kisshie | u/ml | u/ml | 4568 | 4215 | 51% | name+unit+values | 1.6 | [0, 0.02, 0.1, 0.24, 0.55, 1.19, 2.39, 5, 13.3] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1305];A[779];H[1534] |  | S -Kissan hilse (e1), IgE-vasta-aineet |  | Serum |  |
-| 3351 | s-kisshie |  |  | 4310 | 4149 | 48% | name+values | 91.9 | [0, 0.09, 0.24, 0.48, 0.87, 1.75, 3.72, 6.87, 16.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[869];A[147];H[89] | NEG 6%, ABOVE 1%, BELOW 78% | S -Kissan hilse (e1), IgE-vasta-aineet |  | Serum |  |
-| 3352 | s-koirhie | u/ml | u/ml | 4550 | 4202 | 52% | name+unit+values | 1.56 | [0.02, 0.06, 0.12, 0.21, 0.37, 0.75, 1.54, 3.45, 8.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1345];A[680];H[1452] |  | S- Koiran hilse (e5), IgE-vasta-aineet |  | Serum |  |
-| 3353 | s-koirhie |  |  | 4176 | 4026 | 48% | name+values | 91.38 | [0.02, 0.11, 0.21, 0.35, 0.57, 1.09, 1.95, 3.7, 8.42] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[791];A[143];H[75] | NEG 7%, ABOVE 1%, BELOW 77% | S- Koiran hilse (e5), IgE-vasta-aineet |  | Serum |  |
-| 3354 | s-koivue | u/ml | u/ml | 7385 | 6356 | 59% | name+unit+values | 0.01 | [0.01, 0.04, 0.15, 0.51, 1.35, 3.1, 6.79, 14.4, 33.8] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1423];A[1769];H[2840] |  | S -Koivun siitepöly (t3), IgE-vasta-aineet |  | Serum |  |
-| 3355 | s-koivue |  |  | 5118 | 4895 | 41% | name+values | 86.58 | [0.01, 0.1, 0.36, 0.97, 2.07, 4.17, 8.29, 16.2, 34.3] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[874];A[434];H[328] | NEG <1%, ABOVE 6%, BELOW 67% | S -Koivun siitepöly (t3), IgE-vasta-aineet |  | Serum |  |
-| 3356 | s-maapähe | u/ml | u/ml | 2112 | 1781 | 44% | name+unit+values | 0.76 | [0.01, 0.02, 0.04, 0.09, 0.17, 0.33, 0.62, 1.45, 4.6] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[682];A[349];H[435] |  | S -Maapähkinä (f13), IgE-vasta-aineet |  | Serum |  |
-| 3357 | s-maapähe |  |  | 2673 | 2584 | 56% | name+values | 94.01 | [0.03, 0.09, 0.13, 0.22, 0.3, 0.48, 0.8, 1.59, 3.53] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[548];A[49];H[45] | NEG 10%, ABOVE <1%, BELOW 72% | S -Maapähkinä (f13), IgE-vasta-aineet |  | Serum |  |
-| 3358 | s-maitoe | u/ml | u/ml | 1378 | 1163 | 35% | name+unit+values | 0.73 | [0.02, 0.08, 0.14, 0.24, 0.35, 0.49, 0.77, 1.37, 5.65] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[232];A[316];H[338] |  | S -Maito (f2), IgE-vasta-aineet |  | Serum |  |
-| 3359 | s-maitoe |  |  | 2515 | 2455 | 65% | name+values | 95.11 | [0.02, 0.06, 0.12, 0.21, 0.35, 0.49, 0.6, 0.93, 1.63] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[545];A[29];H[38] | NEG 11%, ABOVE <1%, BELOW 73% | S -Maito (f2), IgE-vasta-aineet |  | Serum |  |
-| 3360 | s-munavae | u/ml | u/ml | 1217 | 985 | 32% | name+unit+values | 0.49 | [0.04, 0.12, 0.19, 0.29, 0.39, 0.57, 0.95, 2.19, 12.5] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[206];A[281];H[328] |  | S -Munanvalkuainen (f1), IgE-vasta-aineet |  | Serum |  |
-| 3361 | s-munavae |  |  | 2620 | 2551 | 68% | name+values | 96.34 | [0.09, 0.15, 0.25, 0.35, 0.42, 0.51, 0.7, 1.55, 3.14] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[510];A[28];H[26] | NEG 10%, BELOW 76% | S -Munanvalkuainen (f1), IgE-vasta-aineet |  | Serum |  |
-| 3362 | s-mypnab |  |  | 20250 | 15326 | 100% | name | 99.94 |  |  | N[3020];A[33] | POS <1%, NEG <1% | S -Mycoplasma pneumoniae, vasta-aineet |  | Serum |  |
-| 3363 | s-mypnabg | au/ml | au/ml | 2413 | 2230 | 14% | name+unit+values | 0 | [0.5, 1, 1.6, 2.3, 3.1, 4.6, 6.7, 11, 21] | AF[,10] AM[,10] MF[,10] | N[687];A[36];H[466] |  | S -Mycoplasma pneumoniae, IgG-vasta-aineet |  | Serum |  |
-| 3364 | s-mypnabg | eiu | eiu | 9833 | 8233 | 55% | name+unit+values | 0 | [51, 65, 78, 94, 111, 133, 160, 198, 257] | AF[0,45] AM[0,45] MM[,45] | N[1170];A[1580];H[717] |  | S -Mycoplasma pneumoniae, IgG-vasta-aineet |  | Serum |  |
-| 3365 | s-mypnabg |  |  | 5173 | 4756 | 29% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] | N[685];A[43] | POS <1%, NEG 6%, ABOVE 10%, BELOW 80% | S -Mycoplasma pneumoniae, IgG-vasta-aineet |  | Serum |  |
-| 3366 | s-mypnabm | index | index | 3773 | 3450 | 21% | name+unit+values | 0 | [1.2, 1.8, 2.3, 2.8, 3.4, 4.2, 5.2, 6.9, 9.7] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1221];A[39];H[262] |  | S -Mycoplasma pneumoniae, IgM-vasta-aineet |  | Serum |  |
-| 3367 | s-mypnabm | s/co | s/co | 1177 | 1031 | 7% | name+unit+values | 0 | [0.1, 0.1, 0.2, 0.2, 0.3, 0.3, 0.5, 0.6, 1.1] | AF[0,1.1] AM[0,1.1] MM[,1.1] | N[635];A[51];H[49] |  | S -Mycoplasma pneumoniae, IgM-vasta-aineet |  | Serum |  |
-| 3368 | s-mypnabm |  |  | 13088 | 11118 | 72% | name | 100 |  | AF[0,1.04] AM[0,1.04] | N[1995];A[212];H[6] | POS 3%, NEG 88%, ABOVE <1%, BELOW 5% | S -Mycoplasma pneumoniae, IgM-vasta-aineet |  | Serum |  |
-| 3369 | s-om5glie | u/ml | u/ml | 929 | 874 | 61% | name+unit+values | 6.03 | [0, 0, 0, 0, 0, 0.01, 0.01, 0.02, 0.11] |  | N[392];A[32];H[22] |  | S -Vehnä, rekombinantti (rTri a 19, Omega-5 Gliadin, f416), IgE vasta-aineet |  | Serum |  |
-| 3370 | s-om5glie |  |  | 599 | 562 | 39% | name+values | 64.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[150] | BELOW 52% | S -Vehnä, rekombinantti (rTri a 19, Omega-5 Gliadin, f416), IgE vasta-aineet |  | Serum |  |
-| 3371 | s-pujoe | u/ml | u/ml | 5346 | 4852 | 47% | name+unit+values | 0.02 | [0.01, 0.02, 0.03, 0.06, 0.12, 0.21, 0.37, 0.76, 1.91] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1925];A[582];H[1024] |  | S -Pujon siitepöly (w6), IgE-vasta-aineet |  | Serum |  |
-| 3372 | s-pujoe | ucor | ucor | 507 | 407 | 4% | name+unit+values | 0 | [2094, 2252, 2332, 2396, 2482, 2554, 2628, 2743, 2963] |  |  |  | S -Pujon siitepöly (w6), IgE-vasta-aineet |  | Serum |  |
-| 3373 | s-pujoe |  |  | 5505 | 5285 | 48% | name+values | 91.28 | [0, 0.02, 0.06, 0.13, 0.25, 0.39, 0.65, 1.1, 2.87] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1142];A[118];H[94] | NEG <1%, BELOW 79% | S -Pujon siitepöly (w6), IgE-vasta-aineet |  | Serum |  |
-| 3374 | s-päivke | ucarr | ucarr | 507 | 407 | 100% | name+unit+values | 0 | [310, 348, 365, 381, 405, 425, 453, 482, 537] |  |  |  | S -Päivänkakkaran siitepöly (w7), IgE-vasta-aineet |  | Serum |  |
-| 3375 | s-pölyer | u/ml | u/ml | 18126 | 16174 | 76% | name+unit+values | 1.56 | [0.03, 0.04, 0.06, 0.12, 0.29, 0.79, 2.21, 5.9, 15.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[4535];A[2581];H[4286] |  | S- Pölyerittely, IgE-vasta-aineet |  | Serum |  |
-| 3376 | s-pölyer |  |  | 5792 | 5432 | 24% | name | 100 |  | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[770];A[45];H[28] | NEG 8%, ABOVE 1%, BELOW 80% | S- Pölyerittely, IgE-vasta-aineet |  | Serum |  |
-| 3377 | s-pölyerittely,igevasta-aineet | u/ml | u/ml | 789 | 773 | 76% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.07, 0.13, 0.3, 0.88, 2.66, 8.84] | AF[,0.35] | N[62];A[164] |  |  |  | Serum |  |
-| 3378 | s-ranao3e | u/ml | u/ml | 549 | 495 | 81% | name+unit+values | 2.19 | [0, 0, 0, 0.01, 0.02, 0.05, 0.21, 1.21, 9.48] |  | N[91];A[74];H[72] |  | S -Cashewpähkinä, rekombinantti (rAna o 3, f443), IgE vasta-aineet |  | Serum |  |
-| 3379 | s-rarah2e | u/ml | u/ml | 928 | 767 | 69% | name+unit+values | 2.37 | [0, 0, 0, 0.01, 0.02, 0.03, 0.16, 1.34, 16.9] |  | N[198];A[115];H[119] |  | S -Maapähkinä, rekombinantti (rAra h 2, f423), IgE vasta-aineet |  | Serum |  |
-| 3380 | s-rjugr1e | u/ml | u/ml | 555 | 503 | 83% | name+unit+values | 2.7 | [0, 0, 0, 0.01, 0.01, 0.02, 0.08, 0.56, 8.26] |  | N[116];A[55];H[57] |  | S -Saksanpähkinä, rekombinantti (rJug r 1, f441), IgE vasta-aineet |  | Serum |  |
-| 3381 | s-ruok5er | u/ml | u/ml | 1894 | 1826 | 41% | name+unit+values | 1.85 | [0.03, 0.06, 0.1, 0.12, 0.15, 0.19, 0.27, 0.39, 0.77] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[534];A[73];H[240] |  | S- Ruoka-aine-erittely (fx5), IgE-vasta-aineet |  | Serum |  |
-| 3382 | s-ruok5er |  |  | 2703 | 2624 | 59% | name+values | 94.89 | [0.07, 0.11, 0.12, 0.16, 0.21, 0.32, 0.37, 0.5, 0.79] | AF[,0.35] AM[,0.35] MM[,0.35] | N[540];A[7];H[10] | NEG 1%, BELOW 70% | S- Ruoka-aine-erittely (fx5), IgE-vasta-aineet |  | Serum |  |
-| 3383 | s-soijape | u/ml | u/ml | 596 | 555 | 20% | name+unit+values | 2.52 | [0.01, 0.04, 0.08, 0.12, 0.17, 0.26, 0.37, 0.65, 1.39] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[209];A[42];H[126] |  | S -Soijapapu (f14), IgE-vasta-aineet |  | Serum |  |
-| 3384 | s-soijape |  |  | 2459 | 2386 | 80% | name | 98.33 |  | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[491] | NEG 11%, BELOW 83% | S -Soijapapu (f14), IgE-vasta-aineet |  | Serum |  |
-| 3385 | s-timotee | u/ml | u/ml | 6591 | 5968 | 58% | name+unit+values | 0.03 | [0.01, 0.04, 0.16, 0.38, 0.73, 1.5, 3.02, 6.02, 15] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1257];A[1506];H[2442] |  | S -Timotein siitepöly (g6), IgE-vasta-aineet |  | Serum |  |
-| 3386 | s-timotee |  |  | 4815 | 4624 | 42% | name+values | 86.79 | [0.02, 0.13, 0.38, 0.74, 1.15, 1.95, 3.47, 6.65, 16.5] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[896];A[286];H[233] | NEG <1%, ABOVE 1%, BELOW 71% | S -Timotein siitepöly (g6), IgE-vasta-aineet |  | Serum |  |
-| 3387 | s-turskae | u/ml | u/ml | 773 | 693 | 23% | name+unit+values | 1.55 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.18, 1.43] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[256];A[64];H[60] |  | S -Turska (f3), IgE-vasta-aineet |  | Serum |  |
-| 3388 | s-turskae |  |  | 2632 | 2552 | 77% | name | 97.83 |  | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[661];A[10];H[8] | NEG 11%, BELOW 75% | S -Turska (f3), IgE-vasta-aineet |  | Serum |  |
-| 3389 | s-vehnäe | u/ml | u/ml | 889 | 836 | 28% | name+unit+values | 2.47 | [0.02, 0.06, 0.11, 0.15, 0.21, 0.3, 0.48, 0.83, 1.8] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[249];A[97];H[191] |  | S -Vehnäjauho (f4), IgE-vasta-aineet |  | Serum |  |
-| 3390 | s-vehnäe |  |  | 2324 | 2251 | 72% | name+values | 97.2 | [0.04, 0.11, 0.14, 0.18, 0.21, 0.32, 0.47, 0.73, 2.25] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[507];A[12];H[9] | NEG 12%, BELOW 81% | S -Vehnäjauho (f4), IgE-vasta-aineet |  | Serum |  |
+| 3179 | -extem/a10 | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [41, 46, 50, 52, 55, 57, 59, 61, 65] | AF[40,62] AM[40,62] | N[10];A[55] |  |  |  |  |  |
+| 3180 | -extem/a15 | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [47, 51, 55, 57, 60, 61, 63, 65, 69] | AF[44,66] AM[44,66] | N[11];A[49] |  |  |  |  |  |
+| 3181 | -extem/a5 | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [30, 35, 38, 40, 43, 45, 47, 49, 54] | AF[31,53] AM[31,53] | N[9];A[50] |  |  |  |  |  |
+| 3182 | -extem/cft | s | s | 243 | 150 | 100% | name+unit+values | 2.47 | [72, 82, 92, 99, 109, 115, 127, 147, 178] | AF[34,159] AM[34,159] | N[14];A[33] |  |  |  |  |  |
+| 3183 | -extem/ct | s | s | 243 | 150 | 100% | name+unit+values | 2.47 | [48, 52, 54, 57, 59, 62, 65, 69, 77] | AF[38,79] AM[38,79] | N[14];A[21] |  |  |  |  |  |
+| 3184 | -extem/mcf | mm | mm | 243 | 150 | 100% | name+unit+values | 2.47 | [52, 56, 58, 60, 63, 64, 66, 68, 72] | AF[50,72] AM[50,72] | N[13];A[35] |  |  |  |  |  |
+| 3185 | -extem/ml | % | % | 225 | 134 | 100% | name+unit+values | 2.67 | [2, 4, 5, 6, 7, 8, 9, 10, 13] |  | A[12] |  |  |  |  |  |
+| 3186 | ab-temp | °c | °c | 3691 | 1666 | 90% | name+unit+values | 0 | [36.5, 36.9, 37, 37, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  | Arterial blood |  |
+| 3187 | ab-temp |  |  | 413 | 348 | 10% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3188 | ab-vkteho |  |  | 57639 | 8569 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3189 | ab-vktemp |  |  | 2410 | 533 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3190 | b-aptem |  |  | 286 | 180 | 100% | name | 100 |  |  | N[54] |  |  |  | Blood |  |
+| 3191 | b-extem |  |  | 859 | 575 | 100% | name | 100 |  |  | N[129] |  |  |  | Blood |  |
+| 3192 | b-fibtem |  |  | 858 | 574 | 100% | name | 100 |  |  | N[129] |  |  |  | Blood |  |
+| 3193 | b-heptem |  |  | 348 | 257 | 100% | name | 100 |  |  | N[50] |  |  |  | Blood |  |
+| 3194 | b-intem |  |  | 671 | 463 | 100% | name | 100 |  |  | N[131] |  |  |  | Blood |  |
+| 3195 | b-rotem |  |  | 357 | 273 | 100% | name | 100 |  |  | N[47] |  |  |  | Blood |  |
+| 3196 | b-tem |  |  | 1212 | 705 | 100% | name | 100 |  |  | N[507] |  |  |  | Blood |  |
+| 3197 | b-temp | °c | °c | 5254 | 1663 | 95% | name+unit+values | 3.1 | [36.7, 37, 37, 37, 37, 37, 37, 37.2, 37.7] |  |  |  |  |  | Blood |  |
+| 3198 | b-temp |  |  | 291 | 230 | 5% | name | 76.98 |  |  |  |  |  |  | Blood |  |
+| 3199 | fibtem/a10 | mm | mm | 240 | 146 | 96% | name+unit+values | 2.5 | [8, 9, 11, 12, 13, 15, 16, 18, 21] | AF[6,22] AM[6,22] | N[13];A[24] |  |  |  |  |  |
+| 3200 | fibtem/a15 | mm | mm | 240 | 146 | 96% | name+unit+values | 2.5 | [9, 10, 12, 13, 14, 15, 17, 18, 22] | AF[6,22] AM[6,22] | N[13];A[26] |  |  |  |  |  |
+| 3201 | fibtem/a5 | mm | mm | 240 | 146 | 96% | name+unit+values | 2.5 | [7, 8, 10, 11, 12, 13, 14, 15, 18] | AF[5,21] AM[5,21] | N[13];A[20] |  |  |  |  |  |
+| 3202 | fibtem/mcf | mm | mm | 222 | 130 | 100% | name+unit+values | 2.7 | [9, 11, 13, 14, 15, 17, 18, 20, 23] |  | A[29] |  |  |  |  |  |
+| 3203 | temp |  |  | 162 | 21 | 100% | name | 0.62 |  |  |  |  |  |  |  |  |
+| 3204 | vb-temp | °c | °c | 18944 | 6043 | 96% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  | N[10] |  |  |  | Venous blood |  |
+| 3205 | vb-temp |  |  | 696 | 559 | 4% | name | 98.13 |  |  |  |  |  |  | Venous blood |  |
 

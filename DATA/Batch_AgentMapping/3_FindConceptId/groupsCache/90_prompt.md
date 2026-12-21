@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,124 +142,184 @@ Here is group 90.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 407,178,970 |
-| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 185,449,030 |
-| 3007220 | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 25,107,120 |
-| 3005785 | Creatine kinase.MB [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 8,158,990 |
-| 3014724 | Creatinine [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 73,970 |
-| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 192,550 |
-| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 880,220 |
-| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
-| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 1.000 | 1,900 |
-| 3037441 | Creatinine [Moles/volume] in Peritoneal dialysis fluid | LOINC | TRUE | umol/L | 1.000 | 0 |
-| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
-| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.961 | 6,710 |
-| 3041045 | Creatinine [Moles/volume] in 24 hour Peritoneal dialysis fluid | LOINC | TRUE | umol/L | 0.958 | 0 |
-| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.953 | 12,293,620 |
-| 42529209 | Creatine kinase.MB [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.947 | 957,450 |
-| 42869913 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population | LOINC | TRUE | mL/min | 0.945 | 16,400 |
-| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.945 | 5,620,990 |
-| 3029790 | Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.942 | 756,270 |
-| 3038385 | Creatinine [Moles/volume] in Peritoneal fluid | LOINC | TRUE | umol/L | 0.941 | 0 |
-| 3049187 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among non black population | LOINC | TRUE | mL/min | 0.941 | 119,983,520 |
-| 649335 | Creatine kinase.MB [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.940 | 0 |
-| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.940 | 300,519,620 |
-| 3033236 | Creatine kinase.MB [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.940 | 12,645,080 |
-| 3048925 | Creatinine [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.937 | 18,680 |
-| 3042112 | Creatinine [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.932 | 0 |
-| 3029829 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among female population | LOINC | TRUE | mL/min | 0.932 | 65,860 |
-| 21492443 | Creatinine [Moles/volume] in Peritoneal dialysis fluid --overnight dwell | LOINC | TRUE | umol/L | 0.932 | 0 |
-| 3029859 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M | LOINC | TRUE | mL/min | 0.927 | 1,502,770 |
-| 3040071 | Creatinine [Moles/time] in 24 hour Body fluid | LOINC | TRUE | umol/(24.h) | 0.926 | 0 |
-| 21491015 | Creatinine [Moles/volume] in Peritoneal dialysis fluid --2 hour dwell specimen | LOINC | TRUE | umol/L | 0.923 | 0 |
-| 3032932 | Creatinine [Mass or Moles] in 24 hour Urine | LOINC | TRUE |  | 0.922 | 0 |
-| 21491016 | Creatinine [Moles/volume] in Peritoneal dialysis fluid --4 hour dwell specimen | LOINC | TRUE | umol/L | 0.922 | 0 |
-| 3040510 | Creatinine [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.921 | 0 |
-| 3015531 | Creatine kinase.macromolecular [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.919 | 0 |
-| 1988208 | Creatinine [Moles/time] in 6 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.918 | 0 |
-| 3045443 | Creatinine [Moles/time] in 2 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.915 | 0 |
-| 3964702 | Creatinine [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.910 | 0 |
-| 3048150 | Creatine kinase.MB [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 2,250 |
-| 3004239 | Creatinine [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.908 | 1,359,250 |
-| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
-| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
-| 3016662 | Creatinine [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.903 | 17,918,990 |
-| 647047 | Creatinine [Measurement] in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.903 | 0 |
-| 3965683 | Creatine kinase.MB [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mmol/L | 0.902 | 0 |
-| 3965919 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)/1.73 sq M | LOINC | TRUE | mL/min | 0.899 | 0 |
-| 1002191 | Creatinine [Moles/time] in 5 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.898 | 0 |
-| 40760837 | Creatinine [Mass/volume] in 24 hour Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.897 | 0 |
-| 1619025 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.895 | 19,297,660 |
-| 3007196 | Creatinine [Moles/volume] in Dialysis fluid | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 3016311 | Creatine kinase.MB/Creatine kinase.total in Serum or Plasma | LOINC | TRUE | % | 0.893 | 829,190 |
-| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.893 | 17,660 |
-| 3023980 | Creatine kinase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.886 | 85,240 |
-| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
-| 3017250 | Creatinine [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.884 | 35,760,710 |
-| 3051825 | Creatinine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.884 | 5,017,720 |
-| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
-| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.883 | 0 |
-| 3016070 | Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.882 | 42,220 |
-| 3038830 | Creatinine [Moles/volume] in Urine --baseline | LOINC | TRUE | mmol/L | 0.878 | 0 |
-| 37208555 | Creatine kinase enzyme activity in serum | SNOMED | TRUE |  | 0.874 | 0 |
-| 37208554 | Creatine kinase enzyme activity in plasma | SNOMED | TRUE |  | 0.874 | 0 |
-| 3008994 | Creatine kinase.BB [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.869 | 10,080 |
-| 3048863 | Creatine kinase.MB/Creatine kinase.total [Ratio] in Serum or Plasma | LOINC | TRUE | % | 0.869 | 91,670 |
-| 3016913 | Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.866 | 10,080 |
-| 40765162 | Creatinine [Moles/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | umol/L | 0.838 | 0 |
-| 3044558 | Creatinine [Moles/volume] in Serum or Plasma --pre XXX challenge | LOINC | TRUE | umol/L | 0.835 | 0 |
-| 3039552 | Creatinine [Moles/volume] in Serum or Plasma --1 hour pre XXX challenge | LOINC | TRUE | umol/L | 0.835 | 0 |
-| 3041320 | Creatinine [Moles/volume] in Serum or Plasma --1 hour post XXX challenge | LOINC | TRUE | umol/L | 0.829 | 0 |
+| 3005772 | Bilirubin.conjugated [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 14,420 |
+| 3006140 | Bilirubin.total [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 4,943,730 |
+| 1616780 | Bilirubin.total [Moles/volume] in Capillary blood | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3012310 | Bilirubin.total [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 17,170,840 |
+| 3016115 | Histidine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 30,640 |
+| 3045781 | Inhibin B [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 14,490 |
+| 3016244 | Insulin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 993,040 |
+| 3009413 | Insulin [Units/volume] in Serum or Plasma --fasting | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 196,340 |
+| 3037826 | lamoTRIgine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 46235782 | Bilirubin.total [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.970 | 0 |
+| 3023261 | lamoTRIgine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.957 | 96,420 |
+| 3009325 | Inhibin B [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.947 | 4,230 |
+| 40760059 | Inhibin B [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.944 | 1,380 |
+| 3009482 | Gastrin [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | ng/L | 0.943 | 0 |
+| 40757494 | Bilirubin.total [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.941 | 494,300 |
+| 3033882 | Carnitine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.939 | 35,900 |
+| 3022466 | Insulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.935 | 44,990 |
+| 3023623 | Histidine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.935 | 0 |
+| 3018595 | Inhibin A [Mass/volume] in Serum or Plasma | LOINC | TRUE | pg/L | 0.934 | 219,340 |
+| 1002121 | Insulin [Units/volume] mean in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.930 | 0 |
+| 3010370 | Gastrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.929 | 0 |
+| 3011258 | Bilirubin.total [Presence] in Urine | LOINC | TRUE |  | 0.927 | 12,079,710 |
+| 3012620 | Inhibin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.926 | 2,850 |
+| 3011873 | Insulin [Units/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | 10*-3.[iU]/L | 0.925 | 1,500 |
+| 3028193 | Bilirubin.total [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.923 | 2,205,050 |
+| 40762271 | Insulin [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | pmol/L | 0.922 | 0 |
+| 3000722 | Carnitine free (C0) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.922 | 15,800 |
+| 648081 | lamoTRIgine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.915 | 0 |
+| 3011961 | Ferritin [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.915 | 188,280 |
+| 40763367 | lamoTRIgine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.914 | 0 |
+| 3019676 | Bilirubin.conjugated [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.909 | 2,341,830 |
+| 3036768 | Bilirubin.total [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.909 | 381,120 |
+| 3032467 | Bilirubin+Urobilinogen [Presence] in Urine | LOINC | TRUE |  | 0.909 | 6,010 |
+| 3043995 | Bilirubin.conjugated+indirect [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.909 | 0 |
+| 647122 | Inhibin B [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.908 | 0 |
+| 3019715 | Histidine [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.908 | 0 |
+| 3015242 | Ferritin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.905 | 1,296,910 |
+| 3024128 | Bilirubin.total [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 239,247,560 |
+| 44816835 | lamoTRIgine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.903 | 0 |
+| 3010424 | Ferritin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.903 | 132,980 |
+| 649467 | Insulin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.901 | 0 |
+| 3010771 | Insulin Free [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.898 | 28,100 |
+| 3016523 | Insulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.897 | 5,170 |
+| 40759603 | Insulin [Units/volume] in Serum or Plasma --baseline | LOINC | TRUE | 10*-3.[iU]/L | 0.897 | 8,570 |
+| 1175191 | Bilirubin.total [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.896 | 0 |
+| 3000149 | Gastrin [Moles/volume] in Serum or Plasma --post meal | LOINC | TRUE | pmol/L | 0.895 | 0 |
+| 3028751 | Histidine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 1175183 | Bilirubin.total [Moles/volume] in Arterial blood | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 3017215 | Carnitine esters [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.893 | 7,080 |
+| 3038245 | Bilirubin.conjugated [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.892 | 0 |
+| 4077510 | Bilirubin in urine - finding | SNOMED | TRUE |  | 0.892 | 0 |
+| 645964 | Ferritin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.890 | 0 |
+| 42870325 | Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.890 | 0 |
+| 3025484 | Inhibin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.890 | 0 |
+| 36305726 | Ferritin goal [Mass/volume] Serum or Plasma | LOINC | TRUE |  | 0.890 | 0 |
+| 3004195 | Bilirubin.direct [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.889 | 0 |
+| 3011670 | Insulin [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | ug/L | 0.889 | 5,460 |
+| 649352 | Bilirubin.total [Measurement] in Body fluid | LOINC | FALSE |  | 0.888 | 0 |
+| 3045510 | Insulin.bound [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.888 | 0 |
+| 40762979 | lamoTRIgine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.887 | 0 |
+| 3044244 | Bilirubin.indirect [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.885 | 0 |
+| 37169618 | Inhibin B mass concentration in serum | SNOMED | TRUE |  | 0.885 | 0 |
+| 3029138 | lamoTRIgine [Mass/volume] in Serum or Plasma by Screen method | LOINC | TRUE | mg/L | 0.884 | 0 |
+| 3036285 | 1-Methylhistidine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.881 | 11,350 |
+| 37173038 | Inhibin B mass concentration in plasma | SNOMED | TRUE |  | 0.879 | 0 |
+| 3041404 | Ferritin [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.879 | 1,065,490 |
+| 3050108 | Insulin [Units/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | 10*-3.[iU]/L | 0.878 | 0 |
+| 3038854 | Inhibin B [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.877 | 0 |
+| 3020167 | Histidine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.877 | 0 |
+| 3020768 | Bilirubin.delta [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.873 | 0 |
+| 3052927 | Bilirubin.total [Moles/volume] in Cord blood | LOINC | TRUE | umol/L | 0.873 | 0 |
+| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.872 | 16,730,830 |
+| 649466 | Bilirubin.total [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.872 | 0 |
+| 3052622 | Pro-hepcidin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.871 | 0 |
+| 3052941 | Insulin [Units/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | 10*-3.[iU]/L | 0.870 | 0 |
+| 42868673 | Bilirubin.total [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.869 | 110,680 |
+| 37208752 | Ferritin mass concentration in plasma | SNOMED | TRUE |  | 0.869 | 0 |
+| 3028638 | Bilirubin.direct [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.868 | 334,670 |
+| 3039052 | lamoTRIgine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.867 | 1,580 |
+| 37208753 | Ferritin mass concentration in serum | SNOMED | TRUE |  | 0.866 | 0 |
+| 40761551 | Bilirubin [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.865 | 381,440 |
+| 3009927 | Gastrin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.864 | 54,120 |
+| 646492 | Carnitine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.862 | 0 |
+| 37168983 | Carnitine, total molar concentration in plasma | SNOMED | TRUE |  | 0.862 | 0 |
+| 3007382 | Histidine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.862 | 0 |
+| 3045256 | Bilirubin.total [Presence] in Body fluid | LOINC | TRUE |  | 0.861 | 0 |
+| 40762892 | Gastrin [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.860 | 0 |
+| 3028833 | Bilirubin.total [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.858 | 5,693,580 |
+| 3017396 | Urobilin [Presence] in Urine | LOINC | TRUE |  | 0.857 | 0 |
+| 3048519 | Insulin [Units/volume] in Serum or Plasma --post meal | LOINC | TRUE | 10*-3.[iU]/L | 0.857 | 0 |
+| 3029720 | Insulin [Units/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.856 | 3,840 |
+| 3026864 | Gastrin [Moles/volume] in Serum or Plasma --1st specimen post XXX challenge | LOINC | TRUE | pmol/L | 0.854 | 0 |
+| 3038974 | Carnitine esters/Carnitine.free (C0) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.853 | 14,960 |
+| 3013020 | Histidine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.849 | 0 |
+| 21492571 | Gastrin [Moles/volume] in Serum or Plasma --pre XXX challenge | LOINC | TRUE | pmol/L | 0.848 | 0 |
+| 3052588 | Histidine/Amino acids.total in Serum or Plasma | LOINC | TRUE | % | 0.848 | 0 |
+| 40762980 | lamoTRIgine [Moles/volume] in Gastric fluid | LOINC | TRUE | umol/L | 0.846 | 0 |
+| 37170220 | Histidine molar concentration in serum | SNOMED | TRUE |  | 0.846 | 0 |
+| 3021905 | Carnitine free (C0)/Carnitine.total in Serum or Plasma | LOINC | TRUE | % | 0.845 | 0 |
+| 3029395 | Gastrin [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ng/L | 0.844 | 0 |
+| 3018834 | Bilirubin.total [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.844 | 59,610,140 |
+| 3007242 | Bilirubin.indirect [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.844 | 200,610 |
+| 3002602 | Gastrin [Moles/volume] in Serum or Plasma --pre 0.2 U/kg secretin | LOINC | TRUE | pmol/L | 0.843 | 0 |
+| 46236366 | Gastrin [Moles/volume] in Serum or Plasma --1 minute post XXX challenge | LOINC | TRUE | pmol/L | 0.843 | 0 |
+| 3038191 | Carnitine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.842 | 0 |
+| 3005050 | Acylcarnitine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.841 | 65,010 |
+| 37162431 | Carnitine, free molar concentration in plasma | SNOMED | TRUE |  | 0.841 | 0 |
+| 3003388 | Carnitine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.838 | 6,120 |
+| 40758329 | Carnitine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.835 | 0 |
+| 4230546 | Bilirubin measurement, urine | SNOMED | TRUE |  | 0.830 | 440,620 |
+| 3001690 | Carnitine free (C0) [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.828 | 0 |
+| 3030477 | Bilirubin.total [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.827 | 3,677,780 |
+| 3043744 | Bilirubin.conjugated+indirect [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.824 | 802,490 |
+| 3046897 | Bilirubin.total [Presence] in Specimen | LOINC | TRUE |  | 0.820 | 7,550 |
+| 3044963 | Bilirubin.total [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.818 | 7,100 |
+| 646312 | Bilirubin.total [Measurement] in Urine | LOINC | FALSE |  | 0.810 | 0 |
+| 3016360 | Urobilinogen [Presence] in Urine | LOINC | TRUE |  | 0.810 | 7,868,940 |
+| 3022948 | Iron [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.809 | 324,020 |
+| 37173264 | Bilirubin molar concentration in urine | SNOMED | TRUE |  | 0.805 | 0 |
+| 3010873 | Bilirubin.total [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.800 | 3,692,030 |
+| 3052662 | Ceruloplasmin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.788 | 0 |
+| 3002903 | Transferrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.776 | 35,660 |
+| 1617205 | lamoTRIgine [Mass/volume] in Urine by Confirmatory method | LOINC | TRUE | ug/L | 0.771 | 0 |
+| 46235396 | Heptacarboxylporphyrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.756 | 0 |
+| 42868683 | Haptoglobin [Moles/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.753 | 8,270 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4093 | -krea | umol/l | umol/l | 810 | 558 | 98% | name+unit+values | 0 | [48, 57, 65, 75, 86, 102, 126, 175, 440] |  | N[270] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4094 | b-krea |  |  | 529 | 369 | 100% | name+values | 0.38 | [57, 64, 71, 77, 83, 91, 99, 115, 160] | AF[50,90] AM[60,100] | A[195] |  |  | Kreatiniini | Blood |  | Creatinine [Moles/volume] in Blood |
-| 4095 | du-krea | mmol | mmol | 1712 | 1226 | 77% | name+unit+values | 0.18 | [3, 5, 6.8, 8, 9, 10, 11.5, 13.3, 16] | AF[6,13] AM[9,19] | N[241];A[736];L[31];H[38] |  | dU-Kreatiniini |  | 24-hour urine |  | Creatinine [Moles/time] in 24 hour Urine |
-| 4096 | fp-krea | umol/l | umol/l | 784895 | 115485 | 100% | name+unit+values | 0 | [56, 62, 68, 73, 78, 84, 92, 105, 139] | AF[50,90] AM[60,100] MF[50,90] MM[,95] | N[60868];A[230259];L[927];H[11137] |  | fP-Kreatiniini |  | Fasting plasma |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
-| 4097 | fp-krea |  |  | 2724 | 1508 | 0% | name | 100 |  | AF[50,90] AM[60,100] | N[419];A[91] |  | fP-Kreatiniini |  | Fasting plasma |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
-| 4098 | fp-kreatiniini | umol/l | umol/l | 977 | 521 | 100% | name+unit+values | 0 | [55, 62, 67, 71, 76, 82, 88, 98, 113] | AF[50,90] AM[60,100] | N[702];A[59];L[60];H[156] |  |  |  | Fasting plasma |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
-| 4099 | fs-krea | umol/l | umol/l | 310896 | 130801 | 99% | name+unit+values | 0 | [58, 62, 66, 70, 73, 77, 81, 87, 95] | AF[50,90] AM[60,100] MF[50,90] MM[60,100] | N[100268];A[1553];L[8383];H[22197] |  | fS-Kreatiniini |  | Fasting serum |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
-| 4100 | fs-krea |  |  | 1807 | 1469 | 1% | name+values | 71.78 | [63, 66, 70, 73, 76, 80, 84, 90, 98] | AF[50,90] AM[60,100] | N[259];A[23];L[428] |  | fS-Kreatiniini |  | Fasting serum |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
-| 4101 | fs-kreatiniini | umol/l | umol/l | 1124 | 823 | 99% | name+unit+values | 0 | [59, 63, 67, 71, 74, 78, 83, 89, 98] | AF[50,90] AM[60,100] | N[978];A[130] |  |  |  | Fasting serum |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
-| 4102 | kreatiinikinaasi | u/l | u/l | 1405 | 1127 | 99% | name+unit+values | 0 | [52, 66, 79, 92, 108, 126, 156, 218, 347] | AF[35,210] AM[40,280] | N[1127];A[6];L[41];H[231] |  |  |  |  |  | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma |
-| 4103 | kreatiinikinaasi,mb-alayksikkö | ug/l | ug/l | 516 | 446 | 100% | name+unit+values | 0 | [1.4, 1.8, 2.1, 2.4, 2.7, 3, 3.6, 4.2, 6.6] | AF[0,7] AM[0,7] | N[472];H[44] |  |  |  |  |  | Creatine kinase.MB [Mass/volume] in Serum or Plasma |
-| 4104 | kreatiniini | mmol/l | mmol/l | 501 | 368 | 1% | name+unit+values | 0 | [3.8, 5.3, 6.24, 7.2, 8.3, 9.6, 11.2, 13.4, 18.1] |  | N[407] |  |  |  |  |  | Creatinine [Moles/volume] in Urine |
-| 4105 | kreatiniini | umol/l | umol/l | 60566 | 14450 | 95% | name+unit+values | 0 | [56, 63, 69, 75, 81, 90, 100, 117, 154] | AF[50,90] AM[60,100] | N[652];A[23793] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4106 | kreatiniini |  |  | 2799 | 1837 | 4% | name | 100 |  | AF[50,90] AM[60,100] | N[392] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4107 | kreatiniini(4600p-krea) | umol/l | umol/l | 2462 | 1317 | 100% | name+unit+values | 0 | [59, 64, 68, 71, 75, 79, 84, 89, 98] | AF[50,90] AM[60,100] | N[2207];A[255] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4108 | kreatiniini(krea) | umol/l | umol/l | 1301 | 960 | 95% | name+unit+values | 0 | [60, 64, 68, 72, 76, 81, 85, 90, 96] | AF[50,90] AM[60,100] | N[1164];A[137] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4109 | kreatiniini(p-krea) | umol/l | umol/l | 1819 | 1178 | 99% | name+unit+values | 0 | [59, 64, 68, 72, 76, 81, 86, 91, 98] | AF[50,90] AM[60,100] | N[1595];A[224] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4110 | kreatiniini,pikatesti | umol/l | umol/l | 756 | 426 | 100% | name+unit+values | 0 | [61, 68, 74, 80, 85, 93, 101, 112, 127] |  | A[262] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4111 | kreatiniini,plasma |  |  | 502 | 409 | 100% | name | 100 |  |  |  |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4112 | p-ck | u/l | u/l | 295984 | 131822 | 98% | name+unit+values | 0.04 | [43, 58, 71, 86, 104, 129, 169, 252, 539] | AF[35,210] AM[40,280] MF[35,210] MM[50,400] | N[50705];A[57995];L[5150];H[15697];HH[60] |  | P -Kreatiinikinaasi |  | Plasma |  | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma |
-| 4113 | p-ck |  |  | 4617 | 3543 | 2% | name | 100 |  | AF[35,210] AM[40,280] | N[76];A[843];L[242] | ABOVE 3%, BELOW 9% | P -Kreatiinikinaasi |  | Plasma |  | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma |
-| 4114 | p-ck-mbm | ug/l | ug/l | 78709 | 33519 | 97% | name+unit+values | 0.02 | [1.1, 1.5, 1.9, 2.2, 2.8, 3.4, 4.4, 7, 17] | AF[0,7] AM[0,7] MF[0,7] MM[0,7] | N[3712];A[13638];H[2733];HH[15] |  | P -Kreatiinikinaasi, MB-alayksikkö, massa |  | Plasma |  | Creatine kinase.MB [Mass/volume] in Serum or Plasma |
-| 4115 | p-ck-mbm |  |  | 2434 | 2050 | 3% | name | 100 |  | AF[0,7] AM[0,7] MF[0,7] MM[0,7] | N[605];A[57] | ABOVE <1%, BELOW 83% | P -Kreatiinikinaasi, MB-alayksikkö, massa |  | Plasma |  | Creatine kinase.MB [Mass/volume] in Serum or Plasma |
-| 4116 | p-krea | umol | umol | 1295 | 373 | 0% | name+unit+values | 0 | [57, 63, 67, 71, 76, 82, 88, 98, 120] | AF[50,90] AM[60,105] | A[314] |  | P -Kreatiniini |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4117 | p-krea | umol/l | umol/l | 8353154 | 426647 | 98% | name+unit+values | 0.02 | [54, 60, 66, 71, 76, 83, 91, 104, 135] | AF[50,90] AM[60,100] MF[10,76] MM[10,76] | N[1667513];A[1724765];AA[35];L[281417];H[746279];HH[13970] |  | P -Kreatiniini |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4118 | p-krea |  |  | 132904 | 61330 | 2% | name | 100 |  | AF[50,90] AM[60,100] MF[50,90] MM[35,95] | N[2226];A[14674];AA[8];L[415];H[57] | ABOVE <1%, BELOW <1% | P -Kreatiniini |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4119 | p-krea+gfr,p-krea | umol/l | umol/l | 5036 | 713 | 99% | name+unit+values | 0 | [57, 63, 68, 72, 77, 83, 90, 100, 122] | AF[40,90] | N[3742];L[145];H[1149] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4120 | p-krea+gfr,pt-gfre | ml/min/173m2 | ml/min/173m2 | 4246 | 664 | 99% | name+unit+values | 0 | [44, 55, 63, 69, 76, 81, 87, 92, 101] | AF[70,] AM[60,] | N[2465];L[1699] |  |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
-| 4121 | p-krea+gfr,pt-gfre-md | ml/min/173m2 | ml/min/173m2 | 501 | 259 | 67% | name+unit+values | 0 | [40, 51, 58, 64, 70, 76, 82, 90, 103] | AF[60,] AM[60,] | N[270];L[169] |  |  |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD) |
-| 4122 | p-kreatiinikinaasi | u/l | u/l | 4785 | 3172 | 99% | name+unit+values | 0.04 | [42, 56, 70, 84, 100, 124, 160, 237, 483] | AF[35,210] AM[40,280] | N[114];A[1259] |  |  |  | Plasma |  | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma |
-| 4123 | p-kreatiniini | umol/l | umol/l | 173230 | 44585 | 100% | name+unit+values | 0 | [55, 61, 67, 72, 77, 83, 91, 104, 131] | AF[50,90] AM[60,100] | N[46206];A[39547];L[2783];H[13365] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4124 | p-kreatiniini,plasmasta | umol/l | umol/l | 2364 | 1697 | 100% | name+unit+values | 0 | [54, 61, 67, 71, 76, 82, 90, 102, 130] | AF[50,90] | N[1614];H[578] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4125 | p-kreatiniinitykslab | umol/l | umol/l | 932 | 840 | 100% | name+unit+values | 0 | [55, 60, 63, 66, 69, 72, 76, 80, 86] | AF[50,90] | N[860];A[72] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4126 | p-kreatiniinitykslab(sis.gfreepi) | umol/l | umol/l | 2157 | 1689 | 100% | name+unit+values | 0 | [56, 60, 63, 67, 69, 72, 76, 80, 87] | AF[50,90] | N[2004];A[153] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4127 | pd-krea | umol/l | umol/l | 1008 | 168 | 97% | name+unit+values | 0.4 | [184, 257, 317, 370, 416, 474, 550, 651, 796] |  | N[96] |  | Pd-Kreatiniini |  | Peritoneal dialysis fluid |  | Creatinine [Moles/volume] in Peritoneal dialysis fluid |
-| 4128 | s-ck | u/l | u/l | 12713 | 9676 | 99% | name+unit+values | 0 | [55, 69, 81, 94, 109, 128, 154, 197, 289] | AF[35,210] AM[40,280] MF[35,210] | N[3865];A[206];L[214];H[1393] |  | S -Kreatiinikinaasi |  | Serum |  | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma |
-| 4129 | s-krea | umol/l | umol/l | 17889 | 11078 | 95% | name+unit+values | 0 | [58, 64, 68, 72, 76, 81, 86, 93, 107] | AF[50,90] AM[60,100] MF[15,90] | N[12939];A[75];L[337];H[2797] |  | S -Kreatiniini |  | Serum |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4130 | s-krea |  |  | 973 | 830 | 5% | name | 95.27 |  | AF[40,90] AM[60,100] | L[10];H[43] |  | S -Kreatiniini |  | Serum |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4131 | s-kreatiniini | umol/l | umol/l | 927 | 830 | 98% | name+unit+values | 0 | [57, 63, 67, 71, 75, 79, 84, 90, 99] | AF[50,90] AM[60,100] | N[804];H[78] |  |  |  | Serum |  | Creatinine [Moles/volume] in Serum or Plasma |
-| 4132 | se-krea | umol/l | umol/l | 827 | 352 | 97% | name+unit+values | 0.36 | [49, 68, 90, 140, 255, 331, 414, 523, 775] |  | N[7] |  | Se-Kreatiniini |  | Secretion |  | Creatinine [Moles/volume] in Body fluid |
-| 4133 | u-krea | mmol/l | mmol/l | 548673 | 155475 | 98% | name+unit+values | 0.02 | [3.1, 4.1, 5, 5.9, 6.9, 8, 9.4, 11.4, 14.7] | AF[1.7,19.4] AM[2.3,23.5] | N[94459];A[3250];L[3168];H[2208] |  | U -Kreatiniini |  | Urine |  | Creatinine [Moles/volume] in Urine |
-| 4134 | u-krea | umol/l | umol/l | 4279 | 2778 | 1% | name+unit+values | 0 | [3114, 4108, 4962, 5881, 6826, 7935, 9290, 11120, 14040] |  | N[325] |  | U -Kreatiniini |  | Urine |  | Creatinine [Moles/volume] in Urine |
-| 4135 | u-krea |  |  | 5815 | 4800 | 1% | name | 100 |  | AF[1.7,19.4] AM[2.3,23.5] | N[287];A[18];L[14] | BELOW 1% | U -Kreatiniini |  | Urine |  | Creatinine [Moles/volume] in Urine |
-| 4136 | u-kreatiniini | mmol/l | mmol/l | 44285 | 26174 | 98% | name+unit+values | 0 | [3.3, 4.2, 5, 5.9, 6.7, 7.7, 9, 10.7, 13.4] | AF[1.7,19.4] AM[2.3,23.5] | N[4559];A[163] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
-| 4137 | u-kreatiniini |  |  | 691 | 183 | 2% | name | 100 |  |  | N[7] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
-| 4138 | u-kreatiniinimmol/l(u-albkre) | mmol/l | mmol/l | 1616 | 1116 | 99% | name+unit+values | 0 | [3.1, 4.1, 5, 5.8, 6.7, 7.8, 9.1, 10.68, 13.3] |  | N[32] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 4084 | -bil | umol/l | umol/l | 453 | 284 | 82% | name+unit+values | 0 | [8, 11, 18, 25, 36, 52, 90, 156, 425] |  | N[149] |  | -Bilirubiini |  |  |  | Bilirubin.total [Moles/volume] |
+| 4085 | bilirubiini | umol/l | umol/l | 3763 | 2568 | 95% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 12, 16, 24] | AF[5,25] | N[3126];A[15];L[302];H[320] |  |  |  |  |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4086 | bilirubiini |  |  | 213 | 150 | 5% | name | 100 |  | AF[5,25] | N[28];L[12] | BELOW 6% |  |  |  |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4087 | cb-bil | umol/l | umol/l | 331 | 151 | 7% | name+unit+values | 0 | [11, 20, 22, 26, 33, 45, 104, 156, 214] |  |  |  | cB-Bilirubiini |  | Capillary blood |  | Bilirubin.total [Moles/volume] in Capillary blood |
+| 4088 | cb-bil |  |  | 4257 | 1921 | 93% | name | 100 |  |  | N[6] | BELOW 20% | cB-Bilirubiini |  | Capillary blood |  | Bilirubin.total [Moles/volume] in Capillary blood |
+| 4089 | ferritiini | ug/l | ug/l | 434 | 364 | 82% | name+unit+values | 0 | [20, 31, 42, 53, 65, 81, 99, 145, 235] | AF[13,150] AM[30,400] | N[349];A[85] |  |  |  |  |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4090 | fp-bil | umol/l | umol/l | 111 | 83 | 100% | name+unit+values | 0 | [5, 6.4, 7.1, 8.7, 9.4, 10.2, 12, 14.8, 27.4] |  | A[25] |  |  | Bilirubiini; -Bilirubiini | Fasting plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma --fasting |
+| 4091 | fp-insu | mu/l | mu/l | 1965 | 1261 | 93% | name+unit+values | 0.46 | [4, 5, 7, 9, 12, 14.4, 19, 24, 36] | AF[2.6,25] AM[3,25] | N[247];A[362];H[11] |  | fP-Insuliini |  | Fasting plasma |  | Insulin [Units/volume] in Serum or Plasma --fasting |
+| 4092 | fp-insu |  |  | 157 | 118 | 7% | name+values | 37.58 | [7, 8, 12, 14, 17, 20, 23, 27, 34] | AF[2.6,25] AM[2.6,25] | A[35] | BELOW 15% | fP-Insuliini |  | Fasting plasma |  | Insulin [Units/volume] in Serum or Plasma --fasting |
+| 4093 | fs-gastr | pmol/l | pmol/l | 1226 | 667 | 84% | name+unit+values | 0.08 | [7, 9, 11, 13, 17, 25, 39, 70.5, 144.4] | AF[6.2,54.8] | N[199];A[270];H[40] |  | fS-Gastriini |  | Fasting serum |  | Gastrin [Moles/volume] in Serum or Plasma --fasting |
+| 4094 | fs-gastr |  |  | 235 | 169 | 16% | name | 86.38 |  |  | N[30];A[100];H[9] | ABOVE 19%, BELOW 50% | fS-Gastriini |  | Fasting serum |  | Gastrin [Moles/volume] in Serum or Plasma --fasting |
+| 4095 | fs-insu | mu/l | mu/l | 611 | 338 | 93% | name+unit+values | 0 | [4.8, 6.2, 7.7, 9.3, 10.9, 12.9, 15.5, 18.1, 22.9] | AF[2,20] AM[2,20] | N[56];A[147] |  | fS-Insuliini |  | Fasting serum |  | Insulin [Units/volume] in Serum or Plasma --fasting |
+| 4096 | p-bil | umol/l | umol/l | 1529325 | 232829 | 97% | name+unit+values | 0.08 | [5, 6, 7, 8, 9, 11, 13, 17, 25] | AF[4,21] AM[4,21] MF[0,20] MM[0,20] | N[365773];A[158974];L[7781];H[69073];HH[556] |  | P -Bilirubiini |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4097 | p-bil |  |  | 52876 | 22435 | 3% | name | 100 |  | AF[5,21] AM[5,21] MF[4,20] MM[0,20] | N[10122];A[4713];L[328] | BELOW 69% | P -Bilirubiini |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4098 | p-bil-kj | umol/l | umol/l | 137438 | 48001 | 91% | name+unit+values | 0.13 | [3, 3, 4, 4, 5, 6, 8, 11, 25] | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[25541];A[38675];H[25057] |  | P -Bilirubiinikonjugaatit |  | Plasma | Conjugated | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
+| 4099 | p-bil-kj |  |  | 13749 | 7950 | 9% | name | 100 |  | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[4772];A[468];H[65] | ABOVE <1%, BELOW 86% | P -Bilirubiinikonjugaatit |  | Plasma | Conjugated | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
+| 4100 | p-bilirubiini | umol/l | umol/l | 25741 | 7795 | 99% | name+unit+values | 0 | [5, 7, 8, 9, 10, 12, 14, 17, 26] | AF[0,20] AM[0,20] MF[,20] MM[,20] | N[344];A[3708];H[32] |  |  |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4101 | p-bilirubiini |  |  | 317 | 236 | 1% | name | 100 |  | AF[0,21] AM[0,21] |  | BELOW 58% |  |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4102 | p-bilirubiinikonjugaatit | umol/l | umol/l | 2738 | 1360 | 90% | name+unit+values | 0 | [3, 3, 4, 4, 5, 6, 8, 11, 28] | AF[0,5] AM[0,5] | N[45];A[1304];H[13] |  |  |  | Plasma |  | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
+| 4103 | p-bilirubiinikonjugaatit |  |  | 308 | 228 | 10% | name | 100 |  | AF[0,5] AM[0,5] | N[8] | BELOW 90% |  |  | Plasma |  | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
+| 4104 | p-ferrit | ug/l | ug/l | 540652 | 166097 | 99% | name+unit+values | 0.01 | [14, 23, 33, 47, 65, 92, 134, 210, 389] | AF[13,150] AM[30,400] MF[6,70] MM[6,320] | N[150042];A[101851];L[29528];H[46406] |  | P -Ferritiini |  | Plasma |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4105 | p-ferrit |  |  | 6599 | 5533 | 1% | name | 100 |  | AF[15,125] AM[30,400] MF[6,70] MM[6,320] | N[158];A[470];L[857];H[54] | ABOVE <1%, BELOW 19% | P -Ferritiini |  | Plasma |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4106 | p-ferritiini | ug/l | ug/l | 18667 | 10201 | 100% | name+unit+values | 0 | [15, 23, 33, 45, 61, 84, 122, 185, 327] | AF[13,150] AM[30,400] | N[4857];A[4482];L[590];H[818] |  |  |  | Plasma |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4107 | p-insu | mu/l | mu/l | 574 | 175 | 88% | name+unit+values | 1.39 | [4, 6, 8.7, 12, 17, 26, 41, 73, 153] |  | N[68];A[18] |  | P -Insuliini |  | Plasma |  | Insulin [Units/volume] in Serum or Plasma |
+| 4108 | s-bil | umol/l | umol/l | 17836 | 13504 | 99% | name+unit+values | 0 | [5.6, 7, 8, 9, 10, 11.5, 13.1, 16, 22.3] | AF[5,25] AM[5,25] MF[5,25] | N[6198];A[354];L[822];H[1077] |  | S -Bilirubiini |  | Serum |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4109 | s-bil |  |  | 195 | 179 | 1% | name | 83.59 |  | AF[5,25] AM[5,25] | A[12];L[89] | BELOW 64% | S -Bilirubiini |  | Serum |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
+| 4110 | s-bil-kj | umol/l | umol/l | 4825 | 3815 | 93% | name+unit+values | 0 | [2.2, 3, 3, 3.7, 4, 4.8, 5.4, 6.8, 9] | AF[,5] AM[,5] MF[,5] | N[1074];A[139];H[1390] |  | S -Bilirubiinikonjugaatit |  | Serum | Conjugated | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
+| 4111 | s-bil-kj |  |  | 340 | 325 | 7% | name | 100 |  | AF[,5] AM[,5] | N[46] | BELOW 95% | S -Bilirubiinikonjugaatit |  | Serum | Conjugated | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
+| 4112 | s-ferrit | ug/l | ug/l | 256560 | 105831 | 98% | name+unit+values | 0 | [14, 22, 30.9, 40, 51, 65, 85.3, 120, 194] | AF[13,150] AM[28,370] MF[10,150] MM[22,322] | N[81784];A[18883];AA[8];L[10953];H[14089] |  | S -Ferritiini |  | Serum |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4113 | s-ferrit |  |  | 4646 | 3564 | 2% | name+values | 83.21 | [6, 8, 10, 15, 27.7, 70.7, 145, 224, 371] | AF[15,125] AM[20,195] | N[87];A[954];L[1764] | ABOVE <1%, BELOW 55% | S -Ferritiini |  | Serum |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4114 | s-ferritiini | ug/l | ug/l | 751 | 465 | 98% | name+unit+values | 0.8 | [9, 14, 20, 30, 40, 55, 71, 100, 167] | AF[10,291] | N[603];A[134] |  |  |  | Serum |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4115 | s-ferritiini(pi) | ug/l | ug/l | 267 | 147 | 100% | name+unit+values | 0 | [20, 32, 39, 47, 63, 79, 108, 144, 207] | AF[13,150] AM[30,400] | N[215];A[52] |  |  |  | Serum |  | Ferritin [Mass/volume] in Serum or Plasma |
+| 4116 | s-hepsid | nmol/l | nmol/l | 946 | 562 | 83% | name+unit+values | 0.42 | [1, 2, 3.1, 4.2, 5.3, 6.8, 8.4, 11.2, 15.9] | AF[0.4,9.2] AM[1.1,15.6] | N[278];A[89];L[17];H[117] |  | S -Hepsidiini |  | Serum |  | Hepcidin [Moles/volume] in Serum or Plasma |
+| 4117 | s-hepsid |  |  | 172 | 154 | 15% | name | 73.26 |  | AF[0.4,9.2] | A[68];L[46] | BELOW 63% | S -Hepsidiini |  | Serum |  | Hepcidin [Moles/volume] in Serum or Plasma |
+| 4118 | s-histidiini | mmol/l | mmol/l | 265 | 243 | 100% | name+unit+values | 0 | [0.074, 0.077, 0.079, 0.081, 0.083, 0.085, 0.087, 0.089, 0.093] | AF[0.06,0.11] AM[0.06,0.11] | N[265] |  |  |  | Serum |  | Histidine [Moles/volume] in Serum or Plasma |
+| 4119 | s-inhibb | ng/l | ng/l | 1710 | 716 | 53% | name+unit+values | 4.74 | [18, 26.5, 39, 54, 72, 94, 123, 168, 237] |  | N[377];A[67];L[44];H[102] |  | S -Inhibiini B |  | Serum |  | Inhibin B [Mass/volume] in Serum or Plasma |
+| 4120 | s-inhibb |  |  | 1528 | 592 | 47% | name | 100 |  |  | N[441];A[31] | ABOVE 1%, BELOW 93% | S -Inhibiini B |  | Serum |  | Inhibin B [Mass/volume] in Serum or Plasma |
+| 4121 | s-insu | mu/l | mu/l | 8592 | 2370 | 97% | name+unit+values | 0 | [4, 7, 10.1, 14.2, 20.6, 31, 52, 79, 131] | AF[2,20] AM[2,20] MF[2,20] MM[2,20] | N[977];A[1418];L[112];H[471] |  | S -Insuliini |  | Serum |  | Insulin [Units/volume] in Serum or Plasma |
+| 4122 | s-insu |  |  | 240 | 176 | 3% | name+values | 53.75 | [3.6, 4.9, 7.1, 10.7, 14.5, 17.7, 26, 33.9, 44.8] | AF[2,20] AM[2,20] MF[2,20] MM[2,20] | A[45];L[20];H[21] | BELOW 15% | S -Insuliini |  | Serum |  | Insulin [Units/volume] in Serum or Plasma |
+| 4123 | s-karni | umol/l | umol/l | 350 | 114 | 96% | name+unit+values | 0 | [18, 26, 30, 34, 37, 40, 45, 50, 56] |  | N[127];A[50];L[7] |  | S -Karnitiini |  | Serum |  | Carnitine.total [Moles/volume] in Serum or Plasma |
+| 4124 | s-karni-v | umol/l | umol/l | 364 | 119 | 98% | name+unit+values | 0 | [12, 17, 20, 22.33, 25, 28, 31, 35, 43] |  | N[107];A[66];L[22];H[12] |  | S -Karnitiini, vapaa |  | Serum | Free or unconjugated | Carnitine.free [Moles/volume] in Serum or Plasma |
+| 4125 | s-lamotri | umol/l | umol/l | 2753 | 1293 | 87% | name+unit+values | 0.07 | [5.1, 7.8, 10, 12.8, 15.2, 18, 22, 26.8, 34] | AF[12,59] AM[12,59] | N[560];A[323];L[22] |  | S -Lamotrigiini |  | Serum |  | Lamotrigine [Moles/volume] in Serum or Plasma |
+| 4126 | s-lamotri |  |  | 425 | 267 | 13% | name+values | 32.71 | [5.1, 7.8, 9.4, 12, 15, 17.6, 21.5, 25, 30.9] | AF[10,60] AM[10,60] | N[19];A[89] | BELOW 16% | S -Lamotrigiini |  | Serum |  | Lamotrigine [Moles/volume] in Serum or Plasma |
+| 4127 | s-lamotrigiini | umol/l | umol/l | 161 | 88 | 87% | name+unit+values | 0 | [5, 8, 10, 12, 14.8, 17, 23, 25, 31] |  | A[26] |  |  |  | Serum |  | Lamotrigine [Moles/volume] in Serum or Plasma |
+| 4128 | se-bil | umol/l | umol/l | 526 | 266 | 84% | name+unit+values | 1.33 | [9, 13, 16, 20, 26, 36, 57, 118, 329] |  |  |  |  | Bilirubiini; -Bilirubiini | Secretion |  | Bilirubin.total [Moles/volume] in Body fluid |
+| 4129 | se-bil |  |  | 102 | 68 | 16% | name | 100 |  |  |  | BELOW 53% |  | Bilirubiini; -Bilirubiini | Secretion |  | Bilirubin.total [Moles/volume] in Body fluid |
+| 4130 | u-bil |  |  | 441 | 198 | 100% | name | 100 |  |  |  |  |  | Bilirubiini; -Bilirubiini | Urine |  | Bilirubin in Urine |
+| 4131 | u-bil-o | estimate | estimate | 230 | 30 | 21% | name+unit | 3.04 |  |  |  |  | U -Bilirubiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Bilirubin [Presence] in Urine |
+| 4132 | u-bil-o |  |  | 842 | 262 | 79% | name | 100 |  |  | N[126] | POS 2%, NEG 93% | U -Bilirubiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Bilirubin [Presence] in Urine |
 

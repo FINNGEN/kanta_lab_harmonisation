@@ -1,388 +1,393 @@
 {
   "rows": [
     {
-      "row_id": 4681,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, 96.78% missing values, and pos_neg_p POS 3%, NEG 95% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in osatutk.",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4682,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 11%, NEG 89% ; in Urine bcs virtsasta in TEST_NAME ; no explicit analytical method stated in vieritesti",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3035350",
-          "reason": "vieritesti (point-of-care test) in urine is typically performed by test strip"
-        }
-      ]
-    },
-    {
-      "row_id": 4683,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, deciles 5.4-17, and reference range AM[4,11] ; in Capillary blood bcs cp- and ihopistosn (skin puncture) in TEST_NAME ; no explicit device method stated in vieritestihoitoyksikössä",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001501",
-          "reason": "vieritestihoitoyksikössä (POC test in care unit) for capillary glucose is usually performed by glucometer and has 15.7M records"
-        }
-      ]
-    },
-    {
-      "row_id": 4684,
-      "omop_concept_id": "3045424",
-      "omop_concept_name": "Erythrocytes [Presence] in Urine",
-      "reasoning": "Erythrocytes bcs erytrosyytit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, 100% missing values, and pos_neg_p POS 37%, NEG 41% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in vieritesti",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4685,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, 88.97% missing values (ordinal deciles 2-3), and pos_neg_p POS 11%, NEG 87% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in osatutk.",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4686,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 11%, NEG 89% ; in Urine bcs virtsasta in TEST_NAME ; no explicit analytical method stated in vieritesti",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009261",
-          "reason": "vieritesti (POC test) in urine is typically performed by test strip"
-        }
-      ]
-    },
-    {
-      "row_id": 4687,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, 100% missing values, and pos_neg_p NEG 56% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in vieritesti",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4688,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, 100% missing values, and pos_neg_p POS 10%, NEG 88% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in osatutk.",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4689,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 14%, NEG 86% ; in Urine bcs virtsasta in TEST_NAME ; no explicit analytical method stated in vieritesti",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3021601",
-          "reason": "vieritesti (POC test) in urine is typically performed by test strip"
-        }
-      ]
-    },
-    {
-      "row_id": 4690,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-91, and reference range AF[0,10] ; in Serum or Plasma bcs prefix p- (Plasma) ; no explicit analytical method stated in -hy,osoitushoitoyksikössä",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "osoitushoitoyksikössä (POC testing in care unit) may use whole blood or plasma"
-        },
-        {
-          "omop_concept_id": "1469985",
-          "reason": "POC CRP in a care unit may use a rapid immunoassay method"
-        }
-      ]
-    },
-    {
       "row_id": 4691,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs reference range AF[0,10] and pos_neg_p ABOVE 2%, BELOW 98% (censored numeric values) ; in Serum or Plasma bcs prefix p- (Plasma) ; no explicit analytical method stated in -hy,osoitushoitoyksikössä",
-      "certainty": "medium",
+      "omop_concept_id": "3004309",
+      "omop_concept_name": "Sample hemolyzed [Presence] of Serum or Plasma Qualitative",
+      "reasoning": "Sample hemolyzed bcs -näythem (näyte + hemolyysi) ; [Presence] Qualitative bcs no numeric values (value_missing_p 100) and hemolysis status is qualitative ; of Serum or Plasma bcs no specimen stated in -näythem beyond generic specimen (näyt) so standard Serum or Plasma hemolysis LOINC chosen",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "1091617",
-          "reason": "osoitushoitoyksikössä (POC testing in care unit) may use whole blood or plasma"
-        },
-        {
-          "omop_concept_id": "1469985",
-          "reason": "POC CRP in a care unit may use a rapid immunoassay method"
+          "omop_concept_id": "4039373",
+          "reason": "SNOMED Examination of specimen for hemolysis matches generic specimen without narrowing to Serum or Plasma, though LOINC is preferred and 3004309 has 6,822,150 records vs 0."
         }
       ]
     },
     {
       "row_id": 4692,
-      "omop_concept_id": "3022217",
-      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
-      "reasoning": "INR bcs inr in TEST_NAME and UNIT 1 ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard LOINC method for INR (only coagulation assay candidates exist)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3042605",
-          "reason": "-hy,hoitoyksikkö (POC in care unit) may run on whole blood or plasma"
-        },
-        {
-          "omop_concept_id": "3051593",
-          "reason": "POC INR in care units is frequently measured from capillary blood"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/pre-analytical specimen handling code (-näytkäs = näytteen käsittely), not a laboratory measurement, and no candidate represents specimen handling.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4693,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs proteiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 37%, NEG 56% ; in Urine bcs virtsasta in TEST_NAME ; no explicit analytical method stated in vieritesti",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3014051",
-          "reason": "vieritesti (POC test) in urine is typically performed by test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for bone marrow specimen collection (bm-notto = luuydinnäytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4694,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs proteiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, 88.92% missing values (ordinal deciles 1-2), and pos_neg_p POS 11%, NEG 87% ; in Urine bcs virtsasta in TEST_NAME ; no method stated in osatutk.",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for gynecological specimen collection (gyn.notto = gynekologinen näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4695,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME and deciles 1.01-1.025 ; of Urine bcs virtsasta in TEST_NAME ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for drug-screen specimen collection (huumn.otto = huumausainenäytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4696,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME, deciles 1.008-1.025, and reference range AF[1,1.03] ; of Urine bcs virtsasta in TEST_NAME ; no method stated in osatutk.",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (n-otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4697,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME and deciles 1.01-1.025 ; of Urine bcs virtsasta in TEST_NAME ; no explicit analytical method stated in vieritesti",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000330",
-          "reason": "vieritesti (POC test) and 0.005 value steps suggest a urine test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (n.otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4698,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs kval in TEST_NAME, 100% missing values, and pos_neg_p NEG 90% ; in Urine bcs prefix u- ; no explicit analytical method stated in vieritestihoitoyksikössä",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3035350",
-          "reason": "vieritestihoitoyksikössä (POC test in care unit) in urine is typically performed by test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (notto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4699,
-      "omop_concept_id": "3045424",
-      "omop_concept_name": "Erythrocytes [Presence] in Urine",
-      "reasoning": "Erythrocytes bcs erytrosyytit in TEST_NAME ; [Presence] bcs kval in TEST_NAME, 100% missing values, and pos_neg_p POS 48%, NEG 49% ; in Urine bcs prefix u- ; no method stated in vieritestihoitoyksikössä",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for clinic/counseling specimen collection (notto,neuv = näytteenotto, neuvola/neuvonta), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4700,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Presence] bcs kval in TEST_NAME, 100% missing values, and pos_neg_p NEG 86% ; in Urine bcs prefix u- ; no explicit analytical method stated in vieritestihoitoyksikössä",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009261",
-          "reason": "vieritestihoitoyksikössä (POC test in care unit) in urine is typically performed by test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection at TYKS (notto,tyks = näytteenotto, TYKS), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4701,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs happamuusaste in TEST_NAME and deciles 5.5-7 ; of Urine bcs prefix u- ; no explicit analytical method stated in vieritestihoitoyksikössä",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022621",
-          "reason": "vieritestihoitoyksikössä (POC test in care unit) and 0.5 pH steps suggest a urine test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for isolation/special specimen collection (notto/eris = näytteenotto, eristys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4702,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs kval in TEST_NAME, 100% missing values, and pos_neg_p NEG 61% ; in Urine bcs prefix u- ; no method stated in vieritestihoitoyksikössä",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for outpatient clinic specimen collection (nottopkl = näytteenotto, poliklinikka), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4703,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs liuska,seulontahoitoyksiköt (dipstick screening in care units) in TEST_NAME and 100% missing values ; - Urine bcs prefix u-",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for blood test specimen collection (nottoverikoe = näytteenotto verikoe), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4704,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs kval in TEST_NAME, 100% missing values, and pos_neg_p NEG 84% ; in Urine bcs prefix u- ; no explicit analytical method stated in vieritestihoitoyksikössä",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3021601",
-          "reason": "vieritestihoitoyksikössä (POC test in care unit) in urine is typically performed by test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/pre-analytical specimen handling code (näyt.käsit = näytteen käsittely), not a laboratory measurement, and no candidate represents specimen handling.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4705,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs proteiini in TEST_NAME ; [Presence] bcs kval in TEST_NAME, 100% missing values, and pos_neg_p POS 34%, NEG 64% ; in Urine bcs prefix u- ; no explicit analytical method stated in vieritestihoitoyksikössä",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3014051",
-          "reason": "vieritestihoitoyksikössä (POC test in care unit) in urine is typically performed by test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näyt.ot-1 = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4706,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME, UNIT 1, deciles 1.01-1.025, and reference ranges 1-1.02 ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näyt.ot. = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4707,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME, reference ranges AF[1,1.03] AM[1,1.03], and pos_neg_p ABOVE 50%, BELOW 25% ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näyt.otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4708,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME, deciles 1.01-1.025 (81.78% numeric despite kval), and reference ranges 1-1.03 ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Ambiguous local specimen/administrative code (näyte = specimen/sample) with no unit or values, cannot determine whether it represents a specimen type observation or a local sample order/label.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4709,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME and deciles 1.01-1.025 (88.79% numeric despite kval) ; of Urine bcs prefix u- ; no explicit analytical method stated in vierit.hoitoyksikös",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000330",
-          "reason": "vierit.hoitoyksikös (POC test in care unit) and 0.005 value steps suggest a urine test strip"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local logistics/administrative code for specimen transport (näytekulje = näytekuljetus), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4710,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME, deciles 1.011-1.028 (kg/l is numerically 1:1 with specific gravity), and reference ranges 1.01-1.02 ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näytt.otto = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4711,
-      "omop_concept_id": "3000330",
-      "omop_concept_name": "Specific gravity of Urine by Test strip",
-      "reasoning": "Specific gravity bcs suhteellinentiheys in TEST_NAME and deciles 1.005-1.025 ; of Urine bcs prefix u- ; by Test strip bcs stix in TEST_NAME and 0.005 value steps",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/reporting code for a specimen statement/report (näytteenlausunto), not a numeric/coded laboratory analyte measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4712,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT 1, and deciles 1.007-1.024 ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näytteenot = näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4713,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT kg/l, deciles 1.01-1.025, and reference ranges 1.01-1.02 ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection (näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4714,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT kg/l (from g/ml), deciles 1.01-1.025, and reference ranges 1.01- ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection at NordLab (näytteenotto(nordlab)), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4715,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT ratio, and deciles 1.005-1.02 ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for specimen collection at ISLAB (näytteenottoislab), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4716,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, reference ranges 1-1.03, and pos_neg_p ABOVE 18%, BELOW 7% ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local billing code for specimen collection fee (näytteenottomaksu), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4717,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs u-suhti in TEST_NAME, deciles 1.011-1.028 (97.44% numeric despite -o), and reference ranges 1.01- ; of Urine bcs prefix u- ; no method stated in TEST_NAME",
-      "certainty": "high",
+      "omop_concept_id": "3026893",
+      "omop_concept_name": "Collection duration of Specimen",
+      "reasoning": "Collection duration bcs UNIT h and value_deciles [2, 3, 4, 4, 4, 5, 6, 7, 8] indicate time in hours despite code ottotapa literally meaning collection method ; of Specimen bcs no specimen stated in ottotapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "Collection duration of Urine has higher record_count and 2-8 h fits bladder incubation/collection duration, though ottotapa states no specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 4718,
+      "omop_concept_id": "3042242",
+      "omop_concept_name": "Collection method - Specimen",
+      "reasoning": "Collection method bcs ottotapa (Finnish for specimen collection method) ; - Specimen bcs no specimen stated in ottotapa",
+      "certainty": "medium",
       "alternatives": []
+    },
+    {
+      "row_id": 4719,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4720,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto-h = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4721,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto1 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4722,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto2 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4723,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto3 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4724,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-notto4 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4725,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for normal patient specimen collection (pt-nottono = potilaan näytteenotto, normaali), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4726,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for urgent patient specimen collection (pt-nottopä = potilaan näytteenotto, päivystys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4727,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for patient specimen collection (pt-näytott = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4728,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for normal patient specimen collection (pt-näytteenotto,normaali), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4729,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/procedure code for urgent patient specimen collection (pt-näytteenotto,päivystys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4730,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local billing code for default patient specimen collection fee (pt-näytteenottomaksu(oletus)), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4731,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for blood culture specimen collection (s-näytteenotto,veriviljely), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4732,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local procedure/order code for tissue specimen collection (ts-näytker = kudosnäytteen keräys), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4733,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local pre-analytical/administrative code for urine specimen handling/collection (u-näytk10), not an identifiable laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4734,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local pre-analytical/administrative code for urine specimen handling (u-näytkäs = virtsanäytteen käsittely), not a laboratory measurement, and no candidate fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4735,
+      "omop_concept_id": "3015749",
+      "omop_concept_name": "Type of Urine collection method",
+      "reasoning": "Collection method bcs ottotap (truncated ottotapa) ; Type bcs categorical collection method ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025954",
+          "reason": "Urinalysis specimen collection method has higher record_count (397,190 vs 153,390), though u-ottotap does not specifically state urinalysis."
+        }
+      ]
+    },
+    {
+      "row_id": 4736,
+      "omop_concept_id": "3015749",
+      "omop_concept_name": "Type of Urine collection method",
+      "reasoning": "Collection method bcs tutk/ottotapa ; Type bcs categorical collection method ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025954",
+          "reason": "Urinalysis specimen collection method has higher record_count (397,190 vs 153,390), though u-tutk/ottotapa does not specifically state urinalysis."
+        }
+      ]
     }
   ],
-  "reflection": "All 37 rows in group 104 were mapped to in-target LOINC concepts. Most rows are urinalysis components (ketones, erythrocytes, glucose, leukocytes, nitrite, protein, pH, specific gravity, and the dipstick screening panel `u-liuska,seulontahoitoyksiköt`), alongside capillary POC glucose (`cp-glukoosi`), POC CRP (`p-crp-hy`), and POC INR (`p-inr-hy`). The main judgment calls involve point-of-care qualifiers (`vieritesti`, `vieritestihoitoyksikössä`, `-hy,osoitushoitoyksikössä`, `-hy,hoitoyksikkö`): unless the test name explicitly named a device or method (such as `stix` on row 4711 `u-suhteellinentiheysstix`, which earned `by Test strip`), the methodless LOINC concept was chosen with the likely POC method (`by Test strip`, `by Glucometer`, `by Rapid immunoassay`) or broader specimen (`Platelet poor plasma or blood`, `Serum, Plasma or Blood`) noted in `alternatives`. For `u-suhteellinentiheys,kval` (4708, 4709) and `u-suhti-o` (4717), the low missing-value rates (2.56%-18.22%) and numeric deciles around 1.010-1.028 confirmed quantitative reporting despite the qualitative suffix. No candidate gaps blocked mapping, though having `Erythrocytes [Presence] in Urine by Test strip` or `Leukocytes [Presence] in Urine by Test strip` in the candidate pool would have been useful as alternatives for the POC urine rows (4684, 4687, 4699, 4702)."
+  "reflection": "Group 104 consists predominantly of Finnish administrative, billing, logistics, and specimen-collection procedure codes (`notto`, `näyt.otto`, `näytteenotto`, `näytteenottomaksu`, `näytekulje`, `näyt.käsit`, `näytteenlausunto`, `pt-notto*`) that are not laboratory Measurement observations and therefore were left unmapped (41 of 46 rows). Only five rows represent laboratory specimen attributes/observations and could be mapped: `-näythem` (4691) to `Sample hemolyzed [Presence] of Serum or Plasma Qualitative` (`3004309`, low certainty because `-näythem` does not specify Serum or Plasma and lacks a generic LOINC specimen hemolysis candidate), `ottotapa` with unit `h` and deciles 2–8 (4717) to `Collection duration of Specimen` (`3026893`), `ottotapa` without units (4718) to `Collection method - Specimen` (`3042242`), and `u-ottotap` / `u-tutk/ottotapa` (4735, 4736) to `Type of Urine collection method` (`3015749`). Filtering out non-measurement sampling/billing/handling codes upstream (or routing them to Procedure/Cost domains) would save substantial review effort in groups like this."
 }

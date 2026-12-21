@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,58 +158,48 @@ Here is group 83 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3815 | ab-happiosapaine | kpa | kpa | 503 | 360 | 99% | name+unit+values | 0 | [6.5, 7.3, 8, 8.6, 9.2, 10.2, 11.1, 12.8, 18.1] | AF[10,13] AM[10,13] | N[27];A[336];L[19];H[6] |  |  |  | Arterial blood |  |
-| 3816 | ab-happoemästase,laajapaketti |  |  | 663 | 403 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 3817 | ab-het-ion |  |  | 4940 | 2728 | 100% | name | 100 |  |  | N[1064];A[8] |  |  | Happoemästase ja elektrolyytit | Arterial blood | Ionized |
-| 3818 | ab-hiilidioksidiosapaine | kpa | kpa | 503 | 360 | 99% | name+unit+values | 0 | [4.2, 4.6, 4.9, 5.1, 5.3, 5.6, 5.8, 6.3, 7] | AF[4.5,6] AM[4.5,6] | N[81];A[193];L[15];H[8] |  |  |  | Arterial blood |  |
-| 3819 | ab-o2-sis | % | % | 5629 | 2464 | 84% | name+unit+values | 0 | [11.6, 12.6, 13.5, 14.4, 15.4, 16.3, 17.3, 18.5, 19.9] | AF[18,23] AM[18,23] | N[185];A[2560];L[419] |  | aB-Happisisältö |  | Arterial blood | Content |
-| 3820 | ab-o2-sis |  |  | 697 | 584 | 10% | name | 100 |  | AF[18,23] AM[18,23] |  |  | aB-Happisisältö |  | Arterial blood | Content |
-| 3821 | ab-pco2 | kpa | kpa | 429283 | 52761 | 98% | name+unit+values | 0 | [4.1, 4.5, 4.7, 5, 5.2, 5.4, 5.6, 5.9, 6.5] | AF[4.5,6] AM[4.5,6] MF[4.6,6] MM[4.6,6] | N[181931];A[51222];L[57712];LL[190];H[49515];HH[1490] |  | aB-Hiilidioksidiosapaine |  | Arterial blood |  |
-| 3822 | ab-pco2 |  |  | 10305 | 2806 | 2% | name | 100 |  | AF[4.5,6] AM[4.5,6] MM[4.5,6] | N[50];A[3180] | ABOVE <1% | aB-Hiilidioksidiosapaine |  | Arterial blood |  |
-| 3823 | ab-po2 | kpa | kpa | 428650 | 52730 | 98% | name+unit+values | 0 | [8.1, 9.1, 9.9, 10.6, 11.4, 12.5, 13.8, 16.2, 21.6] | AF[9.7,12.7] AM[9.7,12.7] MF[12,14] MM[12,14] | N[105565];A[91960];L[63015];LL[1531];H[121832];HH[387] |  | aB-Happiosapaine |  | Arterial blood |  |
-| 3824 | ab-po2 |  |  | 10304 | 2816 | 2% | name | 100 |  | AF[11,13] AM[11,13] MM[11,13] | N[56];A[7019] | BELOW <1% | aB-Happiosapaine |  | Arterial blood |  |
-| 3825 | b-pco2 | kpa | kpa | 35552 | 9169 | 97% | name+unit+values | 1.79 | [4.2, 4.5, 4.7, 4.9, 5.1, 5.3, 5.6, 5.9, 6.6] | AF[4.5,6] AM[4.5,6] MF[4.5,6] | A[12569] |  |  | Hiilidioksidiosapaine | Blood |  |
-| 3826 | b-pco2 |  |  | 1250 | 797 | 3% | name+values | 53.44 | [4.2, 4.5, 4.7, 4.9, 5.1, 5.4, 5.7, 6.2, 6.9] | AF[4.5,6] AM[4.5,6] MM[4.5,6] | A[251] |  |  | Hiilidioksidiosapaine | Blood |  |
-| 3827 | b-po2 | kpa | kpa | 35845 | 9220 | 97% | name+unit+values | 1.78 | [6.2, 7, 7.6, 8, 8.5, 8.9, 9.5, 10.2, 11.3] | AF[10,14.7] AM[10,14.7] MF[10,14.7] MM[10,14.7] | A[27367] |  |  | Happiosapaine | Blood |  |
-| 3828 | b-po2 |  |  | 1253 | 797 | 3% | name+values | 53.63 | [6.2, 6.8, 7.2, 7.6, 8, 8.4, 8.9, 9.5, 10.3] | AF[10,14.7] AM[10,14.7] MM[10,14.7] | A[526] |  |  | Happiosapaine | Blood |  |
-| 3829 | cb-het-ion |  |  | 18714 | 1915 | 100% | name | 100 |  |  | N[4152] |  | cB-Happoemästase ja elektrolyytit |  | Capillary blood | Ionized |
-| 3830 | cb-o2-sis | % | % | 7736 | 3214 | 90% | name+unit+values | 0 | [11.8, 13.2, 14.3, 15.2, 16, 16.9, 17.8, 18.8, 20.2] |  |  |  | cB-Happisisältö |  | Capillary blood | Content |
-| 3831 | cb-pco2 | kpa | kpa | 124716 | 31008 | 99% | name+unit+values | 0 | [4.2, 4.5, 4.8, 4.93, 5.1, 5.3, 5.6, 5.9, 6.6] | AF[4.5,6] AM[4.5,6] MF[4.6,6] MM[4.6,6] | N[16884];A[39372];L[3064];H[2640] |  | cB-Hiilidioksidiosapaine |  | Capillary blood |  |
-| 3832 | cb-pco2 |  |  | 1672 | 1330 | 1% | name | 100 |  | AF[4.5,6] AM[4.5,6] MF[4.5,6] MM[4.5,6] | N[68];A[87] |  | cB-Hiilidioksidiosapaine |  | Capillary blood |  |
-| 3833 | cb-po2 | kpa | kpa | 51879 | 12604 | 98% | name+unit+values | 0 | [6.3, 7, 7.6, 8.2, 8.7, 9.3, 9.9, 10.7, 11.9] | AF[9,14] AM[9,14] MF[11.3,13.3] MM[11.3,13.3] | N[5757];A[5097];L[89];LL[93];H[10] |  | cB-Happiosapaine |  | Capillary blood |  |
-| 3834 | cb-po2 |  |  | 1063 | 892 | 2% | name | 100 |  | AF[9,14] AM[9,14] | N[12];A[57] | BELOW 5% | cB-Happiosapaine |  | Capillary blood |  |
-| 3835 | emäsylimäärä,laskimoverestä,pikatesti | mmol/l | mmol/l | 528 | 386 | 53% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 5, 8] |  | A[251] |  |  |  |  |  |
-| 3836 | happamusaste,kapillaariverestä,pikatesti |  |  | 1506 | 614 | 100% | name+values | 0.4 | [7.35, 7.37, 7.39, 7.4, 7.41, 7.42, 7.44, 7.45, 7.47] | AF[7.35,7.45] AM[7.35,7.45] | A[419] |  |  |  |  |  |
-| 3837 | happamuusaste,kapillaariveri | ph | ph | 2142 | 908 | 97% | name+unit+values | 0.05 | [7.34, 7.36, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46] | AF[7.35,7.45] AM[7.35,7.45] MF[7.35,7.45] MM[7.35,7.45] | N[16];A[470];L[66];H[35] |  |  |  |  |  |
-| 3838 | happamuusaste,laskimoverestä,pikatesti |  |  | 999 | 660 | 100% | name+values | 1.4 | [7.3, 7.34, 7.36, 7.37, 7.39, 7.4, 7.41, 7.43, 7.45] |  | A[354] |  |  |  |  |  |
-| 3839 | happikyllästeisyys(hemoglobiini),kapillaariverestä,pikatesti | % | % | 1501 | 612 | 100% | name+unit+values | 0 | [76, 81, 85, 87, 89, 90, 91, 93, 95] |  |  |  |  |  |  |  |
-| 3840 | happiosapaine,kapillaariverestä,pikatesti | kpa | kpa | 1501 | 612 | 100% | name+unit+values | 0 | [6, 6, 7, 7, 7, 8, 8, 9, 10] |  |  |  |  |  |  |  |
-| 3841 | happiosapaine,kapillaariveri | kpa | kpa | 596 | 296 | 96% | name+unit+values | 0 | [6, 6.5, 7, 7.5, 7.9, 8.4, 8.8, 9.4, 10.5] |  | N[8] |  |  |  |  |  |
-| 3842 | happiosapaine,koneveri | kpa | kpa | 501 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 3843 | happiosapaine,laskimoveri | kpa | kpa | 3165 | 1600 | 95% | name+unit+values | 0 | [2.7, 3.1, 3.5, 3.8, 4.2, 4.7, 5.2, 6, 7.4] | AF[4,6.7] AM[4,6.7] | A[1774] |  |  |  |  |  |
-| 3844 | happisisältö,kapillaariveri | % | % | 7457 | 2836 | 94% | name+unit+values | 0 | [11.8, 13.1, 14.2, 15.1, 16, 16.9, 17.8, 18.9, 20.3] |  | N[21] |  |  |  |  |  |
-| 3845 | happisisältö,kapillaariveri |  |  | 507 | 371 | 6% | name | 100 |  |  |  |  |  |  |  |  |
-| 3846 | happisisältö,laskimoveri | % | % | 7621 | 3786 | 95% | name+unit+values | 0 | [4.2, 5.6, 6.9, 8.3, 9.5, 10.8, 12.2, 13.8, 15.8] | AF[13,18] AM[13,18] MM[13,18] | A[5880] |  |  |  |  |  |
-| 3847 | happisisältö,valtimoveri | % | % | 1009 | 556 | 92% | name+unit+values | 0 | [12.2, 13.5, 14.6, 15.5, 16.2, 17, 17.8, 18.7, 19.8] |  | A[592] |  |  |  |  |  |
-| 3848 | happoemästase,laskimoverestä |  |  | 2250 | 545 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3849 | happoemästasejahappi,kapillaariverestä |  |  | 1899 | 697 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3850 | happoemästasejahappi,laskimoverestä,pikatesti |  |  | 872 | 603 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3851 | hiilidioksidiosapaine,kapillaariveri | kpa | kpa | 596 | 296 | 96% | name+unit+values | 0 | [4.2, 4.5, 4.8, 4.9, 5.1, 5.3, 5.6, 5.9, 6.7] |  | A[207] |  |  |  |  |  |
-| 3852 | hiilidioksidiosapaine,koneveri | kpa | kpa | 503 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 3853 | hiilidioksidiosapaine,laskimoverestä,pikatesti | kpa | kpa | 985 | 653 | 99% | name+unit+values | 0 | [4.3, 4.7, 5, 5.2, 5.5, 5.7, 6, 6.4, 7] |  | A[595] |  |  |  |  |  |
-| 3854 | hiilidioksidiosapaine,laskimoveri | kpa | kpa | 3171 | 1602 | 95% | name+unit+values | 0 | [4.6, 5, 5.2, 5.5, 5.7, 5.9, 6.2, 6.4, 6.8] | AF[5.3,7.3] AM[5.3,7.3] | A[1103] |  |  |  |  |  |
-| 3855 | vb-happiosapaine | kpa | kpa | 2124 | 1064 | 100% | name+unit+values | 0 | [2.5, 3, 3.4, 3.8, 4.3, 4.8, 5.4, 6.2, 7.6] | AF[4,6.7] AM[4,6.7] MF[4,6.7] | N[75];A[1114];L[106];H[31] |  |  |  | Venous blood |  |
-| 3856 | vb-het-ion |  |  | 16881 | 3596 | 100% | name | 100 |  |  | N[4225] |  | vB-Happoemästase ja elektrolyytit |  | Venous blood | Ionized |
-| 3857 | vb-hiilidioksidiosapaine | kpa | kpa | 2384 | 1099 | 100% | name+unit+values | 0 | [4.8, 5.1, 5.4, 5.7, 5.9, 6.1, 6.4, 6.8, 7.4] | AF[5.3,7.3] AM[5.3,7.3] MF[5.3,7.3] | N[112];A[806];L[81];H[20] |  |  |  | Venous blood |  |
-| 3858 | vb-o2-sis | % | % | 15043 | 5549 | 47% | name+unit+values | 0 | [4.7, 6.3, 7.6, 8.8, 10, 11.2, 12.6, 14, 15.8] | AF[13,18] AM[13,18] MF[13,18] MM[13,18] | N[103];A[2458];L[119] |  | vB-Happisisältö |  | Venous blood | Content |
-| 3859 | vb-o2-sis | ml/l | ml/l | 15632 | 5642 | 49% | name+unit+values | 0 | [8.1, 12, 18.5, 56, 77, 94, 111, 130, 152] |  |  |  | vB-Happisisältö |  | Venous blood | Content |
-| 3860 | vb-o2-sis |  |  | 1037 | 857 | 3% | name | 98.46 |  | AF[13,18] AM[13,18] |  |  | vB-Happisisältö |  | Venous blood | Content |
-| 3861 | vb-pco2 | kpa | kpa | 208104 | 49733 | 99% | name+unit+values | 0 | [4.7, 5.1, 5.3, 5.6, 5.8, 6, 6.3, 6.6, 7.1] | AF[5.3,7.3] AM[5.3,7.3] MF[5.3,7.3] MM[5.3,7.3] | N[53439];A[45267];L[24878];LL[10];H[6062];HH[312] |  | vB-Hiilidioksidiosapaine |  | Venous blood |  |
-| 3862 | vb-pco2 |  |  | 2660 | 1801 | 1% | name | 100 |  | AF[5.3,7.3] AM[5.3,7.3] MF[5.3,7.3] MM[5.3,7.3] | N[148];A[26] | ABOVE <1% | vB-Hiilidioksidiosapaine |  | Venous blood |  |
-| 3863 | vb-po2 | kpa | kpa | 151068 | 41887 | 99% | name+unit+values | 0 | [2.8, 3.4, 3.8, 4.3, 4.7, 5.1, 5.7, 6.5, 8.2] | AF[4,6.7] AM[4,6.7] MF[4,6.7] MM[4,6.7] | N[28928];A[45794];L[17651];LL[376];H[12199];HH[78] |  | vB-Happiosapaine |  | Venous blood |  |
-| 3864 | vb-po2 |  |  | 1543 | 1290 | 1% | name | 100 |  | AF[4,6.7] AM[4,6.7] MF[4,6.7] MM[4,6.7] | N[67];A[41] | BELOW 2% | vB-Happiosapaine |  | Venous blood |  |
-| 3865 | zb-pco2 | kpa | kpa | 4840 | 734 | 82% | name+unit+values | 0 | [5.1, 5.5, 5.7, 5.9, 6.1, 6.3, 6.5, 6.8, 7.1] | AF[5,6.7] AM[5,6.7] | N[125];A[1152];H[32] |  | zB-Hiilidioksidiosapaine |  | Central blood |  |
-| 3866 | zb-pco2 |  |  | 1066 | 143 | 18% | name | 100 |  |  |  |  | zB-Hiilidioksidiosapaine |  | Central blood |  |
-| 3867 | zb-po2 | kpa | kpa | 4857 | 734 | 82% | name+unit+values | 0 | [3.8, 4.2, 4.4, 4.7, 4.9, 5.2, 5.4, 5.8, 6.4] | AF[4,6.1] AM[4,6.1] | N[72];A[1147];H[87] |  | zB-Happiosapaine |  | Central blood |  |
-| 3868 | zb-po2 |  |  | 1066 | 144 | 18% | name | 100 |  |  |  |  | zB-Happiosapaine |  | Central blood |  |
+| 3697 | -srp |  |  | 819 | 714 | 100% | name | 100 |  |  | A[6] | POS <1%, NEG 98% |  |  |  |  |
+| 3698 | b-hkrp | % | % | 1281 | 200 | 99% | name+unit+values | 0 | [35.4, 37.8, 39.4, 40.5, 41.5, 42.6, 43.7, 45, 46.8] | AF[35,46] AM[39,50] | N[1004];L[206] |  |  |  | Blood |  |
+| 3699 | b-qr-crp | mg/l | mg/l | 1925 | 790 | 51% | name+unit+values | 0 | [7, 10, 13, 17, 23, 33, 46, 64, 90] |  | H[29] |  |  |  | Blood |  |
+| 3700 | b-qr-crp |  |  | 1846 | 816 | 49% | name+values | 78.87 | [9, 11, 13, 17, 24, 32, 45, 64, 90] |  |  | ABOVE <1%, BELOW 77% |  |  | Blood |  |
+| 3701 | b-tt-inrv |  |  | 3466 | 162 | 100% | name+values | 0.35 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 3.3] | AF[2,3] AM[2,3] | A[914] |  |  |  | Blood |  |
+| 3702 | cb-tt-inrp |  |  | 7496 | 219 | 100% | name+values | 0.15 | [1.8, 2, 2.2, 2.4, 2.5, 2.7, 2.8, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  |
+| 3703 | cb-ttinrvt |  |  | 105 | 39 | 100% | name | 1.9 |  |  | A[59] |  |  |  | Capillary blood |  |
+| 3704 | cp-crp | mg/l | mg/l | 2412 | 889 | 75% | name+unit+values | 0 | [6, 9.4, 14, 19, 27, 38, 52, 72, 108] | AF[0,10] AM[0,10] | N[540];A[1872] |  |  | C-reaktiivinen proteiini |  |  |
+| 3705 | cp-crp |  |  | 820 | 543 | 25% | name | 100 |  | AF[0,10] AM[0,10] | N[773];A[47] | ABOVE 5%, BELOW 90% |  | C-reaktiivinen proteiini |  |  |
+| 3706 | e-mchcp | g/l | g/l | 1281 | 194 | 99% | name+unit+values | 0 | [315, 319, 322, 324, 327, 329, 333, 336, 340] | AF[320,355] AM[320,355] | N[1004];L[266];H[11] |  |  |  | Erythrocyte |  |
+| 3707 | e-mchp | pg | pg | 1279 | 194 | 99% | name+unit+values | 0 | [27.5, 28.5, 28.9, 29.4, 29.8, 30.3, 30.7, 31.3, 32.1] | AF[27,33] AM[27,33] | N[1146];L[92];H[41] |  |  |  | Erythrocyte |  |
+| 3708 | e-mcvp | fl | fl | 1282 | 194 | 99% | name+unit+values | 0 | [85, 86.9, 88.4, 89.5, 90.6, 92, 93.2, 94.5, 97.2] | AF[82,98] AM[82,98] | N[1126];L[56];H[100] |  |  |  | Erythrocyte |  |
+| 3709 | oma-crp | mg/l | mg/l | 23782 | 11341 | 63% | name+unit+values | 0 | [6, 8, 11, 16, 22, 30, 42, 61, 96] | AF[8,10] AM[8,10] | N[274];L[380];H[1565] |  |  | C-reaktiivinen proteiini |  |  |
+| 3710 | oma-crp |  |  | 13954 | 8690 | 37% | name | 100 |  | AF[8,10] AM[8,10] | N[151];L[1219];H[24] | ABOVE 2%, BELOW 93% |  | C-reaktiivinen proteiini |  |  |
+| 3711 | oma-p-crp |  | mg/l | 14773 | 6234 | 100% | name+unit+values | 38.72 | [6, 8, 11, 15, 21, 30, 43, 63, 96] |  |  | ABOVE 1%, BELOW 35% |  |  |  |  |
+| 3712 | p-at3-spr | % | % | 329 | 313 | 73% | name+unit+values | 0 | [87, 91, 95, 98, 100, 103, 107, 110, 116] | AF[87,111] | A[88] |  |  |  | Plasma |  |
+| 3713 | p-at3-spr |  |  | 124 | 118 | 27% | name+values | 5.65 | [91, 95, 99, 101, 104, 106, 108, 112, 116] | AF[87,111] AM[87,111] | A[32] |  |  |  | Plasma |  |
+| 3714 | p-hs-crp | mg/l | mg/l | 1316 | 502 | 95% | name+unit+values | 0 | [0.3, 0.5, 0.7, 1, 1.3, 1.8, 2.55, 3.8, 6.2] | AF[0,3] AM[0,3] | A[287];H[54] |  |  |  | Plasma |  |
+| 3715 | p-tt-inrp |  |  | 182 | 33 | 92% | name | 0.55 |  |  | N[158] |  |  |  | Plasma |  |
+| 3716 | p-tt-inrqc | inr | inr | 767 | 157 | 71% | name+unit+values | 0 | [1.9, 2, 2.2, 2.4, 2.5, 2.6, 2.8, 3.1, 3.5] | AF[0.9,1.2] AM[0.9,1.2] | A[759] |  |  |  | Plasma |  |
+| 3717 | p-tt-inrqc |  |  | 311 | 103 | 29% | name+values | 18.01 | [1.9, 2.1, 2.3, 2.4, 2.5, 2.7, 2.8, 3, 3.4] | AF[0.9,1.2] AM[0.9,1.2] | A[176];H[80] |  |  |  | Plasma |  |
+| 3718 | p-tt-spa | % | % | 450 | 400 | 78% | name+unit+values | 0.22 | [62, 74, 80, 87, 92, 97, 102, 110, 122] | AF[72,130] AM[70,130] | N[12];A[120] |  |  |  | Plasma |  |
+| 3719 | p-tt-spa |  |  | 124 | 120 | 22% | name+values | 12.9 | [77, 84, 89, 96, 101, 107, 113, 120, 128] | AF[75,123] AM[75,123] | A[28] | ABOVE 6% |  |  | Plasma |  |
+| 3720 | p-tt-spr | % | % | 512 | 464 | 84% | name+unit+values | 0.2 | [72, 81, 86, 90, 95, 100, 107, 112, 124] | AF[75,123] AM[75,123] | A[115] |  |  |  | Plasma |  |
+| 3721 | p-ttinrsp | inr | inr | 478 | 443 | 83% | name+unit+values | 0.21 | [0.9, 0.9, 0.9, 1, 1, 1, 1, 1.1, 1.1] |  |  |  |  |  | Plasma |  |
+| 3722 | pt-tthscr1 |  |  | 145 | 112 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3723 | s-hcrp | mg/l | mg/l | 6473 | 5098 | 52% | name+unit+values | 0 | [0.5, 0.7, 1, 1.4, 1.8, 2.3, 3.1, 4.4, 7.3] | AF[,3] | H[1975] |  |  |  | Serum |  |
+| 3724 | s-hcrp |  |  | 5999 | 4767 | 48% | name | 100 |  | AF[,3] AM[,3] MF[,3] |  | ABOVE <1%, BELOW 99% |  |  | Serum |  |
+| 3725 | s-hs-crp | mg/l | mg/l | 8813 | 3829 | 94% | name+unit+values | 0.05 | [0.31, 0.5, 0.73, 1, 1.38, 1.93, 2.79, 4.47, 8.13] | AF[0.05,3] AM[0.05,2.5] | N[1986];A[1035];H[1555] |  |  |  | Serum |  |
+| 3726 | s-hs-crp |  |  | 537 | 384 | 6% | name+values | 75.98 | [0.3, 0.5, 0.81, 1.04, 1.4, 1.79, 2.79, 4.35, 9.6] | AF[0.05,3] AM[0.05,2.5] | N[38];A[46] | ABOVE 1%, BELOW 71% |  |  | Serum |  |
+| 3727 | s-seerp |  |  | 167 | 61 | 100% | name | 100 |  |  | N[55] |  |  |  | Serum |  |
+| 3728 | s-ucrp | mg/l | mg/l | 3231 | 1928 | 88% | name+unit+values | 0 | [0.4, 0.6, 1, 1.4, 1.9, 2.8, 4.2, 6.4, 10] | AF[,3] | A[1278] |  |  |  | Serum |  |
+| 3729 | s-ucrp |  |  | 422 | 361 | 12% | name+values | 45.97 | [1, 1, 1, 2, 2, 3, 4, 5, 7] | AF[,3] | A[81] | BELOW 45% |  |  | Serum |  |
+| 3730 | srp |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 91% |  |  |  |  |
+| 3731 | tth-scng |  |  | 143 | 143 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3732 | tth-scrcdt |  |  | 6584 | 5855 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3733 | tth-screen |  |  | 64145 | 47720 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3734 | tth-screenlaajapethnextgen |  |  | 598 | 549 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3735 | tth-screennextgen |  |  | 19213 | 17571 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3736 | tth-screenpethnextgen |  |  | 3291 | 3101 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3737 | tth-screensuppea |  |  | 315 | 300 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3738 | tth-scrlaa |  |  | 2683 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3739 | tth-scrpet |  |  | 748 | 737 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3740 | tth-scrsup |  |  | 3842 | 3599 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "row_id": 10040,
+      "loinc_name_guess": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor) cells [Ratio] in Blood"
+    },
+    {
+      "row_id": 10041,
+      "loinc_name_guess": "Cell differential panel"
+    },
+    {
+      "row_id": 10042,
+      "loinc_name_guess": "Atopobium vaginae [Presence] in Vaginal fluid"
+    },
+    {
+      "row_id": 10043,
+      "loinc_name_guess": "Acinetobacter calcoaceticus-baumannii complex [Presence] in Blood"
+    },
+    {
+      "row_id": 10044,
+      "loinc_name_guess": "Bacteroides fragilis [Presence] in Blood"
+    },
+    {
+      "row_id": 10045,
+      "loinc_name_guess": "Leukocyte differential panel - Blood"
+    },
+    {
+      "row_id": 10046,
+      "loinc_name_guess": "Enterobacterales [Presence] in Blood"
+    },
+    {
+      "row_id": 10047,
+      "loinc_name_guess": "Enterobacter cloacae complex [Presence] in Blood"
+    },
+    {
+      "row_id": 10048,
+      "loinc_name_guess": "Enterococcus faecalis [Presence] in Blood"
+    },
+    {
+      "row_id": 10049,
+      "loinc_name_guess": "Enterococcus faecium [Presence] in Blood"
+    },
+    {
+      "row_id": 10050,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10051,
+      "loinc_name_guess": "Listeria monocytogenes [Presence] in Blood"
+    },
+    {
+      "row_id": 10052,
+      "loinc_name_guess": "Serratia marcescens [Presence] in Blood"
+    },
+    {
+      "row_id": 10053,
+      "loinc_name_guess": "Enterobius vermicularis [Presence] in Stool"
+    },
+    {
+      "row_id": 10054,
+      "loinc_name_guess": "Beta carotene [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 10055,
+      "loinc_name_guess": "Streptococcus pyogenes and Adenovirus Ag panel - Throat"
+    },
+    {
+      "row_id": 10056,
+      "loinc_name_guess": "CD3-CD16+CD56+ (Natural killer) cells/100 cells in Blood"
+    },
+    {
+      "row_id": 10057,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10058,
+      "loinc_name_guess": "Mitotane [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10059,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10060,
+      "loinc_name_guess": "Erythrocyte morphology panel - Blood"
+    },
+    {
+      "row_id": 10061,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 10062,
+      "loinc_name_guess": "Etanercept [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10063,
+      "loinc_name_guess": "Cell differential panel - Body fluid"
+    },
+    {
+      "row_id": 10064,
+      "loinc_name_guess": "CD3+CD4+ (T4 helper) cells/100 cells in Blood"
+    },
+    {
+      "row_id": 10065,
+      "loinc_name_guess": "CD3+CD8+ (T8 suppressor) cells/100 cells in Blood"
+    },
+    {
+      "row_id": 10066,
+      "loinc_name_guess": "XR Chest"
+    },
+    {
+      "row_id": 10067,
+      "loinc_name_guess": "Cell differential panel - Urine"
+    },
+    {
+      "row_id": 10068,
+      "loinc_name_guess": "Urinalysis sediment panel - Urine by Automated count"
+    },
+    {
+      "row_id": 10069,
+      "loinc_name_guess": "Urinalysis sediment panel - Urine"
+    },
+    {
+      "row_id": 10070,
+      "loinc_name_guess": "Cell count panel - Urine"
+    },
+    {
+      "row_id": 10071,
+      "loinc_name_guess": "Urinalysis sediment panel - Urine"
+    },
+    {
+      "row_id": 10072,
+      "loinc_name_guess": "Urinalysis sediment panel - Urine"
+    },
+    {
+      "row_id": 10073,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 10074,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "Several systematic issues appeared in this group: (1) False prefix decoding on `t-auttajasolujen...` (10064) and `t-estäjäsolujen...` (10065), where `prefix_meaning` parsed the leading `t-` as `Thrombocyte` instead of T-lymphocyte. (2) Unmarked sub-observations from blood culture multiplex PCR panels (`b-acinetobacter...`, `b-bacteroides...`, etc.) lack method/DNA suffixes and often lack `pos_neg_p` despite being qualitative presence tests. (3) Administrative, biobank, and opaque local screen codes (`b-finngen`, `otettujenpurkkien/putkienlkm`, `perus-screen`, `vitascreen`, `vitascreen,paketti`) have no identifiable analyte; having specimen-origin or ordering-panel metadata (which tests are ordered together in `vitascreen` or `perus-screen`) would clarify whether they map to specific panels. (4) `punasolujenerittelylaskenta` (10060) has numeric deciles tightly clustered at 12-14 without a unit, which contradicts a narrative morphology panel and may represent an internal coded value or RDW."
+}

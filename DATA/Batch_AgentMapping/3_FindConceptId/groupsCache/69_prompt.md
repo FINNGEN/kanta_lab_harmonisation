@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,341 +142,206 @@ Here is group 69.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3001079 | Blood group antibody screen [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 2,520,530 |
-| 3035544 | Cardiolipin IgG Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 754,590 |
-| 3037492 | Cardiolipin IgM Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 759,510 |
-| 3044180 | Desmoglein 1 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 1,840 |
-| 3043546 | Desmoglein 3 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 1,080 |
-| 3023420 | DNA double strand Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 1,651,460 |
-| 3020961 | Endomysium IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 14,650 |
-| 3000636 | Histone Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 20,000 |
-| 3037522 | Nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 280,910 |
-| 3016921 | Smith extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 559,850 |
-| 3007566 | Smooth muscle Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 100,280 |
-| 3025547 | Thyroglobulin Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 1,417,220 |
-| 3014959 | Toxoplasma gondii IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 89,280 |
-| 3034844 | Toxoplasma gondii IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 34,720 |
-| 3019832 | Treponema pallidum Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,043,280 |
-| 3031591 | Treponema pallidum Ab [Titer] in Cerebral spinal fluid by Hemagglutination | LOINC | TRUE | 1 | 1.000 | 0 |
-| 3019539 | Treponema pallidum Ab [Titer] in Serum by Hemagglutination | LOINC | TRUE | 1 | 1.000 | 90,860 |
-| 3034770 | Mitochondria Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.980 | 85,270 |
-| 3045792 | Smith extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.977 | 192,760 |
-| 3032773 | Endomysium IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.969 | 1,640 |
-| 36304052 | Adalimumab Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.969 | 0 |
-| 40760524 | Desmoglein 3 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.968 | 0 |
-| 3008811 | Toxoplasma gondii Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.964 | 0 |
-| 40760523 | Desmoglein 1 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.964 | 0 |
-| 3027529 | Toxoplasma gondii IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.959 | 4,160 |
-| 3016278 | Endomysium IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.958 | 434,680 |
-| 3000502 | Smith extractable nuclear Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.958 | 0 |
-| 3015813 | Cardiolipin IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [MPL'U] | 0.957 | 326,350 |
-| 3003461 | Cardiolipin Ab [Units/volume] in Serum | LOINC | TRUE | [GPL'U] | 0.956 | 1,480 |
-| 3020259 | Cardiolipin IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.956 | 2,080 |
-| 3029483 | DNA double strand Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.956 | 72,970 |
-| 3006957 | Toxoplasma gondii IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.954 | 140,690 |
-| 40759656 | Thyroglobulin Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.954 | 85,080 |
-| 3003196 | Cardiolipin IgA Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | [APL'U] | 0.953 | 500,560 |
-| 3019583 | Endomysium IgA Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.952 | 25,270 |
-| 3009041 | Cardiolipin IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [GPL'U] | 0.952 | 327,920 |
-| 3024995 | Toxoplasma gondii IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.951 | 27,570 |
-| 3027672 | Toxoplasma gondii IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.950 | 0 |
-| 1175645 | Adalimumab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 2,360 |
-| 40759754 | Thyroglobulin IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 7,580 |
-| 3042164 | Endomysium IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.948 | 0 |
-| 3040662 | Nuclear Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.947 | 3,200 |
-| 3029998 | Treponema pallidum Ab [Presence] in Cerebral spinal fluid by Hemagglutination | LOINC | TRUE |  | 0.947 | 0 |
-| 36660144 | Desmoglein 3 IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.946 | 0 |
-| 40759836 | Histone Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.946 | 0 |
-| 36659725 | Desmoglein 1 IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.946 | 0 |
-| 40761859 | Histone Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.945 | 0 |
-| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.945 | 117,310 |
-| 3013451 | Toxoplasma gondii IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.945 | 0 |
-| 3033682 | Smooth muscle Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.944 | 117,990 |
-| 3029371 | Treponema pallidum Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.944 | 0 |
-| 42529565 | Thyroglobulin IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.943 | 2,700 |
-| 3037431 | Blood group antibody screen.cell II [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.942 | 10,280 |
-| 3014854 | Endomysium Ab [Presence] in Serum | LOINC | TRUE |  | 0.942 | 5,780 |
-| 3018921 | Toxoplasma gondii IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.942 | 0 |
-| 3017382 | Toxoplasma gondii IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.941 | 92,190 |
-| 3032397 | Treponema pallidum Ab [Units/volume] in Cerebral spinal fluid by Hemagglutination | LOINC | TRUE | 10*3.[arb'U]/L | 0.941 | 0 |
-| 3011520 | Treponema pallidum Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.940 | 261,010 |
-| 3004786 | Treponema pallidum Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.939 | 82,360 |
-| 3028061 | Treponema pallidum Ab [Presence] in Serum by Hemagglutination | LOINC | TRUE |  | 0.938 | 170,480 |
-| 3020614 | Blood group antibody screen.cell I [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.938 | 0 |
-| 42869548 | Treponema pallidum Ab [Titer] in Serum or Plasma by Agglutination | LOINC | TRUE | 1 | 0.938 | 0 |
-| 3007932 | Treponema pallidum Ab [Titer] in Serum by Latex agglutination | LOINC | TRUE | 1 | 0.937 | 0 |
-| 3011229 | Endomysium Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.937 | 5,300 |
-| 3045152 | Toxoplasma gondii IgM Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.936 | 0 |
-| 3021180 | Histone Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.936 | 2,920 |
-| 3021210 | Phospholipid Ab [Presence] in Serum | LOINC | TRUE |  | 0.936 | 0 |
-| 3040772 | Toxoplasma gondii HS Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.935 | 0 |
-| 646971 | Smith extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.934 | 0 |
-| 3038943 | Toxoplasma gondii IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.934 | 31,440 |
-| 3030590 | Histone IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.934 | 0 |
-| 3016351 | Blood group antibody screen [Presence] in Serum or Plasma from Blood product unit | LOINC | TRUE |  | 0.934 | 1,444,220 |
-| 646373 | Desmoglein 3 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.933 | 0 |
-| 40758040 | DNA double strand Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[iU]/L | 0.933 | 0 |
-| 3011392 | Toxoplasma gondii Ab [Presence] in Serum | LOINC | TRUE |  | 0.933 | 4,840 |
-| 3014002 | Cardiolipin IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.933 | 1,970 |
-| 40763483 | Toxoplasma gondii IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.933 | 0 |
-| 3011981 | Treponema pallidum IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.932 | 1,142,110 |
-| 3001775 | Smith extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.931 | 1,116,270 |
-| 40766136 | Smith extractable nuclear Ab [Units/volume] in Body fluid by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.930 | 0 |
-| 3045604 | Chlamydia sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.929 | 0 |
-| 3029498 | Toxoplasma gondii IgG Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.928 | 0 |
-| 3002971 | Nuclear Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.928 | 1,058,290 |
-| 3032265 | Toxoplasma gondii Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.928 | 0 |
-| 3017071 | Smith extractable nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.928 | 7,790 |
-| 3016576 | Blood group antibody screen [Presence] in Serum or Plasma from Donor | LOINC | TRUE |  | 0.928 | 3,570 |
-| 645440 | Desmoglein 1 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.927 | 0 |
-| 3030642 | Toxoplasma gondii IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.927 | 0 |
-| 645823 | DNA double strand Ab [Measurement] in Serum | LOINC | FALSE |  | 0.926 | 0 |
-| 3033197 | Toxoplasma gondii IgM Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.925 | 0 |
-| 3024286 | Treponema pallidum Ab [Presence] in Serum by Immobilization | LOINC | TRUE |  | 0.925 | 0 |
-| 3039041 | Endomysium IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.924 | 0 |
-| 3009382 | Toxoplasma gondii IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
-| 3010055 | Treponema pallidum Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.923 | 0 |
-| 3000145 | Toxoplasma gondii IgE Ab [Presence] in Serum | LOINC | TRUE |  | 0.923 | 0 |
-| 3032250 | DNA double strand Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE | 10*3.[iU]/L | 0.922 | 59,620 |
-| 3008834 | Endomysium IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.922 | 16,090 |
-| 44817152 | Blood group antibody screen [Presence] in Serum or Plasma by GEL | LOINC | TRUE |  | 0.922 | 2,990 |
-| 3003332 | Smith extractable nuclear Ab+Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.921 | 73,490 |
-| 3021200 | Thyroglobulin Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE | 10*3.[iU]/L | 0.921 | 234,560 |
-| 40759849 | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.921 | 0 |
-| 42528600 | Ganglioside Ab panel - Serum | LOINC | TRUE |  | 0.920 | 0 |
-| 3016836 | Blood group antibody screen [Presence] in Serum or Plasma by Prewarmed | LOINC | TRUE |  | 0.920 | 0 |
-| 3047184 | DNA double strand IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.919 | 114,160 |
-| 3042891 | Cardiolipin IgM Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.919 | 5,140 |
-| 3015171 | Extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.919 | 12,570 |
-| 3009118 | Cardiolipin IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [APL'U] | 0.919 | 223,440 |
-| 3016587 | Treponema sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 23,850 |
-| 3046839 | Endomysium IgA Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.918 | 8,420 |
-| 3022930 | Smith extractable nuclear Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.916 | 1,090 |
-| 3014734 | DNA double strand Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.916 | 0 |
-| 646932 | Endomysium IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.915 | 0 |
-| 3004772 | Treponema pallidum Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.915 | 518,360 |
-| 3013573 | Cardiolipin IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.914 | 2,500 |
-| 3006219 | Thyroglobulin IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.914 | 0 |
-| 44786773 | Adalimumab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.914 | 7,420 |
-| 3018358 | Nuclear Ab [Titer] in Body fluid | LOINC | TRUE | 1 | 0.914 | 0 |
-| 3008953 | Blood group antibody screen [Presence] in Serum or Plasma by Warm absorption | LOINC | TRUE |  | 0.913 | 0 |
-| 3046011 | Blood group antibody screen [Presence] in Serum or Plasma by Saline method | LOINC | TRUE |  | 0.913 | 0 |
-| 3014715 | Blood group antibody screen [Presence] in Serum or Plasma by Elution | LOINC | TRUE |  | 0.912 | 1,610 |
-| 40760151 | Treponema pallidum Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.912 | 0 |
-| 646536 | Toxoplasma gondii IgM Ab [Presence] in Serum by Immunoblot | LOINC | FALSE |  | 0.912 | 0 |
-| 3053270 | Smooth muscle IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.912 | 3,120 |
-| 647715 | Toxoplasma gondii Ab [Measurement] in Serum | LOINC | FALSE |  | 0.912 | 0 |
-| 3034740 | Histone H2a+H2b Ab [Presence] in Serum | LOINC | TRUE |  | 0.912 | 0 |
-| 3026652 | Mitochondria Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.911 | 93,950 |
-| 3046159 | Cardiolipin IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.911 | 4,430 |
-| 3001263 | Smith extractable nuclear IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.911 | 71,910 |
-| 3023452 | Smith extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.911 | 0 |
-| 1616967 | Treponema pallidum IgG Ab [Titer] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.910 | 0 |
-| 1175556 | inFLIXimab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.909 | 2,490 |
-| 3014431 | Cardiolipin Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.908 | 10,040 |
-| 44816722 | Toxoplasma gondii IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.908 | 0 |
-| 40765951 | Desmoglein 3 Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.908 | 0 |
-| 649009 | Nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.907 | 0 |
-| 3046942 | Desmoglein 1 and Desmoglein 3 Ab panel [Units/volume] - Serum | LOINC | TRUE |  | 0.907 | 0 |
-| 3030077 | Nuclear Ab [Titer] in Serum by Hep2 substrate | LOINC | TRUE | 1 | 0.907 | 211,240 |
-| 645401 | Endomysium IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.906 | 0 |
-| 3036563 | Toxoplasma gondii Ab [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.906 | 0 |
-| 3045488 | Treponema pallidum Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.906 | 0 |
-| 1091389 | Endomysium IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.906 | 0 |
-| 36306063 | Golimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.905 | 0 |
-| 3005011 | Chlamydia sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.904 | 0 |
-| 36305882 | Vedolizumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.901 | 2,510 |
-| 3964735 | Blood group antibody screen [Presence] in Blood from Newborn | LOINC | TRUE |  | 0.901 | 0 |
-| 40765950 | Desmoglein 1 Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.901 | 0 |
-| 3035973 | Thyroperoxidase IgG Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.900 | 17,990 |
-| 649298 | Toxoplasma gondii IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.900 | 0 |
-| 3051935 | DNA double strand Ab [Units/volume] in Serum by Farr method | LOINC | TRUE | 10*3.[iU]/L | 0.900 | 20,430 |
-| 3004616 | Nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.899 | 7,356,980 |
-| 40766272 | Smith extractable nuclear Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.899 | 0 |
-| 40771890 | Blood group antibody screen [Presence] in Cord blood | LOINC | TRUE |  | 0.899 | 1,410 |
-| 1617505 | Treponema pallidum IgM Ab [Titer] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.898 | 0 |
-| 3003927 | Nuclear Ab [Titer] in Synovial fluid | LOINC | TRUE | 1 | 0.898 | 0 |
-| 3005475 | Toxoplasma gondii Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.898 | 2,610 |
-| 649388 | Endomysium Ab [Measurement] in Serum | LOINC | FALSE |  | 0.897 | 0 |
-| 3007916 | DNA double strand Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.897 | 99,720 |
-| 648568 | Histone Ab [Measurement] in Serum | LOINC | FALSE |  | 0.896 | 0 |
-| 3003717 | DNA single strand Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.896 | 33,100 |
-| 3001219 | Smith extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.895 | 3,270 |
-| 646093 | Mitochondria Ab [Measurement] in Serum | LOINC | FALSE |  | 0.894 | 0 |
-| 646891 | Cardiolipin Ab [Measurement] in Serum | LOINC | FALSE |  | 0.894 | 0 |
-| 3011198 | Toxoplasma gondii IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.892 | 0 |
-| 3018680 | Endomysium Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.892 | 0 |
-| 3031798 | Histone IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.892 | 0 |
-| 36304805 | Adalimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.892 | 0 |
-| 3011617 | Mitochondria Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.891 | 11,440 |
-| 3003721 | Smooth muscle Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.890 | 18,430 |
-| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.889 | 10,082,680 |
-| 3017915 | Endomysium Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.888 | 12,760 |
-| 3050002 | Nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.888 | 242,680 |
-| 3037405 | Ganglioside GM1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.887 | 0 |
-| 3020326 | Toxoplasma gondii Ab [Titer] in Serum by Hemagglutination | LOINC | TRUE | 1 | 0.887 | 0 |
-| 3037402 | Toxoplasma gondii Ab [Presence] in Serum by Latex agglutination | LOINC | TRUE |  | 0.886 | 0 |
-| 645783 | Treponema pallidum Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.886 | 0 |
-| 40766088 | Smooth muscle Ab [Titer] in Body fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.886 | 0 |
-| 648243 | Thyroglobulin Ab [Measurement] in Serum | LOINC | FALSE |  | 0.885 | 0 |
-| 3005932 | Smooth muscle Ab [Presence] in Serum | LOINC | TRUE |  | 0.885 | 190,210 |
-| 3018904 | Nuclear Ab [Titer] in Pleural fluid | LOINC | TRUE | 1 | 0.883 | 0 |
-| 3021583 | Cardiolipin Ab [Presence] in Serum | LOINC | TRUE |  | 0.883 | 14,030 |
-| 647462 | Phospholipid Ab [Measurement] in Serum | LOINC | FALSE |  | 0.883 | 0 |
-| 3037889 | Nuclear Ab.histone reactive [Presence] in Serum | LOINC | TRUE |  | 0.883 | 0 |
-| 1617619 | Treponema pallidum Ab [Presence] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE |  | 0.882 | 0 |
-| 3010487 | Treponema pallidum Ab [Units/volume] in Serum by Latex agglutination | LOINC | TRUE | 10*3.[arb'U]/L | 0.882 | 0 |
-| 3022503 | Toxoplasma gondii IgA+IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.881 | 0 |
-| 3016735 | Thyrotropin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.881 | 2,990 |
-| 3047007 | Chlamydophila sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.881 | 0 |
-| 3018517 | Mitochondria Ab [Presence] in Serum | LOINC | TRUE |  | 0.881 | 190,160 |
-| 646401 | Chlamydia sp Ab [Measurement] in Serum | LOINC | FALSE |  | 0.880 | 0 |
-| 40766091 | Thyroglobulin Ab [Units/volume] in Body fluid by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.879 | 0 |
-| 648544 | Smooth muscle Ab [Measurement] in Serum | LOINC | FALSE |  | 0.878 | 0 |
-| 3042689 | Endomysium IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.877 | 1,660 |
-| 3010791 | Endomysium Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.877 | 9,650 |
-| 3011986 | Ganglioside GD1b Ab [Presence] in Serum | LOINC | TRUE |  | 0.874 | 0 |
-| 3042696 | Ganglioside GD1a Ab [Presence] in Serum | LOINC | TRUE |  | 0.874 | 0 |
-| 645568 | Cardiolipin IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.874 | 0 |
-| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.874 | 21,201,480 |
-| 43055457 | inFLIXimab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.873 | 8,210 |
-| 3011436 | Histone Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.873 | 68,630 |
-| 36304617 | Golimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.873 | 0 |
-| 3019603 | Treponema pallidum Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.872 | 0 |
-| 3043792 | Cardiolipin Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.872 | 2,320 |
-| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.872 | 10,020 |
-| 3034927 | Smooth muscle Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.871 | 0 |
-| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.870 | 0 |
-| 3031056 | Ganglioside GM1 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.869 | 0 |
-| 3042919 | Ganglioside GM1 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.868 | 0 |
-| 36305075 | Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.868 | 2,500 |
-| 3039425 | Mitochondria M2 Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.867 | 0 |
-| 3001322 | Phospholipid Ab [Units/volume] in Serum | LOINC | TRUE | [GPL'U] | 0.866 | 2,660 |
-| 649422 | Adalimumab Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.865 | 0 |
-| 3025390 | Chlamydia trachomatis Ab [Presence] in Serum | LOINC | TRUE |  | 0.864 | 1,300 |
-| 42528599 | Ganglioside Ab panel - Serum by Immunoblot | LOINC | TRUE |  | 0.864 | 0 |
-| 3038509 | Ganglioside IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.864 | 0 |
-| 3019530 | Chlamydia sp IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.864 | 0 |
-| 3044375 | Ganglioside GM1 IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.863 | 0 |
-| 645324 | Treponema pallidum Ab [Measurement] in Serum | LOINC | FALSE |  | 0.862 | 0 |
-| 40766017 | Mitochondria M5 Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.861 | 0 |
-| 3044983 | Ganglioside GM1 IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.859 | 0 |
-| 3037623 | Mitochondria Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.859 | 0 |
-| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.857 | 3,715,640 |
-| 3025569 | Chlamydia sp IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.857 | 0 |
-| 40760525 | Mitochondria Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.857 | 0 |
-| 3004596 | Chlamydia sp IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.856 | 0 |
-| 3017234 | Chlamydia sp Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.856 | 0 |
-| 3023296 | Striated muscle Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.856 | 17,270 |
-| 1175553 | Vedolizumab and Vedolizumab Ab panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.855 | 0 |
-| 40759751 | Mitochondria M2 IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.855 | 0 |
-| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.847 | 14,130 |
-| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.847 | 39,235,080 |
-| 46235544 | Chlamydia sp Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.847 | 0 |
-| 37161076 | Golimumab mass concentration in serum | SNOMED | TRUE |  | 0.845 | 0 |
-| 3007766 | Cardiolipin IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.845 | 10,590 |
-| 36303365 | Adalimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.844 | 0 |
-| 3021751 | Phospholipid IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.843 | 0 |
-| 1175847 | Vedolizumab [Mass/volume] in Serum or Plasma by LC/MS/MS --trough | LOINC | TRUE | mg/L | 0.841 | 0 |
-| 36304486 | inFLIXimab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.840 | 0 |
-| 40766090 | Smooth muscle Ab [Titer] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE | 1 | 0.840 | 0 |
-| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.835 | 827,210 |
-| 3033231 | Phosphatidylcholine Ab [Presence] in Serum | LOINC | TRUE |  | 0.835 | 0 |
-| 37160342 | Infliximab mass concentration in serum | SNOMED | TRUE |  | 0.834 | 0 |
-| 3009831 | Phospholipid Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.834 | 0 |
-| 3025789 | Phospholipid IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.832 | 0 |
-| 37166968 | Adalimumab mass concentration in serum | SNOMED | TRUE |  | 0.829 | 0 |
-| 1617227 | Adalimumab [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.828 | 0 |
-| 36305253 | inFLIXimab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.822 | 0 |
-| 46284871 | Measurement of desmoglein 1 antibody in serum specimen | SNOMED | TRUE |  | 0.816 | 1,050 |
-| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.813 | 211,150 |
-| 37172808 | Infliximab antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.812 | 0 |
-| 37173280 | Desmoglein 1 antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.812 | 0 |
-| 36304315 | Certolizumab Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.810 | 0 |
-| 3003920 | Phosphatidylcholine IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 1,040 |
-| 46284872 | Measurement of desmoglein 3 antibody in serum specimen | SNOMED | TRUE |  | 0.804 | 1,140 |
-| 3029452 | Phosphatidate Ab [Presence] in Serum | LOINC | TRUE |  | 0.801 | 0 |
-| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.797 | 754,820 |
-| 3000984 | Phospholipid [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.796 | 2,810 |
-| 37163729 | Vedolizamab mass concentration in serum | SNOMED | TRUE |  | 0.796 | 0 |
-| 646776 | Phospholipid IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.795 | 0 |
-| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.785 | 0 |
-| 36305036 | Ustekinumab Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.778 | 0 |
-| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.770 | 15,200 |
-| 3041414 | Tissue transglutaminase Ab [Presence] in Serum | LOINC | TRUE |  | 0.752 | 9,020 |
-| 3043889 | HLA Ab in Serum | LOINC | TRUE | % | 0.752 | 35,540 |
-| 3037225 | Intercellular substance Ab [Presence] in Serum | LOINC | TRUE |  | 0.734 | 13,030 |
-| 3046961 | Epidermis Ab [Presence] in Serum | LOINC | TRUE |  | 0.728 | 0 |
-| 3004861 | Intercellular substance Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.727 | 1,130 |
-| 3030555 | Tissue transglutaminase IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.727 | 72,570 |
-| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.724 | 10,660 |
-| 3021171 | Epidermis Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.716 | 0 |
-| 3041421 | Tissue transglutaminase IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.716 | 20,350 |
+| 3037875 | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 49,960 |
+| 3012477 | Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 171,820 |
+| 37020300 | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3965492 | Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1616645 | Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1616308 | Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 40765161 | Human bocavirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 59,790 |
+| 3009595 | Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 53,860 |
+| 1988899 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 42868423 | Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 11,210 |
+| 1617136 | Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1617314 | Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1469897 | Bordetella parapertussis DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.977 | 0 |
+| 1469600 | Bordetella pertussis DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 0 |
+| 21493475 | Entamoeba histolytica DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.971 | 69,620 |
+| 21493353 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.970 | 14,420 |
+| 3041642 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 714,800 |
+| 37021540 | Ureaplasma parvum DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.964 | 0 |
+| 42870505 | Ureaplasma sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 46,570 |
+| 3039962 | Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 78,520 |
+| 3038546 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 714,730 |
+| 42868508 | Klebsiella oxytoca DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.958 | 17,460 |
+| 42868424 | Ureaplasma urealyticum+Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
+| 37019602 | Bordetella parapertussis DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 1,450 |
+| 1259863 | Entamoeba hartmanni DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
+| 37021179 | Bordetella parapertussis DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
+| 1617228 | Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
+| 37020862 | Bordetella pertussis DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 1,440 |
+| 40766162 | Bordetella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 6,000 |
+| 3966743 | Escherichia coli enteroinvasive DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
+| 3034972 | Bordetella parapertussis DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.951 | 996,720 |
+| 37020160 | Bordetella pertussis DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.951 | 0 |
+| 36305655 | Human bocavirus DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 19,790 |
+| 3040359 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 720,260 |
+| 1091626 | Ureaplasma parvum DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
+| 40765160 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 720,310 |
+| 646724 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.948 | 0 |
+| 647485 | Pneumocystis jirovecii DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | FALSE |  | 0.946 | 0 |
+| 1091764 | Bordetella parapertussis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.945 | 0 |
+| 36304562 | Pneumocystis jirovecii DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.945 | 0 |
+| 36659767 | Bordetella pertussis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
+| 1259851 | Entamoeba coli DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
+| 645449 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.944 | 0 |
+| 3036500 | Entamoeba histolytica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 57,840 |
+| 37021002 | Bordetella parapertussis DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
+| 3047117 | Bordetella pertussis DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.942 | 691,100 |
+| 1002284 | Klebsiella pneumoniae DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.942 | 3,840 |
+| 36204249 | Human bocavirus DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
+| 36032393 | Pneumocystis jirovecii DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
+| 1091702 | Ureaplasma parvum DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 37021202 | Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.939 | 0 |
+| 37020168 | Bordetella pertussis DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
+| 1617673 | Vibrio cholerae DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
+| 1469496 | Human bocavirus DNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
+| 1259587 | Human bocavirus DNA [Presence] in Upper respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 1092055 | Human bocavirus DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 40764160 | Klebsiella pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 17,210 |
+| 1176131 | Pneumocystis jirovecii DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 36303776 | Human bocavirus DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
+| 36304464 | Human coronavirus OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 343,340 |
+| 3031357 | Vibrio parahaemolyticus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
+| 3965970 | Human coronavirus 229E RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
+| 21492842 | Escherichia coli enteropathogenic eae gene [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.932 | 72,300 |
+| 37020575 | Ureaplasma urealyticum DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.932 | 0 |
+| 1989313 | Klebsiella pneumoniae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
+| 645895 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.930 | 0 |
+| 3965975 | Dermatophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
+| 36304601 | Human coronavirus 229E RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 21,030 |
+| 1092421 | Human coronavirus OC43 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
+| 21493563 | Entamoeba histolytica 18S rRNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.929 | 28,780 |
+| 36204423 | Klebsiella pneumoniae DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.929 | 8,060 |
+| 21493468 | Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.929 | 69,620 |
+| 646769 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.929 | 0 |
+| 1617150 | Escherichia coli O157 DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 1091130 | Pneumocystis murina DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 36305676 | Human coronavirus HKU1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 308,090 |
+| 3966673 | Human coronavirus OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 1989596 | Streptococcus pyogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.922 | 0 |
+| 1091672 | Ureaplasma parvum DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
+| 36304330 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 2,720 |
+| 1091709 | Human coronavirus NL63 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
+| 1092379 | Ureaplasma urealyticum DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
+| 1469822 | Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
+| 37020039 | Entamoeba histolytica DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
+| 3964787 | Human coronavirus HKU1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.919 | 0 |
+| 36304548 | Human coronavirus NL63 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 316,240 |
+| 3966223 | Trichophyton eriotrephon DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
+| 36660491 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.915 | 0 |
+| 645848 | Vibrio sp DNA [Identifier] in Stool by NAA with probe detection | LOINC | FALSE |  | 0.915 | 0 |
+| 3038874 | Streptococcus pneumoniae DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.914 | 17,690 |
+| 1091933 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 21493469 | Vibrio cholerae DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.913 | 69,620 |
+| 36303825 | Escherichia coli eaeA gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.913 | 0 |
+| 36305656 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 0 |
+| 36304961 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 2,720 |
+| 1091185 | Human bocavirus 1+2+3+4 DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.911 | 0 |
+| 36660364 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.911 | 3,100 |
+| 37021321 | Human bocavirus 1+2+3 DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
+| 1988894 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.909 | 0 |
+| 3964818 | Klebsiella pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.909 | 0 |
+| 3965395 | Human coronavirus NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
+| 1469846 | Klebsiella pneumoniae DNA [Presence] in Body fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.908 | 0 |
+| 36305349 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 2,720 |
+| 3964938 | Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
+| 3965321 | Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
+| 36660329 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.907 | 0 |
+| 36659962 | Klebsiella pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.907 | 0 |
+| 21493148 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.906 | 110,260 |
+| 1091342 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
+| 37020776 | Human coronavirus 229E+NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
+| 1175825 | Sexually transmitted pathogens panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.904 | 7,900 |
+| 1091086 | Streptococcus pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.904 | 0 |
+| 1091866 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
+| 3032699 | Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 3,640 |
+| 3965727 | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
+| 40764159 | Escherichia coli DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 231,800 |
+| 3965648 | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.902 | 0 |
+| 1091444 | Human coronavirus 229E RNA [Presence] in Specimen | LOINC | TRUE |  | 0.902 | 0 |
+| 1001702 | Klebsiella oxytoca DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.902 | 2,500 |
+| 42868767 | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.901 | 80,210 |
+| 3048762 | Shigella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.901 | 87,540 |
+| 36659667 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.901 | 0 |
+| 21492843 | Escherichia coli enteroaggregative pAA plasmid aggR+aatA genes [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.900 | 69,620 |
+| 36303607 | Human coronavirus 229E RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
+| 1988421 | Klebsiella aerogenes DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
+| 3966671 | Aeromonas sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
+| 3964624 | Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
+| 3966334 | Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
+| 21493147 | Human coronavirus 229E RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.898 | 388,100 |
+| 1617553 | Streptococcus pneumoniae DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.898 | 0 |
+| 1988730 | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.897 | 0 |
+| 36304729 | Human coronavirus OC43 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
+| 21493472 | Escherichia coli O157 DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.895 | 39,620 |
+| 37020998 | Streptococcus pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
+| 3965357 | Trichophyton bullosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
+| 36305615 | Human coronavirus NL63 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
+| 3053312 | Staphylococcus aureus Panton-Valentine leukocidin gene [Presence] in Isolate or Specimen by Molecular genetics method | LOINC | TRUE |  | 0.889 | 0 |
+| 1092180 | Entamoeba histolytica DNA [Presence] in Stool | LOINC | TRUE |  | 0.889 | 0 |
+| 21493331 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 110,260 |
+| 36305386 | Human coronavirus HKU1 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.888 | 0 |
+| 21493330 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 110,260 |
+| 1469633 | Shigella species+EIEC DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.888 | 0 |
+| 37019802 | Human coronavirus HKU1+OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
+| 1616730 | Entamoeba moshkovskii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
+| 42868763 | Blastocystis hominis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 1092075 | Human bocavirus 1+2+3+4 DNA [Presence] in Bronchoalveolar lavage by NAA with probe detection | LOINC | TRUE |  | 0.875 | 0 |
+| 3966738 | Aeromonas hydrophila DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
+| 37019810 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.867 | 0 |
+| 3966163 | Shigella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.860 | 0 |
+| 1989494 | Urinary tract pathogens panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.857 | 0 |
+| 3964935 | Escherichia coli enteroinvasive DNA [Presence] in Wound by NAA with probe detection | LOINC | TRUE |  | 0.846 | 0 |
+| 40764165 | Staphylococcus aureus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.846 | 28,060 |
+| 42868635 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.841 | 0 |
+| 1091951 | Staphylococcus sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.838 | 0 |
+| 42868716 | Shigella species+EIEC invasion plasmid antigen H ipaH gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.834 | 53,660 |
+| 3040868 | Escherichia coli O157:H7 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.833 | 87,480 |
+| 46236265 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.832 | 0 |
+| 46234883 | Staphylococcus aureus sau3AI gene [Presence] in Swab specimen by NAA with probe detection | LOINC | TRUE |  | 0.825 | 0 |
+| 36659989 | Staphylococcus aureus DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.819 | 0 |
+| 42869541 | Staphylococcus aureus exfoliative toxin A eta gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.819 | 0 |
+| 42868636 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.819 | 0 |
+| 3047049 | Staphylococcus aureus toxic shock syndrome toxin gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.817 | 0 |
+| 36031325 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.812 | 0 |
+| 3966166 | Staphylococcus aureus DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.810 | 0 |
+| 37019758 | Vaginal pathogens panel - Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.807 | 0 |
+| 1091701 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis rRNA panel - Vagina by NAA with probe detection | LOINC | TRUE |  | 0.806 | 0 |
+| 46234878 | Streptococcus pneumoniae nanA gene [Presence] in Swab specimen by NAA with probe detection | LOINC | TRUE |  | 0.806 | 0 |
+| 37021472 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.801 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3189 | b-vrab-o |  |  | 638 | 316 | 100% | name | 100 |  |  |  | NEG 89% |  | Veriryhmävasta-aineet, seulonta (kval); Punasoluvasta-aineet, seulonta (kval) | Blood | Qualitative test (also semi-quantitative) | Blood group antibody screen [Presence] in Blood |
-| 3190 | li-tpha |  |  | 535 | 518 | 98% | name | 100 |  |  | N[66] | NEG 50%, BELOW 41% | Li-Treponema pallidum, hemagglutinaatio |  | Cerebrospinal fluid |  | Treponema pallidum Ab [Titer] in Cerebral spinal fluid by Hemagglutination |
-| 3191 | p-kardabg | gpl | gpl | 1101 | 954 | 10% | name+unit+values | 6.99 | [1, 1, 2, 2, 2, 3, 5, 8, 12] |  | N[12];A[110] |  | P -Kardiolipiini, IgG-vasta-aineet |  | Plasma |  | Cardiolipin IgG Ab [Units/volume] in Serum or Plasma |
-| 3192 | p-kardabg | u/ml | u/ml | 4631 | 3607 | 42% | name+unit+values | 0 | [1, 1, 1, 2, 2, 3, 4, 6, 14] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1919];A[258];H[297] |  | P -Kardiolipiini, IgG-vasta-aineet |  | Plasma |  | Cardiolipin IgG Ab [Units/volume] in Serum or Plasma |
-| 3193 | p-kardabg |  |  | 5411 | 4614 | 49% | name+values | 95.38 | [1, 1, 2, 2, 3, 5, 6, 9, 18] | AF[,10] AM[,10] MF[,10] MM[,10] | N[1712];A[62];H[48] | ABOVE 1%, BELOW 90% | P -Kardiolipiini, IgG-vasta-aineet |  | Plasma |  | Cardiolipin IgG Ab [Units/volume] in Serum or Plasma |
-| 3194 | p-kardabm | mpl | mpl | 1111 | 943 | 57% | name+unit+values | 5.04 | [1, 2, 2, 3, 3, 5, 7, 13, 20] |  | N[16];A[151] |  | P -Kardiolipiini, IgM-vasta-aineet |  | Plasma |  | Cardiolipin IgM Ab [Units/volume] in Serum or Plasma |
-| 3195 | p-kardabm |  |  | 796 | 722 | 41% | name+values | 90.58 | [1, 1, 2, 2, 2, 3, 4, 7, 26] | AF[,10] AM[,10] | N[93];A[13] | BELOW 87% | P -Kardiolipiini, IgM-vasta-aineet |  | Plasma |  | Cardiolipin IgM Ab [Units/volume] in Serum or Plasma |
-| 3196 | p-plab |  |  | 1501 | 1185 | 100% | name | 100 |  |  | N[30];A[6] |  | P -Fosfolipidi, vasta-aineet |  | Plasma |  | Phospholipid Ab in Serum or Plasma |
-| 3197 | p-punasoluvasta-aineet |  |  | 23736 | 13028 | 100% | name | 100 |  |  | N[5579] | POS 4%, NEG 96% |  |  | Plasma |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 3198 | s-adaliab |  |  | 2255 | 1311 | 89% | name | 99.42 |  | AM[,12] | N[283];A[46];H[21] | ABOVE 3%, BELOW 42% | S -Adalimumabi, vasta-aineet |  | Serum |  | Adalimumab Ab [Units/volume] in Serum |
-| 3199 | s-ana | titre | titre | 23310 | 17027 | 26% | name+unit+values | 1.56 | [80, 160, 160, 320, 320, 320, 400, 1280, 1280] | AF[0,320] AM[0,320] MF[,320] MM[,320] | N[4373];A[4463];H[2121] |  | S -Tuma, vasta-aineet |  | Serum |  | Nuclear Ab [Titer] in Serum |
-| 3200 | s-ana |  |  | 67305 | 52544 | 74% | name | 100 |  | AF[0,320] AM[0,320] MF[,320] MM[,320] | N[19249];A[704];H[139] | POS 2%, NEG 22%, ABOVE <1%, BELOW 67% | S -Tuma, vasta-aineet |  | Serum |  | Nuclear Ab [Titer] in Serum |
-| 3201 | s-chlaab |  |  | 981 | 627 | 100% | name | 100 |  |  | N[50] |  | S -Chlamydia, vasta-aineet |  | Serum |  | Chlamydia sp Ab in Serum |
-| 3202 | s-dna,natiivi,vasta-aineet | kiu/l | kiu/l | 555 | 399 | 50% | name+unit+values | 0 | [0.6, 0.8, 1.1, 1.3, 1.6, 2.1, 3.4, 7.2, 21] |  | A[91] |  |  |  | Serum |  | DNA double strand Ab [Units/volume] in Serum |
-| 3203 | s-dna,natiivi,vasta-aineet |  |  | 531 | 461 | 48% | name | 100 |  | AF[,10] AM[,10] | N[91] | BELOW 21% |  |  | Serum |  | DNA double strand Ab [Units/volume] in Serum |
-| 3204 | s-dnanab | iu/ml | iu/ml | 3586 | 1648 | 13% | name+unit+values | 0 | [1, 2, 3, 6, 11, 16, 22, 34, 62] | AF[,10] AM[,10] | N[139];A[1535];H[319] |  | S -DNA, natiivi, vasta-aineet |  | Serum |  | DNA double strand Ab [Units/volume] in Serum |
-| 3205 | s-dnanab | kiu/l | kiu/l | 1415 | 858 | 5% | name+unit+values | 0 | [0.7, 0.9, 1.1, 1.4, 1.8, 2.9, 4.7, 12, 31] | AF[0,10] AM[0,10] MF[0,10] | N[340];A[230];H[76] |  | S -DNA, natiivi, vasta-aineet |  | Serum |  | DNA double strand Ab [Units/volume] in Serum |
-| 3206 | s-dnanab | u/ml | u/ml | 2081 | 1456 | 8% | name+unit+values | 0 | [1, 1, 1, 1, 2, 2, 3, 7, 17] | AF[,10] AM[,10] | N[28];A[265];H[57] |  | S -DNA, natiivi, vasta-aineet |  | Serum |  | DNA double strand Ab [Units/volume] in Serum |
-| 3207 | s-dnanab |  |  | 19993 | 14426 | 74% | name+values | 97.56 | [1, 1.9, 3, 6, 13, 19, 29, 43, 63] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[4504];A[285];H[20] | NEG <1%, ABOVE <1%, BELOW 46% | S -DNA, natiivi, vasta-aineet |  | Serum |  | DNA double strand Ab [Units/volume] in Serum |
-| 3208 | s-dsg1ab |  |  | 1391 | 1055 | 91% | name | 100 |  | AF[,14] AM[,14] | N[322];A[42];H[18] | NEG 4%, ABOVE 3%, BELOW 88% | S -Desmogleiini 1, vasta-aineet |  | Serum |  | Desmoglein 1 Ab [Units/volume] in Serum |
-| 3209 | s-dsg3ab |  |  | 1280 | 999 | 84% | name | 100 |  | AF[,7] AM[,7] | N[306];A[23];H[11] | NEG 5%, ABOVE 1%, BELOW 89% | S -Desmogleiini 3, vasta-aineet |  | Serum |  | Desmoglein 3 Ab [Units/volume] in Serum |
-| 3210 | s-dsgab |  |  | 1548 | 1090 | 100% | name | 100 |  |  | N[202] |  | S -Desmogleiini, vasta-aineet |  | Serum |  | Desmoglein Ab in Serum |
-| 3211 | s-ema |  |  | 2307 | 1990 | 100% | name | 100 |  |  | N[341];A[100] | NEG <1%, BELOW <1% | S -Endomysium, vasta-aineet |  | Serum |  | Endomysium Ab in Serum |
-| 3212 | s-emaba | titre | titre | 1044 | 832 | 4% | name+unit+values | 8.62 | [10, 10, 20, 40, 50, 80, 160, 200, 640] | AF[0,10] AM[0,5] MF[,5] | N[35];A[422];H[234] |  | S -Endomysium, IgA-vasta-aineet |  | Serum |  | Endomysium IgA Ab [Titer] in Serum |
-| 3213 | s-emaba |  |  | 26851 | 23953 | 96% | name+values | 99.42 | [10, 10, 40, 40, 50, 160, 160, 250, 640] | AF[0,5] AM[0,5] MF[0,5] MM[,5] | N[4322];A[108];H[24] | POS <1%, NEG 33%, ABOVE <1%, BELOW 62% | S -Endomysium, IgA-vasta-aineet |  | Serum |  | Endomysium IgA Ab [Titer] in Serum |
-| 3214 | s-emabg |  |  | 4771 | 4313 | 100% | name | 100 |  | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[1286];A[8] | POS <1%, NEG 35%, BELOW 23% | S -Endomysium, IgG-vasta-aineet |  | Serum |  | Endomysium IgG Ab in Serum |
-| 3215 | s-endomysium,igavasta-aineet |  |  | 1285 | 1263 | 97% | name | 100 |  | AF[0,9.9] AM[0,10] | N[606] | NEG 48%, BELOW 33% |  |  | Serum |  | Endomysium IgA Ab in Serum |
-| 3216 | s-gangab |  |  | 574 | 528 | 100% | name | 100 |  |  | N[89] |  | S -Gangliosidi, vasta-aineet |  | Serum |  | Ganglioside Ab in Serum |
-| 3217 | s-golimab |  |  | 723 | 439 | 95% | name | 100 |  |  | N[98];A[14] | POS <1%, NEG 11%, BELOW 77% | S -Golimumabi, vasta-aineet |  | Serum |  | Golimumab Ab [Units/volume] in Serum |
-| 3218 | s-histab |  |  | 1023 | 943 | 96% | name | 100 |  |  | N[43];A[18] | POS 6%, NEG 83%, BELOW 4% | S -Histoni, vasta-aineet |  | Serum |  | Histone Ab [Presence] in Serum |
-| 3219 | s-infliab |  |  | 4601 | 1664 | 91% | name | 100 |  | AF[,12] AM[,12] MF[,12] MM[,12] | N[792];A[58];H[11] | ABOVE <1%, BELOW 28% | S -Infliksimabi, vasta-aineet |  | Serum |  | Infliximab Ab [Units/volume] in Serum |
-| 3220 | s-kardab | titre | titre | 1806 | 298 | 10% | name+unit+values | 0 | [1, 1, 2, 2, 4, 4, 8, 16, 32] | AF[,1] AM[,1] | N[244];A[613];H[672] |  | S -Kardiolipiini, vasta-aineet |  | Serum |  | Cardiolipin Ab [Titer] in Serum |
-| 3221 | s-kardab |  |  | 15518 | 7535 | 90% | name | 99.41 |  | AF[,1] AM[,1] MF[,1] MM[,1] | N[4266];A[23];H[17] | NEG 5%, ABOVE <1%, BELOW 52% | S -Kardiolipiini, vasta-aineet |  | Serum |  | Cardiolipin Ab [Titer] in Serum |
-| 3222 | s-kardabg |  |  | 1599 | 1429 | 84% | name+values | 95 | [1, 2, 2, 4, 7, 8, 9, 11, 25] | AF[0,10] AM[0,10] | N[12];A[16] | BELOW 79% | S -Kardiolipiini, IgG-vasta-aineet |  | Serum |  | Cardiolipin IgG Ab [Units/volume] in Serum |
-| 3223 | s-kardabm |  |  | 1671 | 1528 | 82% | name | 96.53 |  | AF[0,41] AM[0,41] | N[15];A[31] | BELOW 81% | S -Kardiolipiini, IgM-vasta-aineet |  | Serum |  | Cardiolipin IgM Ab [Units/volume] in Serum |
-| 3224 | s-kudos,vasta-aineet |  |  | 564 | 538 | 100% | name | 100 |  |  | N[111] |  |  |  | Serum |  | Tissue Ab in Serum |
-| 3225 | s-mitoab | titre | titre | 619 | 431 | 4% | name+unit+values | 4.36 | [50, 160, 200, 200, 320, 640, 1280, 1280, 2560] | AF[0,40] AM[0,40] | N[26];A[380];H[141] |  | S -Mitokondria, vasta-aineet |  | Serum |  | Mitochondrial Ab [Titer] in Serum |
-| 3226 | s-mitoab |  |  | 16569 | 13337 | 96% | name+values | 99.51 | [160, 160, 320, 640, 1280, 1280, 1280, 2560, 2560] | AF[0,50] AM[,50] MF[,50] MM[,50] | N[4487];A[93];H[24] | POS <1%, NEG 27%, ABOVE <1%, BELOW 67% | S -Mitokondria, vasta-aineet |  | Serum |  | Mitochondrial Ab [Titer] in Serum |
-| 3227 | s-plab |  |  | 4209 | 3349 | 100% | name | 100 |  |  | N[963] |  | S -Fosfolipidi, vasta-aineet |  | Serum |  | Phospholipid Ab in Serum |
-| 3228 | s-siliab | titre | titre | 1781 | 1506 | 10% | name+unit+values | 0.39 | [40, 40, 40, 50, 80, 80, 80, 160, 250] | AF[0,80] AM[0,80] MF[,50] MM[,50] | N[175];A[599];H[162] |  | S -Sileälihas, vasta-aineet |  | Serum |  | Smooth muscle Ab [Titer] in Serum |
-| 3229 | s-siliab |  |  | 16323 | 13119 | 90% | name+values | 99.19 | [40, 40, 40, 50, 80, 80, 160, 160, 320] | AF[0,50] AM[,50] MF[,50] MM[,50] | N[4386];A[120];H[14] | POS <1%, NEG 28%, BELOW 67% | S -Sileälihas, vasta-aineet |  | Serum |  | Smooth muscle Ab [Titer] in Serum |
-| 3230 | s-sm(smith),vasta-aineet |  |  | 926 | 796 | 94% | name | 100 |  |  | N[111] | BELOW 30% |  |  | Serum |  | Smith extractable nuclear Ab in Serum |
-| 3231 | s-smab | u/ml | u/ml | 1694 | 1218 | 9% | name+unit+values | 0.12 | [1, 1, 1, 1.5, 2, 2, 2.2, 3, 11] | AF[,7] AM[0,7] | N[178];A[176];H[37] |  | S -Sm (Smith), vasta-aineet |  | Serum |  | Smith extractable nuclear Ab [Units/volume] in Serum |
-| 3232 | s-smab |  |  | 16315 | 13174 | 91% | name+values | 96.45 | [1, 1, 1.2, 1.4, 1.7, 2, 2, 2.8, 4] | AF[,7] AM[,7] MF[,7] MM[,7] | N[4079];A[43] | NEG <1%, ABOVE <1%, BELOW 42% | S -Sm (Smith), vasta-aineet |  | Serum |  | Smith extractable nuclear Ab [Units/volume] in Serum |
-| 3233 | s-toxoab |  |  | 7714 | 6022 | 100% | name | 100 |  |  | N[1537] | NEG <1% | S -Toxoplasma, vasta-aineet |  | Serum |  | Toxoplasma gondii Ab in Serum |
-| 3234 | s-toxoaba |  |  | 2120 | 1815 | 100% | name | 100 |  |  | N[1331] |  | S -Toxoplasma, IgA-vasta-aineet |  | Serum |  | Toxoplasma gondii IgA Ab in Serum |
-| 3235 | s-toxoabg | iu/ml | iu/ml | 895 | 791 | 12% | name+unit+values | 0 | [3.6, 5.2, 7.4, 10, 13, 17, 25, 34, 56] |  | N[205];A[115] |  | S -Toxoplasma, IgG-vasta-aineet |  | Serum |  | Toxoplasma gondii IgG Ab [Units/volume] in Serum |
-| 3236 | s-toxoabg |  |  | 6512 | 5170 | 88% | name+values | 98.71 | [3.1, 4.2, 6, 9.1, 10.5, 13.9, 23, 35.7, 69] | AF[,1.6] | N[1477];A[53] | POS 2%, NEG 29%, ABOVE <1%, BELOW 64% | S -Toxoplasma, IgG-vasta-aineet |  | Serum |  | Toxoplasma gondii IgG Ab [Units/volume] in Serum |
-| 3237 | s-toxoabm |  |  | 7096 | 5733 | 100% | name | 100 |  |  | N[1523];A[22] | POS <1%, NEG 97% | S -Toxoplasma, IgM-vasta-aineet |  | Serum |  | Toxoplasma gondii IgM Ab [Presence] in Serum |
-| 3238 | s-tpha | titre | titre | 1797 | 333 | 15% | name+unit+values | 0 | [160, 160, 320, 640, 640, 1280, 3200, 3200, 6400] | AF[,80] AM[,80] | N[89];A[785];H[840] |  | S -Treponema pallidum, hemagglutinaatio |  | Serum |  | Treponema pallidum Ab [Titer] in Serum by Hemagglutination |
-| 3239 | s-tpha |  |  | 10349 | 6232 | 85% | name | 99.68 |  | AF[,80] AM[,80] | N[1572];A[73];H[13] | NEG 5%, ABOVE <1%, BELOW 31% | S -Treponema pallidum, hemagglutinaatio |  | Serum |  | Treponema pallidum Ab [Titer] in Serum by Hemagglutination |
-| 3240 | s-treponemapallidum,vasta-aineet |  |  | 7185 | 5733 | 100% | name | 100 |  |  | N[160];A[39] | POS <1%, NEG 77% |  |  | Serum |  | Treponema pallidum Ab [Presence] in Serum |
-| 3241 | s-trpaab |  |  | 105263 | 55438 | 100% | name | 99.99 |  | AF[,0.9] AM[,0.9] | N[15522];A[801];H[9] | POS 1%, NEG 91%, BELOW 4% | S -Treponema pallidum, vasta-aineet |  | Serum |  | Treponema pallidum Ab [Presence] in Serum |
-| 3242 | s-tuma,vasta-aineet |  |  | 2000 | 1848 | 82% | name | 100 |  | AF[0,320] AM[0,320] | N[610];A[36] | POS 1%, NEG 8%, BELOW 25% |  |  | Serum |  | Nuclear Ab [Titer] in Serum |
-| 3243 | s-tyglab | iu/ml | iu/ml | 1921 | 628 | 17% | name+unit+values | 16.14 | [13, 14, 15, 16, 19, 25, 40, 76, 215] | AF[0,40] AM[0,40] | N[196];A[356];H[119] |  | S -Tyreoglobuliini, vasta-aineet |  | Serum |  | Thyroglobulin Ab [Units/volume] in Serum or Plasma |
-| 3244 | s-tyglab | u/ml | u/ml | 1098 | 538 | 10% | name+unit+values | 0 | [1.5, 2, 3, 5.5, 12.5, 22.1, 36, 78, 160] | AF[,4.5] AM[,4.5] | N[260];A[330];H[282] |  | S -Tyreoglobuliini, vasta-aineet |  | Serum |  | Thyroglobulin Ab [Units/volume] in Serum or Plasma |
-| 3245 | s-tyglab |  |  | 8015 | 2918 | 73% | name+values | 97.94 | [12, 13, 14, 16, 19, 37.7, 84, 150, 340] | AF[0,4.5] AM[0,4.5] MF[,4.5] | N[2821];A[52];H[44] | NEG 3%, ABOVE <1%, BELOW 92% | S -Tyreoglobuliini, vasta-aineet |  | Serum |  | Thyroglobulin Ab [Units/volume] in Serum or Plasma |
-| 3246 | s-tyreoglobuliini,vasta-aineet |  |  | 612 | 282 | 63% | name | 100 |  | AF[0,40] AM[,4.5] | N[81] | BELOW 70% |  |  | Serum |  | Thyroglobulin Ab [Units/volume] in Serum or Plasma |
-| 3247 | s-vedolab |  |  | 1807 | 578 | 100% | name | 100 |  | AF[,4] AM[,4] MF[,4] MM[,4] | N[740];A[6] | BELOW 4% | S -Vedolitsumabi, vasta-aineet |  | Serum |  | Vedolizumab Ab in Serum or Plasma |
-| 3248 | treponemapallidum,vasta-aineet |  |  | 1599 | 1284 | 100% | name | 100 |  |  | N[203] | NEG 93% |  |  |  |  | Treponema pallidum Ab [Presence] in Serum |
-| 3249 | trpaab |  |  | 5538 | 3825 | 100% | name | 100 |  |  |  | POS <1%, NEG 99% |  | Treponema pallidum, vasta-aineet |  |  | Treponema pallidum Ab [Presence] in Serum |
-| 3250 | u-punasolutstix |  |  | 1518 | 1013 | 100% | name+values | 93.81 | [1, 2, 2, 2, 2, 3, 3, 3, 3] |  | N[1058] | POS 39%, NEG 28% |  |  | Urine |  | Erythrocytes [Presence] in Urine by Test strip |
+| 3113 | -bocanho |  |  | 1114 | 832 | 100% | name | 100 |  |  | N[11] | POS <1%, NEG 98% |  |  |  |  | Human bocavirus DNA [Presence] in Specimen by NAA with probe detection |
+| 3114 | -bopanho |  |  | 1796 | 1336 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
+| 3115 | -bopenho. |  |  | 1755 | 1344 | 100% | name | 100 |  |  | N[368] | NEG 98% |  |  |  |  | Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection |
+| 3116 | -boppnho |  |  | 3772 | 2551 | 100% | name | 100 |  |  | N[69] | NEG 66% |  |  |  |  | Bordetella pertussis and Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
+| 3117 | -bparnho |  |  | 314 | 276 | 100% | name | 100 |  |  | N[13] | NEG 98% |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
+| 3118 | -eflonho |  |  | 553 | 480 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  | Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection |
+| 3119 | -epflnho |  |  | 487 | 473 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  | Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection |
+| 3120 | -pncanho |  |  | 1152 | 828 | 100% | name | 100 |  |  | A[39] | POS 9%, NEG 36% |  |  |  |  | Pneumocystis jirovecii DNA [Presence] in Specimen by NAA with probe detection |
+| 3121 | -pvlnho |  |  | 140 | 87 | 100% | name | 100 |  |  | N[31] |  |  |  |  |  | Staphylococcus aureus Panton-Valentine leukocidin gene [Presence] in Specimen by NAA with probe detection |
+| 3122 | -urpanho |  |  | 496 | 386 | 100% | name | 100 |  |  | N[12];A[32] | POS 30%, NEG 57% |  |  |  |  | Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection |
+| 3123 | b-kpnenho |  |  | 129 | 109 | 100% | name | 100 |  |  | A[6] | NEG 94% |  |  | Blood |  | Klebsiella pneumoniae DNA [Presence] in Blood by NAA with probe detection |
+| 3124 | bparanho |  |  | 1752 | 1418 | 100% | name | 100 |  |  | N[6] |  |  |  |  |  | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection |
+| 3125 | f-eaecnho |  |  | 856 | 738 | 100% | name | 100 |  |  | N[7] | POS 3%, NEG 96% |  |  | Feces |  | Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection |
+| 3126 | f-ehisnho |  |  | 2519 | 2053 | 100% | name | 100 |  |  | N[61] | NEG 94% |  |  | Feces |  | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection |
+| 3127 | f-ehistnho |  |  | 1595 | 1265 | 100% | name | 100 |  |  | N[34] | NEG 99% |  |  | Feces |  | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection |
+| 3128 | f-entanho |  |  | 259 | 235 | 100% | name | 100 |  |  | N[8] |  |  |  | Feces |  | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection |
+| 3129 | f-epecnho |  |  | 858 | 738 | 100% | name | 100 |  |  | N[7];A[20] | POS 6%, NEG 92% |  |  | Feces |  | Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection |
+| 3130 | f-vparnho |  |  | 553 | 444 | 100% | name | 100 |  |  | N[8] | NEG 98% |  |  | Feces |  | Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection |
+| 3131 | f-vvulho |  |  | 118 | 82 | 100% | name | 100 |  |  |  |  |  |  | Feces |  | Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection |
+| 3132 | f-vvulnho |  |  | 435 | 364 | 100% | name | 100 |  |  | N[6] | NEG 98% |  |  | Feces |  | Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection |
+| 3133 | kv229enho |  |  | 6137 | 3780 | 100% | name | 100 |  |  | A[33] | POS <1%, NEG 99% |  |  |  |  | Coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection |
+| 3134 | kvhku1nho |  |  | 537 | 438 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection |
+| 3135 | kvnl63nho |  |  | 6136 | 3780 | 100% | name | 100 |  |  | A[11] | POS <1%, NEG 99% |  |  |  |  | Coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection |
+| 3136 | kvoc43nho |  |  | 6138 | 3780 | 100% | name | 100 |  |  | A[29] | POS 2%, NEG 98% |  |  |  |  | Coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection |
+| 3137 | li-spnenho |  |  | 685 | 585 | 100% | name | 100 |  |  |  | NEG 99% |  |  | Cerebrospinal fluid |  | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 3138 | sh/eiecnho |  |  | 8409 | 5946 | 100% | name | 100 |  |  | N[247] | POS <1%, NEG 99% |  |  |  |  | Shigella and Escherichia coli enteroinvasive DNA [Presence] in Specimen by NAA with probe detection |
+| 3139 | u-gensenho |  |  | 124 | 117 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Sexually transmitted infection panel - Urine by NAA with probe detection |
+| 3140 | urpanho |  |  | 192 | 175 | 100% | name | 100 |  |  | A[21] | NEG 68% |  |  |  |  | Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection |
+| 3141 | yliannos |  |  | 1059 | 212 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
 
