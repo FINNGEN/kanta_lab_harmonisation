@@ -14,7 +14,8 @@
 #    targetTable.tsv for a concept of the target), vocabulary, in_target and target unit come from the
 #    candidates, not from the model.
 # 5. A row with no unit takes the concept of the same TEST_NAME with a unit (concept_source), unless the row reads
-#    as qualitative and the LLM chose for it a concept that needs no unit (qualitative, panel).
+#    as qualitative and the LLM chose for it a concept that needs no unit (qualitative, panel), or the LLM chose for it
+#    a panel.
 #
 
 #
@@ -95,6 +96,11 @@ targetConcepts <- readr::read_tsv(targetTableFile, na = "", col_types = readr::c
   dplyr::distinct(concept_id, target_concept_name = concept_name, target_unit = harmonised_unit) |>
   dplyr::distinct(concept_id, .keep_all = TRUE)
 ParallelLogger::logInfo("Read ", nrow(targetConcepts), " target concepts from ", targetTableFile)
+# The panels of the target (is_panel), for step 5: a row with no unit whose own answer is a panel keeps it.
+panelIds <- readr::read_tsv(targetTableFile, na = "", col_types = readr::cols(.default = readr::col_character())) |>
+  dplyr::filter(is_panel %in% c("TRUE", "true")) |>
+  dplyr::pull(concept_id) |>
+  unique()
 systemPrompt <- paste(readLines(systemPromptFile, warn = FALSE), collapse = "\n")
 
 #
@@ -259,7 +265,9 @@ result <- codes |>
 #    panel): then it keeps that answer. A row reads as qualitative when the code does (the -O suffix, an immunoblot
 #    "bl" ending, "kval" in the LongName) or when at least `pos_neg_share` of its records have a result text read as
 #    positive or negative (pos_neg_p POS + NEG); and never when at least `above_below_share` of them are above or
-#    below a limit (ABOVE + BELOW: censored numbers, a quantitative test).
+#    below a limit (ABOVE + BELOW: censored numbers, a quantitative test). It also keeps its answer when that answer
+#    is a panel (is_panel of targetTable.tsv, or "panel" in the name of a concept outside the target): a row with no
+#    unit that the LLM reads as a panel is the order of the bundle, not a component value that lost its unit.
 #    When the TEST_NAME has several units with a concept, the one with the most records wins. concept_source says
 #    where each concept comes from (llm or test_name_with_unit).
 fromUnit <- result |>
@@ -283,7 +291,8 @@ result <- result |>
     readsQualitative = (grepl("-o$", TEST_NAME) | grepl("bl$", TEST_NAME) | grepl("^Qualitative", dplyr::coalesce(suffix_meaning, "")) |
       grepl("kval", dplyr::coalesce(LongName, ""), ignore.case = TRUE) | shareOf(pos_neg_p, c("POS", "NEG")) >= posNegShare) &
       shareOf(pos_neg_p, c("ABOVE", "BELOW")) < aboveBelowShare,
-    keepLlm = readsQualitative & !is.na(concept_id) & is.na(target_unit),
+    isPanel = concept_id %in% panelIds | grepl("\\bpanel\\b", dplyr::coalesce(concept_name, ""), ignore.case = TRUE),
+    keepLlm = !is.na(concept_id) & (isPanel | (readsQualitative & is.na(target_unit))),
     takeUnit = is.na(UNIT) & !is.na(u_concept_id) & !keepLlm,
     llm_concept_id = concept_id, llm_concept_name = concept_name,
     concept_source = dplyr::case_when(takeUnit ~ "test_name_with_unit", !is.na(concept_id) ~ "llm", TRUE ~ NA_character_),
@@ -305,7 +314,7 @@ result <- result |>
     ),
     target_gap = !is.na(concept_id) & !in_target
   ) |>
-  dplyr::select(-takeUnit, -keepLlm, -readsQualitative, -llm_concept_id, -llm_concept_name, -dplyr::starts_with("u_")) |>
+  dplyr::select(-takeUnit, -keepLlm, -isPanel, -readsQualitative, -llm_concept_id, -llm_concept_name, -dplyr::starts_with("u_")) |>
   dplyr::relocate(concept_source, .after = concept_id)
 ParallelLogger::logInfo(
   sum(result$concept_source %in% "test_name_with_unit"), " rows with no unit took the concept of their TEST_NAME with a unit"
