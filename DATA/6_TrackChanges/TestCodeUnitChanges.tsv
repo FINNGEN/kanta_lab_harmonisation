@@ -422,6 +422,7 @@ bm-vgh-ml		564daf9	Map NOT-MAPPED by records	Bone marrow twin of ts-vgh-ml, code
 bmind	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
 botnia		24e2f6a	Map NOT-MAPPED by records	Unidentified code (N flags only, no unit or value); no Finnish lab test of this name found	high	1
 c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
+c-reaktiivinenproteiini,tk:ntekemä		7c46ac8	Fix errors one by one	No unit given; deciles 1.8-92 are mg/l as crp,tk[->mg/l] (2-73) and c-reaktiivinenproteiini[mg/l]; unit fixed to mg/l, concept kept	high	1
 c-solubl		24e2f6a	Map NOT-MAPPED by records	Cytology cell block (solublokki), a pathology procedure with no value or flag	medium	1
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -482,6 +483,7 @@ cp-ph		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood conc
 cp-shco3		81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 cp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+crp-vieri		7c46ac8	Fix errors one by one	No unit given; POC CRP deciles 6-103 and range 0-10 are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
 cu-alb		0755520				
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cu-alb-mi		0755520				
@@ -620,6 +622,9 @@ hemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as I
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hemoglobiini-a1c,verestä	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+hoi-crp-pi		7c46ac8	Fix errors one by one	No unit given; nursing rapid CRP deciles 7-99 (POC floor) are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
+hoi-crp-pi	mg/l	7c46ac8	Fix errors one by one	Same rapid CRP test as hoi-crp-pi[] (9 records); mapped to 1469985 like it, so the fixed unit has a mapped row	high	1
+hoicrp		7c46ac8	Fix errors one by one	No unit given; deciles 7-95 are mg/l as hoicrp[mg/l] (7-84); unit fixed to mg/l, concept kept	high	1
 hoighb-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoihba1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoitajienhemoglobiini-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -756,6 +761,7 @@ p-aptt.		05bd082	Manual mapping differences	The batch concept 3013466 aPTT in Bl
 p-aptt.	s	05bd082				
 p-asat	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to u/l, checked against the deciles	high	1
 p-c-reaktiivinenproteiini,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
+p-c-reaktiivinenproteiini,pikatesti		7c46ac8	Fix errors one by one	No unit given; deciles 6-97 are mg/l as p-c-reaktiivinenproteiini,pikatesti[mg/l] (6-86); unit fixed to mg/l, concept kept	high	1
 p-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion.		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
@@ -1147,6 +1153,7 @@ sitrver3.8		5a66ade	Map NOT-MAPPED by records	3.8 % citrated blood tube, not a l
 sjukhus		5a66ade	Map NOT-MAPPED by records	Swedish for hospital, a location/admin entry, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 sk-padnerv		564daf9	Map NOT-MAPPED by records	6413 Sk-PADnerv Sk-Ihohermotutkimus, skin biopsy nerve study; mapped to Skin Pathology biopsy report as sk-padihot[]	medium	1
 sms-1mak		1a35f53	Map NOT-MAPPED by records	Likely an SMS message fee, not confirmed; no value; a person must confirm before IGNORE	low	1
+snabb-crp		7c46ac8	Fix errors one by one	No unit given; rapid CRP deciles 3.7-84 and range 0-8 are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
 sp-pesu		1a35f53	Map NOT-MAPPED by records	Sperm washing, a sample preparation, not a result; Suggest IGNORE (Sample collection/processing code)	high	1
 sprkiirlis		1a35f53	Map NOT-MAPPED by records	Urgency surcharge of the Blood Service, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as kiirelisä[]	high	1
 stearidonihappo		1d464e1	Map NOT-MAPPED by records	Unitless row of stearidonihappo[%] (N flags, no values); the target has no stearidonate concept	high	2
