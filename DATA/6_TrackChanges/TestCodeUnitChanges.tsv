@@ -44,9 +44,11 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -trichophytonschoenleinii/quinckeanumnho		44e4186	Map NOT-MAPPED by records	One PCR target for T. schoenleinii/quinckeanum; no combined concept; mapped to the first-named species, T. schoenleinii DNA	medium	1
 -tschnho		44e4186	Map NOT-MAPPED by records	Short code of -trichophytonschoenleinii/quinckeanumnho (Kanta also has -tschnho(-trichophytonschoenleinii/quinckeanumnho)); mapped to T. schoenleinii DNA	medium	1
 -zoonnho		b53329e	Map NOT-MAPPED by records	Zoonosis virus nucleic acid order (HUS 20857), the agent named on the request (avian influenza, MERS); no single concept fits	high	1
+11616		85e88f1	Map NOT-MAPPED by records	Row of local code 11616 with no value (results below detection limit); follows 11616[ug/l] to Tacrolimus in Blood	high	2
 11616	ug/l	772b156	Map NOT-MAPPED by records	Local numeric code with tacrolimus trough values (ug/l, median 8.0, KS AGREE); neighbour 11615 has ciclosporin values; mapped to Tacrolimus in Blood	medium	1
 21550		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
 21586		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
+21622		85e88f1	Map NOT-MAPPED by records	Row of local code 21622 with no value (results below detection limit); follows 21622[ug/l] to Tacrolimus in Blood	high	2
 21622	ug/l	772b156	Map NOT-MAPPED by records	Local numeric code with tacrolimus trough values (ug/l, median 8.1, about 20 results per patient, KS AGREE with b-tacro); mapped to Tacrolimus in Blood	medium	1
 21773		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
 21795		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
@@ -71,6 +73,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 8826		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8836		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 9944ts-ngssca1		564daf9	Map NOT-MAPPED by records	9944 Ts-NGSsCa1 with its number, NGS panel of somatic DNA mutations in tissue; mapped as ts-ngssca1[]	high	1
+:glutamyylitransferaasi-desialotransferriini-indeksi		85e88f1	Map NOT-MAPPED by records	Spelling of the GGT-CDT index (deciles 2.4-4.5), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
 ab-bio-0		5a66ade	Map NOT-MAPPED by records	Biobank arterial blood sample of the b-bio series, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio-0[]	high	1
 ab-erytrosyytit,tilavuusosuus	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 ab-hbo2		f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
@@ -246,12 +249,15 @@ b-la	form	8455fb3	Fix errors one by one	form means no unit; deciles 2-16 and ran
 b-la	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mm/h, checked against the deciles	high	1
 b-leuk	g/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'g/l' is not the unit of the values; unitFix to e9/l, checked against the deciles	high	1
 b-leuk-vt	ng/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'ng/l' is not the unit of the values; unitFix to e9/l, checked against the deciles	high	1
+b-lymfosyytit,t-cd8-solut	e6/l	85e88f1	Map NOT-MAPPED by records	Blood CD8 T cell count (deciles 169-1040 e6/l); mapped to CD3+CD8+ cells [#/volume] in Blood as b-t-cd8[e6/l] (142-1170)	high	2
 b-mcr-1-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-mito		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-mito.		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-mon,tmd	e3/ul	3006e50	Batch error fixing	Unit e3/ul had no rule for Number Concentration; rule added (e3/ul = 10*9/L)	high	1
 b-morfo	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-mpadp	u	d18d8a1	Fix errors one by one	Multiplate ADP in U on the right concept, but no rule from u; concept rule u -> 10*3.[arb'U]/L x1, as b-multiplateadp[] already MAPPED there (deciles 16-74)	high	1
+b-mxa		85e88f1	Map NOT-MAPPED by records	Myxovirus resistance protein A (MxA) in blood, row with no value; the target has no MxA concept	high	2
+b-mxa	ug/l	85e88f1	Map NOT-MAPPED by records	Myxovirus resistance protein A (MxA) in blood (deciles 40-730 ug/l); the target has no MxA concept	high	2
 b-ndm,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-nil		8d96b3e	Map NOT-MAPPED by records	Nil (background) tube of the IGRA (QuantiFERON) test, same flag counts as b-tb1/b-tb2; mapped as b-nil,osatutkimus[]	high	1
 b-niptdel		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -500,6 +506,13 @@ ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghbpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 glukoosinpikamittaus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+glutamyylitransferaasi-desialortrasferriini	paketti	85e88f1	Map NOT-MAPPED by records	Misspelt GGT-CDT order (deciles 2.7-4.9, paketti is not a unit), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
+glutamyylitransferaasi-desialotransf.indeksi		85e88f1	Map NOT-MAPPED by records	Short name of the GGT-CDT index (deciles 3.3-5.8), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
+glutamyylitransferaasi-desialotransferriini,seerumista		85e88f1	Map NOT-MAPPED by records	GGT-CDT from serum, no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
+glutamyylitransferaasi-desialotransferriini,seerumista	u/l	85e88f1	Map NOT-MAPPED by records	GGT-CDT from serum (u/l is the GT unit, not the index), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
+glutamyylitransferaasi-desialotransferriini-indeks		85e88f1	Map NOT-MAPPED by records	Spelling of the GGT-CDT index (deciles 2.7-5.3), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
+glutamyylitransferaasi-desialotransferriini-indeksi		85e88f1	Map NOT-MAPPED by records	Long name of the GGT-CDT index (deciles 2.6-5.2), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
+glutamyylitransferaasi-desialotransferriini-indeksi	1	85e88f1	Map NOT-MAPPED by records	Long name of the GGT-CDT index (ref <3.5 / <4), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
 gt-cdt-ind		93cd6d8	Map NOT-MAPPED by records	Combined GGT-CDT index (deciles 2.7-5.3, ref <3.5/<4); no GGT-CDT index concept in the target	high	1
 happi		0755520				
 happi	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to %	high	1
@@ -557,6 +570,7 @@ krooninenmunuaistenvajaatoimintariski,vertailu		bcf6a10	Map NOT-MAPPED by record
 l-erblast	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100le	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100le' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
+l-monosyytit+muut	%	85e88f1	Map NOT-MAPPED by records	3-part differential mid cells (monocytes + others, deciles 5.2-15 %); mapped to Leukocytes other/Leukocytes as l-mid[%], l-mxd[%] and l-muut[%]	medium	2
 la-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 laajatutkimuspaketti,mies		141db0b	Map NOT-MAPPED by records	Comprehensive male check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 laajatutkimuspaketti,nainen		141db0b	Map NOT-MAPPED by records	Comprehensive female check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
@@ -583,6 +597,10 @@ ly-cd4/cd8		05bd082
 ly-t-cd4/8	ratio	05bd082				
 ly-tbspota	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
 ly-tbspotb	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
+ly-tbspppd		85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 0-330); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
+ly-tbspppd	sp/e6lym	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 6-553); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
+ly-tbspppd	spot/e6ly	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT; the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
+ly-tbspppd	spot/e6lymfos	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 0-531); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 mbopak-7		141db0b	Map NOT-MAPPED by records	Metabolic syndrome package of 7 tests, content unstated; Suggest IGNORE (Bundled test package); option 3661627 Serum metabolic panel as metaboliapaketti[]	low	2
 mda5,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-MDA5 order of the myositis panel; mapped to the concept of mda5[], -mda5[] and s-mda5-o[]	high	1
 mentagrophytescomplex,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	T. mentagrophytes complex PCR; mapped as trichophytonmentagrophytescomplex[]	high	1
@@ -672,6 +690,7 @@ p-luakrvv		0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 wit
 p-luakrvv	ratio	0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 with target 1 and rule Relative time ratio to 1	medium	1
 p-nkäs10		1a35f53	Map NOT-MAPPED by records	Plasma sample handling code (näytteen käsittely, as pt-nkäsp), no value; Suggest IGNORE (Sample collection/processing code)	medium	1
 p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on a capillary blood glucometer concept; remapped to Glucose in Serum or Plasma, as cp- codes	high	1
+p-proaika	s	85e88f1	Map NOT-MAPPED by records	Plasma prothrombin time in seconds (proaika); mapped to Prothrombin time (PT) as p-pt[s]	medium	2
 p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
 p-sit3.1		1a35f53	Map NOT-MAPPED by records	3.1 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 p-sitr3.8		1a35f53	Map NOT-MAPPED by records	3.8 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
@@ -713,6 +732,7 @@ pt-fdg-pet		2881467	Map NOT-MAPPED by records	18F-FDG PET imaging, not a lab res
 pt-fibrosis-4indeksi	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-gfre-cg	ml/min	85e88f1	Map NOT-MAPPED by records	Unindexed Cockcroft-Gault clearance in ml/min, not in the target; options: 40771922 GFR/1.73 sq M with a unit fix as the other units (ignores body surface area) or a Cockcroft-Gault concept if added	medium	2
 pt-gfreepi	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-konsulp		8d96b3e	Map NOT-MAPPED by records	Pathology consultation, not a lab result; Suggest IGNORE (Histology/pathology procedure)	high	1
@@ -801,6 +821,7 @@ s-fascab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) i
 s-filaab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-gadab	ru	81146ba	Fix errors one by one	Kit relative unit 'ru' had no rule; relabelled to 10*3.[arb'U]/L x1 like ru/ml	high	1
 s-glpepabg	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml	high	1
+s-glutamyylitransferaasi-desialotransferriini		85e88f1	Map NOT-MAPPED by records	Combined GGT-CDT index (deciles 2.7-4.5), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hephiv		b53329e	Map NOT-MAPPED by records	Combined hepatitis and HIV serology order; no target panel	high	1
@@ -815,7 +836,9 @@ s-hsv1abg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-ige-pse		1e21d96	Map NOT-MAPPED by records	Allergen IgE basic screening and specification order (S-IgE-Pse); no allergen panel concept fits, mapped to the allergen IgE concept of allergeeni,igevasta-aineet[]	medium	1
+s-ige-pse	u/ml	85e88f1	Map NOT-MAPPED by records	Allergen IgE screening and specification results in u/ml; mapped to the generic quantitative allergen IgE concept as s-allige[u/ml] (4018041 of s-ige-pse[] has no unit)	medium	2
 s-ige-sse		1e21d96	Map NOT-MAPPED by records	Allergen IgE targeted screening and specification order (S-IgE-Sse, ref <0.35 kU/l); mapped to the allergen IgE concept of allergeeni,igevasta-aineet[]	medium	1
+s-ige-sse	u/ml	85e88f1	Map NOT-MAPPED by records	Targeted allergen IgE screening results (deciles 0.12-19.8 u/ml, ref <0.35); mapped to the generic quantitative allergen IgE concept as s-allige[u/ml] (4018041 has no unit)	medium	2
 s-igf1sds	nmol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'nmol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 s-immfix	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
@@ -898,6 +921,9 @@ s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the 
 s-talt.kn		1e21d96	Map NOT-MAPPED by records	Serum sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
 s-talt.kt		1a35f53	Map NOT-MAPPED by records	Serum sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
 s-talteen		5a66ade	Map NOT-MAPPED by records	Serum sample saved for later, not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
+s-tati		85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1), row with no value; the target has no TATI concept	high	2
+s-tati	nmol/l	85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1); the target has no TATI concept	high	2
+s-tati	ug/l	85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1); the target has no TATI concept	high	2
 s-tbeabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-tif1g-o		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 s-tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
@@ -951,6 +977,7 @@ trichophytonmentagrophytescomplex,nho		44e4186	Map NOT-MAPPED by records	T. ment
 trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum complex PCR; mapped as trichophytonrubrumcomplex[]	high	1
 trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+troponiini		85e88f1	Map NOT-MAPPED by records	Order row of troponiini with no value; follows troponiini[ng/l] (hs-TnT, ref [0,15] ng/l) to Troponin T.cardiac in Serum or Plasma	high	2
 troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
 ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti, autopsy-like dissection of an abortion specimen; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
 ts-colonoskopianäytteidenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of ts-kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
@@ -1068,6 +1095,8 @@ vp-shco3		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped
 vp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 vymp	cm	e97fdba	Fix errors one by one	The SNOMED waist circumference concept has no unit; target unit set to cm with a Circumference cm -> cm rule	high	1
 väsymyslaaja		1a69947	Map NOT-MAPPED by records	Broad fatigue work-up package, content not stated, no value; no fatigue lab panel in the target (Bundled test package)	medium	1
+wbc-largecellcount	e9/l	85e88f1	Map NOT-MAPPED by records	3-part differential large cell count (W-LCC, the granulocytes); mapped to Granulocytes [#/volume] in Blood; values not shown (41 subjects)	medium	2
+wbc-middlecellratio	%	85e88f1	Map NOT-MAPPED by records	3-part differential middle cell ratio (W-MCR); mapped to Leukocytes other/Leukocytes as l-mid[%]; values not shown (41 subjects)	medium	2
 yersinia		b53329e	Map NOT-MAPPED by records	Bare yersinia, NEG flags; culture, PCR or antibody cannot be told apart	medium	1
 yliannos		1a35f53	Map NOT-MAPPED by records	Overdose code with no value: a package or a clinical note, not identified; a person must decide	medium	1
 zb-o2-vol		05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
