@@ -217,6 +217,13 @@ python3 $S/compareDashboards.py "tab=mappingtable&testcodeunit=<...>" S1 S2
 Then one case report for the call, in this layout. If accepted, it becomes the body of the `DATA (Harmonisation)`
 commit. The worktrees stay for `accept-fix`.
 
+The last two columns of the Outcome table are what `accept-fix` logs for each pair in
+`DATA/6_TrackChanges/TestCodeUnitChanges.tsv` and the dashboard shows in the hover of Mapping Notes:
+`correction_reason` is one or two plain sentences (under ~250 characters, no tabs or line breaks) saying what was
+wrong and what the correction is, and `confidence` (`high`, `medium` or `low`) is how sure you are of the correction
+of that pair (for `UNDECIDED`: how sure you are that it cannot be decided now). The number of iterations logged is
+the **Rounds** of the report.
+
 ```
 ## <Case title> — <label(s)> — <n pairs, records>
 
@@ -224,10 +231,10 @@ commit. The worktrees stay for `accept-fix`.
 **Rounds:** <n of max_rounds>
 
 ### Outcome
-| pair | before | after | concept | how | worktree |
-|---|---|---|---|---|---|
-| p-inr[inr] | ERROR:SpecimenMismatch | MAPPED | 3022217 <name> | Remap | S3 |
-| p-xyz[u/l] | NOT-MAPPED | UNDECIDED | <options> | Leave undecided | S3 |
+| pair | before | after | concept | how | worktree | correction_reason | confidence |
+|---|---|---|---|---|---|---|---|
+| p-inr[inr] | ERROR:SpecimenMismatch | MAPPED | 3022217 <name> | Remap | S3 | Batch chose a Blood concept for a plasma test; remapped to the Plasma concept | high |
+| p-xyz[u/l] | NOT-MAPPED | UNDECIDED | <options> | Leave undecided | S3 | Two equally likely concepts (<a> or <b>); a person must choose | medium |
 
 ### Summary of the scenarios
 | | Round | Solution | Recommendation | Fixed | Side effects | Decisions for you |

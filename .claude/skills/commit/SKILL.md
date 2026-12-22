@@ -57,8 +57,8 @@ Before committing, check:
 ## Log the changes of the pairs
 
 The git history is the log of the changes of the mapping: `DATA/6_TrackChanges/TestCodeUnitChanges.tsv`
-lists, for each `TEST_NAME[MEASUREMENT_UNIT]`, the commits that changed it, and the dashboard links them in its
-Change Log column (see `SCRIPTS/6_TrackChanges/README.md`).
+lists, for each `TEST_NAME[MEASUREMENT_UNIT]`, the commits that changed it (and, for a pair corrected by `fix-errors`, the
+correction), and the dashboard shows them in the Mapping Notes hover (see `SCRIPTS/6_TrackChanges/README.md`).
 
 - **The body of a `DATA` commit that changes pairs** (it changes
   `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv`) is the record of the case:
@@ -73,6 +73,8 @@ Change Log column (see `SCRIPTS/6_TrackChanges/README.md`).
   ./SCRIPTS/7_BuildDashboard/run.sh DATA --env build
   ```
 
+  A case accepted through the `accept-fix` skill also passes `--corrections <file>` (the `correction_source`, `correction_reason`,
+  its confidence and the number of iterations of each case pair): that skill commits and logs the case itself.
   Give the `<issue_number>` when the change was made for a GitHub issue (the user names it, or the work
   started from it): the entry is then `#<issue>:<hash>`, and the commit body mentions `#<issue>` too.
 - Commit the table as `DATA (TrackChanges): Log <hash> for <n> pairs` (the dashboard is gitignored; the
