@@ -28,7 +28,7 @@ Validation of the input tables of `4_BuildHarmonisationTable`: the tables of `2_
 | mapping.tsv | SUCCESS | columns match their declared types |  |  |
 | mapping.tsv | SUCCESS | TEST_NAME, concept_id must have a value |  |  |
 | mapping.tsv | SUCCESS | TEST_NAME + UNIT are unique |  |  |
-| mapping.tsv | WARNING | TEST_NAME + UNIT is in the Kanta data (kantaAgregatedTable.tsv), directly or through a fix of unitFix.tsv | 1,405 | not in the Kanta data, e.g. ab-ph[mmol/l]; ab-po2[mmol/l]; ab-hbo2[mmol/l] |
+| mapping.tsv | WARNING | TEST_NAME + UNIT is in the Kanta data (kantaAgregatedTable.tsv), directly or through a fix of unitFix.tsv | 1,399 | not in the Kanta data, e.g. ab-ph[mmol/l]; ab-po2[mmol/l]; ab-hbo2[mmol/l] |
 | mapping.tsv | SUCCESS | ignore_undecided is empty, IGNORE or UNDECIDED |  |  |
 | mapping.tsv | SUCCESS | ignore_undecided_reason has a value if and only if ignore_undecided is set |  |  |
 | mapping.tsv | SUCCESS | concept_id is 0 or in targetTable.tsv, unless ignore_undecided is set |  |  |

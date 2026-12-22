@@ -849,7 +849,6 @@ s-normet	nmol/l	3026179			91	high	Normetanephrine bcs LongName S -Normetanefriin
 s-tshrab	iu/l	3017044			155	high	Thyrotropin receptor Ab bcs TEST_NAME s-tshrab and LongName S -TSH-reseptori, vasta-aineet ; [Units/volume] bcs UNIT iu/l, deciles 1.7-14 and reference_ranges [0,2.9] ; in Serum bcs prefix s-	
 pt-notto		4034850			104			
 b-ghb-a1c	mmol/mol	3004410			31	high	Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in TEST_NAME ; by IFCC protocol bcs UNIT is mmol/mol with deciles 37-68 and reference_ranges [20,42] ; in Blood bcs b- prefix and Blood prefix_meaning	
-du-prot	mg	3020876			87	high	Protein bcs prot in du-prot and dU-Proteiini ; [Mass/time] bcs UNIT mg in 24-hour collection, values 99-4354, and ref range 0-140 mg/24h ; in 24 hour Urine bcs prefix du-	
 p-acth	ng/l	3035637			94	high	Corticotropin bcs acth and LongName P -Adrenokortikotropiini ; [Mass/volume] bcs UNIT ng/l and ref range [7,46] ; in Plasma bcs prefix p-	
 ab-laktaat	mmol/l	3018405			56	high	Lactate bcs laktaat in ab-laktaat ; [Moles/volume] bcs UNIT mmol/l and values 0.6-2.7 ; in Arterial blood bcs ab- prefix	
 s-lh	iu/l	3009214			116	high	Lutropin bcs lh and LongName S -Luteinisoiva hormoni ; [Units/volume] bcs UNIT iu/l and deciles 1.4-19.8 ; in Serum or Plasma bcs s- prefix	
@@ -1399,7 +1398,6 @@ s-piiinp	ug/l	42869547			224	high	Procollagen type III.N-terminal propeptide bcs
 b-digoks		4097887			91	low	Digoxin bcs LongName B -Digoksiini and TEST_NAME b-digoks ; qualitative/unspecified property bcs POS 84% with no unit or numeric values and no LOINC [Presence] candidate available ; in blood bcs prefix b- and prefix_meaning Blood	4275194 Digoxin level - finding: Reflects qualitative reporting (POS 84%), though it drops the blood specimen.; doubt: No LOINC concept for Digoxin [Presence] in Blood was present in the candidate list.
 s-rarah2e	u/ml	40761872			143	high	Peanut recombinant (rAra h) 2 IgE Ab bcs TEST_NAME s-rarah2e and LongName Maapähkinä, rekombinantti (rAra h 2, f423), IgE vasta-aineet ; [Units/volume] bcs UNIT u/ml and numeric deciles [0..16.9] ; in Serum bcs prefix S-	
 p-gluk-po	mmol/l	3013826			7	medium	Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.7 to 13.5 ; in Serum or Plasma bcs prefix p- (plasma) ; suffix -po ambiguous (poliklinikka vs post-meal)	3041930 Glucose [Moles/volume] in Serum or Plasma --post meal: Fits if -po stands for postprandial (after meal) glucose rather than poliklinikka/outpatient.
-du-k	mmol	3016330			52	high	Potassium bcs -k and LongName dU-Kalium ; [Moles/time] bcs UNIT mmol on 24h collection with values 39-133 and ref range 60-90 mmol/24h ; in 24 hour Urine bcs du- prefix	
 testo/shbg		3001556			129			
 s-d-1,25		3011391			86	high	same concept as s-d-1,25[pmol/l], the TEST_NAME with a unit	
 u-rakkoai	h	4088671			117	medium	Time since previous micturition bcs TEST_NAME u-rakkoai (urine bladder incubation time) and UNIT h and deciles 3-8 h	3016750 Collection duration of Urine: LOINC Collection duration of Urine has target_unit h and high record_count, though it represents timed collection duration rather than bladder incubation time
@@ -1553,7 +1551,6 @@ p-psasäde	ug/l	3013603			61	high	Prostate specific Ag bcs psa in p-psasäde (po
 b-fiddp	mg/l	42870366			99	medium	Fibrin D-dimer bcs fidd in b-fiddp ; [Mass/volume] bcs UNIT mg/l and deciles 0.1-1 ; in Blood bcs b- prefix ; by Rapid immunoassay bcs p suffix in whole-blood D-dimer (pikatesti)	37209010 D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood: SNOMED D-dimer FEU mass concentration in whole blood if p does not denote rapid immunoassay
 p-aminoh		3032376			106	medium	Amino acids panel bcs LongName P -Aminohapot and p-aminoh ; [Moles/volume] bcs standard Finnish SI reporting for plasma amino acids (no unit or values in row) ; Serum or Plasma bcs prefix p- (Plasma)	
 li-tbeabg		42868418			146			
-du-metnef	umol	3033923			91	high	Metanephrine bcs LongName dU-Metanefriini ; [Moles/time] bcs UNIT umol combined with 24h collection prefix du- and values 0.3-1 and reference range 0.1-1.4 matching umol/(24.h) ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine	
 li-tau	ng/l	3000242			87	high	Tau protein bcs tau in li-tau and Li-Tau proteiini ; [Mass/volume] bcs UNIT ng/l, values 130-550, and ref range <=400 ; in Cerebral spinal fluid bcs prefix li-	
 b-eosinofiilit,verestä	e9/l	3013115			261	high	Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l, values 0.05-0.37 and reference_ranges [0.03,0.44] ; in Blood bcs prefix b- and verestä	
 p-kreapik	umol/l	3020564			33	high	Creatinine bcs krea in p-kreapik ; [Moles/volume] bcs UNIT umol/l and value_deciles 56-128 ; in Serum or Plasma bcs p- prefix (Plasma) in p-kreapik	
@@ -1614,7 +1611,6 @@ s-cmvabg	eiu	3005356			144	high	Cytomegalovirus IgG Ab bcs cmvabg and LongName I
 e-fragm	%	3040167			41	medium	Schistocytes bcs fragm (erythrocyte fragments) in e-fragm ; /1000 erythrocytes bcs only quantitative blood schistocyte LOINC candidate (harmonized to target_unit %, matching UNIT % and deciles 0.2 to 2.4) ; in Blood bcs e- prefix (Erythrocyte) ; by Light microscopy bcs no methodless quantitative schistocyte candidate exists	doubt: UNIT is % (/100 erythrocytes) while LOINC concept denominator is /1000 erythrocytes, and microscopy method is not stated in e-fragm
 p-hiv1nh	u/ml	40765206			161	high	HIV 1 RNA bcs TEST_NAME p-hiv1nh and LongName P -HI-virus 1, nukleiinihappo (kvant) ; [Units/volume] (viral load) bcs UNIT u/ml and value_deciles 22 to 690 ; in Serum or Plasma bcs prefix P- (Plasma) ; by NAA with probe detection bcs nh and nukleiinihappo	
 s-tuma,vasta-aineet		3037522			139	high	same concept as s-tuma,vasta-aineet[titre], the TEST_NAME with a unit	
-du-normet	umol	3000213			91	high	Normetanephrine bcs LongName dU-Normetanefriini ; [Moles/time] bcs UNIT umol with 24h collection prefix du- and deciles 0.9-3.3 and reference range 0.5-4.2 matching umol/(24.h) ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine	
 p-kreap	umol/l	3020564			77	medium	Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l, deciles 49-151, and reference ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix ; trailing p suffix meaning is uncertain	doubt: Trailing p in p-kreap may indicate paivystys or pika (STAT/POC), which is not represented in the concept
 b-hba1cp	%	3004410			31	high	Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; [NGSP % fraction] bcs UNIT is % with deciles 5.8-8.4 and reference_ranges [4,6] ; in Blood bcs b- prefix and Blood prefix_meaning	
 pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	40764999			199	high	Glomerular filtration rate bcs pt-glomerulustensuodatusnopeus,estimoitu ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and values [41..99] ; in Serum, Plasma or Blood bcs prefix pt- ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava in TEST_NAME	
@@ -1631,7 +1627,6 @@ p-ttr	%	43055246			84	medium	Days in therapeutic INR range/Days INR result deter
 s-hstesto	nmol/l	3017446			30	high	Testosterone bcs testo in s-hstesto and value_deciles [0.4..22.7] matching total testosterone ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs s- prefix ; no method stated (no high-sensitivity or LC/MS/MS [Moles/volume] candidate exists)	
 monosyytit-osuus(diffi)	%	3019069			263	high	Monocytes bcs monosyytit ; /Leukocytes bcs -osuus(diffi), UNIT %, values 6.9-13.3 and AF[1,11] ; in Blood bcs standard leukocyte differential ref range though no prefix in code ; no method stated in code	
 b-hb	e9/l	3000963			88	high	Hemoglobin bcs LongName is B -Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs value_deciles [106..152] fit g/L (contradicting unit e9/l at 0% unit_share, which is a source typo) ; in Blood bcs prefix b- (Blood) ; no method stated	
-du-krea	mmol	3014724			93	high	Creatinine bcs krea and LongName dU-Kreatiniini ; [Moles/time] bcs UNIT mmol and deciles 3-16 with ref AF[6,13] AM[9,19] ; in 24 hour Urine bcs prefix du- (24-hour urine)	
 kalsium,ionisoitunutph	ph	3018418			186	medium	pH bcs kalsium,ionisoitunutph, UNIT ph and deciles 7.34-7.44 ; in Serum or Plasma bcs no specimen stated in code (paired with routine serum/plasma ionized calcium)	3010421 pH of Blood: No specimen is stated in the code, pH of Blood is an alternative if measured on whole blood
 s-hbeab		3013945			136	high	Hepatitis B virus e Ab bcs s-hbeab and LongName 'S -Hepatiitti B -virus, e-antigeeni, vasta-aineet' ; [Presence] bcs pos_neg_p POS 44%, NEG 51% ; in Serum bcs s- prefix and prefix_meaning Serum ; no method bcs no method stated in code	
 s-afsuol1	u/l	3020013			64	medium	Alkaline phosphatase.intestinal bcs afsuol1 (af = AFOS, suol = intestine, 1; no .intestinal 1 concept in LOINC/candidates) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [0..11] matching ref [,13] ; in Serum or Plasma bcs prefix s- (Serum)	doubt: Code specifies intestinal fraction 1 (s-afsuol1), whereas only generic .intestinal and fractions 2 and 3 exist in candidates
@@ -1740,7 +1735,6 @@ l-eos-hy	%	3006504			129	medium	Eosinophils/Leukocytes bcs 'l-' (Leukocyte) + 'e
 b-hb-f	%	3018738			256	high	Hemoglobin F/Hemoglobin.total bcs hb-f in TEST_NAME and LongName B -Hemoglobiini, fetaali ; fraction property bcs UNIT % and value_deciles 0-30 ; in Blood bcs b- prefix and prefix_meaning Blood	
 s-parvabg	titre	3009550			146	high	Parvovirus B19 IgG Ab bcs LongName 'S -Parvovirus, IgG-vasta-aineet' and 'parvabg' ; [Titer] bcs UNIT 'titre' and deciles 200-1600 ; in Serum bcs prefix 's-'	
 p-shbg	nmol/l	3004248			240	high	Sex hormone binding globulin bcs p-shbg and analyte_meaning Sukupuolihormoneja sitova globuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [18..64], and reference_ranges AM[18,54] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma	
-du-aldos	nmol	3000690			116	high	Aldosterone bcs aldos and LongName dU-Aldosteroni ; [Moles/time] bcs UNIT nmol in 24h urine with deciles 10.3-75 and ref range 2.1-40 ; in 24 hour Urine bcs du- prefix	
 ts-fish		40762143			240	medium	Chromosome analysis.interphase bcs ts-fish (interphase standard for tissue paraffin FISH) ; [Interpretation] bcs test_outcome N[60] and value_missing_p 100 ; in Specimen bcs prefix ts- (Tissue) generalized to Specimen as no general tissue FISH interpretation LOINC in candidates (ignoring urine analyte_meaning) ; by FISH Narrative bcs fish	40765108 Chromosome analysis panel by FISH: Chromosome analysis panel by FISH has 86,190 records if reported as a panel rather than a narrative interpretation.
 p-fiddpik	mg/l	3051714			99	medium	Fibrin D-dimer FEU bcs fidd in p-fiddpik and deciles 0.2-1.32 matching FEU mg/L scale ; [Mass/volume] bcs UNIT mg/l and deciles 0.2-1.32 ; in Platelet poor plasma bcs p- prefix (no plasma Rapid immunoassay candidate available)	3052648 Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU: Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU specifies mg/L target_unit; 42870366 Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay: Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay captures pik (rapid test) but in Blood rather than Plasma
 p-tnt-lb	ng/l	3019800			85	high	Troponin T.cardiac bcs tnt in p-tnt-lb ; [Mass/volume] bcs UNIT ng/l and value_deciles 44-425 with AF[,50] ; in Serum or Plasma bcs p- (Plasma) prefix	
@@ -1861,7 +1855,6 @@ p-gluk0	mmol/l	3007821			6	high	Glucose bcs gluk in p-gluk0 ; [Moles/volume] bcs
 basofiilit	%	3022096			261	medium	Basophils/Leukocytes bcs basofiilit ; % bcs UNIT %, values 0-1 and reference_ranges [0,1] ; in Blood bcs no specimen stated in code, inferred blood	
 maksa-2-is	u/l	3036185			55	high	Alkaline phosphatase.liver 2 bcs maksa-2-is (maksa = liver, -is = isoenzymes) and AF/AM ref ranges [,12]/[,12] ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [4..56] ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard for AFOS isoenzymes	
 s-ttgabg	u/ml	3046870			151	high	Tissue transglutaminase IgG Ab bcs LongName S -Kudostransglutaminaasi, IgG-vasta-aineet and TEST_NAME s-ttgabg ; [Units/volume] bcs UNIT u/ml, value_deciles 0.7-98, and reference_ranges [0,7] ; in Serum bcs s- prefix and LongName S -	
-du-urea	mmol	3036525			77	high	Urea bcs Urea in TEST_NAME and LongName ; [Moles/time] bcs UNIT mmol and reference ranges AF[300,600] AM[300,600] for 24h excretion ; in 24 hour Urine bcs du- prefix and LongName dU-Urea	
 p-kreatiniinitykslab	umol/l	3020564			193	high	Creatinine bcs kreatiniini in p-kreatiniinitykslab ; [Moles/volume] bcs unit umol/l, deciles 55-86 and ref AF[50,90] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma	
 p-ko-hdl	mmol/l	3023602			132	high	Cholesterol in HDL bcs ko-hdl in p-ko-hdl ; [Moles/volume] bcs UNIT mmol/l and deciles 0.91-1.91 ; in Serum or Plasma bcs p- prefix	
 p-glukr1h	mmol/l	3015024			6	high	Glucose bcs gluk in p-glukr1h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5-9.9 ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs r1h	
@@ -1877,7 +1870,6 @@ p-reumafa		3021614			129	high	Rheumatoid factor bcs 'reumafa' (reumafaktori) ; [
 sy-ly+mono	%	3012215			105	high	Mononuclear cells bcs ly+mono (lymphocytes + monocytes) in sy-ly+mono ; /Leukocytes (%) bcs UNIT % and deciles 6.8-91.3 ; in Synovial fluid bcs sy- prefix	
 p-glukp	mmol/l	3013826			6	medium	Glucose bcs gluk in p-glukp ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6-13.1 ; in Serum or Plasma bcs prefix p-	3018251 Fasting glucose [Moles/volume] in Serum or Plasma: if trailing p in p-glukp stands for paasto (fasting) rather than pika/paivystys
 s-tsh-peg	mu/l	3009201			84	medium	Thyrotropin bcs tsh in TEST_NAME ; [Units/volume] bcs UNIT mu/l and deciles 0.88-7.58 ; in Serum or Plasma bcs prefix s	doubt: The -peg suffix (post-PEG precipitation for macro-TSH) is not present in any candidate concept
-du-mg	mmol	3017937			53	high	Magnesium bcs du-mg and LongName dU-Magnesium ; [Moles/time] bcs UNIT mmol over 24h collection, deciles 2.1-7, and reference_ranges AF[1,12] AM[1,12] ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine	
 b-pvk	fl	3024731			215	high	MCV bcs UNIT fl and value_deciles 85-93 uniquely identify MCV among B -Perusverenkuva components ; [Entitic mean volume] bcs UNIT fl ; in Red Blood Cells bcs MCV is an erythrocyte index	
 li-/s-alb	mg/g	3013247			26	high	Albumin/Albumin ratio bcs li-/s-alb ; [Ratio] bcs UNIT mg/g (10^-3 CSF/serum albumin quotient) and deciles 2.91-11.29 ; in CSF and Serum or Plasma bcs li-/s- prefix ; no method stated	
 plasmanc-reaktiivinenproteiiniosoitus	mg/l	3020460			185	high	C reactive protein bcs c-reaktiivinenproteiini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 6-106 override osoitus ; in Serum or Plasma bcs plasman in TEST_NAME	
@@ -2093,7 +2085,6 @@ b-kdiffi,eos	%	3010457			98	high	Eosinophils/Leukocytes bcs kdiffi,eos in b-kdif
 b-diffi,lymf	%	3002030			98	high	Lymphocytes/Leukocytes bcs diffi,lymf in b-diffi,lymf ; [%] bcs UNIT % and deciles [15..57] ; in Blood bcs b- prefix ; no method stated in code	3038058 Lymphocytes/Leukocytes in Blood by Manual count: Integer deciles [15..57] and sibling band/segmented neutrophil subtests suggest manual microscopy, though the code states no method
 p-asat	umol/l	3013721			120	high	Aspartate aminotransferase bcs LongName P -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs deciles [18..51] and reference_ranges [15,] matching U/L (contradicting erroneous UNIT umol/l at 0% unit_share) ; in Serum or Plasma bcs prefix p- (Plasma)	
 du-vmml	ml	3012565			131	high	Volume bcs 'vmml' (virtsamäärä ml) with UNIT 'ml' and deciles [710..2900] ; of 24 hour Urine bcs prefix 'du-' (24-hour urine)	
-du-5hiaa	umol	3009461			118	high	5-Hydroxyindoleacetate bcs LongName dU-Hydroksi-indolyyliasetaatti (5-) ; [Moles/time] bcs values 15-52 and ref range 10-42 matching umol/24h despite abbreviated UNIT umol ; in 24 hour Urine bcs du- prefix	
 p-kalsium(p-ca)	mmol/l	3015377						
 s-kaurae	u/ml	3018001			148	high	Oat IgE Ab bcs LongName S -Kaurajauho (f7), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0.01..0.7] ; in Serum bcs s- prefix	
 as-mononuk	%	3022764			105	high	Mononuclear cells bcs mononuk in as-mononuk ; /Leukocytes (%) bcs UNIT % and deciles 21-93 ; in Peritoneal fluid bcs as- (ascitic fluid) prefix	
@@ -2222,7 +2213,7 @@ p-pctpika	ug/l	3046279			34	high	Procalcitonin bcs pct in p-pctpika ; [Mass/volu
 b-crp-tth	mg/l	1091617						
 p-tyroksiini,vapaa(pi)	pmol/l	3008486			197	medium	Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs unit pmol/l and deciles 8.9-13.3 ; in Serum or Plasma bcs prefix p- (Plasma)	doubt: Parenthetical suffix (pi) is an unclear local lab or analyzer qualifier with lower reference range 7-16 for both sexes
 b-la	mm	0						
-du-cl	mmol	3006567			115	high	Chloride bcs 'cl' and LongName 'dU-Kloridi' ; [Moles/time] bcs UNIT 'mmol' for 24h collection, deciles 82-309, and ref [85,260] ; in 24 hour Urine bcs 'du-' prefix	
+du-cl	mmol/24h	3006567			115	high	Chloride bcs 'cl' and LongName 'dU-Kloridi' ; [Moles/time] bcs UNIT 'mmol' for 24h collection, deciles 82-309, and ref [85,260] ; in 24 hour Urine bcs 'du-' prefix	
 kalsium,albumiinikorjattu(p-,sis.p-alb)	mmol/l	3020059			192	high	Calcium corrected for albumin bcs 'kalsium,albumiinikorjattu' ; [Moles/volume] bcs unit 'mmol/l', values 2.3-2.52, and reference range [2.15,2.51] ; in Serum or Plasma bcs '(p-,sis.p-alb)'	
 p-kolesteroli,lowdensitylipoproteiinit	mmol/l	3001308			205	high	Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and value_deciles 1.2-3.6 and reference_ranges AF[,3] AM[,3] ; in Serum or Plasma bcs prefix p (Plasma)	
 s-testov	%	3027401			129	high	Testosterone Free/Testosterone.total bcs 'testov', UNIT '%', deciles 1-1.8, and reference range AM[0.9,2.1] (percentage of free testosterone out of total) ; in Serum or Plasma bcs 's-' prefix	
@@ -2386,7 +2377,6 @@ y.pse3aba		3042341
 y.ent3aba		3039817						
 xxbaso	%	3022096			126	medium	Basophils/Leukocytes bcs baso in xxbaso and UNIT % ; in Blood bcs deciles 0-1 and ref ranges 0-1 matching blood leukocyte differential (xx prefix does not state specimen) ; no method bcs none stated	3022055 Basophils/Leukocytes in Specimen: Prefix xx does not specify Blood, so Specimen is more literal if non-blood samples are included
 du-pi	mmol	3010600			248	high	Phosphate bcs LongName Fosfaatti, epäorgaaninen ; [Moles/time] bcs UNIT mmol over 24h collection, deciles 14-51.8, and reference_ranges [20,50] ; in 24 hour Urine bcs prefix dU and LongName prefix_meaning 24-hour urine	
-du-iglck	mg	3004269			259	high	Kappa light chains bcs LongName Kappa and code iglck without free qualifier ; [Mass/time] bcs UNIT mg and values 17-1334 represent mg per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine	
 p-il6	ng/l	3023091			89	high	Interleukin 6 bcs -il6 and LongName P -Interleukiini 6 ; [Mass/volume] bcs UNIT ng/l and deciles 3.1-197 ; in Serum or Plasma bcs p- prefix (Plasma)	
 s-clteabg		3013924						
 y.ent3abm		3033093						
@@ -2401,7 +2391,6 @@ basofiilit,osatutkimus(l-baso)	%	3022096
 l-neutrofiilit,mikroskopointi	%	3027368			265	high	Neutrophils/Leukocytes bcs l-neutrofiilit and unit % with ref range [35,72] and deciles 20 to 80 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi	
 s-infliab	au/ml	1175556			141	high	inFLIXimab Ab bcs LongName Infliksimabi, vasta-aineet ; [Units/volume] bcs UNIT au/ml, deciles 7.4-366, and AF[,12] AM[,12] ; in Serum bcs prefix s- ; by Immunoassay bcs only LOINC [Units/volume] candidate	
 fs-rf	kiu/l	3021614						
-du-uraat	mmol	3028714			59	medium	Urate bcs LongName 'dU-Uraatti' and 'uraat' ; [Moles/time] bcs UNIT 'mmol' with value_deciles [1.6..5] and reference_ranges AF[3,6] AM[3,6] matching 24h excretion in mmol/24h ; in 24 hour Urine bcs 'du-'	doubt: UNIT is written as 'mmol' without '/24h', though 'dU-' and reference ranges [3,6] confirm 24-hour molar excretion
 fp-b6-vit	nmol/l	40764997			86	medium	Pyridoxal phosphate bcs TEST_NAME fp-b6-vit and LongName fP-B6-vitamiini (PLP, ref 20-120 nmol/l) ; [Moles/volume] bcs UNIT nmol/l and deciles 28-347 ; in Serum or Plasma bcs prefix fp- (fasting plasma), no --fasting candidate available	3042585 Pyridoxine [Moles/volume] in Serum or Plasma: Pyridoxine [Moles/volume] if assay measured pyridoxine rather than PLP; doubt: Code specifies fasting (fp-) but no --fasting candidate exists
 p-vwf-ty		3023693						
 li-gran	%	3042847			41	high	Granulocytes/Leukocytes bcs gran in TEST_NAME, UNIT %, and value_deciles 0 to 78 ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning Cerebrospinal fluid	
@@ -2449,7 +2438,6 @@ s-kolesteroliosatutkimus	mmol/l	3019900			275	high	Cholesterol bcs 'kolesteroli'
 eosinofiilit,absol.arvot,osatutkimus(b-eos)	e9/l	3013115						
 p-psa-v/t	%	3001784			112	high	Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-v/t (vapaa/totaali) in p-psa-v/t ; percentage ratio property bcs UNIT %, value_deciles [11..35], and reference_ranges AM[26,100] ; in Serum or Plasma bcs prefix p- (Plasma)	
 s-cdt	u/l	0						
-du-iglcl	mg	3002067			259	high	Lambda light chains bcs LongName Lambda and code iglcl without free qualifier ; [Mass/time] bcs UNIT mg and values 10-1232 represent mg per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine	
 b-tnt-vt	ng/l	3048529			279	medium	Troponin T.cardiac bcs tnt and Troponiini T in LongName ; [Mass/volume] bcs ng/l unit, deciles 42-235, and reference range AF[,50] AM[,50] ; in Blood bcs b- prefix and Blood in LongName	1469858 Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: vieritutkimus and -vt indicate point-of-care testing and the 40-50 ng/l floor/cutoff matches a rapid immunoassay, though the code specifies Blood rather than Serum, Plasma or Blood
 transferriini	g/l	3004789			246	medium	Transferrin bcs TEST_NAME transferriini ; [Mass/volume] bcs UNIT g/l, value_deciles 1.8-3.16, and reference_ranges 1.9-3.3 ; in Serum or Plasma bcs no specimen stated in code so standard Serum or Plasma assumed	
 b-cardiac,ckmb	ng/ml	3033236						
@@ -2549,7 +2537,6 @@ s-scl70abb		3025245
 s-jo-1		3036086						
 s-hepy-ab		37074596	IGNORE	LOINC classification concept, not a standard measurement				
 s-puumabg	eiu	0						
-du-sitraat	mmol	3012989			59	medium	Citrate bcs LongName 'dU-Sitraatti' and 'sitraat' ; [Moles/time] bcs UNIT 'mmol' with value_deciles [0.36..3.83] matching 24h excretion in mmol/24h (row 2767) rather than concentration ; in 24 hour Urine bcs 'du-'	3041314 Citrate [Molar amount] in Urine collected for unspecified duration: Citrate [Molar amount] in Urine collected for unspecified duration matches literal unit 'mmol', though 'du-' explicitly states 24-hour urine
 p-gluk2h	mmol/l	3016701			6	high	Glucose bcs gluk in p-gluk2h ; [Moles/volume] bcs UNIT mmol/l, deciles 4.6-10 and reference_ranges [0,7.8] ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs 2h	
 cb-kalsium,ionisoitunut	mmol/l	3039602			186	high	Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.13-1.32 ; in Capillary blood bcs prefix cb-	
 fp-ohbutyr	mmol/l	3003985						
@@ -2812,7 +2799,7 @@ l-leukosyytit,eosinofiiliset,mikroskopointi	%	3015956			265	high	Eosinophils/Leu
 neutrofiilit,absoluuttiset	e9/l	3017732			262	high	Neutrophils bcs neutrofiilit ; [#/volume] bcs absoluuttiset, unit e9/l and values [1.73..6.33] ; in Blood bcs no specimen prefix in code, inferred from routine blood neutrophil range in e9/l ; no method stated in code	
 s-testo-v	%	3027401						
 du-oksal	mg/24h	3025886			59	high	Oxalate bcs LongName 'dU-Oksalaatti' and 'oksal' ; [Mass/time] bcs UNIT 'mg/24h' and value_deciles [13.4..63.2] ; in 24 hour Urine bcs 'du-'	
-du-iglck	g	3004269			259	high	Kappa light chains bcs LongName Kappa and code iglck without free qualifier ; [Mass/time] bcs UNIT g and values 0.012-1.235 with reference_ranges 0-0.01 represent g per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine	
+du-iglck	g/24h	3004269			259	high	Kappa light chains bcs LongName Kappa and code iglck without free qualifier ; [Mass/time] bcs UNIT g and values 0.012-1.235 with reference_ranges 0-0.01 represent g per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine	
 ue-mchc	g/l	3003338						
 s-c4h	g/l	3017766						
 s-alaniiniaminotransferaasipakettiin	u/l	3006923						
@@ -2902,7 +2889,7 @@ s-cmvavi	index	3041375			203	high	Cytomegalovirus IgG Ab avidity bcs s-cmvavi an
 s-agaabg		3017830						
 l-basofiilit,automaatio	%	3013869			262	high	Basophils/Leukocytes bcs basofiilit, prefix l- (leukocytes), unit %, values [0..1] and ref [0,1] ; in Blood bcs routine leukocyte differential ; by Automated count bcs automaatio	
 basofiilisetleukosyytit	e9/l	3006315						
-du-iglcl	g	3002067			259	high	Lambda light chains bcs LongName Lambda and code iglcl without free qualifier ; [Mass/time] bcs UNIT g and values 0.007-0.829 represent g per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine	
+du-iglcl	g/24h	3002067			259	high	Lambda light chains bcs LongName Lambda and code iglcl without free qualifier ; [Mass/time] bcs UNIT g and values 0.007-0.829 represent g per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine	
 -transferriini	g/l	3004789						
 b-hb-ospk	g/l	3000963						
 s-fpsa	ug/l	3005013						
@@ -3328,7 +3315,6 @@ du-krea	mmol/24h	3014724
 du-korsn-v	nmol	0						
 du-normet	nmol	0						
 du-kalsium,vuorokausivirtsa	mmol/24h	3010838						
-du-kalsium	mmol	3010838			52	high	Calcium bcs -kalsium ; [Moles/time] bcs UNIT mmol on 24h collection with values 1.67-9.2 and ref range 1.25-7.5 mmol/24h ; in 24 hour Urine bcs du- prefix	
 du-korsn-v	nmol/24h	3023030						
 du-sitraat	mg	0						
 du-uraat	mmol/24h	3028714						
@@ -11890,7 +11876,7 @@ neutrofiiliensytoplasma-antigeeni,vasta-aineet,seerumista		3009628			263	low	Neu
 s-keliakia,vasta-ainetutkimus,seerumista		3019050			203	low	Tissue transglutaminase IgA Ab bcs keliakia,vasta-ainetutkimus ; [Units/volume] bcs standard quantitative reporting in Finland ; in Serum bcs s- prefix and seerumista	3034859 Tissue transglutaminase Ab panel - Serum: Could be a Tissue transglutaminase Ab panel.; 3041414 Tissue transglutaminase Ab [Presence] in Serum: Could be qualitative Presence given N[116] and no unit or values.
 u-lieriöt	u/field	1092008			101	medium	Casts bcs lieriöt (casts) ; [#/area] bcs UNIT u/field and deciles 0-1 ; in Urine sediment bcs prefix u- and microscopic field unit ; no method stated in code	3045874 Casts [#/area] in Urine sediment by Automated count: Casts [#/area] in Urine sediment by Automated count has 221k records whereas 1092008 has 0
 cb-heta+el		3022313			72	low	Gas panel bcs heta+el (happo-emästase + elektrolyytit) ; Capillary blood bcs prefix cb-	doubt: Code specifies +el (electrolytes) as well, but Gas and electrolytes panel - Capillary blood was not in the candidate list
-du-proteiini	g	3020876			87	high	Protein bcs proteiini in du-proteiini ; [Mass/time] bcs UNIT g and values 0.12-4.48 in 24h collection ; in 24 hour Urine bcs prefix du- (24-hour urine)	
+du-proteiini	g/24h	3020876			87	high	Protein bcs proteiini in du-proteiini ; [Mass/time] bcs UNIT g and values 0.12-4.48 in 24h collection ; in 24 hour Urine bcs prefix du- (24-hour urine)	
 läheteyleislääkärille		0			126		Administrative referral code (läheteyleislääkärille = referral to general practitioner); not a laboratory measurement.	
 pt-eneg-0		1989259			247	medium	Nerve conduction study panel bcs TEST_NAME pt-eneg-0 and LongName Pt-Elektroneurografia (ENG) ; in Nerve bcs ENG evaluates peripheral nerves ; no unit or numeric values in row ; pikatestaus (rapid testing) qualifier is not available in candidates	doubt: LongName specifies pikatestaus (rapid/screening ENG), which is not distinguished in the candidate panel
 s-neu		3024869			11	low	Neuronal Ab bcs neu in s-neu refers to neuronal antibodies (serum cannot be a neutrophil cell count) ; [Presence] bcs no unit or numeric values and neuronal Ab screens are qualitative ; in Serum bcs prefix s- means serum	3025879 Neuronal nuclear Ab [Presence] in Serum: Could refer specifically to Neuronal nuclear Ab (ANNA) rather than general Neuronal Ab; 3001307 Neutrophil Ab [Presence] in Serum: Could abbreviate Neutrophil Ab in Serum, though s-neu lacks a -vs/-ab suffix
@@ -11952,7 +11938,7 @@ s-endomysium,iggvasta-aineet		3032773			141	low	Endomysium IgG Ab bcs s-endomysi
 treponemapallidum,vasta-aineet,seerumista		3019832			138	medium	Treponema pallidum Ab bcs treponemapallidum,vasta-aineet ; [Presence] bcs pos_neg_p NEG 62% and value_missing_p 100 ; in Serum bcs Finnish word seerumista in TEST_NAME ; no method stated in code	
 vb-aktuaalibikarbonaatti		3027273			254	high	same concept as vb-aktuaalibikarbonaatti[mmol/l], the TEST_NAME with a unit	
 -gardnerellavaginalis,nukleiinihappo		42868426			175	medium	Gardnerella vaginalis DNA bcs gardnerellavaginalis,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 52% and value_missing_p 100 ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed	
-du-proteiini	mg	3020876			87	high	Protein bcs proteiini in du-proteiini ; [Mass/time] bcs UNIT mg, values 109-4700, and ref range 0-140 in 24h collection ; in 24 hour Urine bcs prefix du-	
+du-proteiini	mg/24h	3020876			87	high	Protein bcs proteiini in du-proteiini ; [Mass/time] bcs UNIT mg, values 109-4700, and ref range 0-140 in 24h collection ; in 24 hour Urine bcs prefix du-	
 kolesteroli,lowdensitylipoproteiinit(ldl)/lipidit(4599fp-kol-ldl/lipidit),osatutkimus	mmol/l	3001308			205	high	Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit(ldl)/lipidit(4599fp-kol-ldl/lipidit),osatutkimus ; [Moles/volume] bcs UNIT mmol/l and value_deciles 1.8-4.2 and reference_ranges AF[0,3] AM[0,3] ; in Serum or Plasma bcs fp in embedded code 4599fp-kol-ldl (no fasting candidate available)	
 pl-12-ab(ib)		40759864			25	medium	PL-12 Ab bcs pl-12-ab in TEST_NAME (ignoring spurious Placenta prefix_meaning) ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME	doubt: Specimen Serum is not explicitly stated in pl-12-ab(ib).
 pl-7-ab(ib)		40759863			25	medium	PL-7 Ab bcs pl-7-ab in TEST_NAME (ignoring spurious Placenta prefix_meaning) ; [Presence] bcs (ib), value_missing_p 100, and NEG 95% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME	doubt: Specimen Serum is not explicitly stated in pl-7-ab(ib).
