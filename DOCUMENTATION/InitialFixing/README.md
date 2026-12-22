@@ -562,7 +562,8 @@ The groups of errors, roughly from the easiest to fix:
    20k). Each one needs a choice between a "per collection" concept and a conversion (done, see [Fixes](#fixes)).
 6. [x] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
    `harmonisedUnitOverwrite.tsv` (done, see [Fixes](#fixes)).
-7. [ ] **SharedProperty.** 17 `TEST_NAME`s to decide one at a time, including the standard bicarbonate group.
+7. [x] **SharedProperty.** 17 `TEST_NAME`s to decide one at a time, including the standard bicarbonate group (done,
+   see [Fixes](#fixes)).
 8. [x] **SpecimenMismatch, the rest** (47 pairs, 17k): gaps, wrong concepts and accepted warnings (done, see
    [Fixes](#fixes)).
 
@@ -881,3 +882,61 @@ of 10 pairs (8,579 records), 7 with no value, 2 not compared. Side effects: `ask
 (24 records); `du-alb[mg]` not compared -> AGREE; the other pairs on the overwritten concepts get the new target unit
 with no status change. No `ignore` flag set. `ERROR:MissingConversion` 35 -> 0, `ERROR:PropertyUnitMismatch` 130 ->
 129, `ERROR:SpecimenMismatch` 0 -> 1.
+
+### SharedProperty: three generic names accepted, one concept per `TEST_NAME` for the rest (`81a409f`)
+
+The 32 `ERROR:SharedProperty` pairs (153,659 records) are 17 `TEST_NAME`s whose rows in `mapping.tsv` (rows of units
+with no Kanta data included) put the same `has_property` on different concepts.
+
+**Group 1-2, a generic name for two specimens or two components.** `kreatiniini` (Substance Concentration: serum or
+plasma in `umol/l`, urine in `mmol/l`), `erytrosyytit` (Number Concentration: blood in `e12/l`, urine in `e6/l`) and
+`b-pvk` (Number Concentration: erythrocytes in `e12/l`, leukocytes in `e9/l`, of the blood count panel) are told apart
+by the unit, so both concepts are right. User decision: the warning is accepted (`ignore` = `TRUE` in
+`testname_property_shared_warning.tsv`), as for `albumiini` and `leukosyytit`. `b-pvk+t` is not accepted: its pairs
+are `ERROR:PropertyUnitMismatch` and need their own decision.
+
+**Group 3, standard bicarbonate.** The `mmol/l` rows of the `ap-`, `cp-` and `vp-` codes are on 42868453 Bicarbonate
+[Moles/volume] standard in Plasma; their no-unit rows were on the arterial, capillary or venous blood concept. The
+prefix says plasma, so they move to the plasma concept, as in the fix of plasma codes on whole-blood concepts
+(`1aff49f`).
+
+**Group 4, method named or not.** A method only when the code states it: `s-cmvabg[eiu]` and `s-hepyabg[index]` lose
+"by Immunoassay", like their other units; the urine pH codes of a chemical screening (`kemiallinen seulonta`, a test
+strip) get "by Test strip" for `[ph]`, like their no-unit rows; `p-inr(pikamittari)[]` (`pikamittari`, a
+point-of-care meter on capillary blood) gets "in Platelet poor plasma or blood", like its `[inr]` row.
+
+**Group 5, `pt-krea-cl`.** The name does not state 24 h, so the rows on the 24 hour concept move to the unspecified
+duration. 3035532 has no target unit (not in lab2clean): it gets `mL/min` in `harmonisedUnitOverwrite.tsv`, as
+3027108, so the rule Volume Rate/Area `ml/s/173m2` -> `mL/min` x60 applies (not in the plan; added so that the remap
+does not leave the pairs in `ERROR:MissingConversion`).
+
+| Group | Pairs | Change |
+|---|---|---|
+| 1-2 | `kreatiniini`, `erytrosyytit`, `b-pvk` | warning accepted (`ignore` = `TRUE`) |
+| 3 | `ap-hco3st`, `ap-shco3` [] | 3014218 (Arterial blood) -> 42868453 (standard in Plasma) |
+| 3 | `cp-hco3st`, `cp-shco3` [] | 3004490 (Capillary blood) -> 42868453 |
+| 3 | `vp-hco3st`, `vp-shco3` [] | 3007628 (Venous blood) -> 42868453 |
+| 4 | `s-cmvabg[eiu]` | 3005356 (by Immunoassay) -> 3010130 (no method) |
+| 4 | `s-hepyabg[index]` | 3027491 (by Immunoassay) -> 3004806 (no method) |
+| 4 | `u-kemseul,ph`, `u-kemseul,u-ph`, `u-tutk-1,ph` [`ph`] | 3015736 (pH of Urine) -> 3022621 (by Test strip) |
+| 4 | `p-inr(pikamittari)[]` | 3022217 (INR in Platelet poor plasma) -> 3042605 (in Platelet poor plasma or blood) |
+| 5 | `pt-krea-cl` [`ml/s/173m2`], [`ml/min/173m2`], [] | 3027108 (24 hour Urine) -> 3035532 (unspecified duration) |
+| 5 | `pt-krea-cl[ml/s/173]` | `unitFix.tsv` `ml/s/173` -> `ml/s/173m2`; its `mapping.tsv` row removed (same concept on `[ml/s/173m2]`) |
+| 5 | 3035532 | `harmonisedUnitOverwrite.tsv` -> `mL/min` |
+
+- `mapping.tsv`: 15 rows remapped, 1 removed; `unitFix.tsv`: 1 row; `harmonisedUnitOverwrite.tsv`: 1 row; 3 `ignore`
+  flags set (user decision).
+- Not `MAPPED`: `p-inr(pikamittari)[]` (481 records) goes to `ERROR:SpecimenMismatch` (the prefix `p-` is not a
+  specimen of 'Platelet poor plasma or blood'; the warning was already there on its `[inr]` row and needs a decision
+  by a person); `s-hepyabg[index]` (1,202 records) stays `ERROR:PropertyUnitMismatch` (no rule from `index` to
+  `10*3.[arb'U]/L`), as expected.
+- An accepted SharedProperty warning is reset to `ignore` = `FALSE` when its message changes (a new concept on any row
+  of the `TEST_NAME`): the three flags must then be set again.
+
+Result: 31 of the 32 pairs -> `MAPPED` (153,178 records), plus `pt-krea-cl[ml/s/173]` `ERROR:PropertyUnitMismatch` ->
+`MAPPED` (185 records): 32 pairs, 153,363 records. Group 1-2: 8 pairs (90,350 records), 3 AGREE, 5 with no value.
+Group 3: 11 pairs (10,696 records), 2 AGREE, 9 with no value. Group 4: 10 pairs (51,653 records), 5 AGREE, 3 with no
+value, 1 not compared (`s-hepyabg[u/ml]`), 1 WARNING (`s-cmvabg[eiu]`, KS test 0.7, log10 D5 -0.495: `eiu` values
+21-103 against the `au/ml` and `u/ml` pairs, a new row in `ks_test_warning.tsv`). Group 5: 3 pairs (664 records), all
+with no value. No other pair changes status. `ERROR:SharedProperty` 32 -> 0, `ERROR:PropertyUnitMismatch` 129 -> 128,
+`ERROR:SpecimenMismatch` 1 -> 2.
