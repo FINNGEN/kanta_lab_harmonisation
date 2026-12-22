@@ -845,7 +845,7 @@ MAPPED	-listvi				3020356		6609-2	Listeria sp identified in Specimen by Organism
 UNDECIDED	-lisäma1				0	Suggest IGNORE (Non-test metadata/admin field): surcharge or additional determination (lisämaksu / lisämääritys) 1, an order or billing line, not a lab result; no value, test_outcome N[246] only; as pvlisäm[] (UNDECIDED, Suggest IGNORE) and kiirelisä[] (IGNORE)														
 NOT-MAPPED	-lisäma2				0															
 UNDECIDED	-lisämaksukiireellisenäpyydetyllenäytteelle				0	Suggest IGNORE (Sample collection/processing code): extra fee for an urgent sample, the same text as lisämaksukiireellisenäpyydetyllenäytteelle[] (IGNORE with this reason); no value														
-NOT-MAPPED	-lisätutkimuspyyntöaiemmintutkitullenäytteelle				0															
+UNDECIDED	-lisätutkimuspyyntöaiemmintutkitullenäytteelle				0	Suggest IGNORE (Non-test metadata/admin field): additional test request on a sample already tested (lisätutkimuspyyntö aiemmin tutkitulle näytteelle), an ordering field, not a lab result; 191 records on 176 subjects, no value, test_outcome N[63]; lisäpyyntö[] is UNDECIDED and lisävast[] IGNORE with this reason														
 NOT-MAPPED	-lisävast				0															
 UNDECIDED	-lisävastaus2laskutuskuitatullenäytteelle				0	Suggest IGNORE (Non-test metadata/admin field): billing of a second additional report on an already signed-off sample, not a lab result; no value, test_outcome N only; as lisävast[] and pt-lisälau[] (IGNORE)														
 NOT-MAPPED	-lisävastaus3laskutuskuitatullenäytteelle				0															
@@ -2583,7 +2583,7 @@ NOT-MAPPED	aiemmintehdynngs-tutkimuksentäydentäväanalyysi				0
 IGNORE	aika/ed.virt	h	h		0	Patient characteristic/vital sign														
 MAPPED	aika/ed.virt				4088671		251411003	Time since previous micturition	SNOMED	FALSE						h	SNOMED concept with no unit; time since previous micturition is reported in h			
 NOT-MAPPED	aika/ed.virt,osatutkimus	h	h		0															
-NOT-MAPPED	aikuistyypindiabetes,vuosikontrolli				0															
+UNDECIDED	aikuistyypindiabetes,vuosikontrolli				0	Suggest IGNORE (Bundled test package): yearly follow-up (vuosikontrolli) package of type 2 diabetes (aikuistyypin diabetes) tests, an order of several lab tests with no value of its own (no value, unit or test_outcome; 200 records on 172 subjects); as verenpainetauti,vuosikontrolli[] (UNDECIDED, Suggest IGNORE) and tark1/tark2 (IGNORE)														
 NOT-MAPPED	aityövirta				0															
 NOT-MAPPED	aktiv-cd4	%	%		0															
 NOT-MAPPED	aktiv-cd4				0															
@@ -6730,7 +6730,7 @@ MAPPED	covid-19-koronavirustauti,nukleiinihappo				706170		94309-2	SARS-CoV-2 (C
 MAPPED	covid-19-koronavirustauti,nukleiinihappo(kval)				706170		94309-2	SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	SARS-CoV-2 (COVID-19) RNA	Presence or Threshold					isQualitative			
 MAPPED	covid-19-koronavirustauti,nukleiinihappo,osatutkimus				706170		94309-2	SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	SARS-CoV-2 (COVID-19) RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	covid-19-koronavirustauti,piikkiproteiinivasta-ai	au/ml	au/ml		0															
-NOT-MAPPED	covid-19-koronavirustauti,poistettukäytöstä1.11.2023				0															
+UNDECIDED	covid-19-koronavirustauti,poistettukäytöstä1.11.2023				0	Retired COVID-19 code (poistettu käytöstä 1.11.2023 = withdrawn from use 1 Nov 2023; 378 records on 256 subjects, no value or unit, test_outcome A[18]); the name does not say whether it was a nucleic acid, antigen or antibody test. Options: 706170 SARS-CoV-2 RNA [Presence] by NAA (most covid-19-koronavirustauti codes, e.g. covid-19-koronavirustauti,nukleiinihappo(kval)[]); 36032419 or 723477 SARS-CoV-2 Ag [Presence]; decide once the national code list entry of the withdrawn code is known														
 NOT-MAPPED	covid-19-koronavirustauti,vasta-aineet,paketti				0															
 NOT-MAPPED	covid-19-koronavirustesti,nukleiinihappo(kval)				0															
 NOT-MAPPED	covid-19ag				0															
@@ -6949,7 +6949,7 @@ NOT-MAPPED	cv19nho-vt				0
 MAPPED	cv19nhopth				706170		94309-2	SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	SARS-CoV-2 (COVID-19) RNA	Presence or Threshold					isQualitative			
 MAPPED	cv19sekv				1989163		100157-7	SARS-CoV-2 (COVID-19) lineage [Type] in Specimen by Sequencing	LOINC	FALSE	SARS-CoV-2 (COVID-19) lineage	Type								
 MAPPED	cv19vieri				723477		94558-4	SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	cvvuosikontrollit				0															
+UNDECIDED	cvvuosikontrollit				0	Suggest IGNORE (Bundled test package): yearly cardiovascular follow-up package (cv vuosikontrollit), an order of several lab tests with no value of its own (no value, unit or test_outcome; 45 records on 39 subjects); as verenpainetauti,vuosikontrolli[] (UNDECIDED, Suggest IGNORE) and tark1/tark2 (IGNORE)														
 NOT-MAPPED	cxcl13-kemokiinipitoisuus,likvorista	ng/l	ng/l		0															
 NOT-MAPPED	cxcl13-komokiinipitoisuus,selkäydinnesta	ng/l	ng/l		0															
 NOT-MAPPED	cyclosporacayetanensis,nho,ulosteesta				0															
@@ -7105,7 +7105,7 @@ MAPPED	di-urea	mmol/l	mmol/l		3043203		45302-7	Urea [Moles/volume] in Dialysis f
 NOT-MAPPED	diab.biop				0															
 NOT-MAPPED	diab.kontr				0															
 NOT-MAPPED	diabeetikonvuosikontrol				0															
-NOT-MAPPED	diabeetikonvuosikontrolli				0															
+UNDECIDED	diabeetikonvuosikontrolli				0	Suggest IGNORE (Bundled test package): yearly follow-up package of a diabetic patient (diabeetikon vuosikontrolli), an order of several lab tests with no value of its own (no value, unit or test_outcome; 102 records on 95 subjects); as verenpainetauti,vuosikontrolli[] (UNDECIDED, Suggest IGNORE) and tark1/tark2 (IGNORE)														
 NOT-MAPPED	diabeteksenaiheuttamiensilmänpohjamuutostenseulontavalokuvaushus				0															
 MAPPED	diabetes	form	ratio	MEASUREMENT_UNIT 'form' means no unit given (Score); FINDRISC points 3-17 have no unit, as ratio	1617190		97064-0	Total risk score FINDRISC	LOINC	FALSE	Total risk score	Score				1	lab2clean gives no unit; a score has no unit, like the Score concepts of lab2clean (1)	1	1	
 MAPPED	diabetes	ratio	ratio		1617190		97064-0	Total risk score FINDRISC	LOINC	FALSE	Total risk score	Score				1	lab2clean gives no unit; a score has no unit, like the Score concepts of lab2clean (1)	1	1	
@@ -7118,7 +7118,7 @@ NOT-MAPPED	diabetesmellitusriskiluku				0
 MAPPED	diabetespaketti				40758528		55399-0	Diabetes tracking panel	LOINC	TRUE	Diabetes tracking panel	-					panel			
 NOT-MAPPED	diabetesriski				0															
 NOT-MAPPED	diabetesvuosikont/y				0															
-NOT-MAPPED	diabetesvuosikontrolli				0															
+UNDECIDED	diabetesvuosikontrolli				0	Suggest IGNORE (Bundled test package): yearly follow-up package of diabetes (diabetes vuosikontrolli), an order of several lab tests with no value of its own (no value, unit or test_outcome; 87 records on 73 subjects); as verenpainetauti,vuosikontrolli[] (UNDECIDED, Suggest IGNORE) and tark1/tark2 (IGNORE)														
 MAPPED	dialysointiteho				4089853		251868007	kt/V	SNOMED	FALSE										
 MAPPED	dialyysiaedeltäväp-urea	mmol/l	mmol/l		3039815		39777-8	Urea [Moles/volume] in Serum or Plasma --pre dialysis	LOINC	FALSE	Urea^pre dialysis	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	dialyysiaedeltäväp-urea				0															
@@ -7177,7 +7177,7 @@ NOT-MAPPED	docrateshdr1				0
 NOT-MAPPED	docratesioperus				0															
 NOT-MAPPED	docratesmammacakontrollipaketti				0															
 NOT-MAPPED	docratespsax4				0															
-NOT-MAPPED	docratessytostaattirutiinit1				0															
+UNDECIDED	docratessytostaattirutiinit1				0	Suggest IGNORE (Bundled test package): routine tests before cytostatic treatment (sytostaattirutiinit 1) of the Docrates cancer clinic, whose content is not stated, an order of several lab tests with no value of its own (no value, unit or test_outcome; 231 records on 61 subjects); as verenpainetauti,vuosikontrolli[] (UNDECIDED, Suggest IGNORE) and tark1/tark2 (IGNORE)														
 MAPPED	dokosaheksaeenihappo	%	%		36305503		88995-6	Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Docosahexaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean	%	1	
 MAPPED	dokosapentaeenihappo	%	%		1175697		90913-5	Docosapentaenate (C22:5w3)/Fatty acids.C14-C22 in Blood	LOINC	FALSE	Docosapentaenate w3/Fatty acids.C14-C22	Mass fraction				%	lab2clean	%	1	
 NOT-MAPPED	down-riskb				0															
@@ -10486,7 +10486,7 @@ NOT-MAPPED	huumeseula5b,alv				0
 NOT-MAPPED	huumeseula6a,alv				0															
 NOT-MAPPED	huumeseula9a,alv				0															
 NOT-MAPPED	huumeseulads6				0															
-NOT-MAPPED	huumeseulonnannäytteenottomaksu				0															
+UNDECIDED	huumeseulonnannäytteenottomaksu				0	Suggest IGNORE (Sample collection/processing code): sampling fee of a drug screen (huumeseulonnan näytteenottomaksu), a billing code, not a lab result (25 records on 24 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason														
 NOT-MAPPED	huumeseulonta				0															
 MAPPED	huumeseulonta(amfet.,bents.,opiaatit,kannabis,kokaiini,buprenorfiini)				42870589		69739-1	Drugs of abuse panel - Urine by Screen method	LOINC	TRUE	Drugs of abuse panel	-					panel			
 NOT-MAPPED	huumeseulonta(ds6)				0															
@@ -10539,7 +10539,7 @@ NOT-MAPPED	hypaltr				0
 NOT-MAPPED	hyperkineettisethäiriöt				0															
 NOT-MAPPED	hyperkolesterolemia,erotusdiagnostiikka				0															
 NOT-MAPPED	hyperkolesterolemia,laajakontrolli				0															
-NOT-MAPPED	hyperkolesterolemia,vuosikontrolli				0															
+UNDECIDED	hyperkolesterolemia,vuosikontrolli				0	Suggest IGNORE (Bundled test package): yearly follow-up package of hypercholesterolaemia (hyperkolesterolemia) tests, an order of several lab tests with no value of its own (no value, unit or test_outcome; 92 records on 85 subjects); as verenpainetauti,vuosikontrolli[] (UNDECIDED, Suggest IGNORE) and tark1/tark2 (IGNORE)														
 NOT-MAPPED	hyv.				0															
 NOT-MAPPED	hyväksyjä,virtsanaminohappohoitoseurantatutkimukseen				0															
 MAPPED	hyytlaus				40771570		69049-5	Coagulation specialist review of results	LOINC	FALSE	Coagulation specialist review	Impression/interpretation of study								
@@ -11198,7 +11198,7 @@ MAPPED	keliakiatutkimus,laa25,s-emaba,s-ttgaba)				36660697		94494-2	Celiac dise
 MAPPED	keliakiatutkimus,laaja				36660697		94494-2	Celiac disease serology panel - Serum	LOINC	TRUE	Celiac disease serology panel	-					panel			
 NOT-MAPPED	keliakiatutkimus,laaja(kelit)				0															
 NOT-MAPPED	keliakiatutkimus,laaja(s-iga,s-dgaba,s-dgpabg,s-emaba,s-ttgaba)				0															
-NOT-MAPPED	keliakiatutkimus,lausunto				0															
+MAPPED	keliakiatutkimus,lausunto				42870587		69727-6	Tissue transglutaminase IgA + Gliadin peptides IgA and IgG [Interpretation] in Serum Narrative	LOINC	FALSE	Tissue transglutaminase IgA + Gliadin peptides IgA and IgG	Impression/interpretation of study								
 MAPPED	keliakiatutkimus,medium				36660697		94494-2	Celiac disease serology panel - Serum	LOINC	TRUE	Celiac disease serology panel	-					panel			
 NOT-MAPPED	keliakiatutkimus,seula				0															
 MAPPED	keliakiatutkimus,seulonta				36660697		94494-2	Celiac disease serology panel - Serum	LOINC	TRUE	Celiac disease serology panel	-					panel			
@@ -12172,7 +12172,7 @@ NOT-MAPPED	latex	mm	mm		0
 NOT-MAPPED	latex				0															
 MAPPED	laushetr				40762529		59466-3	Hematologist review of results	LOINC	FALSE	Hematologist review	Impression/interpretation of study								
 NOT-MAPPED	lausunto				0															
-NOT-MAPPED	lausunto,hemostaasi-jatrombosyyttitutkimukset				0															
+MAPPED	lausunto,hemostaasi-jatrombosyyttitutkimukset				40771570		69049-5	Coagulation specialist review of results	LOINC	FALSE	Coagulation specialist review	Impression/interpretation of study								
 NOT-MAPPED	lausuntotutkimusvsvalausunto				0															
 NOT-MAPPED	lc-1				0															
 MAPPED	ldl-kolesteroli	mmol/l	mmol/l		3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -14234,8 +14234,8 @@ IGNORE	näytteenotto				0	Sample collection/processing code
 IGNORE	näytteenotto(nordlab)				0	Sample collection/processing code														
 UNDECIDED	näytteenottoislab				0	Suggest IGNORE (Sample collection/processing code): sampling at ISLAB (näytteenotto), not a lab result; no value, no test_outcome; näytteenotto[] and näytteenotto(nordlab)[] are IGNORE with this reason														
 NOT-MAPPED	näytteenottojakäsittel				0															
-NOT-MAPPED	näytteenottomaksu				0															
-NOT-MAPPED	näytteenottomaksus.				0															
+UNDECIDED	näytteenottomaksu				0	Suggest IGNORE (Sample collection/processing code): sampling fee (näytteenottomaksu), a billing code, not a lab result (177 records on 140 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason														
+UNDECIDED	näytteenottomaksus.				0	Suggest IGNORE (Sample collection/processing code): sampling fee (näytteenottomaksu, abbreviated), a billing code, not a lab result (38 records on 18 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason														
 UNDECIDED	näytteenottomaksuvalinnanvapauskokeilu65v.				0	Suggest IGNORE (Sample collection/processing code): sampling fee (näytteenottomaksu) of the freedom of choice pilot for people aged 65+, a billing code, not a lab result; no value; as pt-näytteenottomaksu(oletus)[] (IGNORE)														
 NOT-MAPPED	näytteenottopalkkio				0															
 NOT-MAPPED	näytteenottosydänsairaala				0															
@@ -16725,10 +16725,10 @@ IGNORE	painonmitt				0	Patient characteristic/vital sign
 IGNORE	painonmuutoskg	kg	kg		4086522	Patient characteristic/vital sign	248346009	Weight change	SNOMED	FALSE										
 NOT-MAPPED	pak-1				0															
 NOT-MAPPED	pakakt				0															
-NOT-MAPPED	paketinosa	%	%		0															
-NOT-MAPPED	paketinosa	ug/l	ug/l		0															
-NOT-MAPPED	paketinosa				0															
-NOT-MAPPED	paketinosa,eivoipyytääerikseen				0															
+UNDECIDED	paketinosa	%	%		0	Suggest IGNORE (Non-test metadata/admin field): paketinosa (paketin osa = part of a package) is a placeholder name for a test ordered inside a package, it does not name the analyte (16 records on 15 subjects in %, no values; the unit alone does not identify the test); fibrosis-4indeksi(paketinosa)[1] and testosteroni,vapaa,laskettu(paketinosa)[pmol/l] carry the analyte in the name, this code does not; lisävast[] is IGNORE with this reason														
+UNDECIDED	paketinosa	ug/l	ug/l		0	Suggest IGNORE (Non-test metadata/admin field): paketinosa (paketin osa = part of a package) is a placeholder name for a test ordered inside a package, it does not name the analyte (16 records on 15 subjects in ug/l, no values; the unit alone does not identify the test); fibrosis-4indeksi(paketinosa)[1] and testosteroni,vapaa,laskettu(paketinosa)[pmol/l] carry the analyte in the name, this code does not; lisävast[] is IGNORE with this reason														
+UNDECIDED	paketinosa				0	Suggest IGNORE (Non-test metadata/admin field): paketinosa (paketin osa = part of a package) is a placeholder name for a test ordered inside a package, it does not name the analyte (236 records on 163 subjects, no value or test_outcome); fibrosis-4indeksi(paketinosa)[1] and testosteroni,vapaa,laskettu(paketinosa)[pmol/l] carry the analyte in the name, this code does not; lisävast[] is IGNORE with this reason														
+UNDECIDED	paketinosa,eivoipyytääerikseen				0	Suggest IGNORE (Non-test metadata/admin field): paketinosa (paketin osa = part of a package) is a placeholder name for a test ordered inside a package, it does not name the analyte (ei voi pyytää erikseen = cannot be ordered separately; 9 records on 9 subjects, no value); fibrosis-4indeksi(paketinosa)[1] and testosteroni,vapaa,laskettu(paketinosa)[pmol/l] carry the analyte in the name, this code does not; lisävast[] is IGNORE with this reason														
 NOT-MAPPED	pakettib-hba1c	mmol/mol	mmol/mol		0															
 NOT-MAPPED	pakettib-hba1c				0															
 NOT-MAPPED	pakettib-hba1ctth	mmol/mol	mmol/mol		0															
@@ -17445,7 +17445,7 @@ NOT-MAPPED	pos.kontr				0
 MAPPED	post-urea	mmol/l	mmol/l		3042602		39776-0	Urea [Moles/volume] in Serum or Plasma --post dialysis	LOINC	FALSE	Urea^post dialysis	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	pot.ikä				0															
 NOT-MAPPED	pot.paino				0															
-NOT-MAPPED	pot.syönyt(pvm,klo)				0															
+UNDECIDED	pot.syönyt(pvm,klo)				0	Suggest IGNORE (Non-test metadata/admin field): patient has eaten (potilas syönyt, date and time), a fasting-status field of the request, not a lab result; 183 records on 59 subjects, no value; ottotapa[] and lisävast[] are IGNORE with this reason														
 MAPPED	potilaanlämpötila	°c	°c		3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean	°c	1	
 MAPPED	potilaanlämpötila				3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean			
 NOT-MAPPED	potilaanlämpötila,hoitoyksikönvieritesti,veri				0															
@@ -18524,8 +18524,8 @@ NOT-MAPPED	pt-näytteenotto,muu				0
 IGNORE	pt-näytteenotto,normaali				0	Sample collection/processing code														
 UNDECIDED	pt-näytteenotto,päivystys				0	Suggest IGNORE (Sample collection/processing code): emergency (päivystys) specimen collection, not a lab result; no value, no test_outcome; pt-näytteenotto,normaali[] is IGNORE with this reason														
 IGNORE	pt-näytteenottomaksu(oletus)				0	Sample collection/processing code														
-NOT-MAPPED	pt-näytteenottomaksu,erityisenvaativa				0															
-NOT-MAPPED	pt-näytteenottomaksu,kotinäytteenotto				0															
+UNDECIDED	pt-näytteenottomaksu,erityisenvaativa				0	Suggest IGNORE (Sample collection/processing code): sampling fee, especially demanding (erityisen vaativa), a billing code, not a lab result (35 records on 28 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason														
+UNDECIDED	pt-näytteenottomaksu,kotinäytteenotto				0	Suggest IGNORE (Sample collection/processing code): sampling fee of a home visit (kotinäytteenotto), a billing code, not a lab result (26 records on 9 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason														
 UNDECIDED	pt-näytteensaapuminenjakäsittely				0	Suggest IGNORE (Sample collection/processing code): sample arrival and handling, not a lab result; no value; as s-prkäsit[] and näytt.otto[] (IGNORE)														
 NOT-MAPPED	pt-obd				0															
 IGNORE	pt-obd-1				0	Procedure concept, not a measurement														
@@ -18601,9 +18601,9 @@ NOT-MAPPED	pt-polamb2				0
 NOT-MAPPED	pt-polamb3				0															
 MAPPED	pt-polambl				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 MAPPED	pt-polambs				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
-NOT-MAPPED	pt-potilastap.kliinispatologinenkäsittelyeilisälaus				0															
-NOT-MAPPED	pt-potilastapauksenkliinispatologinenkäsittely				0															
-NOT-MAPPED	pt-potilastapkliinispat.käsitt.kokous,eilisälau				0															
+UNDECIDED	pt-potilastap.kliinispatologinenkäsittelyeilisälaus				0	Suggest IGNORE (Histology/pathology procedure): clinicopathological case review (potilastapauksen kliinispatologinen käsittely, ei lisälausuntoa = no extra statement), a pathology meeting or consultation, not a lab result (159 records on 82 subjects, test_outcome A[92], no value); pt-konsulp[] (pathology consultation) is UNDECIDED and pt-meeting[] IGNORE with a procedure reason														
+UNDECIDED	pt-potilastapauksenkliinispatologinenkäsittely				0	Suggest IGNORE (Histology/pathology procedure): clinicopathological case review (potilastapauksen kliinispatologinen käsittely), a pathology meeting or consultation, not a lab result (39 records on 38 subjects, test_outcome N[6], no value); pt-konsulp[] (pathology consultation) is UNDECIDED and pt-meeting[] IGNORE with a procedure reason														
+UNDECIDED	pt-potilastapkliinispat.käsitt.kokous,eilisälau				0	Suggest IGNORE (Histology/pathology procedure): clinicopathological case review (potilastapauksen kliinispatologinen käsittely kokous = meeting, ei lisälausuntoa = no extra statement), a pathology meeting or consultation, not a lab result (192 records on 144 subjects, test_outcome A[127], no value); pt-konsulp[] (pathology consultation) is UNDECIDED and pt-meeting[] IGNORE with a procedure reason														
 MAPPED	pt-potot				4034850		15220000	Laboratory test	SNOMED	FALSE										
 NOT-MAPPED	pt-prick-1				0															
 NOT-MAPPED	pt-prick-p				0															
@@ -25820,7 +25820,7 @@ NOT-MAPPED	sinkki,seerumista	umol/l	umol/l		0
 NOT-MAPPED	sinkkipunasoluista	umol/l	umol/l		0															
 MAPPED	sipro				3023143		18906-8	Ciprofloxacin [Susceptibility]	LOINC	FALSE	Ciprofloxacin	Susceptibility (microorganisms)	40657836	LG41003-1	CiprofloxacinSusc|Isolate					
 MAPPED	siproflok				3023143		18906-8	Ciprofloxacin [Susceptibility]	LOINC	FALSE	Ciprofloxacin	Susceptibility (microorganisms)	40657836	LG41003-1	CiprofloxacinSusc|Isolate					
-NOT-MAPPED	sisäilmayhteydenotto				0															
+UNDECIDED	sisäilmayhteydenotto				0	Suggest IGNORE (Non-test metadata/admin field): indoor air contact (sisäilma yhteydenotto), an occupational health contact record, not a lab result; 193 records on 127 subjects, every value 1 (a count), no unit or test_outcome; lisävast[] is IGNORE with this reason														
 NOT-MAPPED	sisäinenkonsultaatio				0															
 NOT-MAPPED	sitraatti,vrk-virtsa	mg/24h	mg/24h		0															
 NOT-MAPPED	sitraatti,vuorokausivirtsa	mg/24h	mg/24h		0															
@@ -30250,10 +30250,10 @@ UNDECIDED	yliannos				0	Code not identified: yliannos means overdose, possibly a
 NOT-MAPPED	ylipainonlaajaseuranta				0															
 NOT-MAPPED	yläraajojendynaaminenlihasvoima				0															
 NOT-MAPPED	yläraajojenstaattinenlihasvoima				0															
-NOT-MAPPED	ylävatsalaaja				0															
-NOT-MAPPED	ylävatsalaajatutkimus				0															
-NOT-MAPPED	ylävatsanultraäänitutkimus				0															
-NOT-MAPPED	ylävatsasuppea				0															
+UNDECIDED	ylävatsalaaja				0	Suggest IGNORE (Diagnostic procedure, not lab test): extensive upper abdomen examination (ylävatsa laaja, an ultrasound study), an imaging study, not a lab result (9 records on 9 subjects, no value); pt-psmapet[] (PSMA PET) is IGNORE with this reason														
+UNDECIDED	ylävatsalaajatutkimus				0	Suggest IGNORE (Diagnostic procedure, not lab test): extensive upper abdomen examination (ylävatsa laaja tutkimus, an ultrasound study), an imaging study, not a lab result (180 records on 177 subjects, no value); pt-psmapet[] (PSMA PET) is IGNORE with this reason														
+UNDECIDED	ylävatsanultraäänitutkimus				0	Suggest IGNORE (Diagnostic procedure, not lab test): upper abdomen ultrasound (ylävatsan ultraäänitutkimus), an imaging study, not a lab result (10 records on 10 subjects, no value); pt-psmapet[] (PSMA PET) is IGNORE with this reason														
+UNDECIDED	ylävatsasuppea				0	Suggest IGNORE (Diagnostic procedure, not lab test): limited upper abdomen examination (ylävatsa suppea, an ultrasound study), an imaging study, not a lab result (56 records on 56 subjects, no value); pt-psmapet[] (PSMA PET) is IGNORE with this reason														
 NOT-MAPPED	yskätutkimus				0															
 MAPPED	ysköksenkolonisaatioviljely				3023419		6460-0	Bacteria identified in Sputum by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	yöpolygrafia				0															
