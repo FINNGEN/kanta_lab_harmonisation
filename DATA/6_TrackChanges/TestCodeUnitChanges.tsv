@@ -417,7 +417,7 @@ p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis 
 p-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-inr	ng	3006e50	Batch error fixing	MEASUREMENT_UNIT 'ng' is not the unit of the values; unitFix to inr, checked against the deciles	high	1
-p-inr(pikamittari)		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3042605 (INR in Platelet poor plasma or blood)	high	1
+p-inr(pikamittari)		81a409f,279f676	Fix errors one by one	Point-of-care INR under a p- code was on INR in PPP or blood, unlike every other p- INR code; both rows remapped to INR in Platelet poor plasma	medium	1
 p-inr-hy,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-inrviitasaari	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-k	mmol/mol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol/mol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
@@ -542,7 +542,7 @@ s-mypnabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3
 s-mypnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-mypnabm	s/co	4cde30d	Fix errors one by one	Signal-to-cutoff result on a [Units/volume] concept; no index concept in the target; relabel, [Presence] or a new concept is for a person to choose	high	1
 s-niskaturvotus,2.-sikiö		a288265,0755520	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
-s-nt	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
+s-nt	mm	0755520,279f676	Fix errors one by one	Fetal nuchal translucency (ultrasound, mm) filed under the s- prenatal screening bundle; no serum concept exists, so the SpecimenMismatch warning is accepted as for s-ntmom	high	1
 s-ntmom	mom	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-parvabg	index	4cde30d	Fix errors one by one	Index unit with deciles 10-43 against a reference range [0,0.9]: the unit itself is in doubt; rule index -> 1, Fix unit or [Presence] for a person to choose	high	1
 s-pin1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
