@@ -1045,3 +1045,17 @@ dropped, so `happi[l/min]` (6 records) is mapped too. No outside source was need
 
 Result: 12 pairs MAPPED (8,003 records: the 11 case pairs, 7,997, and `happi[l/min]`), none UNDECIDED or still in
 ERROR. `ERROR:PropertyUnitMismatch` -11.
+
+## Reticulocyte production index (`90fe5bd`)
+
+Pairs: `retikulosyytit,tuotantoindeksi[osuus]`, `retikulosyytit,indeksi[osuus]`, `b-retikulosyytit,tuotantoindeksi[osuus]`,
+`b-retikulosyyttientuotantoindeksi[osuus]`, `b-retlnd[osuus]` (all `ERROR:PropertyUnitMismatch` on 3000012
+Reticulocyte production index, Number Fraction, target `%`).
+
+The concept is right, but `osuus` has no rule for Number Fraction. The deciles (0.4-2.4) are the index on the `%` scale,
+the same as `b-retind[osuus->%]` (11,249 records, already MAPPED with `osuus` -> `%` x1), so the ratio -> `%` x100 rule
+would be wrong. One concept rule `3000012 osuus -> % x1` in `unitHarmonisation.tsv` maps them, with no side effect. The
+alternative of a unitless target (`1`) also fixed them, but moved the target unit of every 3000012 pair away from
+lab2clean and the accepted `b-retind`. No outside source was needed.
+
+Result: 5 pairs MAPPED (3,610 records), none UNDECIDED or still in ERROR. `ERROR:PropertyUnitMismatch` -5.
