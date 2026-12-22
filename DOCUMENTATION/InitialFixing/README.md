@@ -1285,3 +1285,26 @@ NOT-MAPPED.
 
 Result: 2 pairs MAPPED (4,838 records), 6 UNDECIDED (54,533 records; 1 of them Suggest IGNORE). NOT-MAPPED
 15,967 -> 15,959.
+
+## lab-tests-no-values (`1e21d96`)
+
+Pairs: 22 unitless codes with no values: `s-ige-pse`, `s-ige-sse`, `s-myosab`, `s-pdhab-o`, `s-puumavi`, `p-hbcfdn`,
+`-rbaktnho`, `-borrnho`, `-aspeag`, `-hcgbsuh`, `-papilloomavirus(hpv),suurenriskin,dna-osoitus`, `s-lipalat`,
+`fs-lipalat`, `p-ig`, `s-kilpirauhashormonit`, `s-ngmuut`, `-dnaex`, `li-vara`, `p-talt.kn`, `s-talt.kn`, `fs-ttpaka`,
+`fs-tp-1`, all `[]`.
+
+Panel orders and qualitative tests are mapped following the repo precedents (all medium): the allergen IgE screening
+orders to 4018041 Allergen specific IgE (as `allergeeni,igevasta-aineet[]`), the lipids + ALAT orders to 1761868 Lipid
+panel (the panel they contain, as in cbc-panel-orders), `s-kilpirauhashormonit` to 4261836 Thyroid panel, `p-ig` to
+3044917 Immunoglobulin panel, `-rbaktnho` to 1176256 Atypical pneumonia pathogens NAA panel, `-borrnho` to 1091135
+Borreliella sp DNA [Presence] in Specimen, `-aspeag` to 3036424 Galactomannan Ag in Specimen and the high-risk HPV DNA
+code to 3032431 HPV 16+18+...+68 DNA [Presence] in Specimen. The target has no concept for the myositis Ab panel, PDH Ab
+[Presence] (options 42868723 or 3016156 M2 Ab), Puumala IgG avidity or the free beta-hCG/hCG ratio, and `s-ngmuut` cannot
+be decoded: left UNDECIDED. Seven codes are not results and are left UNDECIDED with "Suggest IGNORE": the biobank cfDNA
+sample `p-hbcfdn` and the saved samples `p-talt.kn`, `s-talt.kn` and `li-vara` (spare CSF tube, national code 15001,
+Pirha) as Sample collection/processing code, `-dnaex` (DNA isolation) as Procedure concept, not a measurement (as
+`dna-uutos`), and the packages `fs-ttpaka` and `fs-tp-1` as Bundled test package. No side effects. Found on the way:
+`s-aspeag[]` is on 3008536 Aspergillus sp Ab [Presence], but it is the antigen.
+
+Result: 10 pairs MAPPED (28,037 records), 12 UNDECIDED (53,810 records; 7 of them Suggest IGNORE, 20,162 records).
+NOT-MAPPED 15,959 -> 15,937.
