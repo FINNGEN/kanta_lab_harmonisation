@@ -86,9 +86,12 @@ In `DATA/7_BuildDashboard/`:
       `OMOP Name` (with ` (panel)` added when the concept is a panel), `Mapping Notes` (the `group_id` of the
       `Batch_AgentMapping` call, and below it a confidence in a box: green `high`, yellow `medium`, red `low`; it is
       the `correction_reason_confidence` when the pair has a correction, else the `confidence` of the batch;
-      a grey `ⓘ see notes` box below shows there is more on hover (when any of the four sections has text); hover for four sections, always shown, empty when there is no text: `Initial reason (<batch confidence>)`
-      (`reason` of the batch), `Alternative mapping`, `Corrected mapping: <correction_source> (<correction confidence>)` (the
-      `correction_reason` and its number of iterations) and `Changelog` (the commits, oldest first); empty for a
+      a grey `ⓘ see notes` box below shows there is more on hover (when any of the four sections has text); hover for four sections, always shown, empty when there is no text: `Initial reason`, with the batch
+      confidence on the line below (`reason` of the batch, which a correction never changes), `Alternative mapping`,
+      `Corrected mapping`, with the correction confidence and the `correction_source` each on a line below (the
+      `correction_reason` and its number of iterations) and `Changelog` (the commits, oldest first, each a link to the
+      commit on GitHub, `github_url` of `DATA/settings.yaml`, and `#<issue>` a link to the issue; a click on the box pins
+      the hover so its links can be clicked, a click anywhere else closes it); empty for a
       pair with no batch row and no change; sorted by confidence; the filter takes group ids, exact, `|` between several), `Harm. Unit` (the target unit of the
       concept, `target_unit` of the harmonisation table: `harmonisedUnitOverwrite.tsv` or `targetTable.tsv`;
       empty for a qualitative concept or a panel) and the quantity (`has_property`).
