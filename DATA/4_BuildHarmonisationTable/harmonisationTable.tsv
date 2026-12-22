@@ -724,7 +724,7 @@ NOT-MAPPED	-kelia-m				0
 NOT-MAPPED	-kemerik	form	form		0															
 NOT-MAPPED	-kemerik				0															
 NOT-MAPPED	-kemianerikoistutkimukset				0															
-NOT-MAPPED	-kiire				0															
+UNDECIDED	-kiire				0	Suggest IGNORE (Non-test metadata/admin field): urgency (kiire) modifier of a request, not a lab result; no value, test_outcome N only; kiire[] and pt-kiire[] are IGNORE with this reason														
 NOT-MAPPED	-kiiretutk				0															
 NOT-MAPPED	-kiirlve				0															
 NOT-MAPPED	-kll-potilaaninterfaasi-fish-tutkimus				0															
@@ -847,7 +847,7 @@ NOT-MAPPED	-lisäma2				0
 UNDECIDED	-lisämaksukiireellisenäpyydetyllenäytteelle				0	Suggest IGNORE (Sample collection/processing code): extra fee for an urgent sample, the same text as lisämaksukiireellisenäpyydetyllenäytteelle[] (IGNORE with this reason); no value														
 NOT-MAPPED	-lisätutkimuspyyntöaiemmintutkitullenäytteelle				0															
 NOT-MAPPED	-lisävast				0															
-NOT-MAPPED	-lisävastaus2laskutuskuitatullenäytteelle				0															
+UNDECIDED	-lisävastaus2laskutuskuitatullenäytteelle				0	Suggest IGNORE (Non-test metadata/admin field): billing of a second additional report on an already signed-off sample, not a lab result; no value, test_outcome N only; as lisävast[] and pt-lisälau[] (IGNORE)														
 NOT-MAPPED	-lisävastaus3laskutuskuitatullenäytteelle				0															
 NOT-MAPPED	-lisävastaus4laskutuskuitatullenäytteelle				0															
 MAPPED	-lisävastauslaskutuskuitatullenäytteelle				3019284		5195-3	Hepatitis B virus surface Ag [Presence] in Serum	LOINC	FALSE	Hepatitis B virus surface Ag	Presence or Threshold					isQualitative			
@@ -2184,7 +2184,7 @@ NOT-MAPPED	ab-bepika	mmol/l	mmol/l		0
 NOT-MAPPED	ab-bepika				0															
 MAPPED	ab-bikarbonaatti	mmol/l	mmol/l		3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	ab-bikarbonaatti				0															
-NOT-MAPPED	ab-bio-0				0															
+UNDECIDED	ab-bio-0				0	Suggest IGNORE (Sample collection/processing code): biobank (bio, biopankki) arterial blood sample, one of the biobank series b-bio-0, b-bio, s-bio, u-bio, li-bio, not a lab result; no value, test_outcome N only; as b-bio-0[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)														
 NOT-MAPPED	ab-biodna				0															
 MAPPED	ab-ca++	mmol/l	mmol/l		3044331		34581-9	Calcium.ionized [Moles/volume] in Arterial blood	LOINC	FALSE	Calcium.ionized	Substance Concentration	40652743	LG655-7	Calcium.ionized|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	ab-ca++				0															
@@ -3526,8 +3526,8 @@ NOT-MAPPED	b-dna-tutkimustays				0
 NOT-MAPPED	b-dna-ty				0															
 NOT-MAPPED	b-dnabpg				0															
 NOT-MAPPED	b-dnaeristys,veri				0															
-NOT-MAPPED	b-dnaex	form	form		0															
-NOT-MAPPED	b-dnaex				0															
+UNDECIDED	b-dnaex	form	form		0	Suggest IGNORE (Sample collection/processing code): DNA extraction (DNA-eristys) from a blood sample, a preparation step, not a lab result; no value, no test_outcome; unit 'form' is not a lab unit; as b-dnaex[] and b-biodna[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
+UNDECIDED	b-dnaex				0	Suggest IGNORE (Sample collection/processing code): DNA extraction (DNA-eristys) from a blood sample, a preparation step, not a lab result; no value, no test_outcome; as b-biodna[] and biopdna[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-dnahus				0															
 NOT-MAPPED	b-dnakuy				0															
 NOT-MAPPED	b-dnalask				0															
@@ -3550,7 +3550,7 @@ NOT-MAPPED	b-eclonho				0
 NOT-MAPPED	b-ecolnho				0															
 NOT-MAPPED	b-edt				0															
 UNDECIDED	b-edta				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube, not a lab result; no value; as b-edtanäy[] and b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
-NOT-MAPPED	b-edta-blo				0															
+UNDECIDED	b-edta-blo				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube, not a lab result; no value, no test_outcome; as b-edta[] and b-edtanäy[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-edta-nä				0															
 UNDECIDED	b-edta-näy				0	Suggest IGNORE (Sample collection/processing code): EDTA blood sample tube (b-edta-näyte), not a lab result; siblings b-edtanäy, b-edta10ml, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
 NOT-MAPPED	b-edta-put				0															
@@ -3561,11 +3561,11 @@ NOT-MAPPED	b-edta20				0
 UNDECIDED	b-edta20ml				0	Suggest IGNORE (Sample collection/processing code): 20 ml EDTA blood tube, not a lab result; no value; as b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-edta20mu				0															
 NOT-MAPPED	b-edta5				0															
-NOT-MAPPED	b-edta5/4				0															
+UNDECIDED	b-edta5/4				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube (5/4 ml), not a lab result; no value, test_outcome N only; as b-edta[] and b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	b-edtanäy				0	Suggest IGNORE (Sample collection/processing code): EDTA blood sample tube (b-edta-näyte), not a lab result; siblings b-edta-näy, b-edta10ml, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
-NOT-MAPPED	b-edtaproj				0															
+UNDECIDED	b-edtaproj				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube for a research project (projekti), not a lab result; no value, test_outcome N only; as b-edta[] and b-edtanäy[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-edtaputk				0															
-NOT-MAPPED	b-edtatutk				0															
+UNDECIDED	b-edtatutk				0	Suggest IGNORE (Sample collection/processing code): EDTA blood tube for a study (tutkimus), not a lab result; no value, test_outcome N only; as b-edta[] and b-edtanäy[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-efamnho				0															
 NOT-MAPPED	b-efasnho				0															
 NOT-MAPPED	b-egfr-fd				0															
@@ -3729,7 +3729,7 @@ ERROR:SpecimenMismatch	b-fiddpika	mg/l	mg/l		3051714		48065-7	Fibrin D-dimer FEU
 ERROR:SpecimenMismatch	b-fiddpika				3051714		48065-7	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma	LOINC	FALSE	Fibrin D-dimer	Mass Concentration				ug/L	lab2clean			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3051714 (has_system 'Platelet poor plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-fii-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3025008		24475-6	F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	F2 gene c.20210G>A	Genotype								
 MAPPED	b-fii-d				3025008		24475-6	F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	F2 gene c.20210G>A	Genotype								
-NOT-MAPPED	b-finngen				0															
+UNDECIDED	b-finngen				0	Suggest IGNORE (Sample collection/processing code): blood sample taken for the FinnGen biobank study, not a lab result; no value, no test_outcome; as b-bio[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)														
 NOT-MAPPED	b-fip1l1				0															
 NOT-MAPPED	b-fish	form	form		0															
 NOT-MAPPED	b-fish				0															
@@ -5854,7 +5854,7 @@ NOT-MAPPED	biopankkinäyte,verestä,lapset				0
 IGNORE	biopankkinäyte,veri,helsinginbiobankki				0	Sample collection/processing code														
 NOT-MAPPED	biopankkinäyte,veri,helsinginbiopankki				0															
 NOT-MAPPED	biopankkisolunulkoinendna				0															
-NOT-MAPPED	biopctdna				0															
+UNDECIDED	biopctdna				0	Suggest IGNORE (Sample collection/processing code): biobank circulating tumour DNA sample (bio + p + ctdna), not a lab result; no value, no test_outcome; as biopdna[] and b-biodna[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)														
 UNDECIDED	biopdna				0	Suggest IGNORE (Sample collection/processing code): biobank DNA sample (bio + p + dna, as biopctdna[], b-biodna[]), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	biopplasma				0															
 NOT-MAPPED	biopseerum				0															
@@ -12926,7 +12926,7 @@ NOT-MAPPED	lisävastaus2				0
 MAPPED	lisävastaus2,patologia				3027805		22639-9	Pathology report supplemental reports Narrative	LOINC	FALSE	Path report.supplemental reports	Finding								
 NOT-MAPPED	lisävastaus2laskutuskuitatullenäytteelle				0															
 NOT-MAPPED	lisävastausjoaiemminvastatullenäytteelle				0															
-NOT-MAPPED	lisävastauslaskutuskuitatullenäytteelle				0															
+UNDECIDED	lisävastauslaskutuskuitatullenäytteelle				0	Suggest IGNORE (Non-test metadata/admin field): billing of an additional report on an already signed-off sample, not a lab result; no value, test_outcome N only; as lisävast[] and pt-lisälau[] (IGNORE)														
 NOT-MAPPED	liukoistenena-vasta-aineidenjatkotutkimus,seerumista				0															
 MAPPED	liuskatumaisetneutrofiilit	%	%		3017354		26505-8	Segmented neutrophils/Leukocytes in Blood	LOINC	FALSE	Neutrophils.segmented/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	lkm-1				0															
@@ -14215,10 +14215,10 @@ IGNORE	näytt.otto				0	Sample collection/processing code
 NOT-MAPPED	näytteenlaatu				0															
 NOT-MAPPED	näytteenlausunto				0															
 NOT-MAPPED	näytteenlausunto,sprv				0															
-NOT-MAPPED	näytteenot				0															
+UNDECIDED	näytteenot				0	Suggest IGNORE (Sample collection/processing code): sampling (näytteenotto), not a lab result; no value, no test_outcome; näytteenotto[] and näyt.otto[] are IGNORE with this reason														
 IGNORE	näytteenotto				0	Sample collection/processing code														
 IGNORE	näytteenotto(nordlab)				0	Sample collection/processing code														
-NOT-MAPPED	näytteenottoislab				0															
+UNDECIDED	näytteenottoislab				0	Suggest IGNORE (Sample collection/processing code): sampling at ISLAB (näytteenotto), not a lab result; no value, no test_outcome; näytteenotto[] and näytteenotto(nordlab)[] are IGNORE with this reason														
 NOT-MAPPED	näytteenottojakäsittel				0															
 NOT-MAPPED	näytteenottomaksu				0															
 NOT-MAPPED	näytteenottomaksus.				0															
@@ -14932,7 +14932,7 @@ MAPPED	p-ebvnh	u/ml	u/ml		3043849		43730-1	Epstein Barr virus DNA [Units/volume]
 MAPPED	p-ebvnh				3043849		43730-1	Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Epstein Barr virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	p-edta				0															
 NOT-MAPPED	p-edta2				0															
-NOT-MAPPED	p-edtapak				0															
+UNDECIDED	p-edtapak				0	Suggest IGNORE (Sample collection/processing code): frozen EDTA plasma sample (EDTA-pakaste), not a lab result; no value, test_outcome N only; as s-pakkas[] and b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 MAPPED	p-efa				3042943		43676-6	Fatty acid essential (C12-C22) panel - Serum or Plasma	LOINC	TRUE	Fatty acid essential (C12-C22) panel	-					panel			
 NOT-MAPPED	p-egfr-d	form	form		0															
 NOT-MAPPED	p-egfr-d				0															
@@ -15788,7 +15788,7 @@ UNDECIDED	p-la2-mix				0	p-la2-mix is the dRVVT confirm (excess phospholipid) 1:
 NOT-MAPPED	p-laaptct	form	form		0															
 MAPPED	p-laaptct				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
 MAPPED	p-laaptva				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
-NOT-MAPPED	p-laboratorio				0															
+UNDECIDED	p-laboratorio				0	Not identified: p-laboratorio (plasma + 'laboratorio') names no analyte; no value, no test_outcome, no LongName and no Finnish source found; options: Suggest IGNORE (Non-test metadata/admin field) as lisävast[] if it is a laboratory/location field, or a concept if a Finnish lab names the test														
 NOT-MAPPED	p-laite	ug/l	ug/l		0															
 MAPPED	p-laktaat	mmol/l	mmol/l		3014111		2524-7	Lactate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	p-laktaat				3014111		2524-7	Lactate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
@@ -16850,7 +16850,7 @@ NOT-MAPPED	pax5	u/ml	u/ml		0
 NOT-MAPPED	pax5				0															
 NOT-MAPPED	pax6	u/ml	u/ml		0															
 NOT-MAPPED	pax6				0															
-NOT-MAPPED	paxgene				0															
+UNDECIDED	paxgene				0	Suggest IGNORE (Sample collection/processing code): PAXgene blood RNA/DNA stabilisation tube, not a lab result; no value, test_outcome N only; as b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	pb-be	mmol/l	mmol/l		0															
 MAPPED	pb-hbo2	%	%		3019230		2716-9	Fractional oxyhemoglobin in Venous blood	LOINC	FALSE	Oxyhemoglobin/Hemoglobin.total	Mass fraction	40653482	LG346-3	Oxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
 MAPPED	pb-hbo2				3019230		2716-9	Fractional oxyhemoglobin in Venous blood	LOINC	FALSE	Oxyhemoglobin/Hemoglobin.total	Mass fraction	40653482	LG346-3	Oxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
@@ -17764,7 +17764,7 @@ NOT-MAPPED	pt-bdi				0
 UNDECIDED	pt-biomam				0	Suggest IGNORE (Sample collection/processing code): patient-level biobank sampling code of the biomam series, not a lab result; no value; as b-bio[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)														
 MAPPED	pt-biop				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	pt-biopank				0															
-NOT-MAPPED	pt-biopankkinäyte				0															
+UNDECIDED	pt-biopankkinäyte				0	Suggest IGNORE (Sample collection/processing code): biobank sample (biopankkinäyte), not a lab result; no value, no test_outcome; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 IGNORE	pt-biops-l				40768440	Diagnostic procedure, not lab test	65751-0	Muscle Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	pt-bioptu1				0															
 NOT-MAPPED	pt-blaskvi				0															
@@ -19269,7 +19269,7 @@ NOT-MAPPED	ruokaseul+kompige				0
 MAPPED	rvirag-o				40757376		54245-6	Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence	LOINC	FALSE	Respiratory virus Ag	Presence or Identity								
 NOT-MAPPED	rytmihäiriöt				0															
 NOT-MAPPED	s&ebnaab				0															
-NOT-MAPPED	s-10mlgeel				0															
+UNDECIDED	s-10mlgeel				0	Suggest IGNORE (Sample collection/processing code): 10 ml serum gel tube, not a lab result; no value, test_outcome N only; as b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-11dok	nmol/l	nmol/l		0															
 NOT-MAPPED	s-11dok				0															
 MAPPED	s-17hprog	nmol/l	nmol/l		3023530		14569-8	17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma	LOINC	FALSE	17-Hydroxyprogesterone	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
@@ -20008,7 +20008,7 @@ MAPPED	s-bilirubiinikonjugaatit	umol/l	umol/l		3005772		29760-6	Bilirubin.conjug
 MAPPED	s-bilirubiinikonjugaatit				3005772		29760-6	Bilirubin.conjugated [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bilirubin.glucuronidated	Substance Concentration				umol/L	lab2clean			
 UNDECIDED	s-bio				0	Suggest IGNORE (Sample collection/processing code): biobank (bio, biopankki) serum sample, not a lab result; series b-bio-0, b-bio, u-bio, li-bio, p-bio; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 UNDECIDED	s-biofmc				0	Suggest IGNORE (Sample collection/processing code): biobank serum sample (bio prefix as s-bio, s-biomam; fmc likely the Finnish Maternity Cohort serum bank, decoding not confirmed), no value; no Finnish source found														
-NOT-MAPPED	s-biol				0															
+UNDECIDED	s-biol				0	Suggest IGNORE (Sample collection/processing code): likely a biobank (bio) serum sample of the series s-bio, b-bio, u-bio (batch group 39 with them), not a lab result; no value, test_outcome N only, about one record per subject; as s-bio[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE); not confirmed by a Finnish source														
 NOT-MAPPED	s-biol2				0															
 UNDECIDED	s-biomam				0	Suggest IGNORE (Sample collection/processing code): biobank serum sample of the biomam series (s-, b-, b-biomamd, pt-), not a lab result; no value; as s-bio[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)														
 NOT-MAPPED	s-biop				0															
@@ -22349,7 +22349,7 @@ MAPPED	s-keliseul				36660697		94494-2	Celiac disease serology panel - Serum	LOI
 MAPPED	s-kelisu				36660697		94494-2	Celiac disease serology panel - Serum	LOINC	TRUE	Celiac disease serology panel	-					panel			
 MAPPED	s-kem				4078134		275711006	Serum chemistry test	SNOMED	FALSE	Substance									
 MAPPED	s-kem10.1				4078134		275711006	Serum chemistry test	SNOMED	FALSE	Substance									
-NOT-MAPPED	s-kemkäs				0															
+UNDECIDED	s-kemkäs				0	Suggest IGNORE (Sample collection/processing code): chemical/chemistry handling of a serum sample (käsittely), not a lab result; no value, test_outcome N only; as s-prkäsit[] (IGNORE)														
 NOT-MAPPED	s-kemtutk				0															
 NOT-MAPPED	s-keram				0															
 NOT-MAPPED	s-kertatyydyttymättömienrasvahappojensuhdekoko	%	%		0															
@@ -23498,7 +23498,7 @@ NOT-MAPPED	s-pakkase				0
 NOT-MAPPED	s-pakkasi				0															
 UNDECIDED	s-pakkask				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n/v/e), not a lab result; no value; as s-talt.kn[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	s-pakkasl				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n/v/e), not a lab result; no value; as s-talt.kn[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
-NOT-MAPPED	s-pakkasn				0															
+UNDECIDED	s-pakkasn				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n), not a lab result; no value, no test_outcome; as s-pakkas[] and s-pakkask[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-pakkasv				0															
 NOT-MAPPED	s-papaije	u/ml	u/ml		0															
 MAPPED	s-papmom,korjattumom	mom	mom		46235831		76348-2	Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma	LOINC	FALSE	Pregnancy associated plasma protein A^^adjusted	Multiple of the median				1	lab2clean	1	1	
@@ -24360,7 +24360,7 @@ NOT-MAPPED	s-scl70bl	s	s		0
 MAPPED	s-scl70bl				40759812		56693-5	SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot	LOINC	FALSE	SCL-70 extractable nuclear Ab	Presence or Threshold	40653705	LG5141-9	SCL-70 extractable nuclear Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-score	%	%		0															
 NOT-MAPPED	s-se	umol/l	umol/l		0															
-NOT-MAPPED	s-seer.tip				0															
+UNDECIDED	s-seer.tip				0	Not identified: s-seer.tip (serum + tip) has no value, test_outcome N only, and 702 records from only 40 subjects (repeated orders); no LongName and no Finnish source found; it may be a serum preparation (e.g. serum drops) or a serum sample code; options: Suggest IGNORE (Sample collection/processing code) as s-seerumn[] if a Finnish lab confirms it is a sample or preparation code														
 NOT-MAPPED	s-seer5				0															
 NOT-MAPPED	s-seerge5				0															
 NOT-MAPPED	s-seerhec				0															
@@ -24761,7 +24761,7 @@ NOT-MAPPED	s-taatele	u/ml	u/ml		0
 NOT-MAPPED	s-taimene	u/ml	u/ml		0															
 UNDECIDED	s-talt.kn				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen, as s-talteen.kttutkimusnäytteille[] and talteen(seerumi,kts.näytteenotto-ohje)[]); no value; siblings s-talt.kt, p-talt.kn, b-talt.kn, li-talt.kn														
 UNDECIDED	s-talt.kt				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen), as s-talt.kn[] and p-talt.kn[] (UNDECIDED, Suggest IGNORE) and s-talteen.kttutkimusnäytteille[]; no value														
-NOT-MAPPED	s-talteen				0															
+UNDECIDED	s-talteen				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen), not a lab result; no value, no test_outcome; as s-talt.kn[] and s-talt.kt[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-talteen.kttutkimusnäytteille				0															
 NOT-MAPPED	s-tammie	u/ml	u/ml		0															
 NOT-MAPPED	s-tammie				0															
@@ -25810,8 +25810,8 @@ MAPPED	sitrulliinipeptidi,vasta-aineet,seerumista	u/ml	u/ml		3041942		53027-9	Cy
 NOT-MAPPED	sitrulliinipeptidi,vasta-aineet,seerumista				0															
 NOT-MAPPED	sitrulliinivasta-aineet				0															
 NOT-MAPPED	sitruuna	u/ml	u/ml		0															
-NOT-MAPPED	sitrver3.8				0															
-NOT-MAPPED	sjukhus				0															
+UNDECIDED	sitrver3.8				0	Suggest IGNORE (Sample collection/processing code): 3.8 % citrated blood tube (sitraattiveri), a specimen type, not a lab result; no value, no test_outcome; as p-sitr3.8[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
+UNDECIDED	sjukhus				0	Suggest IGNORE (Non-test metadata/admin field): Swedish 'sjukhus' (hospital), a location/admin entry, not a lab result; no value, test_outcome N only; as lisävast[] and pt-lisälau[] (IGNORE)														
 NOT-MAPPED	sjögreninsyndroma,a(ro)-vasta-aineet,kiinnitt.2819jaeriks.tilattava				0															
 MAPPED	sjögreninsyndroma,a(ro)-vasta-aineet,seerumista				3023939		17792-3	Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum	LOINC	FALSE	Sjogrens syndrome-A extractable nuclear Ab	Arbitrary Concentration	40653734	LG5158-3	Sjogrens syndrome-A extractable nuclear Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	sjögreninsyndroma,b(la)-vasta-aineet,kiinnitt.2819jaeriks.tilattava				0															
