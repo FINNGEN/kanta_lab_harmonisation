@@ -8589,7 +8589,8 @@ NOT-MAPPED	fibrillarin(ib)				0
 NOT-MAPPED	fibrinogeeni,hus	g/l	g/l		0															
 MAPPED	fibrinogeeni,plasma	g/l	g/l		3016407		3255-7	Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Fibrinogen	Mass Concentration				mg/L	lab2clean	mg/L	1000	
 MAPPED	fibrinogeeni,plasma				3016407		3255-7	Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Fibrinogen	Mass Concentration				mg/L	lab2clean			
-MAPPED	fibrosis-4-indeksi				1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean			
+MAPPED	fibrosis-4-indeksi	ratio	ratio		1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean	1	1	
+MAPPED	fibrosis-4-indeksi		ratio	No unit given (Score); FIB-4 deciles 0.74-2.55 are the dimensionless index, as pt-fibrosis-4indeksi[1->ratio]	1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean	1	1	
 MAPPED	fibrosis-4indeksi				1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean			
 NOT-MAPPED	fibrosis-4indeksi(paketinosa)	1	1		0															
 MAPPED	fibrosis-4indeksi,klooni				1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean			
@@ -17982,7 +17983,8 @@ UNDECIDED	pt-fdg-pet				0	Suggest IGNORE (Diagnostic procedure, not lab test): p
 UNDECIDED	pt-fdgvpet				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-fdgvpet is whole-body (vartalo) 18F-FDG PET imaging, as pt-fdg-pet[] (UNDECIDED, Suggest IGNORE) and pt-psmapet[] that a person set IGNORE with this reason; no value, no lab specimen, no PET concept in the target														
 NOT-MAPPED	pt-fev1	%	%		0															
 NOT-MAPPED	pt-fev1				0															
-MAPPED	pt-fib-4				1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean			
+MAPPED	pt-fib-4	ratio	ratio		1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean	1	1	
+MAPPED	pt-fib-4		ratio	No unit given (Score); FIB-4 deciles 0.55-2.38 and range [,2.67] are the dimensionless index, as pt-fibrosis-4indeksi[1->ratio]	1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean	1	1	
 MAPPED	pt-fibrosis-4				1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean			
 MAPPED	pt-fibrosis-4indeksi	1	ratio	MEASUREMENT_UNIT '1' means no unit given (Score); deciles 0.65-2.52 are in ratio	1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean	1	1	
 MAPPED	pt-fibrosis-4indeksi	ratio	ratio		1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean	1	1	
