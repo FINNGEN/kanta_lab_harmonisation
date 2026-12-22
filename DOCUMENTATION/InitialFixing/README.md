@@ -940,3 +940,25 @@ value, 1 not compared (`s-hepyabg[u/ml]`), 1 WARNING (`s-cmvabg[eiu]`, KS test 0
 21-103 against the `au/ml` and `u/ml` pairs, a new row in `ks_test_warning.tsv`). Group 5: 3 pairs (664 records), all
 with no value. No other pair changes status. `ERROR:SharedProperty` 32 -> 0, `ERROR:PropertyUnitMismatch` 129 -> 128,
 `ERROR:SpecimenMismatch` 1 -> 2.
+
+# Fixing the errors one by one
+
+The remaining errors are fixed case by case, in order of records, with the `fix-errors` and `accept-fix` skills (correction source "Fix errors one by one").
+
+## Oxygen content (`6a3695f`)
+
+Pairs: `vb-o2-sis[ml/l]`, `happisisältö,laskimoveri[%]`, `cb-o2-sis[ml/l]`, `ab-o2-sis[ml/l]` (all
+`ERROR:PropertyUnitMismatch`).
+
+The batch put the venous pairs on 3011648 Oxygen content in Venous blood (mol/L), but Finnish labs report oxygen
+content in vol% or ml/l. `happisisältö,laskimoveri[%]` (deciles 4.2-15.8) has the same values as `vb-o2-sis[%]` and
+moves to its concept 40763791 Oxygen content in Venous blood by calculation (Volume Fraction), with the empty-unit
+rows `happisisältö,laskimoveri[]` and `vb-o2-sis[]`. A new rule Volume Fraction `ml/l` -> `%` x0.1 converts
+`cb-o2-sis[ml/l]` and `ab-o2-sis[ml/l]` (119-203 ml/l = 12-20 vol%, as their `[%]` siblings); no other pair uses
+`ml/l` on a Volume Fraction concept. `vb-o2-sis[ml/l]` holds two scales (D1-D3 8.1-18.5 vol%, D4-D9 56-152 ml/l): one
+conversion leaves a third of the records 10x too low, so it is left `UNDECIDED` (map with x0.1, or IGNORE as
+`b-neutrofiilit[%]`).
+
+Result: 3 case pairs MAPPED (8,495 records; `happisisältö,laskimoveri[%]` AGREE), 1 UNDECIDED (`vb-o2-sis[ml/l]`,
+15,632 records), none still in ERROR; the two empty-unit rows stay MAPPED on the new concept.
+`ERROR:PropertyUnitMismatch` -4.
