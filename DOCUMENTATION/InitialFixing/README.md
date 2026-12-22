@@ -1105,3 +1105,19 @@ is on 3022217 INR in Platelet poor plasma, so both rows were remapped there. The
 code. No outside source was needed.
 
 Result: 2 pairs MAPPED (1,468 records), none UNDECIDED or still in ERROR. `ERROR:SpecimenMismatch` -2.
+
+## panels-paketti (`d53ec3c`)
+
+Pairs: `b-pvk[paketti]`, `b-pvk+t[paketti]`, `b-pvk+t[form]`, `fs-lipidit[paketti]`, `rasvahappoprofiili[paketti]` (panel
+concepts) and `b-pvk+t[%g]`, `b-pvk+t[%l]`, `b-pvk+t[%m]` (granulocyte, lymphocyte, monocyte fractions), all
+`ERROR:PropertyUnitMismatch`.
+
+`paketti` and `form` here mark panel orders (values are order flags), not units: as for the `form` reports, they are
+fixed to an empty UNIT and their mapping rows removed, so they join the `[]` rows already MAPPED on the same panel
+concepts. `rasvahappoprofiili[]`, the target of its fix, was NOT-MAPPED and takes 3045669 (fatty acid panel in Serum or
+Plasma, the batch choice; the RBC panel is the alternative). `%g`/`%l`/`%m` get concept rules -> `%` x1 on their own
+concepts (a unitFix to `%` would collide with `b-pvk+t[%]` on RDW), and the SharedProperty warning of `b-pvk+t` Number
+Fraction is accepted as for `b-pvk` Number Concentration. The decision rests on the repo data.
+
+Result: 9 pairs MAPPED (2,183 records, 8 case pairs plus `rasvahappoprofiili[]`), none UNDECIDED or still in ERROR.
+`ERROR:PropertyUnitMismatch` -8.
