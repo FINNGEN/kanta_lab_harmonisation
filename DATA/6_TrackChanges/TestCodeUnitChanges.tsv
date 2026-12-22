@@ -5,6 +5,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -gluk-tbr	%	8455fb3	Fix errors one by one	No rule for Time Fraction in %; added the property rule % -> % x1 (target % from lab2clean)	high	1
 -gluk-tir	%	8455fb3	Fix errors one by one	No LOINC time-in-range concept in the target; the SNOMED concept gets target % and a Time ratio % -> % x1 rule	high	1
 -hcgbsuh		1e21d96	Map NOT-MAPPED by records	Free beta-hCG / total hCG ratio; the target has no such ratio concept	high	1
+-kskäynt		8d96b3e	Map NOT-MAPPED by records	Visit (käynti) code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 -kvriski		8455fb3				
 -niskaturvotus		0755520				
 -niskaturvotus	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
@@ -101,7 +102,10 @@ b-adp	auc	d18d8a1	Fix errors one by one	Multiplate ADP area under curve in U (de
 b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-aspi	auc	d18d8a1	Fix errors one by one	Multiplate ASPI area under curve in U (deciles 7-105) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-asyykar		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-auria10		8d96b3e	Map NOT-MAPPED by records	10 ml blood tube for Auria Biobank, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 b-bcr-qr	form	66c8627	Fix errors one by one	'form' is not a unit and no record carries a value (as in b-bcr-qr[]); unit removed so it joins b-bcr-qr[] on the same concept	medium	1
+b-bio		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
+b-bio-0		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
 b-cardiac,ckmb		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-cardiac,ckmb	ng/ml	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crco		141db0b	Map NOT-MAPPED by records	Blood Cr+Co panel order; the target has only the Synovial fluid Cr+Co panel; components b-cr and b-co are mapped on their own rows	high	2
@@ -113,6 +117,9 @@ b-cryptococcusneoformans/gattii		d7f6895	Batch error fixing	The prefix covers th
 b-ctx-m-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 b-dpyd-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+b-edta-näy		8d96b3e	Map NOT-MAPPED by records	EDTA blood sample tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
+b-edta10ml		8d96b3e	Map NOT-MAPPED by records	10 ml EDTA blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
+b-edtanäy		8d96b3e	Map NOT-MAPPED by records	EDTA blood sample tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
 b-enterobacterales		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-enterobactercloacaecomplex		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-enterococcusfaecalis		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -197,6 +204,7 @@ b-mon,tmd	e3/ul	3006e50	Batch error fixing	Unit e3/ul had no rule for Number Con
 b-morfo	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-mpadp	u	d18d8a1	Fix errors one by one	Multiplate ADP in U on the right concept, but no rule from u; concept rule u -> 10*3.[arb'U]/L x1, as b-multiplateadp[] already MAPPED there (deciles 16-74)	high	1
 b-ndm,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-nil		8d96b3e	Map NOT-MAPPED by records	Nil (background) tube of the IGRA (QuantiFERON) test, same flag counts as b-tb1/b-tb2; mapped as b-nil,osatutkimus[]	high	1
 b-niptdel		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-niptseu		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-nipttri		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -291,6 +299,11 @@ b-xkoe	form	b2a88b4	Manual mapping differences	The batch concept 3004592 Major c
 b-xkoespr		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-xkoever		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-xveri		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+bio-nla-b		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
+bio-nla-p		8d96b3e	Map NOT-MAPPED by records	Biobank plasma sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
+bio-nla-s		8d96b3e	Map NOT-MAPPED by records	Biobank serum sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
+bioneuvola		8d96b3e	Map NOT-MAPPED by records	Biobank sample taken at a maternity clinic, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
+biopdna		8d96b3e	Map NOT-MAPPED by records	Biobank DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 bm-blapcr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-fuus-mr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
@@ -486,6 +499,7 @@ li-iglck-i		a288265	Batch error fixing	The prefix covers the has_system of the c
 li-unäkö-s		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-vara		1e21d96	Map NOT-MAPPED by records	Spare CSF tube (Li-Vara, national code 15001), not a result; Suggest IGNORE (Sample collection/processing code)	high	1
 li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+lisäpyyntö		8d96b3e	Map NOT-MAPPED by records	Additional request ordering flag, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
 ly-cd4/cd8		05bd082				
 ly-t-cd4/8	ratio	05bd082				
 ly-tbspota	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
@@ -595,6 +609,7 @@ pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no 
 pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfreepi	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-konsulp		8d96b3e	Map NOT-MAPPED by records	Pathology consultation, not a lab result; Suggest IGNORE (Histology/pathology procedure)	high	1
 pt-krea-cl		81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
 pt-krea-cl	ml/s/173	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
 pt-krea-cl	ml/s/173m2	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
@@ -604,6 +619,8 @@ pt-pituus	cm	e97fdba	Fix errors one by one	Body height had no target unit (not i
 pt-pulssi	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
 pt-syke	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
 pt-utp-1		141db0b	Map NOT-MAPPED by records	First of the pt-utp-1/2/3 series (same N/A/AA flags, no value); mapped to the polysomnography panel of pt-utp-2[] and pt-utp-3[]	low	2
+pt-vainaja		8d96b3e	Map NOT-MAPPED by records	Deceased patient (vainaja) handling code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
+pt-vartig		8d96b3e	Map NOT-MAPPED by records	Code not identified (no LongName, unit, value or flag, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
 pulssi		e97fdba				
 pulssi	form	e97fdba	Fix errors one by one	form is not a unit; deciles 56-88 are beats per minute as pt-pulssi and pt-syke; unit fixed to times/min, converted to /min	high	1
 rakkoaika		0755520				
@@ -620,6 +637,7 @@ s-afos-is	u/l	05bd082	Manual mapping differences	The batch concept 3028089 Alkal
 s-aripi		0755520				
 s-aripi	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
 s-aripipr	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
+s-bio		8d96b3e	Map NOT-MAPPED by records	Biobank serum sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 s-bopeabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-borrabg	au/ml	48bd32d				
 s-borrabg	responseequivalent/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -773,9 +791,11 @@ tth-scrsup		141db0b	Map NOT-MAPPED by records	Narrow occupational health screeni
 tu-fish	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 tyypin2diabetesriski		bcf6a10	Map NOT-MAPPED by records	Type 2 diabetes risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the diabetes risk concept of s-tyypin2diabetesriski[%]	medium	1
 tyypin2diabetesriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet		8d96b3e	Map NOT-MAPPED by records	Zero sampling fee billing code, not a lab result; Suggest IGNORE (Sample collection/processing code) as pt-näytteenottomaksu(oletus)[]	high	1
 u-alb-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-alb-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-annat	u/field	66c8627	Fix errors one by one	Other elements of the urine sediment is a finding with no count concept in the target; only 10-12 records carry 0; unit removed so the pair joins the [] row of the test	medium	1
 u-bakteerintunnistusjaherkkyys		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+u-bio		8d96b3e	Map NOT-MAPPED by records	Biobank urine sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 u-bupre-o		3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
 u-bupre-o	estimate	3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
 u-eryt	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to u/field, checked against the deciles	high	1
