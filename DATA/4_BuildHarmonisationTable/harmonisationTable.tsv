@@ -7809,7 +7809,8 @@ MAPPED	eos	e9/l	e9/l		3013115		26449-9	Eosinophils [#/volume] in Blood	LOINC	FAL
 MAPPED	eos				3006504		26450-7	Eosinophils/Leukocytes in Blood	LOINC	FALSE	Eosinophils/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	eosin	%	%		3006504		26450-7	Eosinophils/Leukocytes in Blood	LOINC	FALSE	Eosinophils/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	eosin				3006504		26450-7	Eosinophils/Leukocytes in Blood	LOINC	FALSE	Eosinophils/leukocytes	Number Fraction				%	lab2clean			
-MAPPED	eosinofiil.				3006504		26450-7	Eosinophils/Leukocytes in Blood	LOINC	FALSE	Eosinophils/leukocytes	Number Fraction				%	lab2clean			
+MAPPED	eosinofiil.	%	%		3021453		26452-3	Eosinophils/Leukocytes in Body fluid	LOINC	FALSE	Eosinophils/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	eosinofiil.		%	No unit given (Number Fraction); eosinophil share of a body fluid differential, deciles 0-3 are percent as pf-eos[%] and li-eos[%]	3021453		26452-3	Eosinophils/Leukocytes in Body fluid	LOINC	FALSE	Eosinophils/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	eosinofiilistengranulosyyttienkationin	ug/l	ug/l		3005791		25638-8	Eosinophil cationic protein (ECP) [Mass/volume] in Serum	LOINC	FALSE	Eosinophil cationic protein (ECP)	Mass Concentration				ug/L	lab2clean	ug/L	1	
 MAPPED	eosinofiilistengranulosyyttienkationin				3005791		25638-8	Eosinophil cationic protein (ECP) [Mass/volume] in Serum	LOINC	FALSE	Eosinophil cationic protein (ECP)	Mass Concentration				ug/L	lab2clean			
 NOT-MAPPED	eosinofiilistengranulosyyttienkationinenproteiini	ug/l	ug/l		0															
@@ -13528,7 +13529,8 @@ MAPPED	mono				3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocy
 MAPPED	mononuk	osuus	ratio	MEASUREMENT_UNIT 'osuus' has no rule for the property (Number Fraction); deciles 0.18-0.97 are in ratio	3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
 MAPPED	mononuk	ratio	ratio		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	100	
 NOT-MAPPED	mononuk				0															
-MAPPED	mononukleaariset				3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
+MAPPED	mononukleaariset	%	%		3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
+MAPPED	mononukleaariset		%	No unit given (Number Fraction); mononuclear cell share of a body fluid differential, deciles 9-97 are percent and complement neutrofiilit[] (2-90) to about 100	3033861		26493-7	Mononuclear cells/Leukocytes in Body fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	mononukleaarisetleukosyytit	%	%		0															
 NOT-MAPPED	mononukleaarisetleukosyytit				0															
 NOT-MAPPED	mononukleaarisetsolut,askite	%	%		0															
@@ -13951,7 +13953,7 @@ MAPPED	neutrofiilisetleukosyytitmd				3017732		26499-4	Neutrophils [#/volume] in
 NOT-MAPPED	neutrofiilisetsytoplasta-antigeeni,vasta-aineet,seerumista				0															
 MAPPED	neutrofiilit	%	%		3018010		26511-6	Neutrophils/Leukocytes in Blood	LOINC	FALSE	Neutrophils/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	neutrofiilit	e9/l	e9/l		3017732		26499-4	Neutrophils [#/volume] in Blood	LOINC	FALSE	Neutrophils	Number Concentration	40654088	LG32886-0	Neutrophils|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
-MAPPED	neutrofiilit				3018010		26511-6	Neutrophils/Leukocytes in Blood	LOINC	FALSE	Neutrophils/leukocytes	Number Fraction				%	lab2clean			
+UNDECIDED	neutrofiilit				3018010	No unit, values extracted from text: a body fluid differential (deciles 2-90, the complement of mononukleaariset[] 9-97 and with eosinofiil.[] about 100), not blood (neutrofiilit[%] 42-76); the unit cannot be fixed to % without merging it into neutrofiilit[%] (3018010 Blood); options: 3014502 Neutrophils/Leukocytes in Body fluid with % once the no-unit rows can be told apart upstream; 3018010 Blood does not fit the deciles	26511-6	Neutrophils/Leukocytes in Blood	LOINC	FALSE	Neutrophils/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	neutrofiilit(b-neut)	e9/l	e9/l		3017732		26499-4	Neutrophils [#/volume] in Blood	LOINC	FALSE	Neutrophils	Number Concentration	40654088	LG32886-0	Neutrophils|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	neutrofiilit+eosinofiilit,ask	%	%		0															
 NOT-MAPPED	neutrofiilit+eosinofiilit,ask				0															
