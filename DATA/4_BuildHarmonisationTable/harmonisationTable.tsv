@@ -21298,8 +21298,8 @@ NOT-MAPPED	s-gråbo				0
 MAPPED	s-gt	iu/l	iu/l		3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	s-gt	u/l	u/l		3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	s-gt				3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean			
-MAPPED	s-gt-cdt	%	%		3003031		21573-1	Transferrin.carbohydrate deficient.disialo/Transferrin.total in Serum or Plasma	LOINC	FALSE	Transferrin.carbohydrate deficient.disialo/Transferrin.total	Mass fraction				%	lab2clean	%	1	
-MAPPED	s-gt-cdt				3003031		21573-1	Transferrin.carbohydrate deficient.disialo/Transferrin.total in Serum or Plasma	LOINC	FALSE	Transferrin.carbohydrate deficient.disialo/Transferrin.total	Mass fraction				%	lab2clean			
+UNDECIDED	s-gt-cdt	%	%		0	Not CDT %: s-gt-cdt is the combined GGT-CDT index (deciles 2.6-4.8, like gt-cdt-ind[] 2.7-5.3 with ref AF <3.5, AM <4; CDT % is about 0.8-2.3 in s-cdt[%]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (13 records, no deciles; same TEST_NAME as s-gt-cdt[])														
+UNDECIDED	s-gt-cdt				0	Not CDT %: s-gt-cdt is the combined GGT-CDT index (deciles 2.6-4.8, like gt-cdt-ind[] 2.7-5.3 with ref AF <3.5, AM <4; CDT % is about 0.8-2.3 in s-cdt[%]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit														
 NOT-MAPPED	s-haapae				0															
 NOT-MAPPED	s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	mmol/l		0															
 MAPPED	s-hae				3003245		4477-6	Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma	LOINC	FALSE	Complement C1 esterase inhibitor	Mass Concentration				mg/L	lab2clean			

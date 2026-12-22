@@ -2906,7 +2906,7 @@ pf-meso	%	3028029
 l-neutrofiilit,sauvatumaiset	%	3004809			262	high	Band form neutrophils/Leukocytes bcs neutrofiilit,sauvatumaiset, prefix l- (leukocytes), unit %, values [0..5] and ref [0,5] ; in Blood bcs routine leukocyte differential ; no method stated in code	
 u-erytrosyytit	u/field	3048402						
 abhbo2satp	%	3016502						
-s-gt-cdt	%	3003031						
+s-gt-cdt	%	0	UNDECIDED	Not CDT %: s-gt-cdt is the combined GGT-CDT index (deciles 2.6-4.8, like gt-cdt-ind[] 2.7-5.3 with ref AF <3.5, AM <4; CDT % is about 0.8-2.3 in s-cdt[%]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (13 records, no deciles; same TEST_NAME as s-gt-cdt[])				
 p-tnthoi	ng/l	3019800						
 ab-hblask	g/l	3002173						
 p-tnt-hoi	ng/l	3019800						
@@ -6250,7 +6250,7 @@ s-golim		36304617			38	medium	same concept as s-golim[mg/l], the TEST_NAME with 
 s-goodpk		3032700			36	high	same concept as s-goodpk[u/ml], the TEST_NAME with a unit	
 s-gpenige		3037297			147	medium	Penicillin G IgE Ab bcs LongName S -Penisilliini G, IgE-vasta-aineet ; [Units/volume] bcs standard reporting property for allergen-specific IgE in Finnish laboratories (no unit or values present in row) ; in Serum bcs S- prefix in TEST_NAME and LongName	
 s-gt		3026910			120	high	same concept as s-gt[u/l], the TEST_NAME with a unit	
-s-gt-cdt		3003031			27			
+s-gt-cdt		0	UNDECIDED	Not CDT %: s-gt-cdt is the combined GGT-CDT index (deciles 2.6-4.8, like gt-cdt-ind[] 2.7-5.3 with ref AF <3.5, AM <4; CDT % is about 0.8-2.3 in s-cdt[%]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit	27			
 s-haptog		3012336			88	high	same concept as s-haptog[g/l], the TEST_NAME with a unit	
 s-haspähe		3012932			148	high	same concept as s-haspähe[u/ml], the TEST_NAME with a unit	
 s-hbsab		3023421			136	high	same concept as s-hbsab[miu/ml], the TEST_NAME with a unit	
