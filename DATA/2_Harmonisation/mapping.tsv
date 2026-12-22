@@ -106,7 +106,7 @@ ab-hb-met	%	3006217			88	high	Methemoglobin/Hemoglobin.total bcs analyte_meaning
 s-hcvab		3017143			135	high	Hepatitis C virus Ab bcs s-hcvab and LongName S -Hepatiitti C -virus, vasta-aineet ; [Presence] bcs POS 2%, NEG 91% ; in Serum bcs s- prefix	
 ab-hb	g/l	3002173			88	high	Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [87..140] with reference_ranges AF[117,155] AM[134,167] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated	
 u-albkre	mg/mmol	3020682			192	high	Albumin/Creatinine bcs 'albkre' and LongName 'Albumiinin ja kreatiniinin suhde' ; [Ratio] bcs unit 'mg/mmol' (= g/mol), values 0.3-49.7, and reference range [0,3] ; in Urine bcs 'u-' ('Urine')	
-ab-hbo2	%	42869594			88	medium	Oxyhemoglobin/Hemoglobin.total bcs LongName is aB-Oksihemoglobiini and TEST_NAME has hbo2 ; [Pure mass fraction] bcs UNIT is % and value_deciles [90.7..98] with reference_ranges [94,98] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated	doubt: plain Oxyhemoglobin/Hemoglobin.total in Arterial blood (without [Pure mass fraction]) was not in the candidate list
+ab-hbo2	%	3014007			88	medium	Oxyhemoglobin/Hemoglobin.total bcs LongName is aB-Oksihemoglobiini and TEST_NAME has hbo2 ; [Pure mass fraction] bcs UNIT is % and value_deciles [90.7..98] with reference_ranges [94,98] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated	doubt: plain Oxyhemoglobin/Hemoglobin.total in Arterial blood (without [Pure mass fraction]) was not in the candidate list
 ab-hb-co	%	3028653			257	high	Carboxyhemoglobin/Hemoglobin.total bcs hb-co and analyte_meaning Hemoglobiini, hiilimonoksidi ; fraction in % bcs UNIT is % and values 0.4-2.1 match ref [0.4,2] ; in Arterial blood bcs prefix ab-	
 pu-baktvi2		3014137			182	medium	Bacteria identified bcs Bakt in TEST_NAME and Bakteeri in LongName ; in Wound shallow bcs pu- prefix and pintamärkä in LongName (superficial pus) ; by Aerobe culture bcs aerobiviljely in LongName	3013146 Bacteria identified in Wound by Aerobe culture: Bacteria identified in Wound by Aerobe culture has higher record_count without specifying shallow
 u-alb	mg/l	3012516			89	high	Albumin bcs -alb and LongName U -Albumiini ; [Mass/volume] bcs UNIT mg/l and deciles 3.4-276 ; in Urine bcs u- prefix (Urine)	
@@ -675,7 +675,7 @@ fb-leukosyytit	e9/l	3010813			266	high	Leukocytes bcs fb-leukosyytit ; [#/volume
 ab-hb-co	mmol/l	0						
 as-syto		40758729			274	medium	Microscopic observation bcs syto and LongName irtosolututkimus mean exfoliative cytology ; [Identifier] bcs qualitative cytology result and N/A/AA flags ; in Peritoneal fluid bcs prefix as- (Ascitic fluid) and LongName Peritoneaalinesteen ; by Cyto stain bcs standard staining for exfoliative cytology	
 cb-ca-i7.4	mmol/l	3039602			20	high	Calcium.ionized bcs ca-i in cb-ca-i7.4 ; [Moles/volume] bcs UNIT mmol/l and deciles 1.11-1.29 ; adjusted to pH 7.4 bcs 7.4 in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood	
-cb-o2hb	%	42869593			38	high	Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 82.6-95.1 ; in Capillary blood bcs cb- prefix	
+cb-o2hb	%	3022806			38	high	Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 82.6-95.1 ; in Capillary blood bcs cb- prefix	
 vb-gluk	mmol/l	3038515			8	high	Glucose bcs gluk in vb-gluk ; [Moles/volume] bcs UNIT mmol/l, values 5.1-12 and reference ranges [4,6] ; in Venous blood bcs prefix vb-	
 ab-hbo2sat	mmol/l	43055555						
 u-bact		1091200			51	medium	Bacteria bcs bact in u-bact ; [#/volume] bcs deciles 0.9-1910 matching 10*6/L ; in Urine bcs prefix u-	3031040 Bacteria [#/volume] in Urine by Automated count: Numeric urine bacteria counts in 10*6/L up to 1910 are typically produced by automated flow cytometry, though the code does not state a method.
@@ -1304,7 +1304,7 @@ p-lh/fsh		3045209			114	high	Lutropin/Follitropin bcs lh/fsh in p-lh/fsh ; [Rati
 p-uraat	mmol/l	3026493			59	high	Urate bcs LongName 'P -Uraatti' and 'uraat' ; [Moles/volume] bcs value_deciles [244..503] and reference_ranges AF[155,400] AM[230,480] show umol/l (UNIT 'mmol/l' at 1% share is a unit typo) ; in Serum or Plasma bcs 'p-'	doubt: UNIT is 'mmol/l' (1% share) whereas values [244..503] and reference ranges [155,400]/[230,480] are umol/l, property [Moles/volume] is unaffected
 s-trypt	ug/l	3019420			81	high	Tryptase bcs s-trypt ; [Mass/volume] bcs UNIT ug/l, values [2.7..44.4], and ref [,13.5] ; in Serum or Plasma bcs s- prefix	
 s-tryptaasi	ug/l	3019420			81	high	Tryptase bcs s-tryptaasi ; [Mass/volume] bcs UNIT ug/l, values [3..21.2], and ref [,11] ; in Serum or Plasma bcs s- prefix	
-ab-o2hb	%	42869594			38	high	Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 88.5-96.8 with ref AM[95,100] ; in Arterial blood bcs ab- prefix	
+ab-o2hb	%	3014007			38	high	Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 88.5-96.8 with ref AM[95,100] ; in Arterial blood bcs ab- prefix	
 p-reumafaktori,määritys		3021614			123	high	same concept as p-reumafaktori,määritys[iu/ml], the TEST_NAME with a unit	
 albumiini,osoitus,virtsa	estimate	3025987			190	high	Albumin bcs albumiini ; [Presence] bcs osoitus and UNIT estimate with all-zero deciles ; in Urine bcs virtsa	
 sy-neut	%	3013166			261	high	Neutrophils/Leukocytes bcs -neut and analyte_meaning Neutrofiilit ; % bcs UNIT % and values 6-94 ; in Synovial fluid bcs prefix sy- (Synovial fluid)	
@@ -1764,7 +1764,7 @@ eosinofiilit	e9/l	3013115			261	medium	Eosinophils bcs eosinofiilit ; [#/volume]
 sy-l/liusk	%	3006571			101	high	Granulocytes/Leukocytes bcs l/liusk (polymorphonuclear/granulocytic fraction of leukocytes) ; [%] bcs UNIT % and deciles 10-95 ; in Synovial fluid bcs prefix sy- ; no method stated in code	3013166 Neutrophils/Leukocytes in Synovial fluid: Neutrophils/Leukocytes in Synovial fluid (20k records) if lab reports neutrophils rather than total granulocytes
 phadiatop	u/ml	40760155			46	high	Phadiatop inhalant allergen IgE Ab bcs phadiatop in TEST_NAME ; [Units/volume] bcs UNIT u/ml and deciles [0.45..28] ; in Serum bcs no specimen prefix in code, standard specimen for Phadiatop IgE	
 perusterveyspakettigluk	mmol/l	3013826			216	medium	Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and value_deciles 5-6.8 fit mmol/L ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry glucose uses serum or plasma	46236948 Glucose [Moles/volume] in Serum, Plasma or Blood: Includes Blood as well as Serum or Plasma, since the specimen is not explicitly stated in the code.
-vb-o2hb	%	42869591			38	high	Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 54.6-79.4 ; in Venous blood bcs vb- prefix	
+vb-o2hb	%	3019230			38	high	Oxyhemoglobin/Hemoglobin.total bcs o2hb in TEST_NAME ; [Pure mass fraction] bcs UNIT is % and values are 54.6-79.4 ; in Venous blood bcs vb- prefix	
 b-vthba1c	mmol/mol	3004410			31	high	Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; by IFCC protocol bcs UNIT is mmol/mol with deciles 46-77 and reference_ranges [20,42] ; in Blood bcs b- prefix and Blood prefix_meaning	
 perusterveyspakettigt	u/l	3026910			216	medium	Gamma glutamyl transferase bcs gt in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT is u/l and value_deciles 14-63 fit U/L ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry GGT uses serum or plasma	
 sy-lymf	%	3003329			108	high	Lymphocytes/Leukocytes bcs TEST_NAME sy-lymf ; proportion (%) bcs UNIT % and values 4-81 ; in Synovial fluid bcs prefix sy-	
@@ -4359,7 +4359,7 @@ ab-hb-met		3006217			88	high	same concept as ab-hb-met[%], the TEST_NAME with a 
 ab-hb-vt		3002173						
 ab-hb02sat		3016502						
 ab-hblask		3002173						
-ab-hbo2		42869594			88	medium	same concept as ab-hbo2[%], the TEST_NAME with a unit	doubt: plain Oxyhemoglobin/Hemoglobin.total in Arterial blood (without [Pure mass fraction]) was not in the candidate list and UNIT/values are absent
+ab-hbo2		3014007			88	medium	same concept as ab-hbo2[%], the TEST_NAME with a unit	doubt: plain Oxyhemoglobin/Hemoglobin.total in Arterial blood (without [Pure mass fraction]) was not in the candidate list and UNIT/values are absent
 ab-hbo2svt		3016502						
 ab-hco3		3008152			254	medium	same concept as ab-hco3[mmol/l], the TEST_NAME with a unit	3014218 Bicarbonate [Moles/volume] standard in Arterial blood: Reference range [22,26] is characteristic of standard bicarbonate rather than actual bicarbonate.
 ab-hco3-st		3014218			18	high	same concept as ab-hco3-st[mmol/l], the TEST_NAME with a unit	

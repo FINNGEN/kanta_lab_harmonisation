@@ -8,14 +8,12 @@ TEST_NAME	UNIT	message	ignore
 -s.yht.	e6	no rule in unitHarmonisation.tsv from UNIT 'e6' to the target unit '10*6' for has_property 'Number (count)' or concept_id 1469793	FALSE
 -siitt.	e6/ml	no rule in unitHarmonisation.tsv from UNIT 'e6/ml' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3000606	FALSE
 ab-erytrosyytit,tilavuusosuus	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3023230	FALSE
-ab-hbo2	%	concept_id 42869594 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 ab-hkr	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3023230	FALSE
 ab-lämpö	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
 ab-lämpöti	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
 ab-lämpötila(he-tase)	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
 ab-o2-sis	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
 ab-o2-sis	ml/l	no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
-ab-o2hb	%	concept_id 42869594 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 ab-pco2	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mm[Hg]' for has_property 'Partial pressure' or concept_id 3027946	FALSE
 ab-ph	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3019977	FALSE
 ab-po2	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mm[Hg]' for has_property 'Partial pressure' or concept_id 3027801	FALSE
@@ -77,7 +75,6 @@ c-reaktiivinenproteiini	1	no rule in unitHarmonisation.tsv from UNIT '1' to the 
 cb-inr-hoi	inr	concept_id 3051593 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'inr' cannot be converted	FALSE
 cb-o2-sis	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3004097	FALSE
 cb-o2-sis	ml/l	no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3004097	FALSE
-cb-o2hb	%	concept_id 42869593 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 cb-tt-inr	inr	concept_id 3051593 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'inr' cannot be converted	FALSE
 cd4	%/lymf	no rule in unitHarmonisation.tsv from UNIT '%/lymf' to the target unit '%' for has_property 'Number Fraction' or concept_id 21494815	FALSE
 cd4/cd8	ratio	concept_id 3020073 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted	FALSE
@@ -318,7 +315,6 @@ u-suhteellinentiheys	1	no rule in unitHarmonisation.tsv from UNIT '1' to the tar
 u-suhti	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '1' for has_property 'Specific gravity' or concept_id 3033543	FALSE
 vb-happamuusaste	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3012544	FALSE
 vb-o2-sis	ml/l	no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3011648	FALSE
-vb-o2hb	%	concept_id 42869591 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 vi	form	concept_id 3002619 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 virtsanliuskakoe(labmuu),osavastausu-ph	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3022621	FALSE
 vymp	cm	concept_id 4172830 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'cm' cannot be converted	FALSE
