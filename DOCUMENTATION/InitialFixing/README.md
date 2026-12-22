@@ -1029,3 +1029,19 @@ their `[]` rows are IGNORE, set by a person. No outside source was needed.
 
 Result: 13 pairs MAPPED (2,249 records), 2 UNDECIDED (2,089 records), none still in ERROR. `ERROR:PropertyUnitMismatch`
 -15.
+
+## Vital signs (`e97fdba`)
+
+Pairs: `pt-paino[kg]`, `painom[kg]`, `bmind[kg/m2]`, `pt-bmi[kg/m2]`, `pt-pituus[cm]`, `vymp[cm]`, `pulssi[form]`,
+`pt-syke[times/min]`, `pt-pulssi[times/min]`, `happi[l]`, `no-ex[ppb]` (all `ERROR:PropertyUnitMismatch`, on
+clinical-measurement concepts with no target unit).
+
+The concepts were right and the deciles fit the units, but none had a target unit (not in lab2clean). Eight rows of
+`harmonisedUnitOverwrite.tsv` give them one (body weight `kg`, BMI `kg/m2`, height and waist `cm`, heart rate `/min`,
+inhaled oxygen flow `L/min`, FeNO `[ppb]`), with seven x1 property rules in `unitHarmonisation.tsv`. `pulssi[form]`
+is fixed to `times/min` (deciles 56-88, as `pt-pulssi`/`pt-syke`) and `happi[l]` to `l/min` (deciles 1-6, oxygen
+flow); their mapping rows move to the fixed unit, keeping the batch reason, and the empty `happi[l/min]` row is
+dropped, so `happi[l/min]` (6 records) is mapped too. No outside source was needed.
+
+Result: 12 pairs MAPPED (8,003 records: the 11 case pairs, 7,997, and `happi[l/min]`), none UNDECIDED or still in
+ERROR. `ERROR:PropertyUnitMismatch` -11.
