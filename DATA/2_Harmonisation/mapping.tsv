@@ -1674,7 +1674,7 @@ b-hbpoc	g/l	3000963			32	high	Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs
 pika-ghb-a1c,pika-hba1c	mmol/mol	3004410			48	medium	Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; IFCC ratio bcs UNIT mmol/mol, deciles 41-78, ref [20,42] ; in Blood bcs HbA1c is measured in blood ; by IFCC protocol bcs mmol/mol and ref [20,42] are specifically IFCC HbA1c	3004410 Hemoglobin A1c/Hemoglobin.total in Blood: Hemoglobin A1c/Hemoglobin.total in Blood if the unmethoded concept is preferred because target_unit on 40762352 is % rather than mmol/mol
 fp-crp	mg/l	3020460			185	medium	C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 14-154 ; in Serum or Plasma bcs fp- prefix (Fasting plasma, no --fasting candidate available)	
 vb-to2c	ml/dl	40763791			19	high	Oxygen content bcs to2c in vb-to2c ; [Volume Fraction] (target_unit %) bcs UNIT ml/dl (vol%) and deciles [8.1..16.4] ; in Venous blood bcs prefix vb- ; by calculation bcs blood gas tO2c volume fraction is calculated	
-e-mchc	e9/l	3003338			258	low	MCHC bcs e-mchc and LongName Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs deciles 186-340 fit g/l scale while UNIT e9/l (0% share) contradicts component and is distrusted ; in Red Blood Cells bcs e- prefix (Erythrocyte)	doubt: UNIT is e9/l (0% share) and lower deciles reach 186, suggesting either a mis-recorded unit on g/l MCHC values or platelet values logged under e-mchc
+e-mchc	e9/l	3003338	UNDECIDED	Unit 'e9/l' is not a unit of MCHC: deciles 186-340 are below the MCHC range (320-355 g/l) and match platelet counts (b-trom[e9/l] 153-375 e9/l); options: 3003338 MCHC [Entitic Mass/volume] with a unit fix e9/l -> g/l if a Finnish lab confirms the values are MCHC, 3007461 Platelets [#/volume] in Blood if the code was mislabelled, or Suggest IGNORE	258	low	MCHC bcs e-mchc and LongName Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs deciles 186-340 fit g/l scale while UNIT e9/l (0% share) contradicts component and is distrusted ; in Red Blood Cells bcs e- prefix (Erythrocyte)	doubt: UNIT is e9/l (0% share) and lower deciles reach 186, suggesting either a mis-recorded unit on g/l MCHC values or platelet values logged under e-mchc
 s-ana-ib		3004616			57	medium	Nuclear Ab bcs ana ; [Presence] bcs -ib immunoblot and 100% missing values ; in Serum bcs prefix s- ; Nuclear Ab by Immunoblot missing from candidates	40760543 Extractable nuclear Ab [Presence] in Serum by Immunoblot: has by Immunoblot method if s-ana-ib represents an ENA immunoblot panel
 ts-egfr-d		3009224			277	low	EGFR gene mutations found [Identifier] bcs LongName EGFR-geenin mutaatiotutkimus (no EGFR targeted mutation analysis candidate in list) ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs suffix -d (DNA test)	3014444 EGFR gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal: EGFR gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal is higher record count, though it denotes mutations tested rather than found.; doubt: Candidate list lacks EGFR gene targeted mutation analysis in Tissue.
 s-legiabm		21494567			142	high	Legionella sp IgM Ab bcs LongName S -Legionella, IgM-vasta-aineet ; [Presence] bcs pos_neg_p POS 4% + NEG 86% = 90% (>=80%) ; in Serum bcs prefix s-	
@@ -2433,7 +2433,7 @@ s-kudostransglutaminaasi,iggva(keliakia)		3046870			151	medium	Tissue transgluta
 pb-shco3	mmol/l	3006576						
 zb-hco3	mmol/l	3006576						
 -tffesat	%	3000185						
-b-pvk+tmd	%	3007461			237			
+b-pvk+tmd	%	3007461	UNDECIDED	b-pvk+tmd is the CBC + differential panel (b-pvk+tmd[] on 40760140) and '%' does not say which component; values exist (0% missing) but their deciles are suppressed (fewer than 60 subjects), so the unit cannot be checked; options: 3007461 Platelets [#/volume] with a unit fix % -> e9/l, a differential Number Fraction concept if the component is known, or Suggest IGNORE (panel)	237			
 b-crp-pt	mg/l	1091617			21	medium	C reactive protein bcs crp in b-crp-pt ; [Mass/volume] bcs UNIT is mg/l, deciles [7..108], and AF[0,9] AM[0,10] ; in Serum, Plasma or Blood bcs b- prefix indicates Blood	1469985 C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: If -pt in b-crp-pt abbreviates pikatesti (rapid test), Rapid immunoassay would be more specific.
 cladosp.he	u/ml	3005136						
 s-rnp70-ab	u/ml	40762119			25	high	U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp70-ab in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [1..29] ; in Serum bcs s- prefix in TEST_NAME	
@@ -3053,7 +3053,7 @@ p-kreapika	umol/l	3020564
 fp-glukoosi	nmol/l	3018251						
 p-glukpika	mmol/l	3013826						
 u-cu	umol/l	3045177						
-s-valpr	%	3009466						
+s-valpr	%	3009466	UNDECIDED	Unit '%' is not a unit of serum valproate (umol/l); values exist (0% missing) but their deciles are suppressed (fewer than 60 subjects), so the unit cannot be checked (outcome L only); options: 3009466 Valproate [Moles/volume] with a unit fix % -> umol/l if a Finnish lab confirms the values, or Suggest IGNORE				
 homokysteiini	umol/l	3016724						
 p-bilirubiinikonjugaatit	umol/l	3005772			90	high	Bilirubin.conjugated bcs TEST_NAME p-bilirubiinikonjugaatit ; [Moles/volume] bcs UNIT umol/l and deciles 3 to 28 ; in Serum or Plasma bcs prefix p- (Plasma)	
 neutrofiilit,konediffi()	%	3018010						
@@ -3155,7 +3155,7 @@ b-basoabs	%	3022096
 b-neut,osatutkimus(b-neut)	e9/l	3017732						
 pd-leuk.	e6/l	3029856			12	high	Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l' ; in Peritoneal dialysis fluid bcs 'pd-' prefix	
 li-eryt-1	e6/l	46235775						
-eosinofiilit,absoluuttiset/tvk	%	3013115						
+eosinofiilit,absoluuttiset/tvk	%	3013115	UNDECIDED	Name says absolute eosinophils but the unit is '%'; values exist (0% missing) but their deciles are suppressed (fewer than 60 subjects), so the unit cannot be checked (9 records); options: 3013115 Eosinophils [#/volume] with a unit fix % -> e9/l, an Eosinophils/Leukocytes [Number Fraction] concept % (the unit), or Suggest IGNORE				
 u-erytdiff	u/field	3048402						
 u-leukosyytit	u/field	3051014						
 eryt	u/field	3048402						
@@ -3627,7 +3627,7 @@ li-lymfosy	%	3004560
 basofiilit,absol.mÄÄrÄ	e9/l	3006315						
 monosyytit,absol.mÄÄrÄ	e9/l	3001604						
 u-jcvnh	u/ml	0						
-b-retik	%	3023520						
+b-retik	%	3023520	UNDECIDED	Unit '%' against reference range AM[30,108] (the e9/l scale of b-retik[e9/l]); values exist (0% missing) but their deciles are suppressed (fewer than 60 subjects), so the unit cannot be checked; options: 3023520 Reticulocytes [#/volume] with a unit fix % -> e9/l (the range), 3027945 Reticulocytes/Erythrocytes [Number Fraction] % (the unit), or Suggest IGNORE				
 sy-solut,leuk	e6/l	3000475						
 u-epit,epiteelisolut	e6/l	3000850						
 u-eryt,punasolut	e6/l	3002582						
@@ -14047,7 +14047,7 @@ b-perusverenkuvajatrombosyytit,vieritutkimus,osavastausb-eryt-vt		3026361			215	
 b-perusverenkuvajatrombosyytit,vieritutkimus,osavastausb-hb-vt		3000963			215	high	Hemoglobin bcs osavastausb-hb-vt ; [Mass/volume] bcs value_deciles 105-155 fit g/L ; in Blood bcs b- in b-hb-vt and prefix_meaning Blood	
 b-perusverenkuvajatrombosyytit,vieritutkimus,osavastause-mchc-vt		3003338			215	high	MCHC bcs osavastause-mchc-vt ; [Entitic Mass/volume] bcs value_deciles 327-345 fit g/L ; in Red Blood Cells bcs e- in e-mchc-vt	
 b-perusverenkuvajatrombosyytit,vieritutkimus,osavastause-mcv-vt		3024731			215	high	MCV bcs osavastause-mcv-vt ; [Entitic mean volume] bcs value_deciles 87.2-99.1 fit fL ; in Red Blood Cells bcs e- in e-mcv-vt	
-b-trom	%	3007461			269	low	Platelets bcs b-trom and LongName B -Trombosyytit ; [#/volume] bcs standard platelet reporting (unit % has 0% share with no values and is likely spurious) ; in Blood bcs prefix b- and prefix_meaning Blood	doubt: UNIT is % with no numeric values or reference ranges to verify whether % is a data-entry error for e9/l or a plateletcrit/ratio.
+b-trom	%	3007461	UNDECIDED	Unit '%' does not fit a platelet count; values exist (0% missing) but their deciles are suppressed (fewer than 60 subjects), so the unit cannot be checked (outcome H only); options: 3007461 Platelets [#/volume] with a unit fix % -> e9/l if the values are counts, 3049178 Platelets Large/Platelets [Number Fraction] if they are a fraction, or Suggest IGNORE	269	low	Platelets bcs b-trom and LongName B -Trombosyytit ; [#/volume] bcs standard platelet reporting (unit % has 0% share with no values and is likely spurious) ; in Blood bcs prefix b- and prefix_meaning Blood	doubt: UNIT is % with no numeric values or reference ranges to verify whether % is a data-entry error for e9/l or a plateletcrit/ratio.
 cladhee		3005136			22	high	same concept as cladhee[u/ml], the TEST_NAME with a unit	
 dna,vasta-aineet(natiivi),if-menetelmä,seerumista		3000458			203	medium	DNA double strand Ab bcs TEST_NAME states dna,vasta-aineet(natiivi) ; [Presence] bcs no numeric values and BELOW 35% is under 50% ; in Serum bcs TEST_NAME states seerumista ; by Immunofluorescence bcs TEST_NAME states if-menetelmä	40758040 DNA double strand Ab [Units/volume] in Serum by Immunofluorescence: BELOW 35% indicates some results are below a numeric cutoff, which could be [Units/volume].; 3044946 DNA double strand Ab [Titer] in Serum by Immunofluorescence (IF) Crithidia luciliae: Native dsDNA by IF is often performed on Crithidia luciliae and reported as [Titer], though neither Crithidia nor titer is stated.
 edta-vara		0			73		Not a laboratory measurement: edta-vara (EDTA spare/reserve sample) is an administrative specimen storage code, with no unit, values, or analyte.	
