@@ -3127,7 +3127,7 @@ NOT-MAPPED	b-aborhab				0
 NOT-MAPPED	b-aborhn				0															
 MAPPED	b-acinetobactercalcoaceticus-baumannii				1616541		97050-9	Acinetobacter calcoaceticus-baumannii complex DNA [Presence] by NAA with non-probe detection in Positive blood culture	LOINC	FALSE	Acinetobacter calcoaceticus-baumannii complex DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-acylkarn				0															
-ERROR:PropertyUnitMismatch	b-adp	auc	auc		3042234		53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			WrongProperty: has_property 'Arbitrary Concentration' and UNIT 'auc' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'auc' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3042234
+MAPPED	b-adp	auc	auc		3042234		53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 NOT-MAPPED	b-agalak	form	form		0															
 MAPPED	b-agalak				40759029		55908-8	Alpha galactosidase A [Enzymatic activity/volume] in DBS	LOINC	FALSE	Alpha galactosidase A	Catalytic Concentration				umol/h/L	lab2clean			
 NOT-MAPPED	b-aglukos				0															
@@ -3151,7 +3151,7 @@ NOT-MAPPED	b-apolipoproteiini,dna-tutkimus				0
 MAPPED	b-aptem				3039594		52764-8	Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel - Blood	LOINC	TRUE	Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel	-					panel			
 NOT-MAPPED	b-artr				0															
 NOT-MAPPED	b-aso2-qd				0															
-ERROR:PropertyUnitMismatch	b-aspi	auc	auc		3039998		53814-0	Platelet aggregation arachidonate induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation arachidonate induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			WrongProperty: has_property 'Arbitrary Concentration' and UNIT 'auc' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'auc' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3039998
+MAPPED	b-aspi	auc	auc		3039998		53814-0	Platelet aggregation arachidonate induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation arachidonate induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 MAPPED	b-asyykar				3051833		38474-3	Acylcarnitine [Moles/volume] in DBS	LOINC	FALSE	Acylcarnitine	Substance Concentration				umol/L	lab2clean			
 NOT-MAPPED	b-at3-d				0															
 NOT-MAPPED	b-at73-d				0															
@@ -4702,7 +4702,7 @@ NOT-MAPPED	b-morfekks				0
 MAPPED	b-morfo	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3018760		5909-7	Blood smear finding [Identifier] in Blood by Light microscopy	LOINC	FALSE	Blood smear finding	Presence or Identity								
 MAPPED	b-morfo				3018760		5909-7	Blood smear finding [Identifier] in Blood by Light microscopy	LOINC	FALSE	Blood smear finding	Presence or Identity								
 NOT-MAPPED	b-morfola				0															
-ERROR:PropertyUnitMismatch	b-mpadp	u	u		3042234		53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			WrongProperty: has_property 'Arbitrary Concentration' and UNIT 'u' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'u' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3042234
+MAPPED	b-mpadp	u	u		3042234		53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 NOT-MAPPED	b-mpadp				0															
 NOT-MAPPED	b-mpadphs	u	u		0															
 NOT-MAPPED	b-mpaspi	u	u		0															
@@ -5412,7 +5412,7 @@ NOT-MAPPED	b-tp53-geenindna-tutkimus				0
 NOT-MAPPED	b-tp53-geenindna-tutkimusverestä				0															
 NOT-MAPPED	b-tpmt-d	form	form		0															
 MAPPED	b-tpmt-d				3037060		36922-3	TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	TPMT gene targeted mutation analysis	Finding								
-ERROR:PropertyUnitMismatch	b-trap	auc	auc		21491243		78687-1	Platelet aggregation thrombin receptor activating peptide-6 induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation thrombin receptor activating peptide-6 induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			WrongProperty: has_property 'Arbitrary Concentration' and UNIT 'auc' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'auc' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 21491243
+MAPPED	b-trap	auc	auc		21491243		78687-1	Platelet aggregation thrombin receptor activating peptide-6 induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation thrombin receptor activating peptide-6 induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 NOT-MAPPED	b-trclon				0															
 MAPPED	b-trfupfa				43055222		72257-9	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood	LOINC	TRUE	Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel	-					panel			
 MAPPED	b-trimatp				4055338		19739004	Platelet aggregation test	SNOMED	FALSE										
@@ -5465,9 +5465,9 @@ MAPPED	b-troponiinit(kval)				3048529		48425-3	Troponin T.cardiac [Mass/volume] 
 MAPPED	b-troponiinitosoitus				3048529		48425-3	Troponin T.cardiac [Mass/volume] in Blood	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	b-troponin-t,kvantitatiivinen-oma				0															
 NOT-MAPPED	b-tropt				0															
-ERROR:PropertyUnitMismatch	b-trveadp	pru	pru		3042234		53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			WrongProperty: has_property 'Arbitrary Concentration' and UNIT 'pru' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'pru' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3042234
+UNDECIDED	b-trveadp	pru	pru		3042234	VerifyNow P2Y12 reaction units (PRU, deciles 20-216) on 3042234 Platelet aggregation ADP induced [Units/volume], a Multiplate impedance concept in U (deciles 15-80): another instrument and scale, and the target has no VerifyNow PRU concept. Options: keep 3042234 with a rule pru -> 10*3.[arb'U]/L x1 (mixes PRU with Multiplate U); 4040636 Platelet aggregation with ADP test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept	53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	b-trveadp				0															
-ERROR:PropertyUnitMismatch	b-trveasa	au	au		3039998		53814-0	Platelet aggregation arachidonate induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation arachidonate induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			WrongProperty: has_property 'Arbitrary Concentration' and UNIT 'au' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'au' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3039998
+UNDECIDED	b-trveasa	au	au		3039998	VerifyNow aspirin reaction units (ARU, deciles 374-567) on 3039998 Platelet aggregation arachidonate induced [Units/volume], a Multiplate impedance concept in U (deciles 7-105): another instrument and scale, and the target has no VerifyNow ARU concept. Options: keep 3039998 with a rule au -> 10*3.[arb'U]/L x1 (mixes ARU with Multiplate U); 4015594 Platelet aggregation with arachidonate test (SNOMED, no target unit, needs a harmonisedUnitOverwrite); or a new VerifyNow concept	53814-0	Platelet aggregation arachidonate induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation arachidonate induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	b-trveasa				0															
 NOT-MAPPED	b-tryp-o				0															
 MAPPED	b-tt-inrv				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
