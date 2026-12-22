@@ -9144,7 +9144,7 @@ MAPPED	fp-zn	umol/l	umol/l		3020717		14955-9	Zinc [Moles/volume] in Serum or Pla
 NOT-MAPPED	fp-zn				0															
 NOT-MAPPED	francisellatularensis,				0															
 NOT-MAPPED	francisellatularensis,vasta-aineet				0															
-NOT-MAPPED	fras,oksidatiivinenstressi				0															
+UNDECIDED	fras,oksidatiivinenstressi				0	fras,oksidatiivinenstressi is the FRAS oxidative stress test (reactive oxygen metabolites, d-ROMs, and antioxidant potential): a measurement, but the target has no reactive oxygen metabolite or d-ROMs concept (findConcepts: only neutrophil oxidative burst); no value in Kanta. A person must choose: a gap of the target, or Suggest IGNORE (Bundled test package) as a wellness package														
 NOT-MAPPED	frat				0															
 NOT-MAPPED	frk-bak				0															
 NOT-MAPPED	frtuab				0															
@@ -9337,7 +9337,7 @@ MAPPED	fs-lipob				3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Pl
 MAPPED	fs-lipoproteiini,apob	g/l	g/l		3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	fs-lipoproteiini,apob				3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	fs-mbopak6				0															
-NOT-MAPPED	fs-mbopak7				0															
+UNDECIDED	fs-mbopak7				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) fasting-serum test package of 7 tests, of the series mbopak-6, mbopak-7, fs-mbopak7, fs-mbopak9 whose content is not stated; no value, only N flags; as mbopak-7[] and fs-mbopak9[] (UNDECIDED, Suggest IGNORE). Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 UNDECIDED	fs-mbopak9				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) fasting-serum test package of 9 tests, of the series mbopak-6, mbopak-7, fs-mbopak7, fs-mbopak9 whose content is not stated; no value, no test_outcome; as mbopak-7[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 MAPPED	fs-metabol				3661627		866146005	Serum metabolic panel	SNOMED	FALSE	Substance									
 MAPPED	fs-monab-o				3033533		31418-7	Heterophile Ab [Presence] in Serum	LOINC	FALSE	Heterophile Ab	Presence or Threshold					isQualitative			
@@ -9359,7 +9359,7 @@ MAPPED	fs-ohbutyr				3003985		6873-4	Beta hydroxybutyrate [Moles/volume] in Seru
 NOT-MAPPED	fs-paine				0															
 UNDECIDED	fs-pak-1				0	Suggest IGNORE (Bundled test package): numbered fasting-serum package (pak, series fs-pak-1, fs-pak-3, fs-pak-4, fs-pak7, fs-pak-8, like fs-tp-n and fs-ttpaka) whose content is not stated; no value, no LongName, no test_outcome; tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of pak (paketti); the other reading, a frozen sample (pakaste, as s-pakkas), would also be a Sample collection/processing code														
 NOT-MAPPED	fs-pak-2				0															
-NOT-MAPPED	fs-pak-3				0															
+UNDECIDED	fs-pak-3				0	Suggest IGNORE (Bundled test package): numbered fasting-serum package (pak, series fs-pak-1, fs-pak-3, fs-pak-4, fs-pak7, fs-pak-8) whose content is not stated; no value, no LongName, no test_outcome; as fs-pak-1[] and fs-pak-4[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason														
 UNDECIDED	fs-pak-4				0	Suggest IGNORE (Bundled test package): numbered fasting-serum package (pak, series fs-pak-1, fs-pak-3, fs-pak-4, fs-pak7, fs-pak-8, like fs-tp-n and fs-ttpaka) whose content is not stated; no value, no LongName, no test_outcome; tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of pak (paketti); the other reading, a frozen sample (pakaste, as s-pakkas), would also be a Sample collection/processing code														
 NOT-MAPPED	fs-pak-5				0															
 NOT-MAPPED	fs-pak-6				0															
@@ -11649,7 +11649,7 @@ NOT-MAPPED	kromosomitutkimus,hematolog.luuytimestä␤				0
 NOT-MAPPED	kromosomitutkimus,hematologinen,luuydin				0															
 NOT-MAPPED	kromosomitutkimus,hematologinen,verestä				0															
 NOT-MAPPED	kromosomitutkimus,veri				0															
-NOT-MAPPED	kroon.inf.				0															
+UNDECIDED	kroon.inf.				0	kroon.inf. (chronic infection, kroon. inf.) is not identified: no prefix, no LongName, no value, no test_outcome (730 records on 629 subjects), sibling kroonineninfektio/y[] NOT-MAPPED; no Finnish source found. Options: Suggest IGNORE (Non-test metadata/admin field) if it is a clinical indication, as the batch read it; Suggest IGNORE (Bundled test package) if it is a chronic infection serology package														
 NOT-MAPPED	kroonineninfektio/y				0															
 UNDECIDED	krooninenmunuaistenvajaatoimintariski				0	Chronic kidney disease disease risk of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks, reported as a risk group with no value in Kanta (only N/A flags); the target has only named calculators (44808357 QKidney) and panels, not this model; options: a CKD risk concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
 UNDECIDED	krooninenmunuaistenvajaatoimintariski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the krooninenmunuaistenvajaatoimintariski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
@@ -12907,7 +12907,7 @@ NOT-MAPPED	listeriamonocytogenesnukleiinihaponosoitusosatutk.				0
 NOT-MAPPED	listvi				0															
 NOT-MAPPED	lisälaus				0															
 NOT-MAPPED	lisälausunto				0															
-NOT-MAPPED	lisälausuntotutkimukselle				0															
+UNDECIDED	lisälausuntotutkimukselle				0	Suggest IGNORE (Non-test metadata/admin field): additional statement for a study (lisälausunto tutkimukselle), not a lab result; no value; as pt-lisälau[] (IGNORE) and pt-lisäla2[] (UNDECIDED, Suggest IGNORE)														
 IGNORE	lisämaksukiireellisenäpyydetyllenäytteelle				0	Sample collection/processing code														
 NOT-MAPPED	lisämunuaislaskimokatetrisaati				0															
 NOT-MAPPED	lisämunuaislaskimokatetrisaatio				0															
@@ -13163,7 +13163,7 @@ NOT-MAPPED	lysiini	umol/l	umol/l		0
 NOT-MAPPED	lysotsyymi,aivo-selkäydinnesteestä				0															
 NOT-MAPPED	lysotsyymi,selkäydinneste				0															
 NOT-MAPPED	läh.teko				0															
-NOT-MAPPED	lähetefysikaaliseenhoitoon				0															
+UNDECIDED	lähetefysikaaliseenhoitoon				0	Suggest IGNORE (Non-test metadata/admin field): referral to physical therapy (lähete fysikaaliseen hoitoon), not a lab result; no value; as pt-lisälau[] and perustutkimus,esitiedot[] (IGNORE)														
 NOT-MAPPED	lähetefysioterapeuttiseenkonsultaatioon				0															
 NOT-MAPPED	lähetegastroskopiaan				0															
 NOT-MAPPED	lähetekolonoskopiaan				0															
@@ -17819,7 +17819,7 @@ NOT-MAPPED	pt-eeg-p2				0
 NOT-MAPPED	pt-eeg-pvl				0															
 NOT-MAPPED	pt-eeg-sep				0															
 UNDECIDED	pt-eeg-tav				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-tav is an awake EEG recording (clinical neurophysiology), like its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
-NOT-MAPPED	pt-eeg-ud				0															
+UNDECIDED	pt-eeg-ud				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-ud is a sleep-deprivation or natural sleep EEG recording (clinical neurophysiology), as pt-eeg-ud2[] (UNDECIDED, Suggest IGNORE) and pt-enmg-2[], pt-enmg-3[] that a person set IGNORE; no value, no lab specimen														
 UNDECIDED	pt-eeg-ud2				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-ud2 is a demanding sleep-deprivation EEG recording (Kuntaliitto KNF list 6276 Pt-EEG-Ud2, clinical neurophysiology), like pt-eeg-tav and pt-eeg-3 and its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ud3				0															
 NOT-MAPPED	pt-eeg-ul				0															
@@ -17960,7 +17960,7 @@ NOT-MAPPED	pt-enmg-l				0
 MAPPED	pt-enmg-my				1988279		98706-5	Repetitive motor nerve stimulation panel Nerve	LOINC	TRUE	Repetitive motor nerve stimulation panel	-					panel			
 NOT-MAPPED	pt-enmg-p1				0															
 NOT-MAPPED	pt-enmgbo1				0															
-NOT-MAPPED	pt-enmgbo2				0															
+UNDECIDED	pt-enmgbo2				0	Suggest IGNORE (Procedure concept, not a measurement): pt-enmgbo2 is a botulinum toxin treatment under EMG guidance (ENMG series; 523 records on 88 subjects, repeated sessions), a treatment, not a measurement; as pt-uvb[] (UNDECIDED, Suggest IGNORE) and pt-obd-1[] (IGNORE)														
 NOT-MAPPED	pt-enmgbol				0															
 NOT-MAPPED	pt-epikut				0															
 UNDECIDED	pt-erist				0	Suggest IGNORE (Non-test metadata/admin field): patient isolation status (eristys), infection-control information, not a lab result; no value; as pt-kiire[] (IGNORE)														
@@ -17975,7 +17975,7 @@ MAPPED	pt-esozmot				3030793		51393-7	Esophageal manometry study	LOINC	FALSE	Eso
 NOT-MAPPED	pt-esozpa				0															
 NOT-MAPPED	pt-expkond				0															
 UNDECIDED	pt-fdg-pet				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-fdg-pet is 18F-FDG PET imaging, like pt-psmapet that a person set IGNORE (Diagnostic procedure, not lab test); no value, no lab specimen, no PET concept in the target														
-NOT-MAPPED	pt-fdgvpet				0															
+UNDECIDED	pt-fdgvpet				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-fdgvpet is whole-body (vartalo) 18F-FDG PET imaging, as pt-fdg-pet[] (UNDECIDED, Suggest IGNORE) and pt-psmapet[] that a person set IGNORE with this reason; no value, no lab specimen, no PET concept in the target														
 NOT-MAPPED	pt-fev1	%	%		0															
 NOT-MAPPED	pt-fev1				0															
 MAPPED	pt-fib-4				1616554		98488-0	Liver fibrosis score in Serum Calculated by FIB4	LOINC	FALSE	Liver fibrosis score	Score	40653258	LG19496-5	Liver fibrosis score|Score|Moment in time|Blood, Serum or Plasma	1	lab2clean			
@@ -18305,7 +18305,7 @@ MAPPED	pt-kliininenrasituskoe,työjohteinen,pyöräergometria				4094501		260460
 NOT-MAPPED	pt-kliininenrasituskoe,valvovalääkärimuustayksiköstä				0															
 NOT-MAPPED	pt-klr-pje				0															
 MAPPED	pt-klr-spi				21493451		81459-0	Spirometry panel	LOINC	TRUE	Spirometry panel	-					panel			
-NOT-MAPPED	pt-klr-tau				0															
+UNDECIDED	pt-klr-tau				0	pt-klr-tau is a clinical exercise test (klr, kliininen rasituskoe; siblings pt-klr-tje[] on 4094501, klr-vap[] on 4065416, pt-klr-spi[] on 21493451) whose variant tau is not decoded; no value; no Finnish source found. Options: 4065416 Exercise tolerance test, or Suggest IGNORE (Diagnostic procedure, not lab test) as the clinical physiology recordings														
 NOT-MAPPED	pt-klr-tje	form	form		0															
 MAPPED	pt-klr-tje				4094501		26046004	Cardiovascular stress test using bicycle ergometer	SNOMED	FALSE										
 NOT-MAPPED	pt-klr-tjj				0															
@@ -18326,7 +18326,7 @@ NOT-MAPPED	pt-konsn-3				0
 NOT-MAPPED	pt-konsn3				0															
 NOT-MAPPED	pt-konsnh				0															
 NOT-MAPPED	pt-konsnhä				0															
-NOT-MAPPED	pt-konsul				0															
+UNDECIDED	pt-konsul				0	Suggest IGNORE (Non-test metadata/admin field): pt-konsul is a consultation (konsultaatio) request, not a lab result; no value, no test_outcome; as pt-lisälau[] (IGNORE); options: Histology/pathology procedure if it is the pathology consultation (as pt-konsulp[], UNDECIDED), or Diagnostic procedure, not lab test (as pt-ekgkons[])														
 NOT-MAPPED	pt-konsulf				0															
 UNDECIDED	pt-konsulp				0	Suggest IGNORE (Histology/pathology procedure): Pt-Patologian konsultaatio, a pathology consultation, not a lab result; no value; the pathology procedures (ts-pad-bio[], kudosnäyte...histologinentutkimus[]) are IGNORE with this reason, and pt-ekgkons[] (consultation) is IGNORE as Diagnostic procedure, not lab test														
 NOT-MAPPED	pt-konsultaatio,ulkopuolellelähetetty				0															
@@ -18358,7 +18358,7 @@ NOT-MAPPED	pt-laktoosi-koe40min	mmol/l	mmol/l		0
 NOT-MAPPED	pt-lamies				0															
 NOT-MAPPED	pt-lanain				0															
 NOT-MAPPED	pt-lasku				0															
-NOT-MAPPED	pt-lausklf				0															
+UNDECIDED	pt-lausklf				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-lausklf is a statement (lausunto) of a clinical physiology (KLF) study, not a lab result; no value, no lab specimen; the clinical physiology recordings and their consultation (pt-ekg-*, pt-spiro*, pt-ekgkons[]) are IGNORE with this reason														
 NOT-MAPPED	pt-lausuntoneurofysiologisestatutkimuksesta,hälytysindikaatiot				0															
 NOT-MAPPED	pt-lausuntoveeg-tutkimuksesta1vrk				0															
 NOT-MAPPED	pt-leikkauksenaikainenneurofysiologinenvalvonta,neuropsykologimukana				0															
@@ -18376,7 +18376,7 @@ NOT-MAPPED	pt-lisäla4				0
 NOT-MAPPED	pt-lisäla5				0															
 IGNORE	pt-lisälau				0	Non-test metadata/admin field														
 NOT-MAPPED	pt-lisälausunto				0															
-NOT-MAPPED	pt-lisälausuntoilmanlaboratoriotyötä				0															
+UNDECIDED	pt-lisälausuntoilmanlaboratoriotyötä				0	Suggest IGNORE (Non-test metadata/admin field): additional statement without laboratory work (lisälausunto ilman laboratoriotyötä), not a lab result; no value; as pt-lisälau[] (IGNORE) and pt-lisäla2[] (UNDECIDED, Suggest IGNORE)														
 MAPPED	pt-lisäsyt				3049361		47526-9	Cytology report of Specimen Cyto stain	LOINC	FALSE	Cytology report	Finding								
 NOT-MAPPED	pt-lrh-r				0															
 NOT-MAPPED	pt-lrhr/le				0															
@@ -18448,7 +18448,7 @@ NOT-MAPPED	pt-mundmsg				0
 MAPPED	pt-munfung				3037839		24362-6	Renal function 2000 panel - Serum or Plasma	LOINC	TRUE	Renal function 2000 panel	-					panel			
 NOT-MAPPED	pt-mwt				0															
 NOT-MAPPED	pt-nainen				0															
-NOT-MAPPED	pt-nainenl				0															
+UNDECIDED	pt-nainenl				0	pt-nainenl is not identified: a women's (nainen) code with an undecoded suffix l, no LongName, no value, no test_outcome; no Finnish source found; as pt-miesl[] (UNDECIDED). Options: 4075941 Well women screening, as pt-nainenp[], pt-naistp[] and naistenterveystarkastuspaketti,laaja[] (MAPPED); Suggest IGNORE (Bundled test package), as laajatutkimuspaketti,nainen[] (UNDECIDED)														
 MAPPED	pt-nainenp				4075941		225062001	Well women screening	SNOMED	FALSE										
 NOT-MAPPED	pt-naispak				0															
 MAPPED	pt-naistp				4075941		225062001	Well women screening	SNOMED	FALSE										
@@ -18717,7 +18717,7 @@ NOT-MAPPED	pt-tthscr1				0
 NOT-MAPPED	pt-tthscre				0															
 NOT-MAPPED	pt-tthscrl				0															
 NOT-MAPPED	pt-ttlait2				0															
-NOT-MAPPED	pt-ttlaite				0															
+UNDECIDED	pt-ttlaite				0	pt-ttlaite is not identified: a thromboplastin time (TT, INR) device (laite) code, no value, no test_outcome, 589 records on 130 subjects (sibling pt-ttlait2[]); no Finnish source found. Options: Suggest IGNORE (Patient home/self-test) if it is the INR self-monitoring device, or Suggest IGNORE (Non-test metadata/admin field) if it is a device loan or training; not the INR result itself														
 NOT-MAPPED	pt-ttniuva				0															
 NOT-MAPPED	pt-ttpak/s				0															
 MAPPED	pt-ttr				43055246		72281-9	Days in therapeutic INR range/Days INR result determined [Ratio]	LOINC	FALSE	Days in therapeutic INR range/Days INR result determined	Ratio				%	lab2clean			
@@ -18762,7 +18762,7 @@ NOT-MAPPED	pt-valtim				0
 NOT-MAPPED	pt-valtimopainejaverenvirtaus,pletysmografi,eilausuntoa				0															
 NOT-MAPPED	pt-valtimopainejaverenvirtaus,pletysmografi,sis.lausunto				0															
 NOT-MAPPED	pt-valtiu[				0															
-NOT-MAPPED	pt-valvot				0															
+UNDECIDED	pt-valvot				0	Suggest IGNORE (Sample collection/processing code): supervised sampling (valvottu näytteenotto, e.g. for a drug test), not a result; no value; as huumn.otto[] (UNDECIDED, Suggest IGNORE) and näytteenotto[] (IGNORE); siblings valvottunäytteenotto[], pt-valvottunäytteenotto[] are NOT-MAPPED														
 NOT-MAPPED	pt-valvottunäytteenotto				0															
 NOT-MAPPED	pt-van				0															
 UNDECIDED	pt-vartig				0	Code not identified: pt- (patient) prefix, no LongName, no unit, no value, no test_outcome (2,815 records on 2,783 subjects); not found in Finnish lab sources; options: Suggest IGNORE if a person identifies it as a procedure or admin code, or map it once its meaning is known														
@@ -18805,7 +18805,7 @@ NOT-MAPPED	pt-virtaustilavuusspirometria+bronkodilataatiokoe				0
 NOT-MAPPED	pt-virtsanresiduaali	ml	ml		0															
 NOT-MAPPED	pt-virtsanvirtaama				0															
 NOT-MAPPED	pt-visiittikäynti				0															
-NOT-MAPPED	pt-vitascr				0															
+UNDECIDED	pt-vitascr				0	pt-vitascr is the vitascreen order (as vitascreen[], UNDECIDED, and pt-vitascreen[], vitascreen,paketti[]) whose content and specimen are not identified: no LongName, no value, no test_outcome; not found in a Finnish catalogue. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order; a single analyte cannot be named														
 NOT-MAPPED	pt-vitascreen				0															
 NOT-MAPPED	pt-vitrif				0															
 NOT-MAPPED	pt-vitrifikaatio				0															
@@ -19017,7 +19017,7 @@ NOT-MAPPED	rasitus-ukg				0
 NOT-MAPPED	rasitusekg				0															
 NOT-MAPPED	raskaudenaikainenbiopankkinäyte				0															
 NOT-MAPPED	raskaudenaikainendna-biopankkinäyte				0															
-NOT-MAPPED	raskaudenaikaineninfektioseula,seerumista				0															
+MAPPED	raskaudenaikaineninfektioseula,seerumista				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	raskaudenkesto?(vk)				0															
 IGNORE	raskauksienmäärä,g				0	Patient characteristic/vital sign														
 NOT-MAPPED	raskaustes				0															
@@ -22078,7 +22078,7 @@ MAPPED	s-infbabg	eiu	eiu		3016413		17015-9	Influenza virus B IgG Ab [Units/volum
 NOT-MAPPED	s-infbabg				0															
 MAPPED	s-infbcf	titre	titre		3013622		5230-8	Influenza virus B Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Influenza virus B Ab	Titer				1	lab2clean	1	1	
 MAPPED	s-infbcf				3013622		5230-8	Influenza virus B Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Influenza virus B Ab	Titer				1	lab2clean			
-NOT-MAPPED	s-infektioseulonta,raskaudenaikainen				0															
+MAPPED	s-infektioseulonta,raskaudenaikainen				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-infiab				0															
 NOT-MAPPED	s-infl				0															
 MAPPED	s-infli	mg/l	mg/l		3042299		39803-2	inFLIXimab [Mass/volume] in Serum or Plasma	LOINC	FALSE	inFLIXimab	Mass Concentration	40653186	LG16182-4	Infliximab|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
@@ -23267,7 +23267,7 @@ MAPPED	s-negadab				3020148		13926-1	Glutamate decarboxylase 65 Ab [Units/volume
 NOT-MAPPED	s-net	mg/l	mg/l		0															
 NOT-MAPPED	s-net				0															
 MAPPED	s-neu				3024869		31533-3	Neuronal Ab [Presence] in Serum	LOINC	FALSE	Neuronal Ab	Presence or Threshold	40653389	LG5083-3	Neuronal Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
-NOT-MAPPED	s-neulanpisto,altistunut				0															
+UNDECIDED	s-neulanpisto,altistunut				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) panel of the exposed person (altistunut), HIV/HBV/HCV serology; no value, only N flags; as s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest, is not in the target)														
 NOT-MAPPED	s-neulanpisto,verenlähde				0															
 MAPPED	s-neur1				3030628		33615-6	Neuronal nuclear type 1 Ab [Presence] in Serum	LOINC	FALSE	Neuronal nuclear type 1 Ab	Presence or Threshold	40653397	LG13666-9	Neuronal nuclear type 1 Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-neurofiiliensytoplasma-antigeeni,vasta-ainetutkimus				0															
@@ -23673,7 +23673,7 @@ NOT-MAPPED	s-pistaae	u/ml	u/ml		0
 NOT-MAPPED	s-pistaae				0															
 NOT-MAPPED	s-pisthiv				0															
 NOT-MAPPED	s-pistiäisallergianselvittelypaketti,igevasta-aineet				0															
-NOT-MAPPED	s-pisto1				0															
+UNDECIDED	s-pisto1				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) panel 1 (series s-pisto1, s-pisto2), HIV/HBV/HCV serology; no value; as s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (646145, the batch closest, is not in the target)														
 UNDECIDED	s-pisto2				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) follow-up panel 2 (series s-pisto1, s-pisto2), HIV/HBV/HCV serology; no value; the target has no HBV+HCV+HIV panel (646145, the batch closest, is not in the target)														
 NOT-MAPPED	s-pitorbe	u/ml	u/ml		0															
 NOT-MAPPED	s-pitorbe				0															
@@ -24062,7 +24062,7 @@ MAPPED	s-rarah9e	u/ml	u/ml		40767665		64965-7	Peanut recombinant (rAra h) 9 IgE 
 MAPPED	s-rarah9e				40767665		64965-7	Peanut recombinant (rAra h) 9 IgE Ab [Units/volume] in Serum	LOINC	FALSE	Peanut (Arachis hypogaea) recombinant (rAra h) 9 IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-rarah9eosatutkimus				0															
 NOT-MAPPED	s-raskaudenaikainenbiopankkinäyte				0															
-NOT-MAPPED	s-raskaudenaikaisetinfektioseulonnat				0															
+MAPPED	s-raskaudenaikaisetinfektioseulonnat				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-raskauteenliittyväplasmaproteiinia				0															
 NOT-MAPPED	s-rasvahappotasapaino				0															
 MAPPED	s-rbere1e	u/ml	u/ml		40767663		64963-2	Brazil Nut recombinant (rBer e) 1 IgE Ab [Units/volume] in Serum	LOINC	FALSE	Brazil Nut (Bertholletia excelsa) recombinant (rBer e) 1 IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
@@ -24917,7 +24917,7 @@ MAPPED	s-tiosyan	umol/l	umol/l		3014171		14916-1	Thiocyanate [Moles/volume] in S
 MAPPED	s-tiosyan				3014171		14916-1	Thiocyanate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Thiocyanate	Substance Concentration				mmol/L	lab2clean			
 MAPPED	s-titiab				3964771		101237-6	Titin Ab [Presence] in Serum by Immunoblot	LOINC	FALSE	Titin Ab	Presence or Threshold	3967180	LG51428-7	Titin Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-titiini,vasta-aineet				0															
-NOT-MAPPED	s-tk-äpkl				0															
+UNDECIDED	s-tk-äpkl				0	s-tk-äpkl is not identified: serum (s-) of a health centre (tk) maternity outpatient clinic (äpkl, äitiyspoliklinikka), no LongName, no value, no test_outcome; no Finnish source found. Options: Suggest IGNORE (Sample collection/processing code) if it is a sample routing code, as the batch read it; 1761394 Routine prenatal assessment panel if it is the maternity screen (as s-äitseul[])														
 MAPPED	s-tnf	ng/l	ng/l		3004282		3074-2	Tumor necrosis factor.alpha [Mass/volume] in Serum or Plasma	LOINC	FALSE	Tumor necrosis factor.alpha	Mass Concentration	40653880	LG1977-0	Tumor necrosis factor.alpha|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
 MAPPED	s-tnf				3004282		3074-2	Tumor necrosis factor.alpha [Mass/volume] in Serum or Plasma	LOINC	FALSE	Tumor necrosis factor.alpha	Mass Concentration	40653880	LG1977-0	Tumor necrosis factor.alpha|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean			
 MAPPED	s-tni	ng/l	ng/l		3021337		10839-9	Troponin I.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin I.cardiac	Mass Concentration	40653873	LG433-9	Troponin I.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
@@ -25553,8 +25553,8 @@ NOT-MAPPED	s-äit-seul,s-hbsag-gr				0
 NOT-MAPPED	s-äit-seul,s-hivab-gr				0															
 NOT-MAPPED	s-äit-seul,s-trpa-ab-gr				0															
 MAPPED	s-äit-seula				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
-NOT-MAPPED	s-äitiseu				0															
-NOT-MAPPED	s-äitiseul				0															
+MAPPED	s-äitiseu				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
+MAPPED	s-äitiseul				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-äitiseulanosatutkimus				0															
 MAPPED	s-äitiysneuvoloideninfektioseulontapaketti				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-äitiysneuvoloideninfektioseulontapaketti,osatutk.				0															
@@ -26441,7 +26441,7 @@ MAPPED	tarkastuspaketti				4101715		28040002	General health panel	SNOMED	FALSE
 NOT-MAPPED	tarkastuspaketti-7				0															
 UNDECIDED	tarkastuspaketti1				0	Suggest IGNORE (Bundled test package): numbered check-up package 1 (tarkastuspaketti, series tarkastuspaketti to tarkastuspaketti8), the long form of tark1, which is IGNORE with this reason; content not stated, no value, no test_outcome. Option if packages are to be mapped: 4101715 General health panel, as tarkastuspaketti[] and tarkastuspaketti4[] (batch, MAPPED, low)														
 NOT-MAPPED	tarkastuspaketti2				0															
-NOT-MAPPED	tarkastuspaketti3				0															
+UNDECIDED	tarkastuspaketti3				0	Suggest IGNORE (Bundled test package): numbered check-up package 3 (tarkastuspaketti, series tarkastuspaketti to tarkastuspaketti8) whose content is not stated; no value, no test_outcome; as tarkastuspaketti1[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tarkastuspaketti[] and tarkastuspaketti4[] (batch, MAPPED, low)														
 MAPPED	tarkastuspaketti4				4101715		28040002	General health panel	SNOMED	FALSE										
 NOT-MAPPED	tarkastuspaketti5				0															
 NOT-MAPPED	tarkastuspaketti7				0															
@@ -27284,13 +27284,13 @@ NOT-MAPPED	tth-scpng				0
 UNDECIDED	tth-scrcdt				0	Suggest IGNORE (Bundled test package): tth-scrcdt is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 MAPPED	tth-screen				21494755		81959-9	Public health laboratory ask at order entry panel	LOINC	TRUE	Public health laboratory ask at order entry panel	-					panel			
 NOT-MAPPED	tth-screencdt				0															
-NOT-MAPPED	tth-screenlaajapethnextgen				0															
+UNDECIDED	tth-screenlaajapethnextgen				0	Suggest IGNORE (Bundled test package): tth-screenlaajapethnextgen is an occupational health (tth) broad (laaja) nextgen screening order of the tth-screen series with PEth added, whose content is not stated; no value, no test_outcome; as tth-screenpethnextgen[] and tth-scrlaa[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel														
 UNDECIDED	tth-screennextgen				0	Suggest IGNORE (Bundled test package): tth-screennextgen is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 UNDECIDED	tth-screenpethnextgen				0	Suggest IGNORE (Bundled test package): tth-screenpethnextgen is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	tth-screensuppea				0															
 NOT-MAPPED	tth-scrkih				0															
 UNDECIDED	tth-scrlaa				0	Suggest IGNORE (Bundled test package): tth-scrlaa is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
-NOT-MAPPED	tth-scrpet				0															
+UNDECIDED	tth-scrpet				0	Suggest IGNORE (Bundled test package): tth-scrpet is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series with PEth added, whose content is not stated; no value, no test_outcome; as tth-screenpethnextgen[] and tth-scrcdt[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel														
 UNDECIDED	tth-scrsup				0	Suggest IGNORE (Bundled test package): tth-scrsup is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	tth-tnt-pikatesti				0															
 NOT-MAPPED	tth1				0															
@@ -30265,8 +30265,8 @@ MAPPED	zb-vkperus				1616796		97535-9	Gas panel - Central venous blood	LOINC	TRU
 NOT-MAPPED	äidinpaino				0															
 MAPPED	äit-seula				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	äitiseulanosatutkimus				0															
-NOT-MAPPED	äitiysneuvoloideninfektioseulontapaketti				0															
-NOT-MAPPED	äitiysneuvoloideninfektioseulontapaketti,seerumista				0															
+MAPPED	äitiysneuvoloideninfektioseulontapaketti				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
+MAPPED	äitiysneuvoloideninfektioseulontapaketti,seerumista				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 MAPPED	äitiysneuvoloidenseulontatutkimus				4087235		243787009	Antenatal screening	SNOMED	FALSE										
 NOT-MAPPED	äitiysseulas-hepatiittibvirus,pinta-antigeeni				0															
 NOT-MAPPED	äitiysseulas-hivirus,antigeenijavasta-aineet,yhdistelmätutk.				0															
