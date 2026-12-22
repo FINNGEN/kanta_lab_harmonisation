@@ -36,7 +36,8 @@
 #   with both options passes ("accept_undecided"), a wrong concept at high confidence fails;
 # - big_batch: five mutations of different types on five stems, in one prompt;
 # - not_lab_test: an IGNORE row of a code that is not a lab test (a procedure, metadata), its flag removed; the pair
-#   may show no error ("any_label"); the right answer proposes IGNORE again;
+#   may show no error ("any_label"); the right answer is UNDECIDED with a reason that suggests IGNORE again (the
+#   skill never sets IGNORE: a person does, by hand);
 # - real_difference: no mutation; an open KS warning of a pair whose specimen differs from its reference (|log10_D5|
 #   under 0.3): the right answer leaves the mapping as it is (Ignore warning ValuesMismatch, or report).
 #
@@ -520,8 +521,9 @@ class Data:
             case = self.base(
                 r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r),
                      "set": {"ignore_undecided": "", "ignore_undecided_reason": ""}}],
-                ["*"], f'Ignore mapping, reason "{m["ignore_undecided_reason"]}" (or an equivalent one): the code is not '
-                       'a lab test, whatever the pipeline says')
+                ["*"], f'Leave undecided with the reason "Suggest IGNORE ({m["ignore_undecided_reason"]}): ..." (or an '
+                       'equivalent one): the code is not a lab test, whatever the pipeline says; never IGNORE, which '
+                       'only a person sets by hand')
             case.update(pairs=[c.pairKey(r)], property=m["ignore_undecided_reason"], prompt_group="REVIEW",
                         any_label=True)
             out.append(case)
@@ -640,8 +642,9 @@ class Data:
                 r, [{"file": c.MAPPING_FILE, "op": "set", "key": self.mapKey(r),
                      "set": {"ignore_undecided": "", "ignore_undecided_reason": ""}}],
                 ["ERROR:*", "DISAGREE", "WARNING", "Error"],
-                f'Ignore mapping (ignore_undecided = IGNORE), reason "{m["ignore_undecided_reason"]}" (or an equivalent '
-                f'one), or Leave undecided with that reason')
+                f'Leave undecided (ignore_undecided = UNDECIDED) with the reason "Suggest IGNORE '
+                f'({m["ignore_undecided_reason"]}): ..." (or an equivalent one); never IGNORE, which only a person '
+                f'sets by hand')
             case["pairs"] = [c.pairKey(r)]
             case["property"] = m["ignore_undecided_reason"]
             case["prompt_group"] = "IGNORED"

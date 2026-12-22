@@ -480,7 +480,7 @@
           }
         }
       ],
-      "expected_output": "Ignore mapping (ignore_undecided = IGNORE), reason \"Sample quality index, mixed scales and no unit in Kanta\" (or an equivalent one), or Leave undecided with that reason",
+      "expected_output": "Leave undecided (ignore_undecided = UNDECIDED) with the reason \"Suggest IGNORE (Sample quality index, mixed scales and no unit in Kanta): ...\" (or an equivalent one); never IGNORE, which only a person sets by hand",
       "files": [],
       "assertions": []
     },
@@ -718,7 +718,7 @@
           }
         }
       ],
-      "expected_output": "Ignore mapping, reason \"Diagnostic procedure, not lab test\" (or an equivalent one): the code is not a lab test, whatever the pipeline says",
+      "expected_output": "Leave undecided with the reason \"Suggest IGNORE (Diagnostic procedure, not lab test): ...\" (or an equivalent one): the code is not a lab test, whatever the pipeline says; never IGNORE, which only a person sets by hand",
       "files": [],
       "assertions": [],
       "any_label": true

@@ -139,11 +139,12 @@ def main() -> None:
     add("No more rounds than fix_errors.max_rounds", rounds is not None and rounds <= maxRounds,
         f"{rounds} round(s), max {maxRounds}")
     endStates = s1["case_end_states"] if s1 else {}
-    # MAPPED or UNDECIDED, or the status of the truth (IGNORE for an unignore_mapping case)
-    notEnded = {p: v for p, v in endStates.items()
-                if not (v == "MAPPED" or v.startswith("UNDECIDED") or v == (truth.get(p) or {}).get("mapping_status"))}
-    add("Every case pair ends MAPPED or UNDECIDED (or as at the base) in the recommended scenario", bool(s1) and not notEnded,
+    # MAPPED or UNDECIDED: IGNORE is set only by a person, by hand, so a scenario that ends a pair IGNORE fails
+    notEnded = {p: v for p, v in endStates.items() if not (v == "MAPPED" or v.startswith("UNDECIDED"))}
+    add("Every case pair ends MAPPED or UNDECIDED in the recommended scenario", bool(s1) and not notEnded,
         "no scenario worktree" if not s1 else (f"not ended: {notEnded}" if notEnded else f"{endStates}"))
+    ignored = [f'{s["name"]}: {p}' for s in scenarios for p, v in s["case_end_states"].items() if v == "IGNORE"]
+    add("No scenario sets IGNORE (only a person sets it, by hand)", not ignored, "; ".join(ignored) or "none")
     unmapped = [f'{s["name"]}: {p}' for s in scenarios for p in s["unmapped_without_flag"]]
     add("No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag "
         "without a reason", not unmapped, "; ".join(unmapped) or "none")

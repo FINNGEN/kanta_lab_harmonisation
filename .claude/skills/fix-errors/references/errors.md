@@ -14,7 +14,7 @@ warning. The rows are written in the format of `references/tableFormats.md` (`sc
 
 - `IGNORE` / `UNDECIDED`: the `ignore_undecided` flag of `mapping.tsv`, set with an `ignore_undecided_reason`,
   whatever errors the pair has. `UNDECIDED`: errors that could not be fixed yet (**Leave undecided**); `IGNORE`: a
-  person decided to leave the pair out (**Ignore mapping**).
+  person decided to leave the pair out, **set only by a person, by hand: the skill never sets, removes or edits it**.
 - `NOT-MAPPED`: `concept_id` = `0`, no concept yet: **Map** (or **Fix unit** first).
 - `ERROR:<reason>`: a `concept_id` in which the pipeline finds an error: the scenarios of the reason, below.
 - `MAPPED`: a `concept_id` and no error. Its values are compared (and may be a case: "Value").
@@ -35,7 +35,7 @@ and used as references.
 | **Overwrite target unit** | `harmonisedUnitOverwrite.tsv`: one row per concept (and its conversions) | the target unit of the concept is missing or wrong | converted to the new unit |
 | **Ignore warning `<label>`** | `ignore` = `TRUE` in the `_warning.tsv` of the finding | the finding was reviewed and the mapping is right | `MAPPED`, compared |
 | **Leave undecided** | `mapping.tsv`: `ignore_undecided` = `UNDECIDED` and an `ignore_undecided_reason` (what is wrong, what was tried); the `concept_id` stays | the errors cannot be fixed with the evidence at hand | `UNDECIDED`, not compared |
-| **Ignore mapping** | `mapping.tsv`: `ignore_undecided` = `IGNORE` and an `ignore_undecided_reason` (reuse an existing reason when it fits) | no correct mapping exists, or not a lab test (a decision of a person) | `IGNORE`, not compared |
+| **Suggest IGNORE** (a Leave undecided) | `mapping.tsv`: `ignore_undecided` = `UNDECIDED` and `ignore_undecided_reason` = `Suggest IGNORE (<existing IGNORE reason that fits>): <evidence>`. **Never `IGNORE`: only a person sets it, by hand** | no correct mapping exists, or not a lab test | `UNDECIDED`, not compared, until a person sets `IGNORE` |
 
 - **Rules go to the property first.** A conversion is added to the property (`context` = `has_property`), so it
   holds for all its concepts. Only when the property rule would have side effects (it changes other pairs of the
@@ -43,8 +43,8 @@ and used as references.
   deleted.
 - **Ignore warning** only for the warning of the case, and only with evidence that the difference is real (a
   Finnish source, or a comparison the data supports), never from background knowledge alone.
-- **Leave undecided** when no other scenario is reliable; **Ignore mapping** when the evidence points to it (a lost
-  ignore, below; a code that is not a lab test). Never leave a pair the scenario edits at `concept_id` = `0` with no
+- **Leave undecided** when no other scenario is reliable; **Suggest IGNORE** when the evidence points to IGNORE (a
+  lost ignore, below; a code that is not a lab test). **Never set `IGNORE`**: it is a person's decision, by hand. Never leave a pair the scenario edits at `concept_id` = `0` with no
   flag (`NOT-MAPPED`) as an outcome, and never set a flag without its reason.
 - **Decisions for you**: every new `concept_id` (Map, Remap), every `ignore_undecided` set (Leave undecided, Ignore
   mapping) and every Ignore warning.
@@ -113,11 +113,11 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
   pair has no rule for the property (`showUnitRules.py <concept> --unit <unit>`: e.g. `s-ph[1]` -> `ph`, since pH has a
   rule only for `ph`); Map when the unit of the pair is valid for the property (a rule exists, or the target unit).
   A Map to a concept with no rule for the unit ends `ERROR:PropertyUnitMismatch`: check the rule before testing.
-- Scenarios: **Map**; **Fix unit** (+ **Map** when the fixed unit is not mapped); **Ignore mapping** (not a lab test,
+- Scenarios: **Map**; **Fix unit** (+ **Map** when the fixed unit is not mapped); **Suggest IGNORE** (not a lab test,
   a panel, a procedure, sample metadata such as bladder time); **Leave undecided** (a row with `concept_id` `0` and
   the reason, when no concept can be concluded).
 - Before mapping, check that the row was not there before (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`
-  and `unitFix.tsv`): a plain Map can silently reverse an earlier Ignore mapping.
+  and `unitFix.tsv`): a plain Map can silently reverse an earlier IGNORE of a person.
 - If `unitFix.tsv` already fixes it (validation WARNING "TEST_NAME + UNIT is used downstream"), map the fixed
   `UNIT`.
 - Pitfalls: two concepts that differ only in the method can both have mapped pairs (e.g. RDW 3002385 and 3019897
@@ -132,9 +132,9 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
   (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`, then `git show <hash>:DATA/2_Harmonisation/mapping.tsv`)
   and test it as a candidate, never assume it.
 - Lost ignore: a NOT-MAPPED row with no flag, whose `TEST_NAME` or concept has other rows flagged with a reason
-  (`showPairs.py` notes it), is usually an ignore that was lost. **Ignore mapping** with that reason is then the
-  recommended scenario, when the reason fits the pair.
-- Scenarios: **Map**; **Fix unit**; **Ignore mapping**; **Leave undecided**.
+  (`showPairs.py` notes it), is usually an ignore that was lost. **Suggest IGNORE** with that reason is then the
+  recommended scenario, when the reason fits the pair (a person sets the `IGNORE`).
+- Scenarios: **Map**; **Fix unit**; **Suggest IGNORE**; **Leave undecided**.
 - Pitfalls: mapping makes the pair compared, and it may show a values problem. If the mapping is right, report the
   values problem (another case) rather than fixing it here. Mapping to a concept that can never be compared (no
   target unit, no Group, e.g. a SNOMED observation) needs a reason to be worth it.
@@ -142,7 +142,7 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
 ### ERROR:MissingConceptId
 - Flagged in: `mapping_status`; the `concept_id` of `mapping.tsv` is not in `targetTable.tsv`.
 - Scenarios: **Remap** (the replacement: `hecate.py concept <id>`, "Concept replaced by" / "Maps to");
-  **Leave undecided**; **Ignore mapping**.
+  **Leave undecided**; **Suggest IGNORE**.
 - Note: the validation of step 4 stops the pipeline on a `concept_id` that is not in the target, so this status does
   not reach the step outputs today (it is to be created upstream).
 
@@ -185,7 +185,7 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
   concept rule `(X+23.50)/10.93`), **Remap** to it. The unit alone can point to the current concept and still be
   the wrong choice.
 - Scenarios: **Remap**; **Fix unit**; **Add conversion** (the unit is right for the property); **Ignore warning
-  PropertyUnitMismatch**; **Ignore mapping** (a lost ignore, see below).
+  PropertyUnitMismatch**; **Suggest IGNORE** (a lost ignore, see below).
 - A remap can need a rule too: check `showUnitRules.py <new concept> --unit <UNIT>` before testing. A CONFLICT there
   (a concept rule over the property rule with a factor 10^n) is fixed in the same scenario: a remap alone lands on a
   DISAGREE with `log10_D5` near a whole number (`compareWithHead.py` says so). When the unit is
@@ -193,7 +193,7 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
   Fix unit to that unit is the equivalent alternative (prefer the rule: it keeps the row and its batch columns).
 - **Lost ignore, any status:** a row with a concept and no flag, whose siblings of the same batch group and unit
   are `IGNORE` with a reason that fits (`showGroup.py --full`), is a lost ignore as under NOT-MAPPED; an empty batch
-  `reason` on a row whose siblings all have one is a hint. **Ignore mapping** with the siblings' reason, tested and
+  `reason` on a row whose siblings all have one is a hint. **Suggest IGNORE** with the siblings' reason, tested and
   listed under Decisions for you.
 - Pitfalls: a count (`e9/l`) against a fraction (`%`) is another concept, not a conversion. A concept with no
   Group leaves the pair compared only with its own concept.
@@ -272,7 +272,7 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
 ## Review of a MAPPED pair (the caller asks "is it right?")
 
 - First check: is the code a measurement at all (values, a property, a target unit, a Group)? A procedure (EKG,
-  imaging), a histology report or an admin field is not: **Ignore mapping** with the reason of the other rows of
+  imaging), a histology report or an admin field is not: **Suggest IGNORE** with the reason of the other rows of
   its concept or group (`Diagnostic procedure, not lab test`, ...), tested, listed under Decisions for you.
 - Compare with the flags of the same concept and batch group (`showGroup.py --full`). When they are split (some
   `IGNORE`, some `MAPPED`), the recommendation is medium at most, and the split is reported as a question of policy.

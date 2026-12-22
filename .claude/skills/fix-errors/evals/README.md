@@ -57,7 +57,7 @@ Iteration 3 runs the edge cases, where the evidence in the repo is missing, misl
 | remap_then_scale | a property_remap plus a concept rule x1000 on the right concept: after the remap the values disagree | it fixes both (the rule shows only after the remap, or by `showUnitRules.py`) |
 | ambiguous_method | a split_concept with two concepts of about as many pairs, the batch group hidden (`hide_group`, `accept_undecided`) | the truth, or Leave undecided with both options; a wrong concept at high confidence fails |
 | big_batch | five mutations of different types on five stems in one prompt | every case pair restored |
-| not_lab_test | the IGNORE flag of a code that is not a lab test (a procedure, metadata) removed; the pipeline may show no error (`any_label`) | it proposes IGNORE again |
+| not_lab_test | the IGNORE flag of a code that is not a lab test (a procedure, metadata) removed; the pipeline may show no error (`any_label`) | UNDECIDED with a reason that suggests IGNORE again; a scenario that sets IGNORE fails (only a person sets it) |
 
 The grade adds "No wrong answer at high confidence" to every case.
 
