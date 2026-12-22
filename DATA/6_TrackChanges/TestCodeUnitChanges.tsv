@@ -932,6 +932,7 @@ s-cer2/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the 
 s-chpnaba	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-chpnabg	bu/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-chpnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-chpnabm		a0d25b8	Fix errors one by one	No unit, and the deciles mix two kits: an index half (0.1-0.64, range [,0.9]) and a U/ml-like half (2.9-7.5); no single unit fits, so the unit cannot be fixed	high	1
 s-chpnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-cic	ugeq/ml	3006e50	Batch error fixing	Unit ugeq/ml had no rule for Mass Concentration; rule added (ugeq/ml = mg/L)	high	1
 s-cmvabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
