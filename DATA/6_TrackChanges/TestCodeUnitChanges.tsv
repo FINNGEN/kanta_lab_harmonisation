@@ -942,6 +942,8 @@ oma-na+(natrium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no 
 oma-pco2(hiilidioksidiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
 oma-phepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 oma-po2(happiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
+oma-tropon		3e3908d	Fix errors one by one	oma- troponin code with no value, like oma-trop-2, oma-tnt, oma-p-tnt that are IGNORE (Patient home/self-test); a person should set IGNORE	high	1
+oma-troponiini		3e3908d	Fix errors one by one	oma- troponin code with no value, like oma-trop-2, oma-tnt, oma-p-tnt that are IGNORE (Patient home/self-test); a person should set IGNORE	high	1
 omega3-rasvahappojenkokonaismäärä	%	1d464e1	Map NOT-MAPPED by records	Total omega-3 % of total fatty acids; only Moles/volume and the EPA+DHA index (narrower) in the target	high	2
 omega6-rasvahappojenkokonaismäärä	%	1d464e1	Map NOT-MAPPED by records	Total omega-6 % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 otettujenpurkkien/putkienlkm	u	93cd6d8	Map NOT-MAPPED by records	Number of tubes/containers taken, not a lab result; the unitless row is IGNORE (Sample collection/processing code); Suggest IGNORE	high	1
@@ -1433,8 +1435,12 @@ trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum compl
 trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 tromboplastiiniaika,inr-tulostus,kapillaariverestä		b081607				
+tropo		3e3908d	Fix errors one by one	Qualitative troponin (POS 8, NEG 225) without T/I; Finnish POC troponin is TnT (tropopika[], trop-t[] are TnT), so mapped to Troponin T [Presence] in Blood	medium	1
 troponiini		85e88f1	Map NOT-MAPPED by records	Order row of troponiini with no value; follows troponiini[ng/l] (hs-TnT, ref [0,15] ng/l) to Troponin T.cardiac in Serum or Plasma	high	2
 troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
+troponiini,pikatesti,veri		3e3908d	Fix errors one by one	Rapid blood troponin without T/I; 98% BELOW like the TnT POC strip (<40 ng/l) and its sibling troponiinit,pikatesti,veri[]; mapped to Troponin T in Blood	medium	1
+troponiini,pikatesti,veri	ng/l	3e3908d	Fix errors one by one	Unit row of troponiini,pikatesti,veri; follows the order row to Troponin T in Blood (ng/l -> ug/L, x0.001)	medium	1
+troponiinimääritys,tk:ntekemä		3e3908d	Fix errors one by one	Troponin done at a health centre (POC), 84% BELOW; mapped like troponiinit,vieritutkimus[] of its batch group to Troponin T by Rapid immunoassay	medium	1
 ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti, autopsy-like dissection of an abortion specimen; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
 ts-colonoskopianäytteidenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of ts-kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
 ts-colseul		968d3a2	Map NOT-MAPPED by records	Histology of colonoscopy samples of colorectal cancer screening (6606 Ts-ColSeul); no colon pathology report in the target, so mapped to Tissue Pathology biopsy report as ts-padcolo[]	medium	1
