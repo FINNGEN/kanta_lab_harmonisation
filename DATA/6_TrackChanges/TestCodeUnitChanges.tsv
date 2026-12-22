@@ -113,6 +113,10 @@ ab-vekapoc		fe497c5	Map NOT-MAPPED by records	Arterial POC blood gas order; mapp
 ab-verikaasuanalyysi(po2,pco2,ph,laskenta)		fe497c5	Map NOT-MAPPED by records	Basic arterial gas order (pO2, pCO2, pH, calculated); mapped like ab-verikaasuanalyysi,perus[]	high	1
 ab-vktemp		d7f6895,0755520	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 abcg2-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -abcg2 of the same pharmacogenetic panel; mapped to its concept	high	1
+aborh		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group, as e-aborh[]	high	2
+aborh+kort		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group with a blood group card, as e-aborh[]	high	2
+aborhkortt		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group with a blood group card, as e-aborh[]	high	2
+abovrab		8739e0d	Map NOT-MAPPED by records	ABO group plus blood group antibody screen, as b-vr+vrab[] and veriryh+va[]	high	2
 afer-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 afer-mns	e8/kg	6c08596	Fix errors one by one	The MNC dose concept had no target unit; it gets 10*8/kg with an e8/kg x1 rule (deciles 2.3-6.9 x10^8/kg)	high	1
@@ -153,6 +157,9 @@ b-6-metyyli-merkaptopuriini	pmol/02ml	6c08596	Fix errors one by one	The concept 
 b-6-tgn		6c08596				
 b-6-tgn	pmol/02ml	6c08596	Fix errors one by one	pmol/02ml is pmol per 8x10^8 RBC (about 0.2 ml blood), not a molar concentration; remapped to the LOINC per-RBC concept, target pmol	medium	1
 b-6-tgn	umol/l	6c08596	Fix errors one by one	A true molar concentration in RBC (deciles 1.5-6.1 umol/l); the SNOMED concept had no target unit and gets umol/L x1	medium	1
+b-abo-spr		8739e0d	Map NOT-MAPPED by records	ABO blood group by the Blood Service (SPR); the name gives ABO only, as e-abotark[]	medium	2
+b-abojarh-veriryhmämääritysjavasta-aineiden		8739e0d	Map NOT-MAPPED by records	Truncated ABO and RhD typing and antibody screening, as b-veriryhmäjavasta-aineseulonta[]	high	2
+b-aborhab		8739e0d	Map NOT-MAPPED by records	ABO, RhD and antibody screen, as b-vr+vrab[]	high	2
 b-acinetobactercalcoaceticus-baumannii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-adp	auc	d18d8a1	Fix errors one by one	Multiplate ADP area under curve in U (deciles 9-83, same scale as b-mpadp[u]) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -306,6 +313,7 @@ b-peth,fosfatidyylietanoli	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left P
 b-probnpo	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-proteussp.		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-pseudomonasaeruginosa		e0c7dec	Map NOT-MAPPED by records	Target of the positive blood culture PCR panel (same records as b-serratiamarcescens); mapped to P. aeruginosa DNA in Positive blood culture by non-probe NAA, as its Serratia sibling	high	1
+b-punasoluvasta-aine,tunnistus		8739e0d	Map NOT-MAPPED by records	Red cell antibody identification, as b-vrabtu1[]	high	2
 b-punasoluvasta-aineidentunnistus(neuvola)		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-pvk		3ef4328	Manual mapping differences	B-PVK is a blood count order: CBC panel, as in the hand mapping; the batch concept RDW came from copying the concept of b-pvk[%]	medium	1
 b-pvk	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
@@ -331,6 +339,8 @@ b-serratiamarcescens		d7f6895	Batch error fixing	The prefix covers the has_syste
 b-sikiönrhd-veriryhmäsuojaustavarten		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-sikiörh		b2a88b4	Manual mapping differences	The batch concept 46236730 Fetal RhD antigen in Plasma cell-free DNA by MS.MALDI-TOF was in ERROR:SpecimenMismatch; took the hand mapping's 3034603 RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal, which has no error	medium	1
 b-sop.koe		b2a88b4	Manual mapping differences	The batch concept 3004592 Major crossmatch [Interpretation] was in ERROR:SpecimenMismatch; took the hand mapping's 3029396 Erythrocyte agglutination [Presence] in Blood, which has no error	medium	1
+b-sopivuuskoe		8739e0d	Map NOT-MAPPED by records	Crossmatch, as b-verensopivuuskoe[] (b- prefix on a plasma concept, accepted precedent)	high	2
+b-sopivuuskoelaskutustavarten		8739e0d	Map NOT-MAPPED by records	Crossmatch billing record (laskutusta varten), not a lab result; Suggest IGNORE (Non-test metadata/admin field)	high	2
 b-sopivuuskoenäyte		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-sopivuusnäyte		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-sopkoe		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -361,11 +371,15 @@ b-verab-o		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the
 b-verensopivuuskoe		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-verensopivuuskoenäyte		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-veriryhmä,vasta-aineet,tunnistus		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-veriryhmä,vasta-aineet,tunnistus(nla-näytteet)		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification of maternity clinic samples, as b-vrabtu1[] (b- prefix on a plasma concept, accepted precedent)	high	2
 b-veriryhmävasta-aineet,raskaudenaikaiset		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-veriryhmävasta-aineet,raskaudenaikaiset(äidin		8739e0d	Map NOT-MAPPED by records	Truncated name of b-veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte)[], pregnancy antibody screen on 3001079	high	2
 b-veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte)		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-veriryhmävasta-aineet,raskaudenaikaiset,seurantatutkimus		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-veriryhmävasta-aineet,seulonta		8739e0d	Map NOT-MAPPED by records	Blood group antibody screen, as b-vrab-gr[]	high	2
 b-veriryhmävasta-aineet,tunnistus		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-vim,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-vrab,tunnistus,spr		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification by SPR, as b-vrabtu1[]	high	2
 b-vrab-gr		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-vrab-ne		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-vrab-o		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -484,12 +498,17 @@ du-proteiini	mg	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix 
 du-sitraat	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
 du-uraat	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
 du-urea	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+e-aborhgr		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group, as e-aborh[]	high	2
+e-aborhs		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group, as e-aborhsp[]	high	2
 e-allover		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+e-coombs,suora(kval)(polyspesifinen)		8739e0d	Map NOT-MAPPED by records	Direct Coombs test with polyspecific reagent, as e-coombp[]	high	2
+e-luov-vr		8739e0d	Map NOT-MAPPED by records	Not identified: likely a donor (luovuttaja) or released-unit blood group (VR), no value and no Finnish source; left undecided between the donor and blood product unit ABO/Rh concepts	medium	2
 e-mch	fl	3006e50	Batch error fixing	MEASUREMENT_UNIT 'fl' is not the unit of the values; unitFix to pg, checked against the deciles	high	1
 e-mch	g/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'g/l' is not the unit of the values; unitFix to pg, checked against the deciles	high	1
 e-mchc	e9/l	983e1e9	Fix errors one by one	Deciles 186-340 e9/l fall below the MCHC range and match platelet counts; unit fix to g/l, remap to platelets or IGNORE	medium	1
 e-mcv	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 e-mcv	pg	3006e50	Batch error fixing	MEASUREMENT_UNIT 'pg' is not the unit of the values; unitFix to fl, checked against the deciles	high	1
+e-vrabosp		8739e0d	Map NOT-MAPPED by records	Blood group antibody screen as p-vrabosp[]; e- prefix on a plasma concept as e-allover[] (accepted)	medium	2
 edta-veril		007eddf	Map NOT-MAPPED by records	EDTA blood tube code, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 eikosapentaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1 (141 of its concepts have target %)	high	1
 eitullut		007eddf	Map NOT-MAPPED by records	Sample or request did not arrive (ei tullut), a status entry; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
@@ -694,6 +713,8 @@ oma-pco2(hiilidioksidiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNI
 oma-phepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 oma-po2(happiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
 otettujenpurkkien/putkienlkm	u	93cd6d8	Map NOT-MAPPED by records	Number of tubes/containers taken, not a lab result; the unitless row is IGNORE (Sample collection/processing code); Suggest IGNORE	high	1
+p-aboabg		8739e0d	Map NOT-MAPPED by records	Order of the anti-A and anti-B IgG titres (siblings p-aboabag/p-aboabbg); no ABO antibody panel in the target, mapped to the A,B blood group antibody identification	medium	2
+p-aboabm		8739e0d	Map NOT-MAPPED by records	Order of the anti-A and anti-B IgM titres (siblings p-aboabam/p-aboabbm); no ABO antibody panel in the target, mapped to the A,B blood group antibody identification	medium	2
 p-apcres.	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 p-aptt.		05bd082	Manual mapping differences	The batch concept 3013466 aPTT in Blood by Coagulation assay was in ERROR; took the hand mapping's 3018677 aPTT in Platelet poor plasma by Coagulation assay, which has no error	medium	1
 p-aptt.	s	05bd082				
@@ -748,6 +769,7 @@ p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on 
 p-pbmcbio		007eddf	Map NOT-MAPPED by records	Biobank plasma and PBMC sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	medium	1
 p-proaika	s	85e88f1	Map NOT-MAPPED by records	Plasma prothrombin time in seconds (proaika); mapped to Prothrombin time (PT) as p-pt[s]	medium	2
 p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
+p-punasoluvasta-aineet,seulonta(kval)		8739e0d	Map NOT-MAPPED by records	Red cell antibody screen, as p-punasoluvasta-aineet[]	high	2
 p-sit3.1		1a35f53	Map NOT-MAPPED by records	3.1 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 p-sitr3.8		1a35f53	Map NOT-MAPPED by records	3.8 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 p-talt.kn		1e21d96	Map NOT-MAPPED by records	Plasma sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
@@ -757,7 +779,9 @@ p-tnl	ug/l	05bd082
 p-tromboplastiiniaika,inr-tulos	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-ttinrspr	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
+p-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification, as s-vrabtu[]	high	2
 p-viskos	mpas	3006e50	Batch error fixing	Unit mpas had no rule for Viscosity; rule added (mpas = cP)	high	1
+p-vrabos		8739e0d	Map NOT-MAPPED by records	Blood group antibody screen (VRAb-O seulonta), as p-vrabosp[] and p-vrab-o[]	high	2
 paino		e97fdba				
 paino	kg	e97fdba				
 painom	kg	e97fdba	Fix errors one by one	The body weight concepts had no target unit (not in lab2clean); target unit set to kg with a Mass kg -> kg rule	high	1
@@ -830,6 +854,7 @@ pt-vartig		8d96b3e	Map NOT-MAPPED by records	Code not identified (no LongName, u
 pt-vitascr		6a4662f	Map NOT-MAPPED by records	Vitascreen order with no stated content or value; left UNDECIDED as vitascreen, Suggest IGNORE (Bundled test package) if it is confirmed a package	medium	1
 pulssi		e97fdba				
 pulssi	form	e97fdba	Fix errors one by one	form is not a unit; deciles 56-88 are beats per minute as pt-pulssi and pt-syke; unit fixed to times/min, converted to /min	high	1
+punasoluvasta-aineidentunnistus(spr3408)		8739e0d	Map NOT-MAPPED by records	Red cell antibody identification (SPR 3408), as s-vrabtu[]	high	2
 pvlisäm		1a35f53	Map NOT-MAPPED by records	Surcharge or add-on order code, not a lab result; Suggest IGNORE (Non-test metadata/admin field); pv not decoded	medium	1
 rakkoaika		0755520				
 rakkoaika	h	0755520				
@@ -1034,10 +1059,12 @@ s-valpr	%	983e1e9	Fix errors one by one	Unit % is not a valproate unit and the d
 s-vara		007eddf	Map NOT-MAPPED by records	Spare serum tube (varanäyte), not a lab result; Suggest IGNORE (Sample collection/processing code) as li-vara[]	high	1
 s-verikoh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-veriläh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the source person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
+s-veriryhmävasta-aineet,tunnistus		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification (tunnistus), as s-vrabtu[]	high	2
 s-vet-koh		1a35f53	Map NOT-MAPPED by records	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value, no panel in the target; Suggest IGNORE (Bundled test package)	medium	1
 s-virab		b53329e	Map NOT-MAPPED by records	Generic virus antibody order (S -Virus, vasta-aineet) with no named virus; no target panel	high	1
 s-vlseabg	au/ml	48bd32d				
 s-vlseabm	au/ml	48bd32d				
+s-vrabtu1		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification (VRAb tunnistus), as b-vrabtu1[]	high	2
 s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-vzvabg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-vzvabg	iu/l	48bd32d				
@@ -1182,6 +1209,7 @@ vb-standardibikarbonaatti		fe497c5	Map NOT-MAPPED by records	Unitless row of vb-
 vb-vekapoc		fe497c5	Map NOT-MAPPED by records	Venous POC blood gas order; mapped to the venous gas panel like vb-hetiogl[]	medium	1
 verikaasuanalyysi,laaja,valtimoverestä		fe497c5	Map NOT-MAPPED by records	Extended arterial blood gas order; mapped like ab-verikaasuanalyysi,laaja[] (1988420)	high	1
 verinäyte		007eddf	Map NOT-MAPPED by records	Generic blood sample code, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
+veriryhmävasta-aineet,tunnistus,lisänäyte		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification on an additional sample, as s-vrabtu[]	high	2
 vi	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
