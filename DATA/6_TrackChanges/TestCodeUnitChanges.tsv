@@ -385,6 +385,9 @@ p-ca-ion.	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted 
 p-crp-v		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 p-crp-v	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 p-ebvnh	gekv/ml	3006e50	Batch error fixing	Unit gekv/ml had no rule for Number Concentration; rule added (gekv/ml = 10*3/L)	high	1
+p-etanoli	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match plasma g/L)	medium	1
+p-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match plasma g/L of p-etoh[mmol/l])	medium	1
+p-etoh	promillea	2435887	Fix errors one by one	promillea is promille in the Finnish partitive; unitFix to promille, mapped through the p-etoh[promille] row with the new x1000 rule	high	1
 p-fviiikr	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to %	high	1
 p-gluk	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
 p-gluk-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
@@ -463,6 +466,7 @@ s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body flu
 s-cv19sab		0755520				
 s-cv19sab	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match s-etoh[g/l])	medium	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hepyabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
