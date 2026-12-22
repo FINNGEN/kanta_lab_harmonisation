@@ -1611,3 +1611,24 @@ test, HCV Ab + RNA, L. longbeachae urine Ag, ASO-PCR MRD in bone marrow and chim
 effects.
 
 Result: 15 pairs MAPPED (5,619 records), 13 UNDECIDED (5,869 records; none Suggest IGNORE). NOT-MAPPED 15,642 -> 15,614.
+
+## blood-gas-oximetry (`fe497c5`)
+
+Pairs: the spot oximetry orders `ab-het-oks[]` (the largest NOT-MAPPED pair, 583 records) and `vb-hetoksi[]`, `ab-o2sat1[%]`,
+`ab-o2sat2[%]`, `ab-happikyllästeisyys(hemoglobiinin,osuustoimin[%]`; the point-of-care components `ab-po2-vt[kpa]`,
+`ab-pco2-vt[kpa]`, `ab-be-vt[mmol/l]`, `ab-happiosapaine-vt[]`, `ab-hiilidioksidiosapaine-vt[]`, `ab-happamuusaste-vt[]`,
+`ab-aktuaalibikarbonaatti-vt[]`; the unitless or respelled rows `ab-emäsylimäärä[]`, `vb-standardibikarbonaatti[]`,
+`ab-standardibikarbonaatti[]` and the gas analyser total Hb (`b-`, `ab-` and `vb-kokonaishemoglobiini...`, 4 rows); the gas
+panel orders `verikaasuanalyysi,laaja,valtimoverestä[]`, `ab-verikaasuanalyysi(po2,pco2,ph,laskenta)[]`, `ab-vekapoc[]`,
+`vb-vekapoc[]`, `cb-pedveka[]`, `ab-hetasel[]`, `vb-hetasel[]`, `vb-hetapäi[]`, `cb-heta-mi[]`, `cb-het+nak[]`.
+
+All follow MAPPED siblings of the same code, unit or system. `ab-het-oks[]` goes to 3016502 Oxygen saturation in Arterial
+blood, the arterial analogue of `vb-het-oks[]` (3024928; no oximetry panel in the target), and `vb-hetoksi[]` to 3024928
+(medium). The `-vt` (vieritesti) components take the concepts of `ab-po2-vt[]`, `ab-pco2-vt[]`, `ab-be-vt[]`, `ab-ph-vt[]`
+and `ab-hco3` (the kPa deciles agree), the unitless rows the concept of their unit row, and the `b-` gas analyser Hb
+3000963 as `b-hb-vt[g/l]`. The panels go to the gas panel of their system (3019060, 3000991, 3022313) or to 1988420 for
+the extended arterial order; `ab-hetasel[]` and `vb-hetasel[]` are low confidence (suffix `sel` not decoded). No Finnish
+source found for `het-oks`; the decision rests on the repo data. No side effects. Still NOT-MAPPED, same kind: the `pb-`
+gas components, `vb-gluk-vt[]`, the umbilical standard bicarbonates, `troponiini,pikatesti,veri[]`, `b-nakkrea[]`.
+
+Result: 29 pairs MAPPED (2,274 records), 0 UNDECIDED. NOT-MAPPED 15,614 -> 15,585.
