@@ -154,7 +154,13 @@ b-punasoluvasta-aineidentunnistus(neuvola)		d7f6895,0228ce2,a288265	Batch error 
 b-pvk		3ef4328	Manual mapping differences	B-PVK is a blood count order: CBC panel, as in the hand mapping; the batch concept RDW came from copying the concept of b-pvk[%]	medium	1
 b-pvk	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 b-pvk	e9/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+b-pvk	paketti	d53ec3c	Fix errors one by one	'paketti' marks a CBC panel order, not a unit; unit fixed to empty so the pair joins b-pvk[] on the CBC panel	high	1
 b-pvk+ne		d30854f	Errors from stability check	The second batch run left this blood count + neutrophils order unmapped because no LOINC panel matches it exactly; mapped to the CBC panel, as b-pvk+t[] is	medium	1
+b-pvk+t	%g	d53ec3c	Fix errors one by one	'%g' is the granulocyte percentage of the blood count; no rule existed, added %g -> % x1 for the granulocyte concept only	high	1
+b-pvk+t	%l	d53ec3c	Fix errors one by one	'%l' is the lymphocyte percentage of the blood count; no rule existed, added %l -> % x1 for the lymphocyte concept only	high	1
+b-pvk+t	%m	d53ec3c	Fix errors one by one	'%m' is the monocyte percentage of the blood count; no rule existed, added %m -> % x1 for the monocyte concept only	high	1
+b-pvk+t	form	d53ec3c	Fix errors one by one	'form' with 0/1 values marks a CBC panel order, not a unit; unit fixed to empty so the pair joins b-pvk+t[] on the CBC panel	high	1
+b-pvk+t	paketti	d53ec3c	Fix errors one by one	'paketti' marks a CBC panel order, not a unit; unit fixed to empty so the pair joins b-pvk+t[] on the CBC panel	high	1
 b-retikulosyytit,tuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-1.8 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 b-retikulosyyttientuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-2.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 b-retlnd	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.5-1.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
@@ -308,6 +314,7 @@ fe-b2-vit	ug/l	0755520	Batch error fixing	SNOMED concept with no unit; harmonise
 fs-kol/hdl/mbo		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesteroli/hdl-kolesteroli-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
+fs-lipidit	paketti	d53ec3c	Fix errors one by one	'paketti' marks a lipid panel order, not a unit; unit fixed to empty so the pair joins fs-lipidit[] on the Lipid panel	high	1
 fs-non-hdl	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
 ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -471,6 +478,8 @@ pulssi		e97fdba
 pulssi	form	e97fdba	Fix errors one by one	form is not a unit; deciles 56-88 are beats per minute as pt-pulssi and pt-syke; unit fixed to times/min, converted to /min	high	1
 rakkoaika		0755520				
 rakkoaika	h	0755520				
+rasvahappoprofiili		d53ec3c	Fix errors one by one	Unprefixed fatty acid profile order had no concept; mapped to the Serum or Plasma fatty acid panel the batch chose for its paketti unit (no specimen in the code)	medium	1
+rasvahappoprofiili	paketti	d53ec3c	Fix errors one by one	'paketti' marks a fatty acid panel order, not a unit; unit fixed to empty and rasvahappoprofiili[] mapped to the panel the batch chose	medium	1
 retikulosyytit(lask.)	e9/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 10*9/L	high	1
 retikulosyytit,indeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-1.7 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 retikulosyytit,tuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-2.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
