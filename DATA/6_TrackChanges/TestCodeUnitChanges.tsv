@@ -104,6 +104,7 @@ b-asyykar		d7f6895	Batch error fixing	The prefix covers the has_system of the co
 b-bcr-qr	form	66c8627	Fix errors one by one	'form' is not a unit and no record carries a value (as in b-bcr-qr[]); unit removed so it joins b-bcr-qr[] on the same concept	medium	1
 b-cardiac,ckmb		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-cardiac,ckmb	ng/ml	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
+b-crco		141db0b	Map NOT-MAPPED by records	Blood Cr+Co panel order; the target has only the Synovial fluid Cr+Co panel; components b-cr and b-co are mapped on their own rows	high	2
 b-crp-tth		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crp-tth	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crppika		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
@@ -470,6 +471,8 @@ l-erblast	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unit
 l-erytroblastit	u/100le	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100le' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 la-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
+laajatutkimuspaketti,mies		141db0b	Map NOT-MAPPED by records	Comprehensive male check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+laajatutkimuspaketti,nainen		141db0b	Map NOT-MAPPED by records	Comprehensive female check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 li-borrabg	u	81146ba	Fix errors one by one	Unit 'u' (deciles 6-2240, scale of the wme pair) had no rule; concept rule relabels it to 10*3.[arb'U]/L x1	medium	1
 li-borrabg	wme	81146ba	Fix errors one by one	Kit unit 'wme' (only on li-borrab*) had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
 li-borrabm	wme	81146ba	Fix errors one by one	Kit unit 'wme' had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
@@ -487,6 +490,7 @@ ly-cd4/cd8		05bd082
 ly-t-cd4/8	ratio	05bd082				
 ly-tbspota	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
 ly-tbspotb	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
+mbopak-7		141db0b	Map NOT-MAPPED by records	Metabolic syndrome package of 7 tests, content unstated; Suggest IGNORE (Bundled test package); option 3661627 Serum metabolic panel as metaboliapaketti[]	low	2
 metabolinenikä		bcf6a10	Map NOT-MAPPED by records	Metabolic age (years) calculated from the disease risks; not a lab measurement, no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 myeliiniinassosioituvaglykoproteiini,vasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-6 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
@@ -599,6 +603,7 @@ pt-paino	kg	e97fdba	Fix errors one by one	The body weight concepts had no target
 pt-pituus	cm	e97fdba	Fix errors one by one	Body height had no target unit (not in lab2clean); target unit set to cm with a Length cm -> cm rule	high	1
 pt-pulssi	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
 pt-syke	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
+pt-utp-1		141db0b	Map NOT-MAPPED by records	First of the pt-utp-1/2/3 series (same N/A/AA flags, no value); mapped to the polysomnography panel of pt-utp-2[] and pt-utp-3[]	low	2
 pulssi		e97fdba				
 pulssi	form	e97fdba	Fix errors one by one	form is not a unit; deciles 56-88 are beats per minute as pt-pulssi and pt-syke; unit fixed to times/min, converted to /min	high	1
 rakkoaika		0755520				
@@ -736,6 +741,8 @@ s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[a
 s-vzvabg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-vzvabg	iu/l	48bd32d				
 s-vzvabg	miu/ml	48bd32d				
+s-äit-seul		141db0b	Map NOT-MAPPED by records	Maternity infection screening order (components s-äit-seul,s-hbsag/hivab/trpa-ab-gr); mapped to the prenatal panel of s-äit-seula[]	medium	2
+s-äitseul		141db0b	Map NOT-MAPPED by records	Maternity infection screening order (HBsAg, HIV Ab, Treponema Ab); mapped to the prenatal panel of s-äit-seula[] and äit-seula[]	medium	2
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
@@ -757,6 +764,12 @@ ts-pad-y		05bd082	Manual mapping differences	Same concepts as a pair decided man
 ts-padendo	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
 ts-padkolp	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
 ts-tupa15	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+tth-pakettia		141db0b	Map NOT-MAPPED by records	Occupational health test package A of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+tth-scrcdt		141db0b	Map NOT-MAPPED by records	Occupational health screening order (+CDT) of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+tth-screennextgen		141db0b	Map NOT-MAPPED by records	Occupational health screening order of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+tth-screenpethnextgen		141db0b	Map NOT-MAPPED by records	Occupational health screening order (+PEth) of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+tth-scrlaa		141db0b	Map NOT-MAPPED by records	Wide occupational health screening order of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+tth-scrsup		141db0b	Map NOT-MAPPED by records	Narrow occupational health screening order of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 tu-fish	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 tyypin2diabetesriski		bcf6a10	Map NOT-MAPPED by records	Type 2 diabetes risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the diabetes risk concept of s-tyypin2diabetesriski[%]	medium	1
 tyypin2diabetesriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
