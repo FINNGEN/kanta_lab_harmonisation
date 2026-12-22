@@ -771,7 +771,7 @@ NOT-MAPPED	-kras-geeninmutaationmääritys				0
 MAPPED	-krea	umol/l	umol/l		3020564		14682-9	Creatinine [Moles/volume] in Serum or Plasma	LOINC	FALSE	Creatinine	Substance Concentration	40652874	LG2923-3	Creatinine|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean	umol/L	1	
 NOT-MAPPED	-krea				0															
 MAPPED	-kreatiniini,vieritutkimus	umol/l	umol/l		46235076		77140-2	Creatinine [Moles/volume] in Serum, Plasma or Blood	LOINC	FALSE	Creatinine	Substance Concentration	40652874	LG2923-3	Creatinine|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean	umol/L	1	
-NOT-MAPPED	-kskäynt				0															
+UNDECIDED	-kskäynt				0	Suggest IGNORE (Non-test metadata/admin field): visit (käynti) code, not a lab result; 14,378 records on 1,410 subjects, no value, no test_outcome; siblings kotikäynti[], pt-visiittikäynti[]; kiire[], pt-lisälau[] are IGNORE with this reason														
 MAPPED	-kt/v,daugirdaksenkaava				37208932		1110511000000102	Kt/V (clearance multiplied by time divided by volume) for haemodialysis	SNOMED	FALSE										
 MAPPED	-ku72/86				3022761		18484-6	Ku Ab [Presence] in Serum	LOINC	FALSE	Ku Ab	Presence or Threshold	40653226	LG6118-6	Ku Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	-kudoksenpikaleiketutkimus,3taiuseampianäytteitätaivartijaimusolmukenäyte				0															
@@ -3158,7 +3158,7 @@ NOT-MAPPED	b-at73-d				0
 NOT-MAPPED	b-atp73ld				0															
 NOT-MAPPED	b-atrytyd	form	form		0															
 MAPPED	b-atrytyd				3049939		38409-9	SERPINA1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	SERPINA1 gene targeted mutation analysis	Finding								
-NOT-MAPPED	b-auria10				0															
+UNDECIDED	b-auria10				0	Suggest IGNORE (Sample collection/processing code): 10 ml blood tube for Auria Biobank (the Turku biobank), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 MAPPED	b-b-cd19	e6/l	e6/l		3010503		8116-6	CD19 cells [#/volume] in Blood	LOINC	FALSE	CD19 cells	Number Concentration				10*6/L	lab2clean	10*6/L	1	
 MAPPED	b-b-cd19	e9/l	e9/l		3010503		8116-6	CD19 cells [#/volume] in Blood	LOINC	FALSE	CD19 cells	Number Concentration				10*6/L	lab2clean	10*6/L	1000	
 MAPPED	b-b-cd19				3010503		8116-6	CD19 cells [#/volume] in Blood	LOINC	FALSE	CD19 cells	Number Concentration				10*6/L	lab2clean			
@@ -3240,8 +3240,8 @@ NOT-MAPPED	b-bfranho				0
 NOT-MAPPED	b-bglukos				0															
 NOT-MAPPED	b-bil-vt	umol/l	umol/l		0															
 MAPPED	b-bil-vt				40757494		54363-7	Bilirubin.total [Moles/volume] in Blood	LOINC	FALSE	Bilirubin	Substance Concentration	40652712	LG2811-0	Bilirubin|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean			
-NOT-MAPPED	b-bio				0															
-NOT-MAPPED	b-bio-0				0															
+UNDECIDED	b-bio				0	Suggest IGNORE (Sample collection/processing code): biobank (bio, biopankki) blood sample, not a lab result; series b-bio-0, s-bio, u-bio, li-bio, p-bio; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
+UNDECIDED	b-bio-0				0	Suggest IGNORE (Sample collection/processing code): biobank (bio, biopankki) blood sample taken for a biobank, not a lab result; one of the biobank series b-bio, s-bio, u-bio, ab-bio-0, fb-bio-0, li-bio; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	b-biodna				0															
 NOT-MAPPED	b-biomad				0															
 NOT-MAPPED	b-biomam				0															
@@ -3552,17 +3552,17 @@ NOT-MAPPED	b-edt				0
 NOT-MAPPED	b-edta				0															
 NOT-MAPPED	b-edta-blo				0															
 NOT-MAPPED	b-edta-nä				0															
-NOT-MAPPED	b-edta-näy				0															
+UNDECIDED	b-edta-näy				0	Suggest IGNORE (Sample collection/processing code): EDTA blood sample tube (b-edta-näyte), not a lab result; siblings b-edtanäy, b-edta10ml, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
 NOT-MAPPED	b-edta-put				0															
 NOT-MAPPED	b-edta10				0															
-NOT-MAPPED	b-edta10ml				0															
+UNDECIDED	b-edta10ml				0	Suggest IGNORE (Sample collection/processing code): 10 ml EDTA blood sample tube, not a lab result; siblings b-edtanäy, b-edta-näy, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
 NOT-MAPPED	b-edta2				0															
 NOT-MAPPED	b-edta20				0															
 NOT-MAPPED	b-edta20ml				0															
 NOT-MAPPED	b-edta20mu				0															
 NOT-MAPPED	b-edta5				0															
 NOT-MAPPED	b-edta5/4				0															
-NOT-MAPPED	b-edtanäy				0															
+UNDECIDED	b-edtanäy				0	Suggest IGNORE (Sample collection/processing code): EDTA blood sample tube (b-edta-näyte), not a lab result; siblings b-edta-näy, b-edta10ml, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
 NOT-MAPPED	b-edtaproj				0															
 NOT-MAPPED	b-edtaputk				0															
 NOT-MAPPED	b-edtatutk				0															
@@ -4846,7 +4846,7 @@ NOT-MAPPED	b-ngsgmt3				0
 NOT-MAPPED	b-ngsmmt2				0															
 NOT-MAPPED	b-ngspmt1				0															
 NOT-MAPPED	b-ngsshs1				0															
-NOT-MAPPED	b-nil				0															
+MAPPED	b-nil				1092385		105068-1	Gamma interferon background [Units/volume] in Blood	LOINC	FALSE	Gamma interferon background	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 MAPPED	b-nil,osatutkimus				1092385		105068-1	Gamma interferon background [Units/volume] in Blood	LOINC	FALSE	Gamma interferon background	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	b-nipt				0															
 NOT-MAPPED	b-nipt(neobona)				0															
@@ -5842,20 +5842,20 @@ MAPPED	bilirubiinikonjugaatit	umol/l	umol/l		3005772		29760-6	Bilirubin.conjugat
 MAPPED	bilirubiinikonjugaatit				3005772		29760-6	Bilirubin.conjugated [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bilirubin.glucuronidated	Substance Concentration				umol/L	lab2clean			
 MAPPED	bilirubiinikonjugaatit(bil-kj)	umol/l	umol/l		3005772		29760-6	Bilirubin.conjugated [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bilirubin.glucuronidated	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	bilirubiinikonjugaatit(bil-kj)				3005772		29760-6	Bilirubin.conjugated [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bilirubin.glucuronidated	Substance Concentration				umol/L	lab2clean			
-NOT-MAPPED	bio-nla-b				0															
-NOT-MAPPED	bio-nla-p				0															
-NOT-MAPPED	bio-nla-s				0															
+UNDECIDED	bio-nla-b				0	Suggest IGNORE (Sample collection/processing code): biobank (bio) sample of b (series bio-nla-b, bio-nla-p, bio-nla-s, about 2,700 records each on the same subjects), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
+UNDECIDED	bio-nla-p				0	Suggest IGNORE (Sample collection/processing code): biobank (bio) sample of p (series bio-nla-b, bio-nla-p, bio-nla-s, about 2,700 records each on the same subjects), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
+UNDECIDED	bio-nla-s				0	Suggest IGNORE (Sample collection/processing code): biobank (bio) sample of s (series bio-nla-b, bio-nla-p, bio-nla-s, about 2,700 records each on the same subjects), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	bioctdna				0															
 NOT-MAPPED	biologisestiaktiivisenprolaktiininpitoisuus	mu/l	mu/l		0															
 NOT-MAPPED	biologisestiaktiivisenprolaktiininpitoisuus				0															
-NOT-MAPPED	bioneuvola				0															
+UNDECIDED	bioneuvola				0	Suggest IGNORE (Sample collection/processing code): biobank sample taken at a maternity clinic (bio + neuvola), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	biopankki				0															
 NOT-MAPPED	biopankkinäyte,verestä,lapset				0															
 IGNORE	biopankkinäyte,veri,helsinginbiobankki				0	Sample collection/processing code														
 NOT-MAPPED	biopankkinäyte,veri,helsinginbiopankki				0															
 NOT-MAPPED	biopankkisolunulkoinendna				0															
 NOT-MAPPED	biopctdna				0															
-NOT-MAPPED	biopdna				0															
+UNDECIDED	biopdna				0	Suggest IGNORE (Sample collection/processing code): biobank DNA sample (bio + p + dna, as biopctdna[], b-biodna[]), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	biopplasma				0															
 NOT-MAPPED	biopseerum				0															
 MAPPED	bk-virus,nukleiinihappo				3050332		47251-4	BK virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	BK virus DNA	Presence or Threshold					isQualitative			
@@ -12911,7 +12911,7 @@ NOT-MAPPED	lisälausuntotutkimukselle				0
 IGNORE	lisämaksukiireellisenäpyydetyllenäytteelle				0	Sample collection/processing code														
 NOT-MAPPED	lisämunuaislaskimokatetrisaati				0															
 NOT-MAPPED	lisämunuaislaskimokatetrisaatio				0															
-NOT-MAPPED	lisäpyyntö				0															
+UNDECIDED	lisäpyyntö				0	Suggest IGNORE (Non-test metadata/admin field): additional request (lisäpyyntö), an ordering flag, not a lab result; no value, no test_outcome; lisävast[], pt-lisälau[] are IGNORE with this reason														
 NOT-MAPPED	lisätutkim				0															
 NOT-MAPPED	lisäv2				0															
 NOT-MAPPED	lisäv3				0															
@@ -18328,7 +18328,7 @@ NOT-MAPPED	pt-konsnh				0
 NOT-MAPPED	pt-konsnhä				0															
 NOT-MAPPED	pt-konsul				0															
 NOT-MAPPED	pt-konsulf				0															
-NOT-MAPPED	pt-konsulp				0															
+UNDECIDED	pt-konsulp				0	Suggest IGNORE (Histology/pathology procedure): Pt-Patologian konsultaatio, a pathology consultation, not a lab result; no value; the pathology procedures (ts-pad-bio[], kudosnäyte...histologinentutkimus[]) are IGNORE with this reason, and pt-ekgkons[] (consultation) is IGNORE as Diagnostic procedure, not lab test														
 NOT-MAPPED	pt-konsultaatio,ulkopuolellelähetetty				0															
 MAPPED	pt-konsultaatiopyyntökliinikolta,valmisnäyte				3030243		50595-8	Pathologist interpretation of Specimen tests	LOINC	FALSE	Pathologist interpretation	Impression/interpretation of study								
 NOT-MAPPED	pt-konsultaatiopyyntöpatologilta,useitanäytteitä				0															
@@ -18755,7 +18755,7 @@ NOT-MAPPED	pt-v				0
 NOT-MAPPED	pt-vaaoru[				0															
 NOT-MAPPED	pt-vaativainhalaatiohoito				0															
 MAPPED	pt-vai-tk				4239190		68184000	Autopsy review, consultation and report	SNOMED	FALSE										
-NOT-MAPPED	pt-vainaja				0															
+UNDECIDED	pt-vainaja				0	Suggest IGNORE (Non-test metadata/admin field): deceased patient (vainaja) code, not a lab result; no value; siblings vainaja[], vainajansäilytys[], pt-vainajansäilytysjakäsittely[], pt-vainajatahdistimenpoisto[] (storage and handling of the deceased)														
 NOT-MAPPED	pt-vainajansäilytysjakäsittely				0															
 NOT-MAPPED	pt-vainajatahdistimenpoisto				0															
 NOT-MAPPED	pt-valtim				0															
@@ -18765,7 +18765,7 @@ NOT-MAPPED	pt-valtiu[				0
 NOT-MAPPED	pt-valvot				0															
 NOT-MAPPED	pt-valvottunäytteenotto				0															
 NOT-MAPPED	pt-van				0															
-NOT-MAPPED	pt-vartig				0															
+UNDECIDED	pt-vartig				0	Code not identified: pt- (patient) prefix, no LongName, no unit, no value, no test_outcome (2,815 records on 2,783 subjects); not found in Finnish lab sources; options: Suggest IGNORE if a person identifies it as a procedure or admin code, or map it once its meaning is known														
 NOT-MAPPED	pt-vartspq				0															
 NOT-MAPPED	pt-vatsa				0															
 NOT-MAPPED	pt-vatsal				0															
@@ -20006,7 +20006,7 @@ MAPPED	s-bilirubiini	umol/l	umol/l		3006140		14631-6	Bilirubin.total [Moles/volu
 NOT-MAPPED	s-bilirubiini,65+	umol/l	umol/l		0															
 MAPPED	s-bilirubiinikonjugaatit	umol/l	umol/l		3005772		29760-6	Bilirubin.conjugated [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bilirubin.glucuronidated	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	s-bilirubiinikonjugaatit				3005772		29760-6	Bilirubin.conjugated [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bilirubin.glucuronidated	Substance Concentration				umol/L	lab2clean			
-NOT-MAPPED	s-bio				0															
+UNDECIDED	s-bio				0	Suggest IGNORE (Sample collection/processing code): biobank (bio, biopankki) serum sample, not a lab result; series b-bio-0, b-bio, u-bio, li-bio, p-bio; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	s-biofmc				0															
 NOT-MAPPED	s-biol				0															
 NOT-MAPPED	s-biol2				0															
@@ -27470,7 +27470,7 @@ NOT-MAPPED	työterveyspaketti-11				0
 NOT-MAPPED	työterveyspaketti15				0															
 NOT-MAPPED	työterveyssuunnitelma				0															
 NOT-MAPPED	tzi				0															
-NOT-MAPPED	täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet				0															
+UNDECIDED	täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet				0	Suggest IGNORE (Sample collection/processing code): zero-fee sampling charge (näytteenotto 0 maksu) for samples outside the collection round, a billing code, not a lab result; no value; pt-näytteenottomaksu(oletus)[] and lisämaksukiireellisenäpyydetyllenäytteelle[] are IGNORE with this reason														
 MAPPED	täydellinenverenkuva				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
 MAPPED	täydellinenverenkuva,sis.perusverenkuvanjaleukosyyttienerittelylaskennan				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
 NOT-MAPPED	u-2,cpd				0															
@@ -27740,7 +27740,7 @@ MAPPED	u-bil				3011258		1977-8	Bilirubin.total [Presence] in Urine	LOINC	FALSE	
 NOT-MAPPED	u-bil-de				0															
 MAPPED	u-bil-o	estimate	estimate		3011258		1977-8	Bilirubin.total [Presence] in Urine	LOINC	FALSE	Bilirubin	Presence or Threshold	40655981	LG35153-2	Bilirubin|Presence or Threshold|Urine		isQualitative		1	
 MAPPED	u-bil-o				3011258		1977-8	Bilirubin.total [Presence] in Urine	LOINC	FALSE	Bilirubin	Presence or Threshold	40655981	LG35153-2	Bilirubin|Presence or Threshold|Urine		isQualitative			
-NOT-MAPPED	u-bio				0															
+UNDECIDED	u-bio				0	Suggest IGNORE (Sample collection/processing code): biobank (bio, biopankki) urine sample, not a lab result; series b-bio-0, b-bio, s-bio, li-bio, p-bio; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	u-bkvnh	e6	e6		0															
 MAPPED	u-bkvnh	u/ml	u/ml		3003752		32285-9	BK virus DNA [Units/volume] (viral load) in Urine by NAA with probe detection	LOINC	FALSE	BK virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	u-bkvnh				3003752		32285-9	BK virus DNA [Units/volume] (viral load) in Urine by NAA with probe detection	LOINC	FALSE	BK virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
