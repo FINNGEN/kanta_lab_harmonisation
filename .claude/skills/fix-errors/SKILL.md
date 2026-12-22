@@ -163,8 +163,8 @@ Number the scenarios across the rounds of the call (`S1`, `S2` in round 1, `S3` 
    ValuesMismatch leaves the values status as it is: expect `<pair>|MAPPED|`.) A scenario of a later round that builds on an
    earlier one starts from its tables: copy the changed files of `2_Harmonisation` (and `ignore` flags) into the
    new worktree before the new edit.
-2. Write the rows, tested **as accepted** (the `concept_id` set with no flag, and the batch columns as in
-   `references/tableFormats.md`; `ignore` = `TRUE`; `ignore_undecided` and its reason):
+2. Write the rows, tested **as accepted** (the `concept_id` set with no flag, the batch columns left as the batch
+   wrote them, see `references/tableFormats.md`; `ignore` = `TRUE`; `ignore_undecided` and its reason):
    ```
    cd .worktrees/S1 && python3 ../../$S/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
    ```

@@ -30,13 +30,11 @@ python3 ../../.claude/skills/fix-errors/scripts/setRow.py SharedProperty --key T
 
 Notes:
 
-- **The batch columns of `mapping.tsv`** on a row a scenario maps or remaps (they feed the Mapping Notes of the
-  dashboard): keep `group_id` (empty on a new row, or the group of the other units of its `TEST_NAME`); set
-  `confidence` to the confidence of the scenario (`high`, `medium`, `low`); set `reason` to one line starting with
-  `fix-errors:` (the evidence that decided, as in the report); set `alternative_mapping` to the options ruled out that
-  a reviewer may still want (`<concept_id> <name>: <reason>`, `; ` between them), or empty. A Fix unit, a rule or a
-  flag does not touch them. Example: `--set concept_id=3001308 confidence=high "reason=fix-errors: mmol/l is
-  Moles/volume; the LDL mmol/l pairs of group 206 are on 3001308" alternative_mapping=`
+- **The batch columns of `mapping.tsv`** (`group_id`, `confidence`, `reason`, `alternative_mapping`) keep what the
+  batch mapping wrote, also on a row a scenario maps or remaps: never set them. The dashboard shows them as the
+  **Initial reason** of the pair. The correction (its reason and confidence) goes in the Outcome table of the
+  report, and `accept-fix` logs it in `DATA/6_TrackChanges/TestCodeUnitChanges.tsv`, which the dashboard shows as the
+  **Corrected mapping**. A new row (MISSING pair) has them empty. Example: `--set concept_id=3001308`
 - A row of `mapping.tsv` is checked before it is written: `concept_id` a number (a new row with none gets `0`),
   `ignore_undecided` empty, `IGNORE` or `UNDECIDED`, and its reason set with it.
 - Adding a row to `unitFix.tsv` (no final newline) also shows its previous last line in the diff; that is expected.
