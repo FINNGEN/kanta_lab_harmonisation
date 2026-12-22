@@ -535,9 +535,9 @@ The groups of errors, roughly from the easiest to fix:
    capillary, arterial or venous blood (31 pairs, 149k), e.g. point-of-care CRP and blood gas potassium. This needs a
    decision: either let the plasma prefixes cover those blood systems, or move the codes to plasma concepts (done: plasma
    concepts, see [Fixes](#fixes)).
-3. [ ] **SpecimenMismatch, blood code on a serum or plasma concept.** Codes starting `b-` are mapped to Serum or Plasma
+3. [x] **SpecimenMismatch, blood code on a serum or plasma concept.** Codes starting `b-` are mapped to Serum or Plasma
    or Serum (48 pairs, 112k), e.g. `b-cardiac,ckmb`. The concepts are probably right and the prefix is loose, but this
-   also needs a decision.
+   also needs a decision (done: per group, see [Fixes](#fixes)).
 4. [ ] **PropertyUnitMismatch, rules missing from `unitHarmonisation.tsv`:**
    - Properties that have no unit, given as `1`, `osuus`, `form` or `index`: specific gravity, relative time, pH,
      number fraction.
@@ -595,3 +595,34 @@ Result: 32 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (149,464 records): 9 value
 no other pair changes. The 4 WARNINGs are point-of-care glucose (`cp-gluk-hy`, `cp-gluk-lb`, `cp-gluk-po`,
 `cp-glukoosi,ihopistosn,vieritestihoitoyksikössä`) in `range_test_warning.tsv`: their reference range is 4-11 mmol/l
 (random glucose) against 4-6 (fasting) of the group, as `vp-gluk` already was; the values agree.
+
+### Blood code on a serum or plasma concept: per group (`0228ce2`)
+
+The `b-` codes mapped to a Serum or Plasma or Serum concept were decided per group, instead of letting `b` cover these
+systems in `specimenSystems.tsv`: `b` is the largest prefix, and the check would stop catching a whole-blood test
+(Hb, leukocytes, HbA1c) wrongly put on a serum concept.
+
+| Group | Pairs | Records | Blood concept in LOINC | Decision |
+|---|---:|---:|---|---|
+| Point-of-care and cardiac | 10 | 308 | Yes, same LOINC group | Remapped to the blood concept |
+| Blood bank: crossmatch, antibody screen and identification | 30 | 104,712 | No | Warning accepted |
+| Serology: mitochondria Ab, HIT Ab, JC virus Ab, platelet Ab | 8 | 6,772 | No | Warning accepted |
+
+Remapped:
+
+| Code | From | To |
+|---|---|---|
+| `b-cardiac,ckmb` | 3005785 | 3033236 Creatine kinase.MB in Blood |
+| `b-tni` | 3021337 | 3033745 Troponin I.cardiac in Blood |
+| `b-k-v` | 3023103 | 3005456 Potassium in Blood |
+| `b-crp-tth` | 3020460 | 1091617 C reactive protein in Serum, Plasma or Blood |
+| `b-crppika` | 3020460 | 1469985 C reactive protein in Serum, Plasma or Blood by Rapid immunoassay ("pika", quick test) |
+| `b-pbnp-pt`, `b-probnpo` | 3029187 | 42870364 NT-proBNP in Blood by Immunoassay (the only blood concepts name a method) |
+
+Accepted: `ignore` = `TRUE` on the 38 rows of the blood bank and serology codes in
+`testname_specimen_mismatch_warning.tsv`. The concept is right and LOINC has no blood variant; the `b` names the EDTA
+blood tube. The national names use the tube or the plasma: crossmatch 2935 B-XKoe, antibody screen 4577 P-VRAb-O
+"plasmasta", both taken in an EDTA tube (NordLab, Veripalvelu).
+
+Result: 48 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (111,792 records), all with no value to compare; no other pair
+changes. With the two fixes before, `ERROR:SpecimenMismatch` goes from 160 to 47 pairs.
