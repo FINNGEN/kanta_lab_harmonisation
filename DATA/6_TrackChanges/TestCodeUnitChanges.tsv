@@ -16,6 +16,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -influenssaa,bjarsv-virus,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the influenza A, B and RSV nucleic acid test; mapped to the in-target panel of -inabrsv[]	high	1
 -influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as its twin -influenssavirus,nukleiinihaponosoitus.[] and -inabnho[]	medium	1
 -infrpak		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV package (N flags only); mapped to the panel of -inabrsv[] and -infrsv[]; NAA is assumed, the code does not state it	medium	1
+-inrc-vt		b081607				
 -kiire		5a66ade	Map NOT-MAPPED by records	Urgency modifier of a request, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as kiire[] and pt-kiire[]	high	1
 -kskäynt		8d96b3e	Map NOT-MAPPED by records	Visit (käynti) code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 -kvriski		8455fb3				
@@ -426,8 +427,16 @@ cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-het+nak		fe497c5	Map NOT-MAPPED by records	Urgent capillary gas with Na and K; mapped to the capillary gas panel like cb-heta+el[] (no capillary gas+electrolytes panel used)	medium	1
 cb-heta-mi		fe497c5	Map NOT-MAPPED by records	Urgent capillary acid-base order (heta, micro sample); mapped like cb-heta+el[] and cb-hetaypk[] (3022313)	medium	1
+cb-inr,pikamääritys		b081607				
 cb-inr-hoi		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cb-inr-hoi	inr	05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
+cb-inr-o		b081607				
+cb-inr-oma		b081607				
+cb-inr-vt		b081607				
+cb-inrati		b081607				
+cb-inratio		b081607				
+cb-inrc-c		b081607	Fix errors one by one	Concept had no target unit; set to 1. Its range [2,3] is the warfarin therapeutic range, the reference is the normal range [0.8,1.2]: range warning accepted	high	2
+cb-inrpika		b081607	Fix errors one by one	Concept had no target unit; set to 1. Rapid INR of non-anticoagulated patients (deciles ~1.0, range [0.8,1.2]) vs warfarin monitoring codes (~2-3): KS and range warnings accepted	high	2
 cb-kalsium,ionisoitunut		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 cb-kalsium,ionisoitunut	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 cb-o2-sis		05bd082	Manual mapping differences	The batch concept 3004097 Oxygen content in Capillary blood was in ERROR; took the hand mapping's 40767503 Oxygen content in Capillary blood by calculation, which has no error	medium	1
@@ -437,6 +446,9 @@ cb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fracti
 cb-pedveka		fe497c5	Map NOT-MAPPED by records	Paediatric capillary blood gas order; mapped to the capillary gas panel like cb-het-ion[]	medium	1
 cb-tt-inr		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cb-tt-inr	inr	05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
+cb-tt-inrp		b081607	Fix errors one by one	Concept 3051593 had no target unit (not in lab2clean), so the unitless INR values were not converted; set its target unit to 1 like the other INR concepts	high	2
+cb-tt-inrpika		b081607	Fix errors one by one	Concept 3051593 had no target unit (not in lab2clean), so the unitless INR values were not converted; set its target unit to 1 like the other INR concepts	high	2
+cb-ttinrvt		b081607				
 cd4	%/lymf	3006e50	Batch error fixing	Unit %/lymf had no rule for Number Fraction; rule added (%/lymf = %)	high	1
 cd4/cd8		05bd082	Manual mapping differences	The batch concept 3020073 CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen was in ERROR; took the hand mapping's 40757349 CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood, which has no error	medium	1
 cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
@@ -680,6 +692,7 @@ ly-tbspppd	sp/e6lym	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma inter
 ly-tbspppd	spot/e6ly	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT; the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 ly-tbspppd	spot/e6lymfos	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 0-531); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 lähetefysikaaliseenhoitoon		6a4662f	Map NOT-MAPPED by records	Referral to physical therapy, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
+marevan-hoidonseur.tatesti,hoitoyksikkötekeesormenpäänäyte		b081607				
 mbopak-7		141db0b	Map NOT-MAPPED by records	Metabolic syndrome package of 7 tests, content unstated; Suggest IGNORE (Bundled test package); option 3661627 Serum metabolic panel as metaboliapaketti[]	low	2
 mda5,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-MDA5 order of the myositis panel; mapped to the concept of mda5[], -mda5[] and s-mda5-o[]	high	1
 mentagrophytescomplex,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	T. mentagrophytes complex PCR; mapped as trichophytonmentagrophytescomplex[]	high	1
@@ -1150,6 +1163,7 @@ trichophytonmentagrophytescomplex,nho		44e4186	Map NOT-MAPPED by records	T. ment
 trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum complex PCR; mapped as trichophytonrubrumcomplex[]	high	1
 trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+tromboplastiiniaika,inr-tulostus,kapillaariverestä		b081607				
 troponiini		85e88f1	Map NOT-MAPPED by records	Order row of troponiini with no value; follows troponiini[ng/l] (hs-TnT, ref [0,15] ng/l) to Troponin T.cardiac in Serum or Plasma	high	2
 troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
 ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti, autopsy-like dissection of an abortion specimen; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
