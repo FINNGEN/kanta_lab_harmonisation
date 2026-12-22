@@ -5865,7 +5865,7 @@ NOT-MAPPED	bl-alb	mg/l	mg/l		0
 NOT-MAPPED	bl-alb				0															
 MAPPED	bl-bakteeri,viljely,bal-näyte				1092251		105917-9	Bacteria identified in Bronchoalveolar lavage by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 MAPPED	bl-baktvi				1092251		105917-9	Bacteria identified in Bronchoalveolar lavage by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
-NOT-MAPPED	bl-bal				0															
+UNDECIDED	bl-bal				0	bl-bal is a hospital-specific bronchoalveolar lavage group order whose content varies (sairaalakohtainen ryhmätutkimus), no value, N flags only. Options: 3044045 Cell count and Differential panel - Body fluid, as bl-bal-1 (Bl-BAL-1 4038, BAL cell study), if the order is the cell study; Suggest IGNORE (Bundled test package) if its content cannot be known														
 MAPPED	bl-bal-1				3044045		34557-9	Cell count and Differential panel - Body fluid	LOINC	TRUE	Cell count and Differential panel	-					panel			
 NOT-MAPPED	bl-bal-2				0															
 NOT-MAPPED	bl-bal-al				0															
@@ -17820,7 +17820,7 @@ NOT-MAPPED	pt-eeg-pvl				0
 NOT-MAPPED	pt-eeg-sep				0															
 UNDECIDED	pt-eeg-tav				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-tav is an awake EEG recording (clinical neurophysiology), like its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ud				0															
-NOT-MAPPED	pt-eeg-ud2				0															
+UNDECIDED	pt-eeg-ud2				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-ud2 is a demanding sleep-deprivation EEG recording (Kuntaliitto KNF list 6276 Pt-EEG-Ud2, clinical neurophysiology), like pt-eeg-tav and pt-eeg-3 and its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ud3				0															
 NOT-MAPPED	pt-eeg-ul				0															
 NOT-MAPPED	pt-eegamb1				0															
@@ -18395,7 +18395,7 @@ MAPPED	pt-luuntiheysmittaus,2kohdetta,ilmanlausuntoa				42529473		83311-1	Bone d
 NOT-MAPPED	pt-luuntiheysmittaus,2kohdetta,lausuttuna				0															
 NOT-MAPPED	pt-luuspeg				0															
 NOT-MAPPED	pt-luuspeq				0															
-NOT-MAPPED	pt-luustog				0															
+UNDECIDED	pt-luustog				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-luustog is a nuclear medicine bone scintigraphy (luuston gammakuvaus, imaging), like pt-psmapet that a person set IGNORE (Diagnostic procedure, not lab test) and pt-fdg-pet; no value, no lab specimen, no bone scan concept in the target														
 NOT-MAPPED	pt-luutif2				0															
 NOT-MAPPED	pt-luutih1				0															
 MAPPED	pt-luutih2				42529473		83311-1	Bone density quantitative measurement by DXA panel	LOINC	TRUE	Bone density quantitative measurement panel	-					panel			
@@ -18511,7 +18511,7 @@ NOT-MAPPED	pt-obd-2				0
 NOT-MAPPED	pt-obd-3				0															
 NOT-MAPPED	pt-obd-4				0															
 NOT-MAPPED	pt-obd-hi				0															
-NOT-MAPPED	pt-obd-his				0															
+UNDECIDED	pt-obd-his				0	Suggest IGNORE (Procedure concept, not a measurement): pt-obd-his is the histology of a clinical autopsy (obduktio + histologia), like pt-obd-1 (Pt-Obduktio, aikuinen) that a person set IGNORE with this reason; same N/A/AA flags as pt-obd-1, no value, no autopsy histology concept in the target														
 NOT-MAPPED	pt-obd-m				0															
 NOT-MAPPED	pt-obd-u				0															
 NOT-MAPPED	pt-obdneuk				0															
@@ -18572,7 +18572,7 @@ MAPPED	pt-poamlm1				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomno
 MAPPED	pt-pol				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 NOT-MAPPED	pt-pol-amb				0															
 IGNORE	pt-pol-as				0	Procedure concept, not a measurement														
-NOT-MAPPED	pt-pol-eil				0															
+UNDECIDED	pt-pol-eil				0	pt-pol-eil is not identified: not in the national clinical neurophysiology list (Kuntaliitto KNF 2021, whose Pt-Pol codes are night polygraphies), no LongName, no value, only N flags (258). Options: 1002224 Polysomnography panel, as pt-pol and pt-polamb, if it is a night polygraphy; Suggest IGNORE (Procedure concept, not a measurement), as its group sibling pt-pol-as that a person set IGNORE														
 MAPPED	pt-polamb				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 MAPPED	pt-polamb1				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 NOT-MAPPED	pt-polamb2				0															
@@ -18693,7 +18693,7 @@ MAPPED	pt-sydämenkattavarakenteellinenjatoiminnallinenuä(fm1ee)				3009203		18
 NOT-MAPPED	pt-sydämenrakenteenjatoiminnanvaativau-ä				0															
 MAPPED	pt-sydänuä				40762372		59281-6	US Heart Transthoracic	LOINC	FALSE	Multisection transthoracic	Finding								
 MAPPED	pt-syke	times/min	times/min		3027018		8867-4	Heart rate	LOINC	FALSE	Heart rate	Number Rate	40654164	LG33055-1	Heart rate|Number=Count/Time|Moment in time|Without specimen	/min	not in lab2clean; heart rate is reported in beats per minute	/min	1	
-NOT-MAPPED	pt-syn				0															
+UNDECIDED	pt-syn				0	pt-syn is not identified (syn could be synnytys, synovia, syndrome...): no LongName, no value, only N flags (947 records on 594 subjects), not found in a Finnish catalogue; no concept can be chosen														
 NOT-MAPPED	pt-sytologinenlisäkäyntiinpano				0															
 NOT-MAPPED	pt-säil				0															
 MAPPED	pt-tahdist				1988411		99697-5	Permanent pacemaker panel	LOINC	TRUE	Permanent pacemaker panel	-					panel			
@@ -18749,7 +18749,7 @@ NOT-MAPPED	pt-urhpak				0
 MAPPED	pt-utp-1				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 MAPPED	pt-utp-2				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 MAPPED	pt-utp-3				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
-NOT-MAPPED	pt-uvb				0															
+UNDECIDED	pt-uvb				0	Suggest IGNORE (Procedure concept, not a measurement): pt-uvb is UVB phototherapy (a treatment, 831 records on 43 subjects, about 19 sessions each), not a lab test; no value, no flag, no specimen														
 NOT-MAPPED	pt-uäknf				0															
 UNDECIDED	pt-v				0	Code not identified: pt- (patient) prefix and a single letter v, no LongName, unit, value or test_outcome; no Finnish source; a person must identify it before mapping or IGNORE														
 NOT-MAPPED	pt-vaaoru[				0															
@@ -26947,7 +26947,7 @@ NOT-MAPPED	ts-cafuus				0
 IGNORE	ts-cc				0	Histology/pathology procedure														
 NOT-MAPPED	ts-colonoskopianäytteidenhistologinentutkimus				0															
 MAPPED	ts-colotk				1091136		105059-0	Microscopic observation [Identifier] in Specimen	LOINC	FALSE	Observation	Presence or Identity								
-NOT-MAPPED	ts-colseul				0															
+MAPPED	ts-colseul				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ts-crcmut				0															
 MAPPED	ts-digoks				4104254		25514001	Digoxin measurement	SNOMED	FALSE	Digoxin									
 NOT-MAPPED	ts-disak-o				0															
