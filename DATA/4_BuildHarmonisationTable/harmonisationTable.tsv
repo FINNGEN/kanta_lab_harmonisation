@@ -2509,8 +2509,8 @@ NOT-MAPPED	af-eos				0
 NOT-MAPPED	af-eryt	e6/l	e6/l		0															
 NOT-MAPPED	af-eryt				0															
 NOT-MAPPED	af-gluk	mmol/l	mmol/l		0															
-NOT-MAPPED	af-hemafc	form	form		0															
-NOT-MAPPED	af-hemafc				0															
+MAPPED	af-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
+MAPPED	af-hemafc				3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 NOT-MAPPED	af-krea	umol/l	umol/l		0															
 NOT-MAPPED	af-l/liusk	%	%		0															
 NOT-MAPPED	af-l/liusk				0															
@@ -3772,7 +3772,7 @@ MAPPED	b-geenipaneelitutkimusverestä				3049172		48014-5	Sequence variation pan
 NOT-MAPPED	b-geenivirhetutkimus				0															
 NOT-MAPPED	b-gelso-d				0															
 MAPPED	b-geneseq				3040246		51969-4	Genetic analysis report	LOINC	FALSE	Genetic analysis narrative report	Finding								
-NOT-MAPPED	b-genesik				0															
+UNDECIDED	b-genesik				0	Genetic special test order (genesik, geneettinen erikoistutkimus) on blood, as bm-genesik[]: the gene, method and result are not stated (no LongName, no value, no test_outcome); not found in a Finnish catalogue. Options: a molecular genetics report concept of the right gene once known; or Suggest IGNORE (Bundled test package) if it is only an order of other genetic tests														
 NOT-MAPPED	b-genetiikanesikäsittely,veri				0															
 NOT-MAPPED	b-gevi				0															
 MAPPED	b-ghb-a1c	%	%		3004410		4548-4	Hemoglobin A1c/Hemoglobin.total in Blood	LOINC	FALSE	Hemoglobin A1c/Hemoglobin.total	Mass fraction	1621295	LG51070-7	Hemoglobin A1c/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
@@ -3979,7 +3979,7 @@ NOT-MAPPED	b-hcm-d				0
 NOT-MAPPED	b-hcmmut				0															
 MAPPED	b-hco3	mmol/l	mmol/l		3006576		1959-6	Bicarbonate [Moles/volume] in Blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	b-hco3				3006576		1959-6	Bicarbonate [Moles/volume] in Blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
-NOT-MAPPED	b-hemafc	form	form		0															
+MAPPED	b-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 MAPPED	b-hemafc				3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 MAPPED	b-hemat				3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean			
 NOT-MAPPED	b-hematokriitti	%	%		0															
@@ -4905,9 +4905,9 @@ NOT-MAPPED	b-paernho				0
 MAPPED	b-pahanlaatuisenveritaudinimmunofenotyypitys				3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 NOT-MAPPED	b-pahanlaatuisenveritaudinimmunofenotyyppinenjäännöstautianalyysi				0															
 NOT-MAPPED	b-pakk-e				0															
-NOT-MAPPED	b-panel-d				0															
-NOT-MAPPED	b-panel-l				0															
-NOT-MAPPED	b-panel-m				0															
+UNDECIDED	b-panel-d				0	b-panel-d (with b-panel-s, UNDECIDED with this reason, b-panel-m and b-panel-l) is a blood panel order whose content is not stated (no LongName, no value, no test_outcome); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order														
+UNDECIDED	b-panel-l				0	b-panel-l (with b-panel-s, UNDECIDED with this reason, b-panel-m and b-panel-d) is a blood panel order whose content is not stated (no LongName, no value, test_outcome N[77]); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order														
+UNDECIDED	b-panel-m				0	b-panel-m (with b-panel-s, UNDECIDED with this reason, b-panel-l and b-panel-d) is a blood panel order whose content is not stated (no LongName, no value, test_outcome N[72]); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order														
 UNDECIDED	b-panel-s				0	b-panel-s (with b-panel-m and b-panel-l, all NOT-MAPPED) is a blood panel order whose content is not stated (no LongName, no value, test_outcome N[537]); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order														
 NOT-MAPPED	b-paroksymaalinennokturnaalinenhemoglobinuria,laaja				0															
 NOT-MAPPED	b-paroksysmaalinennokturnaalinenhemoglobinuriatutkimusleukosyyteistä				0															
@@ -5975,7 +5975,7 @@ NOT-MAPPED	bm-fuus-mr	form	form		0
 MAPPED	bm-fuus-mr				42869858		72103-5	Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	Acute and chronic leukemia fusion transcript panel	-					panel			
 NOT-MAPPED	bm-fuus-qr				0															
 NOT-MAPPED	bm-fuus2-r				0															
-NOT-MAPPED	bm-genesik				0															
+UNDECIDED	bm-genesik				0	Genetic special test order (genesik, geneettinen erikoistutkimus) on bone marrow, as b-genesik[]: the gene, method and result are not stated (no LongName, no value, no test_outcome); not found in a Finnish catalogue. Options: a molecular genetics report concept of the right gene once known; or Suggest IGNORE (Bundled test package) if it is only an order of other genetic tests														
 NOT-MAPPED	bm-genetiikanesikäsittely,luuydin				0															
 NOT-MAPPED	bm-hb	g/l	g/l		0															
 MAPPED	bm-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
@@ -8828,10 +8828,10 @@ NOT-MAPPED	fp-fosfaatti,epäorgaaninen				0
 NOT-MAPPED	fp-fras				0															
 NOT-MAPPED	fp-gab				0															
 NOT-MAPPED	fp-gamma-linoleenihappo	%	%		0															
-NOT-MAPPED	fp-gastpan				0															
+UNDECIDED	fp-gastpan				0	GastroPanel order (fasting plasma pepsinogen I, pepsinogen II, gastrin-17 and Helicobacter pylori IgG antibodies, with an interpretation), no value of its own (test_outcome N[60]); the target has no GastroPanel concept. Options: none in the target; mapping to one component (3033888 Pepsinogen I, 3022426 Pepsinogen II, 3010370 Gastrin) would drop the others; or Suggest IGNORE (Bundled test package)														
 NOT-MAPPED	fp-gastr17	pmol/l	pmol/l		0															
 NOT-MAPPED	fp-gastr17				0															
-NOT-MAPPED	fp-gastropanel				0															
+UNDECIDED	fp-gastropanel				0	GastroPanel order (fasting plasma pepsinogen I, pepsinogen II, gastrin-17 and Helicobacter pylori IgG antibodies), as fp-gastpan[] (UNDECIDED), no value; the target has no GastroPanel concept. Options: none in the target; one component (3033888 Pepsinogen I, 3022426 Pepsinogen II, 3010370 Gastrin) would drop the others; or Suggest IGNORE (Bundled test package)														
 NOT-MAPPED	fp-glkg	ng/l	ng/l		0															
 NOT-MAPPED	fp-gln	umol/l	umol/l		0															
 NOT-MAPPED	fp-glu	umol/l	umol/l		0															
@@ -9355,7 +9355,7 @@ NOT-MAPPED	fs-mononukleoosi,vasta-aineet(kval)				0
 NOT-MAPPED	fs-mun				0															
 NOT-MAPPED	fs-munuais				0															
 NOT-MAPPED	fs-munupak				0															
-NOT-MAPPED	fs-nightingale				0															
+UNDECIDED	fs-nightingale				0	Suggest IGNORE (Bundled test package): order of the Nightingale NMR blood test on fasting serum, whose results come under their own codes (as s-nightingale-mittaus[]); no value of its own														
 MAPPED	fs-non-hdl	%	%		3052202		47228-2	Cholesterol non HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.non HDL/Cholesterol.total	Mass Ratio				1	lab2clean gives no unit; a mass ratio is harmonised to 1, like the other cholesterol mass ratios	1	0.01	
 MAPPED	fs-non-hdl	mmol/l	mmol/l		42868678		70204-3	Cholesterol non HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol non HDL	Substance Concentration				nmol/L	lab2clean	nmol/L	1000000	
 MAPPED	fs-non-hdl				42868678		70204-3	Cholesterol non HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol non HDL	Substance Concentration				nmol/L	lab2clean			
@@ -9513,8 +9513,8 @@ NOT-MAPPED	gangliosidigm1,igm-vasta-aineet,seerumista				0
 NOT-MAPPED	gardnerellavaginalis				0															
 NOT-MAPPED	gardnerellavaginalis,nukleiinihappo				0															
 MAPPED	gastro				3036957		28014-9	EGD Study	LOINC	FALSE	Esophagogastroduodenoscopy study	Finding								
-NOT-MAPPED	gastropanel-tutkimus				0															
-NOT-MAPPED	gastropanelilaaja				0															
+UNDECIDED	gastropanel-tutkimus				0	GastroPanel study order (pepsinogen I, pepsinogen II, gastrin-17, Helicobacter pylori IgG antibodies), as fp-gastpan[] (UNDECIDED), no value; the target has no GastroPanel concept. Options: none in the target; one component would drop the others; or Suggest IGNORE (Bundled test package)														
+UNDECIDED	gastropanelilaaja				0	Extended (laaja) GastroPanel order (pepsinogen I, pepsinogen II, gastrin-17, Helicobacter pylori IgG antibodies), as fp-gastpan[] (UNDECIDED), no value (test_outcome N[6]); the target has no GastroPanel concept. Options: none in the target; one component would drop the others; or Suggest IGNORE (Bundled test package)														
 NOT-MAPPED	gastroskopia				0															
 MAPPED	gastroskopiakoepalat				40768797		66114-0	Stomach Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 MAPPED	gastroskopianäytteenhistologinentutkimus				40768797		66114-0	Stomach Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
@@ -12512,8 +12512,8 @@ MAPPED	li-haemophilusinfluenzaenukl.haponos.				1988720		99090-3	Haemophilus inf
 MAPPED	li-hainnho				21493349		82183-5	Haemophilus influenzae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection	LOINC	FALSE	Haemophilus influenzae DNA	Presence or Threshold					isQualitative			
 MAPPED	li-hb				3003675		719-5	Hemoglobin [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
 NOT-MAPPED	li-hcg				0															
-NOT-MAPPED	li-hemafc	form	form		0															
-NOT-MAPPED	li-hemafc				0															
+MAPPED	li-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
+MAPPED	li-hemafc				3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 NOT-MAPPED	li-herpessimplex-virus(hsv)javesirokkovirus(vzv),nukleiinihappo(kval)				0															
 NOT-MAPPED	li-herpessimplex-virustyyppi1(hsv1),nukleiinihappo(kval)				0															
 NOT-MAPPED	li-herpessimplex-virustyyppi2(hsv2),nukleiinihappo(kval)				0															
@@ -15341,7 +15341,7 @@ NOT-MAPPED	p-gt	mg/ml	mg/ml		0
 MAPPED	p-gt	u/l	u/l		3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	p-gt				3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean			
 NOT-MAPPED	p-gt-pa	u/l	u/l		0															
-NOT-MAPPED	p-hae				0															
+MAPPED	p-hae				3003245		4477-6	Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma	LOINC	FALSE	Complement C1 esterase inhibitor	Mass Concentration				mg/L	lab2clean			
 NOT-MAPPED	p-hae-tutkimus				0															
 NOT-MAPPED	p-haglund				0															
 NOT-MAPPED	p-happamuusaste				0															
@@ -20784,7 +20784,7 @@ NOT-MAPPED	s-dhea				0
 MAPPED	s-dheas	umol/l	umol/l		3016616		14688-6	Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma	LOINC	FALSE	Dehydroepiandrosterone sulfate	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	s-dheas				3016616		14688-6	Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma	LOINC	FALSE	Dehydroepiandrosterone sulfate	Substance Concentration				umol/L	lab2clean			
 NOT-MAPPED	s-dhtesto	nmol/l	nmol/l		0															
-NOT-MAPPED	s-diabetesresistenssi				0															
+UNDECIDED	s-diabetesresistenssi				0	Suggest IGNORE (Calculated risk index, not measured): diabetes resistance score of the Nightingale NMR panel (deciles 60-93, no unit), a composite index, like metabolinenikä[] (UNDECIDED with this suggestion); not the type 2 diabetes risk score (s-tyypin2diabetesriskinpisteytys[] on 36659912); the target has no such index concept														
 NOT-MAPPED	s-diabres				0															
 NOT-MAPPED	s-diatsep				0															
 MAPPED	s-digoks	nmol/l	nmol/l		3027456		14698-5	Digoxin [Moles/volume] in Serum or Plasma	LOINC	FALSE	Digoxin	Substance Concentration	40652920	LG2940-7	Digoxin|Substance Concentration|Moment in time|Blood, Serum or Plasma	nmol/L	lab2clean	nmol/L	1	
@@ -21301,7 +21301,7 @@ MAPPED	s-gt				3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/vo
 UNDECIDED	s-gt-cdt	%	%		0	Not CDT %: s-gt-cdt is the combined GGT-CDT index (deciles 2.6-4.8, like gt-cdt-ind[] 2.7-5.3 with ref AF <3.5, AM <4; CDT % is about 0.8-2.3 in s-cdt[%]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (13 records, no deciles; same TEST_NAME as s-gt-cdt[])														
 UNDECIDED	s-gt-cdt				0	Not CDT %: s-gt-cdt is the combined GGT-CDT index (deciles 2.6-4.8, like gt-cdt-ind[] 2.7-5.3 with ref AF <3.5, AM <4; CDT % is about 0.8-2.3 in s-cdt[%]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit														
 NOT-MAPPED	s-haapae				0															
-NOT-MAPPED	s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	mmol/l		0															
+UNDECIDED	s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	mmol/l		0	Total branched-chain amino acids (leucine+isoleucine+valine) of the Nightingale NMR panel: median 0.409 mmol/l equals the sum of the sibling medians s-leusiini 0.120 + s-isoleusiini 0.055 + s-valiini 0.233 (MAPPED on 3006889, 3004254, 3007430); the target has no serum BCAA total concept (only 36660297 Branched chain amino acid panel - DBS, a panel on dried blood spot). Options: a BCAA sum concept if one is added to the target														
 MAPPED	s-hae				3003245		4477-6	Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma	LOINC	FALSE	Complement C1 esterase inhibitor	Mass Concentration				mg/L	lab2clean			
 NOT-MAPPED	s-hae-tutkimus(hane)				0															
 NOT-MAPPED	s-hage				0															
@@ -21437,7 +21437,7 @@ MAPPED	s-he4,ihmisenepididymaalinenantigeeni4	pmol/l	pmol/l		40758310		55180-4	H
 MAPPED	s-he4ihmisenepididymaalinenproteiini4	pmol/l	pmol/l		40758310		55180-4	Human epididymis protein 4 [Moles/volume] in Serum or Plasma	LOINC	FALSE	Human epididymis protein 4	Substance Concentration	40653124	LG22449-9	Human epididymis protein 4|Substance Concentration|Moment in time|Blood, Serum or Plasma	pmol/L	lab2clean	pmol/L	1	
 MAPPED	s-he4ihmisenepididymaalinenproteiini4				40758310		55180-4	Human epididymis protein 4 [Moles/volume] in Serum or Plasma	LOINC	FALSE	Human epididymis protein 4	Substance Concentration	40653124	LG22449-9	Human epididymis protein 4|Substance Concentration|Moment in time|Blood, Serum or Plasma	pmol/L	lab2clean			
 MAPPED	s-he4proteiini	pmol/l	pmol/l		40758310		55180-4	Human epididymis protein 4 [Moles/volume] in Serum or Plasma	LOINC	FALSE	Human epididymis protein 4	Substance Concentration	40653124	LG22449-9	Human epididymis protein 4|Substance Concentration|Moment in time|Blood, Serum or Plasma	pmol/L	lab2clean	pmol/L	1	
-NOT-MAPPED	s-healthindex(nhi)				0															
+UNDECIDED	s-healthindex(nhi)				0	Suggest IGNORE (Calculated risk index, not measured): Nightingale Health Index (NHI), a composite score of the Nightingale NMR panel (deciles 61-87, no unit), like metabolinenikä[] (UNDECIDED with this suggestion); the target has no health index concept (findConcepts health index: only questionnaire and Prostate health index)														
 NOT-MAPPED	s-hebpak				0															
 NOT-MAPPED	s-hed15er				0															
 NOT-MAPPED	s-hein1er	u/ml	u/ml		0															
@@ -21530,7 +21530,7 @@ NOT-MAPPED	s-hepatiittib-virus,vasta-aineetydinantigeeni				0
 NOT-MAPPED	s-hepatiittib-virus,vasta-aineetydinantigeenille				0															
 MAPPED	s-hepatiittib-virustutkimus				3019284		5195-3	Hepatitis B virus surface Ag [Presence] in Serum	LOINC	FALSE	Hepatitis B virus surface Ag	Presence or Threshold					isQualitative			
 MAPPED	s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca				46237023		77190-7	Hepatitis B virus core and surface Ab and surface Ag panel - Serum	LOINC	TRUE	Hepatitis B virus core and surface Ab and surface Ag panel	-					panel			
-NOT-MAPPED	s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm				0															
+MAPPED	s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm				46237023		77190-7	Hepatitis B virus core and surface Ab and surface Ag panel - Serum	LOINC	TRUE	Hepatitis B virus core and surface Ab and surface Ag panel	-					panel			
 NOT-MAPPED	s-hepatiittib-virustutkimus,hbsag+hbcabjatarvittaessahbcabm				0															
 MAPPED	s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab				46237023		77190-7	Hepatitis B virus core and surface Ab and surface Ag panel - Serum	LOINC	TRUE	Hepatitis B virus core and surface Ab and surface Ag panel	-					panel			
 NOT-MAPPED	s-hepatiittibvirus,c-antigeeni,igmvasta-aineet				0															
@@ -22528,7 +22528,7 @@ MAPPED	s-kolesteroli/hdl-kolesterolisuhde				3011163		9830-1	Cholesterol.total/C
 NOT-MAPPED	s-kolesterolinjahdl-kolesterolinsuhde				0															
 MAPPED	s-kolesteroliosatutkimus	mmol/l	mmol/l		3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	s-kolesteroliosatutkimus				3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean			
-NOT-MAPPED	s-kolesterolitasapaino				0															
+UNDECIDED	s-kolesterolitasapaino				0	Suggest IGNORE (Calculated risk index, not measured): cholesterol balance score of the Nightingale NMR panel (deciles 50-92, no unit), a composite index, like metabolinenikä[] and s-rasvahappotasapaino[] (UNDECIDED); the target has no cholesterol balance index concept														
 MAPPED	s-kolestroli,highdensitylipoproteiinit	mmol/l	mmol/l		3023602		14646-4	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in HDL	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	s-kolestroli,highdensitylipoproteiinit				3023602		14646-4	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in HDL	Substance Concentration				mmol/L	lab2clean			
 MAPPED	s-kolestroli,lowdensitylipoproteiinit	mmol/l	mmol/l		3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -23369,7 +23369,7 @@ NOT-MAPPED	s-ngtyr	mmol/l	mmol/l		0
 NOT-MAPPED	s-ngval	mmol/l	mmol/l		0															
 NOT-MAPPED	s-ngw6/w3				0															
 NOT-MAPPED	s-nhi				0															
-NOT-MAPPED	s-nightingale-mittaus				0															
+UNDECIDED	s-nightingale-mittaus				0	Suggest IGNORE (Bundled test package): order of the Nightingale NMR blood test (mittaus = measurement), whose results come under their own codes (s-leusiini, s-glukoosi, s-hdl-kolesteroli, ... all on the same 245 subjects, MAPPED); no value of its own; as fs-nightingale[]														
 NOT-MAPPED	s-niitnue	u/ml	u/ml		0															
 NOT-MAPPED	s-niitnue				0															
 NOT-MAPPED	s-niitspe	u/ml	u/ml		0															
@@ -24726,7 +24726,7 @@ MAPPED	s-suolistoisoentsyymi				3020013		1778-0	Alkaline phosphatase.intestinal 
 MAPPED	s-suolistoisoentsyymi(afos)	u/l	u/l		3020013		1778-0	Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Alkaline phosphatase.intestinal	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	s-suolistoisoentsyymi(afos)				3044539		40794-0	Alkaline phosphatase.intestinal [Presence] in Serum or Plasma	LOINC	FALSE	Alkaline phosphatase.intestinal	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-sydlab				0															
-NOT-MAPPED	s-sydämenikä				0															
+UNDECIDED	s-sydämenikä				0	Suggest IGNORE (Calculated risk index, not measured): heart age (years, deciles 37-69.5) of the Nightingale NMR panel, as metabolinenikä[] (metabolic age, UNDECIDED with this suggestion); the target has only QRISK heart ages (44806122 QRISK2 calculated heart age, 608489 QRISK3 Healthy Heart Age), a different model														
 MAPPED	s-sydäntautiriski	%	%		1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %	%	1	
 MAPPED	s-sydäntautiriskinpisteytys				609162		468381000124109	Atherosclerotic cardiovascular disease risk assessment score	SNOMED	FALSE										
 NOT-MAPPED	s-syklinencitrullinoitupeptidi,vasta-aine	u/ml	u/ml		0															
@@ -25150,7 +25150,7 @@ NOT-MAPPED	s-tula-ab				0
 NOT-MAPPED	s-tularemia,iggvasta-aineet				0															
 NOT-MAPPED	s-tularemia,igmvasta-aineet				0															
 NOT-MAPPED	s-tularemia,vasta-aineet				0															
-NOT-MAPPED	s-tulehdus				0															
+UNDECIDED	s-tulehdus				0	Suggest IGNORE (Calculated risk index, not measured): inflammation score of the Nightingale NMR panel (deciles 58-85, no unit), a composite index (GlycA, s-glykoproteiininasetylaatio[mmol/l], is reported under its own code on 42528887), like metabolinenikä[] (UNDECIDED); the target has no inflammation index concept														
 NOT-MAPPED	s-tuma,liuk.antigeenit,vasta-aineetlaajatutk				0															
 NOT-MAPPED	s-tuma,liukag.va,laaja	ratio	ratio		0															
 NOT-MAPPED	s-tuma,liukag.va,laaja				0															
@@ -25588,7 +25588,7 @@ NOT-MAPPED	s-äitiysneuvoloidenseulontatutkimus(paketinosana)				0
 MAPPED	s-äitseul				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-äitseul,osatutkimus				0															
 MAPPED	s.anca-t				3001334		5128-4	Neutrophil cytoplasmic Ab [Units/volume] in Serum	LOINC	FALSE	Neutrophil cytoplasmic Ab	Arbitrary Concentration	40653415	LG354-7	Neutrophil cytoplasmic Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	s/p-hae				0															
+MAPPED	s/p-hae				3003245		4477-6	Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma	LOINC	FALSE	Complement C1 esterase inhibitor	Mass Concentration				mg/L	lab2clean			
 NOT-MAPPED	s/p-veriryhmävasta-aineet,tunnistus(spr-koodi3				0															
 NOT-MAPPED	sa-bio				0															
 NOT-MAPPED	sa-bio2				0															
@@ -27222,8 +27222,8 @@ NOT-MAPPED	ts-padtria				0
 MAPPED	ts-padtuor				4098214		252416005	Histopathology test	SNOMED	FALSE										
 MAPPED	ts-paksuneulabiopsianhistologinentutkimus				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-panel-l				0	Histology/pathology procedure														
-NOT-MAPPED	ts-panel-m				0															
-NOT-MAPPED	ts-panel-s				0															
+UNDECIDED	ts-panel-m				0	Suggest IGNORE (Histology/pathology procedure, the reason a person gave to the sibling ts-panel-l[]): generic tissue panel order (ts-panel-s/m/l) whose stains or analytes are not stated; no LongName, no value, no test_outcome														
+UNDECIDED	ts-panel-s				0	Suggest IGNORE (Histology/pathology procedure, the reason a person gave to the sibling ts-panel-l[]): generic tissue panel order (ts-panel-s/m/l) whose stains or analytes are not stated; no LongName, no value, no test_outcome														
 NOT-MAPPED	ts-parf				0															
 UNDECIDED	ts-patlask				0	Suggest IGNORE (Non-test metadata/admin field): pathology billing code (lask = laskutus), no value; not in the national pathology list														
 NOT-MAPPED	ts-pd-l1				0															
@@ -29873,9 +29873,9 @@ NOT-MAPPED	verenpaine				0
 NOT-MAPPED	verenpaine,kotiseuranta				0															
 NOT-MAPPED	verenpainepotilaanpaket				0															
 NOT-MAPPED	verenpainetaudinkontrollipaketti				0															
-NOT-MAPPED	verenpainetauti,erotusdiagnostiikka				0															
-NOT-MAPPED	verenpainetauti,laajakontrolli				0															
-NOT-MAPPED	verenpainetauti,vuosikontrolli				0															
+UNDECIDED	verenpainetauti,erotusdiagnostiikka				0	Suggest IGNORE (Bundled test package): differential diagnosis (erotusdiagnostiikka) package of hypertension (verenpainetauti) tests, an order of several lab tests with no value of its own (no test_outcome); as verenpainetauti,laajakontrolli[] and verenpainetauti,vuosikontrolli[]														
+UNDECIDED	verenpainetauti,laajakontrolli				0	Suggest IGNORE (Bundled test package): extended follow-up (laaja kontrolli) package of hypertension (verenpainetauti) tests, an order of several lab tests with no value of its own (no test_outcome); as verenpainetauti,vuosikontrolli[] and verenpainetauti,erotusdiagnostiikka[]														
+UNDECIDED	verenpainetauti,vuosikontrolli				0	Suggest IGNORE (Bundled test package): yearly follow-up (vuosikontrolli) package of hypertension (verenpainetauti) tests, an order of several lab tests with no value of its own (no test_outcome); as verenpainetauti,laajakontrolli[] and verenpainetauti,erotusdiagnostiikka[]														
 NOT-MAPPED	verenph,hoitoyksikönvieritesti,veri				0															
 NOT-MAPPED	verensokeri				0															
 MAPPED	verensokeri,tk:ntekemä				3020491		15074-8	Glucose [Moles/volume] in Blood	LOINC	FALSE	Glucose	Substance Concentration	40653087	LG2432-5	Glucose|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			

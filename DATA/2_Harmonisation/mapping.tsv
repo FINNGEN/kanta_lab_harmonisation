@@ -10556,7 +10556,7 @@ th/to		21494125			84	medium	Th-To Ab bcs th/to in TEST_NAME ; [Presence] bcs pos
 11821	mosm/kgh2o	3026782			3	medium	Osmolality bcs UNIT mosm/kgh2o and value_deciles [295..670] ; in Urine bcs value_deciles [295, 346, 388, 420, 453, 489, 528, 602, 670] span the urine osmolality range rather than tightly regulated serum/plasma (~275-295), though no specimen is stated in bare numeric TEST_NAME 11821 ; no method stated in row	3028160 Osmolality of Specimen: Osmolality of Specimen: TEST_NAME 11821 has no LongName or explicit specimen prefix, so if the specimen cannot be assumed from the value distribution, the specimen-unspecified concept fits.
 b-tvk+r		42870592			47		No candidate panel covers CBC W Differential (tvk, täydellinen verenkuva) together with Reticulocytes (+r).	
 lisälausuntotutkimukselle		0	UNDECIDED	Suggest IGNORE (Non-test metadata/admin field): additional statement for a study (lisälausunto tutkimukselle), not a lab result; no value; as pt-lisälau[] (IGNORE) and pt-lisäla2[] (UNDECIDED, Suggest IGNORE)	220		Administrative reporting code ('lisälausuntotutkimukselle' = additional statement for examination), not a specific laboratory test	
-p-hae		0			32		p-hae is a Finnish hereditary angioedema (HAE) investigation panel bundling C1 esterase inhibitor concentration, functional activity, and C4; no HAE or C1 esterase inhibitor panel concept is present in the candidate list, and mapping to a single component would drop the others.	
+p-hae		3003245			32		p-hae is a Finnish hereditary angioedema (HAE) investigation panel bundling C1 esterase inhibitor concentration, functional activity, and C4; no HAE or C1 esterase inhibitor panel concept is present in the candidate list, and mapping to a single component would drop the others.	
 s-hepatiittie-virus,igg-vasta-aineet		3003867			135	high	Hepatitis E virus IgG Ab bcs hepatiittie-virus,igg-vasta-aineet ; [Presence] bcs POS 10%, NEG 88% ; in Serum bcs s- prefix	
 streptococcusagalactie(b),nukleiinihaponosoitus		3048882			169	medium	Streptococcus agalactiae DNA bcs streptococcusagalactie(b) and nukleiinihaponosoitus ; [Presence] bcs qualitative nucleic acid detection and NEG 4% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoitus	1091604 Streptococcus agalactiae DNA [Presence] in Specimen by Molecular genetics method: by Molecular genetics method avoids assuming probe detection
 uniapneatutkimus(yöpolygrafia)		1002224			232	low	Polysomnography panel bcs uniapneatutkimus(yöpolygrafia) (nocturnal sleep apnea polygraphy) as closest sleep study panel in candidates	doubt: Yöpolygrafia is typically limited-channel nocturnal cardiorespiratory polygraphy without EEG rather than full polysomnography
@@ -10976,7 +10976,7 @@ oma-lac(laktaatti)epoc	mmol/l	3047181			49	high	Lactate bcs lac(laktaatti) in TE
 s-neutrofiiliensytoplasma-antigeeni,vasta-aineet		3009628			263	low	Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-aineet ; [Presence] bcs no unit/values and NEG 3% without BELOW ; in Serum bcs s- prefix	3026712 Neutrophil cytoplasmic Ab [Titer] in Serum: Could be [Titer] if reported as an immunofluorescence titer; 3001334 Neutrophil cytoplasmic Ab [Units/volume] in Serum: Could be [Units/volume] if reported quantitatively by ELISA
 streptococcuspneumoniae,antigeeni		3007625			169	high	Streptococcus pneumoniae Ag bcs streptococcuspneumoniae,antigeeni ; [Presence] bcs POS 3%, NEG 82% ; in Specimen bcs no specimen stated	
 -inabnhoho		1617384			67	low	Influenza virus types A and B panel bcs inab in -inabnhoho combined with absence of pos_neg_p or test_outcome alongside -inanhoho and -inbnhoho results (though subtypes is not stated in the code) ; in Specimen bcs leading hyphen indicates unspecified specimen ; by NAA with probe detection bcs nho indicates nucleic acid amplification	40765199 Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection: Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection has 54,600 records and fits if -inabnhoho reports a single combined presence result rather than ordering a panel; 3048504 Influenza virus A and B RNA [Identifier] in Specimen by NAA with probe detection: Influenza virus A and B RNA [Identifier] in Specimen by NAA with probe detection has 33,810 records and fits if the test reports identified A or B in a single field; 37020181 Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection: Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection lacks the unstated subtypes qualifier, though the code does not specify upper respiratory specimen
-bm-genesik		0			125		Catch-all administrative/ordering code (bm-genesik = bone marrow genetic special test) with no identifiable analyte, unit, or values.	
+bm-genesik		0	UNDECIDED	Genetic special test order (genesik, geneettinen erikoistutkimus) on bone marrow, as b-genesik[]: the gene, method and result are not stated (no LongName, no value, no test_outcome); not found in a Finnish catalogue. Options: a molecular genetics report concept of the right gene once known; or Suggest IGNORE (Bundled test package) if it is only an order of other genetic tests	125		Catch-all administrative/ordering code (bm-genesik = bone marrow genetic special test) with no identifiable analyte, unit, or values.	
 hoighb-a1c		3004410			31	high	Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in TEST_NAME ; by IFCC protocol bcs deciles 40-84 match mmol/mol despite missing UNIT ; in Blood bcs no specimen stated in code and HbA1c is measured in whole blood	
 koronavirushku1,nukleiinihaponosoitus(pcr)		40765160			164	high	Human coronavirus HKU1 RNA bcs koronavirushku1 ; [Presence] bcs nukleiinihaponosoitus ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr)	
 respiratorisetviruksetjabakteerit,nukleiinihaponosoitus		37021212			173	medium	Respiratory pathogens DNA and RNA panel bcs respiratorisetviruksetjabakteerit names respiratory viruses and bacteria ; in Respiratory system specimen bcs respiratoriset implies respiratory tract ; by NAA with probe detection bcs nukleiinihaponosoitus indicates nucleic acid detection	
@@ -11625,9 +11625,9 @@ di-na	mmol/l	3002190			52	high	Sodium bcs -na and LongName Di-Natrium ; [Moles/v
 fl-hiiva		3001496			41	low	Yeast bcs hiiva in TEST_NAME ; [Presence] bcs POS 25% in pos_neg_p ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs no methodless Vaginal fluid yeast candidate exists and Wet preparation has highest record_count	3034456 Yeast [Presence] in Genital specimen by Organism specific culture: Yeast [Presence] in Genital specimen by Organism specific culture if fl-hiiva represents culture; 40758442 Yeast [Presence] in Vaginal fluid by KOH preparation: Yeast [Presence] in Vaginal fluid by KOH preparation if KOH prep is used
 happamuusaste,laskimoveri		3012544			251	high	same concept as happamuusaste,laskimoveri[ph], the TEST_NAME with a unit	
 polyomavirus,nukleiinihappo(kvant)		0			162		TEST_NAME 'polyomavirus,nukleiinihappo(kvant)' specifies generic Polyomavirus viral load, whereas the candidate list only contains species-specific concepts (BK virus, JC virus, Papova virus SV 40) and no generic Polyomavirus or combined BK+JC concept	
-b-panel-m		0			58		generic local panel code in Blood (b-panel-m) without specifying which analytes are bundled, so no specific panel candidate can be chosen	
+b-panel-m		0	UNDECIDED	b-panel-m (with b-panel-s, UNDECIDED with this reason, b-panel-l and b-panel-d) is a blood panel order whose content is not stated (no LongName, no value, test_outcome N[72]); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order	58		generic local panel code in Blood (b-panel-m) without specifying which analytes are bundled, so no specific panel candidate can be chosen	
 di-neut		3042503			261	high	same concept as di-neut[%], the TEST_NAME with a unit	doubt: No unit or numeric values in this row to confirm %
-fp-gastpan		0			54		GastroPanel (fp-gastpan: Pepsinogen I, Pepsinogen II, Gastrin-17, H. pylori Ab) is a multi-analyte panel, and no combined GastroPanel concept is present in the candidate list.	
+fp-gastpan		0	UNDECIDED	GastroPanel order (fasting plasma pepsinogen I, pepsinogen II, gastrin-17 and Helicobacter pylori IgG antibodies, with an interpretation), no value of its own (test_outcome N[60]); the target has no GastroPanel concept. Options: none in the target; mapping to one component (3033888 Pepsinogen I, 3022426 Pepsinogen II, 3010370 Gastrin) would drop the others; or Suggest IGNORE (Bundled test package)	54		GastroPanel (fp-gastpan: Pepsinogen I, Pepsinogen II, Gastrin-17, H. pylori Ab) is a multi-analyte panel, and no combined GastroPanel concept is present in the candidate list.	
 mikrobit,nukleiinihappo(kval),likvori		1989339			157	medium	Meningitis+Encephalitis pathogens panel bcs mikrobit and (kval) in CSF ; in Cerebral spinal fluid bcs likvori ; by NAA with probe detection bcs nukleiinihappo (probe vs non-probe unstated)	21493346 Meningitis+Encephalitis pathogens panel - Cerebral spinal fluid by NAA with non-probe detection: The code states nukleiinihappo without specifying probe vs non-probe detection.
 oma-hb-a1c		3004410			50	high	Hemoglobin A1c/Hemoglobin.total bcs hb-a1c and analyte_meaning Hemoglobiini-A1C ; % scale bcs deciles 6.9 to 13.4 fit NGSP % ; in Blood bcs standard HbA1c specimen	
 p-talteen.kttutkimusnäytteille		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): plasma sample saved (talteen) for research samples (tutkimusnäytteille), not a lab result; no value, no test_outcome; as s-talteen[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE); p-, s-, b-, u-talteen.kttutkimusnäytteille are the same code for plasma, serum, blood and urine	220		Specimen handling/archiving code ('p-talteen.kttutkimusnäytteille' = plasma sample storage for research samples), not a laboratory test	
@@ -11638,7 +11638,7 @@ bm-luuytimenhistologinentutkimus		3045142			271	medium	Pathology biopsy report b
 lykopeeni	umol/l	3014117			125	medium	Lycopene bcs lykopeeni in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 0.14-0.95 ; in Plasma bcs no specimen stated in the code and Plasma is the only Lycopene specimen among candidates	doubt: Specimen is not stated in lykopeeni, Finnish testing may use fasting serum rather than plasma.
 s-pcnaab		0	UNDECIDED	Unitless row of s-pcnaab[u/ml] (no values, ref range 0-7, test_outcome N[48]), which is UNDECIDED because the target has no PCNA Ab [Units/volume] concept; like s-fibrilla[] and s-pm-scl[], it takes the concept of its unit row. Options: that [Units/volume] concept if added to the target; 3005605 PCNA extractable nuclear Ab [Presence] in Serum by Immunoassay for both rows (values lost)	202	medium	PCNA extractable nuclear Ab bcs s-pcnaab and LongName S -Jakautuvien solujen tuma-antigeeni, ; [Units/volume] bcs BELOW 97% and ref range 0-7 indicate quantitative units ; in Serum bcs s- prefix (Serum) ; by Immunoassay bcs only quantitative PCNA candidate (note: in_target is FALSE, gap in target)	645806 PCNA extractable nuclear Ab [Measurement] in Serum: Methodless PCNA extractable nuclear Ab [Measurement] in Serum (also in_target FALSE), though [Units/volume] fits ref range 0-7 and BELOW 97% better
 s-rmald3e	u/ml	21494264			143	high	Apple recombinant (rMal d) 3 IgE Ab bcs TEST_NAME s-rmald3e and LongName Omena, rekombinantti (rMal d 3, f435), IgE vasta-aineet ; [Units/volume] bcs UNIT u/ml and numeric deciles [0..0.69] ; in Serum bcs prefix S-	
-verenpainetauti,laajakontrolli		0			225		verenpainetauti,laajakontrolli is a clinical hypertension checkup code rather than a laboratory measurement, and no candidate matches.	
+verenpainetauti,laajakontrolli		0	UNDECIDED	Suggest IGNORE (Bundled test package): extended follow-up (laaja kontrolli) package of hypertension (verenpainetauti) tests, an order of several lab tests with no value of its own (no test_outcome); as verenpainetauti,vuosikontrolli[] and verenpainetauti,erotusdiagnostiikka[]	225		verenpainetauti,laajakontrolli is a clinical hypertension checkup code rather than a laboratory measurement, and no candidate matches.	
 -rsnho		3044254			66	medium	Respiratory syncytial virus RNA bcs rsnh in -rsnho ; [Presence] bcs -o suffix and pos_neg_p NEG 29% ; in Specimen bcs leading - states no specimen ; by NAA with probe detection bcs nh suffix indicates nucleic acid amplification	37021152 Respiratory syncytial virus RNA [Presence] in Respiratory system specimen by NAA with probe detection: Same analyte in Respiratory system specimen, which has 1,529,540 records, though no specimen is stated in -rsnho.
 pt-gluk-r2		3030997			207	medium	Glucose tolerance 3 hours panel bcs pt-gluk-r2 and LongName Pt-Glukoosi-koe, oraalinen, pitkä (long OGTT, typically 3 hours) with no values ; in Serum or Plasma bcs routine OGTT specimen	3029335 Glucose tolerance 4 hours panel - Serum or Plasma: Long OGTT protocols can sometimes extend to 4 hours; 3030737 Glucose tolerance 5 hours panel - Serum or Plasma: Long OGTT protocols can sometimes extend to 5 hours
 u-cr		3035256			117	high	same concept as u-cr[umol/l], the TEST_NAME with a unit	3007171 Chromium [Mass/volume] in Urine: No unit or values are present, so [Mass/volume] cannot be excluded
@@ -11696,7 +11696,7 @@ u-chlamydiatrachomatis,nukleiinihaponosoittaminen(kval)		3024950			170	medium	Ch
 e-coombs-c3d		40758895			23	high	Direct antiglobulin test.complement C3d specific reagent bcs coombs-c3d ; [Presence] bcs POS 12% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)	
 e-coombs-igg		40758897			23	high	Direct antiglobulin test.IgG specific reagent bcs coombs-igg ; [Presence] bcs POS 20% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)	
 koriongonadotropiini,ihmisen,plasma	u/l	3018171			195	high	Choriogonadotropin bcs TEST_NAME koriongonadotropiini,ihmisen ; [Units/volume] bcs UNIT u/l and deciles 3-26520 ; in Serum or Plasma bcs TEST_NAME plasma	
-li-hemafc		0			266		Candidate list lacks a CSF leukocyte surface markers / hematology flow cytometry panel matching Li-hemafc (LongName Li-Leukosyyttien pintamarkkerit, likvor); offered CSF panels are narrower T/B/NK subsets (3965374) or narrative leukemia marker interpretation (3033021)	
+li-hemafc		3966204			266		Candidate list lacks a CSF leukocyte surface markers / hematology flow cytometry panel matching Li-hemafc (LongName Li-Leukosyyttien pintamarkkerit, likvor); offered CSF panels are narrower T/B/NK subsets (3965374) or narrative leukemia marker interpretation (3033021)	
 metisilliiniresistenttistaph.aureus,viljelype		3019902			243	low	Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 96% and N[123] ; in Specimen bcs truncated pe (perineumista) generalized to Specimen since no Perineum candidate exists ; by Organism specific culture bcs viljely (culture)	doubt: Truncated pe likely indicates perineum (perineumista), for which no MRSA in Perineum candidate exists
 p-fidd,tk		3051714			99	medium	Fibrin D-dimer FEU bcs fidd in p-fidd,tk and deciles 0.15-1.56 matching Finnish mg/L FEU scale ; [Mass/volume] bcs deciles 0.15-1.56 ; in Platelet poor plasma bcs p- prefix	3052648 Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU: Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU specifies mg/L target_unit; 3048530 Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma: Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma if reported in DDU rather than FEU
 pt-glukr-0	mmol/l	3007821			6	medium	Glucose bcs gluk in pt-glukr-0 ; [Moles/volume] bcs UNIT mmol/l and deciles 5.4-7.2 ; in Serum or Plasma bcs pt- prefix does not state specimen, Serum or Plasma assumed for OGTT ; --baseline bcs r-0	
@@ -11925,7 +11925,7 @@ glukoosi		3013826			8	medium	same concept as glukoosi[mmol/l], the TEST_NAME wit
 oma-phepoc		3010421			49	high	same concept as oma-phepoc[1], the TEST_NAME with a unit	
 p-alkaalinenfosfataasi	u/l	3035995			120	high	Alkaline phosphatase bcs alkaalinenfosfataasi in p-alkaalinenfosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs prefix p- (Plasma)	
 p-pakk-si		0			55		unidentifiable local code (p-pakk-si) with no LongName, unit, or values and no matching candidate	
-s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm		0			135		Code s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm orders HBsAg + HBcAb (and reflex HBcAbM) in Serum, and no candidate panel covers this analyte combination without adding unrequested markers such as HBsAb or HBeAg/Ab	
+s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm		46237023			135		Code s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm orders HBsAg + HBcAb (and reflex HBcAbM) in Serum, and no candidate panel covers this analyte combination without adding unrequested markers such as HBsAb or HBeAg/Ab	
 ts-makon-d		3035792			28	low	Gene XXX targeted mutation analysis bcs makon (mutaatioanalyysi, kohdennettu = targeted mutation analysis) in ts-makon-d ; in Blood or Tissue bcs ts- prefix (Tissue) ; by Molecular genetics method bcs -d DNA test suffix	3036449 Gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal: Gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal if ts-makon-d reports tested mutations.
 verensopivuuskoe(vainlaboratorionkäyttöön)		3004592			239	medium	Major crossmatch bcs TEST_NAME verensopivuuskoe(vainlaboratorionkäyttöön) translates to blood compatibility test / crossmatch ; [Interpretation] bcs compatibility testing is reported as a qualitative interpretation and no method is stated in the code	doubt: The Finnish name says blood compatibility test (generic Crossmatch) without explicitly specifying Major crossmatch, and generic Crossmatch [Interpretation] is not in the candidate list.
 11736		0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it, so the analyte cannot be identified. Option: map it once the sending lab's local code list names it	3		TEST_NAME 11736 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.	
@@ -11935,27 +11935,27 @@ p-fviiire	%	3019250			107	medium	Coagulation factor VIII activity actual/normal 
 s-alaniini	mmol/l	3009172			86	high	Alanine bcs TEST_NAME s-alaniini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.279-0.496 within ref 0.2-0.58 (279-496 umol/l) ; in Serum or Plasma bcs prefix s- (Serum)	
 s-apolipoproteiinia1	g/l	3008364			87	high	Apolipoprotein A-I bcs apolipoproteiinia1 in s-apolipoproteiinia1 ; [Mass/volume] bcs UNIT g/l, values 1.3-2, and ref range 1.1-2.1 ; in Serum or Plasma bcs prefix s-	
 s-apolipoproteiinib	g/l	3014791			87	high	Apolipoprotein B bcs apolipoproteiinib in s-apolipoproteiinib ; [Mass/volume] bcs UNIT g/l, values 0.6-1.1, and ref range 0.6-1.4 ; in Serum or Plasma bcs prefix s-	
-s-diabetesresistenssi		0			126		s-diabetesresistenssi (serum diabetes resistance score, deciles 60-93) appears to be a multi-biomarker wellness/risk score (e.g. Nightingale) with no matching serum diabetes resistance score concept in the candidates.	
+s-diabetesresistenssi		0	UNDECIDED	Suggest IGNORE (Calculated risk index, not measured): diabetes resistance score of the Nightingale NMR panel (deciles 60-93, no unit), a composite index, like metabolinenikä[] (UNDECIDED with this suggestion); not the type 2 diabetes risk score (s-tyypin2diabetesriskinpisteytys[] on 36659912); the target has no such index concept	126		s-diabetesresistenssi (serum diabetes resistance score, deciles 60-93) appears to be a multi-biomarker wellness/risk score (e.g. Nightingale) with no matching serum diabetes resistance score concept in the candidates.	
 s-fenyylialaniini	mmol/l	3022813			119	high	Phenylalanine bcs TEST_NAME -fenyylialaniini ; [Moles/volume] bcs UNIT mmol/l, values 0.054-0.088 and reference_ranges [0.04,0.09] ; in Serum or Plasma bcs prefix s-	
 s-glukoosi	mmol/l	3013826			8	high	Glucose bcs glukoosi in s-glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 4.5-5.8 and reference ranges [4,6] ; in Serum or Plasma bcs prefix s-	
 s-glykoproteiininasetylaatio	mmol/l	42528887			87	high	GlycA bcs glykoproteiininasetylaatio (glycoprotein acetylation NMR biomarker) ; [Moles/volume] bcs UNIT mmol/l, values 0.75-1.01, and ref range 0.5-1.1 ; in Serum or Plasma bcs prefix s-	
 s-glysiini	mmol/l	3008575			91	high	Glycine bcs glysiini in s-glysiini ; [Moles/volume] bcs UNIT mmol/l and reference range 0.12-0.32 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum	
 s-hdl-kolesteroli	mmol/l	3023602			206	high	Cholesterol in HDL bcs hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.1-2.1 and ref AF[1.2,] AM[1,] ; in Serum or Plasma bcs prefix s- (Serum)	
-s-healthindex(nhi)		0			130		s-healthindex(nhi) (Nightingale Health Index, NMR composite health score in serum, deciles 61-87) has no matching concept in the candidate list	
+s-healthindex(nhi)		0	UNDECIDED	Suggest IGNORE (Calculated risk index, not measured): Nightingale Health Index (NHI), a composite score of the Nightingale NMR panel (deciles 61-87, no unit), like metabolinenikä[] (UNDECIDED with this suggestion); the target has no health index concept (findConcepts health index: only questionnaire and Prostate health index)	130		s-healthindex(nhi) (Nightingale Health Index, NMR composite health score in serum, deciles 61-87) has no matching concept in the candidate list	
 s-isoleusiini	mmol/l	3004254			89	high	Isoleucine bcs -isoleusiini in s-isoleusiini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.039-0.081 ; in Serum or Plasma bcs s- prefix (Serum)	
 s-klotsapiini	umol/l	3000081			92	high	cloZAPine bcs s-klotsapiini ; [Moles/volume] bcs UNIT umol/l and deciles [0.8..3] ; in Serum or Plasma bcs s- Serum prefix	
-s-kolesterolitasapaino		0			206		s-kolesterolitasapaino (serum cholesterol balance, deciles 50-92, likely a 0-100 composite index from the Nightingale NMR panel) has no matching candidate concept in the retrieved table.	
+s-kolesterolitasapaino		0	UNDECIDED	Suggest IGNORE (Calculated risk index, not measured): cholesterol balance score of the Nightingale NMR panel (deciles 50-92, no unit), a composite index, like metabolinenikä[] and s-rasvahappotasapaino[] (UNDECIDED); the target has no cholesterol balance index concept	206		s-kolesterolitasapaino (serum cholesterol balance, deciles 50-92, likely a 0-100 composite index from the Nightingale NMR panel) has no matching candidate concept in the retrieved table.	
 s-ldl-kolesteroli	mmol/l	3001308			206	high	Cholesterol in LDL bcs ldl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.9-3.8 and ref [,3] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code	
 s-monityydyttymättömienrasvahappojensuhdekerta		0	UNDECIDED	Serum ratio of polyunsaturated to monounsaturated fatty acids (deciles 1.42-2.1, no unit), sibling of the s- fatty acid codes; the target has no PUFA/MUFA ratio concept and none exists in LOINC (Hecate); options: a PUFA/MUFA ratio concept if one is added to the target	176		Ratio of polyunsaturated to monounsaturated fatty acids in serum (values 1.42-2.1); search returned no polyunsaturated-to-monounsaturated fatty acid ratio candidate	
 s-ngkokonaiskolesteroli	mmol/l	3019900			206	high	Cholesterol bcs kokonaiskolesteroli (ng prefix denotes Nightingale NMR platform) ; [Moles/volume] bcs UNIT mmol/l, deciles 3.8-6.3 and ref [,5] ; in Serum or Plasma bcs prefix s- (Serum)	
-s-nightingale-mittaus		0			234		No candidate represents an NMR metabolomics panel (s-nightingale-mittaus); search returned unrelated metabolic, acylcarnitine, and vitamin B3 panels.	
+s-nightingale-mittaus		0	UNDECIDED	Suggest IGNORE (Bundled test package): order of the Nightingale NMR blood test (mittaus = measurement), whose results come under their own codes (s-leusiini, s-glukoosi, s-hdl-kolesteroli, ... all on the same 245 subjects, MAPPED); no value of its own; as fs-nightingale[]	234		No candidate represents an NMR metabolomics panel (s-nightingale-mittaus); search returned unrelated metabolic, acylcarnitine, and vitamin B3 panels.	
 s-omega-3-rasvahapot	mmol/l	3032325			176	high	Omega 3 fatty acids (w3) bcs TEST_NAME s-omega-3-rasvahapot ; [Moles/volume] bcs UNIT mmol/l and reference_ranges 0.2-0.5 (deciles 0.4-0.9) ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum	
 s-omega-6-rasvahappojensuhdenomega-3-rasvahappo		3053248			176	medium	Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) bcs TEST_NAME s-omega-6-rasvahappojensuhdenomega-3-rasvahappo ; [Molar ratio] bcs deciles 5.5-11 and standard molar reporting of serum fatty acids ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum	doubt: TEST_NAME does not explicitly state molar vs mass ratio and UNIT is empty, though 3053248 is the only Serum or Plasma candidate
 s-rasvahappotasapaino		0	UNDECIDED	Serum fatty acid balance (rasvahappotasapaino) of the s- fatty acid profile, an index of deciles 52-89 with no unit; its formula is not known (no Finnish source found) and the target has no fatty acid balance or index concept; options: none in the target	225		s-rasvahappotasapaino (values 52 to 89) represents an unspecified fatty acid balance/ratio index, and no matching fatty acid ratio or index concept is in the candidates.	
-s-sydämenikä		0			109		s-sydämenikä means serum heart age (value_deciles 37-69.5 years) and the search returned no concept for Heart age or cardiovascular age	
+s-sydämenikä		0	UNDECIDED	Suggest IGNORE (Calculated risk index, not measured): heart age (years, deciles 37-69.5) of the Nightingale NMR panel, as metabolinenikä[] (metabolic age, UNDECIDED with this suggestion); the target has only QRISK heart ages (44806122 QRISK2 calculated heart age, 608489 QRISK3 Healthy Heart Age), a different model	109		s-sydämenikä means serum heart age (value_deciles 37-69.5 years) and the search returned no concept for Heart age or cardiovascular age	
 s-sydäntautiriski	%	1988260			246	low	Cardiovascular disease 10Y risk bcs TEST_NAME s-sydäntautiriski (10Y timeframe not explicitly stated) ; [Likelihood] bcs UNIT %, value_deciles 0.98-18.36, and reference_ranges 0-100 ; no serum system in candidate though s- prefix states Serum	4201940 Coronary heart disease risk: SNOMED Coronary heart disease risk does not impose an unstated 10Y horizon, though it lacks the [Likelihood] property.
 s-sydäntautiriskinpisteytys		609162			246	low	Atherosclerotic cardiovascular disease risk assessment score bcs TEST_NAME s-sydäntautiriskinpisteytys and value_deciles 50-87 indicate a numeric risk score ; no serum system in SNOMED candidate though s- prefix states Serum	doubt: The exact serum-based metabolomic risk score concept (values 50-87) is absent from the candidate list and may not exist in LOINC.
-s-tulehdus		0			126		s-tulehdus (serum inflammation score, deciles 58-85) has no matching serum inflammation score concept in the candidates (only Blood mRNA severity or liver necroinflammatory qualitative concepts were returned).	
+s-tulehdus		0	UNDECIDED	Suggest IGNORE (Calculated risk index, not measured): inflammation score of the Nightingale NMR panel (deciles 58-85, no unit), a composite index (GlycA, s-glykoproteiininasetylaatio[mmol/l], is reported under its own code on 42528887), like metabolinenikä[] (UNDECIDED); the target has no inflammation index concept	126		s-tulehdus (serum inflammation score, deciles 58-85) has no matching serum inflammation score concept in the candidates (only Blood mRNA severity or liver necroinflammatory qualitative concepts were returned).	
 s-tyrosiini	mmol/l	3004955			91	high	Tyrosine bcs tyrosiini in s-tyrosiini ; [Moles/volume] bcs UNIT mmol/l and reference range 0.04-0.1 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum	
 s-tyydyttyneetrasvahapot	mmol/l	3032897			176	high	Saturated fatty acids bcs TEST_NAME s-tyydyttyneetrasvahapot ; [Moles/volume] bcs UNIT mmol/l and reference_ranges 2.5-5.5 (deciles 3.1-5.3) ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum	
 s-tyypin2diabetesriski	%	36031264			246	low	Diabetes 8Y risk bcs TEST_NAME s-tyypin2diabetesriski (Type 2 specified in code, 8Y horizon not stated) ; [Likelihood] bcs UNIT %, value_deciles 1.03-11.68, and reference_ranges 0-100 ; no serum system in candidate though s- prefix states Serum	doubt: The candidate specifies an 8Y timeframe and generic Diabetes rather than Type 2 diabetes risk from serum biomarkers.
@@ -11970,7 +11970,7 @@ ab-ph-vt		3019977			128	high	pH bcs ph in ab-ph-vt and values 7.356-7.502 ; [pH]
 covid-19,vieritesti		723477			250	low	SARS-CoV-2 (COVID-19) Ag bcs covid-19 in TEST_NAME with vieritesti suggesting rapid antigen POCT ; [Presence] bcs pos_neg_p POS 17%, NEG 80% ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs vieritesti	706163 SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection: Could be a rapid point-of-care PCR/NAA RNA test rather than an antigen test since TEST_NAME does not specify Ag vs RNA; 1259611 SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen: SARS-CoV-2 RNA presence without specified method if vieritesti is rapid molecular
 ekg-48a		3010479			244	medium	ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-48a and LongName EKG, pitkäaikaisrekisteröinti (48 h), analysointi, lausunto denote a 48h Holter study (analysis and report) ; no property or specimen bcs study-level order with no unit or values	4205487 Holter monitor test interpretation: LongName specifies analysointi, lausunto without kytkentä (hookup), which could correspond to Holter monitor test interpretation if only the interpretation step is recorded.
 pef-ras		618886			231	low	Peak expiratory flow rate bcs pef- in TEST_NAME and Uloshengityksen huippuvirtaus in LongName ; after exercise bcs -ras in TEST_NAME and rasituskoe in LongName (sarjamittaus not captured by candidate)	doubt: LongName states sarjamittaus, rasituskoe (serial exercise challenge panel), whereas 618886 is a single post-exercise SNOMED measurement and no LOINC PEF exercise concept is in the candidates; 3033688 Peak flow meter device panel: Captures the serial panel aspect of sarjamittaus, though misses exercise challenge
-s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	0			240		No candidate matches branched-chain amino acids sum (s-haaraketjuistenaminohappojen(leusiini+isole, value_deciles [0.331..0.553] mmol/l); candidates only offer total Amino acids (incompatible concentration range) or individual leucine, isoleucine, and valine.	
+s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	0	UNDECIDED	Total branched-chain amino acids (leucine+isoleucine+valine) of the Nightingale NMR panel: median 0.409 mmol/l equals the sum of the sibling medians s-leusiini 0.120 + s-isoleusiini 0.055 + s-valiini 0.233 (MAPPED on 3006889, 3004254, 3007430); the target has no serum BCAA total concept (only 36660297 Branched chain amino acid panel - DBS, a panel on dried blood spot). Options: a BCAA sum concept if one is added to the target	240		No candidate matches branched-chain amino acids sum (s-haaraketjuistenaminohappojen(leusiini+isole, value_deciles [0.331..0.553] mmol/l); candidates only offer total Amino acids (incompatible concentration range) or individual leucine, isoleucine, and valine.	
 s-kokonaisrasvahapot	mmol/l	3016103			176	high	Fatty acids bcs TEST_NAME s-kokonaisrasvahapot (total fatty acids) ; [Moles/volume] bcs UNIT mmol/l and reference_ranges 7.3-16.8 (deciles 10.5-16.3) ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum	
 s-leusiini	mmol/l	3006889			89	high	Leucine bcs -leusiini in s-leusiini ; [Moles/volume] bcs UNIT mmol/l and deciles 0.095-0.167 ; in Serum or Plasma bcs s- prefix (Serum)	
 s-omega-3-rasvahappojensuhdekokonaisrasvahappoi	%	0	UNDECIDED	Serum omega-3 fatty acids as % of total fatty acids (deciles 3.6-6.8), as s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%] 36305503; the target has no Omega 3 fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032325; 36303453 Omega-3 (EPA+DHA) index covers only EPA+DHA	176		Omega-3 fatty acids as a percentage of total fatty acids (% in UNIT, values 3.6-6.8); candidate 3032325 is [Moles/volume] rather than %, and candidate 36303453 (Omega-3 EPA+DHA index) covers only EPA+DHA rather than total omega-3	
@@ -12507,7 +12507,7 @@ ts-fnab-p		3043109			58		search returned only site-specific fine needle aspirate
 u-kemvt,leu		3000348			10	medium	Leukocyte esterase bcs leu in urine dipstick ; [Presence] bcs pos_neg_p POS 39%, NEG 34% with no unit or value_deciles ; in Urine bcs u- prefix ; by Test strip bcs kemvt (chemical urine strip test)	doubt: value_missing_p is 74.55% though no numeric deciles or unit are present and results are dipstick POS/NEG/ordinal
 -mycobacteriumtuberculosis,pikavärjäys		3027744			212	medium	Microscopic observation [Identifier] bcs TEST_NAME states mycobacteriumtuberculosis, pikavärjäys (rapid stain) ; in Specimen bcs leading '-' indicates unspecified specimen ; by Acid fast stain bcs mycobacterial rapid staining uses acid-fast stain	
 14286	ng/l	0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in ng/l (deciles 3820-12400, median 7530; 219 results, 213 subjects; no flags or reference range); no common ng/l lab test has this range, so the analyte cannot be identified. Map it once the sending lab's local code list names it	2		TEST_NAME 14286 is an opaque numeric code with no LongName or reference_ranges; ng/l with deciles 3823-12390 cannot identify the analyte and no candidate fits	
-b-genesik		0			125		Catch-all administrative/ordering code (b-genesik = blood genetic special test) with no identifiable analyte, unit, or values.	
+b-genesik		0	UNDECIDED	Genetic special test order (genesik, geneettinen erikoistutkimus) on blood, as bm-genesik[]: the gene, method and result are not stated (no LongName, no value, no test_outcome); not found in a Finnish catalogue. Options: a molecular genetics report concept of the right gene once known; or Suggest IGNORE (Bundled test package) if it is only an order of other genetic tests	125		Catch-all administrative/ordering code (b-genesik = blood genetic special test) with no identifiable analyte, unit, or values.	
 hoitajienu-suhti,kemseul		3000330			134	high	Specific gravity bcs suhti (suhteellinen tiheys) and deciles 1.01-1.025 in 0.005 steps ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)	3033543 Specific gravity of Urine: Plain Specific gravity of Urine if kemseul is not treated as specifying test strip
 li-unäkö-s		3033870			124	low	Appearance bcs unäkö ; of Spun bcs suffix -s (supernatantti/sentrifugoitu, as opposed to -n natiivi) ; Cerebral spinal fluid bcs prefix li-	3023410 Appearance of Cerebral spinal fluid: If the local suffix -s does not indicate centrifuged supernatant (the suffix table decoded it as stimulated), the plain CSF appearance concept would fit.
 pt-dopatrg		0	UNDECIDED	Suggest IGNORE (Diagnostic procedure, not lab test): pt-dopatrg is a brain dopamine transporter SPECT (DaTscan, nuclear medicine imaging), like pt-psmapet[] that a person set IGNORE with this reason and pt-fdg-pet[], pt-luustog[] (UNDECIDED, Suggest IGNORE); no value, no test_outcome, no lab specimen	19		pt-dopatrg is a brain dopamine transporter nuclear imaging study (DaTscan / SPECT), and no imaging or dopamine transporter candidate exists in the candidate table (only urine/blood dopamine assays and infusion tests)	
@@ -12985,7 +12985,7 @@ s-raskaudenaikaisetinfektioseulonnat		1761394			238		s-raskaudenaikaisetinfektio
 u-chl.trach.janeisser.gonorrh.nukl.happo(kval)		42868635			171	medium	Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trach.janeisser.gonorrh in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukl.happo(kval) in TEST_NAME	doubt: nukl.happo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list
 u-chlamydiatrachomatisjaneisseriagonorrhoeaennukleiinihappo(kval),virtsa		42868635			171	medium	Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae in TEST_NAME ; in Urine bcs u- prefix, prefix_meaning Urine, and ,virtsa in TEST_NAME ; by NAA with probe detection bcs nnukleiinihappo(kval) in TEST_NAME	doubt: nnukleiinihappo(kval) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list
 u.-bil-o		3011258			131	high	Bilirubin.total bcs 'bil' in 'u.-bil-o' ; [Presence] bcs suffix '-o' (qualitative) and pos_neg_p POS 21%, NEG 79% ; in Urine bcs 'u.-' (Urine); no method stated in code	
-verenpainetauti,erotusdiagnostiikka		0			215		verenpainetauti,erotusdiagnostiikka is a Finnish clinical laboratory order bundle for differential diagnosis of hypertension; retrieved candidates are blood pressure measurement panels or urine anti-hypertensive drug screens rather than a lab panel	
+verenpainetauti,erotusdiagnostiikka		0	UNDECIDED	Suggest IGNORE (Bundled test package): differential diagnosis (erotusdiagnostiikka) package of hypertension (verenpainetauti) tests, an order of several lab tests with no value of its own (no test_outcome); as verenpainetauti,laajakontrolli[] and verenpainetauti,vuosikontrolli[]	215		verenpainetauti,erotusdiagnostiikka is a Finnish clinical laboratory order bundle for differential diagnosis of hypertension; retrieved candidates are blood pressure measurement panels or urine anti-hypertensive drug screens rather than a lab panel	
 -pnjiag		3003221			238	medium	Pneumocystis jirovecii Ag bcs -pnjiag and LongName Pneumocystis jirovecii, antigeeni ; [Presence] bcs antigen detection with no numeric values ; in Specimen bcs no specimen stated in code or LongName ; no method bcs none stated	3022369 Pneumocystis jirovecii Ag [Presence] in Specimen by Immunofluorescence: Pneumocystis jirovecii antigen testing is often performed by immunofluorescence, though the code does not state the method.
 hoitajienu-kemseul		3037467			134	high	Urinalysis macro (dipstick) panel bcs kemseul (kemiallinen seulonta = chemical dipstick screening) ; in Urine bcs u- prefix	
 käsittely		0			242		Not a laboratory test: käsittely means specimen processing/handling	
@@ -13458,7 +13458,7 @@ s-sfit1	ng/l	44816654			237	high	Soluble fms-like tyrosine kinase-1 bcs s-sfit1 
 strepa-pikatesti,tth		21491660			250	medium	Streptococcus pyogenes Ag bcs strepa in TEST_NAME ; [Presence] bcs pos_neg_p POS 13%, NEG 73% ; in Throat bcs standard throat swab specimen for strepa ; by Rapid immunoassay bcs pikatesti in TEST_NAME	3033319 Streptococcus pyogenes Ag [Presence] in Throat: Streptococcus pyogenes Ag [Presence] in Throat without method (993k records); 3017906 Streptococcus pyogenes Ag [Presence] in Specimen by Immunoassay: in Specimen by Immunoassay since specimen is not explicitly named in TEST_NAME
 -polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.		0			163		code states quantitative PCR for both JCV and BKV (polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.) ; search returned only qualitative [Presence] concepts (1176173) and no quantitative concept or quantitative panel for BK and JC virus DNA	
 11624		0			2		TEST_NAME 11624 is an opaque numeric code with no LongName, no UNIT, no value_deciles, and no reference_ranges	
-b-panel-l		0			58		generic local panel code in Blood (b-panel-l) without specifying which analytes are bundled, so no specific panel candidate can be chosen	
+b-panel-l		0	UNDECIDED	b-panel-l (with b-panel-s, UNDECIDED with this reason, b-panel-m and b-panel-d) is a blood panel order whose content is not stated (no LongName, no value, test_outcome N[77]); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order	58		generic local panel code in Blood (b-panel-l) without specifying which analytes are bundled, so no specific panel candidate can be chosen	
 ekg-24o		3010479			244	medium	ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-24o and LongName EKG, pitkäaikaisrekisteröinti (24 h), kytkentä, analysointi ilman lausuntoa denote 24h Holter ECG recording and analysis ; no property or specimen bcs study-level order with no unit or values	
 fev/brdil		42868459			99	medium	FEV1/FVC bcs fev and deciles 56-86 ; --post bronchodilation bcs /brdil in fev/brdil	4250005 Forced expiratory volume 1 (FEV1)/ forced vital capacity (FVC) ratio after bronchodilator: SNOMED FEV1/FVC ratio after bronchodilator
 fev1/brdil		0			99		Candidate list lacks FEV1 post bronchodilation measured/predicted; deciles 54-106 show % predicted rather than absolute FEV1 volume (3023550) or predicted value (3022830)	
@@ -16531,7 +16531,7 @@ vb-vekaas5,agapk	mmol/l	0
 vb-vekaas5,cl-	mmol/l	0						
 vb-vekaas5,glu	mmol/l	0						
 vb-vekaas5,lac	mmol/l	0						
-verenpainetauti,vuosikontrolli		0						
+verenpainetauti,vuosikontrolli		0	UNDECIDED	Suggest IGNORE (Bundled test package): yearly follow-up (vuosikontrolli) package of hypertension (verenpainetauti) tests, an order of several lab tests with no value of its own (no test_outcome); as verenpainetauti,laajakontrolli[] and verenpainetauti,erotusdiagnostiikka[]				
 virtsankemiallinenseulontaliuskatestillä		0						
 -infabrsv		0						
 21742		0						
@@ -16590,7 +16590,7 @@ as-neutrofiilitjaeosinofiilit	%	0
 b-diffi,l-sauv	%	0						
 b-glukoche		0						
 b-mrd-vs		0						
-b-panel-d		0						
+b-panel-d		0	UNDECIDED	b-panel-d (with b-panel-s, UNDECIDED with this reason, b-panel-m and b-panel-l) is a blood panel order whose content is not stated (no LongName, no value, no test_outcome); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order				
 b-perusverenkuvajatrombosyytit,paketti		0						
 b-vervi3		0						
 di-k	mmol/l	0						
@@ -17098,7 +17098,7 @@ b-mutaatiotutkimus,veri		0
 b-p2y12	%	0						
 crp-vier		0						
 f-rotavirusnukleiinihappo		0						
-fs-nightingale		0						
+fs-nightingale		0	UNDECIDED	Suggest IGNORE (Bundled test package): order of the Nightingale NMR blood test on fasting serum, whose results come under their own codes (as s-nightingale-mittaus[]); no value of its own				
 glukoosi-koe,oraalinen,lyhyt(0,2h)		0						
 hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus		0						
 hpvnhoj		0						
@@ -17111,7 +17111,6 @@ koriongonadotropiini(kval),(raskaustesti),virtsasta		0
 l-eosonofiilit		0						
 l-erytroblastit		0						
 l-metamyelosyytit,mikroskopointi		0						
-li-hemafc	form	0						
 metamyelosyytit,käsidiffi(),osatutk.b-diffi	%	0						
 myelosyytit,käsidiffi(),osatutk.b-diffi	%	0						
 o2-virt	l	0						
@@ -17351,7 +17350,7 @@ verikaasut,elektrolyytitym.(teho,lapset),kapillaariveri		0
 11556		0						
 11659		0	UNDECIDED	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; only BELOW results (58), no value; it follows 11659[ug/l], left undecided (values 0.1-9.43 ug/l with 89% abnormal flags that do not identify the analyte)				
 4038bl-bal-1		0						
-af-hemafc		0						
+af-hemafc		3966204						
 afos-is,luustoperäinen	u/l	0						
 afos-is,maksaperäinen1	u/l	0						
 b-dcmmut		0						
@@ -18030,7 +18029,6 @@ ama-m2		0
 b-aborhn		0						
 b-dio2-d		0						
 b-ghb-a1c	mmol	0						
-b-hemafc	form	0						
 b-jcab		0						
 b-neutrofiilit,b-diffiosatutkimus2225diffi	e9/l	0						
 b-siklosporiinia,massaspektrometrinen		0						
@@ -23665,7 +23663,7 @@ fs-kolesterolikela65	mmol/l	0
 fs-kreatiniinikela65	umol/l	0						
 fs-pcb		0						
 fs-rauta		0						
-gastropanelilaaja		0						
+gastropanelilaaja		0	UNDECIDED	Extended (laaja) GastroPanel order (pepsinogen I, pepsinogen II, gastrin-17, Helicobacter pylori IgG antibodies), as fp-gastpan[] (UNDECIDED), no value (test_outcome N[6]); the target has no GastroPanel concept. Options: none in the target; one component would drop the others; or Suggest IGNORE (Bundled test package)				
 gcvi		0						
 genetiikanesikäsittely,luuytimestä		0						
 glukoosi-koe(0,2h)		0						
@@ -25489,7 +25487,7 @@ troponiinit,pikatutkimus	ng/l	0
 ts-kudosnäytt.histolog.tutk.suppealeikk.prep.		0						
 ts-mitoent		0						
 ts-ngspmt1		0						
-ts-panel-m		0						
+ts-panel-m		0	UNDECIDED	Suggest IGNORE (Histology/pathology procedure, the reason a person gave to the sibling ts-panel-l[]): generic tissue panel order (ts-panel-s/m/l) whose stains or analytes are not stated; no LongName, no value, no test_outcome				
 ttilmanp		0						
 tuberkuloosibakteeri,herkkyysmääritys,laaja		0						
 tuhkarokkovirus,iggvasta-aineet,seerumista		0						
@@ -26213,7 +26211,7 @@ fibtem/a5		0
 fish,multippelimyelooma,luu		0						
 fl-strb-k		0						
 fp-fras		0						
-fp-gastropanel		0						
+fp-gastropanel		0	UNDECIDED	GastroPanel order (fasting plasma pepsinogen I, pepsinogen II, gastrin-17 and Helicobacter pylori IgG antibodies), as fp-gastpan[] (UNDECIDED), no value; the target has no GastroPanel concept. Options: none in the target; one component (3033888 Pepsinogen I, 3022426 Pepsinogen II, 3010370 Gastrin) would drop the others; or Suggest IGNORE (Bundled test package)				
 fp-non-hdl-kolesteroli,plasmasta,laskennallinen	mmol/l	0						
 fp-stearidonihappo	%	0						
 gliadiinipeptidit,deamidoidut,igg-vasta-aineet		0						
@@ -26616,7 +26614,6 @@ zb-happamuusaste		0
 4076pf-sy		0						
 acinetobactercalcoaceticus-baumanniicomplex,nukleiinihappo		0						
 af-eos	%	0						
-af-hemafc	form	0						
 af-ly	%	0						
 af-prot	g/l	0						
 aktiv-cd4		0						
@@ -27157,7 +27154,7 @@ troponiinit,vieritutkimus,plasmasta	ng/l	0
 tryptofaani	umol/l	0						
 ts-histologinentutkimus,suppealeikkauspreparaat		0						
 ts-kolonoskopianhistologinentutkimus		0						
-ts-panel-s		0						
+ts-panel-s		0	UNDECIDED	Suggest IGNORE (Histology/pathology procedure, the reason a person gave to the sibling ts-panel-l[]): generic tissue panel order (ts-panel-s/m/l) whose stains or analytes are not stated; no LongName, no value, no test_outcome				
 tsh-resektorivasta-aineet		0						
 tth-pika-raskaustestihcg		0						
 tutk50092		0						
@@ -28484,7 +28481,7 @@ s-vesirokkovirus,iggvasta-aineet(eia)	iu/l	0
 s-vihpipe	u/ml	0						
 s-vlf+dmv	nmol/l	0						
 s-yersiniaenterocolitica0:3va:t/yersiniava		0						
-s/p-hae		0						
+s/p-hae		3003245						
 sapututkimusneuvolalletr1seulvarten		0						
 seeruminkalsium-ioni.aktuaali		0						
 seksitautientestipakettinainenasiakaspaketti		0						
@@ -28816,7 +28813,7 @@ fs-verenpainealkututkimukset		0
 fs-zn	umol/l	0						
 fvspiro	%	0						
 gammaglobuliini	g/l	0						
-gastropanel-tutkimus		0						
+gastropanel-tutkimus		0	UNDECIDED	GastroPanel study order (pepsinogen I, pepsinogen II, gastrin-17, Helicobacter pylori IgG antibodies), as fp-gastpan[] (UNDECIDED), no value; the target has no GastroPanel concept. Options: none in the target; one component would drop the others; or Suggest IGNORE (Bundled test package)				
 gastroskopia		0						
 geenineksonienemäsmuut.japientenkopiolukumuut.tutkimusngs-menetelmällä		0						
 ghb-a1c-pi	%	0						
