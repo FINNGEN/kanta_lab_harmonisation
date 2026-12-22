@@ -55,7 +55,9 @@ askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askiv
 askivuosia	u/24h	0755520	Batch error fixing	Pack-years count, the unit is meaningless; unitFix u/24h to no unit	medium	1
 astmatesti	u	0755520	Batch error fixing	Asthma control test score, the unit is meaningless; unitFix u to no unit	medium	1
 b-acinetobactercalcoaceticus-baumannii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-adp	auc	d18d8a1	Fix errors one by one	Multiplate ADP area under curve in U (deciles 9-83, same scale as b-mpadp[u]) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-aspi	auc	d18d8a1	Fix errors one by one	Multiplate ASPI area under curve in U (deciles 7-105) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-asyykar		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-bcr-qr	form	66c8627	Fix errors one by one	'form' is not a unit and no record carries a value (as in b-bcr-qr[]); unit removed so it joins b-bcr-qr[] on the same concept	medium	1
 b-cardiac,ckmb		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
@@ -137,6 +139,7 @@ b-mito		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the ED
 b-mito.		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-mon,tmd	e3/ul	3006e50	Batch error fixing	Unit e3/ul had no rule for Number Concentration; rule added (e3/ul = 10*9/L)	high	1
 b-morfo	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+b-mpadp	u	d18d8a1	Fix errors one by one	Multiplate ADP in U on the right concept, but no rule from u; concept rule u -> 10*3.[arb'U]/L x1, as b-multiplateadp[] already MAPPED there (deciles 16-74)	high	1
 b-ndm,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-niptdel		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-niptseu		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -173,7 +176,10 @@ b-streptococcuspyogenes		d7f6895	Batch error fixing	The prefix covers the has_sy
 b-temp		0755520				
 b-temp	°c	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 b-tni		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
+b-trap	auc	d18d8a1	Fix errors one by one	Multiplate TRAP-6 area under curve in U (deciles 29-126) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-tromabo		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-trveadp	pru	d18d8a1	Fix errors one by one	VerifyNow PRU (deciles 20-216) is another instrument and scale than the Multiplate U of 3042234, and the target has no VerifyNow concept; a person must choose	medium	1
+b-trveasa	au	d18d8a1	Fix errors one by one	VerifyNow ARU (deciles 374-567) is another instrument and scale than the Multiplate U of 3039998, and the target has no VerifyNow concept; a person must choose	medium	1
 b-vana/b-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-vasseu2		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-verab-o		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
