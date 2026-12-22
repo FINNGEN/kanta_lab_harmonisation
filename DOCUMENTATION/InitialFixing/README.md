@@ -1519,3 +1519,22 @@ concept); `ts-vgh-ml` and `bm-vgh-ml` are not identified. Reported: `-lisävasta
 
 Result: 12 pairs MAPPED (2,787 records), 11 UNDECIDED (3,465 records; 4 of them Suggest IGNORE, 2,249 records).
 NOT-MAPPED 15,750 -> 15,727.
+
+## samples-admin-3 (`5a66ade`)
+
+Pairs: `b-dnaex[]`, `b-dnaex[form]`, `b-edta-blo`, `p-edtapak`, `b-finngen`, `b-edtatutk`, `s-seer.tip`, `s-kemkäs`,
+`ab-bio-0`, `sitrver3.8`, `s-talteen`, `pt-biopankkinäyte`, `näytteenot`, `b-edtaproj`, `b-edta5/4`, `s-pakkasn`,
+`näytteenottoislab`, `s-10mlgeel`, `-lisävastaus2laskutuskuitatullenäytteelle`, `lisävastauslaskutuskuitatullenäytteelle`,
+`-kiire`, `sjukhus`, `p-laboratorio`, `s-biol`, `biopctdna`, `paxgene`, all `[]` unless stated.
+
+None has a value, only N flags or none. The DNA extraction, EDTA, citrate and gel tubes, frozen and saved samples, biobank
+samples (bio series, FinnGen, PAXgene, ctDNA), sample handling and sampling codes are left UNDECIDED with "Suggest IGNORE
+(Sample collection/processing code)" (20 pairs), as `b-edta[]`, `s-pakkas[]`, `s-talt.kn[]`, `b-bio[]`, `biopdna[]` and
+the IGNORE rows `näyte[]`, `näytteenotto[]`, `s-prkäsit[]`; the urgency, location (`sjukhus`, Swedish for hospital) and
+report billing codes with "Suggest IGNORE (Non-test metadata/admin field)" (4), as `kiire[]`, `pt-kiire[]`, `lisävast[]`.
+`s-biol` rests on its batch group and name only (medium). `s-seer.tip` (702 records from 40 subjects) and
+`p-laboratorio` could not be identified (no Finnish source found) and are left UNDECIDED. No side effects. Still
+NOT-MAPPED, same kind: `verinäyte[]`, `b-edta2[]`, `p-edta2[]`, `s-extra2[]`, `s-vara[]`, `p-pbmcbio[]`, `li-bio[]`.
+
+Result: 0 pairs MAPPED, 26 UNDECIDED (16,218 records; 24 of them Suggest IGNORE, 14,915 records). NOT-MAPPED
+15,727 -> 15,701.
