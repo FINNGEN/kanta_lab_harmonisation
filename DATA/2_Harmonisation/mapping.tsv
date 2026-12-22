@@ -6783,7 +6783,6 @@ u-alb/kre		3020682			211	high	same concept as u-alb/kre[mg/mmol], the TEST_NAME 
 u-alb/kre,u-alb/krea		3020682						
 u-alb/krea		3020682			211	high	same concept as u-alb/krea[mg/mmol], the TEST_NAME with a unit	
 u-albkre		3020682			192	high	same concept as u-albkre[mg/mmol], the TEST_NAME with a unit	
-u-albkrea		3020682			211	high	same concept as u-albkrea[mg/mmol], the TEST_NAME with a unit	
 u-albkres		3020682						
 u-albumiini		3012516			89	high	same concept as u-albumiini[mg/l], the TEST_NAME with a unit	
 u-albumiini(kval)		3025987			192	high	Albumin bcs 'albumiini' ; [Presence] bcs '(kval)', value_missing_p 93.83%, and POS 23% / NEG 75% ; in Urine bcs 'u-' ('Urine')	
@@ -8159,7 +8158,7 @@ u-chlamydiatrachomatis,nukleiinihappo(kval)		3024950			170	high	Chlamydia tracho
 hemoglobiini(totaali),kapillaariveri	g/l	3006184			258	high	Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles 99-160 ; in Capillary blood bcs ,kapillaariveri	
 s-gamma-fraktio	g/l	3023465			194	medium	Gamma globulin bcs gamma-fraktio ; [Mass/volume] bcs UNIT g/l and values [3.7..15.7] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio denotes serum protein electrophoresis fraction	1091526 Gamma globulin [Mass/volume] in Serum or Plasma: Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from fraktio
 s-transferriinireseptori	mg/l	3015399			194	high	Transferrin receptor.soluble bcs s-transferriinireseptori (serum TfR is soluble) ; [Mass/volume] bcs UNIT mg/l and values [2.3..7] with ref [1.7,4.1] ; in Serum or Plasma bcs s- prefix	
-u-albumiininjakreatiniininsuhde,klooni		3020682			192	high	Albumin/Creatinine bcs 'albumiininjakreatiniininsuhde' ; [Ratio] bcs values 0.4-12.3 and reference range [,3] matching mg/mmol (= g/mol) ; in Urine bcs 'u-' ('Urine')	
+u-albumiininjakreatiniininsuhde,klooni	mg/mmol	3020682			192	high	Albumin/Creatinine bcs 'albumiininjakreatiniininsuhde' ; [Ratio] bcs values 0.4-12.3 and reference range [,3] matching mg/mmol (= g/mol) ; in Urine bcs 'u-' ('Urine')	
 s-vlseabm		3008230			37	medium	same concept as s-vlseabm[au/ml], the TEST_NAME with a unit	3035695 Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay: Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay has much higher record_count (250,920), though no method is stated in code
 s-keliakiaseulonta		36660697			217	medium	Celiac disease serology panel bcs s-keliakiaseulonta (serum celiac screening) orders a serology panel with no values ; in Serum bcs the s- prefix states Serum	4310351 Celiac disease screen: SNOMED Celiac disease screen has 83,730 network records if a general screen concept is preferred
 b-bakteeri,veriviljely		3023368			183	high	Bacteria identified bcs bakteeri in TEST_NAME ; in Blood bcs b- prefix and veriviljely ; by Culture bcs veriviljely in TEST_NAME	
