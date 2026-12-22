@@ -553,6 +553,7 @@ fosfatidyylietanoli,veri		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unma
 fosfatidyylietanoli,veri	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
 fras,oksidatiivinenstressi		6a4662f	Map NOT-MAPPED by records	FRAS oxidative stress test (reactive oxygen metabolites), no concept in the target; left UNDECIDED	high	1
 fs-bkarot	umol/l	6c08596	Fix errors one by one	The SNOMED beta-carotene concept had no target unit and no LOINC beta-carotene exists; it gets umol/L with a umol/l x1 rule	high	1
+fs-ca++/7.40		49bf5ac	Fix errors one by one	No unit given; ionized calcium pH 7.4 deciles 1.18-1.32 and range 1.16-1.3 are mmol/l as the other pairs of 3016431; unit fixed to mmol/l (x1), now AGREE (KS 0.2)	high	1
 fs-kol/hdl/mbo		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesteroli/hdl-kolesteroli-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -918,8 +919,10 @@ s-borrabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3
 s-borrabm	au/ml	48bd32d				
 s-borrabm	responseequivalent/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-borrabm	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-ca++/7.40		49bf5ac	Fix errors one by one	No unit given; ionized calcium pH 7.4 deciles 1.18-1.32 and range 1.16-1.3 are mmol/l as the other pairs of 3016431; unit fixed to mmol/l (x1), now AGREE (KS 0.2)	high	1
 s-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 s-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
+s-ca-ion/ph7.40		49bf5ac	Fix errors one by one	No unit given; ionized calcium pH 7.4 deciles 1.19-1.33 and range 1.16-1.3 are mmol/l as the other pairs of 3016431; unit fixed to mmol/l (x1), now AGREE (KS 0.2)	high	1
 s-ccpab	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.6-2.2 and range [0,6.9] are those of s-ccpab[u/ml], unit fixed to u/ml	high	1
 s-cer1/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 s-cer2/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
