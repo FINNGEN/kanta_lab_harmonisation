@@ -6364,7 +6364,8 @@ MAPPED	cb-be	mmol/l	mmol/l		3003129		1926-5	Base excess in Capillary blood by ca
 MAPPED	cb-be				3003129		1926-5	Base excess in Capillary blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 NOT-MAPPED	cb-be-mi	mmol/l	mmol/l		0															
 NOT-MAPPED	cb-be-mi				0															
-MAPPED	cb-bepika				3003129		1926-5	Base excess in Capillary blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
+MAPPED	cb-bepika	mmol/l	mmol/l		3003129		1926-5	Base excess in Capillary blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
+MAPPED	cb-bepika		mmol/l	No unit given; point-of-care capillary base excess, integer deciles -4..12 with reference range [-2.5,2.5] are mmol/L as cb-be[mmol/l]	3003129		1926-5	Base excess in Capillary blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	cb-bikarbonaatti	mmol/l	mmol/l		3015235		1961-2	Bicarbonate [Moles/volume] in Capillary blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	cb-bikarbonaatti				3015235		1961-2	Bicarbonate [Moles/volume] in Capillary blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	cb-bil	umol/l	umol/l		1616780		97770-2	Bilirubin.total [Moles/volume] in Capillary blood	LOINC	FALSE	Bilirubin	Substance Concentration	40652712	LG2811-0	Bilirubin|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean	umol/L	1	
@@ -7761,7 +7762,7 @@ MAPPED	emäsylimäärä,koneveri				3012501		11555-0	Base excess in Blood by cal
 MAPPED	emäsylimäärä,laskimoverestä,pikatesti	mmol/l	mmol/l		3002032		1927-3	Base excess in Venous blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	emäsylimäärä,laskimoverestä,pikatesti				3002032		1927-3	Base excess in Venous blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 MAPPED	emäsylimäärä,laskimoveri	mmol/l	mmol/l		3002032		1927-3	Base excess in Venous blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
-MAPPED	emäsylimäärä,laskimoveri				3002032		1927-3	Base excess in Venous blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
+MAPPED	emäsylimäärä,laskimoveri		mmol/l	No unit given on the negative results only; deciles -8..-0.4 complement emäsylimäärä,laskimoveri[mmol/l] (0.5..6.9), same base excess in mmol/L	3002032		1927-3	Base excess in Venous blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	emäsylimäärä,valtimoveri	mmol/l	mmol/l		3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	emäsylimäärä,valtimoveri				3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 NOT-MAPPED	emäsylimäärä,venaverestä,osatutk.	mmol/l	mmol/l		0															
