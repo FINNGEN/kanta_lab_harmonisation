@@ -441,8 +441,8 @@ NOT-MAPPED	-genetiikanerikoistutk				0
 NOT-MAPPED	-genitaalialueenhaavaumanmikrobit,nukleiinihappo(kval)				0															
 NOT-MAPPED	-genlis				0															
 NOT-MAPPED	-genlisä				0															
-NOT-MAPPED	-genläh				0															
-NOT-MAPPED	-genpyy				0															
+UNDECIDED	-genläh				0	Suggest IGNORE (Non-test metadata/admin field): -genläh reads as a genetic test referral (lähete), an ordering field with no value and no test_outcome, beside the pharmacogenetic gene panel; lisäpyyntö[] is UNDECIDED and lisävast[], pt-lisälau[] are IGNORE with this reason														
+UNDECIDED	-genpyy				0	Suggest IGNORE (Non-test metadata/admin field): -genpyy reads as a genetic test request (pyyntö), an ordering field with no value and no test_outcome, beside the pharmacogenetic gene panel; lisäpyyntö[] is UNDECIDED and lisävast[], pt-lisälau[] are IGNORE with this reason														
 NOT-MAPPED	-gensnho				0															
 NOT-MAPPED	-genuusl				0															
 NOT-MAPPED	-ghba1c-vt				0															
@@ -455,7 +455,7 @@ NOT-MAPPED	-gluk-1h	mmol/l	mmol/l		0
 NOT-MAPPED	-gluk-2h	mmol/l	mmol/l		0															
 MAPPED	-gluk-tbr	%	%		1469878		104641-6	Time below range, low in Reporting Period Interstitial fluid by calculation	LOINC	FALSE	Time below range, low	Time Fraction				%	lab2clean	%	1	
 MAPPED	-gluk-tir	%	%		37174353		1464781000000105	Percentage of time in target glucose range to total glucose monitoring time using minimally-invasive continuous glucose monitoring device	SNOMED	FALSE		Time ratio				%	lab2clean gives no unit; CGM time in range is reported in % of the monitoring time	%	1	
-NOT-MAPPED	-glutamyylitransferaasi-desialotransferriini-indeksi				0															
+UNDECIDED	-glutamyylitransferaasi-desialotransferriini-indeksi				0	The long name of gt-cdt-ind: the combined GGT-CDT index (deciles 2.5-4.6, like gt-cdt-ind[] 2.7-5.3 and s-gt-cdt[]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index); gt-cdt-ind[] is UNDECIDED with this reason														
 NOT-MAPPED	-gp210				0															
 IGNORE	-h-ind	index	index		3052851	Sample quality index, mixed scales and no unit in Kanta	46424-8	Hemolysis interference index of Serum or Plasma	LOINC	FALSE	Hemolysis interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 IGNORE	-h-ind		index	index	3052851	Sample quality index, mixed scales and no unit in Kanta	46424-8	Hemolysis interference index of Serum or Plasma	LOINC	FALSE	Hemolysis interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
@@ -2435,7 +2435,7 @@ MAPPED	ab-vkperus				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas 
 MAPPED	ab-vkteho				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	ab-vktemp				21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C			
 NOT-MAPPED	abcg2-geeninnukleotidivariaat				0															
-NOT-MAPPED	abcg2-geeninnukleotidivariaatiot,dna-tutkimus				0															
+MAPPED	abcg2-geeninnukleotidivariaatiot,dna-tutkimus				1259870		104280-3	ABCG2 gene.p.Q141K [Presence] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	ABCG2 gene.p.Q141K	Presence or Threshold					isQualitative			
 MAPPED	abhbo2satp	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
 MAPPED	abhbo2satp				3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean			
 MAPPED	abhco3pika	mmol/l	mmol/l		3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -3089,7 +3089,7 @@ NOT-MAPPED	audiogramma,tavallinen				0
 NOT-MAPPED	audiogramma,vaativa				0															
 NOT-MAPPED	audiogvanl				0															
 NOT-MAPPED	audit	form	form		0															
-NOT-MAPPED	audit				0															
+UNDECIDED	audit				0	Suggest IGNORE (Non-test metadata/admin field): AUDIT alcohol use questionnaire score (integers, deciles 0-8), not a lab result, and the target has no AUDIT total score concept; mmse (a questionnaire score) is IGNORE with this reason; audit[form], auditkysely[form], pt-audit[], audit-c[] are the same questionnaire														
 NOT-MAPPED	audit-10				0															
 NOT-MAPPED	audit-c				0															
 NOT-MAPPED	auditkysely	form	form		0															
@@ -3351,7 +3351,7 @@ MAPPED	b-cd8	e9/l	e9/l		3038211		32517-5	CD3+CD8+ (T8 suppressor) cells [#/volum
 MAPPED	b-cd8				3038211		32517-5	CD3+CD8+ (T8 suppressor) cells [#/volume] in Specimen	LOINC	FALSE	CD3+CD8+ (T8 suppressor) cells	Number Concentration				10*6/L	lab2clean			
 NOT-MAPPED	b-cd8-cm	%	%		0															
 NOT-MAPPED	b-cd8-em	%	%		0															
-NOT-MAPPED	b-cd8-positiivisett-lymfosyytit	e6/l	e6/l		0															
+MAPPED	b-cd8-positiivisett-lymfosyytit	e6/l	e6/l		3001405		14135-8	CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood	LOINC	FALSE	CD3+CD8+ (T8 suppressor) cells	Number Concentration				10*6/L	lab2clean	10*6/L	1	
 NOT-MAPPED	b-cd8akt	%	%		0															
 NOT-MAPPED	b-cd8emra	%	%		0															
 NOT-MAPPED	b-cd8naiv	%	%		0															
@@ -3706,7 +3706,7 @@ NOT-MAPPED	b-fibriinind-dimeerit	mg/l	mg/l		0
 NOT-MAPPED	b-fibriinind-dimeerit				0															
 NOT-MAPPED	b-fibriinind-dimeerit(kval)	mg/l	mg/l		0															
 NOT-MAPPED	b-fibriinind-dimeerit(kval)parainen,somero,pöytyä				0															
-NOT-MAPPED	b-fibtem				0															
+MAPPED	b-fibtem				40770392		67790-6	Thromboelastography panel - Blood	LOINC	TRUE	Thromboelastography panel	-					panel			
 MAPPED	b-fidd	mg/l	mg/l		42870366		71427-9	Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay	LOINC	FALSE	Fibrin D-dimer	Mass Concentration				mg/L	lab2clean	mg/L	1	
 MAPPED	b-fidd				37209010		1111331000000106	D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood	SNOMED	FALSE										
 MAPPED	b-fidd-o	mg/l	mg/l		42870366		71427-9	Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay	LOINC	FALSE	Fibrin D-dimer	Mass Concentration				mg/L	lab2clean	mg/L	1	
@@ -3765,7 +3765,7 @@ MAPPED	b-fvfii-d				36660277		94469-4	F2 gene.c.20210G>A and c.1691G>A panel - B
 NOT-MAPPED	b-fvpt-d				0															
 NOT-MAPPED	b-fy-a				0															
 NOT-MAPPED	b-fy-b				0															
-NOT-MAPPED	b-gal	mmol/l	mmol/l		0															
+MAPPED	b-gal	mmol/l	mmol/l		3007783		2307-7	Galactose [Mass/volume] in Blood	LOINC	FALSE	Galactose	Mass Concentration	40653013	LG8181-2	Galactose|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	180.16	
 NOT-MAPPED	b-gal				0															
 NOT-MAPPED	b-geeni-d				0															
 MAPPED	b-geenipaneelitutkimusverestä				3049172		48014-5	Sequence variation panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	Sequence variation panel	-					panel			
@@ -6155,7 +6155,7 @@ NOT-MAPPED	borreliaigm,varmistus,seerumista				0
 NOT-MAPPED	borreliavasta-aineg				0															
 NOT-MAPPED	borrelioosivasta-ainem				0															
 NOT-MAPPED	borrnho				0															
-NOT-MAPPED	botnia				0															
+UNDECIDED	botnia				0	Unidentified code: botnia has no unit, no value and only test_outcome N[873] (802 subjects); no Finnish lab test of this name was found (possibly a local or study code, e.g. a Botnia study sample); it cannot be mapped until the test is known														
 NOT-MAPPED	bp230-antigeeni,vasta-aineet,seerumista				0															
 MAPPED	bparanho				3037875		29723-4	Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Bordetella parapertussis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	bpdna-os				0															
@@ -6281,7 +6281,7 @@ MAPPED	c-reaktiivinenproteiini-pika(4594crp-pika)	mg/l	mg/l		1469985		106736-2	C
 MAPPED	c-reaktiivinenproteiini-pika(4594crp-pika)				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 MAPPED	c-reaktiivinenproteiini-pika(crp-pika)	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	c-reaktiivinenproteiini-pika(crp-pika)				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	c-solubl				0															
+UNDECIDED	c-solubl				0	Suggest IGNORE (Histology/pathology procedure): c-solubl reads as a cytology (c-) cell block (solublokki) preparation, a pathology procedure with no value and no test_outcome; option if procedures are mapped: 4098214 Surgical pathology study, as -histologinensolublokkisytologisestanäytteestä[] (MAPPED)														
 NOT-MAPPED	c-syto				0															
 MAPPED	c.trachomatisjan.gonnorreae,nukeliinihappomuistanäytteistä				40766734		64017-7	Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection	LOINC	TRUE	Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel	-					panel			
 NOT-MAPPED	c.trachomatisjan.gonorrhoeae,nukleiinihappomuistanäytteistä				0															
@@ -6961,10 +6961,10 @@ NOT-MAPPED	cyp2d6-geeninvariaaiot,dna-tutkimus				0
 NOT-MAPPED	cyp2d6-geeninvariaatiot,dna-				0															
 MAPPED	cyp2d6-geeninvariaatiot,dna-tutkimus				3049410		47403-1	CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	CYP2D6 gene targeted mutation analysis	Finding								
 NOT-MAPPED	cyp3a5-geeninnukleotidivariaa				0															
-NOT-MAPPED	cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus				0															
+MAPPED	cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus				21494697		81140-6	CYP3A5 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	CYP3A5 gene allele	Genotype								
 NOT-MAPPED	cyp4f2-geeninnukleotidivariaa	form	form		0															
 NOT-MAPPED	cyp4f2-geeninnukleotidivariaa				0															
-NOT-MAPPED	cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus				0															
+MAPPED	cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus				1001906		93197-2	CYP4F2 gene c.1297G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	CYP4F2 gene c.1297G>A	Genotype								
 NOT-MAPPED	cytomegalovirus,dna-osoitus,	iu/ml	iu/ml		0															
 NOT-MAPPED	cytomegalovirus,dna-osoitus,				0															
 NOT-MAPPED	cytomegalovirus,dna-osoitus,kvant.,plasmasta	iu/ml	iu/ml		0															
@@ -21712,7 +21712,7 @@ NOT-MAPPED	s-hivtod				0
 NOT-MAPPED	s-hla-dsa				0															
 NOT-MAPPED	s-hla-luovuttajaspesifisetvasta-aineet				0															
 NOT-MAPPED	s-hlads				0															
-NOT-MAPPED	s-hladsa				0															
+UNDECIDED	s-hladsa				0	HLA donor-specific antibodies (DSA) of class I and II, no value, test_outcome N[342] only; the combined DSA concept 646132 is not in the target; options: 1616853 HLA class I IgG donor specific [Identifier] + 1616483 class II (one TEST_NAME covers both classes); 1617137 HLA class I and II Ab [Identifier] or 3042733 HLA Ab [Presence] in Serum (lose donor specificity: a negative DSA is not a negative HLA Ab)														
 NOT-MAPPED	s-hmgcoar-vasta-aineet				0															
 NOT-MAPPED	s-hmgcr,vasta-aineet				0															
 NOT-MAPPED	s-hmgcr-ab	u/ml	u/ml		0															
@@ -25587,7 +25587,7 @@ NOT-MAPPED	saksanpähkinä(f256),igevasta-aineet				0
 NOT-MAPPED	saksanpähkinä(ruoka-aine),igevasta-aineet	u/ml	u/ml		0															
 NOT-MAPPED	saksanpähkinä,igevasta-aineet,seerumista	u/ml	u/ml		0															
 NOT-MAPPED	sakspä,ruo				0															
-NOT-MAPPED	saline				0															
+UNDECIDED	saline				0	Suggest IGNORE (Non-test metadata/admin field): saline negative control reading (all deciles 0, no test_outcome), not a patient result; the test it controls (skin prick or cell stimulation) is not stated and the target has no negative control concept														
 MAPPED	salmnho				3032674		49612-5	Salmonella sp DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Salmonella sp DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	salmonella,nho,ulosteesta				0															
 NOT-MAPPED	salmonella,vasta-aineet				0															
