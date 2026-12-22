@@ -221,7 +221,7 @@ fixed in the mapping: it is reported (upstream, or as a change of the code).
   and optional hints, iterates: gathers only the evidence that helps, the repo and the batch mapping first, then
   Finnish lab catalogues and Hecate; tests each fix in its own git worktree; and repeats, at most
   `fix_errors.max_rounds` rounds of `DATA/settings.yaml`, until each pair is `MAPPED` or left `UNDECIDED` with its
-  options), `accept-fix` (merge the chosen worktree into the working branch) and `commit`.
+  options), `accept-fix` (merge the chosen worktree into the working branch, commit it, and log the correction) and `commit`.
 - **People:** follow the guide below: look the error up in [Errors and suggested fixes](#errors-and-suggested-fixes)
   for its Solutions, then rerun as in [Rerunning after an edit](#rerunning-after-an-edit).
 

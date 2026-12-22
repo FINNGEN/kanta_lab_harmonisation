@@ -54,12 +54,13 @@ and the reference ranges (range test), combined in `harmonisation_values_status`
 ## 6_TrackChanges
 
 `TestCodeUnitChanges.tsv`: for every `TEST_NAME[MEASUREMENT_UNIT]` pair, the commits that changed its
-harmonisation (`#<issue>:<commit>` when made for a GitHub issue). The details of each change are in the body
-of its commit. It has nothing to run: the table is updated when committing (`.claude/skills/commit`).
+harmonisation (`#<issue>:<commit>` when made for a GitHub issue), and, for a pair corrected by `fix-errors`, the
+reason, its confidence and the number of iterations. The details of each change are in the body of its commit. It
+has nothing to run: the table is updated when committing (`.claude/skills/accept-fix`, `.claude/skills/commit`).
 
 ## 7_BuildDashboard
 
-Shows the result as an HTML page to review the pairs, with the Change Log of each pair linked to GitHub.
+Shows the result as an HTML page to review the pairs, with the initial reason, the correction and the changelog of each pair in the hover of its Mapping Notes.
 
 ## Batch_AgentMapping
 
