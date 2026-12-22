@@ -350,7 +350,7 @@ NOT-MAPPED	-desialotransferriini	mg/l	mg/l		0
 NOT-MAPPED	-dezinho				0															
 NOT-MAPPED	-dfi	%	%		0															
 UNDECIDED	-diagn.				0	Suggest IGNORE (Non-test metadata/admin field): diagnosis (diagnoosi) field of the request, not a lab result; no value; sibling -diagn..[]; as lisävast[] (IGNORE)														
-NOT-MAPPED	-diagn..				0															
+UNDECIDED	-diagn..				0	Suggest IGNORE (Non-test metadata/admin field): diagnosis (diagnoosi) field of the request, not a lab result; no value, test_outcome N[99] only; as its sibling -diagn.[] (UNDECIDED, Suggest IGNORE) and lisävast[] (IGNORE)														
 MAPPED	-dialyysinjälkeen,p-urea	mmol/l	mmol/l		3042602		39776-0	Urea [Moles/volume] in Serum or Plasma --post dialysis	LOINC	FALSE	Urea^post dialysis	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	-dientamoebafragilis,nukleiinihaponosoitus				0															
 MAPPED	-diffi				42870588		69738-3	Differential panel, method unspecified - Blood	LOINC	TRUE	Differential panel, method unspecified	-					panel			
@@ -721,8 +721,8 @@ NOT-MAPPED	-katetrinkärki,viljely				0
 MAPPED	-kefaleksiimi				3026402		18897-9	Cephalexin [Susceptibility]	LOINC	FALSE	Cephalexin	Susceptibility (microorganisms)	40657824	LG41037-9	CephalexinSusc|Isolate					
 MAPPED	-kefuroksiimi				3042086		51724-3	Cefuroxime [Susceptibility]	LOINC	FALSE	Cefuroxime	Susceptibility (microorganisms)	40657823	LG41333-2	CefuroximeSusc|Isolate					
 NOT-MAPPED	-kelia-m				0															
-NOT-MAPPED	-kemerik	form	form		0															
-NOT-MAPPED	-kemerik				0															
+UNDECIDED	-kemerik	form	form		0	Suggest IGNORE (Non-test metadata/admin field): chemistry special test (kemian erikoistutkimus) request form (unit form), not a lab result; no value; sibling of -kemerik[]														
+UNDECIDED	-kemerik				0	Suggest IGNORE (Non-test metadata/admin field): chemistry special test (kemian erikoistutkimus), a catch-all order line that names no analyte, not a lab result; no value, no test_outcome; its sibling unit is form (a request form); as muut[] (IGNORE)														
 NOT-MAPPED	-kemianerikoistutkimukset				0															
 UNDECIDED	-kiire				0	Suggest IGNORE (Non-test metadata/admin field): urgency (kiire) modifier of a request, not a lab result; no value, test_outcome N only; kiire[] and pt-kiire[] are IGNORE with this reason														
 NOT-MAPPED	-kiiretutk				0															
@@ -842,7 +842,7 @@ NOT-MAPPED	-lisfish				0
 NOT-MAPPED	-listeriamonocytogenes,nukleiinihappo(kval)				0															
 NOT-MAPPED	-listnho				0															
 MAPPED	-listvi				3020356		6609-2	Listeria sp identified in Specimen by Organism specific culture	LOINC	FALSE	Listeria sp	Presence or Identity								
-NOT-MAPPED	-lisäma1				0															
+UNDECIDED	-lisäma1				0	Suggest IGNORE (Non-test metadata/admin field): surcharge or additional determination (lisämaksu / lisämääritys) 1, an order or billing line, not a lab result; no value, test_outcome N[246] only; as pvlisäm[] (UNDECIDED, Suggest IGNORE) and kiirelisä[] (IGNORE)														
 NOT-MAPPED	-lisäma2				0															
 UNDECIDED	-lisämaksukiireellisenäpyydetyllenäytteelle				0	Suggest IGNORE (Sample collection/processing code): extra fee for an urgent sample, the same text as lisämaksukiireellisenäpyydetyllenäytteelle[] (IGNORE with this reason); no value														
 NOT-MAPPED	-lisätutkimuspyyntöaiemmintutkitullenäytteelle				0															
@@ -897,8 +897,8 @@ MAPPED	-microsporumcanis				3964758		101772-2	Microsporum canis DNA [Presence] i
 NOT-MAPPED	-microsporumcanis,nukleiinihappo(kval)				0															
 MAPPED	-microsporumcanis/ferrugineum,nukleiinihappo				3964758		101772-2	Microsporum canis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Microsporum canis DNA	Presence or Threshold					isQualitative			
 MAPPED	-microsporumcanis/ferrugineumnho				3964758		101772-2	Microsporum canis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Microsporum canis DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-mikerik	form	form		0															
-NOT-MAPPED	-mikerik				0															
+UNDECIDED	-mikerik	form	form		0	Suggest IGNORE (Non-test metadata/admin field): microbiology special test (mikrobiologian erikoistutkimus) request form (unit form), not a lab result; no value; sibling of -mikerik[]														
+UNDECIDED	-mikerik				0	Suggest IGNORE (Non-test metadata/admin field): microbiology special test (mikrobiologian erikoistutkimus), a catch-all order line that names no analyte or organism, not a lab result; no value, no test_outcome; its sibling unit is form (a request form); as muut[] (IGNORE)														
 NOT-MAPPED	-mikrobi-x,vasta-aineet				0															
 NOT-MAPPED	-mikrobiologianerikoistutkimukset				0															
 NOT-MAPPED	-mikrosporumaudouiniinho				0															
@@ -1286,7 +1286,7 @@ NOT-MAPPED	-scopulasiopsisbrevicaulis,nukleiinihappo				0
 NOT-MAPPED	-seerumi-askitesalbumiinigradientti	g/l	g/l		0															
 NOT-MAPPED	-selvittelytyö				0															
 NOT-MAPPED	-selvittelytyö;eipyyntöä/lähetettä				0															
-NOT-MAPPED	-selvtyö				0															
+UNDECIDED	-selvtyö				0	Suggest IGNORE (Non-test metadata/admin field): investigation or clarification work (selvitystyö), a billing or work line, not a lab result; no value, test_outcome N[17] only; as pt-selvit[] (IGNORE)														
 NOT-MAPPED	-seulontakolonoskopianäytteidenhistologinentutkimus,1-7näytteenottokohtaa				0															
 MAPPED	-sien-vi				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 MAPPED	-sien-vr				3008193		21003-9	Fungus identified in Specimen by Fungus stain	LOINC	FALSE	Fungus	Presence or Identity								
@@ -7166,7 +7166,7 @@ NOT-MAPPED	dna,vasta-aineet,natiivi				0
 NOT-MAPPED	dna,vasta-aineet,natiivi(doublest	kiu/l	kiu/l		0															
 NOT-MAPPED	dna,vasta-aineet,natiivi(doublestranded,eia)				0															
 NOT-MAPPED	dna-eristysjasäilytys				0															
-NOT-MAPPED	dna-läh				0															
+UNDECIDED	dna-läh				0	Suggest IGNORE (Non-test metadata/admin field): DNA test referral or send-out (DNA-lähete), an ordering field that names no gene or analyte, not a lab result; no value, no test_outcome; as -genläh[] (UNDECIDED, Suggest IGNORE)														
 IGNORE	dna-uutos				4266507	Procedure concept, not a measurement														
 NOT-MAPPED	dna-uutos,kudosnäytteestä				0															
 NOT-MAPPED	dna:neristyskudoksesta				0															
@@ -7909,7 +7909,7 @@ NOT-MAPPED	erikoiskäsittely				0
 NOT-MAPPED	erikoislääkärinkonsultaatio				0															
 NOT-MAPPED	erikoisnäyte				0															
 NOT-MAPPED	erikoispyyntögeenitutkimukselle				0															
-NOT-MAPPED	erisopimus				0															
+UNDECIDED	erisopimus				0	Suggest IGNORE (Non-test metadata/admin field): special agreement (erisopimus), a billing or contract code, not a lab result; no value, no test_outcome														
 NOT-MAPPED	ery				0															
 MAPPED	eryt	e6/l	e6/l		3002582		30391-7	Erythrocytes [#/volume] in Urine	LOINC	FALSE	Erythrocytes	Number Concentration	40656107	LG35160-7	Erythrocytes|Number Concentration (count/vol)|Urine	10*6/L	lab2clean	10*6/L	1	
 MAPPED	eryt	u/field	u/field		3048402		46419-8	Erythrocytes [#/area] in Urine sediment by Automated count	LOINC	FALSE	Erythrocytes	Number Areic (per area)				/[HPF]	lab2clean	/[HPF]	1	
@@ -10286,7 +10286,7 @@ NOT-MAPPED	histidyyli-trnasyntetaasi,vasta-aineet				0
 NOT-MAPPED	histologinensolublokkisytologisestanäytteestä				0															
 NOT-MAPPED	histoni-ab(ib)				0															
 MAPPED	histoni-ib				40759836		56717-2	Histone Ab [Presence] in Serum by Immunoblot	LOINC	FALSE	Histone Ab	Presence or Threshold	40653114	LG21281-7	Histone Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
-NOT-MAPPED	hitachi				0															
+UNDECIDED	hitachi				0	Suggest IGNORE (Non-test metadata/admin field): name of an analyser (Hitachi), with a sibling hitachi,yhdistelykoodi[] (combination code), an instrument or billing line that names no analyte, not a lab result; no value, no test_outcome														
 NOT-MAPPED	hitachi,yhdistelykoodi				0															
 NOT-MAPPED	hitsaajanaltistustutkim				0															
 NOT-MAPPED	hiv,antigeenijavasta-aineet,yhdistelmätutkimus				0															
@@ -12915,20 +12915,20 @@ NOT-MAPPED	listeriamonocytogenes,nukleiinihaponosoitusosatutk.				0
 MAPPED	listeriamonocytogenes,nukleiinihappo(kval),likvori				21493350		82184-3	Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection	LOINC	FALSE	Listeria monocytogenes DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	listeriamonocytogenesnukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	listvi				0															
-NOT-MAPPED	lisälaus				0															
+UNDECIDED	lisälaus				0	Suggest IGNORE (Non-test metadata/admin field): additional statement (lisälausunto), not a lab result; no value, no test_outcome; as pt-lisälau[] (IGNORE) and lisälausuntotutkimukselle[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	lisälausunto				0															
 UNDECIDED	lisälausuntotutkimukselle				0	Suggest IGNORE (Non-test metadata/admin field): additional statement for a study (lisälausunto tutkimukselle), not a lab result; no value; as pt-lisälau[] (IGNORE) and pt-lisäla2[] (UNDECIDED, Suggest IGNORE)														
 IGNORE	lisämaksukiireellisenäpyydetyllenäytteelle				0	Sample collection/processing code														
 NOT-MAPPED	lisämunuaislaskimokatetrisaati				0															
 NOT-MAPPED	lisämunuaislaskimokatetrisaatio				0															
 UNDECIDED	lisäpyyntö				0	Suggest IGNORE (Non-test metadata/admin field): additional request (lisäpyyntö), an ordering flag, not a lab result; no value, no test_outcome; lisävast[], pt-lisälau[] are IGNORE with this reason														
-NOT-MAPPED	lisätutkim				0															
-NOT-MAPPED	lisäv2				0															
+UNDECIDED	lisätutkim				0	Suggest IGNORE (Non-test metadata/admin field): additional investigation (lisätutkimus), an order or report line, not a lab result; no value, test_outcome N[6];A[58]; as lisävast[] and pt-lisälau[] (IGNORE) and lisäpyyntö[] (UNDECIDED, Suggest IGNORE)														
+UNDECIDED	lisäv2				0	Suggest IGNORE (Non-test metadata/admin field): additional report (lisävastaus) 2, not a lab result; no value, no test_outcome; as lisävast[] and lisävast2[] (IGNORE)														
 NOT-MAPPED	lisäv3				0															
 IGNORE	lisävast				0	Non-test metadata/admin field														
 NOT-MAPPED	lisävast.				0															
 IGNORE	lisävast2				0	Non-test metadata/admin field														
-NOT-MAPPED	lisävast3				0															
+UNDECIDED	lisävast3				0	Suggest IGNORE (Non-test metadata/admin field): additional report (lisävastaus) 3, not a lab result; no value, no test_outcome; as lisävast[] and lisävast2[] (IGNORE)														
 NOT-MAPPED	lisävast4				0															
 NOT-MAPPED	lisävastau				0															
 MAPPED	lisävastaus,patologia				3027805		22639-9	Pathology report supplemental reports Narrative	LOINC	FALSE	Path report.supplemental reports	Finding								
@@ -13179,7 +13179,7 @@ NOT-MAPPED	lähetegastroskopiaan				0
 NOT-MAPPED	lähetekolonoskopiaan				0															
 NOT-MAPPED	läheteoptikolle				0															
 UNDECIDED	lähetetyöpsykologille				0	Suggest IGNORE (Non-test metadata/admin field): referral to an occupational psychologist (lähete työpsykologille), not a lab result; no decile values, no test_outcome; as lähetefysikaaliseenhoitoon[] (UNDECIDED, Suggest IGNORE) and pt-lisälau[] (IGNORE)														
-NOT-MAPPED	läheteyleislääkärille				0															
+UNDECIDED	läheteyleislääkärille				0	Suggest IGNORE (Non-test metadata/admin field): referral to a general practitioner (lähete yleislääkärille), not a lab result; no value, no test_outcome; as lähetefysikaaliseenhoitoon[] and lähetetyöpsykologille[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	lähetys				0															
 NOT-MAPPED	lämpö	°c	°c		0															
 MAPPED	lämpöt.	°c	°c		3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean	°c	1	
@@ -13496,11 +13496,11 @@ NOT-MAPPED	mito,osatutkimus6173				0
 NOT-MAPPED	mitoab				0															
 NOT-MAPPED	mitokondria,vasta-aineet				0															
 MAPPED	mitokondria,vasta-aineet,seerumista				3018517		14236-4	Mitochondria Ab [Presence] in Serum	LOINC	FALSE	Mitochondria Ab	Presence or Threshold	40653338	LG2719-5	Mitochondria Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
-NOT-MAPPED	mittaustulos(mg/l)				0															
+UNDECIDED	mittaustulos(mg/l)				0	Suggest IGNORE (Patient characteristic/vital sign, the reason a person gave to the sibling mittaustulos(mmol/l)[]; or Non-test metadata/admin field): generic 'measurement result' (mittaustulos) field labelled only by its unit, with no analyte, no specimen and no LongName; 467 records on 349 subjects with deciles 62.8-2000 mg/l, a spread no single analyte of the target explains														
 IGNORE	mittaustulos(mmol/l)				0	Patient characteristic/vital sign														
-NOT-MAPPED	mittaustulos(nmol/l)				0															
-NOT-MAPPED	mittaustulos(pmol/l)				0															
-NOT-MAPPED	mittaustulos(umol/l)				0															
+UNDECIDED	mittaustulos(nmol/l)				0	Suggest IGNORE (Patient characteristic/vital sign, the reason a person gave to the sibling mittaustulos(mmol/l)[]; or Non-test metadata/admin field): generic 'measurement result' (mittaustulos) field labelled only by its unit, with no analyte, no specimen and no LongName; 81 records with deciles 8.84-138 nmol/l, too few and no analyte named														
+UNDECIDED	mittaustulos(pmol/l)				0	Suggest IGNORE (Patient characteristic/vital sign, the reason a person gave to the sibling mittaustulos(mmol/l)[]; or Non-test metadata/admin field): generic 'measurement result' (mittaustulos) field labelled only by its unit, with no analyte, no specimen and no LongName; 45 records, no deciles														
+UNDECIDED	mittaustulos(umol/l)				0	Suggest IGNORE (Patient characteristic/vital sign, the reason a person gave to the sibling mittaustulos(mmol/l)[]; or Non-test metadata/admin field): generic 'measurement result' (mittaustulos) field labelled only by its unit, with no analyte, no specimen and no LongName; 51 records, no deciles														
 NOT-MAPPED	mk4-7,työterveyshuollonperuspaketti				0															
 NOT-MAPPED	mk4-7,verenpainepotilaanperustutkimukset				0															
 MAPPED	mkomp-1	g/l	g/l		3029713		51435-6	Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Protein.monoclonal band 1	Mass Concentration	1990639	LG51330-5	Protein.monoclonal band 1|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean	g/L	1	
@@ -13700,7 +13700,7 @@ IGNORE	muut	%	%		3013727	Non-test metadata/admin field	26471-3	Leukocytes other/
 IGNORE	muut				3013727	Non-test metadata/admin field	26471-3	Leukocytes other/Leukocytes in Blood	LOINC	FALSE	Leukocytes other/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	muut,3-osa	%	%		3013727		26471-3	Leukocytes other/Leukocytes in Blood	LOINC	FALSE	Leukocytes other/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	muuta				0															
-NOT-MAPPED	muuthav.				0															
+UNDECIDED	muuthav.				0	Suggest IGNORE (Non-test metadata/admin field): other observations (muut havainnot), a free-text field, not a lab result; no value, no test_outcome; as muut[] (IGNORE)														
 NOT-MAPPED	muuthavainnot				0															
 NOT-MAPPED	muutlieriöt	e6/l	e6/l		0															
 NOT-MAPPED	muutlöydökset				0															
@@ -13718,7 +13718,7 @@ MAPPED	muutsolut,peritoneaalidialyysineste				37021492		91551-2	Other cells/Leuk
 NOT-MAPPED	muutsolut,pleuraneste	%	%		0															
 MAPPED	muutsolut,pleuraneste				46234832		75356-6	Other cells/Leukocytes in Pleural fluid by Manual count	LOINC	FALSE	Other cells/Leukocytes	Number Fraction				%	lab2clean			
 MAPPED	muutsolut,selkäydinneste				3031314		50407-6	Other cells/Leukocytes [Identifier] in Cerebral spinal fluid	LOINC	FALSE	Other cells/Leukocytes	Presence or Identity								
-NOT-MAPPED	muuttutk				0															
+UNDECIDED	muuttutk				0	Suggest IGNORE (Non-test metadata/admin field): other tests (muut tutkimukset), a catch-all order line, not a lab result; no value, test_outcome N[52] only; as muut[] (IGNORE)														
 MAPPED	mxd	%	%		3013727		26471-3	Leukocytes other/Leukocytes in Blood	LOINC	FALSE	Leukocytes other/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	mxd				0															
 NOT-MAPPED	mxd-osuus	%	%		0															
@@ -13811,7 +13811,7 @@ MAPPED	n-terminaalinenpro-bnp(nt-probnp)	ng/l	ng/l		3029187		33762-6	Natriuretic
 NOT-MAPPED	n-terminaalinenpro-bnp(nt-probnp)				0															
 NOT-MAPPED	n.ott.äit.				0															
 NOT-MAPPED	n.ott.äit.seulat/spr				0															
-NOT-MAPPED	n.otto				0															
+UNDECIDED	n.otto				0	Suggest IGNORE (Sample collection/processing code): sampling (näytteenotto), not a lab result; no value, no test_outcome; as näytt.otto[], näyt.otto[] and notto[] (IGNORE)														
 IGNORE	na				0	Non-test metadata/admin field														
 MAPPED	na-hepveri				3000285		2947-0	Sodium [Moles/volume] in Blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	na-pika	mmol/l	mmol/l		3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -18393,7 +18393,7 @@ NOT-MAPPED	pt-lis				0
 NOT-MAPPED	pt-lislau				0															
 NOT-MAPPED	pt-lis{lau				0															
 UNDECIDED	pt-lisäla2				0	Suggest IGNORE (Non-test metadata/admin field): additional statement (lisälausunto) 2, not a lab result; no value; as pt-lisälau[] (IGNORE)														
-NOT-MAPPED	pt-lisäla3				0															
+UNDECIDED	pt-lisäla3				0	Suggest IGNORE (Non-test metadata/admin field): additional statement (lisälausunto) 3, not a lab result; no value, test_outcome N[20];A[6];AA[114]; as pt-lisälau[] (IGNORE) and pt-lisäla2[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	pt-lisäla4				0															
 NOT-MAPPED	pt-lisäla5				0															
 IGNORE	pt-lisälau				0	Non-test metadata/admin field														
@@ -26613,7 +26613,7 @@ NOT-MAPPED	thoraxintietokonetomografiatutkimus				0
 MAPPED	tif1y				42528593		82448-2	TIF1-gamma Ab [Presence] in Serum by Line blot	LOINC	FALSE	TIF1-gamma Ab	Presence or Threshold					isQualitative			
 MAPPED	tif1y,vasta-aine				42528593		82448-2	TIF1-gamma Ab [Presence] in Serum by Line blot	LOINC	FALSE	TIF1-gamma Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	tiivistutkimuspaketti				0															
-NOT-MAPPED	til.yks.				0															
+UNDECIDED	til.yks.				0	Suggest IGNORE (Non-test metadata/admin field): ordering unit (tilaava yksikkö), an organisation identifier: its values are facility numbers (2140000, 2440000, 7840000, 21200000), not a measurement; no unit, no test_outcome														
 MAPPED	tilaatämä,hepatiittib-virus,core-antigeenivasta-aineet,seerumista				3021879		16933-4	Hepatitis B virus core Ab [Presence] in Serum	LOINC	FALSE	Hepatitis B virus core Ab	Presence or Threshold					isQualitative			
 MAPPED	tilaatämähepatiittib-virus,pinta-antigeeni,osoitusseerumista				3019284		5195-3	Hepatitis B virus surface Ag [Presence] in Serum	LOINC	FALSE	Hepatitis B virus surface Ag	Presence or Threshold					isQualitative			
 MAPPED	tilaatämähepatiittic-virus,vasta-aineet,osoitus				3017143		16128-1	Hepatitis C virus Ab [Presence] in Serum	LOINC	FALSE	Hepatitis C virus Ab	Presence or Threshold					isQualitative			
@@ -27487,7 +27487,7 @@ NOT-MAPPED	työteli5				0
 NOT-MAPPED	työteli7				0															
 NOT-MAPPED	työteli8				0															
 NOT-MAPPED	työteli9				0															
-NOT-MAPPED	työtepe				0															
+UNDECIDED	työtepe				0	työtepe is not identified: työte reads as työterveys (occupational health), pe is not decoded; no LongName, no value, no test_outcome, 428 records on 421 subjects. Options: Suggest IGNORE (Non-test metadata/admin field) if it is an occupational health order or visit code; 4101715 General health panel as työterveyshuollonpaketti[] if it is an occupational health check package; decide with työteli1[], työteli4[], työteli5[]														
 MAPPED	työterveyshuollonpaketti				4101715		28040002	General health panel	SNOMED	FALSE										
 NOT-MAPPED	työterveyshuollonperuspaketti				0															
 NOT-MAPPED	työterveyspaketti,eipaastoa				0															
@@ -29964,10 +29964,10 @@ NOT-MAPPED	veriryhmävasta-aineet,tunnistus,lisäpyyntö				0
 MAPPED	veriryhmävasta-aineet,tunnistus,spr				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	veritapaturma,kohde				0															
 NOT-MAPPED	veritapaturma,lähde				0															
-NOT-MAPPED	veritapaturmatutk,kohde				0															
+UNDECIDED	veritapaturmatutk,kohde				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) investigation of the exposed person (kohde), HIV/HBV/HCV serology; no value, no test_outcome; as s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 NOT-MAPPED	veritapaturmatutk,lähde				0															
 NOT-MAPPED	veritapaturmatutkimus,mahdollisentartunnanlähde				0															
-NOT-MAPPED	veritartunnankohde				0															
+UNDECIDED	veritartunnankohde				0	Suggest IGNORE (Bundled test package): blood exposure (veritartunta) panel of the exposed person (kohde), HIV/HBV/HCV serology; no value, test_outcome N[31] only; as s-verikoh[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel														
 NOT-MAPPED	veritartuntaaltistus,seerumista				0															
 NOT-MAPPED	veritartuntatutk.lähde				0															
 NOT-MAPPED	veriviljely				0															
