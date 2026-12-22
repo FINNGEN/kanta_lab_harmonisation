@@ -1014,7 +1014,7 @@ MAPPED	-niskaturvotus				3030960		33069-6	Fetal nuchal translucency measured by 
 MAPPED	-nitrofurantoiini				3004202		18955-5	Nitrofurantoin [Susceptibility]	LOINC	FALSE	Nitrofurantoin	Susceptibility (microorganisms)	40657964	LG41084-1	NitrofurantoinSusc|Isolate					
 NOT-MAPPED	-nivenho				0															
 MAPPED	-nocavi				3046983		43365-6	Nocardia sp identified in Specimen by Organism specific culture	LOINC	FALSE	Nocardia sp	Presence or Identity								
-NOT-MAPPED	-nor90(ib)				0															
+MAPPED	-nor90(ib)				42529576		82418-5	Human upstream binding factor Ab [Presence] in Serum by Line blot	LOINC	FALSE	Human upstream binding factor Ab	Presence or Threshold	40653125	LG21896-2	Human upstream binding factor Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	-norfloksasiini				3006899		18956-3	Norfloxacin [Susceptibility]	LOINC	FALSE	Norfloxacin	Susceptibility (microorganisms)	40657967	LG41085-8	NorfloxacinSusc|Isolate					
 NOT-MAPPED	-nott/er				0															
 NOT-MAPPED	-nras/braf-mutaatiotesti				0															
@@ -14092,8 +14092,8 @@ MAPPED	non-hdlvv65		mmol/l	No unit given; non-HDL cholesterol deciles 2.1-4.5 ar
 NOT-MAPPED	non-invasiivinenprenataalitut				0															
 MAPPED	non-invasiivinenprenataalitutkimus,seulonta				43533989		73967-2	Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA	LOINC	TRUE	Noninvasive prenatal fetal aneuploidy panel	-					panel			
 NOT-MAPPED	nopeutettucovid-19,pcr,nukleiinihappo(kval),(26466-ncovnho)				0															
-NOT-MAPPED	nor90				0															
-NOT-MAPPED	nor90(ib)				0															
+MAPPED	nor90				42529576		82418-5	Human upstream binding factor Ab [Presence] in Serum by Line blot	LOINC	FALSE	Human upstream binding factor Ab	Presence or Threshold	40653125	LG21896-2	Human upstream binding factor Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
+MAPPED	nor90(ib)				42529576		82418-5	Human upstream binding factor Ab [Presence] in Serum by Line blot	LOINC	FALSE	Human upstream binding factor Ab	Presence or Threshold	40653125	LG21896-2	Human upstream binding factor Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	norfloksas				3006899		18956-3	Norfloxacin [Susceptibility]	LOINC	FALSE	Norfloxacin	Susceptibility (microorganisms)	40657967	LG41085-8	NorfloxacinSusc|Isolate					
 MAPPED	norfloxaci				3006899		18956-3	Norfloxacin [Susceptibility]	LOINC	FALSE	Norfloxacin	Susceptibility (microorganisms)	40657967	LG41085-8	NorfloxacinSusc|Isolate					
 MAPPED	normaaliekgrekisteröinti,osastollaotettava				3013512		11524-6	EKG study	LOINC	FALSE	EKG study	Finding								
@@ -20922,7 +20922,7 @@ MAPPED	s-ena				3015171		30342-0	Extractable nuclear Ab [Units/volume] in Serum	
 NOT-MAPPED	s-ena,seu	ratio	ratio		0															
 MAPPED	s-ena-ab				3013293		14722-3	Extractable nuclear Ab [Presence] in Serum	LOINC	FALSE	Extractable nuclear Ab	Presence or Threshold	40652972	LG2339-2	Extractable nuclear Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-ena-ab2				3015171		30342-0	Extractable nuclear Ab [Units/volume] in Serum	LOINC	FALSE	Extractable nuclear Ab	Arbitrary Concentration	40652971	LG11792-5	Extractable nuclear Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	s-enaab	ratio	ratio		0															
+UNDECIDED	s-enaab	ratio	ratio		0	ENA screen reported as a ratio (deciles 0.22-14, ref range under 0.7, test_outcome N[58];A[119];H[100]): a cutoff ratio, not U/mL; s-enaab[u/ml] (3015171, deciles 0.1-0.9) has the same cutoff 0.7, so it may be the same ratio labelled u/ml. No rule converts ratio to 10*3.[arb'U]/L and the target has no ENA Ab ratio concept. Options: keep 3015171 and relabel ratio -> 10*3.[arb'U]/L x1 (mixes a cutoff ratio with U/mL); 3013293 Extractable nuclear Ab [Presence] in Serum (values lost, SharedProperty with the other units); or a new ratio concept														
 MAPPED	s-enaab	u/ml	u/ml		3015171		30342-0	Extractable nuclear Ab [Units/volume] in Serum	LOINC	FALSE	Extractable nuclear Ab	Arbitrary Concentration	40652971	LG11792-5	Extractable nuclear Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 MAPPED	s-enaab				3015171		30342-0	Extractable nuclear Ab [Units/volume] in Serum	LOINC	FALSE	Extractable nuclear Ab	Arbitrary Concentration	40652971	LG11792-5	Extractable nuclear Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean			
 MAPPED	s-enaab.				3015171		30342-0	Extractable nuclear Ab [Units/volume] in Serum	LOINC	FALSE	Extractable nuclear Ab	Arbitrary Concentration	40652971	LG11792-5	Extractable nuclear Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean			
@@ -23389,8 +23389,8 @@ NOT-MAPPED	s-non-hdl-kolesteroli				0
 NOT-MAPPED	s-non-hdl-kolesteroliosatutkimus	mmol/l	mmol/l		0															
 NOT-MAPPED	s-non-kolesteroli,highdensitylipoproteiinit	mmol/l	mmol/l		0															
 NOT-MAPPED	s-non-kolesteroli,highdensitylipoproteiinit				0															
-NOT-MAPPED	s-nor90				0															
-NOT-MAPPED	s-nor90(ib)				0															
+MAPPED	s-nor90				42529576		82418-5	Human upstream binding factor Ab [Presence] in Serum by Line blot	LOINC	FALSE	Human upstream binding factor Ab	Presence or Threshold	40653125	LG21896-2	Human upstream binding factor Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
+MAPPED	s-nor90(ib)				42529576		82418-5	Human upstream binding factor Ab [Presence] in Serum by Line blot	LOINC	FALSE	Human upstream binding factor Ab	Presence or Threshold	40653125	LG21896-2	Human upstream binding factor Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-norbup	ng/ml	ng/ml		0															
 NOT-MAPPED	s-norbup				0															
 NOT-MAPPED	s-norbupr	ug/l	ug/l		0															
@@ -23600,8 +23600,8 @@ NOT-MAPPED	s-parvovirus,vasta-aineet,aviditeetti				0
 NOT-MAPPED	s-passhee	u/ml	u/ml		0															
 MAPPED	s-pavaabe				3029889		50680-8	Paecilomyces variottii IgE Ab [Units/volume] in Serum	LOINC	FALSE	Paecilomyces variottii Ab.IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-pca2ab				0															
-NOT-MAPPED	s-pcnaab	u/ml	u/ml		0															
-NOT-MAPPED	s-pcnaab				0															
+UNDECIDED	s-pcnaab	u/ml	u/ml		0	PCNA antibody (S -PCNAAb, S -Jakautuvien solujen tuma-antigeeni) by immunoassay in U/ml (deciles 1-3, no values above 3, ref range under 7, like s-fibrilla[u/ml] 1092112, s-pm-scl[u/ml] 3000307 and s-rnapol3[u/ml] 3039744, all on [Units/volume] concepts); the target has no PCNA Ab [Units/volume] concept (gap). Options: a PCNA Ab [Units/volume] in Serum concept if added to the target; 3005605 PCNA extractable nuclear Ab [Presence] in Serum by Immunoassay (in the target, but numeric values lost and no rule for u/ml on a Presence concept)														
+UNDECIDED	s-pcnaab				0	Unitless row of s-pcnaab[u/ml] (no values, ref range 0-7, test_outcome N[48]), which is UNDECIDED because the target has no PCNA Ab [Units/volume] concept; like s-fibrilla[] and s-pm-scl[], it takes the concept of its unit row. Options: that [Units/volume] concept if added to the target; 3005605 PCNA extractable nuclear Ab [Presence] in Serum by Immunoassay for both rows (values lost)														
 NOT-MAPPED	s-pcomyab				0															
 MAPPED	s-pct	ug/l	ug/l		3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	s-pct				3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
@@ -23739,7 +23739,7 @@ NOT-MAPPED	s-pm-skleroderma,vasta-aineet				0
 MAPPED	s-pm100-o				42529059		82925-9	PM-SCL-100 IgG Ab [Presence] in Serum by Line blot	LOINC	FALSE	PM-SCL-100 IgG	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-pm1ab				0															
 MAPPED	s-pm75abo				43055558		72724-8	PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	PM-SCL-75 IgG	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-pmdm-t				0															
+UNDECIDED	s-pmdm-t				0	Polymyositis/dermatomyositis (PM/DM) antibody test (s-pmdm-t, not in the national code list; no values, only NEG[15] in pos/neg), read as a myositis antibody panel order like s-myosab[] (UNDECIDED); the target has no myositis Ab panel. Options: none in the target; 36303714 Connective tissue autoimmune Ab panel - Serum (broader); 1616512 Necrotizing myopathy autoimmune Ab panel - Serum (narrower); the results are in the component codes														
 NOT-MAPPED	s-pml,vasta-aineet				0															
 MAPPED	s-pmlab				3966363		101743-3	PML Ab [Presence] in Serum	LOINC	FALSE	PML Ab	Presence or Threshold	3967158	LG51453-5	PML Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-pog-abm				0															
