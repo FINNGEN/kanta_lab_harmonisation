@@ -17,8 +17,8 @@ ap-cl		b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Mo
 ap-cl	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk		b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
-ap-k		d7f6895				
-ap-k	mmol/l	d7f6895				
+ap-k		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+ap-k	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 ap-kalium		05bd082	Manual mapping differences	The batch concept 3043409 Potassium [Moles/volume] in Arterial blood was in ERROR; took the hand mapping's 3023103 Potassium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-kalium	mmol/l	05bd082				
 ap-lakt		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -28,10 +28,10 @@ ap-laktaat	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of
 ap-laktaatti	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ap-na		b2a88b4	Manual mapping differences	The batch concept 3043706 Sodium [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3043706 Sodium [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
-ap-nak		d7f6895				
+ap-nak		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 ap-natrium		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 3019550 Sodium [Moles/volume] in Serum or Plasma (hand mapping) rather than 3043706 Sodium [Moles/volume] in Arterial blood	medium	1
 ap-natrium	mmol/l	05bd082				
-ap-ph		d7f6895				
+ap-ph		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 ap-shco3		d7f6895				
 b-acinetobactercalcoaceticus-baumannii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -171,10 +171,33 @@ cb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fracti
 cb-tt-inr		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cb-tt-inr	inr	05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cd4/cd8		05bd082	Manual mapping differences	The batch concept 3020073 CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen was in ERROR; took the hand mapping's 40757349 CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood, which has no error	medium	1
+cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä	mg/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-crp-hy		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-crp-hy	mg/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-crp-lb		b2a88b4	Manual mapping differences	The batch concept 3051387 C reactive protein [Mass/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3020460 C reactive protein [Mass/volume] in Serum or Plasma, which has no error	medium	1
 cp-crp-lb	mg/l	b2a88b4	Manual mapping differences	The batch concept 3051387 C reactive protein [Mass/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3020460 C reactive protein [Mass/volume] in Serum or Plasma, which has no error	medium	1
+cp-glucos		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-glucos	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-hy		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-hy	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-lb		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-lb	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-oliuska		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-gluk-po	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-glukoosi,ihopistosn,vieritestihoitoyksikössä	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-glukpaa	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-glukpot		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-inr-hy		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-inr-vt		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-k		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-k	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-na		b2a88b4	Manual mapping differences	The batch concept 3038702 Sodium [Moles/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 cp-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3038702 Sodium [Moles/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
+cp-ph		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 f-hhb-o		3ef4328	Manual mapping differences	Faecal haemoglobin, qualitative: Hemoglobin.gastrointestinal [Presence] in Stool, as in the hand mapping (the name states neither lower GI nor immunoassay)	medium	1
 f-hhb-o	estimate	3ef4328	Manual mapping differences	Faecal haemoglobin, qualitative: Hemoglobin.gastrointestinal [Presence] in Stool, as in the hand mapping (the name states neither lower GI nor immunoassay)	medium	1
 fs-kol/hdl/mbo		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -265,16 +288,16 @@ u-tubulep		05bd082	Manual mapping differences	The batch concept 3015023 Epitheli
 u-tubulep	u/field	05bd082	Manual mapping differences	The batch concept 1091888 Epithelial cells.renal [#/area] in Urine sediment was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 vb-hbo2	%	f89baa8				
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
-vp-cl		d7f6895				
-vp-cl	mmol/l	d7f6895				
+vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+vp-cl	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-hco3st		d7f6895				
-vp-k		d7f6895				
-vp-k	mmol/l	d7f6895				
+vp-k		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+vp-k	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-laktaat		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 vp-laktaat	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 vp-na		b2a88b4	Manual mapping differences	The batch concept 3041473 Sodium [Moles/volume] in Venous blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 vp-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3041473 Sodium [Moles/volume] in Venous blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
-vp-ph		d7f6895				
+vp-ph		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-shco3		d7f6895				
 zb-o2-vol		05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
