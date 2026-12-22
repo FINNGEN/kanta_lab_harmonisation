@@ -176,3 +176,16 @@ askivuosia	u/24h		MEASUREMENT_UNIT 'u/24h' is meaningless for smoking pack-years
 astmatesti	u		MEASUREMENT_UNIT 'u' is meaningless for the asthma control test score (deciles 14-24); no unit, no conversion	VALID
 pt-krea-cl	ml/s/173	ml/s/173m2	MEASUREMENT_UNIT 'ml/s/173' is ml/s/173m2 written short; deciles 0.27-1.9	VALID
 p-etoh	promillea	promille	MEASUREMENT_UNIT 'promillea' is promille written in the Finnish partitive (promillea); deciles 1-4 as p-etoh[promille]	VALID
+u-keto-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-keto-o[estimate] and u-hb-o[form->estimate]	
+u-prot-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-prot-o[estimate] and u-hb-o[form->estimate]	
+u-leuk-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-leuk-o[estimate] and u-hb-o[form->estimate]	
+u-gluk-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-gluk-o[estimate] and u-hb-o[form->estimate]	
+u-nitr-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-nitr-o[estimate] and u-hb-o[form->estimate]	
+u-eryt-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-eryt-o[estimate] and u-hb-o[form->estimate]	
+u-alb-o	form	estimate	MEASUREMENT_UNIT 'form' means no unit given (Presence or Threshold); ordinal strip result 0-3, as u-alb-o[estimate] and u-hb-o[form->estimate]	
+virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-eryt-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-gluk-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-keto-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-keto-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-prot-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-prot-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-nitr-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-nitr-o[estimate]	
+virtsanliuskakoe(labmuu),osavastausu-leuk-o	1	estimate	MEASUREMENT_UNIT '1' is not a unit of Presence or Threshold; ordinal strip result 0-3, as u-leuk-o[estimate]	
