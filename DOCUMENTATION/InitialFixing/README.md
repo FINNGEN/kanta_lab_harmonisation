@@ -1121,3 +1121,19 @@ Fraction is accepted as for `b-pvk` Number Concentration. The decision rests on 
 
 Result: 9 pairs MAPPED (2,183 records, 8 case pairs plus `rasvahappoprofiili[]`), none UNDECIDED or still in ERROR.
 `ERROR:PropertyUnitMismatch` -8.
+
+## arbitrary-misc (`81146ba`)
+
+Pairs: `s-pujoe[ucor]`, `s-päivke[ucarr]`, `s-gadab[ru]`, `li-borrabg[wme]`, `li-borrabg[u]`, `li-borrabm[wme]`,
+`s-dgpabg[au]`, `s-dgpaba[au]`, `s-glpepabg[au]`, `myeliiniinassosioituvaglykoproteiini,vasta-aineet[e6/l]`,
+`sulfatidi,igmvasta-aineet[e6/l]`, `s-ccpab[form]`, `s-ttgaba[form]`, `s-pappa[form]`, all `ERROR:PropertyUnitMismatch`.
+
+The deciles of each pair were checked against the other units of the same `TEST_NAME`. The `form` pairs match their
+siblings exactly and are fixed in `unitFix.tsv` to `u/ml` (`s-ccpab`, `s-ttgaba`) and `mu/l` (`s-pappa`); the `e6/l`
+pairs (a cell-count unit) match the no-unit pairs of the same test and are fixed to an empty UNIT. The kit units `au`,
+`ru` and `wme` get Arbitrary Concentration rules -> `10*3.[arb'U]/L` x1, as the kit units of `48bd32d`, and `u` a
+concept rule on 3010380 (CSF Borrelia IgG). `s-pujoe[ucor]` and `s-päivke[ucarr]` (values 2090-2960 and 310-537, not
+kU/l, no factor) are left UNDECIDED, with IGNORE as an option. The decision rests on the repo data.
+
+Result: 12 pairs MAPPED (3,305 records), 2 UNDECIDED (1,014 records), none still in ERROR. `b-trveasa[au]`
+(UNDECIDED) gets a conversion from the `au` rule. `li-borrabm[u]` (71 records, NOT-MAPPED) is left for a later case.
