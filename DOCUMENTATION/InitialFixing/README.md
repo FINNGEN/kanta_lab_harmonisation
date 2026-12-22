@@ -551,6 +551,13 @@ The groups of errors, roughly from the easiest to fix:
    ratio results on a Units/volume concept (`index`, `od`, `s/co`, `auc`, `pru`, `au`: about 20 pairs, a concept or
    UNDECIDED), the reticulocyte production index (an index, not a fraction), and the pairs with no target unit
    (item 6).
+
+   Group A, a unit of another property: done for A1 (the source unit written wrongly, fixed per test in
+   `unitFix.tsv`) and A2 (real units missing a rule), 50 pairs, 33,247 records (see [Fixes](#fixes)). Left in
+   group A (A3): `vb-o2-sis[ml/l]`, `cb-o2-sis[ml/l]`, `ab-o2-sis[ml/l]` (oxygen content); ethanol in promille
+   (`p-etoh[promille]`, `s-etoh[promille]`, `p-etanoli[promille]`, `p-etoh[promillea]`; the ‰ conversion needs a
+   Finnish source); `ly-tbspota[spot/e6lymfos]`, `ly-tbspotb[spot/e6lymfos]`; the myelin and sulfatide antibodies
+   in `e6/l`; `e-mchc[e9/l]`; and `b-pvk+t[%g]`, `b-pvk+t[%l]`, `b-pvk+t[%m]` (left out of A1, see Fixes).
 5. [x] **PropertyUnitMismatch, an amount given for a rate.** `mg` and `mmol` on 24 h urine concepts (13 pairs, about
    20k). Each one needs a choice between a "per collection" concept and a conversion (done, see [Fixes](#fixes)).
 6. [ ] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
@@ -753,3 +760,60 @@ compared, 1 AGREE. Pairs already `MAPPED` and now compared with the new ones: `d
 `s-borrabg[au/ml]`, `s-borrabm[au/ml]` and `s-vlseabm[au/ml]` go to AGREE; `s-vlseabg[au/ml]` goes to WARNING and
 `s-vzvabg[miu/ml]`, `s-vzvabg[iu/l]` go to DISAGREE (KS test; kits in IU and in EIU are not comparable). No `ignore`
 flag set. `ERROR:PropertyUnitMismatch` 230 -> 180, `ERROR:SharedProperty` 30 -> 32.
+
+### A unit of another property: source units written wrongly and missing rules (`3006e50`)
+
+**A1, the source unit written wrongly.** The `MEASUREMENT_UNIT` of these pairs is not a unit of the property of the
+concept (HbA1c in `mmol`, creatinine in `umol`, haemoglobin in `e9/l`, MCV in `pg`, ESR in `mmol`), and the deciles
+show the unit the values are in, the unit of the other pairs of the same code. Fixed per test in `unitFix.tsv`;
+the existing rules convert the new `UNIT` (HbA1c `mmol/mol` -> % with `(X+23.50)/10.93`).
+
+| Pairs | MEASUREMENT_UNIT | UNIT | Example (deciles) |
+|---|---|---|---|
+| `b-hba1c`, `oma-hba1c` | `mmol`, `mmol/ml`, `mmol/l` | `mmol/mol` | `b-hba1c[mmol]` 34-61 |
+| `p-krea` | `umol` | `umol/l` | 57-120 |
+| `p-gluk`; `p-kalium`, `p-k` | `mmol`; `mmol/mol` | `mmol/l` | `p-kalium` 3.3-4.5 |
+| `b-hb` | `e9/l` | `g/l` | 106-152 |
+| `b-leuk`, `b-leuk-vt` | `g/l`, `ng/l` | `e9/l` | `b-leuk` 4.7-9.7 |
+| `e-mcv`; `e-mch` | `pg`; `fl`, `g/l` | `fl`; `pg` | `e-mcv` 87-97, `e-mch[fl]` 29-32 |
+| `p-asat` | `umol/l` | `u/l` | 18-51 |
+| `b-la` (ESR) | `mmol` | `mm/h` | 3-40 |
+| `u-osmoest` | `e6/l` | `mosm/kgh2o` | 330-920 |
+| `kol-hdl/kol`, `s-cer1/3`, `s-cer2/3`, `s-igf1sds` | `mmol/l`, `umol/l`, `nmol/l` | `ratio` | `kol-hdl/kol` 0.2-0.44, `s-igf1sds` -2.3 to 2.3 |
+| `p-inr` | `ng` | `inr` | no deciles (382 records) |
+
+- `unitHarmonisation.tsv`: `Z-score | ratio -> 1` and `Substance Ratio | ratio -> 1` (the ceramide ratios have the
+  target unit `1`; the only Substance Ratio rule for `ratio` went to `/10*3`).
+- Left out: `b-pvk+t[%g]`, `b-pvk+t[%l]`, `b-pvk+t[%m]` (687 records): the values are in %, but `mapping.tsv`
+  already has `b-pvk+t[%]` with another concept (3002385) than each of them (granulocytes, lymphocytes, monocytes
+  per leukocytes), so a unit fix to `%` would merge three components into one pair; they need a decision.
+
+**A2, real units missing a rule.** The unit is right but had no rule for the property of the concept. Each rule is
+x1 to the target unit of the concepts. Two user decisions: the nucleated red cell variants `u/100leuk`, `/100leuk`
+and `u/100le` are fixed to `u/100l` in `unitFix.tsv` and covered by one rule, instead of a rule per spelling; and
+`afer-mnst[e9/tuote]` (count per product unit) is fixed to `e9`.
+
+| Property | UNIT | Target | Pairs |
+|---|---|---|---|
+| Number Concentration | `e6/ml` | `10*9/L` | sperm counts `-siitt.`, `-pyör.s.`, `-pes.jäl` |
+| Number Concentration | `e3/ul` | `10*9/L` | `b-mon,tmd` |
+| Number Concentration | `gekv/ml` (genome equivalents) | `10*3/L` | `p-ebvnh` |
+| Number (count) | `e6`; `e9` | `10*6`; `10*9` | `-s.yht.`; `afer-mnst` (after the unit fix) |
+| Number Content | `e6/kg` | `10*6/kg` | `afer-cd34`, `la-cd34` |
+| Ratio | `u/100l` | `%` | `b-erytbl`, `b-erytrosyytit,normoblastit,mikroskopointi`; after the unit fix `l-erblast`, `l-erytroblastit` (2), `b-nrbc` |
+| Number Fraction | `%/lymf` | `%` | `cd4` |
+| Substance Ratio | `nmol/mmol` | `/10*6` | `u-intp` |
+| Mass Ratio | `ug/g` | `/10*6` | `u-i/u-kreaosatutkimus` |
+| Viscosity | `mpas` | `cP` | `p-viskos` |
+| Mass Concentration | `ug/mlgmc`; `ugeq/ml` | `mg/L` | 8 pneumococcal serotype IgG `s-stpn*`; `s-cic` |
+
+- `unitFix.tsv`: 27 rows (22 A1, 5 A2); `unitHarmonisation.tsv`: 15 rows (2 A1, 13 A2); no
+  `harmonisedUnitOverwrite.tsv` row (every target unit matches its rule).
+- `mapping.tsv`: the row of 8 pairs moved to the new `UNIT`; 19 rows removed where a row of the new `UNIT` with the
+  same concept already existed.
+
+Result: 50 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (33,247 records). A1: 22 pairs (13,250 records), 17 with no
+value, 3 AGREE, 1 not compared, 1 WARNING (`u-osmoest[e6/l]`, range test: the reference range [500,] against the
+group range [50,1200]). A2: 28 pairs (19,997 records), 19 with no value, 6 not compared, 2 AGREE, 1 WARNING
+(`b-nrbc[/100leuk]`, KS test 0.6: values mostly 0, against 1-9 for the other nucleated red cell codes). No other pair
+changes status; no `ignore` flag set. `ERROR:PropertyUnitMismatch` 180 -> 130.
