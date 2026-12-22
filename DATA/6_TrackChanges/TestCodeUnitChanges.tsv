@@ -279,6 +279,8 @@ audit	form	f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not 
 audit-c		f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
 auditkysely	form	f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
 b-6-me-mp		6c08596				
+b-6-me-mp	pmol/02ml	2fee920	Fix errors one by one	Same deciles as b-6-me-mp[] (3029161); mapped like b-6-tgn[pmol/02ml] through the existing pmol/02ml -> pmol rule	high	1
+b-6-me-mp	umol/l	2fee920	Fix errors one by one	RBC 6-MMP in umol/l (deciles 8-99, about 1/50 of the pmol values like 6-TGN); no molar 6-MMP concept, so SNOMED RBC 6-MMP with target unit umol/L, as b-6-tgn[umol/l]	medium	1
 b-6-metyyli-merkaptopuriini	pmol/02ml	6c08596	Fix errors one by one	The concept was right (per 8x10^8 RBC, deciles 85-6140) but had no target unit; it gets pmol with a pmol/02ml x1 rule	medium	1
 b-6-tgn		6c08596				
 b-6-tgn	pmol/02ml	6c08596	Fix errors one by one	pmol/02ml is pmol per 8x10^8 RBC (about 0.2 ml blood), not a molar concentration; remapped to the LOINC per-RBC concept, target pmol	medium	1
@@ -404,6 +406,8 @@ b-klebsiellapneumoniaegroup		d7f6895	Batch error fixing	The prefix covers the ha
 b-kllfish		b2a88b4	Manual mapping differences	The batch concept 3966544 Chronic lymphocytic leukemia gene rearrangements in Blood or Marrow by FISH was in ERROR:SpecimenMismatch; took the hand mapping's 21493619 Chromosome 12 trisomy and chromosome region 11q22.3 and 13q14 and 17p13.1 deletion in Blood or Tissue by FISH, which has no error	medium	1
 b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	fe497c5	Map NOT-MAPPED by records	Total Hb from the gas analyser with the b- prefix (no blood type); mapped to Hb in Blood like b-hb-vt[g/l]	medium	1
 b-kpc,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-kromijakoboltti		2fee920	Fix errors one by one	Blood Cr+Co panel order with no value, the same order as b-crco[] (UNDECIDED); the target has no Blood Cr+Co panel	high	1
+b-kromikobolttititaani		2fee920	Fix errors one by one	Blood Cr+Co+Ti panel order with no value; components mapped on b-cr, b-co, b-ti; the target has no such panel, as for b-crco[] (UNDECIDED)	high	1
 b-la	form	8455fb3	Fix errors one by one	form means no unit; deciles 2-16 and ranges 0-20 are mm/h, as b-la[mm/h] and b-la[mmol->mm/h]; unit fixed to mm/h	high	1
 b-la	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mm/h, checked against the deciles	high	1
 b-leuk	g/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'g/l' is not the unit of the values; unitFix to e9/l, checked against the deciles	high	1
@@ -1015,6 +1019,7 @@ p-non-hdl.		6819edd	Fix errors one by one	No unit given; non-HDL cholesterol dec
 p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on a capillary blood glucometer concept; remapped to Glucose in Serum or Plasma, as cp- codes	high	1
 p-pbmcbio		007eddf	Map NOT-MAPPED by records	Biobank plasma and PBMC sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	medium	1
 p-proaika	s	85e88f1	Map NOT-MAPPED by records	Plasma prothrombin time in seconds (proaika); mapped to Prothrombin time (PT) as p-pt[s]	medium	2
+p-proh		2fee920	Fix errors one by one	PrOH (propanol) of the toxic alcohol panel, isopropanol being p-ipro; mapped to the SNOMED n-propanol measurement (no values)	medium	1
 p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
 p-punasoluvasta-aineet,seulonta(kval)		8739e0d	Map NOT-MAPPED by records	Red cell antibody screen, as p-punasoluvasta-aineet[]	high	2
 p-sit3.1		1a35f53	Map NOT-MAPPED by records	3.1 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
@@ -1297,6 +1302,7 @@ s-nightingale-mittaus		63ae229	Fix errors one by one	Order of the Nightingale NM
 s-niskaturvotus,2.-sikiö		a288265,0755520	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-nor90		8637630	Fix errors one by one	NOR-90 is the human upstream binding factor (hUBF) antigen of the systemic sclerosis line blot; mapped to the hUBF Ab Presence by Line blot concept, like its panel siblings th/to, rp11, rp155, pdgfr	high	1
 s-nor90(ib)		8637630	Fix errors one by one	NOR-90 is the human upstream binding factor (hUBF) antigen of the systemic sclerosis line blot; mapped to the hUBF Ab Presence by Line blot concept, like its panel siblings th/to, rp11, rp155, pdgfr	high	1
+s-nproh		2fee920	Fix errors one by one	n-PrOH of the toxic alcohol panel (like s-meoh methanol, s-ipro isopropanol); the target has no Serum n-propanol LOINC, so mapped to the SNOMED n-propanol measurement (no values)	medium	1
 s-nt	mm	0755520,279f676	Fix errors one by one	Fetal nuchal translucency (ultrasound, mm) filed under the s- prenatal screening bundle; no serum concept exists, so the SpecimenMismatch warning is accepted as for s-ntmom	high	1
 s-ntmom	mom	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-nxp2		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the only NXP2 concept (648947) is not in the target, so it cannot be mapped yet	high	1
@@ -1390,6 +1396,8 @@ s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[a
 s-vzvabg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-vzvabg	iu/l	48bd32d				
 s-vzvabg	miu/ml	48bd32d				
+s-zuklop		2fee920	Fix errors one by one	Unit-less row of s-zuklop, no values; follows s-zuklop[nmol/l]	medium	1
+s-zuklop	nmol/l	2fee920	Fix errors one by one	Serum zuclopenthixol in nmol/l; the target has no zuclopenthixol concept and LOINC clopenthixol (nmol/L) is its closest, the cis-isomer being the measured drug	medium	1
 s-äit-seul		141db0b	Map NOT-MAPPED by records	Maternity infection screening order (components s-äit-seul,s-hbsag/hivab/trpa-ab-gr); mapped to the prenatal panel of s-äit-seula[]	medium	2
 s-äitiseu		6a4662f	Map NOT-MAPPED by records	Spelling of the maternity screen s-äitseul; mapped to the Routine prenatal assessment panel as s-äitseul	medium	1
 s-äitiseul		6a4662f	Map NOT-MAPPED by records	Spelling of the maternity screen s-äitseul; mapped to the Routine prenatal assessment panel as s-äitseul	medium	1
@@ -1525,6 +1533,8 @@ u-partik		05bd082	Manual mapping differences	Same concepts as a pair decided man
 u-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 u-povnh		b53329e	Map NOT-MAPPED by records	Urine polyomavirus nucleic acid (HUS 6321 U -PoVNh) with flags only; no BK+JC urine concept, mapped to the BK+JC concept of povnh[]	medium	1
 u-prot-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-prot-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-pyr		2fee920	Fix errors one by one	Urine 1-hydroxypyrene (PAH exposure biomarker); the target has no 1-hydroxypyrene concept	high	1
+u-pyr	ug/l	2fee920	Fix errors one by one	Unit row of urine 1-hydroxypyrene; the target has no 1-hydroxypyrene concept	high	1
 u-rakkoai	h	0755520	Batch error fixing	SNOMED concept with no unit; harmonisedUnitOverwrite to h and concept rule h to h	medium	1
 u-resist.		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-sakka,eryt	u/field	cd53f13				
