@@ -1,13 +1,19 @@
 TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correction_reason_confidence	number_of_iterations
+-aspeag		1e21d96	Map NOT-MAPPED by records	Aspergillus antigen (galactomannan, POS/NEG/BELOW, index sibling) in an unstated specimen; mapped to Galactomannan Ag in Specimen	medium	1
+-borrnho		1e21d96	Map NOT-MAPPED by records	Borrelia nucleic acid (POS/NEG) in an unstated specimen; Lyme Borrelia is the genus Borreliella; mapped to its DNA Presence in Specimen (b-borrnho is on the Blood concept)	medium	1
+-dnaex		1e21d96	Map NOT-MAPPED by records	DNA isolation, a pre-analytical step; Suggest IGNORE (Procedure concept, not a measurement) as dna-uutos[]	high	1
 -gluk-tbr	%	8455fb3	Fix errors one by one	No rule for Time Fraction in %; added the property rule % -> % x1 (target % from lab2clean)	high	1
 -gluk-tir	%	8455fb3	Fix errors one by one	No LOINC time-in-range concept in the target; the SNOMED concept gets target % and a Time ratio % -> % x1 rule	high	1
+-hcgbsuh		1e21d96	Map NOT-MAPPED by records	Free beta-hCG / total hCG ratio; the target has no such ratio concept	high	1
 -kvriski		8455fb3				
 -niskaturvotus		0755520				
 -niskaturvotus	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 -nt		0755520				
 -nt	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
+-papilloomavirus(hpv),suurenriskin,dna-osoitus		1e21d96	Map NOT-MAPPED by records	High-risk HPV DNA detection (POS 689, NEG 1006); mapped to the high-risk HPV types DNA Presence in Specimen	medium	1
 -pes.jäl	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 -pyör.s.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
+-rbaktnho		1e21d96	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel (M. pneumoniae and other atypical bacteria); mapped to the atypical pneumonia pathogens NAA panel, as -rvirnho on the viral panel	medium	1
 -s.yht.	e6	3006e50	Batch error fixing	Unit e6 had no rule for Number (count); rule added (e6 = 10*6)	high	1
 -siitt.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 11616	ug/l	772b156	Map NOT-MAPPED by records	Local numeric code with tacrolimus trough values (ug/l, median 8.0, KS AGREE); neighbour 11615 has ciclosporin values; mapped to Tacrolimus in Blood	medium	1
@@ -403,8 +409,11 @@ fs-bkarot	umol/l	6c08596	Fix errors one by one	The SNOMED beta-carotene concept 
 fs-kol/hdl/mbo		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesteroli/hdl-kolesteroli-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
+fs-lipalat		1e21d96	Map NOT-MAPPED by records	Fasting lipids + ALAT order; mapped to the lipid panel it contains, as fs-lipidit[]	medium	1
 fs-lipidit	paketti	d53ec3c	Fix errors one by one	'paketti' marks a lipid panel order, not a unit; unit fixed to empty so the pair joins fs-lipidit[] on the Lipid panel	high	1
 fs-non-hdl	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
+fs-tp-1		1e21d96	Map NOT-MAPPED by records	Numbered fasting-serum package (fs-tp-1..8) of unstated content; Suggest IGNORE (Bundled test package) as tark1/tark2	low	1
+fs-ttpaka		1e21d96	Map NOT-MAPPED by records	Occupational health fasting-serum package of unstated content; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	1
 ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghbpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -472,6 +481,7 @@ li-igg-ind	ratio	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no ta
 li-igg/alb	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 li-iglck-i		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-unäkö-s		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+li-vara		1e21d96	Map NOT-MAPPED by records	Spare CSF tube (Li-Vara, national code 15001), not a result; Suggest IGNORE (Sample collection/processing code)	high	1
 li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ly-cd4/cd8		05bd082				
 ly-t-cd4/8	ratio	05bd082				
@@ -526,8 +536,10 @@ p-fs-mix		93cd6d8	Map NOT-MAPPED by records	Factor-sensitive aPTT 1:1 mix of the
 p-fviiikr	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to %	high	1
 p-gluk	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
 p-gluk-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+p-hbcfdn		1e21d96	Map NOT-MAPPED by records	Helsinki Biobank cell-free DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
 p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
+p-ig		1e21d96	Map NOT-MAPPED by records	Immunoglobulins (IgA, IgG, IgM) panel order in plasma; mapped to the Immunoglobulin panel	medium	1
 p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-inr	ng	3006e50	Batch error fixing	MEASUREMENT_UNIT 'ng' is not the unit of the values; unitFix to inr, checked against the deciles	high	1
 p-inr(pikamittari)		81a409f,279f676	Fix errors one by one	Point-of-care INR under a p- code was on INR in PPP or blood, unlike every other p- INR code; both rows remapped to INR in Platelet poor plasma	medium	1
@@ -551,6 +563,7 @@ p-luakrvv		0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 wit
 p-luakrvv	ratio	0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 with target 1 and rule Relative time ratio to 1	medium	1
 p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on a capillary blood glucometer concept; remapped to Glucose in Serum or Plasma, as cp- codes	high	1
 p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
+p-talt.kn		1e21d96	Map NOT-MAPPED by records	Plasma sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
 p-tnl	ng/l	05bd082	Manual mapping differences	The batch concept 36306105 Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method was in ERROR; took the hand mapping's 3021337 Troponin I.cardiac [Mass/volume] in Serum or Plasma, which has no error	medium	1
 p-tnl	ug/l	05bd082				
 p-tromboplastiiniaika,inr-tulos	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
@@ -650,6 +663,8 @@ s-hsv1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[
 s-hsv1abg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-ige-pse		1e21d96	Map NOT-MAPPED by records	Allergen IgE basic screening and specification order (S-IgE-Pse); no allergen panel concept fits, mapped to the allergen IgE concept of allergeeni,igevasta-aineet[]	medium	1
+s-ige-sse		1e21d96	Map NOT-MAPPED by records	Allergen IgE targeted screening and specification order (S-IgE-Sse, ref <0.35 kU/l); mapped to the allergen IgE concept of allergeeni,igevasta-aineet[]	medium	1
 s-igf1sds	nmol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'nmol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 s-immfix	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
@@ -657,6 +672,7 @@ s-infaabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[
 s-infbabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-kardabg	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-kardabm	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-kilpirauhashormonit		1e21d96	Map NOT-MAPPED by records	Thyroid hormones panel order; mapped to Thyroid panel as kilpirauhastutkimus[] and kilpirauhastutkimuspaketti[]	medium	1
 s-kol/hdl		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kol/kol-hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kolesteroli/hdl-kolesterolisuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -667,18 +683,23 @@ s-lamotrig	umol/l	a288265	Batch error fixing	Lamotrigine mapped to Triglyceride 
 s-leuabpr	form	8455fb3	Fix errors one by one	form is a report with no values (100% missing); unit fixed to empty, the pair takes the mapping of s-leuabpr[]	high	1
 s-leuxcdc		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-leveti	umol/l	0755520	Batch error fixing	Target mol/L had no rule; harmonisedUnitOverwrite to umol/L	high	1
+s-lipalat		1e21d96	Map NOT-MAPPED by records	Lipids + ALAT order; mapped to the lipid panel it contains, as fs-lipidit[] (ALAT comes as its own row, as in cbc-panel-orders)	medium	1
 s-mycoplasmapneumoniae,iggvasta-aineet	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-myosab		1e21d96	Map NOT-MAPPED by records	Myositis antibody panel order; the target has no myositis Ab panel	high	1
 s-mypnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-mypnabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-mypnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-mypnabm	s/co	4cde30d	Fix errors one by one	Signal-to-cutoff result on a [Units/volume] concept; no index concept in the target; relabel, [Presence] or a new concept is for a person to choose	high	1
+s-ngmuut		1e21d96	Map NOT-MAPPED by records	Unidentified local code (no value, unit, flags, LongName or sibling); cannot tell whether it is a lab result	medium	1
 s-niskaturvotus,2.-sikiö		a288265,0755520	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-nt	mm	0755520,279f676	Fix errors one by one	Fetal nuchal translucency (ultrasound, mm) filed under the s- prenatal screening bundle; no serum concept exists, so the SpecimenMismatch warning is accepted as for s-ntmom	high	1
 s-ntmom	mom	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-pappa	form	81146ba	Fix errors one by one	'form' is no unit; deciles 311-2120 are those of s-pappa[mu/l] (270-2220), unit fixed to mu/l	high	1
 s-parvabg	index	4cde30d	Fix errors one by one	Index unit with deciles 10-43 against a reference range [0,0.9]: the unit itself is in doubt; rule index -> 1, Fix unit or [Presence] for a person to choose	high	1
+s-pdhab-o		1e21d96	Map NOT-MAPPED by records	Qualitative PDH antibody; the target has PDH Ab only as Units/volume, M2 Ab [Presence] names the antigen differently; a person must choose	medium	1
 s-pin1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-pujoe	ucor	81146ba	Fix errors one by one	Deciles 2090-2960 are not kU/l (sibling u/ml 0.01-1.9) and no factor relates them; unit unknown	medium	1
+s-puumavi		1e21d96	Map NOT-MAPPED by records	Puumala virus IgG avidity; the target has no hantavirus avidity concept	high	1
 s-päivke	ucarr	81146ba	Fix errors one by one	Deciles 310-537 are not kU/l (allergen IgE) and no factor relates them; unit unknown	medium	1
 s-rsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-rsvcf		0755520				
@@ -697,6 +718,7 @@ s-stpn8	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass C
 s-stroab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-sydäntautiriski	%	8455fb3	Fix errors one by one	The risk concept had no target unit; it gets % and a Likelihood % -> % x1 rule (deciles 1-18 %, range 0-100)	medium	1
 s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+s-talt.kn		1e21d96	Map NOT-MAPPED by records	Serum sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
 s-tbeabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-tocaab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-trspab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
