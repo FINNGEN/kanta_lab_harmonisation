@@ -1452,3 +1452,20 @@ in the target) with "Suggest IGNORE (Bundled test package)" (4). `jäku`, `pt-v`
 
 Result: 0 pairs MAPPED, 45 UNDECIDED (50,911 records; 40 of them Suggest IGNORE, 46,011 records). NOT-MAPPED
 15,828 -> 15,783.
+
+## procedures-2 (`968d3a2`)
+
+Pairs: `ts-colseul`, `pt-luustog`, `pt-pol-eil`, `pt-syn`, `pt-eeg-ud2`, `pt-obd-his`, `pt-uvb`, `bl-bal`, all `[]`.
+
+None has a unit or a value. `ts-colseul` is 6606 Ts-ColSeul, the histology of colonoscopy samples of colorectal cancer
+screening (Keski-Suomi pathology instruction); it follows `ts-padcolo[]` (4764, non-screening) to 40768804 Tissue
+Pathology biopsy report (medium). The bone scintigraphy `pt-luustog` and the sleep-deprivation EEG `pt-eeg-ud2` (KNF
+6276) are left UNDECIDED with "Suggest IGNORE (Diagnostic procedure, not lab test)", as `pt-psmapet[]` and `pt-eeg-tav[]`;
+the autopsy histology `pt-obd-his` and the UVB phototherapy `pt-uvb` with "Suggest IGNORE (Procedure concept, not a
+measurement)", as `pt-obd-1[]`. `bl-bal`, a hospital-specific BAL group order of varying content, is left UNDECIDED with
+its options (3044045 as `bl-bal-1[]`, or Bundled test package), `pt-pol-eil` with its options (1002224 Polysomnography
+panel as `pt-pol[]`, or IGNORE as `pt-pol-as[]`; not in the national KNF list), and `pt-syn` as not identified. No side
+effects.
+
+Result: 1 pair MAPPED (1,635 records), 7 UNDECIDED (7,165 records; 4 of them Suggest IGNORE, 3,987 records). NOT-MAPPED
+15,783 -> 15,775.
