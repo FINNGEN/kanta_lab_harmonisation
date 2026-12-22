@@ -1090,3 +1090,18 @@ found; the decision rests on the repo data.
 
 Result: 4 pairs MAPPED (2,050 records), 2 UNDECIDED (1,107 records), none still in ERROR.
 `ERROR:PropertyUnitMismatch` -6.
+
+## specimen-two (`279f676`)
+
+Pairs: `s-nt[mm]` (on 3030960 Fetal nuchal translucency measured by US) and `p-inr(pikamittari)[]` (on 3042605 INR in
+Platelet poor plasma or blood), both `ERROR:SpecimenMismatch`.
+
+`s-nt` is the fetal nuchal translucency (ultrasound, 1-1.9 mm) filed under the `s-` prenatal screening bundle: the
+concept is right and no serum concept exists, so its warning is accepted (ignore = TRUE), as for `s-ntmom` and
+`s-niskaturvotus,2.-sikiö` (a288265). `p-inr(pikamittari)` had been moved to 3042605 in 81a409f to match its `[inr]`
+row (no records); every other `p-` INR code, the point-of-care ones included (`p-inr-pik`, `p-inr-pika`, `p-inr-poc`),
+is on 3022217 INR in Platelet poor plasma, so both rows were remapped there. The alternative of allowing
+'Platelet poor plasma or blood' for the `p-` prefix also worked with no side effect, but widens the prefix rule for one
+code. No outside source was needed.
+
+Result: 2 pairs MAPPED (1,468 records), none UNDECIDED or still in ERROR. `ERROR:SpecimenMismatch` -2.
