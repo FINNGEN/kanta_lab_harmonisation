@@ -13,7 +13,10 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -gluk-tbr	%	8455fb3	Fix errors one by one	No rule for Time Fraction in %; added the property rule % -> % x1 (target % from lab2clean)	high	1
 -gluk-tir	%	8455fb3	Fix errors one by one	No LOINC time-in-range concept in the target; the SNOMED concept gets target % and a Time ratio % -> % x1 rule	high	1
 -glutamyylitransferaasi-desialotransferriini-indeksi		24e2f6a	Map NOT-MAPPED by records	Long name of the GGT-CDT index (deciles 2.5-4.6); no index concept in the target, as gt-cdt-ind[] (UNDECIDED)	high	1
+-hcgb-v/hcg		0fdb2cc	Fix errors one by one	hCGb-V/hCG is the free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
+-hcgb-v/hcg	%	0fdb2cc	Fix errors one by one	hCGb-V/hCG is the free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
 -hcgbsuh		1e21d96	Map NOT-MAPPED by records	Free beta-hCG / total hCG ratio; the target has no such ratio concept	high	1
+-hcgbsuh	%	0fdb2cc	Fix errors one by one	Free beta-hCG/total hCG ratio in % (deciles 2-54); the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
 -humanpapillomavirusgenotyyppi45		ed604e5	Fix errors one by one	HPV genotype 45 channel; mapped as -hr45nho[]	high	1
 -humanpapillomavirusgenotyyppia		ed604e5	Fix errors one by one	HPV genotype group A (reported beside 16, 18, 45 and B); mapped as -hranho[]	medium	1
 -humanpapillomavirusgenotyyppib		ed604e5	Fix errors one by one	HPV genotype group B (reported beside 16, 18, 45 and A); mapped as -hrbnho[]	medium	1
@@ -820,6 +823,9 @@ hba1cpikatesti		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/
 hba1cvieri		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hba1cvieri	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hba1cvieritestipoliklinikoille	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+hcgb-v/hcg		0fdb2cc	Fix errors one by one	hCGb-V/hCG is the free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
+hcgb-v/hcg	%	0fdb2cc	Fix errors one by one	hCGb-V/hCG is the free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
+hcgvb/dkmo		0fdb2cc	Fix errors one by one	hCG vapaa beta, Down screening corrected MoM (kmo); mapped like hcgbvkmom[ratio] to the free beta-hCG MoM concept	medium	1
 hdl-kol/kol-suhde	ratio	020e472	Manual mapping differences	Cholesterol HDL/total ratio: Mass Ratio concept 3023884, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 hemoglobiini,ihmisen(kvant.),ulosteesta		0755520				
 hemoglobiini,uloste(kvant)		0755520				
@@ -1170,6 +1176,7 @@ pt-gfreepinosatutkimus		57e085e	Fix errors one by one	No unit given; CKD-EPI eGF
 pt-gfrekre		57e085e	Fix errors one by one	No unit given; creatinine eGFR deciles 46-95 and range [59,] are in ml/min/173m2 like the Group; unit fixed to ml/min/173m2 (KS 0.2, AGREE)	high	1
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-glomerulussuodosnopeus,estimoitu,kreatiniinista		57e085e	Fix errors one by one	No unit given; creatinine eGFR deciles 42-95 and range [59,] are in ml/min/173m2 like the Group; unit fixed to ml/min/173m2 (KS 0.2, AGREE)	high	1
+pt-hcgbmom	mom	0fdb2cc	Fix errors one by one	hCG beta MoM of the prenatal screening (unit mom); mapped like hcgbvkmom[ratio] to the free beta-hCG MoM concept	medium	1
 pt-kauvduä		a1ea974	Fix errors one by one	Imaging study (PET, angiography, carotid Doppler or DaTscan), not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet	high	1
 pt-klr-tau		6a4662f	Map NOT-MAPPED by records	Clinical exercise test (klr series) of an undecoded variant; left UNDECIDED with the options 4065416 or Diagnostic procedure, not lab test	medium	1
 pt-klr-tjm		a1ea974	Fix errors one by one	Clinical exercise test whose variant letter m is not decoded; left UNDECIDED as pt-klr-tau, options 4065416 Exercise tolerance test or Suggest IGNORE	medium	1
@@ -1312,6 +1319,8 @@ s-glutamyylitransferaasi-desialotransferriini		85e88f1	Map NOT-MAPPED by records
 s-gt-cdt		ba4ec5c	Fix errors one by one	Not CDT %: deciles 2.6-4.8 are the combined GGT-CDT index, like gt-cdt-ind[] (UNDECIDED); the target has no GGT-CDT index concept, so the CDT % concept is removed and the pair left undecided	high	1
 s-gt-cdt	%	ba4ec5c	Fix errors one by one	Same TEST_NAME as s-gt-cdt[] (GGT-CDT index, not CDT %), 13 records with no deciles; moves with it to undecided	medium	1
 s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	63ae229	Fix errors one by one	Total branched-chain amino acids (median 0.409 = leucine 0.120 + isoleucine 0.055 + valine 0.233 mmol/l); the target has no serum BCAA sum concept	high	1
+s-hcgbsuh		0fdb2cc	Fix errors one by one	Free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
+s-hcgbsuh	%	0fdb2cc	Fix errors one by one	Free beta-hCG/total hCG ratio; the target has no ratio concept, as for -hcgbsuh[] (UNDECIDED)	high	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-healthindex(nhi)		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
