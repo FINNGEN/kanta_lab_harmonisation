@@ -978,3 +978,21 @@ removed. Confidence medium for the rule.
 Result: 4 pairs MAPPED (6,678 records), none UNDECIDED or still in ERROR; values not compared (no other pair of
 Group 40652963 with enough values). `ERROR:PropertyUnitMismatch` -4. The other promille pairs
 (`etanoli,plasma[promille]`, `b-etoh[promille]`, `p-etanoli[promillea]`, ...) stay NOT-MAPPED.
+
+## Serology index, S/CO and OD (`4cde30d`)
+
+Pairs: `s-mypnabm[index]`, `s-mypnabm[s/co]`, `s-hepyabg[index]`, `s-chpnabm[index]`, `s-vzvabg[index]`,
+`s-parvabg[index]`, `s-hsv1abg[index]`, `s-bopeabm[index]`, `s-cmvavi[index]`, `s-schimab[od]`, `s-fascab[od]`,
+`s-schiaab[od]`, `s-stroab[od]`, `s-filaab.[od]`, `s-tocaab.[od]`, `s-trspab.[od]` (all `ERROR:PropertyUnitMismatch`,
+on antibody [Units/volume] concepts, `s-cmvavi` on 3041375 CMV IgG Ab avidity [Ratio], target `%`).
+
+An index or S/CO is a ratio to the kit cutoff and an OD a raw ELISA absorbance: neither is a U/mL, and the target has
+no single-specimen index concept for these organisms (only 1st/2nd specimen [Ratio] concepts). Relabelling them to
+`10*3.[arb'U]/L` x1 like the kit units (tested, S2) maps all 16 but gives them a wrong harmonised unit, as the plan of
+"Batch error fixing" (item 4) had already decided, so the 15 pairs are left `UNDECIDED` with the options (relabel, a
+[Presence] concept, a new concept; Suggest IGNORE for the OD pairs; `s-parvabg[index]` deciles 10-43 do not fit its
+index range [0,0.9]). `s-cmvavi[index]` (avidity as a fraction, deciles 0.07-0.73) takes a new rule Ratio `index` ->
+`%` x100. No Finnish source was found; the decision rests on the repo data.
+
+Result: 1 pair MAPPED (120 records), 15 UNDECIDED (9,539 records), none still in ERROR. `ERROR:PropertyUnitMismatch`
+-16.
