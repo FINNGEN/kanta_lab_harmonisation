@@ -453,8 +453,8 @@ NOT-MAPPED	-gluk				0
 NOT-MAPPED	-gluk-0	mmol/l	mmol/l		0															
 NOT-MAPPED	-gluk-1h	mmol/l	mmol/l		0															
 NOT-MAPPED	-gluk-2h	mmol/l	mmol/l		0															
-ERROR:PropertyUnitMismatch	-gluk-tbr	%	%		1469878		104641-6	Time below range, low in Reporting Period Interstitial fluid by calculation	LOINC	FALSE	Time below range, low	Time Fraction				%	lab2clean			WrongProperty: has_property 'Time Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Time Fraction' or concept_id 1469878
-ERROR:PropertyUnitMismatch	-gluk-tir	%	%		37174353		1464781000000105	Percentage of time in target glucose range to total glucose monitoring time using minimally-invasive continuous glucose monitoring device	SNOMED	FALSE		Time ratio								WrongProperty: has_property 'Time ratio' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 37174353 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted
+MAPPED	-gluk-tbr	%	%		1469878		104641-6	Time below range, low in Reporting Period Interstitial fluid by calculation	LOINC	FALSE	Time below range, low	Time Fraction				%	lab2clean	%	1	
+MAPPED	-gluk-tir	%	%		37174353		1464781000000105	Percentage of time in target glucose range to total glucose monitoring time using minimally-invasive continuous glucose monitoring device	SNOMED	FALSE		Time ratio				%	lab2clean gives no unit; CGM time in range is reported in % of the monitoring time	%	1	
 NOT-MAPPED	-glutamyylitransferaasi-desialotransferriini-indeksi				0															
 NOT-MAPPED	-gp210				0															
 IGNORE	-h-ind	index	index		3052851	Sample quality index, mixed scales and no unit in Kanta	46424-8	Hemolysis interference index of Serum or Plasma	LOINC	FALSE	Hemolysis interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
@@ -782,7 +782,7 @@ NOT-MAPPED	-kv229en				0
 MAPPED	-kvhku1				40765160		62423-9	Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human coronavirus HKU1 RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-kvnl63n				0															
 NOT-MAPPED	-kvoc43n				0															
-MAPPED	-kvriski				1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood								
+MAPPED	-kvriski				1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %			
 NOT-MAPPED	-kylskåp				0															
 IGNORE	-l-ind	index	index		3051611	Sample quality index, mixed scales and no unit in Kanta	46425-5	Lipemic interference index of Serum or Plasma	LOINC	FALSE	Lipemic interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 IGNORE	-l-ind		index	No harmonized reference data in this OMOP ID	3051611	Sample quality index, mixed scales and no unit in Kanta	46425-5	Lipemic interference index of Serum or Plasma	LOINC	FALSE	Lipemic interference index	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
@@ -2912,7 +2912,7 @@ MAPPED	ap-shco3				42868453		69964-5	Bicarbonate [Moles/volume] standard in Plas
 NOT-MAPPED	ap-standardibikarbonaatti	mmol/l	mmol/l		0															
 NOT-MAPPED	appelsiini				0															
 NOT-MAPPED	aptem				0															
-ERROR:PropertyUnitMismatch	arakidonihappo	%	%		36304692		88994-9	Arachidonate (C20:4w6)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Arachidonate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean			WrongProperty: has_property 'Substance Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Substance Fraction' or concept_id 36304692
+MAPPED	arakidonihappo	%	%		36304692		88994-9	Arachidonate (C20:4w6)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Arachidonate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean	%	1	
 NOT-MAPPED	arginiini	umol/l	umol/l		0															
 NOT-MAPPED	argininosukkinaatti				0															
 NOT-MAPPED	aripipratsoli	ug/l	ug/l		0															
@@ -4396,7 +4396,7 @@ NOT-MAPPED	b-kromosomitutkimus,hematologinen,veri				0
 NOT-MAPPED	b-kroonisenlymfaattisenleukemianfluoresenssii				0															
 MAPPED	b-kroonisenmyeloisenleukemiankvantitatiivinenjäännöstautianalyysi				3049056		46434-7	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript	Number Ratio				1	lab2clean			
 NOT-MAPPED	b-käsidiffi,morfologisetlöydökset				0															
-ERROR:PropertyUnitMismatch	b-la	form	form		3015183		30341-2	Erythrocyte sedimentation rate [Velocity] in Red Blood Cells	LOINC	FALSE	Erythrocyte sedimentation rate	Velocity (distance/time)				mm/h	lab2clean			WrongProperty: has_property 'Velocity (distance/time)' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit 'mm/h' for has_property 'Velocity (distance/time)' or concept_id 3015183
+MAPPED	b-la	form	mm/h	MEASUREMENT_UNIT 'form' means no unit given (Velocity (distance/time)); deciles 2-16 and ranges 0-20 are in mm/h, as b-la[mm/h]	3015183		30341-2	Erythrocyte sedimentation rate [Velocity] in Red Blood Cells	LOINC	FALSE	Erythrocyte sedimentation rate	Velocity (distance/time)				mm/h	lab2clean	mm/h	1	
 NOT-MAPPED	b-la	mm	mm		0															
 MAPPED	b-la	mm/h	mm/h		3015183		30341-2	Erythrocyte sedimentation rate [Velocity] in Red Blood Cells	LOINC	FALSE	Erythrocyte sedimentation rate	Velocity (distance/time)				mm/h	lab2clean	mm/h	1	
 MAPPED	b-la	mmol	mm/h	MEASUREMENT_UNIT 'mmol' is not the unit of the values (Velocity (distance/time)); deciles 3-40 are in mm/h	3015183		30341-2	Erythrocyte sedimentation rate [Velocity] in Red Blood Cells	LOINC	FALSE	Erythrocyte sedimentation rate	Velocity (distance/time)				mm/h	lab2clean	mm/h	1	
@@ -7101,7 +7101,8 @@ NOT-MAPPED	diab.kontr				0
 NOT-MAPPED	diabeetikonvuosikontrol				0															
 NOT-MAPPED	diabeetikonvuosikontrolli				0															
 NOT-MAPPED	diabeteksenaiheuttamiensilmänpohjamuutostenseulontavalokuvaushus				0															
-ERROR:PropertyUnitMismatch	diabetes	form	form		36659912		94560-0	Diabetes risk [Score] Calculated	LOINC	FALSE	Diabetes risk	Score								WrongProperty: has_property 'Score' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 36659912 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	diabetes	form	ratio	MEASUREMENT_UNIT 'form' means no unit given (Score); FINDRISC points 3-17 have no unit, as ratio	1617190		97064-0	Total risk score FINDRISC	LOINC	FALSE	Total risk score	Score				1	lab2clean gives no unit; a score has no unit, like the Score concepts of lab2clean (1)	1	1	
+MAPPED	diabetes	ratio	ratio		1617190		97064-0	Total risk score FINDRISC	LOINC	FALSE	Total risk score	Score				1	lab2clean gives no unit; a score has no unit, like the Score concepts of lab2clean (1)	1	1	
 NOT-MAPPED	diabetes				0															
 NOT-MAPPED	diabetes-laskuri	form	form		0															
 NOT-MAPPED	diabetes-laskuri				0															
@@ -7171,7 +7172,7 @@ NOT-MAPPED	docratesioperus				0
 NOT-MAPPED	docratesmammacakontrollipaketti				0															
 NOT-MAPPED	docratespsax4				0															
 NOT-MAPPED	docratessytostaattirutiinit1				0															
-ERROR:PropertyUnitMismatch	dokosaheksaeenihappo	%	%		36305503		88995-6	Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Docosahexaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean			WrongProperty: has_property 'Substance Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Substance Fraction' or concept_id 36305503
+MAPPED	dokosaheksaeenihappo	%	%		36305503		88995-6	Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Docosahexaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean	%	1	
 MAPPED	dokosapentaeenihappo	%	%		1175697		90913-5	Docosapentaenate (C22:5w3)/Fatty acids.C14-C22 in Blood	LOINC	FALSE	Docosapentaenate w3/Fatty acids.C14-C22	Mass fraction				%	lab2clean	%	1	
 NOT-MAPPED	down-riskb				0															
 IGNORE	down-riski				3043238	Calculated risk index, not measured	43995-0	Trisomy 21 risk [Likelihood] in Fetus	LOINC	FALSE	Fetal trisomy 21 risk	Likelihood				1	lab2clean			
@@ -7666,7 +7667,7 @@ MAPPED	ehec(enterohemorraaginene.coli)nukl.haponos.osatutk8905				1469822		10655
 MAPPED	ehecnho				1469822		106554-9	Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection	LOINC	FALSE	Escherichia coli shiga-like toxin DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	ehecviljelyjatoksiininosoitus				0															
 NOT-MAPPED	eikosadieenihappo	%	%		0															
-ERROR:PropertyUnitMismatch	eikosapentaeenihappo	%	%		36303532		88997-2	Eicosapentaenoate (C20:5w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Eicosapentaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean			WrongProperty: has_property 'Substance Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Substance Fraction' or concept_id 36303532
+MAPPED	eikosapentaeenihappo	%	%		36303532		88997-2	Eicosapentaenoate (C20:5w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Eicosapentaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean	%	1	
 NOT-MAPPED	eikoseenihappo	%	%		0															
 NOT-MAPPED	eikäytössä	mg/l	mg/l		0															
 NOT-MAPPED	eikäytössä	ug/l	ug/l		0															
@@ -20600,7 +20601,7 @@ MAPPED	s-crp				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Pla
 MAPPED	s-crp,herkkä	mg/l	mg/l		3010156		30522-7	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	C reactive protein	Mass Concentration				mg/L	lab2clean	mg/L	1	
 MAPPED	s-crp,herkkä				3010156		30522-7	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	C reactive protein	Mass Concentration				mg/L	lab2clean			
 NOT-MAPPED	s-crp,herkkämenete	mg/l	mg/l		0															
-ERROR:PropertyUnitMismatch	s-crp-o	form	form		3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			WrongProperty: has_property 'Mass Concentration' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3020460
+MAPPED	s-crp-o	form	mg/l	MEASUREMENT_UNIT 'form' means no unit given (Mass Concentration); deciles 5-80 and range 0-10 are in mg/l, as s-crp-o[mg/l]	3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	s-crp-o	mg/l	mg/l		3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 NOT-MAPPED	s-crp-o	u/ml	u/ml		0															
 MAPPED	s-crp-o				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
@@ -20805,7 +20806,7 @@ MAPPED	s-dnanab.				3023420		5130-0	DNA double strand Ab [Units/volume] in Serum
 MAPPED	s-dnanabjt	titre	titre		3007916		11013-0	DNA double strand Ab [Titer] in Serum	LOINC	FALSE	DNA double strand Ab	Titer	40652938	LG1079-5	DNA double strand Ab|Titer|Moment in time|Blood, Serum or Plasma	1	lab2clean	1	1	
 MAPPED	s-dnanabjt				3007916		11013-0	DNA double strand Ab [Titer] in Serum	LOINC	FALSE	DNA double strand Ab	Titer	40652938	LG1079-5	DNA double strand Ab|Titer|Moment in time|Blood, Serum or Plasma	1	lab2clean			
 NOT-MAPPED	s-dnavasta-aineet(natiivi),jatkotutkimus				0															
-ERROR:PropertyUnitMismatch	s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	%		36305503		88995-6	Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Docosahexaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean			WrongProperty: has_property 'Substance Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Substance Fraction' or concept_id 36305503
+MAPPED	s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	%		36305503		88995-6	Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Docosahexaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean	%	1	
 NOT-MAPPED	s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih				0															
 MAPPED	s-dokosaheksaeenihappo	mmol/l	mmol/l		3032884		35174-2	Docosahexaenoate (C22:6w3) [Moles/volume] in Serum or Plasma	LOINC	FALSE	Docosahexaenoate (C22:6w3)	Substance Concentration				umol/L	lab2clean	umol/L	1000	
 NOT-MAPPED	s-dokosaheksaeenihappo				0															
@@ -22641,7 +22642,7 @@ NOT-MAPPED	s-kursiee	u/ml	u/ml		0
 NOT-MAPPED	s-kuusie	u/ml	u/ml		0															
 NOT-MAPPED	s-kuusie				0															
 NOT-MAPPED	s-kvriski	form	form		0															
-MAPPED	s-kvriski				1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood								
+MAPPED	s-kvriski				1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %			
 NOT-MAPPED	s-kvriskiluku				0															
 MAPPED	s-kyhemag	titre	titre		3001686		14658-9	Cold agglutinin [Titer] in Serum or Plasma	LOINC	FALSE	Cold agglutinin	Titer				1	lab2clean	1	1	
 MAPPED	s-kyhemag				3001686		14658-9	Cold agglutinin [Titer] in Serum or Plasma	LOINC	FALSE	Cold agglutinin	Titer				1	lab2clean			
@@ -22808,7 +22809,7 @@ MAPPED	s-leuab2				43055285		72321-3	HLA-DP+DQ+DR (class II) IgG Ab [Presence] i
 MAPPED	s-leuabco				3020628		31337-9	Cytotoxic percent reactive Ab [Presence] in Serum	LOINC	FALSE	Cytotoxic percent reactive Ab	Presence or Threshold					isQualitative			
 MAPPED	s-leuabi				46236303		77637-7	HLA-A and B and C (class I) IgG panel [Identifier] - Serum or Plasma by Immunoassay	LOINC	TRUE	HLA-A and B and C (class I) IgG panel	Presence or Identity					panel			
 MAPPED	s-leuabii				43055285		72321-3	HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay	LOINC	FALSE	HLA-DP+DQ+DR IgG	Presence or Threshold					isQualitative			
-ERROR:PropertyUnitMismatch	s-leuabpr	form	form		3043889		45153-4	HLA Ab in Serum	LOINC	FALSE	HLA Ab	Number Fraction				%	lab2clean			WrongProperty: has_property 'Number Fraction' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '%' for has_property 'Number Fraction' or concept_id 3043889
+MAPPED	s-leuabpr	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no values (100% missing), as s-leuabpr[]	3043889		45153-4	HLA Ab in Serum	LOINC	FALSE	HLA Ab	Number Fraction				%	lab2clean			
 MAPPED	s-leuabpr				3043889		45153-4	HLA Ab in Serum	LOINC	FALSE	HLA Ab	Number Fraction				%	lab2clean			
 NOT-MAPPED	s-leuk-ab				0															
 MAPPED	s-leuk-abo				3042733		44534-6	HLA Ab [Presence] in Serum	LOINC	FALSE	HLA Ab	Presence or Threshold					isQualitative			
@@ -24702,7 +24703,7 @@ MAPPED	s-suolistoisoentsyymi(afos)	u/l	u/l		3020013		1778-0	Alkaline phosphatase
 MAPPED	s-suolistoisoentsyymi(afos)				3044539		40794-0	Alkaline phosphatase.intestinal [Presence] in Serum or Plasma	LOINC	FALSE	Alkaline phosphatase.intestinal	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-sydlab				0															
 NOT-MAPPED	s-sydämenikä				0															
-ERROR:PropertyUnitMismatch	s-sydäntautiriski	%	%		1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood								WrongProperty: has_property 'Likelihood' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 1988260 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted
+MAPPED	s-sydäntautiriski	%	%		1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %	%	1	
 MAPPED	s-sydäntautiriskinpisteytys				609162		468381000124109	Atherosclerotic cardiovascular disease risk assessment score	SNOMED	FALSE										
 NOT-MAPPED	s-syklinencitrullinoitupeptidi,vasta-aine	u/ml	u/ml		0															
 NOT-MAPPED	s-syklinensitrullinoitupeptidi,vasta-aineet	u/ml	u/ml		0															
@@ -25216,7 +25217,7 @@ NOT-MAPPED	s-tyroksiini,vapaatth	pmol/l	pmol/l		0
 MAPPED	s-tyrosiini	mmol/l	mmol/l		3004955		20660-7	Tyrosine [Moles/volume] in Serum or Plasma	LOINC	FALSE	Tyrosine	Substance Concentration				umol/L	lab2clean	umol/L	1000	
 MAPPED	s-tyydyttyneetrasvahapot	mmol/l	mmol/l		3032897		35175-9	Saturated fatty acids [Moles/volume] in Serum or Plasma	LOINC	FALSE	Saturated fatty acids	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	s-tyydyttyneidenrasvahappojensuhdekokonaisrasv	%	%		0															
-ERROR:PropertyUnitMismatch	s-tyypin2diabetesriski	%	%		36031264		95546-8	Diabetes 8Y risk [Likelihood] Calculation	LOINC	FALSE	Diabetes 8Y risk	Likelihood								WrongProperty: has_property 'Likelihood' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 36031264 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted
+MAPPED	s-tyypin2diabetesriski	%	%		36031264		95546-8	Diabetes 8Y risk [Likelihood] Calculation	LOINC	FALSE	Diabetes 8Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %	%	1	
 MAPPED	s-tyypin2diabetesriskinpisteytys				36659912		94560-0	Diabetes risk [Score] Calculated	LOINC	FALSE	Diabetes risk	Score								
 MAPPED	s-ucrp	mg/l	mg/l		3010156		30522-7	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	C reactive protein	Mass Concentration				mg/L	lab2clean	mg/L	1	
 MAPPED	s-ucrp				3010156		30522-7	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	C reactive protein	Mass Concentration				mg/L	lab2clean			
@@ -26669,8 +26670,9 @@ NOT-MAPPED	tramadoli,huumeseulonta,osatutk11879				0
 MAPPED	transf-sat	%	%		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	1	
 MAPPED	transf-sat				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
 NOT-MAPPED	transferiininrautakyllästeisyys,seerumista,paastotilassa	%	%		0															
-ERROR:PropertyUnitMismatch	transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	osuus		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			WrongProperty: has_property 'Mass fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Mass fraction' or concept_id 3000185
+MAPPED	transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	ratio	MEASUREMENT_UNIT 'osuus' is a fraction (Mass fraction); deciles 0.09-0.43 are in ratio, as fs-trfesat[osuus->ratio]	3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	100	
 NOT-MAPPED	transferiininrautakyllästeisyys,seerumista,paastotilassa	paketti	paketti		0															
+MAPPED	transferiininrautakyllästeisyys,seerumista,paastotilassa	ratio	ratio		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	100	
 MAPPED	transferiininrautakyllästeisyys,seerumista,paastotilassa				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
 MAPPED	transferriini	g/l	g/l		3004789		3034-6	Transferrin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin	Mass Concentration	1990650	LG51311-5	Transferrin|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	transferriini				3004789		3034-6	Transferrin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin	Mass Concentration	1990650	LG51311-5	Transferrin|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
