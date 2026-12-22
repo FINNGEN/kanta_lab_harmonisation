@@ -53,7 +53,11 @@ table.summary tr.total td { font-weight: 600; border-top: 2px solid var(--line);
 .ks.dis { background: var(--dis-bg); }
 .ks.none { background: var(--none-bg); color: var(--muted); }
 .notes .gid { display: block; }
+.notes .more { display: block; margin-top: 2px; padding: 1px 5px; border-radius: 4px; background: var(--none-bg); color: var(--muted); font-size: 10px; white-space: nowrap; cursor: help; }
 #tip table.notes { max-width: 460px; }
+#tip .warnings { max-width: 460px; white-space: normal; }
+#tip .warnings p { margin: 0 0 8px; }
+#tip .warnings p:last-child { margin-bottom: 0; }
 #tip table.notes td { white-space: normal; vertical-align: top; }
 #tip table.notes td:first-child { color: var(--muted); white-space: nowrap; }
 table.summary tr.row-grey td { color: var(--muted); }
@@ -198,8 +202,8 @@ table.data .sub { color: var(--muted); }
     { key: "group_name", label: "Group Name", type: "text", grey: true, w: 130 },
     { key: "concept_id", keys: ["concept_id", "concept_pos"], label: "OMOP<br>Concept", html: true, type: "idpos", w: 74 },
     { key: "concept_name", label: "OMOP Name", type: "text", w: 135 },
-    // group_id and confidence of Batch_AgentMapping; the reason and the alternative mapping on hover
-    { key: "map_conf", keys: ["map_conf", "map_group", "map_reason", "map_alt"], label: "Mapping<br>Notes", html: true, type: "notes", w: 70 },
+    // group_id and confidence (of the correction when there is one, else of the batch); the notes on hover
+    { key: "map_conf", keys: ["map_conf", "map_group", "map_batch_conf", "map_reason", "map_alt", "corr_source", "corr_reason", "corr_conf", "corr_iter", "changes"], label: "Mapping<br>Notes", html: true, type: "notes", w: 84 },
     { key: "harm_unit", label: "Harm.<br>Unit", html: true, type: "text", w: 60 },
     { key: "quantity", label: "OMOP quantity", type: "text", w: 82 },
     { key: "unit_change", label: "Unit change", type: "text", grey: true, w: 74 },
@@ -217,8 +221,7 @@ table.data .sub { color: var(--muted); }
     { key: "ref_range_h", label: "Reference range harmonised", type: "text", cls: "dec", split: ";", w: 100 },
     { key: "ref_range_group", label: "Reference range group", type: "text", cls: "dec", split: ";", w: 100 },
     { key: "range_match", label: "Range match<br>(records)", html: true, type: "range", w: 70 },
-    { key: "message", label: "Warnings", type: "text", cls: "msg", grey: true, w: 170 },
-    { key: "changes", label: "Change Log", type: "changes", grey: true, w: 90 }
+    { key: "message", label: "Warnings", type: "warnings", grey: true, w: 84 }
   ];
   COLS.forEach(function (c) { c.keys = c.keys || [c.key]; });
   var BAR_COLORS = ["var(--bar-source)", "var(--bar-extracted)", "var(--bar-qc)", "var(--bar-na)"];
@@ -231,7 +234,7 @@ table.data .sub { color: var(--muted); }
   var order = [];        // indexes after filter and sort
   var lower = {};        // lower-cased text per text column
   COLS.forEach(function (c) {
-    if (c.type === "text" || c.type === "stack" || c.type === "conv" || c.type === "idpos") {
+    if (c.type === "text" || c.type === "warnings" || c.type === "stack" || c.type === "conv" || c.type === "idpos") {
       lower[c.key] = D[c.key].map(function (v, i) {
         return c.keys.map(function (k) { var x = D[k][i]; return x == null ? "" : String(x); }).join(" ").toLowerCase();
       });
@@ -311,7 +314,7 @@ table.data .sub { color: var(--muted); }
         // the group_id of the batch call: exact match, "|" separates several (12|47)
         var ids = text.split("|").map(function (s) { return s.trim(); }).filter(Boolean);
         matchers[c.key] = function (i) { return D.map_group[i] != null && ids.indexOf(String(D.map_group[i])) !== -1; };
-      } else if (c.type === "text" || c.type === "stack" || c.type === "conv" || c.type === "idpos") {
+      } else if (c.type === "text" || c.type === "warnings" || c.type === "stack" || c.type === "conv" || c.type === "idpos") {
         var t = text.trim(), arr = lower[c.key];
         if (t.length > 2 && t.charAt(0) === "/" && t.charAt(t.length - 1) === "/") {
           // "/.../" is a regular expression (case insensitive), e.g. /^(-neut|-mono)\[/.
@@ -346,7 +349,8 @@ table.data .sub { color: var(--muted); }
       var col = COLS.filter(function (c) { return c.key === sortKey; })[0];
       var v = D[sortKey];
       var rank = col.type === "status" ? function (x) { return CFG.statusOrder.indexOf(x); }
-        : (col.type === "notes" ? function (x) { return ["high", "medium", "low"].indexOf(x); } : null);
+        : (col.type === "notes" ? function (x) { return ["high", "medium", "low"].indexOf(x); }
+          : (col.type === "warnings" ? function (x) { return warningList(x).length; } : null));
       var numeric = col.type === "num" || col.type === "ks" || col.type === "range" || col.type === "idpos";
       order.sort(function (a, b) {
         var x = v[a], y = v[b];
@@ -412,24 +416,24 @@ table.data .sub { color: var(--muted); }
         var second = D[c.keys[1]][i];
         return "<td" + (c.cls ? ' class="' + c.cls + '"' : "") + ">" + (v == null ? "" : "<div>" + esc(v) + "</div>") +
           (second == null ? "" : '<div class="sub">' + (c.type === "conv" ? "\u2192 " : "") + esc(second) + "</div>") + "</td>";
+      case "warnings":
+        // the number of warnings, and a grey "see warnings" box: the messages are on hover
+        var nw = warningList(v).length;
+        if (!nw) return "<td></td>";
+        return '<td><div class="notes" data-tip="' + c.key + '" data-i="' + i + '"><span class="gid">' + nw +
+          '</span><span class="more">\u24D8 see warnings</span></div></td>';
       case "notes":
         // the group_id of the batch call in a box, and the confidence in a box (green high, yellow medium, red low);
         // the reason and the alternative mapping on hover
         var gid = D.map_group[i];
-        if (v == null && gid == null) return "<td></td>";
+        // a grey "see notes" box tells that there is more on hover (reason, alternative, correction, changelog)
+        var hasMore = [D.map_reason[i], D.map_alt[i], D.corr_reason[i], D.changes[i]].some(function (x) { return x != null && x !== ""; });
+        if (v == null && gid == null && !hasMore) return "<td></td>";
         var confClass = { high: "agree", medium: "warn", low: "dis" }[v] || "none";
         return '<td><div class="notes" data-tip="' + c.key + '" data-i="' + i + '">' +
           (gid == null ? "" : '<span class="gid">' + esc(gid) + "</span>") +
-          (v == null ? "" : '<span class="ks ' + confClass + '">' + esc(v) + "</span>") + "</div></td>";
-      case "changes":
-        // A comma separated list of commits, or #<issue>:<commit> for a change made through a GitHub issue.
-        if (v == null) return "<td></td>";
-        return "<td>" + String(v).split(",").map(function (entry) {
-          var m = entry.trim().match(/^#(\d+):(\w+)$/);
-          var link = function (path, text) { return '<a href="' + esc(CFG.githubUrl + path) + '" target="_blank">' + esc(text) + "</a>"; };
-          if (m) return link("/issues/" + m[1], "#" + m[1]) + ":" + link("/commit/" + m[2], m[2]);
-          return link("/commit/" + entry.trim(), entry.trim());
-        }).join("<br>") + "</td>";
+          (v == null ? "" : '<span class="ks ' + confClass + '">' + esc(v) + "</span>") +
+          (hasMore ? '<span class="more">\u24D8 see notes</span>' : "") + "</div></td>";
       default:
         var text = v == null ? "" : (c.split ? String(v).split(c.split).map(esc).join("<br>") : esc(v));
         return "<td" + (c.cls ? ' class="' + c.cls + '"' : "") + ">" + text + "</td>";
@@ -441,11 +445,27 @@ table.data .sub { color: var(--muted); }
   tip.id = "tip";
   tip.hidden = true;
   document.body.appendChild(tip);
+  // the warning messages of a pair are separated by " | "
+  function warningList(v) { return v == null ? [] : String(v).split(" | ").filter(Boolean); }
   function tipHtml(key, i) {
     var col = COLS.filter(function (c) { return c.key === key; })[0];
+    if (col.type === "warnings") {
+      return '<div class="warnings">' + warningList(D[key][i]).map(function (w) { return "<p>" + esc(w) + "</p>"; }).join("") + "</div>";
+    }
     if (col.type === "notes") {
-      return '<table class="notes"><tbody><tr><td>reason:</td><td>' + esc(D.map_reason[i] || "") +
-        "</td></tr><tr><td>alternative mapping:</td><td>" + esc(D.map_alt[i] || "") + "</td></tr></tbody></table>";
+      var section = function (title, text) {
+        return '<tr><td>' + title + '</td><td>' + esc(text || "") + "</td></tr>";
+      };
+      var conf = function (c) { return c ? " (" + esc(c) + ")" : ""; };
+      var corrected = D.corr_reason[i] == null ? "" : D.corr_reason[i] +
+        (D.corr_iter[i] == null ? "" : " [" + D.corr_iter[i] + (Number(D.corr_iter[i]) === 1 ? " iteration]" : " iterations]"));
+      // the changelog: the commits (or #<issue>:<commit>) that changed the pair, oldest first
+      var log = D.changes[i] == null ? "" : String(D.changes[i]).split(",").map(function (e) { return e.trim(); }).join(", ");
+      return '<table class="notes"><tbody>' +
+        section("Initial reason" + conf(D.map_batch_conf[i]) + ":", D.map_reason[i]) +
+        section("Alternative mapping:", D.map_alt[i]) +
+        section("Corrected mapping: " + esc(D.corr_source[i] || "") + conf(D.corr_conf[i]), corrected) +
+        section("Changelog:", log) + "</tbody></table>";
     }
     if (col.type === "counts") {
       var cs = countShares(D[key][i], i);

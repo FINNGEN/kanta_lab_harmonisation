@@ -1,0 +1,60 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index c879709..bf62269 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -253,7 +253,7 @@ vb-hb-co	%	3010517			257	high	Carboxyhemoglobin/Hemoglobin.total bcs hb-co and a
+ s-afos	u/l	3035995			120	high	Alkaline phosphatase bcs LongName S -Alkalinen fosfataasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,105] ; in Serum or Plasma bcs prefix s- (Serum)	
+ l-neutr	%	3018010			11	high	Neutrophils/Leukocytes bcs prefix l- (leukocyte) + neutr means neutrophils out of leukocytes ; [%] bcs UNIT is % with value_deciles 44-76 and ref range [41,81] ; in Blood bcs l- differential is a blood leukocyte differential ; no method stated in code	
+ b-lakt-d		43534045			278	low	MCM6 gene variant bcs TEST_NAME 'lakt' and LongName 'Laktoosi-intoleranssi' ; [Identifier] Nominal bcs qualitative DNA test with no values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'	doubt: LongName does not state -13915T>G and Finnish B-Lakt-D usually tests c.-13910C>T alone, which is missing from the candidate list
+-vb-hb-met	%	42869634			88			
++vb-hb-met	%	3024889			88	high	fix-errors: % with deciles 0.2-1.1 and range [0,2] is a percent Mass fraction, not the Decimal mass fraction (0-1) of 42869634 (no rule for %); the other venous methemoglobin pairs of group 88 (vb-methemoglobiini[%], vb-hb-met[]) are on 3024889	42869634 Methemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood: decimal fraction, would need %->decimal and has no Kanta pair
+ s-ttgaba	u/ml	3019050			151	high	Tissue transglutaminase IgA Ab bcs LongName S -Kudostransglutaminaasi, IgA-vasta-aineet and TEST_NAME s-ttgaba ; [Units/volume] bcs UNIT u/ml, value_deciles 0.2-1.9, and reference_ranges [0,7] ; in Serum bcs s- prefix and LongName S -	
+ lymf	%	3002030			108	high	Lymphocytes/Leukocytes bcs TEST_NAME lymf ; proportion (%) bcs UNIT %, values 13-43, ref AF[20,45] ; in Blood bcs blood differential ref range (no specimen stated in code)	
+ s-ca-i7.4	mmol/l	3016431			20	high	Calcium.ionized bcs ca-i in s-ca-i7.4 ; [Moles/volume] bcs UNIT mmol/l and deciles 1.17-1.34 ; adjusted to pH 7.4 bcs 7.4 in TEST_NAME ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum	
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index a42e66f..d56507c 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -361,7 +361,6 @@ u-rakkoai	h	concept_id 4088671 has no target unit (not in lab2clean, no row in h
+ u-suhteellinentiheys	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '1' for has_property 'Specific gravity' or concept_id 3033543	FALSE
+ u-suhti	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '1' for has_property 'Specific gravity' or concept_id 3033543	FALSE
+ vb-happamuusaste	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3012544	FALSE
+-vb-hb-met	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Decimal mass fraction' or concept_id 42869634	FALSE
+ vb-hbo2	%	concept_id 42869591 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
+ vb-o2-sis	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3011648	FALSE
+ vb-o2-sis	ml/l	no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3011648	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+index c478d7d..84c5605 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+@@ -312,7 +312,6 @@ u-prot-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in un
+ u-suhteellinentiheys	1	has_property 'Specific gravity' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ u-suhti	1	has_property 'Specific gravity' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ vb-happamuusaste	1	has_property 'Log molar concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+-vb-hb-met	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ vb-hbo2	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ vb-o2-sis	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ vb-o2-sis	ml/l	has_property 'Substance Concentration' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 3fdbcbb..6e6206e 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -69,6 +69,7 @@ s-tyglab	u/ml	WARNING	0.5	-0.182	40653829	FALSE
+ u-bakteerit	e6/l	WARNING	0.2	0.539	1761301	FALSE
+ u-epipien	e6/l	WARNING	0.5		concept_id	FALSE
+ vb-happikyllästeisyys(hemoglobiini)	%	DISAGREE	0.9	-0.232	40654168	FALSE
++vb-hb-met	%	DISAGREE	0.9	3	40653325	FALSE
+ vb-hbo2sat	%	DISAGREE	0.9	-0.206	40654168	FALSE
+ vb-methemoglobiini	%	DISAGREE	0.9	3	40653325	FALSE
+ vb-o2sat	%	WARNING	0.8	-0.141	40654168	FALSE
+diff --git a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+index 9a64507..9f04046 100644
+--- a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+@@ -94,5 +94,6 @@ u-lierla	e6/l	0	2590	AF[,10];AM[,10]	AF[0,1];AM[0,1];MF[0,1];MM[0,10]	concept_id
+ u-osmoest	mosm/kgh2o	0	25339	AF[500,];AM[500,];MF[500,];MM[500,]	AF[50,1200];AM[50,1200];MF[50,1200];MM[50,1200]	40656347	FALSE
+ u-osmoest	mosm/l	0	14227	AF[400,];AM[400,]	AF[50,1200];AM[50,1200];MF[50,1200];MM[50,1200]	40656347	FALSE
+ u-pienep	e6/l	0	211283	AF[,10];AM[,10];MF[,10];MM[,10]	AF[0,1];AM[0,1];MF[0,1];MM[0,1]	concept_id	FALSE
++vb-hb-met	%	0	36168	AF[0,2000];AM[0,2000];MF[0,2000];MM[0,2000]	AF[0,2];AM[0,2];MF[0,2];MM[0,2]	40653325	FALSE
+ vb-methemoglobiini	%	0	10811	AF[0,1000];AM[0,1000];MF[0,1000];MM[0,1000]	AF[0,2];AM[0,2];MF[0,2];MM[0,2]	40653325	FALSE
+ vp-gluk	mmol/l	0	10807	AF[3,10];AM[3,10];MF[3,10];MM[3,10]	AF[4,6];AM[4,6];MF[3.8,7];MM[3.8,7]	40653087	FALSE

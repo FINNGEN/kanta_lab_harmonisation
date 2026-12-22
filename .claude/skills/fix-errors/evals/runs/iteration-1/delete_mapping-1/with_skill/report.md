@@ -1,53 +1,55 @@
-## Map mono[e9/l] to Monocytes [#/volume] in Blood — MISSING — 1 pair, 24,494 records
+## Map vb-hb-co[%] (venous carboxyhemoglobin) — MISSING — 1 pair, 66,974 records
 
-**Input:** mono[e9/l] (`MISSING`) · **Source:** user ("map mono[e9/l]") · **Suggestion given:** none
+**Input:** vb-hb-co[%] (MISSING) · **Source:** user ("map vb-hb-co[%]") · **Hints:** none
+**Rounds:** 1 of 3
 
-### Summary
-| | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+### Outcome
+| pair | before | after | concept | how | worktree |
 |---|---|---|---|---|---|
-| S1 | mono[e9/l] -> 3001604 Monocytes [#/volume] in Blood, APPROVED (Map) | Recommended · high | yes | 1 pair: reference shift only (wanted) | 1 |
+| vb-hb-co[%] | MISSING | MAPPED | 3010517 Carboxyhemoglobin/Hemoglobin.total in Venous blood | Add mapping row | S1 |
+
+### Summary of the scenarios
+| | Round | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+|---|---|---|---|---|---|---|
+| S1 | 1 | Add `vb-hb-co[%]` -> 3010517 to mapping.tsv | Recommended · high | yes | none | 1 |
+
+### Rounds
+- **Round 1:** local pull only (showPairs, showWarnings, showHistory, showGroup, showPairs 3010517, findConcepts carboxyhemoglobin, showUnitRules 3010517 --unit %); the repo settled it -> S1 -> MAPPED / AGREE, no side effects.
 
 ### Evidence
-| pair | mapping_status | n | subjects | concept_id | reference_range (AF/AM) | deciles |
+| pair | n | status | concept_id | specimen | raw deciles | reference_range |
 |---|---|---|---|---|---|---|
-| mono[e9/l] | **MISSING** | 24,494 | 9,206 | **(none)** | [0.21,0.87] / [0.21,0.90] | 0.38 … 0.67 … 1.0 |
-| mono[%] | APPROVED / AGREE | 55,481 | 16,824 | 3019069 Monocytes/Leukocytes in Blood | [1.29,11.09] / [1.32,11.09] | 5.9 … 9 … 14 |
-| mono[] | APPROVED / No value | 189 | 122 | 3019069 | — | — |
-| b-mono[e9/l] | APPROVED / AGREE | 69,738 | 13,435 | 3001604 Monocytes [#/volume] in Blood | [0.19,0.83] / [0.19,0.83] | 0.33 … 0.6 … 0.94 |
-| b-monos[e9/l] | APPROVED / AGREE | 1,432,238 | 222,713 | 3001604 | [0.2,0.81] / [0.2,0.81] | 0.33 … 0.57 … 0.94 |
+| vb-hb-co[%] | 66,974 | MISSING | (no row) | vb | 0.3 … 2.2 | [0.4, 2] |
+| vb-hb-co[] | 433 | MAPPED | 3010517 | vb/Blood venous | -0.6 … 2.3 | [0.4, 2] |
+| vb-hemoglobiini,hiilimonoksidi[%] | 1,362 | MAPPED | 3010517 | vb/Blood venous | 0.6 … 2.2 | |
+| vb-hiilimonoksidi-hb[%] | 16,516 | MAPPED | 3010517 | vb/Blood venous | 0.6 … 2.0 | [0, 3] |
+| ab-hb-co[%] / b-hb-co[%] | 316,133 / 85,107 | MAPPED | 3028653 (arterial) / 3023081 (blood) | ab / b | 0.4–2.6 | [0.4, 2] / [,3] |
 
-- The pair is in the Kanta input (`summaryTest.tsv` and the others: 24,494 records, 9,206 subjects) but `mapping.tsv` has no row for `mono` + `e9/l`, so it is `MISSING`. `unitFix.tsv` has no row for `mono` (the `-mono[%]` -> `ratio` fix is another TEST_NAME). There are no warnings and no earlier commits for the pair (`showWarnings.py`, `showHistory.py`).
-- The unit `e9/l` is a Number Concentration. The deciles (0.38 to 1.0 e9/l) and the reference ranges (about 0.2 to 0.9 e9/l in every bin) match the absolute blood monocyte count of its siblings exactly (b-mono[e9/l], b-monos[e9/l], l-mono[e9/l], monosyytit[e9/l] and others).
-- Every `*mono*[e9/l]` row in `mapping.tsv` goes to 3001604, Monocytes [#/volume] in Blood (Group 40654069, target 10*9/L from lab2clean, conversion x1). Every `[%]` row goes to 3019069. The `%` sibling mono[%] is already approved on 3019069, Blood, so the stem without a prefix is read as a blood differential.
-- `mono` has no specimen prefix, so the specimen check does not apply ("not checked"), as for monosyytit,absol.arvot[e9/l] on the same concept.
-- Sources: I found no Finnish lab catalogue page for an unprefixed "Mono" test. I searched HUSLAB/HUS Diagnostiikkakeskus (its search page is dynamic and returned no content), Fimlab, Nordlab, ISLAB and Terveyskirjasto. The Kuntaliitto naming guide (https://www.kuntaliitto.fi/sites/default/files/media/file/Laboratoriotutkimusnimikkeist%C3%B6-2021-ohjeistus.pdf) confirms only that the leukocyte differential belongs to the B -PVK blood-count family. It gives no range for this code. The search also returned Estonian, Swedish and US pages, which I did not use. FinnGen Risteys (https://risteys.finngen.fi/lab-tests/3001604) is derived from this same harmonisation, so I did not use it as evidence. The evidence is therefore the repo data and the naming convention. Because they agree with each other and with 25 sibling mappings, the confidence stays high.
+- The unit-less row `vb-hb-co[]` of mapping.tsv (batch group 257, high) is mapped to 3010517 with the reason "same concept as vb-hb-co[%], the TEST_NAME with a unit": the batch mapped `vb-hb-co[%]` to 3010517, and that row is now missing from mapping.tsv (`showHistory.py` finds no commit that removed it in this repo's history, which starts at "eval base").
+- Same test name with the other specimen prefixes in group 257: `ab-hb-co[%]` -> Arterial blood, `b-hb-co[%]` -> Blood, `mb-hb-co[%]` -> Mixed venous blood, so the `vb-` prefix gives Venous blood.
+- The values (deciles 0.3–2.2 %, reference range 0.4–2 %) match the carboxyhemoglobin fraction in % of its siblings. The unit rule `Mass fraction % -> % x 1` applies, with no conflicting rule.
+- 3010517 (LOINC 2032-1) is in targetTable.tsv with target unit % and LOINC Group 40652768.
+- **Decided by:** the batch reason of the sibling row `vb-hb-co[]` and the venous siblings of group 257 / concept 3010517.
+- Sources: not needed: the repo evidence is conclusive (same code already mapped without a unit, same specimen prefix, matching values and unit).
 
-### S1 — Map mono[e9/l] to 3001604 (recommended) — .worktrees/S1
+### S1 — Map vb-hb-co[%] to venous carboxyhemoglobin (recommended) — .worktrees/S1
 **Changes:**
-- `mapping.tsv`: added `mono	e9/l	3001604		TRUE`
+- mapping.tsv: add `vb-hb-co	%	3010517` (no flag)
 
-**Why:** The unit, deciles and reference ranges are those of the blood absolute monocyte count. The same concept is used by every other `*mono*[e9/l]` pair (e.g. b-mono[e9/l], b-monos[e9/l]), and the `%` sibling mono[%] is on the Blood fraction concept 3019069. The target unit 10*9/L takes e9/l x1, so no new rule is needed.
-
-**Expected -> Result:** mono[e9/l] MISSING / Not mapped -> expected APPROVED / AGREE; got APPROVED / AGREE (KS 0.1, log10_D5 0.022, range_match 1, harmonised 10*9/L x1). Matches.
-
-**Side effects:** b-monos[e9/l] (APPROVED / AGREE, unchanged status): its log10_D5 moves from -0.008 to -0.022 because mono[e9/l] now joins the reference of Group 40654069 (it had 9 pairs in HEAD). This side effect is wanted and harmless. The step 4 and 5 warning tables and the step 4 validation are unchanged (no new ERROR or WARNING). Steps 4 and 5 exited with 0.
-
-**Dashboard counts:** APPROVED 5,646 -> 5,647; MISSING 22,394 -> 22,393; AGREE 806 -> 807; Not mapped 596 -> 595. Newly approved: 1 pair, 24,494 records.
-
-**Decisions for you:**
-- `APPROVED` = `TRUE` for mono[e9/l] -> 3001604 Monocytes [#/volume] in Blood.
+**Why:** this is the concept the batch gave the pair (the reason on `vb-hb-co[]`), and it matches the specimen prefix `vb-`, the unit and the values. The other venous CO-Hb codes use the same concept.
+**Expected -> Result:** vb-hb-co[%] MISSING -> MAPPED / AGREE; result MAPPED / AGREE (KS 0.1, log10_D5 0, range_match 1), matches.
+**Side effects:** none (reference changes only: ab-hb-co[%] KS 0.4 -> 0.1 against its moved LOINC Group reference. It stays WARNING because of range_match 0.03, which was there before)
+**Dashboard counts:** MAPPED 11,580 -> 11,581; MISSING 1 -> 0; AGREE 1,122 -> 1,123; Not mapped 201 -> 200
+**Decisions for you:** 1. New concept_id 3010517 for vb-hb-co[%].
 
 ### Ruled out
-- Map to 3019069 Monocytes/Leukocytes in Blood (the concept of mono[%]): that concept is a Number Fraction (%), but `e9/l` is a count per volume, and the values (0.2–1.0) are not fractions.
-- Fix unit + Map: the unit `e9/l` agrees with the deciles and ranges, so there is nothing to fix.
-- Ignore mapping: not listed, because S1 has high confidence.
-- Another specimen (e.g. a body-fluid monocyte count): no prefix points to one, and the values and ranges are those of blood.
+- 3023081 Carboxyhemoglobin/Hemoglobin.total in Blood (generic Blood): the prefix `vb-` says venous, and a venous concept exists in the target.
+- Leave undecided: not needed, the evidence is conclusive.
 
 ### Left out / reported
-- mono[] (189 records, no unit) is mapped to 3019069 (fraction), while most unit-less monocyte siblings with a `b-` prefix or no prefix (b-monos[], -mono[], monosyytit,absol.arvot[]) are mapped to 3001604 (count). It has too few values to compare ("No value"), so I left it out of this case.
-- The skill's pattern scripts match TEST_NAME by substring (a regex such as `^mono\[` returns nothing), so I located the pair directly in the step 4 and step 5 tables. This is a code note, not a fix.
-- As instructed, I skipped step 7, the dashboards and compare.html.
+- ab-hb-co[%] keeps its earlier WARNING (range_match 0.03). The fix does not cause it, and it is outside this call.
+- The mapping.tsv row for vb-hb-co[%] was removed in this repo's history (the batch reason on `vb-hb-co[]` points to it). S1 adds it back with no batch columns (group_id, confidence, reason).
 
-**Dashboard (HEAD):** file:///private/tmp/claude-1322679522/-Users-javier-Documents-Repos-FINNGEN-kanta-lab-harmonisation-public/dea32e92-441e-4df8-9825-3745d650bec8/scratchpad/evalcases/repos/delete_mapping-1/DATA/7_BuildDashboard/dashboard.html?tab=mappingtable&testcodeunit=%2F%5Emono%5C%5B%2F
-**Side by side:** (not built; step 7 skipped as instructed)
+**Dashboard (HEAD):** not built (step 7 skipped by the output instructions)
+**Side by side:** not built (step 7 skipped by the output instructions)
 **Next:** accept-fix S1 | reject

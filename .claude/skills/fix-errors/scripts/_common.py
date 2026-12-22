@@ -35,6 +35,15 @@ UNIT_OVERWRITE_FILE = "DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv"
 SPECIMEN_SYSTEMS_FILE = "DATA/2_Harmonisation/specimenSystems.tsv"
 TARGET_FILE = "DATA/3_Target/4_BuildTargetTable/targetTable.tsv"
 CHANGES_FILE = "DATA/6_TrackChanges/TestCodeUnitChanges.tsv"
+SETTINGS_FILE = "DATA/settings.yaml"
+# The batch mapping (SCRIPTS/Batch_AgentMapping): its proposals, the reflection of each group and the Hecate
+# candidates of each guessed LOINC name. group_id in mapping.tsv is the group_id of these files.
+BATCH_CONCEPTS_FILE = "DATA/Batch_AgentMapping/3_FindConceptId/codesWithConceptIds.tsv"
+BATCH_CANDIDATES_FILE = "DATA/Batch_AgentMapping/3_FindConceptId/hecateCandidates.tsv"
+BATCH_REFLECTIONS_FILES = {
+    "guess LOINC name": "DATA/Batch_AgentMapping/2_GuessLoincName/reflections.md",
+    "choose concept": "DATA/Batch_AgentMapping/3_FindConceptId/reflections.md",
+}
 # The warning tables, with the error they hold (the label of the skill: "Ignore warning <label>").
 WARNING_FILES = {
     "PropertyUnitMismatch": "DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv",
@@ -110,7 +119,8 @@ class Selection:
             return
         for r in readTable(UNIT_FIX_FILE):
             name, raw, fixed = r["TEST_NAME"].lower(), r["MEASUREMENT_UNIT"].lower(), (r["UNIT"] or "").lower()
-            if {f"{name}[{raw}]", f"{name}[{raw}->{fixed}]"} & self.pairs:
+            # the fixed form TEST[UNIT] too (e.g. -h-ind[index] for -h-ind[] -> index; p-tsh[miu/l] for p-tsh[mlu/l])
+            if {f"{name}[{raw}]", f"{name}[{raw}->{fixed}]", f"{name}[{fixed}]"} & self.pairs:
                 self.pairs |= {f"{name}[{raw}]", f"{name}[{raw}->{fixed}]"}
                 self.byUnit.add(f"{name}[{fixed}]")
 
@@ -198,6 +208,13 @@ def pairLabel(row: dict) -> str:
     measurement, unit = row.get("MEASUREMENT_UNIT", ""), row.get("UNIT", "")
     shown = measurement if measurement == unit or not unit else f"{measurement}->{unit}"
     return f'{row["TEST_NAME"]}[{shown}]'
+
+
+def mappingKey(row: dict):
+    """The key of the row of mapping.tsv of a pair of the evaluated table: (TEST_NAME, UNIT), or None for a MISSING
+    pair (it has no row; its UNIT is empty in the evaluated table, so (TEST_NAME, UNIT) would be the row of the same
+    TEST_NAME with no unit)."""
+    return None if row.get("mapping_status") == "MISSING" else (row["TEST_NAME"], row.get("UNIT", ""))
 
 
 def prefix(testName: str) -> str:

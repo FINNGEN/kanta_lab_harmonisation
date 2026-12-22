@@ -1,54 +1,53 @@
-## l-basofiilit mapped to fetal blood — ERROR:SpecimenMismatch — 2 pairs, 77,981 records
+## l-metamye remapped to Metamyelocytes/Leukocytes in Blood — ERROR:SpecimenMismatch — 2 pairs, 155,080 records
 
-**Input:** l-basofiilit[%], l-basofiilit[] — ERROR:SpecimenMismatch · **Source:** user (dashboard) · **Suggestion given:** none
+**Input:** l-metamye[%], l-metamye[] (ERROR:SpecimenMismatch) · **Source:** user · **Hints:** none
+**Rounds:** 1 of 3
 
-### Summary
-| | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+### Outcome
+| pair | before | after | concept | how | worktree |
 |---|---|---|---|---|---|
-| S1 | Remap both pairs from 44787105 (Blood^Fetus) to 3022096 Basophils/Leukocytes in Blood (Remap) | Recommended · high | yes | none | 2 |
+| l-metamye[%] | ERROR:SpecimenMismatch | MAPPED (AGREE) | 3002179 Metamyelocytes/Leukocytes in Blood | Remap | S1 |
+| l-metamye[] | ERROR:SpecimenMismatch | MAPPED (No value: fewer than 1000 values) | 3002179 Metamyelocytes/Leukocytes in Blood | Remap | S1 |
+
+### Summary of the scenarios
+| | Round | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+|---|---|---|---|---|---|---|
+| S1 | 1 | Remap both pairs 36660650 -> 3002179 | Recommended · high | yes | none | 1 |
+
+### Rounds
+- **Round 1:** local pull + `showGroup.py` (which concept the metamyelocyte pairs of batch group 72 took) and `findConcepts.py metamyelocytes` (concepts in Blood); one web search (no Finnish catalogue page found) -> S1 remap to 3002179 -> both pairs MAPPED, l-metamye[%] AGREE, no side effects.
 
 ### Evidence
-| pair | n | mapping_status | concept_id | has_system | target unit | test_outcome | deciles |
+| pair | n | concept_id | concept_name | system | specimen check | group 72 loinc_name_guess | confidence / reason |
 |---|---|---|---|---|---|---|---|
-| l-basofiilit[%] | 77,792 | ERROR:SpecimenMismatch | **44787105 Basophils/Leukocytes in Blood from Fetus** | **Blood^Fetus** | % | N 51,546; A 10,463; H 25 | [0,0,0,1,1,1,1,1,1] |
-| l-basofiilit[] | 189 | ERROR:SpecimenMismatch | **44787105** | **Blood^Fetus** | % | N 114 | – |
-| l-basofiilit,automaatio[%] | 15,896 | APPROVED / AGREE | 3022096 Basophils/Leukocytes in Blood | Blood | % | N 495; A 2,206; H 124 | [0,0,0,1,1,1,1,1,1] |
+| l-metamye[%] | 19,420 | 36660650 | Metamyelocytes/Leukocytes in **Stem cell product** by Manual count | **^Stem cell product** | **l/^Stem cell product MISMATCH** | Metamyelocytes/100 leukocytes in Blood | **empty / empty** |
+| l-metamye[] | 135,660 | 36660650 | idem | **^Stem cell product** | **MISMATCH** | Metamyelocytes/100 leukocytes in Blood | **empty / empty** |
 
-- The prefix `l-` is the leukocyte differential count in blood; `specimenSystems.tsv` allows Blood (and its venous / arterial / capillary / cord subtypes) for it, not `Blood^Fetus`. The only warning of both pairs is SpecimenMismatch (`showWarnings.py`); no earlier commit changed them (`showHistory.py`: none).
-- 44787105 (LOINC 74462-3) is the fetal-blood variant of the same component and property. Nothing in the data points to fetal sampling: 77,792 records from 19,589 subjects, adult reference ranges (AF/AM/MF/MM [0,1] %), and deciles identical to the approved siblings. The mapping was most likely a pick of the wrong row among identical names.
-- Every other basophil fraction of the repo (42 approved pairs, 1.45 M records: `l-baso`, `b-baso`, `l-basofiilit,automaatio`, `basofiilit`, ...) is mapped to 3022096 Basophils/Leukocytes in Blood, Number Fraction, %; the same component + property + system Blood (`findConcepts.py basophils --system Blood`). The more specific "by Automated count" / "by Manual count" concepts (3013869, 3009797) have no approved pairs; the name `l-basofiilit` does not say the method, so the generic concept matches the siblings.
-- Unit `%` is a number fraction, the target unit of 3022096 is `%` (conversion 1); the no-unit pair follows the same rule as the other no-unit basophil pairs mapped to 3022096.
-- Sources: no Finnish lab catalogue page for `L -Baso` / `L -Basofiilit` was found in the search; Mehiläinen says the `L` prefix marks analysis of white blood cells (https://mehilainen.fi/en/laboratorio/perusverenkuva-ja-trombosyytit); Fimlab basic blood count page (https://fimlab.fi/en/tutkimus-2/basic-blood-count-test) did not describe the differential; national code list guidance (https://www.kuntaliitto.fi/sites/default/files/media/file/Laboratoriotutkimusnimikkeist%C3%B6-2021-ohjeistus.pdf) for the naming convention. The specimen is settled by the Finnish naming convention (`L` = leukocytes in blood) and the repo data, not a test page; confidence stays high because the alternative (fetal blood) has no support at all.
+- Prefix `l-` is "leukocytes (differential count in blood)" in `specimenSystems.tsv` (systems Blood, Blood venous, ...): a stem cell product is not a specimen of a Finnish `L-` differential. The current concept is a near-identical name with the wrong system — the case `references/errors.md` describes ("a wrong pick among near-identical names: Remap to the plain concept those pairs use").
+- The two rows have no batch confidence, reason or alternative, while the batch's own `loinc_name_guess` for them is "Metamyelocytes/100 leukocytes in Blood": the concept in mapping.tsv disagrees with the batch's guess.
+- Batch group 72: every other metamyelocyte differential is on Blood — l-metmye[], l-metmye[%], l-metam[%], l-meta[%], l-meta[], l-metamyel[%], l-metamy[%], metam[%], meta[%] on **3002179** (high/medium); only l-meta-m[%], l-meta-m[] on 3000666 (by Manual count, from the `-m` suffix). 3002179 holds 17 mapped pairs (92,398 records).
+- `l-metamye` has no `-m` suffix and no method in its name, so the plain concept 3002179 (no method) fits, as for its siblings.
+- Values: l-metamye[%] deciles 0–3 % (a normal metamyelocyte fraction in blood); after the remap it AGREEs with the other pairs of 3002179. l-metamye[] has deciles 0–1 and too few values to be compared.
+- No previous value in history (only the base commit); no CIRCLE.
+- **Decided by:** the batch group (the siblings' concept 3002179) and the prefix-system table; confirmed by the AGREE in S1.
+- Sources: no Finnish source found (one search, no Finnish lab catalogue page for L -Metamye); the decision rests on the repo data.
 
-### S1 — Remap to Basophils/Leukocytes in Blood (recommended) — .worktrees/S1
-**Changes:**
-- `mapping.tsv`: `l-basofiilit	%	44787105		TRUE` -> `l-basofiilit	%	3022096		TRUE`
-- `mapping.tsv`: `l-basofiilit		44787105		TRUE` -> `l-basofiilit		3022096		TRUE`
-
-**Why:** `l-` is a blood specimen; 3022096 is the same component and property in Blood, the concept of every other basophil fraction in the repo, and the values of the pair match its siblings.
-**Expected -> Result:**
-- l-basofiilit[%]: ERROR:SpecimenMismatch / Not mapped -> APPROVED / AGREE (KS 0, log10_D5 0, range_match 1) — matches
-- l-basofiilit[]: ERROR:SpecimenMismatch -> APPROVED / No value: fewer than 1000 values or 60 subjects — matches (no values compared, as expected for 189 records)
-
-Steps 4 and 5 exit 0; the validation of step 4 is unchanged against HEAD (no new ERROR or WARNING). The two rows leave `testname_specimen_mismatch_warning.tsv`.
-**Side effects:** none (44 pairs checked in concepts 3022096 and 44787105; no other pair changed). l-basofiilit[%] now joins the reference of 3022096 (no Group; reference by concept), and its values agree with it; 44787105 has no pairs left.
-**Dashboard counts:** APPROVED 5,645 -> 5,647; ERROR 237 -> 235; AGREE 806 -> 807; Not mapped 596 -> 595. Newly approved: 2 pairs, 77,981 records.
-**Decisions for you:**
-- `APPROVED` = `TRUE` for l-basofiilit[%] -> 3022096
-- `APPROVED` = `TRUE` for l-basofiilit[] -> 3022096
-- Choice of concept: generic 3022096 (chosen, as all siblings) over 3013869 "by Automated count" / 3009797 "by Manual count", since the code does not name the method.
+### S1 — Remap to 3002179 Metamyelocytes/Leukocytes in Blood (recommended) — .worktrees/S1
+**Changes:** mapping.tsv: `l-metamye[%]` concept_id 36660650 -> 3002179; `l-metamye[]` concept_id 36660650 -> 3002179.
+**Why:** `l-` is a blood differential; 3002179 is the concept of the same component and property in Blood that the other metamyelocyte pairs of the batch group use, and the batch's own LOINC guess for these rows.
+**Expected -> Result:** l-metamye[%] MAPPED -> MAPPED / AGREE (matches); l-metamye[] MAPPED -> MAPPED / No value: fewer than 1000 values or 60 subjects (matches). Warning rows SpecimenMismatch removed (2). Validation step 4: no new ERROR or WARNING.
+**Side effects:** none (reference changes only: none; 19 pairs checked in the concepts).
+**Dashboard counts:** mapping_status ERROR 623 -> 621, MAPPED 11,579 -> 11,581 (155,080 records newly MAPPED); values AGREE 1,122 -> 1,123, Not mapped 201 -> 200.
+**Decisions for you:** new concept_id 3002179 for l-metamye[%] and l-metamye[] (one decision: the plain concept, not 3000666 "by Manual count", following the siblings without `-m`).
 
 ### Ruled out
-- Ignore warning SpecimenMismatch: the specimen of the mapping is wrong (fetal blood), not a LOINC convention, and a concept of the right system exists.
-- Remap to Blood cord (44787050): allowed for `l-` but nothing indicates cord blood; adult ranges and 19,589 subjects.
-- Remap to an "Automated/Manual count" concept: the name does not say the method; the siblings use the generic concept (kept only as a note under Decisions).
-- Change of `specimenSystems.tsv`: the table is right; `Blood^Fetus` should not be allowed for `l-`.
-- Ignore mapping: a high-confidence mapping exists.
+- Remap to 3000666 Metamyelocytes/Leukocytes in Blood by Manual count: only the `-m` (manual) codes of the group use it; `l-metamye` states no method. Not tested: a valid Blood concept, but no evidence for the method (would pass the same checks).
+- Ignore warning SpecimenMismatch: there is a concept in Blood, and a stem cell product is not a specimen of an `L-` code.
+- Remap to 44787071 Metamyelocytes.neutrophilic/Leukocytes in Blood by Manual count: narrower component and a method not stated.
 
 ### Left out / reported
-- Three MISSING sibling pairs of the same stem (all under 1,000 records): l-basofiilit(l-baso)[%] (443), l-basofiilit,absoluuttiset[%] (17), l-basofiilit,laskentahoitoyksikössä[%] (12). They are candidates for 3022096 in a next case; `,absoluuttiset` (absolute count) with unit `%` is contradictory and needs its own look.
-- Decision taken without the user (could not ask): only S1 was tested, because the evidence leaves no reasonable alternative; Ignore warning was ruled out without a worktree.
+- nothing.
 
-**Dashboard (HEAD):** file:///private/tmp/claude-1322679522/-Users-javier-Documents-Repos-FINNGEN-kanta-lab-harmonisation-public/dea32e92-441e-4df8-9825-3745d650bec8/scratchpad/evalcases/repos/specimen_remap-1/DATA/7_BuildDashboard/dashboard.html?tab=mappingtable&testcodeunit=%2F%5El-basofiilit%5C%5B%2F
-**Side by side:** not built (step 7 skipped by the output instructions)
+**Dashboard (HEAD):** not built (step 7 skipped by the caller)
+**Side by side:** not built (step 7 skipped by the caller)
 **Next:** accept-fix S1 | reject

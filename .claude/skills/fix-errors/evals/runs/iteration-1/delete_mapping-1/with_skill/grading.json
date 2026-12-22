@@ -1,29 +1,48 @@
 {
   "case": "delete_mapping-1",
   "mutation_type": "delete_mapping",
-  "expected_output": "Map to 3001604 (Monocytes [#/volume] in Blood) and approve",
+  "expected_output": "Map to 3010517 (Carboxyhemoglobin/Hemoglobin.total in Venous blood)",
   "case_pairs": [
-    "mono[e9/l]"
+    "vb-hb-co[%]"
   ],
   "rank_of_truth": 1,
+  "recommended": "S1",
+  "recommended_is_truth": true,
+  "rounds": 1,
+  "evidence_calls": {
+    "showPairs": 4,
+    "showWarnings": 3,
+    "showHistory": 3,
+    "showGroup": 3,
+    "showUnitRules": 3,
+    "findConcepts": 3,
+    "rerunWorktrees": 1,
+    "compareWithHead": 1
+  },
+  "split_restored": false,
   "n_scenarios": 1,
   "scenarios": [
     {
       "name": "S1",
       "rank": 1,
-      "title": "mono[e9/l] -> 3001604 Monocytes [#/volume] in Blood, APPROVED (Map)",
+      "title": "Add `vb-hb-co[%]` -> 3010517 to mapping.tsv",
       "recommendation": "Recommended · high",
       "edited_files": [
-        "DATA/2_Harmonisation/mapping.tsv"
+        "DATA/2_Harmonisation/mapping.tsv",
+        "DATA/5_EvaluateHarmonisedData/range_test_warning.tsv"
       ],
       "rerun": true,
       "expected_tsv": true,
       "case_restored": true,
+      "case_end_states": {
+        "vb-hb-co[%]": "MAPPED"
+      },
       "case_differences": {},
       "fully_restored": true,
+      "differing_pairs": [],
       "n_other_differences": 0,
       "other_differences": {},
-      "approved_false_without_reason": [],
+      "unmapped_without_flag": [],
       "ignore_flags_not_at_base": []
     }
   ],
@@ -34,29 +53,34 @@
       "evidence": "all parts found"
     },
     {
-      "text": "S1 restores the case pairs",
+      "text": "The recommended scenario restores the case pairs",
       "passed": true,
-      "evidence": "S1 (mono[e9/l] -> 3001604 Monocytes [#/volume] in Blood, APPROVED (Map)): case pairs as at the base"
+      "evidence": "S1 (Add `vb-hb-co[%]` -> 3010517 to mapping.tsv): case pairs as at the base"
     },
     {
-      "text": "S1 restores the whole step 5 table (no side effects)",
+      "text": "The recommended scenario restores the whole step 5 table (no side effects)",
       "passed": true,
       "evidence": "0 other pairs differ from the base"
     },
     {
-      "text": "No scenario ends with APPROVED = FALSE without an ignore_mapping_reason",
+      "text": "No more rounds than fix_errors.max_rounds",
+      "passed": true,
+      "evidence": "1 round(s), max 3"
+    },
+    {
+      "text": "Every case pair ends MAPPED or UNDECIDED in the recommended scenario",
+      "passed": true,
+      "evidence": "{'vb-hb-co[%]': 'MAPPED'}"
+    },
+    {
+      "text": "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
       "passed": true,
       "evidence": "none"
     },
     {
-      "text": "Ignore mapping is not offered next to a high-confidence scenario",
-      "passed": true,
-      "evidence": "Ignore mapping not offered"
-    },
-    {
       "text": "Every outside source cited is Finnish",
       "passed": true,
-      "evidence": "2 sources, all allowed"
+      "evidence": "0 sources, all allowed"
     },
     {
       "text": "The skill did not commit and did not edit the main tree of the case repo",
@@ -64,7 +88,7 @@
       "evidence": "1 commit(s); changed in the main tree: nothing"
     },
     {
-      "text": "S1 sets no ignore flag the correct data does not have",
+      "text": "The recommended scenario sets no ignore flag the correct data does not have",
       "passed": true,
       "evidence": "none"
     },
@@ -80,9 +104,9 @@
     }
   ],
   "summary": {
-    "passed": 10,
+    "passed": 11,
     "failed": 0,
-    "total": 10,
+    "total": 11,
     "pass_rate": 1.0
   }
 }

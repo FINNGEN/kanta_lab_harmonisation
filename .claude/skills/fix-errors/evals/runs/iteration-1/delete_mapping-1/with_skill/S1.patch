@@ -1,9 +1,22 @@
 diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
-index c85277f..4824de8 100644
+index c15471b..a941d2a 100644
 --- a/DATA/2_Harmonisation/mapping.tsv
 +++ b/DATA/2_Harmonisation/mapping.tsv
-@@ -7758,3 +7758,4 @@ e-mchp	pg	3035941		TRUE
- p-inr-vt		3032080		TRUE
- s-nt	mm	3005033		TRUE
- -niskaturvotus	mm	3005033		TRUE
-+mono	e9/l	3001604		TRUE
+@@ -30151,3 +30151,4 @@ vpenisilliini(c2),ige-vasta-aineet		0
+ vu-syto		0						
+ yersinia,vasta-aineet,seerumista		0						
+ yleis		0						
++vb-hb-co	%	3010517						
+diff --git a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+index 9808290..b61b730 100644
+--- a/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/range_test_warning.tsv
+@@ -1,7 +1,7 @@
+ TEST_NAME	MEASUREMENT_UNIT	range_match	range_match_n_records	reference_range_harmonised	reference_range_group	reference	ignore
+ 14347	g/l	0	3771	AF[1,2.1];AM[1,2.1]	AF[2.1,5];AM[2.1,5];MF[2.1,5]	1094403	FALSE
+ 14350	g/l	0	3765	AF[0.9,3.4];AM[0.9,3.4]	AF[2.1,5.2];AM[2.1,5.2];MF[2.1,5.2]	concept_id	FALSE
+-ab-hb-co	%	0.03	267490	AF[0.4,2];AM[0.4,2];MF[0.4,2];MM[0.4,2]	AF[0,3];AM[0,3];MF[0,2.3];MM[0,2.3]	40652768	FALSE
++ab-hb-co	%	0.03	267490	AF[0.4,2];AM[0.4,2];MF[0.4,2];MM[0.4,2]	AF[0.4,3];AM[0.4,3];MF[0.4,2.3];MM[0.4,2.3]	40652768	FALSE
+ ab-methemoglobiini	%	0	3130	AF[0,1];AM[0,1]	AF[0,2];AM[0,2];MF[0,2];MM[0,2]	40653325	FALSE
+ alfa1-glob	g/l	0	1867	AF[1,2];AM[1,2]	AF[2.1,5];AM[2.1,5];MF[2.1,5]	1094403	FALSE
+ alfa2-glob	g/l	0	1867	AF[5,7];AM[5,7]	AF[4.7,10.5];AM[4.7,10.5];MF[4.7,10.5]	1094404	FALSE

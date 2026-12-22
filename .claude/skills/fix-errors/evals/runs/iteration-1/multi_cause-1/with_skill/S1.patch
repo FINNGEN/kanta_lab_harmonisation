@@ -1,0 +1,42 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 85b5e23..d323b4d 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -273,7 +273,7 @@ ts-pad-tk		4098214			45	medium	Histopathology test bcs pad in ts-pad-tk ; tissue
+ -hpvnho		3029511			163	high	Human papilloma virus DNA bcs -hpvnho and LongName Papilloomavirus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 10%, NEG 47% ; in Specimen bcs leading - prefix for unspecified specimen ; by NAA with probe detection bcs nh and nukleiinihappo	
+ cp-crp-hy	mg/l	3051387			24	high	C reactive protein bcs crp in cp-crp-hy ; [Mass/volume] bcs UNIT mg/l, deciles 3.4-92, and reference_ranges [,5]/[,10] ; in Capillary blood bcs c in cp-crp-hy	
+ -cv19ag4		723477			239	medium	SARS-CoV-2 (COVID-19) Ag bcs TEST_NAME -cv19ag4 and LongName STANDARD Q COVID-19 Ag ; [Presence] bcs pos_neg_p POS 18%, NEG 81% ; in Respiratory system specimen bcs no specific respiratory sub-site is stated in TEST_NAME or LongName ; by Rapid immunoassay bcs STANDARD Q COVID-19 Ag is a lateral flow rapid antigen assay though the word Rapid is absent from LongName	36033641 SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay: Upper respiratory specimen matches typical swab sampling for STANDARD Q COVID-19 Ag.; 36032419 SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay: LongName STANDARD Q COVID-19 Ag does not explicitly contain the word Rapid, though this is Upper respiratory rather than generic Respiratory system specimen.
+-b-hemoglobiini	g/l	40762351			88			
++b-hemoglobiini	g/l	3000963			88			
+ fl-strbvi		3020321			169	high	Streptococcus agalactiae bcs strb and LongName ; [Presence] bcs NEG 32% and qualitative culture ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Organism specific culture bcs vi suffix and LongName viljely	
+ -baktvr		3037167			183	medium	Microscopic observation [Identifier] bcs baktvr and LongName -Bakteeri, värjäys ; in Specimen bcs leading hyphen with no specimen prefix ; by Gram stain bcs vr (värjäys) denotes bacterial staining and Gram stain is standard though not literally spelled out	3024226 Microscopic observation [Identifier] in Specimen by Other stain: Gram is not literally stated in TEST_NAME or LongName
+ u-hyalie	e6/l	1092199			109	high	Hyaline casts bcs hyalie in u-hyalie ; [#/volume] bcs UNIT e6/l and ref range [,1] with deciles 0-1 ; in Urine bcs u- prefix ; no method added bcs none stated	
+@@ -30151,3 +30151,4 @@ vpenisilliini(c2),ige-vasta-aineet		0
+ vu-syto		0						
+ yersinia,vasta-aineet,seerumista		0						
+ yleis		0						
++ab-shco3	mmol/l	3014218						
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index 46b3967..d56507c 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -61,7 +61,6 @@ b-hba1chy	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the
+ b-hba1cp	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+ b-hba1cpi	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+ b-hba1cvt	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+-b-hemoglobiini	g/l	no rule in unitHarmonisation.tsv from UNIT 'g/l' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 40762351	FALSE
+ b-hemoglobiini-a1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+ b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+ b-hemoglobiini-a1c,glykoitunut	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+index e05e49e..84c5605 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+@@ -50,7 +50,6 @@ b-hba1chy	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not
+ b-hba1cp	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hba1cpi	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hba1cvt	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+-b-hemoglobiini	g/l	has_property 'Substance Concentration' and UNIT 'g/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hemoglobiini-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ b-hemoglobiini-a1c,glykoitunut	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE

@@ -1,0 +1,28 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index ccad496..7e115e9 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -74,7 +74,7 @@ fs-kol	mmol/l	3019900			206	high	Cholesterol bcs kol and LongName fS-Kolesteroli
+ ps-strvi		3024135			168	high	Streptococcus.beta-hemolytic bcs str in ps-strvi and hemolyyttiset streptokokit in LongName ; [Presence] bcs POS 2%, NEG 46% in pos_neg_p and N[28358];A[3551] in test_outcome ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs vi in ps-strvi and viljely in LongName	
+ p-cl	mmol/l	3014576			115	high	Chloride bcs 'cl' and LongName 'P -Kloridi' ; [Moles/volume] bcs UNIT 'mmol/l', deciles 98-111, and ref [99,111] ; in Serum or Plasma bcs 'p-' prefix	
+ s-d-25	nmol/l	40771025			86	high	25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME s-d-25 and LongName S -D-vitamiini-25-OH (total 25-OH-D) ; [Moles/volume] bcs UNIT nmol/l and deciles 47-117 with ref >=50 ; in Serum or Plasma bcs prefix s- (Serum)	
+-p-psa	ug/l	0			200			
++p-psa	ug/l	3013603			200			
+ fs-krea	umol/l	3020564			93	high	Creatinine bcs krea and LongName fS-Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 58-95 ; in Serum or Plasma bcs prefix fs- (Fasting serum), no fasting candidate	
+ u-chtrnho		3024950			170	high	Chlamydia trachomatis DNA bcs u-chtrnho and LongName U -Chlamydia trachomatis, nukleiinihappo (kval) ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 93% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nho and nukleiinihappo	
+ ab-pco2	kpa	3027946			252	high	Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [4.1..6.5], ref [4.5,6] ; in Arterial blood bcs prefix ab-	
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 1b7941c..5f71d69 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -45,8 +45,8 @@ p-kalsium,alb.korjattu	mmol/l	WARNING	0.6	-0.031	concept_id	FALSE
+ p-kalsium,ionisoitunut	mmol/l	WARNING	0.5	-0.029	40652743	FALSE
+ p-kalsium-ioni,aktuaali	mmol/l	WARNING	0.5	-0.029	40652743	FALSE
+ p-kolesteroli,ldl	mmol/l	WARNING	0.5	-0.211	40652806	FALSE
+-p-psagen	ug/l	WARNING	0.6	-0.961	40653611	FALSE
+-p-psasäde	ug/l	WARNING	0.5	-0.685	40653611	FALSE
++p-psagen	ug/l	WARNING	0.6	-1.028	40653611	FALSE
++p-psasäde	ug/l	WARNING	0.5	-0.713	40653611	FALSE
+ p-tni	ng/l	WARNING	0.3	-0.315	40653873	FALSE
+ p-tni	ug/l	WARNING	0.3	0.315	40653873	FALSE
+ p-tnih	ng/l	WARNING	0.3	0.426	concept_id	FALSE

@@ -184,7 +184,8 @@ pairs that are not mapped yet we use **Batch_AgentMapping**
   in three steps: it groups similar codes, has an LLM guess the LOINC name of each pair, searches that name in
   Hecate, and has the LLM choose among the concepts found. A concept that is right but not in the target is
   reported as a gap of the target. Its result is a table of proposals; it does not edit `mapping.tsv`.
-- **Alternative mappings** for one pair with an error, found by **fix-errors** (to be done).
+- **Alternative mappings** for pairs with an error, found by **fix-errors** (see [Action: fix-errors](#action-fix-errors)),
+  starting from the reason, confidence and alternatives the batch mapping wrote in `mapping.tsv`.
 
 
 
@@ -216,9 +217,11 @@ An error is fixed when, after rerunning the pipeline, it is gone and no new erro
 the pair or in the other pairs of its concept or LOINC Group. A problem in the input data or in the code is not
 fixed in the mapping: it is reported (upstream, or as a change of the code).
 
-- **Agents:** use the skills in `.claude/skills/`: `next-errors` (pick), `fix-errors` (gather, decide, run and
-  evaluate each option in its own git worktree, and present ranked suggestions), `accept-fix` (accept the chosen
-  one) and `commit`.
+- **Agents:** use the skills in `.claude/skills/`: `next-errors` (pick), `fix-errors` (given one or more pairs
+  and optional hints, iterates: gathers only the evidence that helps, the repo and the batch mapping first, then
+  Finnish lab catalogues and Hecate; tests each fix in its own git worktree; and repeats, at most
+  `fix_errors.max_rounds` rounds of `DATA/settings.yaml`, until each pair is `MAPPED` or left `UNDECIDED` with its
+  options), `accept-fix` (merge the chosen worktree into the working branch, commit it, and log the correction) and `commit`.
 - **People:** follow the guide below: look the error up in [Errors and suggested fixes](#errors-and-suggested-fixes)
   for its Solutions, then rerun as in [Rerunning after an edit](#rerunning-after-an-edit).
 

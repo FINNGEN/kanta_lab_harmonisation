@@ -1,0 +1,37 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index ef29287..90ead49 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -7478,7 +7478,7 @@ p-nfl	ng/l	3966310			58	high	Neurofilament light chain bcs nfl in p-nfl ; [Mass/
+ u-prot-o	estimate	3037185						
+ u-suhti-o		3033543			243	high	Specific gravity bcs u-suhti-o with numeric values on 97.4% of records (value_missing_p 2.56%, deciles 1.011-1.028) overriding -o suffix ; of Urine bcs u- prefix (Urine) ; no method bcs 0.001-step deciles do not indicate manual test strip	
+ u-veri-o	estimate	1092452			188	high	Blood bcs veri and LongName Veri ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, POS 45%, and ordinal 0-3 deciles ; in Urine bcs u- prefix	
+--h-ind	index	3052851			115			
++-h-ind	index	3052851	IGNORE	Sample quality index, mixed scales and no unit in Kanta	115			
+ p-inr-hy		3022217			96	high	INR bcs 'inr' in TEST_NAME and value_deciles [1.9..3.4] ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR method in LOINC	
+ ntkmom	ratio	3048559			23	medium	Fetal Nuchal fold Thickness US bcs nt (nuchal translucency) ; [Multiple of the median] bcs mom, UNIT ratio, and deciles 0.67-1.35 ; no maternal-weight-only adjustment stated	40763531 Fetal Nuchal fold [Multiple of the median] Thickness adjusted for maternal weight: Includes adjusted (matching k in kmom), though specifies adjusted for maternal weight while NT MoM is primarily gestational-age/CRL adjusted.
+ pappakmom	ratio	46235831			46	medium	Pregnancy associated plasma protein A bcs pappa in pappakmom ; [Multiple of the median] bcs mom in TEST_NAME, UNIT ratio, and deciles [0.5..2.22] ; adjusted bcs k (korjattu = adjusted/corrected MoM) ; in Serum or Plasma bcs no specimen prefix in code, standard specimen for PAPP-A	3014064 Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma: Unadjusted PAPP-A [Multiple of the median] if k in pappakmom does not stand for korjattu (adjusted)
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index 4a1b6c3..d56507c 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -1,7 +1,6 @@
+ TEST_NAME	UNIT	message	ignore
+ -gluk-tbr	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Time Fraction' or concept_id 1469878	FALSE
+ -gluk-tir	%	concept_id 37174353 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
+--h-ind	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3052851	FALSE
+ -niskaturvotus	mm	concept_id 3030960 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mm' cannot be converted	FALSE
+ -nt	mm	concept_id 3030960 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mm' cannot be converted	FALSE
+ -pes.jäl	e6/ml	no rule in unitHarmonisation.tsv from UNIT 'e6/ml' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3047671	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+index e44694b..84c5605 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+@@ -1,7 +1,6 @@
+ TEST_NAME	UNIT	message	ignore
+ -gluk-tbr	%	has_property 'Time Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ -gluk-tir	%	has_property 'Time ratio' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+--h-ind	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ -pes.jäl	e6/ml	has_property 'Number Concentration' and UNIT 'e6/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ -pyör.s.	e6/ml	has_property 'Number Concentration' and UNIT 'e6/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ -s.yht.	e6	has_property 'Number (count)' and UNIT 'e6' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE

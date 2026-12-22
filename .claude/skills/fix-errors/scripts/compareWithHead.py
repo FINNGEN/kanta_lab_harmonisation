@@ -54,7 +54,7 @@ from _common import (  # noqa: E402
 # --- Configuration -------------------------------------------------------------
 #
 argv = sys.argv[1:]
-caseTerms = argv[argv.index("--case") + 1:] if "--case" in argv else []
+caseTerms = [t for t in argv[argv.index("--case") + 1:] if t != "--"] if "--case" in argv else []
 argv = argv[: argv.index("--case")] if "--case" in argv else argv
 parser = argparse.ArgumentParser()
 parser.add_argument("revision", nargs="?", default="HEAD")
@@ -70,6 +70,8 @@ COMPARED_COLUMNS = [
 ]
 MAPPING_PROBLEMS = ("ERROR", "MISSING", "NOT-MAPPED", "UNDECIDED")
 VALUES_PROBLEMS = ("WARNING", "DISAGREE", "Error")
+# A values problem that becomes a milder one (DISAGREE -> WARNING) is an improvement, not a new problem.
+VALUES_SEVERITY = {"Error": 1, "WARNING": 2, "DISAGREE": 3}
 print(f"Configuration: revision = {revision}, expected = {args.expected}, case = {caseTerms}")
 
 
@@ -178,9 +180,36 @@ neighbours = [
     or groupIds(after[k]) & neighbourGroups
     or (k in before and (before[k]["concept_id"] in neighbourConcepts or groupIds(before[k]) & neighbourGroups))
 ]
-stillOpen = [k for k in caseKeys if problemAfter(k)]
-newProblems = [k for k in neighbours if problemAfter(k) and problemAfter(k) != problemBefore(k)]
-newProblems = [k for k in newProblems if k not in stillOpen]
+def factorShift(key: tuple) -> bool:
+    """log10_D5 near a whole number other than 0 (a factor 10^n): a unit or rule error, not a real difference."""
+    d5 = number(after[key].get("log10_D5"))
+    return abs(round(d5)) >= 1 and abs(d5 - round(d5)) < 0.15
+
+
+def broughtOut(key: tuple) -> bool:
+    """A case pair whose mapping problem is gone and that now shows a values problem: it was not compared before
+    (not MAPPED), so the values problem is brought out by the fix, not left open. errors.md: report it, another case.
+    Not when the values are off by a factor 10^n: then the fix itself carries a unit or rule error, still open."""
+    b = before.get(key) or {}
+    return (bool(problemAfter(key)) and after[key]["mapping_status"] == "MAPPED" and b.get("mapping_status") != "MAPPED"
+            and not factorShift(key))
+
+
+def milder(key: tuple) -> bool:
+    """Both before and after a values problem, and the one after is milder (DISAGREE -> WARNING)."""
+    a, b = problemAfter(key), problemBefore(key)
+    return bool(a and b) and VALUES_SEVERITY.get(a, 0) < VALUES_SEVERITY.get(b, 0)
+
+
+valuesBroughtOut = [k for k in caseKeys if broughtOut(k)]
+stillOpen = [k for k in caseKeys if problemAfter(k) and k not in valuesBroughtOut]
+newProblems = [k for k in neighbours if problemAfter(k) and problemAfter(k) != problemBefore(k) and not milder(k)]
+# A neighbour outside the case whose mapping and conversion did not change, with a new values problem: only its
+# reference moved (a case pair joined or left it). SKILL.md: the case is done, that error is reported.
+referenceMoved = [k for k in newProblems if k not in caseKeys and k in before
+                  and all(after[k][c] == before[k][c] for c in MAPPING_COLUMNS)]
+newProblems = [k for k in newProblems if k not in referenceMoved]
+newProblems = [k for k in newProblems if k not in stillOpen and k not in valuesBroughtOut]
 
 
 def counts(pairs: dict, column: str) -> collections.Counter:
@@ -202,12 +231,14 @@ def printPairs(title: str, keys: list) -> None:
             if column == "harmonisation_values_status":
                 old = old + (" (ignored)" if b and (b["TEST_NAME"], b["MEASUREMENT_UNIT"], old.split(":")[0]) in ignoredBefore else "")
                 new = new + (" (ignored)" if (a["TEST_NAME"], a["MEASUREMENT_UNIT"], new.split(":")[0]) in ignoredAfter else "")
+            if column == "harmonisation_values_status":  # short forms, so "old -> new" fits the cell
+                old, new = (v if len(v) <= 30 else v.split(":")[0].split(" (")[0][:30] for v in (old, new))
             return new if old == new else f"{old or '(none)'} -> {new or '(none)'}"
 
         unit = a["MEASUREMENT_UNIT"] if a["MEASUREMENT_UNIT"] == a["UNIT"] else f'{a["MEASUREMENT_UNIT"]}->{a["UNIT"]}'
         print(
             f'| {a["TEST_NAME"]}[{unit}] | {a["n"]} | {show("mapping_status")} | '
-            f'{show("harmonisation_values_status")[:60]} | {show("concept_id")} | {show("HARMONISED_UNIT")} | '
+            f'{show("harmonisation_values_status")} | {show("concept_id")} | {show("HARMONISED_UNIT")} | '
             f'{show("CONVERSION")} | {show("KS")} | {show("log10_D5")} | {show("range_match")} |'
         )
 
@@ -229,12 +260,24 @@ if expected:
             f'got {a["mapping_status"]} / {a["harmonisation_values_status"]} — {"matches" if ok else "DIFFERS"}'
         )
 
+if caseTerms and not caseKeys:
+    print(f"\nFixed: unknown: no pair matches the case terms {caseTerms} (give each pair as its own term, in any "
+          "unitFix form; a term that starts with '-' goes after --case as it is)")
+    sys.exit(1)
 if caseTerms:
     fixed = not stillOpen and not newProblems
-    reasons = [f"{label(k)} still {problemAfter(k)}" for k in stillOpen]
+    reasons = [f"{label(k)} still {problemAfter(k)}" + (f" (log10_D5 {after[k]['log10_D5']}: a factor 10^n, check the "
+                                                         "rules of its concept)" if factorShift(k) else "")
+               for k in stillOpen]
     reasons += [f"new {problemAfter(k)} in {label(k)} (was {problemBefore(k) or 'no problem'})" for k in newProblems]
     print(f"\nFixed: {'yes' if fixed else 'no (' + '; '.join(reasons[:10]) + (' ...' if len(reasons) > 10 else '') + ')'}")
     print(f"  ({len(caseKeys)} case pairs; {len(neighbours)} pairs checked in their concepts and Groups)")
+    for k in referenceMoved:
+        print(f"  Reference moved (report it, not a failure): {label(k)} now {problemAfter(k)} (was "
+              f"{problemBefore(k) or 'no problem'}); its mapping and conversion did not change")
+    for k in valuesBroughtOut:
+        print(f"  Brought out by the fix (report it, not a failure): {label(k)} is now MAPPED and shows "
+              f"{problemAfter(k)} (it was not compared before)")
     printPairs("Changed pairs of the case", caseChanged)
     printPairs("Other pairs changed: side effects, explain each one", otherChanged)
     printPairs("Reference changes only: same mapping and conversion, the reference moved (not a side effect)", referenceChanged)
