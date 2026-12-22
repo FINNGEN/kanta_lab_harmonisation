@@ -1495,3 +1495,27 @@ None is Suggest IGNORE. Reported: `respiratorisetbakteerit,nukl[]` stays on 1092
 on a culture concept though it is likely a PCR target. No side effects.
 
 Result: 20 pairs MAPPED (5,074 records), 5 UNDECIDED (936 records; none Suggest IGNORE). NOT-MAPPED 15,775 -> 15,750.
+
+## pathology-codes (`564daf9`)
+
+Pairs: `ts-colonoskopianäytteidenhistologinentutkimus`, `kolonoskopianäytteenhistologinentutkimus`,
+`ts-kolonoskopianäyte,suolisto-syöpäseulonta`, `ts-kolonoskopianäyte,suolistosyöpäseulonta`,
+`kolonoskopianäyte,suolistosyöpäseulonta`, `ts-fnab-p`, `3990ts-fnab`, `ts-ngssca1`, `9944ts-ngssca1`, `ts-ngsshs1`,
+`sk-padnerv`, `lisävastaus,patologia`, `lisävastaus2,patologia`, `patologianlisävastaus1`, `ts-näytker`, `ts-patlask`,
+`ts-abortti`, `4034ts-abortti`, `ts-rintasyövänennustekijätutkimus`, `ts-rintasyövänennustetekijätutkimus`, `ts-egfrish`,
+`ts-vgh-ml`, `bm-vgh-ml`, all `[]`.
+
+None has a unit or a value. The two colonoscopy histology free-text names are spellings of names that are IGNORE
+(Histology/pathology procedure) and are left UNDECIDED with that Suggest IGNORE; the screening colonoscopy names are the
+long name of Ts-ColSeul and follow `ts-colseul[]` to 40768804 Tissue Pathology biopsy report (medium). The FNAB codes
+follow `ts-fnab[]` to 3043109 (3990 Ts-FNAB in the Kuntaliitto pathology list), the tissue NGS panels (9944 Ts-NGSsCa1,
+Keski-Suomi instruction) go to 3049172 Sequence variation panel, `sk-padnerv` (6413 Sk-Ihohermotutkimus) to 40768443
+Skin Pathology biopsy report as `sk-padihot[]`, and the pathology addenda to 3027805 as `patologianlisävastaus[]`.
+`ts-näytker` (Sample collection/processing code) and `ts-patlask` (Non-test metadata/admin field) are Suggest IGNORE.
+Left UNDECIDED with options: the abortion specimen dissection `ts-abortti` (tissue pathology concept or IGNORE as the
+autopsy codes), the breast cancer prognostic factor study (40768793 or 4035726), `ts-egfrish` (no EGFR amplification
+concept); `ts-vgh-ml` and `bm-vgh-ml` are not identified. Reported: `-lisävastauslaskutuskuitatullenäytteelle[]`
+(an addendum billing code) is MAPPED to 3019284 Hepatitis B virus surface Ag. No side effects.
+
+Result: 12 pairs MAPPED (2,787 records), 11 UNDECIDED (3,465 records; 4 of them Suggest IGNORE, 2,249 records).
+NOT-MAPPED 15,750 -> 15,727.
