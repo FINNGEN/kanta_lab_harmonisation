@@ -12,10 +12,9 @@ ab-hbo2	%	concept_id 42869594 has no target unit (not in lab2clean, no row in ha
 ab-hkr	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3023230	FALSE
 ab-lämpö	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
 ab-lämpöti	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
+ab-lämpötila(he-tase)	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
 ab-o2-sis	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
 ab-o2-sis	ml/l	no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
-ab-o2-vol	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
-ab-o2-vol	vol%	no rule in unitHarmonisation.tsv from UNIT 'vol%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
 ab-o2hb	%	concept_id 42869594 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 ab-pco2	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mm[Hg]' for has_property 'Partial pressure' or concept_id 3027946	FALSE
 ab-ph	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3019977	FALSE
@@ -42,8 +41,6 @@ b-dpyd-d	form	concept_id 1001873 has no target unit (not in lab2clean, no row in
 b-erytbl	u/100l	no rule in unitHarmonisation.tsv from UNIT 'u/100l' to the target unit '%' for has_property 'Ratio' or concept_id 3034708	FALSE
 b-erytrosyytit(tilavuusosuus)	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
 b-erytrosyytit,normoblastit,mikroskopointi	u/100l	no rule in unitHarmonisation.tsv from UNIT 'u/100l' to the target unit '%' for has_property 'Ratio' or concept_id 3003311	FALSE
-b-fidd	mg/l	concept_id 37209010 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mg/l' cannot be converted	FALSE
-b-fidd-o	mg/l	concept_id 37209010 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mg/l' cannot be converted	FALSE
 b-fii-d	form	concept_id 3025008 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 b-ghb-a1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 b-ghb-a1cv	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
@@ -79,6 +76,7 @@ b-nrbc	/100leuk	no rule in unitHarmonisation.tsv from UNIT '/100leuk' to the tar
 b-pvk+t	%g	no rule in unitHarmonisation.tsv from UNIT '%g' to the target unit '%' for has_property 'Number Fraction' or concept_id 3035933	FALSE
 b-pvk+t	%l	no rule in unitHarmonisation.tsv from UNIT '%l' to the target unit '%' for has_property 'Number Fraction' or concept_id 3002030	FALSE
 b-pvk+t	%m	no rule in unitHarmonisation.tsv from UNIT '%m' to the target unit '%' for has_property 'Number Fraction' or concept_id 3019069	FALSE
+b-pvk+tmd	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3007461	FALSE
 b-retik	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3023520	FALSE
 b-retikulosyytit,tuotantoindeksi	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Number Fraction' or concept_id 3000012	FALSE
 b-retikulosyyttientuotantoindeksi	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Number Fraction' or concept_id 3000012	FALSE
@@ -87,8 +85,8 @@ b-temp	°c	concept_id 21490586 has no target unit (not in lab2clean, no row in h
 b-tioguaniini	pmol/02ml	concept_id 37172964 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pmol/02ml' cannot be converted	FALSE
 b-trap	auc	no rule in unitHarmonisation.tsv from UNIT 'auc' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 21491243	FALSE
 b-trom	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '10*9/L' for has_property 'Number Concentration' or concept_id 3007461	FALSE
-b-trveadp	pru	concept_id 4040636 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pru' cannot be converted	FALSE
-b-trveasa	au	concept_id 4015594 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'au' cannot be converted	FALSE
+b-trveadp	pru	no rule in unitHarmonisation.tsv from UNIT 'pru' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3042234	FALSE
+b-trveasa	au	no rule in unitHarmonisation.tsv from UNIT 'au' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3039998	FALSE
 b-vthba1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 bm-hemafc	form	concept_id 3966204 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 bm-mggfe	form	concept_id 4243800 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
@@ -104,6 +102,7 @@ cd4	%/lymf	no rule in unitHarmonisation.tsv from UNIT '%/lymf' to the target uni
 cd4/cd8	ratio	concept_id 3020073 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted	FALSE
 cu-alb	ug/min	concept_id 3050449 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ug/min' cannot be converted	FALSE
 cu-alb-mi	ug/min	concept_id 3050449 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ug/min' cannot be converted	FALSE
+diabetes	form	concept_id 36659912 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 dokosaheksaeenihappo	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Substance Fraction' or concept_id 36305503	FALSE
 du-5hiaa	umol	no rule in unitHarmonisation.tsv from UNIT 'umol' to the target unit 'umol/(24.h)' for has_property 'Substance Rate' or concept_id 3009461	FALSE
 du-aldos	nmol	no rule in unitHarmonisation.tsv from UNIT 'nmol' to the target unit 'nmol/(24.h)' for has_property 'Substance Rate' or concept_id 3000690	FALSE
@@ -143,17 +142,17 @@ ghbpika	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the ta
 glukoosinpikamittaus	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3006893	FALSE
 happi	%	concept_id 3020716 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 happi	l	concept_id 3005629 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'l' cannot be converted	FALSE
-happisisältö,kapillaariveri	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3004097	FALSE
 happisisältö,laskimoveri	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3011648	FALSE
-happisisältö,valtimoveri	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
 hba1c-pika	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 hba1c-vieri	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 hba1cpika	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 hba1cvieri	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+hba1cvieritestipoliklinikoille	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 hemoglobiini-a1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 hemoglobiini-a1c,verestä	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+hoitajienhemoglobiini-a1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 kardiolipiini,iggvasta-aineet,plasma	gpl	no rule in unitHarmonisation.tsv from UNIT 'gpl' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3035544	FALSE
 kardiolipiini,igmvasta-aineet,plasma	mpl	no rule in unitHarmonisation.tsv from UNIT 'mpl' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3037492	FALSE
 kol-hdl/kol	mmol/l	no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the target unit '/10*3' for has_property 'Substance Ratio' or concept_id 42868674	FALSE
@@ -186,7 +185,12 @@ oma-ca++(kalsiumioni)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to th
 oma-chco3-(karbonaatti)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3006576	FALSE
 oma-chgb(hemoglobiini)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'g/L' for has_property 'Mass Concentration' or concept_id 3027484	FALSE
 oma-cl-(kloridi)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3018572	FALSE
+oma-ghb-a1	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+oma-ghb-a1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+oma-ghba1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 oma-glu(glukoosi)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3020491	FALSE
+oma-hba1c	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
+oma-hba1c	mmol/mol	no rule in unitHarmonisation.tsv from UNIT 'mmol/mol' to the target unit '%' for has_property 'Substance Fraction' or concept_id 40762352	FALSE
 oma-hct(hematokriitti)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3009542	FALSE
 oma-k+(kalium)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3005456	FALSE
 oma-kreaepoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'umol/L' for has_property 'Substance Concentration' or concept_id 40762887	FALSE
@@ -197,7 +201,6 @@ oma-phepoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '
 oma-po2(happiosapaine)epoc	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mm[Hg]' for has_property 'Partial pressure' or concept_id 3027315	FALSE
 p-apcres.	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '1' for has_property 'Time Ratio' or concept_id 3008561	FALSE
 p-asat	umol/l	no rule in unitHarmonisation.tsv from UNIT 'umol/l' to the target unit 'U/L' for has_property 'Catalytic Concentration' or concept_id 3013721	FALSE
-p-at3-spr	%	concept_id 4268295 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 p-c-reaktiivinenproteiini,hoitoyksikkö	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3020460	FALSE
 p-cl	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3014576	FALSE
 p-ebvnh	gekv/ml	no rule in unitHarmonisation.tsv from UNIT 'gekv/ml' to the target unit '10*3/L' for has_property 'Number Concentration' or concept_id 3050079	FALSE
@@ -205,7 +208,6 @@ p-etanoli	promille	no rule in unitHarmonisation.tsv from UNIT 'promille' to the 
 p-etoh	promille	no rule in unitHarmonisation.tsv from UNIT 'promille' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3012920	FALSE
 p-etoh	promillea	no rule in unitHarmonisation.tsv from UNIT 'promillea' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3012920	FALSE
 p-fviiikr	%	concept_id 3032768 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
-p-fviiire	%	concept_id 3032768 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 p-gluk	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3013826	FALSE
 p-gluk	mmol	no rule in unitHarmonisation.tsv from UNIT 'mmol' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3013826	FALSE
 p-gluk-vt	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3013826	FALSE
@@ -221,10 +223,8 @@ p-kardabm	mpl	no rule in unitHarmonisation.tsv from UNIT 'mpl' to the target uni
 p-kopept	pmol/l	concept_id 37169095 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pmol/l' cannot be converted	FALSE
 p-krea	umol	no rule in unitHarmonisation.tsv from UNIT 'umol' to the target unit 'umol/L' for has_property 'Substance Concentration' or concept_id 3020564	FALSE
 p-la2	s	concept_id 3027627 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 's' cannot be converted	FALSE
-p-luakptt	ratio	no rule in unitHarmonisation.tsv from UNIT 'ratio' to the target unit '1' for has_property 'Relative time' or concept_id 40766287	FALSE
+p-luakptt	ratio	concept_id 3048518 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted	FALSE
 p-luakrvv	ratio	concept_id 4306273 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted	FALSE
-p-proteiinis,antigeeni,vapaa	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3026591	FALSE
-p-ps-agv	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3026591	FALSE
 p-psa-suh	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '%' for has_property 'Mass fraction' or concept_id 3001784	FALSE
 p-tromboplastiiniaika,inr-tulos	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '1' for has_property 'Relative time' or concept_id 3022217	FALSE
 p-viskos	mpas	no rule in unitHarmonisation.tsv from UNIT 'mpas' to the target unit 'cP' for has_property 'Viscosity' or concept_id 3024316	FALSE
@@ -240,7 +240,6 @@ pt-gfre	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target uni
 pt-gfreepi	ml/min	no rule in unitHarmonisation.tsv from UNIT 'ml/min' to the target unit 'mL/min' for has_property 'Volume Rate/Area' or concept_id 40764999	FALSE
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit 'mL/min' for has_property 'Volume Rate/Area' or concept_id 40764999	FALSE
 pt-krea-cl	ml/s/173	concept_id 3035532 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ml/s/173' cannot be converted	FALSE
-pt-krea-cl	ml/s/173m2	concept_id 3035532 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ml/s/173m2' cannot be converted	FALSE
 pt-paino	kg	concept_id 3025315 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'kg' cannot be converted	FALSE
 pt-pituus	cm	concept_id 607590 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'cm' cannot be converted	FALSE
 pt-pulssi	times/min	concept_id 3027018 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'times/min' cannot be converted	FALSE
@@ -254,6 +253,7 @@ s-adenabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target uni
 s-afos-is	u/l	no rule in unitHarmonisation.tsv from UNIT 'u/l' to the target unit '[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3028089	FALSE
 s-aripi	nmol/l	concept_id 3052944 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'nmol/l' cannot be converted	FALSE
 s-aripipr	nmol/l	concept_id 3052944 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'nmol/l' cannot be converted	FALSE
+s-bopeabm	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3026883	FALSE
 s-borrabg	responseequivalent/ml	no rule in unitHarmonisation.tsv from UNIT 'responseequivalent/ml' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3016888	FALSE
 s-borrabg	ru/ml	no rule in unitHarmonisation.tsv from UNIT 'ru/ml' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3016888	FALSE
 s-borrabm	responseequivalent/ml	no rule in unitHarmonisation.tsv from UNIT 'responseequivalent/ml' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3008230	FALSE
@@ -274,6 +274,7 @@ s-cv19sab	au/ml	no rule in unitHarmonisation.tsv from UNIT 'au/ml' to the target
 s-dgpaba	au	no rule in unitHarmonisation.tsv from UNIT 'au' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 40761803	FALSE
 s-dgpabg	au	no rule in unitHarmonisation.tsv from UNIT 'au' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 40761804	FALSE
 s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit '%' for has_property 'Substance Fraction' or concept_id 36305503	FALSE
+s-ebvabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3015681	FALSE
 s-etoh	promille	no rule in unitHarmonisation.tsv from UNIT 'promille' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 3012920	FALSE
 s-fascab	od	no rule in unitHarmonisation.tsv from UNIT 'od' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3018803	FALSE
 s-filaab.	od	no rule in unitHarmonisation.tsv from UNIT 'od' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3017362	FALSE
@@ -281,6 +282,7 @@ s-gadab	ru	no rule in unitHarmonisation.tsv from UNIT 'ru' to the target unit '1
 s-glpepabg	au	no rule in unitHarmonisation.tsv from UNIT 'au' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 40761804	FALSE
 s-hcvnh	iu/ml	no rule in unitHarmonisation.tsv from UNIT 'iu/ml' to the target unit '10*6.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3018447	FALSE
 s-hepyabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3004806	FALSE
+s-hepyabg	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '1' for has_property 'Arbitrary Concentration' or concept_id 3027491	FALSE
 s-hhv6abg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3003122	FALSE
 s-hsv1abg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3012208	FALSE
 s-hsv1abg	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3012208	FALSE
@@ -305,8 +307,6 @@ s-nt	mm	concept_id 3030960 has no target unit (not in lab2clean, no row in harmo
 s-pappa	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '10*3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3021584	FALSE
 s-parvabg	index	no rule in unitHarmonisation.tsv from UNIT 'index' to the target unit '1' for has_property 'Arbitrary Concentration' or concept_id 3006120	FALSE
 s-pin1abg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '1' for has_property 'Arbitrary Concentration' or concept_id 3035523	FALSE
-s-prlrec	%	concept_id 44809987 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
-s-prlrec,saanto	%	concept_id 44809987 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 s-pujoe	ucor	no rule in unitHarmonisation.tsv from UNIT 'ucor' to the target unit '10*3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3008401	FALSE
 s-päivke	ucarr	no rule in unitHarmonisation.tsv from UNIT 'ucarr' to the target unit '10*3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3022350	FALSE
 s-rsvabg	eiu	no rule in unitHarmonisation.tsv from UNIT 'eiu' to the target unit '1' for has_property 'Arbitrary Concentration' or concept_id 3028491	FALSE
@@ -342,12 +342,10 @@ transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	no rule in unitH
 tromboplastiiniaika,inr-tulostus	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '1' for has_property 'Relative time' or concept_id 3022217	FALSE
 ts-dnamut	form	concept_id 4038339 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 ts-hemafc	form	concept_id 3966204 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
-ts-padendo	form	concept_id 3039150 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
+ts-padendo	form	concept_id 40768796 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 ts-padkolp	form	concept_id 40768442 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 ts-tupa15	form	concept_id 4098214 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
 tu-fish	form	concept_id 40759151 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
-u-epit	u/field	no rule in unitHarmonisation.tsv from UNIT 'u/field' to the target unit '/[LPF]' for has_property 'Number Areic (per area)' or concept_id 1091601	FALSE
-u-epitel	u/field	no rule in unitHarmonisation.tsv from UNIT 'u/field' to the target unit '/[LPF]' for has_property 'Number Areic (per area)' or concept_id 1091601	FALSE
 u-eryt	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '/[HPF]' for has_property 'Number Areic (per area)' or concept_id 3035124	FALSE
 u-happamuusaste	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3015736	FALSE
 u-happamuusaste(kval)	form	no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3015736	FALSE
@@ -361,8 +359,6 @@ u-rakkoai	h	concept_id 4088671 has no target unit (not in lab2clean, no row in h
 u-suhteellinentiheys	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '1' for has_property 'Specific gravity' or concept_id 3033543	FALSE
 u-suhti	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '1' for has_property 'Specific gravity' or concept_id 3033543	FALSE
 vb-happamuusaste	1	no rule in unitHarmonisation.tsv from UNIT '1' to the target unit '[pH]' for has_property 'Log molar concentration' or concept_id 3012544	FALSE
-vb-hbo2	%	concept_id 42869591 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
-vb-o2-sis	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3011648	FALSE
 vb-o2-sis	ml/l	no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3011648	FALSE
 vb-o2hb	%	concept_id 42869591 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
 vi	form	concept_id 3002619 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted	FALSE
