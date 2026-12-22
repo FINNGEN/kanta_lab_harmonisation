@@ -1345,3 +1345,17 @@ fee as Sample collection/processing code (as `biopankkinäyte,veri,helsinginbiob
 
 Result: 1 pair MAPPED (5,239 records), 19 UNDECIDED (155,168 records; 18 of them Suggest IGNORE, 152,353 records).
 NOT-MAPPED 15,924 -> 15,904.
+
+## pathology-procedures (`2881467`)
+
+Pairs: `ts-padcolo`, `pt-eeg-tav`, `pt-eeg-3`, `pt-fdg-pet`, all `[]`.
+
+None has a unit or a value. `ts-padcolo` is the histology of colonoscopy samples; the target has no Colon Pathology
+biopsy report, so it is mapped to 40768804 Tissue Pathology biopsy report, as `ts-pad[]`, `ts-pad-1[]` and
+`kolonoskopiakoepalat[]` (medium; the batch's in-target alternative). Its organ sister codes (`ts-padgast`, `ts-padbrea`,
+`ts-padpros`) are MAPPED, and the code was mapped in INIT (to 3022145 Colonoscopy Study observation, the endoscopic
+finding, not set back), while the free-text colonoscopy histology names are IGNORE. The EEG recordings and the FDG PET
+are not lab results and are left UNDECIDED with "Suggest IGNORE (Diagnostic procedure, not lab test)", as `pt-enmg-2[]`
+and `pt-psmapet[]`. No side effects.
+
+Result: 1 pair MAPPED (77,083 records), 3 UNDECIDED (7,205 records; all Suggest IGNORE). NOT-MAPPED 15,904 -> 15,900.
