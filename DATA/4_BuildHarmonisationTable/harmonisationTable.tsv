@@ -903,7 +903,7 @@ NOT-MAPPED	-mikrobi-x,vasta-aineet				0
 NOT-MAPPED	-mikrobiologianerikoistutkimukset				0															
 NOT-MAPPED	-mikrosporumaudouiniinho				0															
 MAPPED	-mikrx				1091136		105059-0	Microscopic observation [Identifier] in Specimen	LOINC	FALSE	Observation	Presence or Identity								
-NOT-MAPPED	-mirc				0															
+UNDECIDED	-mirc				0	Unidentified local code (-mirc; 148 records on 148 subjects, one per subject, no value, unit or flags); no LongName or Finnish source decodes it. Options: map it once its meaning is known, or Suggest IGNORE if a person finds it is an order code														
 MAPPED	-moniresistentitgram-negatiivisetsauvat,viljely				21491103		78702-8	Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture	LOINC	FALSE	Multiple drug resistant gram negative organism	Presence or Identity								
 NOT-MAPPED	-moniresistentitgramnegatiivisetsauvat,jatkoviljely				0															
 NOT-MAPPED	-moniresistentitgramnegatiivisetsauvat,viljel				0															
@@ -1039,10 +1039,10 @@ UNDECIDED	-pakfin1				0	-pakfin1 (with -pakfinag3 and paketinosa, NOT-MAPPED) lo
 NOT-MAPPED	-pakfin2				0															
 NOT-MAPPED	-pakfin3				0															
 NOT-MAPPED	-pakfinab1				0															
-NOT-MAPPED	-pakfinag1				0															
-NOT-MAPPED	-pakfinag2				0															
-NOT-MAPPED	-pakfinag3				0															
-NOT-MAPPED	-pakfinag4				0															
+UNDECIDED	-pakfinag1				0	Unidentified local code, one of a numbered series -pakfinag1-4 (91 records on 86 subjects; no value, unit or flags); pak suggests a package (paketti) and ag an antigen, but the content is not stated and no Finnish source decodes it. Options: Suggest IGNORE (Bundled test package) if a person confirms it is a package, or map it once its meaning is known														
+UNDECIDED	-pakfinag2				0	Unidentified local code, one of a numbered series -pakfinag1-4 (8 records on 8 subjects; no value, unit or flags); pak suggests a package (paketti) and ag an antigen, but the content is not stated and no Finnish source decodes it. Options: Suggest IGNORE (Bundled test package) if a person confirms it is a package, or map it once its meaning is known														
+UNDECIDED	-pakfinag3				0	Unidentified local code, one of a numbered series -pakfinag1-4 (245 records on 234 subjects; no value, unit or flags); pak suggests a package (paketti) and ag an antigen, but the content is not stated and no Finnish source decodes it. Options: Suggest IGNORE (Bundled test package) if a person confirms it is a package, or map it once its meaning is known														
+UNDECIDED	-pakfinag4				0	Unidentified local code, one of a numbered series -pakfinag1-4 (6 records on 6 subjects; no value, unit or flags); pak suggests a package (paketti) and ag an antigen, but the content is not stated and no Finnish source decodes it. Options: Suggest IGNORE (Bundled test package) if a person confirms it is a package, or map it once its meaning is known														
 NOT-MAPPED	-paklacv19				0															
 MAPPED	-paksucv19				1092311		105909-6	SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen	LOINC	FALSE	SARS-CoV-2 (COVID-19) RNA	Presence or Threshold					isQualitative			
 MAPPED	-palovvi				3009008		603-1	Bacteria identified in Burn by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
@@ -4657,7 +4657,7 @@ MAPPED	b-mkimer				42742320		81267	Chimerism (engraftment) analysis, post transp
 NOT-MAPPED	b-mksyn	form	form		0															
 MAPPED	b-mksyn				1469682		107159-6	Chromosome analysis in Blood by Microarray	LOINC	FALSE	Chromosome analysis	Finding								
 NOT-MAPPED	b-mksynv				0															
-NOT-MAPPED	b-mkvan				0															
+UNDECIDED	b-mkvan				0	Unidentified local code (B + mkvan; 256 records on 248 subjects, no value or unit, 150 N flags); a drug level such as vancomycin would carry values, so the analyte cannot be identified from the code. Options: a [Presence] concept once the sending lab's code list names it														
 NOT-MAPPED	b-mlpa				0															
 NOT-MAPPED	b-mlpa-d				0															
 NOT-MAPPED	b-mlqts				0															
@@ -5201,7 +5201,7 @@ NOT-MAPPED	b-rhdgrav				0
 MAPPED	b-ristaus				3004592		1250-0	Major crossmatch [Interpretation]	LOINC	FALSE	Major crossmatch	Impression/interpretation of study								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3004592 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 NOT-MAPPED	b-ristoh	auc	auc		0															
 NOT-MAPPED	b-rmrpl-d				0															
-NOT-MAPPED	b-rna.kt				0															
+UNDECIDED	b-rna.kt				0	Unidentified local code (B + rna.kt; 165 records on 136 subjects, no value, unit or flags); RNA in blood with an undecoded suffix .kt, possibly an RNA sample or extraction step rather than a result. Options: Suggest IGNORE (Sample collection/processing code) if confirmed, or map it once its meaning is known														
 MAPPED	b-rotem				40770392		67790-6	Thromboelastography panel - Blood	LOINC	TRUE	Thromboelastography panel	-					panel			
 NOT-MAPPED	b-rotem-hyytymistutkimus				0															
 NOT-MAPPED	b-rte-abs	e9/l	e9/l		0															
@@ -5816,7 +5816,7 @@ MAPPED	bf-bronkuseritteenirtosolututkimus				3031677		42210-5	Microscopic observ
 MAPPED	bf-eos				3000121		30377-6	Eosinophils/Leukocytes in Bronchial specimen	LOINC	FALSE	Eosinophils/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	bf-syto				3031677		42210-5	Microscopic observation [Identifier] in Bronchial specimen by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
 NOT-MAPPED	bi-bal-1				0															
-NOT-MAPPED	bi-inflamm				0															
+UNDECIDED	bi-inflamm				0	Unidentified local code (bi-inflamm; 384 records on 226 subjects, no value or unit, 233 N flags); bi- is not a prefix of the national code list (bile or biopsy?) and inflamm names no analyte; no Finnish source found. Options: an inflammation finding concept (pathology) or Suggest IGNORE (Histology/pathology procedure) once a person identifies it														
 MAPPED	bikarbonaatti(aktuaali),kapi	mmol/l	mmol/l		3015235		1961-2	Bicarbonate [Moles/volume] in Capillary blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	bikarbonaatti(aktuaali),kapi				3015235		1961-2	Bicarbonate [Moles/volume] in Capillary blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	bikarbonaatti(aktuaali),kapillaariveri	mmol/l	mmol/l		3015235		1961-2	Bicarbonate [Moles/volume] in Capillary blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -6814,7 +6814,7 @@ MAPPED	cp-shco3	mmol/l	mmol/l		42868453		69964-5	Bicarbonate [Moles/volume] stan
 MAPPED	cp-shco3				42868453		69964-5	Bicarbonate [Moles/volume] standard in Plasma	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	cp-tromboplastiiniaika,ihopistosnäyte,vieritesti				3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	cpb				0															
-NOT-MAPPED	cpd				0															
+UNDECIDED	cpd				0	Unidentified 3-letter code (cpd, no prefix; 179 records on 104 subjects, the same counts as mes; no value, unit or flags); no LongName or Finnish source decodes it. Options: map it once its meaning is known, or Suggest IGNORE if a person finds it is not a lab result														
 NOT-MAPPED	crea				0															
 NOT-MAPPED	crl-mitta	mm	mm		0															
 MAPPED	crl-mitta				3001951		11957-8	Fetal Crown Rump length US	LOINC	FALSE	Crown Rump length	Length								
@@ -10686,11 +10686,11 @@ NOT-MAPPED	ikäryhmä				0
 NOT-MAPPED	il17agt				0															
 MAPPED	ilmajohtotarv.luujohto				36305393		89015-2	Pure tone threshold audiometry panel	LOINC	TRUE	Pure tone threshold audiometry panel	-					panel			
 MAPPED	ilmajohtotarv.luujohto,kuulontutkija				36305393		89015-2	Pure tone threshold audiometry panel	LOINC	TRUE	Pure tone threshold audiometry panel	-					panel			
-NOT-MAPPED	immi				0															
-NOT-MAPPED	immii				0															
-NOT-MAPPED	immiii				0															
+UNDECIDED	immi				0	Suggest IGNORE (Histology/pathology procedure): immi/immii/immiii read as immunohistochemistry tiers I/II/III (183 records on 156 subjects; no value, unit or flags; counts fall with the tier, like immunohistokemiallinenvärjäys1-3/4-7/8->); Finnish pathology price lists bill immunohistochemistry by the number of antibodies (Ts-PAD-IH, IH2-IH5); a procedure, not a lab result														
+UNDECIDED	immii				0	Suggest IGNORE (Histology/pathology procedure): immi/immii/immiii read as immunohistochemistry tiers I/II/III (118 records on 101 subjects; no value, unit or flags; counts fall with the tier, like immunohistokemiallinenvärjäys1-3/4-7/8->); Finnish pathology price lists bill immunohistochemistry by the number of antibodies (Ts-PAD-IH, IH2-IH5); a procedure, not a lab result														
+UNDECIDED	immiii				0	Suggest IGNORE (Histology/pathology procedure): immi/immii/immiii read as immunohistochemistry tiers I/II/III (24 records on 21 subjects; no value, unit or flags; counts fall with the tier, like immunohistokemiallinenvärjäys1-3/4-7/8->); Finnish pathology price lists bill immunohistochemistry by the number of antibodies (Ts-PAD-IH, IH2-IH5); a procedure, not a lab result														
 NOT-MAPPED	immuniteetinosoitushepatiittib-virus,s-antigeenia,vasta-aineet				0															
-NOT-MAPPED	immuno				0															
+UNDECIDED	immuno				0	Unidentified local code (immuno, no specimen prefix; 385 records on 274 subjects, no value, unit or flags); could be immunohistochemistry, immunophenotyping, immunofixation or another immunoassay (the batch could not tell either). Options: Suggest IGNORE (Histology/pathology procedure) if it is the immunohistochemistry order like immi/immii/immiii, or map it once its meaning is known														
 NOT-MAPPED	immunofenotyypitys,likvor				0															
 NOT-MAPPED	immunofenotyypitys,luuydin				0															
 NOT-MAPPED	immunofenotyypitys,pnh				0															
@@ -13359,9 +13359,9 @@ MAPPED	mers-cov				706164		94501-4	Middle East respiratory syndrome coronavirus 
 MAPPED	mers-koronavirus,nukleiinihaponosoitus(pcr)				706164		94501-4	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection	LOINC	FALSE	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	mers-koronavirus,nukleiinihappo(kval)				0															
 MAPPED	mersnho				706164		94501-4	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection	LOINC	FALSE	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	mes				0															
+UNDECIDED	mes				0	Unidentified 3-letter code (mes, no prefix; 179 records on 104 subjects, the same counts as cpd; no value, unit or flags); could be mesothelial cells, mesothelin or a non-lab code, and no Finnish source decodes it. Options: map it once its meaning is known														
 MAPPED	mesillin				3012234		18859-9	Amdinocillin [Susceptibility]	LOINC	FALSE	Amdinocillin	Susceptibility (microorganisms)	40657740	LG41007-2	AmdinocillinSusc|Isolate					
-NOT-MAPPED	met				0															
+UNDECIDED	met				0	Unidentified 3-letter code (met, no prefix; 251 records on 65 subjects, no value, unit or flags); like cpd, mes and no/an it has no values, and no LongName or Finnish source decodes it (could be metamyelocytes, metaplasia, methadone, metanephrine). Options: map it once its meaning is known														
 MAPPED	met300				3011402		19554-5	Methamphetamine [Presence] in Urine by Screen method	LOINC	FALSE	Methamphetamine	Presence or Threshold					isQualitative			
 MAPPED	meta	%	%		3002179		28541-1	Metamyelocytes/Leukocytes in Blood	LOINC	FALSE	Metamyelocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	meta				0															
@@ -14069,7 +14069,7 @@ NOT-MAPPED	nnoex				0
 NOT-MAPPED	no-ex	form	form		0															
 MAPPED	no-ex	ppb	ppb		36031807		96269-6	Fractional concentration of exhaled nitric oxide	LOINC	FALSE	Nitric oxide/Expired gas	Volume Fraction				[ppb]	not in lab2clean; exhaled nitric oxide (FeNO) is reported in ppb	[ppb]	1	
 MAPPED	no-ex				36031807		96269-6	Fractional concentration of exhaled nitric oxide	LOINC	FALSE	Nitric oxide/Expired gas	Volume Fraction				[ppb]	not in lab2clean; exhaled nitric oxide (FeNO) is reported in ppb			
-NOT-MAPPED	no/an				0															
+UNDECIDED	no/an				0	Unidentified code (no/an, no prefix; 164 records on 52 subjects, no value, unit or flags); no LongName or Finnish source decodes it. Options: map it once its meaning is known, or Suggest IGNORE if a person finds it is not a lab result														
 NOT-MAPPED	no/mrsa				0															
 NOT-MAPPED	no/papa				0															
 NOT-MAPPED	nocavi				0															
@@ -15412,8 +15412,8 @@ NOT-MAPPED	p-hivkant				0
 MAPPED	p-hivnhre				3000685		25835-0	HIV 1 RNA [Presence] in Serum or Plasma by NAA with probe detection	LOINC	FALSE	HIV 1 RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	p-hivpäiv				0															
 NOT-MAPPED	p-hoittxt				0															
-NOT-MAPPED	p-hok				0															
-NOT-MAPPED	p-hok2				0															
+UNDECIDED	p-hok				0	Unidentified local code (P + hok; 409 records on 171 subjects, no value or unit, 152 N flags; sibling p-hok2: 72 records, 29 subjects); no LongName, no batch sibling and no Finnish source decodes hok, so the analyte cannot be identified. Options: map it to a concept once the sending lab's code list names it														
+UNDECIDED	p-hok2				0	Unidentified local code (P + hok, second variant of p-hok; 72 records on 29 subjects, no value or unit, 34 N flags); no LongName and no Finnish source decodes hok, so the analyte cannot be identified. Options: decide together with p-hok once the sending lab's code list names it														
 MAPPED	p-homokysteiini	umol/l	umol/l		3016724		13965-9	Homocysteine [Moles/volume] in Serum or Plasma	LOINC	FALSE	Homocysteine	Substance Concentration				umol/L	lab2clean	umol/L	1	
 MAPPED	p-homokysteiini				3016724		13965-9	Homocysteine [Moles/volume] in Serum or Plasma	LOINC	FALSE	Homocysteine	Substance Concentration				umol/L	lab2clean			
 NOT-MAPPED	p-homokysteiini,homokys	umol/l	umol/l		0															
@@ -22327,7 +22327,7 @@ MAPPED	s-kaurjae	u/ml	u/ml		3018001		6190-3	Oat IgE Ab [Units/volume] in Serum	L
 NOT-MAPPED	s-kaurjae				0															
 NOT-MAPPED	s-kaurspe	u/ml	u/ml		0															
 NOT-MAPPED	s-kaurspe				0															
-NOT-MAPPED	s-kb-lop				0															
+UNDECIDED	s-kb-lop				0	Unidentified local code (S + kb-lop; 192 records on 190 subjects, no value, unit or flags); no LongName or Finnish source decodes kb-lop. Options: map it once its meaning is known, or Suggest IGNORE if it is an order or report code														
 MAPPED	s-kefakle	u/ml	u/ml		3035457		19733-5	Cefaclor IgE Ab [Units/volume] in Serum	LOINC	FALSE	Cefaclor IgE	Arbitrary Concentration	40652779	LG6180-6	Cefaclor Ab.IgE|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 NOT-MAPPED	s-kefakle				0															
 NOT-MAPPED	s-keli				0															
@@ -25995,7 +25995,7 @@ NOT-MAPPED	sp-siittiötiheys	e6/ml	e6/ml		0
 MAPPED	sp-sperabg				1091099		106118-3	Spermatozoa IgG Ab/Spermatozoa in Semen	LOINC	FALSE	Spermatozoa Ab.IgG/Spermatozoa	Number Fraction				%	lab2clean			
 NOT-MAPPED	sp-sperma-analyysi,suppea				0															
 NOT-MAPPED	sp-sul				0															
-NOT-MAPPED	sp-suld				0															
+UNDECIDED	sp-suld				0	Unidentified local code (Sp = semen + suld; 332 records on 118 subjects, no value or unit, 170 N flags); possibly a sperm processing step (sulatus = thawing, like sp-pesud sperm washing), but no Finnish source confirms it. Options: Suggest IGNORE (Sample collection/processing code) if confirmed, or map it once its meaning is known														
 NOT-MAPPED	sp-tilav.	ml	ml		0															
 NOT-MAPPED	sp-tilavuus	ml	ml		0															
 NOT-MAPPED	sp-vase				0															
@@ -30021,8 +30021,8 @@ NOT-MAPPED	viljelyvarallejasäilytys				0
 NOT-MAPPED	vim,karbapenemaasigeeni,nukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	virdonor				0															
 NOT-MAPPED	virpäiv3				0															
-NOT-MAPPED	virtaus	l	l		0															
-NOT-MAPPED	virtaus				0															
+UNDECIDED	virtaus	l	l		0	Unidentified code (virtaus = flow, unit l; 7 records on 6 subjects); same code as virtaus[] (157 records, no values); likely a physiological flow or volume measurement, not a lab test. Options: decide together with virtaus[]; Suggest IGNORE (not a lab result) if a person confirms it														
+UNDECIDED	virtaus				0	Unidentified code (virtaus = flow, no specimen prefix; 157 records on 75 subjects, no value or unit; virtaus[l]: 7 values); likely a physiological flow measurement (uroflowmetry or spirometry) rather than a lab test, but the code does not say which. Options: Suggest IGNORE (not a lab result) if a person confirms it is a physiological measurement														
 NOT-MAPPED	virtaustilavuus-spirometriabronkodilataatio-kokeella				0															
 NOT-MAPPED	virtaustilavuus-spirometriailmanlausuntoa				0															
 MAPPED	virtaustilavuus-spirometriajabronkodil.				21493451		81459-0	Spirometry panel	LOINC	TRUE	Spirometry panel	-					panel			
