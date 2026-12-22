@@ -1432,3 +1432,23 @@ diseases autoimmune Ab panel or 3009731 LKM Ab; code not decoded), and `b-panel-
 
 Result: 1 pair MAPPED (973 records), 13 UNDECIDED (13,944 records; 7 of them Suggest IGNORE, 7,421 records). NOT-MAPPED
 15,842 -> 15,828.
+
+## samples-admin-2 (`1a35f53`)
+
+Pairs: `b-biodna`, `s-biomam`, `b-biomam`, `b-biomamd`, `pt-biomam`, `s-biofmc`, `s-extra`, `s-pakkas`, `s-pakkask`,
+`s-pakkasl`, `s-pakast5`, `b-edta`, `b-edta20ml`, `s-talt.kt`, `b-talt.kn`, `b-talt.kt`, `p-talt.kt`, `p-sitr3.8`,
+`p-sit3.1`, `s-seerumn`, `s-seerumi`, `s-veriläh`, `s-verikoh`, `s-vet-koh`, `p-nkäs10`, `s-pisto2`, `u-käsma`,
+`sp-pesu`, `pt-näytteensaapuminenjakäsittely`, `s-näytteenotto,veriviljely`, `pt-nottopä`, `huumn.otto`, `pt-erist`,
+`sprkiirlis`, `-lisämaksukiireellisenäpyydetyllenäytteelle`, `pvlisäm`, `pt-lisäla2`, `-askirje`, `jäku`, `u-valvott`,
+`pt-v`, `pt-miesl`, `yliannos`, `sms-1mak`, `-diagn.`, all `[]`.
+
+None has a unit or a value. The biobank samples, stored and frozen samples, tubes, sampling, handling and fee codes are
+left UNDECIDED with "Suggest IGNORE (Sample collection/processing code)" (30 pairs), as `b-bio[]`, `s-talt.kn[]`,
+`b-edtanäy[]` and the IGNORE rows `näyte[]`, `näytteenotto[]`, `lisämaksukiireellisenäpyydetyllenäytteelle[]`; the
+surcharge, statement, letter, isolation and diagnosis codes with "Suggest IGNORE (Non-test metadata/admin field)" (6),
+as `kiirelisä[]`, `pt-lisälau[]`, `lisävast[]`; the blood exposure and needlestick panels (HIV/HBV/HCV, no such panel
+in the target) with "Suggest IGNORE (Bundled test package)" (4). `jäku`, `pt-v`, `pt-miesl`, `yliannos` and
+`sms-1mak` could not be identified (no LongName, value or Finnish source) and are left UNDECIDED. No side effects.
+
+Result: 0 pairs MAPPED, 45 UNDECIDED (50,911 records; 40 of them Suggest IGNORE, 46,011 records). NOT-MAPPED
+15,828 -> 15,783.
