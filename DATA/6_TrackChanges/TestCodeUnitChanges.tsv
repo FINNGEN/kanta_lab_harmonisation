@@ -1211,6 +1211,7 @@ u-alb-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal str
 u-albkrea		944b03b	Fix errors one by one	No unit given; deciles 0.4-37.6 and ranges [,3.5]/[,2.5] are urine albumin/creatinine in mg/mmol as u-albkrea[mg/mmol]; unit fixed to mg/mmol (KS 0.2, median higher than the Group)	high	1
 u-albumiininjakreatiniininsuhde,klooni		944b03b	Fix errors one by one	No unit given; deciles 0.4-12.3 and range [,3] are urine albumin/creatinine in mg/mmol as u-albumiininjakreatiniininsuhde[mg/mmol]; unit fixed to mg/mmol (KS 0.2)	high	1
 u-annat	u/field	66c8627	Fix errors one by one	Other elements of the urine sediment is a finding with no count concept in the target; only 10-12 records carry 0; unit removed so the pair joins the [] row of the test	medium	1
+u-bact		d40899f	Fix errors one by one	No unit given; urine bacteria deciles 0.9-1910 are e6/l (= /ul) as u-bakt[e6/l] (1-5240); unit fixed to e6/l, concept kept	high	1
 u-bakteerintunnistusjaherkkyys		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-bio		8d96b3e	Map NOT-MAPPED by records	Biobank urine sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 u-bupre-o		3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
