@@ -4769,9 +4769,9 @@ NOT-MAPPED	b-nad-suh				0
 NOT-MAPPED	b-nadh				0															
 NOT-MAPPED	b-nait				0															
 NOT-MAPPED	b-naitjat				0															
-NOT-MAPPED	b-nakkrea				0															
+UNDECIDED	b-nakkrea				0	Blood sodium, potassium and creatinine panel order (Na, K, Krea), no value, no test_outcome (501 records on 341 subjects); the target has no Sodium, Potassium and Creatinine panel; options: 3045783 Sodium and Potassium panel - Serum or Plasma (as p-nak[], ap-nak[]): against, drops creatinine and the b- (whole blood) system; 3041230 Basic metabolic panel - Blood (as kemianperustutkimukset,pikatesti[]): against, a broader panel; or Suggest IGNORE (Bundled test package) as the components are reported on their own rows														
 NOT-MAPPED	b-nakkrea(na,k,krea),vieritesti				0															
-NOT-MAPPED	b-nakkrea(na,k,krea),vieritesti(klooni)				0															
+UNDECIDED	b-nakkrea(na,k,krea),vieritesti(klooni)				0	Point-of-care (vieritesti) blood sodium, potassium and creatinine panel order, as b-nakkrea[]; no value, no test_outcome; the target has no Sodium, Potassium and Creatinine panel; options: 3045783 Sodium and Potassium panel - Serum or Plasma (as p-nak[], ap-nak[]): against, drops creatinine and the b- (whole blood) system; 3041230 Basic metabolic panel - Blood (as kemianperustutkimukset,pikatesti[]): against, a broader panel; or Suggest IGNORE (Bundled test package) as the components are reported on their own rows														
 MAPPED	b-napika	mmol/l	mmol/l		3000285		2947-0	Sodium [Moles/volume] in Blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	b-natrium	mmol/l	mmol/l		3000285		2947-0	Sodium [Moles/volume] in Blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	b-natrium				3000285		2947-0	Sodium [Moles/volume] in Blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
@@ -9345,7 +9345,7 @@ MAPPED	fs-lipob	g/l	g/l		3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum
 MAPPED	fs-lipob				3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 MAPPED	fs-lipoproteiini,apob	g/l	g/l		3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	fs-lipoproteiini,apob				3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	fs-mbopak6				0															
+UNDECIDED	fs-mbopak6				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) fasting-serum test package of 6 tests, of the series mbopak-6, mbopak-7, mbopak-9, fs-mbopak6, fs-mbopak7, fs-mbopak9 whose content is not stated; no value, no test_outcome; as fs-mbopak7[] and fs-mbopak9[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 UNDECIDED	fs-mbopak7				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) fasting-serum test package of 7 tests, of the series mbopak-6, mbopak-7, fs-mbopak7, fs-mbopak9 whose content is not stated; no value, only N flags; as mbopak-7[] and fs-mbopak9[] (UNDECIDED, Suggest IGNORE). Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 UNDECIDED	fs-mbopak9				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) fasting-serum test package of 9 tests, of the series mbopak-6, mbopak-7, fs-mbopak7, fs-mbopak9 whose content is not stated; no value, no test_outcome; as mbopak-7[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 MAPPED	fs-metabol				3661627		866146005	Serum metabolic panel	SNOMED	FALSE	Substance									
@@ -9422,7 +9422,7 @@ UNDECIDED	fs-tp-1				0	Suggest IGNORE (Bundled test package): numbered fasting-s
 UNDECIDED	fs-tp-3				0	Suggest IGNORE (Bundled test package): numbered fasting-serum test package (tp, series fs-tp-1 to fs-tp-8) whose content is not stated; no value, no LongName, no test_outcome; as fs-tp-1[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of tp														
 UNDECIDED	fs-tp-4				0	Suggest IGNORE (Bundled test package): numbered fasting-serum test package (tp, series fs-tp-1 to fs-tp-8) whose content is not stated; no value, no LongName, no test_outcome; as fs-tp-1[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of tp														
 NOT-MAPPED	fs-tp-5				0															
-NOT-MAPPED	fs-tp-7				0															
+UNDECIDED	fs-tp-7				0	Suggest IGNORE (Bundled test package): numbered fasting-serum test package (tp, series fs-tp-1 to fs-tp-8) whose content is not stated; no value, no LongName; as fs-tp-1[], fs-tp-3[], fs-tp-4[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	fs-tp-8				0															
 MAPPED	fs-transf	%	%		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	1	
 MAPPED	fs-transf	g/l	g/l		3004789		3034-6	Transferrin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin	Mass Concentration	1990650	LG51311-5	Transferrin|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
@@ -9457,14 +9457,14 @@ NOT-MAPPED	fs-tth-terveystarkastuspaketti,laaja				0
 NOT-MAPPED	fs-tth2				0															
 NOT-MAPPED	fs-tth4				0															
 NOT-MAPPED	fs-ttpak-8				0															
-NOT-MAPPED	fs-ttpak11				0															
+UNDECIDED	fs-ttpak11				0	Suggest IGNORE (Bundled test package): occupational health (tt) fasting-serum test package 11, of the series fs-ttpaka, fs-ttpak7, fs-ttpak11-15, fs-ttpakmu, s-ttpaka whose content is not stated; no value; as fs-ttpaka[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	fs-ttpak12				0															
 NOT-MAPPED	fs-ttpak13				0															
 NOT-MAPPED	fs-ttpak15				0															
 NOT-MAPPED	fs-ttpak7				0															
 UNDECIDED	fs-ttpaka				0	Suggest IGNORE (Bundled test package): occupational health (tt) fasting-serum test package (paka), one of a numbered series (fs-ttpak7, fs-ttpak11-15, fs-ttpakmu, s-ttpaka) whose content is not stated; no value; tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	fs-ttpakc				0															
-NOT-MAPPED	fs-ttpakmu				0															
+UNDECIDED	fs-ttpakmu				0	Suggest IGNORE (Bundled test package): occupational health (tt) fasting-serum test package mu, of the series fs-ttpaka, fs-ttpak7, fs-ttpak11-15, fs-ttpakmu, s-ttpaka whose content is not stated; no value; as fs-ttpaka[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason														
 MAPPED	fs-työterveyshuollonperuspaketti				4101715		28040002	General health panel	SNOMED	FALSE										
 MAPPED	fs-ubikin	umol/l	umol/l		44816941		75050-5	Coenzyme Q10 [Moles/volume] in Serum or Plasma	LOINC	FALSE	Coenzyme Q10	Substance Concentration				nmol/L	lab2clean	nmol/L	1000	
 MAPPED	fs-urea	mmol/l	mmol/l		3020779		22664-7	Urea [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urea	Substance Concentration	40653904	LG7767-9	Urea|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -10673,7 +10673,7 @@ NOT-MAPPED	ikg				0
 NOT-MAPPED	ikäihmisenterveystarkastus,asiakaspaketti				0															
 NOT-MAPPED	ikäpaketti2(lipidit,gluk,alat,gt,pvk,k,na,krea)				0															
 NOT-MAPPED	ikäpaketti2(lipidit,gluk,alat,gt,tromb,k,na,krea)				0															
-NOT-MAPPED	ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)				0															
+UNDECIDED	ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)				0	Suggest IGNORE (Bundled test package): age-group (ikäryhmä) check-up package of lipids, S-GT, S-ALAT, fS-Gluk and blood count (pvk) as its name says; no value, no test_outcome; no such mixed panel in the target and its components are reported on their own rows; tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	ikär.paketti(lipa,s-gt,s-alat,gluk,pvk)				0															
 MAPPED	ikäriski				3049207		49090-4	Fetal Trisomy 21 risk [Likelihood] Based on maternal age	LOINC	FALSE	Fetal trisomy 21 risk	Likelihood				1	lab2clean			
 MAPPED	ikäriski,trisomia				3049207		49090-4	Fetal Trisomy 21 risk [Likelihood] Based on maternal age	LOINC	FALSE	Fetal trisomy 21 risk	Likelihood				1	lab2clean			
@@ -10992,7 +10992,7 @@ NOT-MAPPED	k				0
 MAPPED	k-pika	mmol/l	mmol/l		3023103		2823-3	Potassium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	k-pika				0															
 NOT-MAPPED	k-vitamiini(fyllokinoni)osatutkimus	ug/l	ug/l		0															
-NOT-MAPPED	k-vitamiinitk1jak2,pakettitutkimus				0															
+UNDECIDED	k-vitamiinitk1jak2,pakettitutkimus				0	Suggest IGNORE (Bundled test package): vitamin K1 and K2 package order (k-vitamiinit K1 ja K2, pakettitutkimus); its component is reported as k-vitamiini(fyllokinoni)osatutkimus[ug/l]; no value, no test_outcome; the target has no vitamin K concept (a gap of the target for the component); tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	k-vt				0															
 MAPPED	k1-vitamiini(fyllokinoni)osatutkimus	ug/l	ug/l		3002431		9622-2	Phytonadione [Mass/volume] in Serum or Plasma	LOINC	FALSE	Phytonadione	Mass Concentration				ng/L	lab2clean	ng/L	1000	
 NOT-MAPPED	k1-vitamiini(fyllokinoni)osatutkimus				0															
@@ -13327,11 +13327,11 @@ NOT-MAPPED	mb-phhco3,dialyysi,koneveri				0
 MAPPED	mb-po2	kpa	kpa		3038071		19211-2	Oxygen [Partial pressure] in Mixed venous blood	LOINC	FALSE	Oxygen	Partial pressure				mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 MAPPED	mb-po2				3038071		19211-2	Oxygen [Partial pressure] in Mixed venous blood	LOINC	FALSE	Oxygen	Partial pressure				mm[Hg]	lab2clean			
 MAPPED	mb-vekaion				3039402		51973-6	Gas panel - Mixed venous blood	LOINC	TRUE	Gas panel	-					panel			
-NOT-MAPPED	mbo-paketti				0															
-NOT-MAPPED	mbo-tutkimuspaketti				0															
+UNDECIDED	mbo-paketti				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) test package whose content is not stated; no value, no test_outcome; as mbopak-7[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
+UNDECIDED	mbo-tutkimuspaketti				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) test package (tutkimuspaketti) whose content is not stated; no value, no test_outcome; as mbopak-7[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 NOT-MAPPED	mbopak-6				0															
 UNDECIDED	mbopak-7				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) test package of 7 tests, one of a numbered series (mbopak-6, mbopak-7, mbopak-9) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[], fs-metabol[], batch low), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
-NOT-MAPPED	mbopak-9				0															
+UNDECIDED	mbopak-9				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) test package of 9 tests, of the series mbopak-6, mbopak-7, mbopak-9, fs-mbopak7, fs-mbopak9 whose content is not stated; no value, no test_outcome; as mbopak-7[] and fs-mbopak9[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 NOT-MAPPED	mcannho				0															
 MAPPED	mch	pg	pg		3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean	pg	1	
 MAPPED	mch				3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean			
@@ -13856,7 +13856,7 @@ NOT-MAPPED	natrium(verikaasulaite),plas				0
 MAPPED	natrium(verikaasulaite),plasma	mmol/l	mmol/l		3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	natrium(verikaasulaite),plasma				3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	natrium,hoitoyksikönvieritesti,veri	mmol/l	mmol/l		3000285		2947-0	Sodium [Moles/volume] in Blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
-NOT-MAPPED	natrium,kalium,glukoosijakreatiniini,pikatesti				0															
+UNDECIDED	natrium,kalium,glukoosijakreatiniini,pikatesti				0	Point-of-care (pikatesti) panel order of sodium, potassium, glucose and creatinine, no value, no test_outcome; no 4-analyte panel in the target; options: 3041230 Basic metabolic panel - Blood (as kemianperustutkimukset,pikatesti[], batch medium): for, point-of-care chemistry in blood; against, the basic metabolic panel has 8 analytes (also Cl, CO2, urea, Ca); or Suggest IGNORE (Bundled test package) as the components are reported on their own rows (natrium,pikatesti,veri, kalium,pikatesti,veri, kreatiniini,pikatesti,veri, glukoosi,pikatesti,veri are MAPPED)														
 MAPPED	natrium,koneveri	mmol/l	mmol/l		3000285		2947-0	Sodium [Moles/volume] in Blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	natrium,pika	mmol/l	mmol/l		0															
 NOT-MAPPED	natrium,pikatesti	mmol/l	mmol/l		0															
@@ -13924,8 +13924,8 @@ NOT-MAPPED	nenänsivuonteloidenröntgen,yksisuunta(esim.kuutamokuva)				0
 MAPPED	nestearvot,pikatutkimus				40758360		55231-5	Electrolytes panel - Blood	LOINC	TRUE	Electrolytes panel	-					panel			
 NOT-MAPPED	neufibrop				0															
 NOT-MAPPED	neulanpisto,altistunut				0															
-NOT-MAPPED	neulanpistopaketti(kohde)				0															
-NOT-MAPPED	neulanpistopaketti(kohde)pyydäerikseenp-alat				0															
+UNDECIDED	neulanpistopaketti(kohde)				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) package of the source person (kohde), HIV/HBV/HCV serology; no value, only N flags; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (46237023 Hepatitis B virus core and surface Ab and surface Ag panel covers HBV only)														
+UNDECIDED	neulanpistopaketti(kohde)pyydäerikseenp-alat				0	Suggest IGNORE (Bundled test package): needlestick (neulanpisto) package of the source person (kohde), HIV/HBV/HCV serology, with the note 'order P-ALAT separately' (pyydä erikseen p-alat); no value, only N flags; as s-neulanpisto,altistunut[] and s-pisto2[] (UNDECIDED, Suggest IGNORE); the target has no HBV+HCV+HIV panel (46237023 Hepatitis B virus core and surface Ab and surface Ag panel covers HBV only)														
 NOT-MAPPED	neulanpistotapaturmatutkimus1(verenlähde)				0															
 NOT-MAPPED	neulanpistotapaturmatutkimus2(altistunut)				0															
 NOT-MAPPED	neurofilamentit,plasma	ng/l	ng/l		0															
@@ -16977,7 +16977,7 @@ MAPPED	peritoneaalinesteenirtosolututkimus				40758729		55600-1	Microscopic obse
 NOT-MAPPED	persikka	u/ml	u/ml		0															
 NOT-MAPPED	peruna				0															
 MAPPED	perus-s				3008607		13361-1	Semen analysis panel	LOINC	TRUE	Semen analysis panel	-					panel			
-NOT-MAPPED	perus-screen				0															
+UNDECIDED	perus-screen				0	Suggest IGNORE (Bundled test package): basic (perus) screening order whose content is not stated; no value, no test_outcome, no LongName; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tarkastuspaketti[] and tarkastuspaketti4[] (batch, MAPPED, low); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	peruspaketti1				0															
 NOT-MAPPED	perussar-p				0															
 MAPPED	perusteellinentutkimuspaketti				4101715		28040002	General health panel	SNOMED	FALSE										
@@ -18735,7 +18735,7 @@ NOT-MAPPED	pt-tms-mot				0
 NOT-MAPPED	pt-tms-s				0															
 NOT-MAPPED	pt-trh-r1				0															
 NOT-MAPPED	pt-trh-r2				0															
-NOT-MAPPED	pt-tthscr1				0															
+UNDECIDED	pt-tthscr1				0	Suggest IGNORE (Bundled test package): pt-tthscr1 is an occupational health (tth, työterveyshuolto) screening order 1 (series pt-tthscr1, pt-tthscrl, pt-tthscre) of the tth-screen/tth-scr series whose content is not stated; no value, no test_outcome; as tth-scrsup[] and tth-screennextgen[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	pt-tthscre				0															
 NOT-MAPPED	pt-tthscrl				0															
 NOT-MAPPED	pt-ttlait2				0															
@@ -19160,8 +19160,8 @@ NOT-MAPPED	reumafaktori,seerumista,paastotilassa				0
 MAPPED	reumafaktori,seerumista,paastotilassa␤	iu/ml	iu/ml		3021614		11572-5	Rheumatoid factor [Units/volume] in Serum or Plasma	LOINC	FALSE	Rheumatoid factor	Arbitrary Concentration	40653663	LG357-0	Rheumatoid factor|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	reumafaktori,seerumista,paastotilassa␤				3021614		11572-5	Rheumatoid factor [Units/volume] in Serum or Plasma	LOINC	FALSE	Rheumatoid factor	Arbitrary Concentration	40653663	LG357-0	Rheumatoid factor|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean			
 NOT-MAPPED	reumandiagnostiikkapaketti				0															
-NOT-MAPPED	reumanturvakokeet-tutkimuspaketti				0															
-NOT-MAPPED	reumapaketti				0															
+UNDECIDED	reumanturvakokeet-tutkimuspaketti				0	Suggest IGNORE (Bundled test package): rheumatology drug safety monitoring package (reuman turvakokeet, the blood counts and liver and kidney tests of DMARD treatment) whose content is not stated; no value, no test_outcome; no such panel in the target; tark1/tark2 are IGNORE with this reason														
+UNDECIDED	reumapaketti				0	Suggest IGNORE (Bundled test package): rheumatology test package (reumapaketti, series reumapaketti, reumapaketti,medium, s-reumapaketti) whose content is not stated; no value, test_outcome N[187] only; option if it is to be mapped: 3050667 Rheumatoid Factor and Cyclic Citrullinated Peptide IgG panel (as s-reumapa[], batch low): against, a package is not shown to be RF + anti-CCP only; tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	reumapaketti,medium				0															
 MAPPED	rf	iu/ml	iu/ml		3021614		11572-5	Rheumatoid factor [Units/volume] in Serum or Plasma	LOINC	FALSE	Rheumatoid factor	Arbitrary Concentration	40653663	LG357-0	Rheumatoid factor|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	rf				3021614		11572-5	Rheumatoid factor [Units/volume] in Serum or Plasma	LOINC	FALSE	Rheumatoid factor	Arbitrary Concentration	40653663	LG357-0	Rheumatoid factor|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean			
@@ -25140,7 +25140,7 @@ MAPPED	s-ttgabg	u/ml	u/ml		3046870		32998-7	Tissue transglutaminase IgG Ab [Unit
 MAPPED	s-ttgabg				3046870		32998-7	Tissue transglutaminase IgG Ab [Units/volume] in Serum	LOINC	FALSE	Tissue Transglutaminase IgG	Arbitrary Concentration	40653845	LG13588-5	Tissue transglutaminase Ab.IgG|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean gives [arb'U] with no volume; Tissue transglutaminase IgG Ab is reported in U/mL			
 MAPPED	s-ttgabg,s-kudostran15ggvasta-aineet(ko)				3046870		32998-7	Tissue transglutaminase IgG Ab [Units/volume] in Serum	LOINC	FALSE	Tissue Transglutaminase IgG	Arbitrary Concentration	40653845	LG13588-5	Tissue transglutaminase Ab.IgG|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean gives [arb'U] with no volume; Tissue transglutaminase IgG Ab is reported in U/mL			
 NOT-MAPPED	s-ttgabg,s-kudostransglutaminaasi,iggvasta-aineet(ko)				0															
-NOT-MAPPED	s-ttpaka				0															
+UNDECIDED	s-ttpaka				0	Suggest IGNORE (Bundled test package): occupational health (tt) serum test package (paka), of the series fs-ttpaka, fs-ttpak7, fs-ttpak11-15, fs-ttpakmu, s-ttpakd whose content is not stated; no value; as fs-ttpaka[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	s-ttpakd				0															
 NOT-MAPPED	s-tuhabcf				0															
 NOT-MAPPED	s-tuhkarokkovirus,iggvasta-aineet	au/ml	au/ml		0															
@@ -26460,7 +26460,7 @@ IGNORE	tark2b				0	Bundled test package
 IGNORE	tark2b(eipaasto)				4101715	Bundled test package	28040002	General health panel	SNOMED	FALSE										
 NOT-MAPPED	tark3				0															
 NOT-MAPPED	tark3(paasto)				0															
-NOT-MAPPED	tark4				0															
+UNDECIDED	tark4				0	Suggest IGNORE (Bundled test package): check-up package 4 (tark, short form of tarkastuspaketti4), series tark1, tark2, tark2b, tark3, tark4 whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tark4(paasto)[] (batch, MAPPED, medium) and tarkastuspaketti4[] (batch, MAPPED, low); against: tark1/tark2 on the same concept were set IGNORE by a person														
 MAPPED	tark4(paasto)				4101715		28040002	General health panel	SNOMED	FALSE										
 MAPPED	tarkastuspaketti				4101715		28040002	General health panel	SNOMED	FALSE										
 NOT-MAPPED	tarkastuspaketti-7				0															
@@ -26520,7 +26520,7 @@ NOT-MAPPED	tcrgd-cd8	%	%		0
 NOT-MAPPED	tebi				0															
 NOT-MAPPED	tehtyposantutk.rek.siirtoavarten	ug/l	ug/l		0															
 NOT-MAPPED	tekonivel-paketti				0															
-NOT-MAPPED	tekonivelpotilaanlaboratoriotutkimuspaketti				0															
+UNDECIDED	tekonivelpotilaanlaboratoriotutkimuspaketti				0	Suggest IGNORE (Bundled test package): laboratory test package for joint prosthesis (tekonivel) patients whose content is not stated; no value, no test_outcome; siblings tekonivelpotilaidentutkimus[], tekonivel-paketti[]; tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	tekonivelpotilaidentutkimus				0															
 NOT-MAPPED	tem-cd4	%	%		0															
 NOT-MAPPED	tem-cd4				0															
@@ -27304,7 +27304,7 @@ NOT-MAPPED	tth-pakettid				0
 NOT-MAPPED	tth-pika-raskaustestihcg				0															
 NOT-MAPPED	tth-sclape				0															
 NOT-MAPPED	tth-sclpng				0															
-NOT-MAPPED	tth-scng				0															
+UNDECIDED	tth-scng				0	Suggest IGNORE (Bundled test package): tth-scng is an occupational health (tth, työterveyshuolto) screening order (short form of tth-screennextgen) of the tth-screen/tth-scr series whose content is not stated; no value, no test_outcome; as tth-scrsup[] and tth-screennextgen[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	tth-scpng				0															
 UNDECIDED	tth-scrcdt				0	Suggest IGNORE (Bundled test package): tth-scrcdt is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 MAPPED	tth-screen				21494755		81959-9	Public health laboratory ask at order entry panel	LOINC	TRUE	Public health laboratory ask at order entry panel	-					panel			
@@ -27312,7 +27312,7 @@ NOT-MAPPED	tth-screencdt				0
 UNDECIDED	tth-screenlaajapethnextgen				0	Suggest IGNORE (Bundled test package): tth-screenlaajapethnextgen is an occupational health (tth) broad (laaja) nextgen screening order of the tth-screen series with PEth added, whose content is not stated; no value, no test_outcome; as tth-screenpethnextgen[] and tth-scrlaa[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel														
 UNDECIDED	tth-screennextgen				0	Suggest IGNORE (Bundled test package): tth-screennextgen is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 UNDECIDED	tth-screenpethnextgen				0	Suggest IGNORE (Bundled test package): tth-screenpethnextgen is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
-NOT-MAPPED	tth-screensuppea				0															
+UNDECIDED	tth-screensuppea				0	Suggest IGNORE (Bundled test package): tth-screensuppea is an occupational health (tth, työterveyshuolto) narrow (suppea) screening order of the tth-screen/tth-scr series whose content is not stated; no value, no test_outcome; as tth-scrsup[] and tth-screennextgen[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	tth-scrkih				0															
 UNDECIDED	tth-scrlaa				0	Suggest IGNORE (Bundled test package): tth-scrlaa is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 UNDECIDED	tth-scrpet				0	Suggest IGNORE (Bundled test package): tth-scrpet is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series with PEth added, whose content is not stated; no value, no test_outcome; as tth-screenpethnextgen[] and tth-scrcdt[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel														
@@ -27577,7 +27577,7 @@ NOT-MAPPED	u-albumiini-kreatiniinisuhde				0
 NOT-MAPPED	u-albumiini/kreatiniini-suhdemikroalbuminuria	mg/mmol	mg/mmol		0															
 MAPPED	u-albumiini/kreatiniini-suhdemikroalbuminuria				3020682		32294-1	Albumin/Creatinine [Ratio] in Urine	LOINC	FALSE	Albumin/Creatinine	Ratio	40652526;40655886	LG11837-8;LG35830-5	Albumin/Creatinine|Ratio|Moment in time|Any Urine specimen;Albumin/Creatinine|Ratio|Urine	g/mol	lab2clean			
 NOT-MAPPED	u-albumiinifraktionosuus,elektroforeesi	%	%		0															
-NOT-MAPPED	u-albumiinijaglukoosi				0															
+UNDECIDED	u-albumiinijaglukoosi				0	Urine albumin and glucose panel order, no value, no test_outcome; no urine albumin and glucose panel in the target; options: 3043821 Protein and Glucose panel - Urine by Test strip (batch candidate): against, total protein is not albumin and the method is not stated; or Suggest IGNORE (Bundled test package) as the components are reported on their own rows														
 NOT-MAPPED	u-albumiinijaglukoosi,kvalit.				0															
 MAPPED	u-albumiinimikroalbuminuriamg/l(u-albkre)	mg/l	mg/l		3012516		1754-1	Albumin [Mass/volume] in Urine	LOINC	FALSE	Albumin	Mass Concentration	40652535;40655890	LG307-5;LG35054-2	Albumin|Mass Concentration|Moment in time|Any Urine specimen;Albumin|Mass Concentration|Urine	g/L	lab2clean	g/L	0.001	
 MAPPED	u-albumiinimikroalbuminuriamg/l(u-albkre)				3012516		1754-1	Albumin [Mass/volume] in Urine	LOINC	FALSE	Albumin	Mass Concentration	40652535;40655890	LG307-5;LG35054-2	Albumin|Mass Concentration|Moment in time|Any Urine specimen;Albumin|Mass Concentration|Urine	g/L	lab2clean			
@@ -30120,7 +30120,7 @@ NOT-MAPPED	viskositee				0
 NOT-MAPPED	viskositeetti,siemennestetutkimuksenosatutkimus				0															
 NOT-MAPPED	vitascr				0															
 UNDECIDED	vitascreen				0	vitascreen is a named screening order (possibly a Vita Laboratoriot package) whose content and specimen are not identified: no LongName, no value, test_outcome N[514];A[6]; not found in a Finnish catalogue. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order; a single analyte cannot be named														
-NOT-MAPPED	vitascreen,paketti				0															
+UNDECIDED	vitascreen,paketti				0	Suggest IGNORE (Bundled test package): package (paketti) form of vitascreen, a named screening order whose content is not stated; no value, test_outcome N[103] only; as vitascreen[] (UNDECIDED: Suggest IGNORE (Bundled test package) if confirmed a package order); tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	vkorc1-geeninnukleotidivariaa				0															
 MAPPED	vkorc1-geeninnukleotidivariaatiot,dna-tutkimus				43055139		72512-7	VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	VKORC1 gene targeted mutation analysis	Finding								
 NOT-MAPPED	vldlkolestroli(osatutkimus)	mmol/l	mmol/l		0															
