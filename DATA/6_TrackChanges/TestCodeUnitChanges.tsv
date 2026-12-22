@@ -231,6 +231,8 @@ aborh		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group, as e-aborh[]	h
 aborh+kort		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group with a blood group card, as e-aborh[]	high	2
 aborhkortt		8739e0d	Map NOT-MAPPED by records	ABO and RhD blood group with a blood group card, as e-aborh[]	high	2
 abovrab		8739e0d	Map NOT-MAPPED by records	ABO group plus blood group antibody screen, as b-vr+vrab[] and veriryh+va[]	high	2
+af-hemafc		63ae229	Fix errors one by one	Haematological flow cytometry (hemafc) on CSF / fluid; mapped like bm-, ts-, b-hemafc[] and li-lmark[] on 3966204 (generic specimen)	high	1
+af-hemafc	form	63ae229	Fix errors one by one	'form' is a report, not a unit; unit dropped as for bm-hemafc[form] and ts-hemafc[form], so the pair takes 3966204 of its unitless row	high	1
 afer-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 afer-mns	e8/kg	6c08596	Fix errors one by one	The MNC dose concept had no target unit; it gets 10*8/kg with an e8/kg x1 rule (deciles 2.3-6.9 x10^8/kg)	high	1
@@ -340,6 +342,7 @@ b-fosfatidyylietanolivita		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unm
 b-fosfatidyylietanolivita	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
 b-fv-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-gal	mmol/l	24e2f6a	Map NOT-MAPPED by records	Blood galactose (B -Galaktoosi) in mmol/l; no Moles/volume in Blood concept in the target, mapped to the Mass concept with the molar mass of galactose	medium	1
+b-genesik		63ae229	Fix errors one by one	Genetic special test order whose gene, method and result are not stated (no LongName, value or flag); no concept can be chosen	medium	1
 b-ghb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-ghb-a1cv	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-gluk/pika		befb314	Fix errors one by one	No unit given; rapid blood glucose deciles 5.3-11.9 and range 3.5-5.5 are mmol/l; unit fixed to mmol/l (KS 0.1, range match)	high	1
@@ -368,6 +371,7 @@ b-hba1cpi	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mm
 b-hba1cvt		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hba1cvt	%	aa46947				
 b-hba1cvt	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+b-hemafc	form	63ae229	Fix errors one by one	'form' is a report, not a unit; unit dropped as for bm-hemafc[form] and ts-hemafc[form], so the pair takes 3966204 of its unitless row	high	1
 b-hemoglobiini-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -418,6 +422,9 @@ b-nipttri		d7f6895	Batch error fixing	The prefix covers the has_system of the co
 b-non-invasiivinenprenataalitutkimus,seulonta		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-nrbc	/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT '/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 b-oxa-48,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-panel-d		63ae229	Fix errors one by one	Blood panel order of unstated content, as b-panel-s[] (UNDECIDED with the same reason); no panel concept can be chosen	medium	1
+b-panel-l		63ae229	Fix errors one by one	Blood panel order of unstated content, as b-panel-s[] (UNDECIDED with the same reason); no panel concept can be chosen	medium	1
+b-panel-m		63ae229	Fix errors one by one	Blood panel order of unstated content, as b-panel-s[] (UNDECIDED with the same reason); no panel concept can be chosen	medium	1
 b-panel-s		1a69947	Map NOT-MAPPED by records	Blood panel order (with b-panel-m, b-panel-l) whose content is not stated and not found in a Finnish catalogue	medium	1
 b-pbnp-pt	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-pcr-kim		e0c7dec	Map NOT-MAPPED by records	Post-transplant chimerism by PCR in blood; no LOINC chimerism concept in Blood in the target; left UNDECIDED	high	1
@@ -532,6 +539,7 @@ bl-bal		968d3a2	Map NOT-MAPPED by records	Hospital-specific BAL group order of v
 bm-aso2-qd		e0c7dec	Map NOT-MAPPED by records	Quantitative ASO-PCR minimal residual disease in bone marrow; no MRD concept in the target; left UNDECIDED	high	1
 bm-blapcr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-fuus-mr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+bm-genesik		63ae229	Fix errors one by one	Genetic special test order whose gene, method and result are not stated (no LongName, value or flag); no concept can be chosen	medium	1
 bm-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 bm-mggfe	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 bm-molbiot		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -689,6 +697,8 @@ fosfatidyylietanoli,verestätth		0a2b9ae	Map NOT-MAPPED by records	Batch left PE
 fosfatidyylietanoli,verestätth	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
 fosfatidyylietanoli,veri		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
 fosfatidyylietanoli,veri	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
+fp-gastpan		63ae229	Fix errors one by one	GastroPanel order (pepsinogen I and II, gastrin-17, H. pylori IgG), no value of its own; the target has no GastroPanel concept	high	1
+fp-gastropanel		63ae229	Fix errors one by one	GastroPanel order (pepsinogen I and II, gastrin-17, H. pylori IgG), no value of its own; the target has no GastroPanel concept	high	1
 fras,oksidatiivinenstressi		6a4662f	Map NOT-MAPPED by records	FRAS oxidative stress test (reactive oxygen metabolites), no concept in the target; left UNDECIDED	high	1
 fs-bkarot	umol/l	6c08596	Fix errors one by one	The SNOMED beta-carotene concept had no target unit and no LOINC beta-carotene exists; it gets umol/L with a umol/l x1 rule	high	1
 fs-ca++/7.40		49bf5ac	Fix errors one by one	No unit given; ionized calcium pH 7.4 deciles 1.18-1.32 and range 1.16-1.3 are mmol/l as the other pairs of 3016431; unit fixed to mmol/l (x1), now AGREE (KS 0.2)	high	1
@@ -703,6 +713,7 @@ fs-lipidit	tehty	1d464e1	Map NOT-MAPPED by records	'tehty' (done) marks the pane
 fs-mbopak6		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
 fs-mbopak7		6a4662f	Map NOT-MAPPED by records	Metabolic syndrome fasting-serum package of 7 tests, content not stated; left UNDECIDED, Suggest IGNORE (Bundled test package) as mbopak-7 and fs-mbopak9	high	1
 fs-mbopak9		1a69947	Map NOT-MAPPED by records	Metabolic syndrome package of 9 tests, content not stated, no value; as mbopak-7[] (Suggest IGNORE, Bundled test package)	high	1
+fs-nightingale		63ae229	Fix errors one by one	Order of the Nightingale NMR blood test, whose results come under their own MAPPED codes; no value of its own; suggest IGNORE (Bundled test package)	high	1
 fs-non-hdl	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
 fs-pak-1		1a69947	Map NOT-MAPPED by records	Numbered fasting-serum package (fs-pak-1..8), content not stated, no value or flag; a package order, not a result (Bundled test package)	medium	1
 fs-pak-3		6a4662f	Map NOT-MAPPED by records	Numbered fasting-serum package with no stated content and no value; left UNDECIDED, Suggest IGNORE (Bundled test package) as fs-pak-1 and fs-pak-4	high	1
@@ -716,6 +727,8 @@ fs-ttpak11		0fe57f9	Fix errors one by one	Numbered occupational health or fastin
 fs-ttpaka		1e21d96	Map NOT-MAPPED by records	Occupational health fasting-serum package of unstated content; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	1
 fs-ttpakmu		0fe57f9	Fix errors one by one	Numbered occupational health or fasting-serum test package with no stated content and no value, as fs-ttpaka and fs-tp-1; left undecided, Suggest IGNORE (Bundled test package)	high	1
 gamma-linoleenihappo	%	1d464e1	Map NOT-MAPPED by records	Gamma-linolenic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
+gastropanel-tutkimus		63ae229	Fix errors one by one	GastroPanel order (pepsinogen I and II, gastrin-17, H. pylori IgG), no value of its own; the target has no GastroPanel concept	high	1
+gastropanelilaaja		63ae229	Fix errors one by one	GastroPanel order (pepsinogen I and II, gastrin-17, H. pylori IgG), no value of its own; the target has no GastroPanel concept	high	1
 ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghbpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -804,6 +817,8 @@ li-borrabg	u	81146ba	Fix errors one by one	Unit 'u' (deciles 6-2240, scale of th
 li-borrabg	wme	81146ba	Fix errors one by one	Kit unit 'wme' (only on li-borrab*) had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
 li-borrabl		e0c7dec	Map NOT-MAPPED by records	CSF Borrelia Ab immunoblot with no Ig class; the target has no total or IgG+IgM CSF immunoblot concept; left UNDECIDED with options	medium	1
 li-borrabm	wme	81146ba	Fix errors one by one	Kit unit 'wme' had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
+li-hemafc		63ae229	Fix errors one by one	Haematological flow cytometry (hemafc) on CSF / fluid; mapped like bm-, ts-, b-hemafc[] and li-lmark[] on 3966204 (generic specimen)	high	1
+li-hemafc	form	63ae229	Fix errors one by one	'form' is a report, not a unit; unit dropped as for bm-hemafc[form] and ts-hemafc[form], so the pair takes 3966204 of its unitless row	high	1
 li-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 li-igg-ind		a288265,0e9d6ba	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-igg-ind	index	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no target unit and no rule from ratio for property Ratio; the IgG index is a unitless ratio (deciles 0.40-0.93), target set to 1 with ratio -> 1 x1	high	1
@@ -941,6 +956,7 @@ p-gluk-60min	mmol/l	befb314	Fix errors one by one	Same OGTT 1 h code with its un
 p-gluk-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 p-gluk-vt-0min		befb314	Fix errors one by one	No unit given; baseline glucose deciles 4.3-5.3 are mmol/l; unit fixed to mmol/l (KS 0.4)	high	1
 p-gluk60	mmol/l	befb314				
+p-hae		63ae229	Fix errors one by one	HAE investigation code on plasma, no values; mapped like its serum sibling s-hae[] (MAPPED on 3003245); no HAE panel concept in the target	medium	1
 p-hbcfdn		1e21d96	Map NOT-MAPPED by records	Helsinki Biobank cell-free DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
 p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
@@ -1162,6 +1178,7 @@ s-cv19sab		0755520
 s-cv19sab	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
 s-dgpaba	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml	high	1
 s-dgpabg	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml and the kit units of 48bd32d	high	1
+s-diabetesresistenssi		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
 s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-enaab	ratio	8637630	Fix errors one by one	ENA screen as a cutoff ratio (ref under 0.7), not U/mL; no rule converts ratio to kU/L and the target has no ENA ratio concept	medium	1
@@ -1175,9 +1192,12 @@ s-glpepabg	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule;
 s-glutamyylitransferaasi-desialotransferriini		85e88f1	Map NOT-MAPPED by records	Combined GGT-CDT index (deciles 2.7-4.5), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
 s-gt-cdt		ba4ec5c	Fix errors one by one	Not CDT %: deciles 2.6-4.8 are the combined GGT-CDT index, like gt-cdt-ind[] (UNDECIDED); the target has no GGT-CDT index concept, so the CDT % concept is removed and the pair left undecided	high	1
 s-gt-cdt	%	ba4ec5c	Fix errors one by one	Same TEST_NAME as s-gt-cdt[] (GGT-CDT index, not CDT %), 13 records with no deciles; moves with it to undecided	medium	1
+s-haaraketjuistenaminohappojen(leusiini+isole	mmol/l	63ae229	Fix errors one by one	Total branched-chain amino acids (median 0.409 = leucine 0.120 + isoleucine 0.055 + valine 0.233 mmol/l); the target has no serum BCAA sum concept	high	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
+s-healthindex(nhi)		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
 s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca		e0c7dec	Map NOT-MAPPED by records	Hepatitis B virus study order (HBsAb, HBcAb and reflex), no value; mapped to the HBV core and surface Ab and surface Ag panel as s-hbvtut[] and s-hbvpak[]	medium	1
+s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm		63ae229	Fix errors one by one	Hepatitis B study order (HBsAg + HBcAb, reflex HBcAb IgM), no values; mapped like its spellings on 46237023 (HBV core and surface Ab and surface Ag panel)	high	1
 s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab		e0c7dec	Map NOT-MAPPED by records	Hepatitis B virus study order (HBsAg, HBcAb), no value; mapped to the HBV core and surface Ab and surface Ag panel as s-hbvtut[] and s-hbvpak[]	medium	1
 s-hepbc		e0c7dec	Map NOT-MAPPED by records	Hepatitis B and C screening order, no value; mapped to the Hepatitis B and C differentiation panel (HBsAg and HCV Ab), the in-target B+C panel	medium	1
 s-hephiv		b53329e	Map NOT-MAPPED by records	Combined hepatitis and HIV serology order; no target panel	high	1
@@ -1215,6 +1235,7 @@ s-kilpirauhashormonit		1e21d96	Map NOT-MAPPED by records	Thyroid hormones panel 
 s-kol/hdl		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kol/kol-hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kolesteroli/hdl-kolesterolisuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
+s-kolesterolitasapaino		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
 s-kopept		05bd082	Manual mapping differences	The batch concept 37155455 Copeptin molar concentration in serum was in ERROR; took the hand mapping's 21491866 Provasopressin.C-terminal [Moles/volume] in Serum or Plasma by Immunoassay, which has no error	medium	1
 s-kopept	pmol/l	05bd082	Manual mapping differences	The batch concept 37155455 Copeptin molar concentration in serum was in ERROR; took the hand mapping's 21491866 Provasopressin.C-terminal [Moles/volume] in Serum or Plasma by Immunoassay, which has no error	medium	1
 s-ku72/86		8361b9e	Map NOT-MAPPED by records	Anti-Ku order of the myositis panel; mapped to the concept of ku72/86[], -ku72/86[], s-kuab-o[]	high	1
@@ -1244,6 +1265,7 @@ s-mypnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/
 s-mypnabm	s/co	4cde30d	Fix errors one by one	Signal-to-cutoff result on a [Units/volume] concept; no index concept in the target; relabel, [Presence] or a new concept is for a person to choose	high	1
 s-neulanpisto,altistunut		6a4662f	Map NOT-MAPPED by records	Needlestick exposure panel (HIV/HBV/HCV), no such panel in the target; left UNDECIDED, Suggest IGNORE (Bundled test package) as s-pisto2	high	1
 s-ngmuut		1e21d96	Map NOT-MAPPED by records	Unidentified local code (no value, unit, flags, LongName or sibling); cannot tell whether it is a lab result	medium	1
+s-nightingale-mittaus		63ae229	Fix errors one by one	Order of the Nightingale NMR blood test, whose results come under their own MAPPED codes; no value of its own; suggest IGNORE (Bundled test package)	high	1
 s-niskaturvotus,2.-sikiö		a288265,0755520	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-nor90		8637630	Fix errors one by one	NOR-90 is the human upstream binding factor (hUBF) antigen of the systemic sclerosis line blot; mapped to the hUBF Ab Presence by Line blot concept, like its panel siblings th/to, rp11, rp155, pdgfr	high	1
 s-nor90(ib)		8637630	Fix errors one by one	NOR-90 is the human upstream binding factor (hUBF) antigen of the systemic sclerosis line blot; mapped to the hUBF Ab Presence by Line blot concept, like its panel siblings th/to, rp11, rp155, pdgfr	high	1
@@ -1299,6 +1321,7 @@ s-stpn20a	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass
 s-stpn33f	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
 s-stpn8	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
 s-stroab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
+s-sydämenikä		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
 s-sydäntautiriski	%	8455fb3	Fix errors one by one	The risk concept had no target unit; it gets % and a Likelihood % -> % x1 rule (deciles 1-18 %, range 0-100)	medium	1
 s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-talt.kn		1e21d96	Map NOT-MAPPED by records	Serum sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
@@ -1322,6 +1345,7 @@ s-tshrab	iu/l	05bd082
 s-tshrab	u/l	05bd082				
 s-ttgaba	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.2-2.1 and range [0,7] are those of s-ttgaba[u/ml], unit fixed to u/ml	high	1
 s-ttpaka		0fe57f9	Fix errors one by one	Numbered occupational health or fasting-serum test package with no stated content and no value, as fs-ttpaka and fs-tp-1; left undecided, Suggest IGNORE (Bundled test package)	high	1
+s-tulehdus		63ae229	Fix errors one by one	Composite index of the Nightingale NMR panel, like metabolinenikä[]; no concept in the target; suggest IGNORE (Calculated risk index, not measured)	high	1
 s-tyydyttyneidenrasvahappojensuhdekokonaisrasv	%	1d464e1	Map NOT-MAPPED by records	Serum saturated fatty acids % of total; the target has only a Moles/volume concept, no fraction concept	high	2
 s-tyypin2diabetesriski	%	8455fb3	Fix errors one by one	The only diabetes Likelihood concept had no target unit; it gets % and the Likelihood % -> % x1 rule (deciles 1-12 %)	medium	1
 s-valpr	%	983e1e9	Fix errors one by one	Unit % is not a valproate unit and the deciles are suppressed; unit fix to umol/l only if a lab confirms	high	1
@@ -1343,6 +1367,7 @@ s-äitiseu		6a4662f	Map NOT-MAPPED by records	Spelling of the maternity screen s
 s-äitiseul		6a4662f	Map NOT-MAPPED by records	Spelling of the maternity screen s-äitseul; mapped to the Routine prenatal assessment panel as s-äitseul	medium	1
 s-äitiysneuvoloideninfektioseulontapaketti		1a69947	Map NOT-MAPPED by records	Long name of the maternity clinic infection screen (S -Äit-seul); mapped to the panel of s-äitseul[], s-äit-seul[] and s-äit-seula[]	medium	1
 s-äitseul		141db0b	Map NOT-MAPPED by records	Maternity infection screening order (HBsAg, HIV Ab, Treponema Ab); mapped to the prenatal panel of s-äit-seula[] and äit-seula[]	medium	2
+s/p-hae		63ae229	Fix errors one by one	HAE investigation code on plasma, no values; mapped like its serum sibling s-hae[] (MAPPED on 3003245); no HAE panel concept in the target	medium	1
 sae1		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 sae1,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 saline		24e2f6a	Map NOT-MAPPED by records	Saline negative control reading (all values 0), not a patient result	medium	1
@@ -1403,6 +1428,8 @@ ts-pad-y		05bd082	Manual mapping differences	Same concepts as a pair decided man
 ts-padcolo		2881467	Map NOT-MAPPED by records	Histology of colonoscopy samples; the target has no colon pathology report, so mapped to Tissue Pathology biopsy report as ts-pad[] and kolonoskopiakoepalat[]	medium	1
 ts-padendo	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
 ts-padkolp	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
+ts-panel-m		63ae229	Fix errors one by one	Generic tissue panel order like ts-panel-l[], which a person set IGNORE (Histology/pathology procedure); suggested the same	high	1
+ts-panel-s		63ae229	Fix errors one by one	Generic tissue panel order like ts-panel-l[], which a person set IGNORE (Histology/pathology procedure); suggested the same	high	1
 ts-patlask		564daf9	Map NOT-MAPPED by records	Pathology billing code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 ts-rintasyövänennustekijätutkimus		564daf9	Map NOT-MAPPED by records	Breast cancer prognostic factor study (ER, PR, HER2, Ki-67); no marker panel in the target, options 40768793 Breast Pathology biopsy report or 4035726 Immunohistochemistry	medium	1
 ts-rintasyövänennustetekijätutkimus		564daf9	Map NOT-MAPPED by records	Spelling of the breast cancer prognostic factor study; options 40768793 Breast Pathology biopsy report or 4035726 Immunohistochemistry	medium	1
@@ -1503,6 +1530,9 @@ vb-o2-vol	%	6a3695f
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 vb-standardibikarbonaatti		fe497c5	Map NOT-MAPPED by records	Unitless row of vb-standardibikarbonaatti, whose mmol/l row is on 3007628	high	1
 vb-vekapoc		fe497c5	Map NOT-MAPPED by records	Venous POC blood gas order; mapped to the venous gas panel like vb-hetiogl[]	medium	1
+verenpainetauti,erotusdiagnostiikka		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
+verenpainetauti,laajakontrolli		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
+verenpainetauti,vuosikontrolli		63ae229	Fix errors one by one	Hypertension test package order with no value of its own; suggest IGNORE (Bundled test package)	high	1
 verikaasuanalyysi,laaja,valtimoverestä		fe497c5	Map NOT-MAPPED by records	Extended arterial blood gas order; mapped like ab-verikaasuanalyysi,laaja[] (1988420)	high	1
 verinäyte		007eddf	Map NOT-MAPPED by records	Generic blood sample code, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyte[]	high	1
 veriryhmävasta-aineet,tunnistus,lisänäyte		8739e0d	Map NOT-MAPPED by records	Blood group antibody identification on an additional sample, as s-vrabtu[]	high	2
