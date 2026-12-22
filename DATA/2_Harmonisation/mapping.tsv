@@ -10242,7 +10242,7 @@ di-solut		21495030			14	medium	Cell count and Differential panel bcs LongName Di
 virtsanbakteeriviljely,erikoisviljely		3026008			183	high	Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs virtsan in TEST_NAME ; by Culture bcs viljely,erikoisviljely in TEST_NAME	
 -koroag		3034661			35	medium	Human coronavirus Ag bcs koroag in TEST_NAME ; [Presence] bcs NEG 96% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Immunofluorescence bcs only general human coronavirus Ag candidate available	doubt: Immunofluorescence method is not stated in -koroag and is chosen only because no methodless Human coronavirus Ag [Presence] in Specimen concept is in the candidates
 b-d-dimer	mg/l	42870366			115	medium	Fibrin D-dimer bcs 'd-dimer' ; [Mass/volume] bcs UNIT 'mg/l', deciles 0.16-1.67, and ref [,0.5] ; in Blood bcs 'b-' prefix ; by Rapid immunoassay bcs only in_target mg/L whole-blood D-dimer LOINC candidate	37021210 Fibrin D-dimer [Mass/volume] in Blood by Immunoassay.DDU: Whole blood D-dimer by Immunoassay.DDU if the assay reports DDU rather than FEU, though ref [,0.5] mg/L fits FEU; 647499 Fibrin D-dimer [Mass/volume] in Serum, Plasma or Blood by Immunoassay.FEU: Out-of-target LOINC 'Fibrin D-dimer [Mass/volume] in Serum, Plasma or Blood by Immunoassay.FEU' if non-rapid FEU assay
-e-luov-vr		0			16		Code e-luov-vr gives Erythrocyte (e-) and Staining (-vr), but the analyte part luov cannot be identified from Finnish lab nomenclature and has no LongName, unit, or values; the earlier guess of RBC morphology is unsupported by luov	
+e-luov-vr		0	UNDECIDED	Not identified: e-luov-vr (erythrocytes, luov, VR) has no value, no unit, test_outcome N only (538 records on 416 subjects) and no Finnish source found; luov reads as luovuttaja (donor) as in ly-eliluov[] and VR as veriryhmä (blood group) as in e-vrtark[]. Options: 3004607 ABO and Rh group [Type] in Blood from Donor if it is the donor blood group; 3000437 ABO and Rh group [Type] in Blood from Blood product unit if it is the blood group check of a released (luovutettu) unit; a Finnish lab catalogue entry would decide	16		Code e-luov-vr gives Erythrocyte (e-) and Staining (-vr), but the analyte part luov cannot be identified from Finnish lab nomenclature and has no LongName, unit, or values; the earlier guess of RBC morphology is unsupported by luov	
 respnho		37021212			66	medium	Respiratory pathogens DNA and RNA panel bcs resp in respnho ; Respiratory system specimen bcs respiratory target inferred from resp though no specimen prefix is stated ; by NAA with probe detection bcs nho suffix indicates qualitative nucleic acid amplification	706162 Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection: Respiratory viral pathogens DNA and RNA panel has 15,350 records if respnho only covers viral targets.
 kvhku1nho		40765160			69	high	Human coronavirus HKU1 RNA bcs kvhku1 in kvhku1nho ; [Presence] bcs o in nho suffix and NEG 99% ; in Specimen bcs no specimen stated in kvhku1nho ; by NAA with probe detection bcs nh in kvhku1nho	
 mersnho		706164			66	medium	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA bcs mersnh in mersnho ; [Presence] bcs -o qualitative suffix ; in Respiratory system specimen bcs no specimen stated in mersnho so respiratory inferred from MERS-CoV ; by NAA with probe detection bcs nh suffix indicates nucleic acid amplification	37021116 Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Upper respiratory specimen by NAA with probe detection: Same analyte in Upper respiratory specimen if tested specifically on upper respiratory swabs.; 37020753 Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Lower respiratory specimen by NAA with probe detection: Same analyte in Lower respiratory specimen if tested on lower respiratory samples.
@@ -10457,7 +10457,7 @@ p-tromboplastiiniaika-pika,inrpika-tulos		3022217			191	high	INR bcs inrpika-tul
 suolis-is		3044539			14	medium	Alkaline phosphatase.intestinal bcs suolis-is (suolisto-AFOS isoenzyme, suffix_meaning Isoenzymes) ; [Presence] bcs pos_neg_p NEG 90% and value_missing_p 95.11 ; in Serum or Plasma bcs no specimen stated in code, standard for ALP isoenzymes	
 f-entamoebahistolytica,nukleiinihappo		37020300			175	medium	Entamoeba histolytica DNA bcs entamoebahistolytica,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 99% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo indicates NAA, probe detection assumed	21493475 Entamoeba histolytica DNA [Presence] in Stool by NAA with non-probe detection: NAA with non-probe detection cannot be ruled out from nukleiinihappo alone and has 69,620 records.; 1092180 Entamoeba histolytica DNA [Presence] in Stool: Plain Entamoeba histolytica DNA [Presence] in Stool omits unstated probe vs non-probe distinction.
 influenssaa,b,rsvjacovid-19nukleiinihappo(kval)		36031861			166	medium	Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs influenssaa,b,rsvjacovid-19nukleiinihappo(kval) ; in Respiratory system specimen bcs no specimen stated in code and no Specimen-level candidate exists ; by NAA with probe detection bcs nukleiinihappo(kval)	doubt: Code does not specify Respiratory system specimen, but only a Respiratory system specimen candidate exists for this 4-virus RNA panel
-p-aboabg		0			246		The search returned no candidate for ABO isoagglutinins (anti-A and anti-B) IgG panel or antibodies; only general Blood group antibody investigation [Interpretation] or B IgM Ab [Titer] were retrieved.	
+p-aboabg		4013273			246		The search returned no candidate for ABO isoagglutinins (anti-A and anti-B) IgG panel or antibodies; only general Blood group antibody investigation [Interpretation] or B IgM Ab [Titer] were retrieved.	
 p-prostataspesifantigeeni,sms-viestillätulos	ug/l	3013603			200	high	Prostate specific Ag bcs prostataspesifantigeeni in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.07-4.8 ; in Serum or Plasma bcs prefix p- (Plasma)	
 strvi2.vrk		3024740			80	medium	Streptococcus.beta-hemolytic bcs str (non-species-specific streptococcus culture) ; [Presence] bcs POS 4%, NEG 64% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi (viljely = culture) and 2.vrk (2nd day reading)	3024135 Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture: If Throat specimen is assumed despite missing ps- prefix; 3022562 Streptococcus pyogenes [Presence] in Specimen by Organism specific culture: If this culture specifically reports Streptococcus pyogenes
 ekg-24a		3010479			244	medium	ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME ekg-24a and LongName EKG, pitkäaikaisrekisteröinti (24 h), analysointi, lausunto denote a 24h Holter study (analysis and report) ; no property or specimen bcs study-level order with no unit or values	4205487 Holter monitor test interpretation: LongName specifies analysointi, lausunto without kytkentä (hookup), which could correspond to Holter monitor test interpretation if only the interpretation step is recorded under this code.
@@ -10768,7 +10768,7 @@ b-ghba1cv		3004410			31	low	Hemoglobin A1c/Hemoglobin.total bcs ghba1c in TEST_N
 b-leukosyytit,erittelylaskentamikroskoopilla		3025662			264	high	Manual Differential panel bcs erittelylaskentamikroskoopilla (differential count by microscopy) and value_missing_p 100 ; - Blood bcs prefix b-	
 ns-neut		3050081			261	low	Neutrophils bcs -neut and LongName Ns-Neutrofiilit ; [Presence] bcs value_missing_p 87 (>80%), pos_neg_p POS 33%, NEG 41% and N/A flags ; in Nose bcs prefix ns- (Nasal secretion) ; by Wright stain bcs no methodless Nose [Presence] candidate available	3027416 Neutrophils/Leukocytes in Nose: Methodless Nose candidate, though it is quantitative % whereas 87% lack numeric values and 74% are POS/NEG
 21594		0			3		TEST_NAME 21594 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.	
-b-sopivuuskoelaskutustavarten		0			227		Local administrative billing code ('laskutusta varten' = for billing) rather than a reported laboratory measurement	
+b-sopivuuskoelaskutustavarten		0	UNDECIDED	Suggest IGNORE (Non-test metadata/admin field): crossmatch for billing purposes (sopivuuskoe laskutusta varten), a billing record of a crossmatch, not a lab result; no value, no test_outcome; the result itself is reported under the crossmatch codes (b-sopivuuskoenäyte[], b-verensopivuuskoe[] on 3004592); as lisävastauslaskutuskuitatullenäytteelle[] (UNDECIDED, Suggest IGNORE)	227		Local administrative billing code ('laskutusta varten' = for billing) rather than a reported laboratory measurement	
 glukoosi,pikatesti,veri		3020491			207	high	Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs deciles 5.9 to 13.5 matching mmol/l despite missing UNIT ; in Blood bcs veri in TEST_NAME ; no glucometer method candidate in Blood	
 metapneumovirus,nukleiinihaponosoitus		3042194			164	high	Human metapneumovirus RNA bcs metapneumovirus ; [Presence] bcs nukleiinihaponosoitus, A[11], and NEG 96% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoitus	
 u-gluk-pi		3009261			7	medium	Glucose bcs gluk ; [Presence] bcs pos_neg_p NEG 95% (>=80%) and 95.97% missing numeric values ; in Urine bcs prefix u- ; by Test strip bcs -pi (pikatesti/rapid strip test)	3020650 Glucose [Presence] in Urine: Plainer concept without Test strip if -pi is a local clinic code rather than pikatesti.
@@ -13088,7 +13088,7 @@ hyytymistekijävgeeni,dna-tutkimus		3015816			107	medium	F5 gene p.Arg506Gln bcs
 immi		0			106		immi is a short, truncated local code with no LongName, specimen prefix, unit, or values; it cannot be reliably identified between immunohistochemistry tier I, immunofluorescence, or other immunological procedures	
 metadoni(kval),virtsasta		3036180			190	high	Methadone bcs metadoni ; [Presence] bcs (kval) and NEG 100% ; in Urine bcs virtsasta	
 metamfetamiini(kval),virtsasta		3014814			190	high	Methamphetamine bcs metamfetamiini ; [Presence] bcs (kval) and NEG 100% ; in Urine bcs virtsasta	
-p-aboabm		0			246		The search returned no candidate covering both anti-A and anti-B IgM isoagglutinins; candidate 3029945 covers only B IgM Ab and would drop anti-A.	
+p-aboabm		4013273			246		The search returned no candidate covering both anti-A and anti-B IgM isoagglutinins; candidate 3029945 covers only B IgM Ab and would drop anti-A.	
 p-koriongonadotropiini,totaali	iu/l	3046071			195	high	Choriogonadotropin.intact+Beta subunit bcs TEST_NAME p-koriongonadotropiini,totaali ; [Units/volume] bcs UNIT iu/l and deciles 3.3-31050 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma	
 pika-kreatiniini	umol/l	3020564			93	medium	Creatinine bcs kreatiniini in pika-kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 52-130 ; in Serum or Plasma bcs no specimen stated in code but values match plasma/serum/blood POC creatinine	46235076 Creatinine [Moles/volume] in Serum, Plasma or Blood: Point-of-care pika-kreatiniini has no specimen prefix and may be whole blood or plasma; 40762887 Creatinine [Moles/volume] in Blood: POC creatinine is often assayed on whole blood
 pot.syönyt(pvm,klo)		0			130		pot.syönyt(pvm,klo) ('potilas syönyt', date and time patient last ate) is a pre-analytical/administrative fasting check, not a laboratory measurement	
@@ -15312,7 +15312,7 @@ korkeaverenpaine-seurantapaketti		0
 meta		0						
 osatutk.		0						
 p-fsl		0						
-p-vrabos		0						
+p-vrabos		3001079						
 patologiankonsultaatiopyyntö,valmisnäyte		0						
 pd-ulkonäkö(kval)		0						
 pf-laktaattidehydrogenaasi	u/l	0						
@@ -15388,7 +15388,7 @@ s-pemfiab	form	0
 s-rsvab	eiu	0						
 s-tyroksiini,vapaa(paketti)	pmol/l	0						
 s-varicella-zostervirus,igmvasta-aineet		0						
-s-veriryhmävasta-aineet,tunnistus		0						
+s-veriryhmävasta-aineet,tunnistus		3036472						
 s-ypstu3		0						
 u-baktalv,mesillin		0						
 u-kokaiinit,kvalitatiivinen		0						
@@ -15480,7 +15480,7 @@ u-baktalv,kefotaks		0
 ab-emäsylimäärä		3003396						
 ab-pco2-vt	kpa	3027946						
 ab-verikaasuanalyysi(po2,pco2,ph,laskenta)		3019060						
-b-veriryhmä,vasta-aineet,tunnistus(nla-näytteet)		0						
+b-veriryhmä,vasta-aineet,tunnistus(nla-näytteet)		3036472						
 bm-estf-vr	e6/l	0						
 bzo/bzd		0						
 chlamydiatrachom.nhonielu		0						
@@ -15608,7 +15608,7 @@ s-jordnöt		0
 s-micfaeg		0						
 s-pr3ab	kiu/l	0						
 s-tbetot	titre	0						
-s-vrabtu1		0						
+s-vrabtu1		3036472						
 sikiönrhd-veriryhmäsuojaustavarten,veri		0						
 solut,1.putki,likvorista		0						
 solut,3.putki,likvorista		0						
@@ -15762,9 +15762,9 @@ sy-leukosyytit,liuskatumaiset		0
 syvienlihastenaktivointimittaus		0						
 u-clo		0						
 virdonor		0						
-aborh+kort		0						
-abovrab		0						
-b-abo-spr		0						
+aborh+kort		3003694						
+abovrab		3044649						
+b-abo-spr		3002529						
 b-anionivaje		0						
 b-jcv		0						
 b-lymfosyytit,erittely		0						
@@ -15875,7 +15875,7 @@ ln-imusolmukkeenhistologinentutkimus		0
 o2-virt	l/min	0						
 omap-crp-pika	1	0						
 p-antitro		0						
-p-punasoluvasta-aineet,seulonta(kval)		0						
+p-punasoluvasta-aineet,seulonta(kval)		3001079						
 p-tyreoideaperoksidaasi,vasta-aineet	u/ml	0						
 pax6		0						
 pt-anemial		0						
@@ -15911,7 +15911,7 @@ b-fibriinind-dimeerit	mg/l	0
 b-gluk-pi		0						
 b-myocap		0						
 b-protnho		0						
-b-veriryhmävasta-aineet,raskaudenaikaiset(äidin		0						
+b-veriryhmävasta-aineet,raskaudenaikaiset(äidin		3001079						
 bm-fish2		0						
 borreliaigg,varmistus,seerumista		0						
 cd19		0						
@@ -16034,7 +16034,7 @@ as-gluk		0
 b-lymfosyytit,t-auttajasolujenosuus	%	0						
 bl-alb	mg/l	0						
 bm-fuus-qr		0						
-e-aborhs		0						
+e-aborhs		3003694						
 esophpa		0						
 fl-flagnat		0						
 hepatiittib-virus,pinta-antigeeni(kval)osoitusseerumista(verialtistus)		0						
@@ -16110,7 +16110,7 @@ cb-hemoglobiini,pikatesti	g/l	0
 cd16/56		0						
 cd3		0						
 cd8		0						
-e-vrabosp		0						
+e-vrabosp		3001079						
 f-hiivavi		0						
 f-virepid		0						
 hiiva,viljely		0						
@@ -16153,7 +16153,7 @@ vaihdevuosi-ikäisenlaboratoriotutkimuspaketti		0
 -pocabrc,-rsvnho		0						
 11308		0						
 13191	%	0						
-aborhkortt		0						
+aborhkortt		3003694						
 antifaktorix-aktiivisuus	u/ml	0						
 b-laktaatti,päivystystutkimus		0						
 b-lymf1	e9/l	0						
@@ -16558,7 +16558,7 @@ c-reaktiivinenproteiini,pikatestioma	1	0
 cu-igg	ug/min	0						
 cv19abl		0						
 docratesmammacakontrollipaketti		0						
-e-coombs,suora(kval)(polyspesifinen)		0						
+e-coombs,suora(kval)(polyspesifinen)		3022907						
 emäsylimäärä,venaverestä,osatutk.		0						
 etanoli,plasma	promille	0						
 f-hemoglobiini,humaani(kval)		0						
@@ -16615,7 +16615,7 @@ muuta		0
 natrium,vieritestinä,sotekäyttää		0						
 neisseriagonorrhoeae,nukleiinihappo(kval)(gcnho)		0						
 non-invasiivinenprenataalitut		0						
-p-veriryhmävasta-aineet,tunnistus		0						
+p-veriryhmävasta-aineet,tunnistus		3036472						
 patologianlisävastaus1		3027805						
 ps-streptokokki,viljely		0						
 pt-kons-3		0						
@@ -16765,7 +16765,7 @@ tyreoideaperoksidaasi,vasta-aineet,plasma	u/ml	0
 u-ni	form	0						
 u-raskauskoe		0						
 vaativaleikkausnäyte,kudosnos		0						
-veriryhmävasta-aineet,tunnistus,lisänäyte		0						
+veriryhmävasta-aineet,tunnistus,lisänäyte		3036472						
 vesirokkovirus,nho,aivo-selkäydinnesteestä		0						
 b-brcaext		0						
 b-crp,pikatesti,veri	mg/l	0						
@@ -16774,7 +16774,7 @@ bl-eos		0
 bm-kromosomitutkimus,hematologinen		0						
 cryptococcusneoformans/gattii,nho,likvorista		0						
 diabetesiiriskipisteet		0						
-e-aborhgr		0						
+e-aborhgr		3003694						
 enterovirus,nho,likvorista		0						
 escherichiacolik1,nho,likvorista		0						
 glukoosikoe,0näyte,osatutk.glukras	mmol/l	0						
@@ -17018,7 +17018,7 @@ uv-hiilidioksidiosapaine,napalaskimo	kpa	0
 -cv19ag6		0						
 5381		0						
 af-diffi		0						
-b-abojarh-veriryhmämääritysjavasta-aineiden		0						
+b-abojarh-veriryhmämääritysjavasta-aineiden		3044649						
 b-kloridi		0						
 b-perinnöllinenrinta-jamunasarjasyöpä,ngs-laajageenipaneeli		0						
 b-plabtut		0						
@@ -17158,7 +17158,7 @@ veriviljely		0
 vp-glukoosi,2h	mmol/l	0						
 -albumiini,virtsa,elektroforeesifraktio(mg/l)	mg/l	0						
 -globuliinit,virtsa,elektroforeesifraktio(mg/l)	mg/l	0						
-aborh		0						
+aborh		3003694						
 adalimumabipitoisuus,seerumista	mg/l	0						
 alkiot,säilytys1vuosi		0						
 antifaktorix-aktiivisuus,plasmasta	u/ml	0						
@@ -17224,8 +17224,8 @@ b-gluk-pi	mmol/l	0
 b-hla-drb1,g-ryhmä,dna-tutkimus,ngs		0						
 b-klebsiellaoxytoga		0						
 b-molekyylibiologia,solueristys		0						
-b-sopivuuskoe		0						
-b-vrab,tunnistus,spr		0						
+b-sopivuuskoe		3004592						
+b-vrab,tunnistus,spr		3036472						
 bm-fishmrd		0						
 bm-hemfuus		0						
 erytrosyytit,punasoluindeksi		0						
@@ -17258,7 +17258,7 @@ p-tromboplastiiniaika,thrombotest(huslab)	%	0
 promyelosyytit,käsidiffi(),osatutk.b-diffi	%	0						
 proteiini,fraktiot,vrk-virtsa		0						
 pu-bakteeri,viljely2(aerobiviljely,pintam.)		0						
-punasoluvasta-aineidentunnistus(spr3408)		0						
+punasoluvasta-aineidentunnistus(spr3408)		3036472						
 s-ej-vasta-aineet		0						
 s-glutamaattidekarboksylaasi65(gad65),vasta-aineet		0						
 s-hcv-abg		0						
@@ -17364,7 +17364,7 @@ afos-is,maksaperäinen1	u/l	0
 b-dcmmut		0						
 b-laajahuume-jalääkeainetutkimus		0						
 b-monosyytit	%	0						
-b-punasoluvasta-aine,tunnistus		0						
+b-punasoluvasta-aine,tunnistus		3036472						
 b-sopivuusnäyte(osatutkimus)		0						
 bm-pvk		0						
 dermatofyytitryhmä,nukleiinihappo(kval)		0						
@@ -17418,7 +17418,7 @@ ulosteenbakteeripatogeenit,nukleiinihapoosoitus(pcr)		0
 -fossadouglas-näytteensolututkimus		0						
 -genuusl		0						
 -respiratorisetmikrobit,nukleiinihappo(kval)		0						
-b-aborhab		0						
+b-aborhab		3044649						
 b-ca++-v		0						
 b-diffi,osatutkimus		0						
 b-erytrosyytit,tilavuusosuus,pikahoitoyksiköt	osuus	0						
@@ -17582,7 +17582,7 @@ b-hla-c,g-ryhmä,dna-tutkimus,ngs		0
 b-hla-dpb1,g-ryhmä,dna-tutkimus,ngs		0						
 b-hla-dqb1,g-ryhmä,dna-tutkimus,ngs		0						
 b-ohbutyr		0						
-b-veriryhmävasta-aineet,seulonta		0						
+b-veriryhmävasta-aineet,seulonta		3001079						
 bl-bal-sj		0						
 bm-asoal-d		0						
 bm-fip1l1		0						

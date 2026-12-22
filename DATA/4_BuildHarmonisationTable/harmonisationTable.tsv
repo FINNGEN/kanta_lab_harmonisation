@@ -2441,10 +2441,10 @@ MAPPED	abhbo2satp				3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	F
 MAPPED	abhco3pika	mmol/l	mmol/l		3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	abhco3pika				3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	abiras				46237026		77194-9	Ankle-brachial index	LOINC	FALSE	Intravascular systolic.tibial artery/Brachial artery	Pressure Ratio								
-NOT-MAPPED	aborh				0															
-NOT-MAPPED	aborh+kort				0															
-NOT-MAPPED	aborhkortt				0															
-NOT-MAPPED	abovrab				0															
+MAPPED	aborh				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
+MAPPED	aborh+kort				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
+MAPPED	aborhkortt				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
+MAPPED	abovrab				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
 NOT-MAPPED	abpco2pika	kpa	kpa		0															
 NOT-MAPPED	abpo2pika	kpa	kpa		0															
 NOT-MAPPED	acajoupähk	u/ml	u/ml		0															
@@ -3119,11 +3119,11 @@ NOT-MAPPED	b-abaunho				0
 NOT-MAPPED	b-abl-mr				0															
 NOT-MAPPED	b-abl315				0															
 NOT-MAPPED	b-abo-jarh-veriryhmämääritysjavasta-aineiden				0															
-NOT-MAPPED	b-abo-spr				0															
+MAPPED	b-abo-spr				3002529		883-9	ABO group [Type] in Blood	LOINC	FALSE	ABO group	Type								
 NOT-MAPPED	b-abohla				0															
-NOT-MAPPED	b-abojarh-veriryhmämääritysjavasta-aineiden				0															
+MAPPED	b-abojarh-veriryhmämääritysjavasta-aineiden				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
 NOT-MAPPED	b-aborh				0															
-NOT-MAPPED	b-aborhab				0															
+MAPPED	b-aborhab				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
 NOT-MAPPED	b-aborhn				0															
 MAPPED	b-acinetobactercalcoaceticus-baumannii				1616541		97050-9	Acinetobacter calcoaceticus-baumannii complex DNA [Presence] by NAA with non-probe detection in Positive blood culture	LOINC	FALSE	Acinetobacter calcoaceticus-baumannii complex DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-acylkarn				0															
@@ -5047,7 +5047,7 @@ MAPPED	b-pseudtr				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	P
 MAPPED	b-pseutro	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	b-pseutro				0															
 MAPPED	b-pseutrom				3010834		778-1	Platelets [#/volume] in Blood by Manual count	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
-NOT-MAPPED	b-punasoluvasta-aine,tunnistus				0															
+MAPPED	b-punasoluvasta-aine,tunnistus				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3036472 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-punasoluvasta-aineidentunnistus(neuvola)				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3036472 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 NOT-MAPPED	b-punasoluvasta-aineidentunnistus(neuvola),verestä				0															
 NOT-MAPPED	b-punasoluvasta-ainneidentunnistus(neuvola)				0															
@@ -5264,8 +5264,8 @@ MAPPED	b-solujenosuus	%	%		3016228		8117-4	CD19 cells/cells in Blood	LOINC	FALSE
 NOT-MAPPED	b-solusäi				0															
 NOT-MAPPED	b-soluvi				0															
 MAPPED	b-sop.koe				3029396		50670-9	Erythrocyte agglutination [Presence] in Blood	LOINC	FALSE	Erythrocyte agglutination	Presence or Threshold					isQualitative			
-NOT-MAPPED	b-sopivuuskoe				0															
-NOT-MAPPED	b-sopivuuskoelaskutustavarten				0															
+MAPPED	b-sopivuuskoe				3004592		1250-0	Major crossmatch [Interpretation]	LOINC	FALSE	Major crossmatch	Impression/interpretation of study								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3004592 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
+UNDECIDED	b-sopivuuskoelaskutustavarten				0	Suggest IGNORE (Non-test metadata/admin field): crossmatch for billing purposes (sopivuuskoe laskutusta varten), a billing record of a crossmatch, not a lab result; no value, no test_outcome; the result itself is reported under the crossmatch codes (b-sopivuuskoenäyte[], b-verensopivuuskoe[] on 3004592); as lisävastauslaskutuskuitatullenäytteelle[] (UNDECIDED, Suggest IGNORE)														
 MAPPED	b-sopivuuskoenäyte				3004592		1250-0	Major crossmatch [Interpretation]	LOINC	FALSE	Major crossmatch	Impression/interpretation of study								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3004592 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-sopivuusnäyte				3004592		1250-0	Major crossmatch [Interpretation]	LOINC	FALSE	Major crossmatch	Impression/interpretation of study								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3004592 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 NOT-MAPPED	b-sopivuusnäyte(osatutkimus)				0															
@@ -5511,15 +5511,15 @@ MAPPED	b-verensopivuuskoe				3004592		1250-0	Major crossmatch [Interpretation]	L
 NOT-MAPPED	b-verensopivuuskoe,osatutk.				0															
 MAPPED	b-verensopivuuskoenäyte				3004592		1250-0	Major crossmatch [Interpretation]	LOINC	FALSE	Major crossmatch	Impression/interpretation of study								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3004592 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-veriryhmä,vasta-aineet,tunnistus				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3036472 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
-NOT-MAPPED	b-veriryhmä,vasta-aineet,tunnistus(nla-näytteet)				0															
+MAPPED	b-veriryhmä,vasta-aineet,tunnistus(nla-näytteet)				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3036472 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-veriryhmäjavasta-aineseulonta				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
 NOT-MAPPED	b-veriryhmävasta-aineet,raskaudenaikai				0															
 MAPPED	b-veriryhmävasta-aineet,raskaudenaikaiset				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3001079 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
-NOT-MAPPED	b-veriryhmävasta-aineet,raskaudenaikaiset(äidin				0															
+MAPPED	b-veriryhmävasta-aineet,raskaudenaikaiset(äidin				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3001079 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte)				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3001079 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 NOT-MAPPED	b-veriryhmävasta-aineet,raskaudenaikaiset,seura				0															
 MAPPED	b-veriryhmävasta-aineet,raskaudenaikaiset,seurantatutkimus				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3001079 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
-NOT-MAPPED	b-veriryhmävasta-aineet,seulonta				0															
+MAPPED	b-veriryhmävasta-aineet,seulonta				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3001079 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-veriryhmävasta-aineet,tunnistus				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3036472 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 NOT-MAPPED	b-veriryhmävasta-aineetraskaudenaikaiset				0															
 NOT-MAPPED	b-veriryhmävata-aineet,rask.aik,seur.tutk.immunisoituneetäidit				0															
@@ -5542,7 +5542,7 @@ NOT-MAPPED	b-vpenbat	%	%		0
 NOT-MAPPED	b-vr+coom				0															
 MAPPED	b-vr+vrab				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
 NOT-MAPPED	b-vr-geno				0															
-NOT-MAPPED	b-vrab,tunnistus,spr				0															
+MAPPED	b-vrab,tunnistus,spr				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3036472 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 MAPPED	b-vrab-gr				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3001079 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 NOT-MAPPED	b-vrab-gr,b-verab-gr				0															
 NOT-MAPPED	b-vrab-gr,e-aborh-gr				0															
@@ -7409,9 +7409,9 @@ NOT-MAPPED	e-aborh+verab-o				0
 MAPPED	e-aborh-t				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
 NOT-MAPPED	e-aborh.				0															
 MAPPED	e-aborhab				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
-NOT-MAPPED	e-aborhgr				0															
+MAPPED	e-aborhgr				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
 MAPPED	e-aborhne				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
-NOT-MAPPED	e-aborhs				0															
+MAPPED	e-aborhs				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
 MAPPED	e-aborhsp				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
 MAPPED	e-aborht				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
 NOT-MAPPED	e-aborhvaillinainenveriryhmä,laskutus				0															
@@ -7440,7 +7440,7 @@ MAPPED	e-coomb-o				3029581		51006-5	Direct antiglobulin test.unspecified reagen
 MAPPED	e-coombm				3029581		51006-5	Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells	LOINC	FALSE	Direct antiglobulin test.XXX reagent	Presence or Threshold					isQualitative			
 MAPPED	e-coombp				3022907		1007-4	Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells	LOINC	FALSE	Direct antiglobulin test.polyspecific reagent	Presence or Threshold					isQualitative			
 MAPPED	e-coombs,suora(kval)				3029581		51006-5	Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells	LOINC	FALSE	Direct antiglobulin test.XXX reagent	Presence or Threshold					isQualitative			
-NOT-MAPPED	e-coombs,suora(kval)(polyspesifinen)				0															
+MAPPED	e-coombs,suora(kval)(polyspesifinen)				3022907		1007-4	Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells	LOINC	FALSE	Direct antiglobulin test.polyspecific reagent	Presence or Threshold					isQualitative			
 MAPPED	e-coombs,suora(mono-taipolysp.antiseerumi)(				3029581		51006-5	Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells	LOINC	FALSE	Direct antiglobulin test.XXX reagent	Presence or Threshold					isQualitative			
 NOT-MAPPED	e-coombs,suora(mono-taipolyspesifinenantiseer				0															
 NOT-MAPPED	e-coombs,suora(mono/polyspesifinenantiseerumi)				0															
@@ -7518,7 +7518,7 @@ NOT-MAPPED	e-hypokr				0
 MAPPED	e-kokojakauma	%	%		3002385		30385-9	Erythrocyte [DistWidth] in Red Blood Cells	LOINC	FALSE	Observation	DistWidth				%	lab2clean	%	1	
 NOT-MAPPED	e-kokojakauma				0															
 NOT-MAPPED	e-kupari	umol/l	umol/l		0															
-NOT-MAPPED	e-luov-vr				0															
+UNDECIDED	e-luov-vr				0	Not identified: e-luov-vr (erythrocytes, luov, VR) has no value, no unit, test_outcome N only (538 records on 416 subjects) and no Finnish source found; luov reads as luovuttaja (donor) as in ly-eliluov[] and VR as veriryhmä (blood group) as in e-vrtark[]. Options: 3004607 ABO and Rh group [Type] in Blood from Donor if it is the donor blood group; 3000437 ABO and Rh group [Type] in Blood from Blood product unit if it is the blood group check of a released (luovutettu) unit; a Finnish lab catalogue entry would decide														
 NOT-MAPPED	e-mch	e9/l	e9/l		0															
 MAPPED	e-mch	fl	pg	MEASUREMENT_UNIT 'fl' is not the unit of the values (Entitic mass); deciles 29-32 are in pg	3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean	pg	1	
 NOT-MAPPED	e-mch	form	form		0															
@@ -7639,7 +7639,7 @@ NOT-MAPPED	e-vitamiini,paastoplasma	umol/l	umol/l		0
 MAPPED	e-vr-ty				3015789		906-8	Blood group antigens present [Identifier] in Blood	LOINC	FALSE	Blood group antigens present	Presence or Identity								
 MAPPED	e-vr-ty2				3003694		882-1	ABO and Rh group [Type] in Blood	LOINC	FALSE	ABO and Rh group	Type								
 NOT-MAPPED	e-vr-ty2l				0															
-NOT-MAPPED	e-vrabosp				0															
+MAPPED	e-vrabosp				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			SpecimenMismatch: the prefix 'e-' of the TEST_NAME is not a specimen of concept_id 3001079 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'
 NOT-MAPPED	e-vrabtsp				0															
 NOT-MAPPED	e-vrtar				0															
 MAPPED	e-vrtark				46236098		77397-8	ABO and Rh group [Type] in Blood by Confirmatory method	LOINC	FALSE	ABO and Rh group	Type								
@@ -14498,8 +14498,8 @@ MAPPED	p-aboabbg	titre	titre		3030447		50764-0	B IgG Ab [Titer] in Serum or Plas
 MAPPED	p-aboabbg				3030447		50764-0	B IgG Ab [Titer] in Serum or Plasma	LOINC	FALSE	B IgG	Titer				1	lab2clean			
 MAPPED	p-aboabbm	titre	titre		3029945		50763-2	B IgM Ab [Titer] in Serum or Plasma	LOINC	FALSE	B IgM	Titer				1	lab2clean	1	1	
 MAPPED	p-aboabbm				3029945		50763-2	B IgM Ab [Titer] in Serum or Plasma	LOINC	FALSE	B IgM	Titer				1	lab2clean			
-NOT-MAPPED	p-aboabg				0															
-NOT-MAPPED	p-aboabm				0															
+MAPPED	p-aboabg				4013273		103973002	A,B blood group antibody identification	SNOMED	FALSE	Blood group antibody A,B									
+MAPPED	p-aboabm				4013273		103973002	A,B blood group antibody identification	SNOMED	FALSE	Blood group antibody A,B									
 MAPPED	p-acth	ng/l	ng/l		3035637		2141-0	Corticotropin [Mass/volume] in Plasma	LOINC	FALSE	Corticotropin	Mass Concentration	40652851	LG6992-4	Corticotropin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
 MAPPED	p-acth	pmol/l	pmol/l		3035963		14674-6	Corticotropin [Moles/volume] in Plasma	LOINC	FALSE	Corticotropin	Substance Concentration				pmol/L	lab2clean	pmol/L	1	
 MAPPED	p-acth				3035637		2141-0	Corticotropin [Mass/volume] in Plasma	LOINC	FALSE	Corticotropin	Mass Concentration	40652851	LG6992-4	Corticotropin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean			
@@ -16209,7 +16209,7 @@ MAPPED	p-pthrp	pmol/l	pmol/l		3033670		15087-0	Parathyrin related protein [Moles
 MAPPED	p-pthrp				3033670		15087-0	Parathyrin related protein [Moles/volume] in Serum or Plasma	LOINC	FALSE	Parathyrin related protein	Substance Concentration				pmol/L	lab2clean			
 NOT-MAPPED	p-ptt				0															
 MAPPED	p-punasoluvasta-aineet				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
-NOT-MAPPED	p-punasoluvasta-aineet,seulonta(kval)				0															
+MAPPED	p-punasoluvasta-aineet,seulonta(kval)				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 NOT-MAPPED	p-puumabo				0															
 NOT-MAPPED	p-puumala-virus,igmvasta-aineet,kval				0															
 MAPPED	p-rasuraat	umol/l	umol/l		3026493		14933-6	Urate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Urate	Substance Concentration				umol/L	lab2clean	umol/L	1	
@@ -16608,7 +16608,7 @@ MAPPED	p-veriryhmävasta-aineet,seulonta				3001079		890-4	Blood group antibody 
 MAPPED	p-veriryhmävasta-aineet,seulonta(kval)				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 MAPPED	p-veriryhmävasta-aineet,seulonta,spr				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 NOT-MAPPED	p-veriryhmävasta-aineet,seulontad-negsoluilla				0															
-NOT-MAPPED	p-veriryhmävasta-aineet,tunnistus				0															
+MAPPED	p-veriryhmävasta-aineet,tunnistus				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	p-veriryhmävasta-aineet,tunnistus,spr				0															
 NOT-MAPPED	p-vip	pmol/l	pmol/l		0															
 NOT-MAPPED	p-vip				0															
@@ -16628,7 +16628,7 @@ MAPPED	p-vrab-o				3001079		890-4	Blood group antibody screen [Presence] in Seru
 NOT-MAPPED	p-vrabd				0															
 MAPPED	p-vrabne				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 MAPPED	p-vrabo				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
-NOT-MAPPED	p-vrabos				0															
+MAPPED	p-vrabos				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 MAPPED	p-vrabosp				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 NOT-MAPPED	p-vrabtsp				0															
 MAPPED	p-vrabtu1				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
@@ -18934,7 +18934,7 @@ MAPPED	punasolujenkoonvaihtelu	%	%		3002385		30385-9	Erythrocyte [DistWidth] in 
 NOT-MAPPED	punasolujenkoonvaihtelu				0															
 NOT-MAPPED	punasolut				0															
 MAPPED	punasolut,kokojakauma	%	%		3002385		30385-9	Erythrocyte [DistWidth] in Red Blood Cells	LOINC	FALSE	Observation	DistWidth				%	lab2clean	%	1	
-NOT-MAPPED	punasoluvasta-aineidentunnistus(spr3408)				0															
+MAPPED	punasoluvasta-aineidentunnistus(spr3408)				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	punasoluvasta-aineidentunnistus,konsultaatio				0															
 NOT-MAPPED	punasoluvasta-aineidentunnistus,verestä				0															
 NOT-MAPPED	punktionesteenimmunofenotyypitys				0															
@@ -25356,7 +25356,7 @@ NOT-MAPPED	s-verialt,verialtistus,tutkimuksetaltistuneesta				0
 UNDECIDED	s-verikoh				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the exposed person (kohde), HIV/HBV/HCV serology, as veritapaturma,kohde[]; no value; the target has no HBV+HCV+HIV panel														
 UNDECIDED	s-veriläh				0	Suggest IGNORE (Bundled test package): blood exposure accident (veritapaturma) panel of the source person (lähde), HIV/HBV/HCV serology, as veritapaturma,lähde[]; no value; the target has no HBV+HCV+HIV panel (findConcepts HIV hepatitis panel: none)														
 NOT-MAPPED	s-veriryhmävasta-aineet,seulonta				0															
-NOT-MAPPED	s-veriryhmävasta-aineet,tunnistus				0															
+MAPPED	s-veriryhmävasta-aineet,tunnistus				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	s-veritapaturma,kohde				0															
 NOT-MAPPED	s-veritapaturma,lähde				0															
 NOT-MAPPED	s-veritapaturmankohde-tutkimuspaketti				0															
@@ -25426,7 +25426,7 @@ MAPPED	s-vpenige	u/ml	u/ml		3026029		6210-9	Penicillin V IgE Ab [Units/volume] i
 MAPPED	s-vpenige				3026029		6210-9	Penicillin V IgE Ab [Units/volume] in Serum	LOINC	FALSE	Penicillin V IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 MAPPED	s-vrab-o				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 MAPPED	s-vrabtu				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
-NOT-MAPPED	s-vrabtu1				0															
+MAPPED	s-vrabtu1				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	s-vzos-ab				0															
 NOT-MAPPED	s-vzv,iggvasta-aineet	miu/ml	miu/ml		0															
 NOT-MAPPED	s-vzv,iggvasta-aineet				0															
@@ -29932,7 +29932,7 @@ MAPPED	veriryhmävasta-aineet,seulonta				3001079		890-4	Blood group antibody sc
 MAPPED	veriryhmävasta-aineet,seulonta,plasmasta				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 MAPPED	veriryhmävasta-aineet,seulonta,spr				3001079		890-4	Blood group antibody screen [Presence] in Serum or Plasma	LOINC	FALSE	Blood group antibody screen	Presence or Threshold					isQualitative			
 NOT-MAPPED	veriryhmävasta-aineet,tunnist				0															
-NOT-MAPPED	veriryhmävasta-aineet,tunnistus,lisänäyte				0															
+MAPPED	veriryhmävasta-aineet,tunnistus,lisänäyte				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	veriryhmävasta-aineet,tunnistus,lisäpyyntö				0															
 MAPPED	veriryhmävasta-aineet,tunnistus,spr				3036472		888-8	Blood group antibodies identified in Serum or Plasma	LOINC	FALSE	Blood group antibodies	Presence or Identity								
 NOT-MAPPED	veritapaturma,kohde				0															
