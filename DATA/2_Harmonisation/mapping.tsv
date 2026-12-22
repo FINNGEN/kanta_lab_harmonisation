@@ -2219,7 +2219,7 @@ pf-c3	g/l	3043323			241	high	Complement C3 bcs c3 in pf-c3 and Komplementti C3 i
 p-d-vitamiini-25-oh	nmol/l	40771025			86	high	25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs TEST_NAME p-d-vitamiini-25-oh (total 25-OH-D) ; [Moles/volume] bcs UNIT nmol/l and deciles 51-114 with ref >=50 ; in Serum or Plasma bcs prefix p- (Plasma)	
 s-infaabg	eiu	3015147			146	high	Influenza virus A IgG Ab bcs LongName 'S -Influenssa A -virus, IgG-vasta-aineet' and 'infaabg' ; [Units/volume] bcs UNIT 'eiu' and deciles 44-151 ; in Serum bcs prefix 's-'	
 p-pctpika	ug/l	3046279			34	high	Procalcitonin bcs pct in p-pctpika ; [Mass/volume] bcs UNIT ug/l and value_deciles [0.06..2.1] ; in Serum or Plasma bcs p- prefix (Plasma) plus UNIT ug/l	
-b-crp-tth	mg/l	3020460						
+b-crp-tth	mg/l	1091617						
 p-tyroksiini,vapaa(pi)	pmol/l	3008486			197	medium	Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs unit pmol/l and deciles 8.9-13.3 ; in Serum or Plasma bcs prefix p- (Plasma)	doubt: Parenthetical suffix (pi) is an unclear local lab or analyzer qualifier with lower reference range 7-16 for both sexes
 b-la	mm	0						
 du-cl	mmol	3006567			115	high	Chloride bcs 'cl' and LongName 'dU-Kloridi' ; [Moles/time] bcs UNIT 'mmol' for 24h collection, deciles 82-309, and ref [85,260] ; in 24 hour Urine bcs 'du-' prefix	
@@ -2452,7 +2452,7 @@ s-cdt	u/l	0
 du-iglcl	mg	3002067			259	high	Lambda light chains bcs LongName Lambda and code iglcl without free qualifier ; [Mass/time] bcs UNIT mg and values 10-1232 represent mg per 24h ; in 24 hour Urine bcs prefix du and prefix_meaning 24-hour urine	
 b-tnt-vt	ng/l	3048529			279	medium	Troponin T.cardiac bcs tnt and Troponiini T in LongName ; [Mass/volume] bcs ng/l unit, deciles 42-235, and reference range AF[,50] AM[,50] ; in Blood bcs b- prefix and Blood in LongName	1469858 Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: vieritutkimus and -vt indicate point-of-care testing and the 40-50 ng/l floor/cutoff matches a rapid immunoassay, though the code specifies Blood rather than Serum, Plasma or Blood
 transferriini	g/l	3004789			246	medium	Transferrin bcs TEST_NAME transferriini ; [Mass/volume] bcs UNIT g/l, value_deciles 1.8-3.16, and reference_ranges 1.9-3.3 ; in Serum or Plasma bcs no specimen stated in code so standard Serum or Plasma assumed	
-b-cardiac,ckmb	ng/ml	3005785						
+b-cardiac,ckmb	ng/ml	3033236						
 fs-gh	mu/l	3046904			116	medium	Somatotropin bcs gh and LongName fS-Kasvuhormoni ; [Units/volume] bcs UNIT mu/l and deciles 0.43-19.3 ; in Serum or Plasma bcs fs- prefix (no plain --fasting Somatotropin candidate in list)	
 s-reumafaktori	kiu/l	3021614						
 s-kudostransglutaminaasi,iggva(keliakia)		3046870			151	medium	Tissue transglutaminase IgG Ab bcs TEST_NAME kudostransglutaminaasi,iggva(keliakia) ; [Units/volume] bcs code does not read as qualitative and Finnish labs report tTG IgG in U/ml ; in Serum bcs s- prefix	3041421 Tissue transglutaminase IgG Ab [Presence] in Serum: UNIT, values, and reference ranges are absent, so qualitative Presence reporting is possible.
@@ -2864,7 +2864,7 @@ basofiilit	e9/l	3006315
 b-leuk-o	e9/l	3010813						
 u-jyvlier	u/field	3046914						
 li-b2miglo	mg/l	3009385						
-b-tni	ug/l	3021337						
+b-tni	ug/l	3033745						
 s-tygl-ab	u/ml	3025547						
 fp-reumafaktori,määritys		3021614						
 s-ribonukleoproteiini,vasta-aineet		3006999			153	medium	Ribonucleoprotein extractable nuclear Ab bcs TEST_NAME ribonukleoproteiini,vasta-aineet ; [Units/volume] bcs standard Finnish quantitative reporting for RNP Ab (no unit or values present) ; in Serum bcs prefix s- (Serum) ; no method stated in code	3021168 Ribonucleoprotein extractable nuclear Ab [Titer] in Serum: Could be [Titer] if reported as dilution titer; 40759842 Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoblot: Could be [Presence] if immunoblot qualitative
@@ -2989,7 +2989,7 @@ u-albkres	mg/mmol	3020682
 lymfosyytit,konediffi()	%	3002030						
 l-eoseosinofiilit	%	3006504			261	high	Eosinophils/Leukocytes bcs l-eoseosinofiilit ; % bcs UNIT %, values 1-6 and reference_ranges [0,6] ; in Blood bcs prefix l- (blood leukocyte differential)	
 p-fiddhoi	mg/l	3051714						
-b-crppika	mg/l	3020460						
+b-crppika	mg/l	1469985						
 transferriini(fp-transf)	g/l	3004789						
 s-psa-v(pi)	ug/l	3005013						
 s-ascaba	u/ml	3004593						
@@ -3751,7 +3751,7 @@ nt-probnp	ng/l	3029187
 p-prbnpvt	ng/l	1469712			79	medium	Natriuretic peptide.B prohormone N-Terminal bcs prbnp ; [Mass/volume] bcs UNIT ng/l, deciles 89-5537, and ref range [,125] ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs vt (vieritutkimus / point-of-care rapid test)	3029187 Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma: If vt is not treated as specifying a rapid point-of-care immunoassay, the plain Serum or Plasma concept applies.
 vb-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	3004119			233	high	Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs UNIT g/l, deciles 95-157 and reference_ranges 117-167 ; in Venous blood bcs vb- prefix	
 probnp	ng/l	3029187						
-b-probnpo	ng/l	3029187						
+b-probnpo	ng/l	42870364						
 s-prostataspesifinenantigeeni,vapaa	ug/l	3005013			200	high	Prostate Specific Ag Free bcs s-prostataspesifinenantigeeni,vapaa (free) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.39-1.8 ; in Serum or Plasma bcs prefix s- (Serum)	
 p-prostataspesifinenantigeeni(pi)	ug/l	3013603						
 p-natriureettinenpeptidi,b-tyypinn-terminaalinenpropepti(ko)	ng/l	0						
@@ -3837,7 +3837,7 @@ du-alb-mi	mg	0
 s-kryopre	g/l	21491868						
 fibrinogeeni,plasma	g/l	3016407						
 p-kreatiinikinaasi,mb-alayksikkö,massa(ko)	ug/l	3005785						
-b-pbnp-pt	ng/l	3029187						
+b-pbnp-pt	ng/l	42870364						
 p-c4d	mg/l	3017766						
 p-fidd-os	mg/l	3051714						
 s-immunoglobuliinia(ko)	g/l	3007164						
@@ -4435,7 +4435,7 @@ b-basof		3006315
 b-basofiilit,suhde		3022096						
 b-basofiilit-act5diffillä		3013869						
 b-be		3012501			119	high	same concept as b-be[mmol/l], the TEST_NAME with a unit	
-b-cardiac,ckmb		3005785						
+b-cardiac,ckmb		3033236						
 b-cd19		3010503			17	high	same concept as b-cd19[e6/l], the TEST_NAME with a unit	
 b-cd3		3011412			27	high	same concept as b-cd3[e6/l], the TEST_NAME with a unit	
 b-cd4		3028167			27	high	same concept as b-cd4[e6/l], the TEST_NAME with a unit	
@@ -4450,11 +4450,11 @@ b-crp-pik		1469985			33	high	same concept as b-crp-pik[mg/l], the TEST_NAME with
 b-crp-pika		1469985			33	high	same concept as b-crp-pika[mg/l], the TEST_NAME with a unit	
 b-crp-poc		1469985			21	medium	same concept as b-crp-poc[mg/l], the TEST_NAME with a unit	1091617 C reactive protein [Mass/volume] in Serum, Plasma or Blood: Same analyte, property, and specimen without specifying the rapid immunoassay method.
 b-crp-pt		1091617			21	medium	same concept as b-crp-pt[mg/l], the TEST_NAME with a unit	1469985 C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: If -pt in b-crp-pt abbreviates pikatesti (rapid test), Rapid immunoassay would be more specific.
-b-crp-tth		3020460						
+b-crp-tth		1091617						
 b-crp-v		1091617			21	medium	same concept as b-crp-v[mg/l], the TEST_NAME with a unit	1469985 C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: If -v abbreviates vieritesti (point-of-care/rapid test), Rapid immunoassay would apply.
 b-crp-vt		1091617			185	medium	same concept as b-crp-vt[mg/l], the TEST_NAME with a unit	1469985 C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: vieritutkimus (POCT) CRP assays are typically rapid immunoassays
 b-crpp		1469985			21	medium	same concept as b-crpp[mg/l], the TEST_NAME with a unit	1091617 C reactive protein [Mass/volume] in Serum, Plasma or Blood: Same analyte, property, and specimen without specifying Rapid immunoassay.
-b-crppika		3020460						
+b-crppika		1469985						
 b-cya		3010375			94	high	same concept as b-cya[ug/l], the TEST_NAME with a unit	
 b-cya-ms		40758926			23	high	same concept as b-cya-ms[ug/l], the TEST_NAME with a unit	doubt: No unit or numeric deciles are present on this row to directly confirm mass concentration over molar concentration.
 b-diffi,l-eos		3006504						
@@ -4616,7 +4616,7 @@ b-neutrofiilit-absact5diffillä		3013650
 b-nk		3025271			133	medium	same concept as b-nk[e6/l], the TEST_NAME with a unit	3020358 CD16+CD56+ cells [#/volume] in Blood: CD16+CD56+ cells [#/volume] in Blood if CD3 gating is not used.
 b-ntprobnp		42870364			79	high	same concept as b-ntprobnp[ng/l], the TEST_NAME with a unit	
 b-pb		3003577			101	high	same concept as b-pb[umol/l], the TEST_NAME with a unit	
-b-pbnp-pt		3029187						
+b-pbnp-pt		42870364						
 b-pco2		3013290			252	high	same concept as b-pco2[kpa], the TEST_NAME with a unit	
 b-pct		3046279						
 b-ph		3010421			251	high	same concept as b-ph[ph], the TEST_NAME with a unit	
@@ -4624,7 +4624,7 @@ b-pikacrp		1469985			48	high	same concept as b-pikacrp[mg/l], the TEST_NAME with
 b-po2		3027315			252	high	same concept as b-po2[kpa], the TEST_NAME with a unit	
 b-probnp		42870364			224	high	same concept as b-probnp[ng/l], the TEST_NAME with a unit	
 b-probnp-o		42870364						
-b-probnpo		3029187						
+b-probnpo		42870364						
 b-pvk+tkd,eryt		3026361						
 b-pvk+tkd,hb		3000963						
 b-pvk+tkd,hkr		3023314						
@@ -4648,7 +4648,7 @@ b-tacroms		44786754			81	high	same concept as b-tacroms[ug/l], the TEST_NAME wit
 b-tbifng		1617039			229	medium	same concept as b-tbifng[iu/ml], the TEST_NAME with a unit	40766800 Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood: widely used OHDSI concept (1,258,310 records) for background-corrected QuantiFERON CD4+ T-cell release; 42869528 Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative: value_missing_p is 100 and pos_neg_p shows 12% NEG, so some laboratories may report qualitative interpretations alongside censored numeric strings under the missing-unit row
 b-thb		3000963			84	high	same concept as b-thb[g/l], the TEST_NAME with a unit	
 b-ti		40762814			121	high	same concept as b-ti[ug/l], the TEST_NAME with a unit	46234780 Titanium [Moles/volume] in Blood: No unit is present on this row, so substance concentration [Moles/volume] (nmol/l) is possible if reported in molar units
-b-tni		3021337						
+b-tni		3033745						
 b-tni-vt		3033745			279	medium	Troponin I.cardiac bcs tni and Troponiini I in LongName ; [Mass/volume] bcs BELOW 93% indicates quantitative results censored at detection limit ; in Blood bcs b- prefix and Blood in LongName	1469723 Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: vieritutkimus and -vt denote point-of-care testing which in troponin assays is typically a rapid immunoassay, though -vt does not literally state rapid
 b-tnipika		3033745						
 b-tnt		3048529			94	high	Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs values 42-439, ref range AF[0,50] AM[0,50] and BELOW 91% fitting ng/l ; in Blood bcs prefix b-	
@@ -7309,7 +7309,7 @@ basofiilit,absol.arvot,osatutkimus(b-baso)	e9/l	3006315
 xxeos	%	3006504			126	medium	Eosinophils/Leukocytes bcs eos in xxeos and UNIT % ; in Blood bcs deciles 1-6 and ref ranges 1-5 matching blood leukocyte differential (xx prefix does not state specimen) ; no method bcs none stated	3002272 Eosinophils/Leukocytes in Specimen: Prefix xx does not specify Blood, so Specimen is more literal if non-blood samples are included
 s-cefacie	u/ml	3035457			22	high	Cefaclor IgE Ab bcs cefac (cefaclor) and ie (IgE) in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles 0.01-0.06 ; in Serum bcs s- prefix (Serum)	
 s-ceakym	ug/l	3003785			22	high	Carcinoembryonic Ag bcs cea in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and value_deciles 1.4-12.8 ; in Serum or Plasma bcs s- prefix (Serum)	
-b-k-v	mmol/l	3023103						
+b-k-v	mmol/l	3005456						
 paastoseeruminkalsium-ioni.aktuaali	mmol/l	3021347			192	medium	Calcium.ionized bcs 'kalsium-ioni.aktuaali' (actual pH) ; [Moles/volume] bcs unit 'mmol/l' and values 1.13-1.31 ; in Serum or Plasma bcs 'paastoseerumin' (fasting serum, no fasting ionized calcium candidate available)	doubt: Code specifies fasting ('paasto'), but no --fasting ionized calcium concept exists in the candidate list
 s-c-reaktiivinenproteiini,pika	mg/l	1469985						
 gran	%	3035933			41	medium	Granulocytes/Leukocytes bcs gran in TEST_NAME and UNIT % ; in Blood bcs value_deciles 26 to 74% matching blood leukocyte differential (no specimen stated in code)	
