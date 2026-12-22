@@ -1,4 +1,7 @@
 TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correction_reason_confidence	number_of_iterations
+-gluk-tbr	%	8455fb3	Fix errors one by one	No rule for Time Fraction in %; added the property rule % -> % x1 (target % from lab2clean)	high	1
+-gluk-tir	%	8455fb3	Fix errors one by one	No LOINC time-in-range concept in the target; the SNOMED concept gets target % and a Time ratio % -> % x1 rule	high	1
+-kvriski		8455fb3				
 -niskaturvotus		0755520				
 -niskaturvotus	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 -nt		0755520				
@@ -51,6 +54,7 @@ ap-natrium	mmol/l	05bd082
 ap-ph		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 ap-shco3		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 ap-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
+arakidonihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 as-ld	u/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to U/L	high	1
 askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askivuosia[u/24h] moved to no unit (concept 4151768)	medium	1
 askivuosia	u/24h	0755520	Batch error fixing	Pack-years count, the unit is meaningless; unitFix u/24h to no unit	medium	1
@@ -137,6 +141,7 @@ b-klebsiellaaerogenes		d7f6895	Batch error fixing	The prefix covers the has_syst
 b-klebsiellapneumoniaegroup		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-kllfish		b2a88b4	Manual mapping differences	The batch concept 3966544 Chronic lymphocytic leukemia gene rearrangements in Blood or Marrow by FISH was in ERROR:SpecimenMismatch; took the hand mapping's 21493619 Chromosome 12 trisomy and chromosome region 11q22.3 and 13q14 and 17p13.1 deletion in Blood or Tissue by FISH, which has no error	medium	1
 b-kpc,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-la	form	8455fb3	Fix errors one by one	form means no unit; deciles 2-16 and ranges 0-20 are mm/h, as b-la[mm/h] and b-la[mmol->mm/h]; unit fixed to mm/h	high	1
 b-la	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mm/h, checked against the deciles	high	1
 b-leuk	g/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'g/l' is not the unit of the values; unitFix to e9/l, checked against the deciles	high	1
 b-leuk-vt	ng/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'ng/l' is not the unit of the values; unitFix to e9/l, checked against the deciles	high	1
@@ -280,6 +285,8 @@ cu-alb		0755520
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cu-alb-mi		0755520				
 cu-alb-mi	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
+diabetes	form	8455fb3	Fix errors one by one	Points 3-17 are the Finnish FINDRISC questionnaire (0-26), the batch alternative; remapped to it, form fixed to ratio, target 1	medium	1
+dokosaheksaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 du-5hiaa	umol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to umol/24h	high	1
 du-alb	mg	0755520				
 du-aldos	nmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to nmol/24h	high	1
@@ -307,6 +314,7 @@ e-mch	fl	3006e50	Batch error fixing	MEASUREMENT_UNIT 'fl' is not the unit of the
 e-mch	g/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'g/l' is not the unit of the values; unitFix to pg, checked against the deciles	high	1
 e-mcv	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 e-mcv	pg	3006e50	Batch error fixing	MEASUREMENT_UNIT 'pg' is not the unit of the values; unitFix to fl, checked against the deciles	high	1
+eikosapentaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1 (141 of its concepts have target %)	high	1
 erytrosyytit		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e6/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
@@ -526,12 +534,14 @@ s-cmvabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: metho
 s-cmvabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvavi	index	4cde30d	Fix errors one by one	Avidity index given as a fraction (deciles 0.07-0.73) had no rule to the target %; added Ratio index -> % x100	medium	1
 s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
+s-crp-o	form	8455fb3	Fix errors one by one	form means no unit; deciles 5-80 and range 0-10 are mg/l, as s-crp-o[mg/l]; unit fixed to mg/l	high	1
 s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-cv19sab		0755520				
 s-cv19sab	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
 s-dgpaba	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml	high	1
 s-dgpabg	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml and the kit units of 48bd32d	high	1
+s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match s-etoh[g/l])	medium	1
 s-fascab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
@@ -561,7 +571,9 @@ s-kol/kol-hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ra
 s-kolesteroli/hdl-kolesterolisuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kopept		05bd082	Manual mapping differences	The batch concept 37155455 Copeptin molar concentration in serum was in ERROR; took the hand mapping's 21491866 Provasopressin.C-terminal [Moles/volume] in Serum or Plasma by Immunoassay, which has no error	medium	1
 s-kopept	pmol/l	05bd082	Manual mapping differences	The batch concept 37155455 Copeptin molar concentration in serum was in ERROR; took the hand mapping's 21491866 Provasopressin.C-terminal [Moles/volume] in Serum or Plasma by Immunoassay, which has no error	medium	1
+s-kvriski		8455fb3				
 s-lamotrig	umol/l	a288265	Batch error fixing	Lamotrigine mapped to Triglyceride in Peritoneal fluid; remapped to lamoTRIgine in Serum or Plasma, as its sibling s-lamotri	high	1
+s-leuabpr	form	8455fb3	Fix errors one by one	form is a report with no values (100% missing); unit fixed to empty, the pair takes the mapping of s-leuabpr[]	high	1
 s-leuxcdc		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-leveti	umol/l	0755520	Batch error fixing	Target mol/L had no rule; harmonisedUnitOverwrite to umol/L	high	1
 s-mycoplasmapneumoniae,iggvasta-aineet	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -592,6 +604,7 @@ s-stpn20a	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass
 s-stpn33f	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
 s-stpn8	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
 s-stroab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
+s-sydäntautiriski	%	8455fb3	Fix errors one by one	The risk concept had no target unit; it gets % and a Likelihood % -> % x1 rule (deciles 1-18 %, range 0-100)	medium	1
 s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-tbeabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-tocaab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
@@ -602,6 +615,7 @@ s-tsh-abr	mu/l	05bd082	Manual mapping differences	The batch concept 3009201 Thyr
 s-tshrab	iu/l	05bd082				
 s-tshrab	u/l	05bd082				
 s-ttgaba	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.2-2.1 and range [0,7] are those of s-ttgaba[u/ml], unit fixed to u/ml	high	1
+s-tyypin2diabetesriski	%	8455fb3	Fix errors one by one	The only diabetes Likelihood concept had no target unit; it gets % and the Likelihood % -> % x1 rule (deciles 1-12 %)	medium	1
 s-vlseabg	au/ml	48bd32d				
 s-vlseabm	au/ml	48bd32d				
 s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -612,6 +626,7 @@ seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable uni
 sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix errors one by one	osuus is a fraction (deciles 0.09-0.43); unit fixed to ratio as fs-trfesat[osuus->ratio], converted x100 to %	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 ts-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 ts-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
