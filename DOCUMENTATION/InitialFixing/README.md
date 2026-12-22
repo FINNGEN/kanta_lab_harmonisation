@@ -1587,3 +1587,27 @@ Still NOT-MAPPED, same kind: `pt-näesiv[]`, `perus-screen[]`, `kroonineninfekti
 
 Result: 7 pairs MAPPED (1,472 records), 23 UNDECIDED (13,525 records; 16 of them Suggest IGNORE, 9,276 records).
 NOT-MAPPED 15,672 -> 15,642.
+
+## serology-microbiology-orders (`e0c7dec`)
+
+Pairs: `s-kid10[]`, `s-ige-ps[]`, `s-ige-ss[]` and `[u/ml]`, `s-ige2ruo[u/ml]` and `[]`, `s-parvavi[]` and `[%]`, `li-borrabl[]`,
+`f-tricna[]`, `-myhecp[]`, `f-virag[]`, `s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab[]`,
+`s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca[]`, `s-hepbc[]`, `sienvi,viljely(pintasieniviljely,sisältäävärjäyksen)[]`,
+`nielunag(strepa+adeno)[]`, `-papilloomavirus,muukorkeanriskintyyppi[]`, `s-spnabnv[]`, `b-pseudomonasaeruginosa[]`,
+`b-stenotrophomonasmaltophilia[]`, `b-meca/c-geeni[]`, `influenssaajab,cv19jarsvantigeeni(kval)[]`,
+`p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)[]`, `u-leloag[]`, `p-iga+g+m[]`, `bm-aso2-qd[]`, `b-pcr-kim[]`.
+
+None has enough values for the values tests. Fifteen follow MAPPED siblings or the only in-target panel of their content:
+the allergen IgE screens go to 4018041 (as `s-ige-pse[]`, `s-ige-sse[]`) and their u/ml rows, with the food allergen
+`s-ige2ruo`, to 21492784 (as `s-ige-sse[u/ml]` and `s-ruokaer`, same deciles); the other high-risk HPV type to 46236080
+(as `muuhpvtyyppikuin16/18[]`, high); the positive blood culture PCR targets P. aeruginosa and S. maltophilia to the
+non-probe NAA concepts of their Serratia sibling (high) and mecA/mecC to 37021134; the stool virus antigen order to
+42529121 Adenovirus+Norovirus+Rotavirus Ag panel; the hepatitis B studies to 46237023 (as `s-hbvtut[]`), `s-hepbc` to
+37019734 Hepatitis B and C panel; the superficial fungal culture to 3000494 (as `sienvi[]`); `p-iga+g+m` to 3044917 (as
+`p-ig[]`). Left UNDECIDED, no concept in the target: Parvovirus B19 avidity, CSF Borrelia immunoblot without Ig class,
+Trichomonas in stool, Strep A + adenovirus Ag, the 9 non-vaccine pneumococcal serotypes (as `s-spnabvt[]`), the 4-virus Ag
+test, HCV Ab + RNA, L. longbeachae urine Ag, ASO-PCR MRD in bone marrow and chimerism in blood; `s-kid10` follows
+`s-liv2x10[]` (not decoded) and `-myhecp` is not identified (no Finnish source found). None is Suggest IGNORE. No side
+effects.
+
+Result: 15 pairs MAPPED (5,619 records), 13 UNDECIDED (5,869 records; none Suggest IGNORE). NOT-MAPPED 15,642 -> 15,614.
