@@ -9810,7 +9810,7 @@ NOT-MAPPED	gran.cyl.				0
 NOT-MAPPED	granulosyytit	%	%		0															
 NOT-MAPPED	granulosyytit	u/field	u/field		0															
 NOT-MAPPED	granulosyytit				0															
-NOT-MAPPED	gt-cdt-ind				0															
+UNDECIDED	gt-cdt-ind				0	gt-cdt-ind is the combined GGT-CDT index (deciles 2.7-5.3, ref AF <3.5, AM <4, like s-gt-cdt[]), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index)														
 NOT-MAPPED	gt-cdt-ind,p-gt				0															
 MAPPED	gt.itse	u/l	u/l		3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	gt.itse				3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean			
@@ -10605,7 +10605,7 @@ MAPPED	iga				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	I
 NOT-MAPPED	iga+g+m				0															
 NOT-MAPPED	iga-luokantransglutaminaasivasta-aineet				0															
 NOT-MAPPED	iga/pre				0															
-NOT-MAPPED	iga/prealb				0															
+UNDECIDED	iga/prealb				0	iga/prealb is an IgA/Prealbumin ratio (deciles 5-39, ref <50) and the target has no IgA/Prealbumin ratio concept (only Prealbumin [Mass/volume] 3013742, which does not fit a ratio); options: a ratio concept if one is added to the target														
 NOT-MAPPED	iga/sprealb				0															
 MAPPED	igakeli				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	ige,perusseul+erit+komp				0															
@@ -14478,7 +14478,7 @@ MAPPED	osmolaliteetti,virtsasta,partikkelinlaskijalla,osatutk.	mosm/kgh2o	mosm/k
 NOT-MAPPED	osmolaliteetti,virtsasta,partikkelinlaskijalla,osatutk.				0															
 MAPPED	osmolaliteettiestimoitu	mosm/kgh2o	mosm/kgh2o		3026782		2695-5	Osmolality of Urine	LOINC	FALSE	Observation	Osmolality	40656347;1472312	LG35626-7;LG51749-6	Observation|Osmolality|Urine;Observation|Osmolality|Moment in time|Any Urine specimen	mmol/kg	lab2clean	mmol/kg	1	
 NOT-MAPPED	osmolaliteettiestimoitu	mosm/l	mosm/l		0															
-NOT-MAPPED	otettujenpurkkien/putkienlkm	u	u		0															
+UNDECIDED	otettujenpurkkien/putkienlkm	u	u		0	Suggest IGNORE (Sample collection/processing code): number of specimen containers/tubes taken (otettujen purkkien/putkien lkm), not a lab result; deciles 1-4 tubes; the unitless row otettujenpurkkien/putkienlkm[] is IGNORE with this reason														
 IGNORE	otettujenpurkkien/putkienlkm				0	Sample collection/processing code														
 IGNORE	ottotapa	h	h		3026893	Non-test metadata/admin field	30211-7	Collection duration of Specimen	LOINC	FALSE	Collection duration	Time (e.g. seconds)				h	lab2clean			
 IGNORE	ottotapa				3026893	Non-test metadata/admin field	30211-7	Collection duration of Specimen	LOINC	FALSE	Collection duration	Time (e.g. seconds)				h	lab2clean			
@@ -15071,7 +15071,7 @@ NOT-MAPPED	p-fpsa	ug/l	ug/l		0
 MAPPED	p-fs	s	s		3038606		53570-8	aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT.lupus insensitive	Time (e.g. seconds)				s	lab2clean	s	1	
 MAPPED	p-fs				3038606		53570-8	aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT.lupus insensitive	Time (e.g. seconds)				s	lab2clean			
 NOT-MAPPED	p-fs-aptt				0															
-NOT-MAPPED	p-fs-mix				0															
+MAPPED	p-fs-mix				1175700		91104-0	aPTT.factor sensitive with 1:1 Pooled Normal Plasma in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Coagulation surface induced.factor sensitive with 1:1 Pooled Normal Plasma	Time (e.g. seconds)				s	lab2clean			
 MAPPED	p-fsh	u/l	u/l		3023323		15067-2	Follitropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Follitropin	Arbitrary Concentration	40653008	LG3268-2	Follitropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean	[iU]/L	1	
 MAPPED	p-fsh				3023323		15067-2	Follitropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Follitropin	Arbitrary Concentration	40653008	LG3268-2	Follitropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean			
 MAPPED	p-fsl	s	s		3044009		34571-0	aPTT.lupus sensitive (LA screen)	LOINC	FALSE	aPTT.lupus sensitive	Time (e.g. seconds)				s	lab2clean	s	1	
@@ -15784,7 +15784,7 @@ MAPPED	p-la1/la2				40760300		57181-0	Lupus anticoagulant neutralization dilute 
 NOT-MAPPED	p-la1/la2-suhde				0															
 MAPPED	p-la2	s	s		3027627		3283-9	Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization high phospholipid	Time (e.g. seconds)				s	lab2clean gives no unit; lupus anticoagulant clotting time is reported in s	s	1	
 MAPPED	p-la2				3027627		3283-9	Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization high phospholipid	Time (e.g. seconds)				s	lab2clean gives no unit; lupus anticoagulant clotting time is reported in s			
-NOT-MAPPED	p-la2-mix				0															
+UNDECIDED	p-la2-mix				0	p-la2-mix is the dRVVT confirm (excess phospholipid) 1:1 mix with normal plasma in seconds (deciles 33.9-50; panel siblings p-la2 on 3027627, p-la1-mix on 46235126 dRVVT with 1:1 PNP), and the target has no dRVVT excess phospholipid with 1:1 PNP concept; options: 46235126 dRVVT with 1:1 PNP (LA mix): against, it is the screen mix (p-la1-mix); 3027627 dRVVT confirm: against, not the mix														
 NOT-MAPPED	p-laaptct	form	form		0															
 MAPPED	p-laaptct				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
 MAPPED	p-laaptva				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
@@ -15802,7 +15802,7 @@ MAPPED	p-lakthoi	mmol/l	mmol/l		3014111		2524-7	Lactate [Moles/volume] in Serum 
 MAPPED	p-lakthoi				3014111		2524-7	Lactate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	p-lakveka	mmol/l	mmol/l		3014111		2524-7	Lactate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	p-lakveka				0															
-NOT-MAPPED	p-lam/m				0															
+UNDECIDED	p-lam/m				0	p-lam/m is a lupus anticoagulant mixing ratio (deciles 1.02-1.28) of the panel of p-la1-mix / p-la2-mix / p-fsl-mix, and the target has no LA mix ratio concept; options: 1616395 dRVVT/dRVVT.excess phospholipid [Ratio] normalized: against, it is the ratio of the unmixed tests (p-la1/la2 on 40760300); a mix ratio concept if one is added to the target														
 NOT-MAPPED	p-larvvct	form	form		0															
 MAPPED	p-larvvct				3027112		15360-1	dRVVT actual/normal [Presence] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	dRVVT actual/Normal	Presence or Threshold					isQualitative			
 MAPPED	p-larvvva				3027112		15360-1	dRVVT actual/normal [Presence] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	dRVVT actual/Normal	Presence or Threshold					isQualitative			
@@ -26871,7 +26871,7 @@ MAPPED	trombosyytit/pvk				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	
 NOT-MAPPED	trop-t	ng/l	ng/l		0															
 MAPPED	trop-t				3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	tropo				0															
-NOT-MAPPED	troponiini	ng/l	ng/l		0															
+MAPPED	troponiini	ng/l	ng/l		3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
 NOT-MAPPED	troponiini				0															
 NOT-MAPPED	troponiini,pikatesti,veri	ng/l	ng/l		0															
 NOT-MAPPED	troponiini,pikatesti,veri				0															
@@ -30067,7 +30067,7 @@ NOT-MAPPED	virtsanraskaustesti				0
 NOT-MAPPED	virtsansakka(u-sakka)				0															
 NOT-MAPPED	virtsansokeri				0															
 NOT-MAPPED	virtsansokeri,vieritesti				0															
-NOT-MAPPED	virtsansolujenhl7-siirtoon	e6/l	e6/l		0															
+UNDECIDED	virtsansolujenhl7-siirtoon	e6/l	e6/l		0	virtsansolujenhl7-siirtoon (urine cells for HL7 transfer) does not say which cell is counted; deciles 0.1-12.6 e6/l with ref 0-10 resemble epithelial cells (u-epiteelit[e6/l] 0.2-12.9 on 3000850), not leukocytes (u-leuk tail to 277) nor erythrocytes (ref 0-15/18); options: 3000850 Epithelial cells [#/volume] in Urine if a Finnish lab confirms the analyte; 3029287 Urinalysis microscopic panel														
 NOT-MAPPED	virtsansolujenhl7-siirtoon				0															
 NOT-MAPPED	virtsanstixerytrosyytit				0															
 NOT-MAPPED	virtsanstixglukoosi				0															
