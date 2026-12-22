@@ -1413,3 +1413,22 @@ UNDECIDED with Suggest IGNORE: `audit` (questionnaire score, as `mmse`), `saline
 (ordering fields) and `c-solubl` (cytology cell block). No Finnish source was found for B -Galaktoosi or botnia. No side effects.
 
 Result: 6 pairs MAPPED (5,665 records), 8 UNDECIDED (7,355 records; 5 Suggest IGNORE). NOT-MAPPED 15,856 -> 15,842.
+
+## packages-2 (`1a69947`)
+
+Pairs: `fs-pak-1`, `fs-pak-4`, `fs-mbopak9`, `tarkastuspaketti1`, `b-panel-s`, `-pakfin1`, `fs-tp-3`, `fs-tp-4`,
+`s-äitiysneuvoloideninfektioseulontapaketti`, `vitascreen`, `väsymyslaaja`, `b-crcoti`, `s-liv2x10`,
+`ultramaxtutkimusvastaanotolla`, all `[]`.
+
+None has a unit or a value. The long name of the maternity clinic infection screen is mapped to 1761394 Routine prenatal
+assessment panel, as its abbreviations `s-äitseul[]`, `s-äit-seul[]` and `s-äit-seula[]` (medium). The numbered
+fasting-serum packages (`fs-pak-1`, `fs-pak-4`, `fs-tp-3`, `fs-tp-4`), the metabolic syndrome package `fs-mbopak9`, the
+check-up package `tarkastuspaketti1` (the long form of `tark1`, which is IGNORE) and the fatigue work-up package
+`väsymyslaaja` are left UNDECIDED with "Suggest IGNORE (Bundled test package)", as `fs-tp-1[]` and `mbopak-7[]`; 4101715
+General health panel and 3661627 are named as options where they apply. `b-crcoti` is left UNDECIDED as `b-crco[]` (no
+Cr+Co+Ti panel in Blood; components mapped on `b-cr`, `b-co`, `b-ti`), `s-liv2x10` with its options (36659620 Liver
+diseases autoimmune Ab panel or 3009731 LKM Ab; code not decoded), and `b-panel-s`, `-pakfin1`, `vitascreen` and
+`ultramaxtutkimusvastaanotolla` as not identified (no Finnish source found). No side effects.
+
+Result: 1 pair MAPPED (973 records), 13 UNDECIDED (13,944 records; 7 of them Suggest IGNORE, 7,421 records). NOT-MAPPED
+15,842 -> 15,828.
