@@ -677,7 +677,7 @@ MAPPED	-infrsv				36203320		85476-0	Influenza virus A and B and Respiratory sync
 MAPPED	-infrsvnho				3044254		40988-8	Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Respiratory syncytial virus RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-infva				0															
 MAPPED	-infvnho				40758594		55465-9	Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A H1 2009 pandemic RNA	Presence or Threshold					isQualitative			
-MAPPED	-inrc-vt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	-inrc-vt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
 MAPPED	-inrs-vt				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	-inrscov				36031861		95941-1	Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel	-					panel			
 NOT-MAPPED	-inrscov,-cv19nho				0															
@@ -6445,16 +6445,16 @@ MAPPED	cb-hetaypk				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas
 MAPPED	cb-hetiong				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-hiilidioksidiosapaine	kpa	kpa		3023024		2020-6	Carbon dioxide [Partial pressure] in Capillary blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 NOT-MAPPED	cb-hiilidioksidiosapaine				0															
-MAPPED	cb-inr,pikamääritys				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	cb-inr,pikamääritys				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
 MAPPED	cb-inr-hoi	inr	inr		3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	cb-inr-hoi				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
-MAPPED	cb-inr-o				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-inr-oma				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-inr-vt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-inrati				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-inratio				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-inrc-c				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-inrpika				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	cb-inr-o				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-inr-oma				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-inr-vt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-inrati				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-inratio				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-inrc-c				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-inrpika				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
 MAPPED	cb-k	mmol/l	mmol/l		3040893		39790-1	Potassium [Moles/volume] in Capillary blood	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	cb-k				3040893		39790-1	Potassium [Moles/volume] in Capillary blood	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	cb-k-veka	mmol/l	mmol/l		3040893		39790-1	Potassium [Moles/volume] in Capillary blood	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -6517,9 +6517,9 @@ MAPPED	cb-to2c	ml/dl	ml/dl		40767503		64799-0	Oxygen content in Capillary blood 
 MAPPED	cb-to2c				40767503		64799-0	Oxygen content in Capillary blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			
 MAPPED	cb-tt-inr	inr	inr		3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	cb-tt-inr				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
-MAPPED	cb-tt-inrp				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-tt-inrpika				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-MAPPED	cb-ttinrvt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	cb-tt-inrp				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-tt-inrpika				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
+MAPPED	cb-ttinrvt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
 MAPPED	cb-veion				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-vekaas				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-vekaas,chco3	mmol/l	mmol/l		3015235		1961-2	Bicarbonate [Moles/volume] in Capillary blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -13276,7 +13276,7 @@ NOT-MAPPED	manteli				0
 NOT-MAPPED	manteli(f20),ige-vasta-aineet	u/ml	u/ml		0															
 NOT-MAPPED	manteli(f20),ige-vasta-aineet				0															
 NOT-MAPPED	mar				0															
-MAPPED	marevan-hoidonseur.tatesti,hoitoyksikkötekeesormenpäänäyte				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	marevan-hoidonseur.tatesti,hoitoyksikkötekeesormenpäänäyte				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
 NOT-MAPPED	marsu				0															
 NOT-MAPPED	masennus,erotusdiagnostiikka				0															
 NOT-MAPPED	mato,lajimääritys				0															
@@ -26849,7 +26849,7 @@ MAPPED	tromboplastiiniaika,inr-tulostu	inr	inr		3022217		6301-6	INR in Platelet 
 MAPPED	tromboplastiiniaika,inr-tulostus	1	inr	MEASUREMENT_UNIT '1' means no unit given (Relative time); deciles 1.8-3.4 are in inr	3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,inr-tulostus	inr	inr		3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	tromboplastiiniaika,inr-tulostus				3022217		6301-6	INR in Platelet poor plasma by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
-MAPPED	tromboplastiiniaika,inr-tulostus,kapillaariverestä				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	tromboplastiiniaika,inr-tulostus,kapillaariverestä				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	INR has no unit; lab2clean gives no unit for INR in Capillary blood, as INR in Blood and in Plasma (1)	1	1	
 NOT-MAPPED	tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	inr		0															
 MAPPED	tromboplastiiniaika,inr-tulostus,laaduntarkkailu				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	tromboplastiiniaika,inr-tulostus,pikatutkimus	inr	inr		0															
