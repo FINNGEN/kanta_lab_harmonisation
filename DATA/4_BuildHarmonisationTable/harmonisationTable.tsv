@@ -1035,7 +1035,7 @@ MAPPED	-omactgc				43055688		72828-7	Chlamydia trachomatis and Neisseria gonorrh
 NOT-MAPPED	-oncotypedx,kudoksesta				0															
 NOT-MAPPED	-opitulos				0															
 MAPPED	-pad				3045178		34574-4	Pathology report final diagnosis	LOINC	FALSE	Path report.final diagnosis	Impression/interpretation of study								
-NOT-MAPPED	-pakfin1				0															
+UNDECIDED	-pakfin1				0	-pakfin1 (with -pakfinag3 and paketinosa, NOT-MAPPED) looks like a package or package-part order code (pak), but its content and lab are not identified: no LongName, no value, no test_outcome, not found in a Finnish catalogue. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order														
 NOT-MAPPED	-pakfin2				0															
 NOT-MAPPED	-pakfin3				0															
 NOT-MAPPED	-pakfinab1				0															
@@ -3386,7 +3386,7 @@ MAPPED	b-cr				3025577		5619-2	Chromium [Mass/volume] in Blood	LOINC	FALSE	Chrom
 MAPPED	b-crcmut				1092197		105197-8	Hereditary nonpolyposis colorectal cancer multigene analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	Hereditary nonpolyposis colorectal cancer multigene analysis	Finding								
 UNDECIDED	b-crco				0	Blood chromium and cobalt panel order, no value, test_outcome N[764]; its components are reported as b-cr[ug/l] (3025577) and b-co[ug/l] (3026470). The target has no Chromium and cobalt panel in Blood: options: 36032319 Chromium and cobalt panel - Synovial fluid: against, wrong system; add a Blood Cr+Co panel to the target; or Suggest IGNORE (Bundled test package) as the components are mapped on their own rows														
 NOT-MAPPED	b-crcomom				0															
-NOT-MAPPED	b-crcoti				0															
+UNDECIDED	b-crcoti				0	Blood chromium, cobalt and titanium panel order, no value, no test_outcome; its components are mapped on their own rows b-cr (3025577), b-co (3026470), b-ti (40762814). The target has no Chromium, cobalt and titanium (nor Chromium and cobalt) panel in Blood, as b-crco[] (UNDECIDED): options: 36032319 Chromium and cobalt panel - Synovial fluid: against, wrong system and no titanium; add a Blood metal panel to the target; or Suggest IGNORE (Bundled test package) as the components are mapped														
 MAPPED	b-crp	mg/l	mg/l		1091617		105126-7	C reactive protein [Mass/volume] in Serum, Plasma or Blood	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	b-crp				1091617		105126-7	C reactive protein [Mass/volume] in Serum, Plasma or Blood	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	b-crp,pikatesti,veri	mg/l	mg/l		0															
@@ -4905,7 +4905,7 @@ NOT-MAPPED	b-pakk-e				0
 NOT-MAPPED	b-panel-d				0															
 NOT-MAPPED	b-panel-l				0															
 NOT-MAPPED	b-panel-m				0															
-NOT-MAPPED	b-panel-s				0															
+UNDECIDED	b-panel-s				0	b-panel-s (with b-panel-m and b-panel-l, all NOT-MAPPED) is a blood panel order whose content is not stated (no LongName, no value, test_outcome N[537]); not found in a Finnish catalogue. Possibly a flow cytometry or other haematology panel; no panel concept can be chosen. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order														
 NOT-MAPPED	b-paroksymaalinennokturnaalinenhemoglobinuria,laaja				0															
 NOT-MAPPED	b-paroksysmaalinennokturnaalinenhemoglobinuriatutkimusleukosyyteistä				0															
 NOT-MAPPED	b-pax-dna				0															
@@ -9338,7 +9338,7 @@ MAPPED	fs-lipoproteiini,apob	g/l	g/l		3014791		1884-6	Apolipoprotein B [Mass/vol
 MAPPED	fs-lipoproteiini,apob				3014791		1884-6	Apolipoprotein B [Mass/volume] in Serum or Plasma	LOINC	FALSE	Apolipoprotein B	Mass Concentration	40652616	LG5705-1	Apolipoprotein B|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	fs-mbopak6				0															
 NOT-MAPPED	fs-mbopak7				0															
-NOT-MAPPED	fs-mbopak9				0															
+UNDECIDED	fs-mbopak9				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) fasting-serum test package of 9 tests, of the series mbopak-6, mbopak-7, fs-mbopak7, fs-mbopak9 whose content is not stated; no value, no test_outcome; as mbopak-7[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[]), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 MAPPED	fs-metabol				3661627		866146005	Serum metabolic panel	SNOMED	FALSE	Substance									
 MAPPED	fs-monab-o				3033533		31418-7	Heterophile Ab [Presence] in Serum	LOINC	FALSE	Heterophile Ab	Presence or Threshold					isQualitative			
 MAPPED	fs-monikanava4-7tthperuspaketti				3661627		866146005	Serum metabolic panel	SNOMED	FALSE	Substance									
@@ -9357,10 +9357,10 @@ MAPPED	fs-non-hdl/mbo	mmol/l	mmol/l		42868678		70204-3	Cholesterol non HDL [Mole
 MAPPED	fs-ohbutyr	mmol/l	mmol/l		3003985		6873-4	Beta hydroxybutyrate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Beta hydroxybutyrate	Substance Concentration	40652692	LG26613-6	Beta hydroxybutyrate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	fs-ohbutyr				3003985		6873-4	Beta hydroxybutyrate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Beta hydroxybutyrate	Substance Concentration	40652692	LG26613-6	Beta hydroxybutyrate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	fs-paine				0															
-NOT-MAPPED	fs-pak-1				0															
+UNDECIDED	fs-pak-1				0	Suggest IGNORE (Bundled test package): numbered fasting-serum package (pak, series fs-pak-1, fs-pak-3, fs-pak-4, fs-pak7, fs-pak-8, like fs-tp-n and fs-ttpaka) whose content is not stated; no value, no LongName, no test_outcome; tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of pak (paketti); the other reading, a frozen sample (pakaste, as s-pakkas), would also be a Sample collection/processing code														
 NOT-MAPPED	fs-pak-2				0															
 NOT-MAPPED	fs-pak-3				0															
-NOT-MAPPED	fs-pak-4				0															
+UNDECIDED	fs-pak-4				0	Suggest IGNORE (Bundled test package): numbered fasting-serum package (pak, series fs-pak-1, fs-pak-3, fs-pak-4, fs-pak7, fs-pak-8, like fs-tp-n and fs-ttpaka) whose content is not stated; no value, no LongName, no test_outcome; tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of pak (paketti); the other reading, a frozen sample (pakaste, as s-pakkas), would also be a Sample collection/processing code														
 NOT-MAPPED	fs-pak-5				0															
 NOT-MAPPED	fs-pak-6				0															
 NOT-MAPPED	fs-pak-8				0															
@@ -9410,8 +9410,8 @@ NOT-MAPPED	fs-tervsup				0
 MAPPED	fs-tffesat	%	%		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	1	
 MAPPED	fs-tffesat				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
 UNDECIDED	fs-tp-1				0	Suggest IGNORE (Bundled test package): numbered fasting-serum test package (tp, series fs-tp-1 to fs-tp-8) whose content is not stated; no value, no LongName; tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of tp														
-NOT-MAPPED	fs-tp-3				0															
-NOT-MAPPED	fs-tp-4				0															
+UNDECIDED	fs-tp-3				0	Suggest IGNORE (Bundled test package): numbered fasting-serum test package (tp, series fs-tp-1 to fs-tp-8) whose content is not stated; no value, no LongName, no test_outcome; as fs-tp-1[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of tp														
+UNDECIDED	fs-tp-4				0	Suggest IGNORE (Bundled test package): numbered fasting-serum test package (tp, series fs-tp-1 to fs-tp-8) whose content is not stated; no value, no LongName, no test_outcome; as fs-tp-1[] (UNDECIDED, Suggest IGNORE); tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of tp														
 NOT-MAPPED	fs-tp-5				0															
 NOT-MAPPED	fs-tp-7				0															
 NOT-MAPPED	fs-tp-8				0															
@@ -22881,7 +22881,7 @@ NOT-MAPPED	s-liukoinenmaksa-antigeeni(sla/lp,solublelive				0
 NOT-MAPPED	s-liukoinenmaksa-antigeeni(sla/lp,solubleliverag/liver-pancreasag)				0															
 NOT-MAPPED	s-liukoinenmaksa-antigeeni(sla/lp,solubleliverantigen/liver-pancreasantigen),vasta-aineet,kval				0															
 NOT-MAPPED	s-liukoistenena-vasta-aineidenjatkotutkimus				0															
-NOT-MAPPED	s-liv2x10				0															
+UNDECIDED	s-liv2x10				0	s-liv2x10 is likely a liver tissue autoantibody screen (S -Liv, with s-kid10 for kidney, both NOT-MAPPED), test_outcome N[20] only; the code is not found in a Finnish catalogue, so the antibodies it screens are not known. Options: 36659620 Liver diseases autoimmune Ab panel - Serum or Plasma (as s-aitma[]): for, a liver autoantibody order; against, not decoded; 3009731 Liver kidney microsomal Ab [Presence] in Serum (as s-maksaab[]): against, names no LKM														
 MAPPED	s-lkmab	titre	titre		3003265		9838-4	Liver kidney microsomal Ab [Titer] in Serum by Immunofluorescence	LOINC	FALSE	Liver kidney microsomal Ab	Titer				1	lab2clean	1	1	
 MAPPED	s-lkmab				3003265		9838-4	Liver kidney microsomal Ab [Titer] in Serum by Immunofluorescence	LOINC	FALSE	Liver kidney microsomal Ab	Titer				1	lab2clean			
 MAPPED	s-lkmab-o				3009731		14272-9	Liver kidney microsomal Ab [Presence] in Serum	LOINC	FALSE	Liver kidney microsomal Ab	Presence or Threshold	40653263	LG2819-3	Liver kidney microsomal Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
@@ -25556,7 +25556,7 @@ MAPPED	s-äit-seula				1761394		100230-2	Routine prenatal assessment panel	LOINC
 NOT-MAPPED	s-äitiseu				0															
 NOT-MAPPED	s-äitiseul				0															
 NOT-MAPPED	s-äitiseulanosatutkimus				0															
-NOT-MAPPED	s-äitiysneuvoloideninfektioseulontapaketti				0															
+MAPPED	s-äitiysneuvoloideninfektioseulontapaketti				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-äitiysneuvoloideninfektioseulontapaketti,osatutk.				0															
 NOT-MAPPED	s-äitiysneuvoloideninfektioseulontapaketti,otsikko				0															
 NOT-MAPPED	s-äitiysneuvoloidenseulontatutkimus				0															
@@ -26439,7 +26439,7 @@ NOT-MAPPED	tark4				0
 MAPPED	tark4(paasto)				4101715		28040002	General health panel	SNOMED	FALSE										
 MAPPED	tarkastuspaketti				4101715		28040002	General health panel	SNOMED	FALSE										
 NOT-MAPPED	tarkastuspaketti-7				0															
-NOT-MAPPED	tarkastuspaketti1				0															
+UNDECIDED	tarkastuspaketti1				0	Suggest IGNORE (Bundled test package): numbered check-up package 1 (tarkastuspaketti, series tarkastuspaketti to tarkastuspaketti8), the long form of tark1, which is IGNORE with this reason; content not stated, no value, no test_outcome. Option if packages are to be mapped: 4101715 General health panel, as tarkastuspaketti[] and tarkastuspaketti4[] (batch, MAPPED, low)														
 NOT-MAPPED	tarkastuspaketti2				0															
 NOT-MAPPED	tarkastuspaketti3				0															
 MAPPED	tarkastuspaketti4				4101715		28040002	General health panel	SNOMED	FALSE										
@@ -29346,7 +29346,7 @@ MAPPED	ulosteenveri(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass
 NOT-MAPPED	ulosteenvibrio,nukleiinihaponosoitus				0															
 NOT-MAPPED	ulosteenviruspatogeenit,nukleiinihaponosoitus				0															
 NOT-MAPPED	ulosteenyersiniaenterocolitica,nukleiinihaponosuus				0															
-NOT-MAPPED	ultramaxtutkimusvastaanotolla				0															
+UNDECIDED	ultramaxtutkimusvastaanotolla				0	ultramaxtutkimusvastaanotolla ('Ultramax examination at the clinic visit') is not identified as a lab test: no unit, no value, no test_outcome, not found in a Finnish source. It reads like a health check or visit package; Suggest IGNORE (Bundled test package or Non-test metadata/admin field) if confirmed														
 NOT-MAPPED	uniapnea-analysointi				0															
 MAPPED	uniapneatutkimus(yöpolygrafia)				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 NOT-MAPPED	unihäiriöt				0															
@@ -30092,7 +30092,7 @@ NOT-MAPPED	virvi				0
 NOT-MAPPED	viskositee				0															
 NOT-MAPPED	viskositeetti,siemennestetutkimuksenosatutkimus				0															
 NOT-MAPPED	vitascr				0															
-NOT-MAPPED	vitascreen				0															
+UNDECIDED	vitascreen				0	vitascreen is a named screening order (possibly a Vita Laboratoriot package) whose content and specimen are not identified: no LongName, no value, test_outcome N[514];A[6]; not found in a Finnish catalogue. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order; a single analyte cannot be named														
 NOT-MAPPED	vitascreen,paketti				0															
 NOT-MAPPED	vkorc1-geeninnukleotidivariaa				0															
 MAPPED	vkorc1-geeninnukleotidivariaatiot,dna-tutkimus				43055139		72512-7	VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	VKORC1 gene targeted mutation analysis	Finding								
@@ -30172,7 +30172,7 @@ NOT-MAPPED	väri,siemennestetutkimuksenosatutkimus				0
 NOT-MAPPED	värinäköte				0															
 NOT-MAPPED	värinäkötesti				0															
 NOT-MAPPED	väsymysasiakaspaketti				0															
-NOT-MAPPED	väsymyslaaja				0															
+UNDECIDED	väsymyslaaja				0	Suggest IGNORE (Bundled test package): broad fatigue work-up package (laaja väsymyspaketti) whose content is not stated; no value, no test_outcome; the target has no fatigue work-up lab panel (only fatigue questionnaires); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, against: not a health check														
 NOT-MAPPED	väsymyspaketti				0															
 NOT-MAPPED	väsymyssuppea				0															
 NOT-MAPPED	wbc-largecellcount	e9/l	e9/l		0															
