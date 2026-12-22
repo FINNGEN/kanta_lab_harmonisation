@@ -4,8 +4,11 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -borrnho		1e21d96	Map NOT-MAPPED by records	Borrelia nucleic acid (POS/NEG) in an unstated specimen; Lyme Borrelia is the genus Borreliella; mapped to its DNA Presence in Specimen (b-borrnho is on the Blood concept)	medium	1
 -dnaex		1e21d96	Map NOT-MAPPED by records	DNA isolation, a pre-analytical step; Suggest IGNORE (Procedure concept, not a measurement) as dna-uutos[]	high	1
 -ebvnh		b53329e	Map NOT-MAPPED by records	Quantitative EBV DNA in Specimen reported in U/ml; the Units/volume concept is not in the target and the #/volume one is copies	medium	1
+-genläh		24e2f6a	Map NOT-MAPPED by records	Genetic test referral field, no value or flag; an ordering field, not a lab result	medium	1
+-genpyy		24e2f6a	Map NOT-MAPPED by records	Genetic test request field, no value or flag; an ordering field, not a lab result	medium	1
 -gluk-tbr	%	8455fb3	Fix errors one by one	No rule for Time Fraction in %; added the property rule % -> % x1 (target % from lab2clean)	high	1
 -gluk-tir	%	8455fb3	Fix errors one by one	No LOINC time-in-range concept in the target; the SNOMED concept gets target % and a Time ratio % -> % x1 rule	high	1
+-glutamyylitransferaasi-desialotransferriini-indeksi		24e2f6a	Map NOT-MAPPED by records	Long name of the GGT-CDT index (deciles 2.5-4.6); no index concept in the target, as gt-cdt-ind[] (UNDECIDED)	high	1
 -hcgbsuh		1e21d96	Map NOT-MAPPED by records	Free beta-hCG / total hCG ratio; the target has no such ratio concept	high	1
 -infrpak		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV package (N flags only); mapped to the panel of -inabrsv[] and -infrsv[]; NAA is assumed, the code does not state it	medium	1
 -kskäynt		8d96b3e	Map NOT-MAPPED by records	Visit (käynti) code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
@@ -66,6 +69,7 @@ ab-t	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonis
 ab-temp		d7f6895,0755520	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ab-temp	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 ab-vktemp		d7f6895,0755520	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+abcg2-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -abcg2 of the same pharmacogenetic panel; mapped to its concept	high	1
 afer-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 afer-mns	e8/kg	6c08596	Fix errors one by one	The MNC dose concept had no target unit; it gets 10*8/kg with an e8/kg x1 rule (deciles 2.3-6.9 x10^8/kg)	high	1
@@ -100,6 +104,7 @@ as-ld	u/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitO
 askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askivuosia[u/24h] moved to no unit (concept 4151768)	medium	1
 askivuosia	u/24h	0755520	Batch error fixing	Pack-years count, the unit is meaningless; unitFix u/24h to no unit	medium	1
 astmatesti	u	0755520	Batch error fixing	Asthma control test score, the unit is meaningless; unitFix u to no unit	medium	1
+audit		24e2f6a	Map NOT-MAPPED by records	AUDIT alcohol questionnaire score (0-8), not a lab result; no AUDIT concept in the target; mmse is IGNORE as Non-test metadata/admin field	high	1
 b-6-me-mp		6c08596				
 b-6-metyyli-merkaptopuriini	pmol/02ml	6c08596	Fix errors one by one	The concept was right (per 8x10^8 RBC, deciles 85-6140) but had no target unit; it gets pmol with a pmol/02ml x1 rule	medium	1
 b-6-tgn		6c08596				
@@ -116,6 +121,7 @@ b-bio		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample, not a lab result;
 b-bio-0		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
 b-cardiac,ckmb		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-cardiac,ckmb	ng/ml	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
+b-cd8-positiivisett-lymfosyytit	e6/l	24e2f6a	Map NOT-MAPPED by records	CD8-positive T lymphocyte count in blood (deciles 105-1400 e6/l); mapped to the concept of b-t-cd8[e6/l] (deciles 142-1170)	high	1
 b-crco		141db0b	Map NOT-MAPPED by records	Blood Cr+Co panel order; the target has only the Synovial fluid Cr+Co panel; components b-cr and b-co are mapped on their own rows	high	2
 b-crp-tth		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crp-tth	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
@@ -135,6 +141,7 @@ b-enterococcusfaecium		d7f6895	Batch error fixing	The prefix covers the has_syst
 b-erytbl	u/100l	3006e50	Batch error fixing	Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 b-erytrosyytit(tilavuusosuus)	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 b-erytrosyytit,normoblastit,mikroskopointi	u/100l	3006e50	Batch error fixing	Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
+b-fibtem		24e2f6a	Map NOT-MAPPED by records	FIBTEM ROTEM panel order (flags only); no FIBTEM panel in the target, mapped to the generic panel of b-tem[] and b-rotem[] (EXTEM panel would be wrong)	medium	1
 b-fidd-p	mg/l	d7f6895,a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-fidd-pika	mg/l	d7f6895,a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-fii-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
@@ -150,6 +157,7 @@ b-fosfatidyylietanoli,verestä,peth	umol/l	0a2b9ae	Map NOT-MAPPED by records	Bat
 b-fosfatidyylietanolivita		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
 b-fosfatidyylietanolivita	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
 b-fv-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+b-gal	mmol/l	24e2f6a	Map NOT-MAPPED by records	Blood galactose (B -Galaktoosi) in mmol/l; no Moles/volume in Blood concept in the target, mapped to the Mass concept with the molar mass of galactose	medium	1
 b-ghb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-ghb-a1cv	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hb	e9/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e9/l' is not the unit of the values; unitFix to g/l, checked against the deciles	high	1
@@ -320,7 +328,9 @@ bm-molbiot		a288265	Batch error fixing	The prefix covers the has_system of the c
 bm-myd88-d		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myelmut		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bmind	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
+botnia		24e2f6a	Map NOT-MAPPED by records	Unidentified code (N flags only, no unit or value); no Finnish lab test of this name found	high	1
 c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
+c-solubl		24e2f6a	Map NOT-MAPPED by records	Cytology cell block (solublokki), a pathology procedure with no value or flag	medium	1
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-inr-hoi		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
@@ -370,6 +380,8 @@ cu-alb		0755520
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cu-alb-mi		0755520				
 cu-alb-mi	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
+cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -cyp3a5 of the same pharmacogenetic panel; mapped to its concept	high	1
+cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -cyp4f2 (same genotype codes 11/13, same N flags); mapped to its concept	high	1
 diabetes	form	8455fb3	Fix errors one by one	Points 3-17 are the Finnish FINDRISC questionnaire (0-26), the batch alternative; remapped to it, form fixed to ratio, target 1	medium	1
 dokosaheksaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 du-5hiaa	umol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to umol/24h	high	1
@@ -704,6 +716,7 @@ s-hepyabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: meth
 s-hepyabg	index	81a409f,4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-hepyabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
 s-hhv6abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-hladsa		24e2f6a	Map NOT-MAPPED by records	HLA donor-specific Ab class I and II with N flags only; the combined DSA concept is not in the target and the in-target HLA Ab concepts lose donor specificity	medium	1
 s-hsv1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsv1abg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -803,6 +816,7 @@ s-äit-seul		141db0b	Map NOT-MAPPED by records	Maternity infection screening ord
 s-äitseul		141db0b	Map NOT-MAPPED by records	Maternity infection screening order (HBsAg, HIV Ab, Treponema Ab); mapped to the prenatal panel of s-äit-seula[] and äit-seula[]	medium	2
 sae1		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 sae1,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
+saline		24e2f6a	Map NOT-MAPPED by records	Saline negative control reading (all values 0), not a patient result	medium	1
 satks,haj		b53329e	Map NOT-MAPPED by records	Local code that cannot be identified (no LongName, unit, values or flags)	high	1
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
