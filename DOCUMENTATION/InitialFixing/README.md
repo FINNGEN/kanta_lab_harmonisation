@@ -1228,3 +1228,23 @@ Left as they are: `b-pvk+neut[]` and `b-pvk+t+e[]` on 42870592 and `b-pvktkdr[]`
 their siblings.
 
 Result: 14 pairs MAPPED (62,060 records), none UNDECIDED. NOT-MAPPED 16,021 -> 16,007.
+
+## health-check-risks (`bcf6a10`)
+
+Pairs: the risk groups of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks:
+`sydäninfarktiriski`, `keuhkoahtaumatautiriski(tupakoivilla)`, `keuhkosyöpäriski(tupakoivilla)`,
+`krooninenmunuaistenvajaatoimintariski`, `tyypin2diabetesriski`, `alkoholimaksasairausriski`,
+`sydän-javerisuonitautiriski`, the 8 `,vertailu` versions (also `rasvamaksatautiriski,vertailu`; no
+`rasvamaksatautiriski` without it) and `metabolinenikä`, all with no unit.
+
+The risks have no value in Kanta, only abnormality flags; the report gives risk groups compared with people of the
+same age and sex, and the metabolic age is calculated from the disease risks (Terveystalo). `tyypin2diabetesriski` and
+`sydän-javerisuonitautiriski` are mapped to the concepts of their % siblings, 36031264 Diabetes 8Y risk [Likelihood]
+and 1988260 Cardiovascular disease 10Y risk [Likelihood] (the horizon is not stated: medium). The other 5 risks have no
+concept in the target (MI, COPD, alcoholic liver disease; only other named calculators for lung cancer and CKD) and are
+left UNDECIDED with their options. The 8 comparisons and `metabolinenikä` are left UNDECIDED with "Suggest IGNORE
+(Calculated risk index, not measured)", the reason of `down-riski` and `t18-riski`. No side effects.
+
+Result: 2 pairs MAPPED (38,195 records), 14 UNDECIDED (131,625 records; 9 of them Suggest IGNORE). NOT-MAPPED
+16,007 -> 15,991. The commit message of `bcf6a10` says "9 ,vertailu" and "12 Suggest IGNORE": the right counts are 8
+and 9.
