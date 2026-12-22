@@ -1964,9 +1964,9 @@ NOT-MAPPED	3045				0
 NOT-MAPPED	3053-sytol				0															
 NOT-MAPPED	30mgh	ug/l	ug/l		0															
 NOT-MAPPED	30mkors	nmol/l	nmol/l		0															
-NOT-MAPPED	3990ts-fnab				0															
+MAPPED	3990ts-fnab				3043109		33718-8	Cytology report of Tissue fine needle aspirate Cyto stain	LOINC	FALSE	Cytology report	Finding								
 NOT-MAPPED	3koivu	mm	mm		0															
-NOT-MAPPED	4034ts-abortti				0															
+UNDECIDED	4034ts-abortti				0	Ts-Abortti (4034, Aborttikudoksen dissektiotutkimus): autopsy-like dissection of an abortion specimen, no value. Options: 40768804 Tissue Pathology biopsy report or 4098214 Histopathology test (as ts-pad-3[]), or IGNORE as the autopsy codes (pt-obd-1[], Procedure concept, not a measurement); no products-of-conception pathology concept in the target														
 NOT-MAPPED	4037as-syto				0															
 NOT-MAPPED	4038bl-bal-1				0															
 NOT-MAPPED	4040bf-syto				0															
@@ -2155,7 +2155,7 @@ NOT-MAPPED	99119540fvc/brdil				0
 NOT-MAPPED	99119563no/papapapa-näytteenotto1				0															
 NOT-MAPPED	9916c-reaktiivinenproteiini,plasmasta				0															
 NOT-MAPPED	9928aspartaattiaminotransferaasi,plasmasta				0															
-NOT-MAPPED	9944ts-ngssca1				0															
+MAPPED	9944ts-ngssca1				3049172		48014-5	Sequence variation panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	Sequence variation panel	-					panel			
 NOT-MAPPED	9989glutamyylitransferaasi,plasmasta				0															
 NOT-MAPPED	99999				0															
 NOT-MAPPED	:f-dientamoebafragilisnukleiinihappo(kval)				0															
@@ -6074,7 +6074,7 @@ NOT-MAPPED	bm-tp53-d				0
 NOT-MAPPED	bm-trom	e9/l	e9/l		0															
 NOT-MAPPED	bm-tumsol	e9/l	e9/l		0															
 NOT-MAPPED	bm-vara				0															
-NOT-MAPPED	bm-vgh-ml				0															
+UNDECIDED	bm-vgh-ml				0	Code not identified (no LongName, value or Finnish source; not in the national pathology list); ts-vgh-ml[] and bm-vgh-ml[] are the same test on tissue and bone marrow. No concept can be chosen														
 NOT-MAPPED	bm-vi				0															
 NOT-MAPPED	bmdgsoluv				0															
 MAPPED	bmind	kg/m2	kg/m2		3038553		39156-5	Body mass index (BMI) [Ratio]	LOINC	FALSE	Body mass index (BMI)	Ratio				kg/m2	not in lab2clean; body mass index is reported in kg/m2	kg/m2	1	
@@ -11470,8 +11470,8 @@ NOT-MAPPED	kolonoskopia				0
 NOT-MAPPED	kolonoskopia,suolistosyöpäseulonta				0															
 NOT-MAPPED	kolonoskopia-näyte,suolisto-syöpäseulonta				0															
 MAPPED	kolonoskopiakoepalat				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
-NOT-MAPPED	kolonoskopianäyte,suolistosyöpäseulonta				0															
-NOT-MAPPED	kolonoskopianäytteenhistologinentutkimus				0															
+MAPPED	kolonoskopianäyte,suolistosyöpäseulonta				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
+UNDECIDED	kolonoskopianäytteenhistologinentutkimus				0	Suggest IGNORE (Histology/pathology procedure): free-text spelling of kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE (Histology/pathology procedure); the code ts-padcolo[] carries the colonoscopy histology														
 IGNORE	kolonoskopianäytteidenhistologinentutkimus				646837	Histology/pathology procedure														
 NOT-MAPPED	kolposkopiakoepalat				0															
 NOT-MAPPED	kolposkopianäytteidenhistologinentutk;biopsiat				0															
@@ -12921,9 +12921,9 @@ IGNORE	lisävast2				0	Non-test metadata/admin field
 NOT-MAPPED	lisävast3				0															
 NOT-MAPPED	lisävast4				0															
 NOT-MAPPED	lisävastau				0															
-NOT-MAPPED	lisävastaus,patologia				0															
+MAPPED	lisävastaus,patologia				3027805		22639-9	Pathology report supplemental reports Narrative	LOINC	FALSE	Path report.supplemental reports	Finding								
 NOT-MAPPED	lisävastaus2				0															
-NOT-MAPPED	lisävastaus2,patologia				0															
+MAPPED	lisävastaus2,patologia				3027805		22639-9	Pathology report supplemental reports Narrative	LOINC	FALSE	Path report.supplemental reports	Finding								
 NOT-MAPPED	lisävastaus2laskutuskuitatullenäytteelle				0															
 NOT-MAPPED	lisävastausjoaiemminvastatullenäytteelle				0															
 NOT-MAPPED	lisävastauslaskutuskuitatullenäytteelle				0															
@@ -16839,7 +16839,7 @@ NOT-MAPPED	patologiankonsultaatiopyyntö,valmisnäyte				0
 NOT-MAPPED	patologianlaskutus,päijät-häme				0															
 MAPPED	patologianlisälausunto				3027805		22639-9	Pathology report supplemental reports Narrative	LOINC	FALSE	Path report.supplemental reports	Finding								
 MAPPED	patologianlisävastaus				3027805		22639-9	Pathology report supplemental reports Narrative	LOINC	FALSE	Path report.supplemental reports	Finding								
-NOT-MAPPED	patologianlisävastaus1				0															
+MAPPED	patologianlisävastaus1				3027805		22639-9	Pathology report supplemental reports Narrative	LOINC	FALSE	Path report.supplemental reports	Finding								
 NOT-MAPPED	patologianlisävastaus2				0															
 NOT-MAPPED	patologianlisävastaus3				0															
 NOT-MAPPED	patologiannäytteenkäsittely				0															
@@ -25831,7 +25831,7 @@ MAPPED	sk-mrsavi				1091581		106044-1	Methicillin resistant Staphylococcus aureu
 IGNORE	sk-pad-if				3037320	Histology/pathology procedure	35347-4	Microscopic observation [Identifier] in Specimen by Immunofluorescence	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	sk-padihot				40768443		65754-4	Skin Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	sk-padlhot				0															
-NOT-MAPPED	sk-padnerv				0															
+MAPPED	sk-padnerv				40768443		65754-4	Skin Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	sk-para-o				0															
 MAPPED	sk-sien-vi				3002951		575-1	Fungus identified in Skin by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 MAPPED	sk-sieni,viljely				3002951		575-1	Fungus identified in Skin by Culture	LOINC	FALSE	Fungus	Presence or Identity								
@@ -26928,7 +26928,7 @@ NOT-MAPPED	tryptaasi,seerumi	ug/l	ug/l		0
 NOT-MAPPED	tryptaasi,seerumista	ug/l	ug/l		0															
 NOT-MAPPED	tryptofaani	umol/l	umol/l		0															
 MAPPED	ts-aa-o				3011035		10463-8	Amyloid A component Ag [Presence] in Tissue by Immune stain	LOINC	FALSE	Amyloid A component Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	ts-abortti				0															
+UNDECIDED	ts-abortti				0	Ts-Abortti (4034, Aborttikudoksen dissektiotutkimus): autopsy-like dissection of an abortion specimen, no value. Options: 40768804 Tissue Pathology biopsy report or 4098214 Histopathology test (as ts-pad-3[]), or IGNORE as the autopsy codes (pt-obd-1[], Procedure concept, not a measurement); no products-of-conception pathology concept in the target														
 NOT-MAPPED	ts-aches-o				0															
 NOT-MAPPED	ts-amyl-au				0															
 NOT-MAPPED	ts-amyl-ms				0															
@@ -26945,7 +26945,7 @@ NOT-MAPPED	ts-brovmut				0
 MAPPED	ts-ca1mut				43533999		73977-1	Cancer related multigene analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	Cancer related multigene analysis	Finding								
 NOT-MAPPED	ts-cafuus				0															
 IGNORE	ts-cc				0	Histology/pathology procedure														
-NOT-MAPPED	ts-colonoskopianäytteidenhistologinentutkimus				0															
+UNDECIDED	ts-colonoskopianäytteidenhistologinentutkimus				0	Suggest IGNORE (Histology/pathology procedure): free-text spelling of ts-kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE (Histology/pathology procedure); the code ts-padcolo[] carries the colonoscopy histology														
 MAPPED	ts-colotk				1091136		105059-0	Microscopic observation [Identifier] in Specimen	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	ts-colseul				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ts-crcmut				0															
@@ -26962,7 +26962,7 @@ NOT-MAPPED	ts-dnamut(kudosnäyte)				0
 NOT-MAPPED	ts-dnauut				0															
 NOT-MAPPED	ts-egfpika				0															
 MAPPED	ts-egfr-d				3009224		21665-5	EGFR gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	EGFR gene targeted mutation analysis	Presence or Identity								
-NOT-MAPPED	ts-egfrish				0															
+UNDECIDED	ts-egfrish				0	EGFR gene amplification by in situ hybridisation in tissue, no value; no EGFR amplification concept in the target. Options: 3049539 Genetic diseases [Identifier] by ISH (as ts-pad-ish[]), or 3009224 EGFR gene mutations (as ts-egfr-d[], but a mutation, not an amplification)														
 MAPPED	ts-elektronimikrosk.tutk.edeltävämuovil.valomikrosk.tutkimus				3964745		102034-6	Pathology report microscopic observation in Specimen	LOINC	FALSE	Path report.microscopic observation	Finding								
 NOT-MAPPED	ts-em-bl				0															
 NOT-MAPPED	ts-em-ko3				0															
@@ -26980,7 +26980,7 @@ NOT-MAPPED	ts-fishhem				0
 NOT-MAPPED	ts-fishtuu				0															
 NOT-MAPPED	ts-fishvar				0															
 MAPPED	ts-fnab				3043109		33718-8	Cytology report of Tissue fine needle aspirate Cyto stain	LOINC	FALSE	Cytology report	Finding								
-NOT-MAPPED	ts-fnab-p				0															
+MAPPED	ts-fnab-p				3043109		33718-8	Cytology report of Tissue fine needle aspirate Cyto stain	LOINC	FALSE	Cytology report	Finding								
 NOT-MAPPED	ts-fone				0															
 MAPPED	ts-gas1-tk				40768797		66114-0	Stomach Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 MAPPED	ts-gastroskopianäytteenhistologinentutkimus				40768797		66114-0	Stomach Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
@@ -27025,8 +27025,8 @@ IGNORE	ts-kiire				0	Histology/pathology procedure
 MAPPED	ts-kohdunlimakalvonhistologisenmateriaalintutkimus				40768796		66113-2	Uterus Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ts-kolonoskopianhistologinentutkimus				0															
 NOT-MAPPED	ts-kolonoskopiannäyte,suolistosyövänseulonta				0															
-NOT-MAPPED	ts-kolonoskopianäyte,suolisto-syöpäseulonta				0															
-NOT-MAPPED	ts-kolonoskopianäyte,suolistosyöpäseulonta				0															
+MAPPED	ts-kolonoskopianäyte,suolisto-syöpäseulonta				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
+MAPPED	ts-kolonoskopianäyte,suolistosyöpäseulonta				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ts-kolonoskopianäytteenhistologinentutkimus,1-3eriteltyäpientänäytettä				0															
 IGNORE	ts-kolonoskopianäytteidenhistologinentutkimus				646837	Histology/pathology procedure														
 MAPPED	ts-kolposkopianäytteidenhistologinentutkimus				40768442		65753-6	Cervix Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
@@ -27106,15 +27106,15 @@ NOT-MAPPED	ts-ngscomp				0
 NOT-MAPPED	ts-ngsmmt2				0															
 NOT-MAPPED	ts-ngspan				0															
 NOT-MAPPED	ts-ngspmt1				0															
-NOT-MAPPED	ts-ngssca1				0															
-NOT-MAPPED	ts-ngsshs1				0															
+MAPPED	ts-ngssca1				3049172		48014-5	Sequence variation panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	Sequence variation panel	-					panel			
+MAPPED	ts-ngsshs1				3049172		48014-5	Sequence variation panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	Sequence variation panel	-					panel			
 NOT-MAPPED	ts-ngssnt1				0															
 NOT-MAPPED	ts-ngssov1				0															
 NOT-MAPPED	ts-nkras-d				0															
 MAPPED	ts-nras-d				3022573		21720-8	NRAS gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	NRAS gene mutations tested for	Presence or Identity								
 NOT-MAPPED	ts-nras/braf-d				0															
 NOT-MAPPED	ts-nt1mut				0															
-NOT-MAPPED	ts-näytker				0															
+UNDECIDED	ts-näytker				0	Suggest IGNORE (Sample collection/processing code): tissue sample collection/handling order (batch: kudosnäytteen keräys), no value; not in the national pathology list														
 NOT-MAPPED	ts-obdhist				0															
 NOT-MAPPED	ts-ohutneulabiopsia				0															
 MAPPED	ts-ohutneulabiopsiatutkimus				3026439		10527-0	Microscopic observation [Identifier] in Tissue by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
@@ -27200,7 +27200,7 @@ IGNORE	ts-panel-l				0	Histology/pathology procedure
 NOT-MAPPED	ts-panel-m				0															
 NOT-MAPPED	ts-panel-s				0															
 NOT-MAPPED	ts-parf				0															
-NOT-MAPPED	ts-patlask				0															
+UNDECIDED	ts-patlask				0	Suggest IGNORE (Non-test metadata/admin field): pathology billing code (lask = laskutus), no value; not in the national pathology list														
 NOT-MAPPED	ts-pd-l1				0															
 NOT-MAPPED	ts-pd-l1immunohistokemiallinentutkimus				0															
 NOT-MAPPED	ts-pika2				0															
@@ -27216,8 +27216,8 @@ MAPPED	ts-resepto				3000481		10480-2	Estrogen+Progesterone receptor Ag [Presenc
 MAPPED	ts-reseptoritutkimus				3000481		10480-2	Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain	LOINC	FALSE	Estrogen+Progesterone receptor Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	ts-resii				0															
 MAPPED	ts-rinnanpaksuneulabiopsianhistologinentutkimus				40768793		66110-8	Breast Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
-NOT-MAPPED	ts-rintasyövänennustekijätutkimus				0															
-NOT-MAPPED	ts-rintasyövänennustetekijätutkimus				0															
+UNDECIDED	ts-rintasyövänennustekijätutkimus				0	Breast cancer prognostic factor study (ER, PR, HER2, Ki-67 on the tumour), no value. Options: 40768793 Breast Pathology biopsy report (as ts-padbrea[]) or 4035726 Immunohistochemistry procedure (as ts-pad-ih[]); no breast cancer marker panel in the target														
+UNDECIDED	ts-rintasyövänennustetekijätutkimus				0	Breast cancer prognostic factor study (ER, PR, HER2, Ki-67 on the tumour), no value. Options: 40768793 Breast Pathology biopsy report (as ts-padbrea[]) or 4035726 Immunohistochemistry procedure (as ts-pad-ih[]); no breast cancer marker panel in the target														
 NOT-MAPPED	ts-rintasyövänreseptoritutkimus				0															
 NOT-MAPPED	ts-rnafuus				0															
 NOT-MAPPED	ts-sakraas	u/gprot	u/gprot		0															
@@ -27241,7 +27241,7 @@ IGNORE	ts-tupa15	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit,
 IGNORE	ts-tupa15				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 NOT-MAPPED	ts-tupa500				0															
 NOT-MAPPED	ts-vartija				0															
-NOT-MAPPED	ts-vgh-ml				0															
+UNDECIDED	ts-vgh-ml				0	Code not identified (no LongName, value or Finnish source; not in the national pathology list); ts-vgh-ml[] and bm-vgh-ml[] are the same test on tissue and bone marrow. No concept can be chosen														
 NOT-MAPPED	ts-vmmut				0															
 IGNORE	ts-värj				3021269	Histology/pathology procedure	6471-7	Microscopic observation [Identifier] in Tissue by Other stain	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	ts-yksinkertainenhistologinentutkimus				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
