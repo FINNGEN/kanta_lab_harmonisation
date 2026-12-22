@@ -76,12 +76,23 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 8836		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 9944ts-ngssca1		564daf9	Map NOT-MAPPED by records	9944 Ts-NGSsCa1 with its number, NGS panel of somatic DNA mutations in tissue; mapped as ts-ngssca1[]	high	1
 :glutamyylitransferaasi-desialotransferriini-indeksi		85e88f1	Map NOT-MAPPED by records	Spelling of the GGT-CDT index (deciles 2.4-4.5), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
+ab-aktuaalibikarbonaatti-vt		fe497c5	Map NOT-MAPPED by records	POC arterial actual bicarbonate; same concept as ab-hco3	high	1
+ab-be-vt	mmol/l	fe497c5	Map NOT-MAPPED by records	POC arterial base excess in mmol/l; same concept as ab-be-vt[] and ab-be[mmol/l]	high	1
 ab-bio-0		5a66ade	Map NOT-MAPPED by records	Biobank arterial blood sample of the b-bio series, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio-0[]	high	1
+ab-emäsylimäärä		fe497c5	Map NOT-MAPPED by records	Unitless row of ab-emäsylimäärä, whose mmol/l row is on 3003396	high	1
 ab-erytrosyytit,tilavuusosuus	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+ab-happamuusaste-vt		fe497c5	Map NOT-MAPPED by records	POC arterial pH written out; same concept as ab-ph-vt[]	high	1
+ab-happikyllästeisyys(hemoglobiinin,osuustoimin	%	fe497c5	Map NOT-MAPPED by records	Arterial Hb O2 saturation written out; mapped like ab-hbo2sat[%] and its vb- twin (3024928)	high	1
+ab-happiosapaine-vt		fe497c5	Map NOT-MAPPED by records	POC arterial oxygen partial pressure written out; same concept as ab-po2-vt[]	high	1
 ab-hbo2		f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-hbo2	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+ab-het-oks		fe497c5	Map NOT-MAPPED by records	Arterial spot oximetry order; mapped to arterial O2 saturation like its venous twin vb-het-oks[] (3024928)	medium	1
+ab-hetasel		fe497c5	Map NOT-MAPPED by records	Urgent (heti) arterial acid-base order of the heta family; mapped to the arterial gas panel, suffix sel not decoded	low	1
+ab-hiilidioksidiosapaine-vt		fe497c5	Map NOT-MAPPED by records	POC arterial carbon dioxide partial pressure written out; same concept as ab-pco2-vt[]	high	1
 ab-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 ab-kalsium,ionisoitunut,eitilattava	mmol/l	d74442b				
+ab-kokonaishemoglobiini,verikaasuanalysaattorista		fe497c5	Map NOT-MAPPED by records	Unitless row of the arterial gas analyser total Hb, whose g/l row is on 3002173	high	1
+ab-kokonaishemoglobiiniverikaasuanalysaattorista	g/l	fe497c5	Map NOT-MAPPED by records	Spelling without comma of ab-kokonaishemoglobiini,verikaasuanalysaattorista[g/l] (3002173)	high	1
 ab-lämpö	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 ab-lämpöti	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 ab-lämpötila(he-tase)	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
@@ -89,10 +100,17 @@ ab-o2-sis		05bd082	Manual mapping differences	The batch concept 3017569 Oxygen c
 ab-o2-sis	%	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2-sis	ml/l	05bd082,6a3695f	Fix errors one by one	No rule from ml/l to % for Volume Fraction; added ml/l -> % x0.1 (119-202 ml/l = 12-20 vol%, as ab-o2-sis[%])	high	1
 ab-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+ab-o2sat1	%	fe497c5	Map NOT-MAPPED by records	Serial arterial O2 saturation (1st) in %; mapped like ab-o2sat[%]	high	1
+ab-o2sat2	%	fe497c5	Map NOT-MAPPED by records	Serial arterial O2 saturation (2nd) in %; mapped like ab-o2sat[%]	high	1
+ab-pco2-vt	kpa	fe497c5	Map NOT-MAPPED by records	POC arterial pCO2 in kPa; same concept as ab-pco2-vt[], deciles 3.5-5.6 kPa agree	high	1
 ab-ph	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+ab-po2-vt	kpa	fe497c5	Map NOT-MAPPED by records	POC arterial pO2 in kPa; same concept as ab-po2-vt[] and ab-po2[kpa], deciles 6.8-12.6 kPa agree	high	1
+ab-standardibikarbonaatti		fe497c5	Map NOT-MAPPED by records	Unitless row of ab-standardibikarbonaatti, whose mmol/l row is on 3014218	high	1
 ab-t	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 ab-temp		d7f6895,0755520	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ab-temp	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
+ab-vekapoc		fe497c5	Map NOT-MAPPED by records	Arterial POC blood gas order; mapped to the arterial gas panel like ab-vekaas[]	medium	1
+ab-verikaasuanalyysi(po2,pco2,ph,laskenta)		fe497c5	Map NOT-MAPPED by records	Basic arterial gas order (pO2, pCO2, pH, calculated); mapped like ab-verikaasuanalyysi,perus[]	high	1
 ab-vktemp		d7f6895,0755520	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 abcg2-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -abcg2 of the same pharmacogenetic panel; mapped to its concept	high	1
 afer-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
@@ -246,6 +264,7 @@ b-keton-sn	mmol/l	d7f6895,a288265	Batch error fixing	Blood ketones mapped to a U
 b-klebsiellaaerogenes		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-klebsiellapneumoniaegroup		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-kllfish		b2a88b4	Manual mapping differences	The batch concept 3966544 Chronic lymphocytic leukemia gene rearrangements in Blood or Marrow by FISH was in ERROR:SpecimenMismatch; took the hand mapping's 21493619 Chromosome 12 trisomy and chromosome region 11q22.3 and 13q14 and 17p13.1 deletion in Blood or Tissue by FISH, which has no error	medium	1
+b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	fe497c5	Map NOT-MAPPED by records	Total Hb from the gas analyser with the b- prefix (no blood type); mapped to Hb in Blood like b-hb-vt[g/l]	medium	1
 b-kpc,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-la	form	8455fb3	Fix errors one by one	form means no unit; deciles 2-16 and ranges 0-20 are mm/h, as b-la[mm/h] and b-la[mmol->mm/h]; unit fixed to mm/h	high	1
 b-la	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mm/h, checked against the deciles	high	1
@@ -385,6 +404,8 @@ c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives 
 c-solubl		24e2f6a	Map NOT-MAPPED by records	Cytology cell block (solublokki), a pathology procedure with no value or flag	medium	1
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+cb-het+nak		fe497c5	Map NOT-MAPPED by records	Urgent capillary gas with Na and K; mapped to the capillary gas panel like cb-heta+el[] (no capillary gas+electrolytes panel used)	medium	1
+cb-heta-mi		fe497c5	Map NOT-MAPPED by records	Urgent capillary acid-base order (heta, micro sample); mapped like cb-heta+el[] and cb-hetaypk[] (3022313)	medium	1
 cb-inr-hoi		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cb-inr-hoi	inr	05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cb-kalsium,ionisoitunut		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
@@ -393,6 +414,7 @@ cb-o2-sis		05bd082	Manual mapping differences	The batch concept 3004097 Oxygen c
 cb-o2-sis	%	05bd082	Manual mapping differences	The batch concept 3004097 Oxygen content in Capillary blood was in ERROR; took the hand mapping's 40767503 Oxygen content in Capillary blood by calculation, which has no error	medium	1
 cb-o2-sis	ml/l	05bd082,6a3695f	Fix errors one by one	No rule from ml/l to % for Volume Fraction; added ml/l -> % x0.1 (119-203 ml/l = 12-20 vol%, as cb-o2-sis[%])	high	1
 cb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+cb-pedveka		fe497c5	Map NOT-MAPPED by records	Paediatric capillary blood gas order; mapped to the capillary gas panel like cb-het-ion[]	medium	1
 cb-tt-inr		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cb-tt-inr	inr	05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cd4	%/lymf	3006e50	Batch error fixing	Unit %/lymf had no rule for Number Fraction; rule added (%/lymf = %)	high	1
@@ -1121,11 +1143,18 @@ vb-he-tase,p-na	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no co
 vb-he-tase,vb-beecf	mmol/l	a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 vb-he-tase-pika,p-k	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 vb-he-tase-pika,p-na	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+vb-hetapäi		fe497c5	Map NOT-MAPPED by records	Urgent venous acid-base order (heta, päivystys); mapped to the venous gas panel like vb-hetiogl[]	medium	1
+vb-hetasel		fe497c5	Map NOT-MAPPED by records	Urgent (heti) venous acid-base order of the heta family; mapped to the venous gas panel, suffix sel not decoded	low	1
+vb-hetoksi		fe497c5	Map NOT-MAPPED by records	Venous spot oximetry, a spelling of vb-het-oks[]; mapped to the same venous O2 saturation concept	medium	1
+vb-kokonaishemoglobiini,verikaasuanalysaattorista		fe497c5	Map NOT-MAPPED by records	Unitless row of the venous gas analyser total Hb, whose g/l row is on 3004119	high	1
 vb-o2-sis		6a3695f	Fix errors one by one	Empty-unit row moved with vb-o2-sis[%] to the Volume Fraction venous concept; the mol/L concept does not fit (reference range 13-18 is vol%)	medium	1
 vb-o2-sis	%	6a3695f				
 vb-o2-sis	ml/l	6a3695f	Fix errors one by one	Mixed units in one pair: D1-D3 8.1-18.5 are vol%, D4-D9 56-152 are ml/l; one conversion is 10x wrong for about a third of the records	high	1
 vb-o2-vol	%	6a3695f				
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+vb-standardibikarbonaatti		fe497c5	Map NOT-MAPPED by records	Unitless row of vb-standardibikarbonaatti, whose mmol/l row is on 3007628	high	1
+vb-vekapoc		fe497c5	Map NOT-MAPPED by records	Venous POC blood gas order; mapped to the venous gas panel like vb-hetiogl[]	medium	1
+verikaasuanalyysi,laaja,valtimoverestä		fe497c5	Map NOT-MAPPED by records	Extended arterial blood gas order; mapped like ab-verikaasuanalyysi,laaja[] (1988420)	high	1
 vi	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
