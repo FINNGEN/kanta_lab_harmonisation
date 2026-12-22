@@ -2,20 +2,54 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 ab-hbo2		f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-hbo2	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-kalsium,ionisoitunut,eitilattava	mmol/l	d74442b				
+ab-lämpö	°c	d7f6895				
+ab-lämpöti	°c	d7f6895				
+ab-lämpötila(he-tase)	°c	d7f6895				
 ab-o2-sis		05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2-sis	%	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2-sis	ml/l	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+ab-t	°c	d7f6895				
+ab-temp		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+ab-temp	°c	d7f6895				
+ab-vktemp		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ap-cl		b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-cl	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk		b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
+ap-k		d7f6895				
+ap-k	mmol/l	d7f6895				
 ap-kalium		05bd082	Manual mapping differences	The batch concept 3043409 Potassium [Moles/volume] in Arterial blood was in ERROR; took the hand mapping's 3023103 Potassium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-kalium	mmol/l	05bd082				
+ap-lakt		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+ap-lakt	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+ap-laktaat		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+ap-laktaat	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+ap-laktaatti	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ap-na		b2a88b4	Manual mapping differences	The batch concept 3043706 Sodium [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3043706 Sodium [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
+ap-nak		d7f6895				
 ap-natrium		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 3019550 Sodium [Moles/volume] in Serum or Plasma (hand mapping) rather than 3043706 Sodium [Moles/volume] in Arterial blood	medium	1
 ap-natrium	mmol/l	05bd082				
+ap-ph		d7f6895				
+ap-shco3		d7f6895				
+b-acinetobactercalcoaceticus-baumannii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-asyykar		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-cardiac,ckmb		d7f6895				
+b-cardiac,ckmb	ng/ml	d7f6895				
+b-crp-tth		d7f6895				
+b-crp-tth	mg/l	d7f6895				
+b-crppika		d7f6895				
+b-crppika	mg/l	d7f6895				
+b-cryptococcusneoformans/gattii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-ctx-m-geeni		d7f6895				
+b-enterobacterales		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-enterobactercloacaecomplex		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-enterococcusfaecalis		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-enterococcusfaecium		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-fidd-p	mg/l	d7f6895				
+b-fidd-pika	mg/l	d7f6895				
 b-ghb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-ghb-a1cv	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -48,14 +82,82 @@ b-hemoglobiini-a1c,glykoitunut	mmol/mol	aa46947	Manual mapping differences	HbA1c
 b-hemoglobiini-a1c,verestä	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hemoglobiini-a1c,vieritesti		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hemoglobiini-a1c,vieritesti	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+b-heparab		d7f6895				
+b-hepartp		d7f6895				
+b-hepartp	u/ml	d7f6895				
+b-imp,karbapenemaasigeeni		d7f6895				
+b-jcv-ab		d7f6895				
+b-jcvab		d7f6895				
+b-jxkoe		d7f6895				
+b-k-v	mmol/l	d7f6895				
+b-keto/pi	mmol/l	d7f6895				
+b-ketoaineet		d7f6895				
+b-keton-sn	mmol/l	d7f6895				
+b-klebsiellaaerogenes		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-klebsiellapneumoniaegroup		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-kllfish		b2a88b4	Manual mapping differences	The batch concept 3966544 Chronic lymphocytic leukemia gene rearrangements in Blood or Marrow by FISH was in ERROR:SpecimenMismatch; took the hand mapping's 21493619 Chromosome 12 trisomy and chromosome region 11q22.3 and 13q14 and 17p13.1 deletion in Blood or Tissue by FISH, which has no error	medium	1
+b-kpc,karbapenemaasigeeni		d7f6895				
+b-mcr-1-geeni		d7f6895				
+b-mito		d7f6895				
+b-mito.		d7f6895				
+b-ndm,karbapenemaasigeeni		d7f6895				
+b-niptdel		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-niptseu		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-nipttri		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-non-invasiivinenprenataalitutkimus,seulonta		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-oxa-48,karbapenemaasigeeni		d7f6895				
+b-pbnp-pt	ng/l	d7f6895				
+b-probnpo	ng/l	d7f6895				
+b-proteussp.		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-punasoluvasta-aineidentunnistus(neuvola)		d7f6895				
 b-pvk		3ef4328	Manual mapping differences	B-PVK is a blood count order: CBC panel, as in the hand mapping; the batch concept RDW came from copying the concept of b-pvk[%]	medium	1
 b-pvk+ne		d30854f	Errors from stability check	The second batch run left this blood count + neutrophils order unmapped because no LOINC panel matches it exactly; mapped to the CBC panel, as b-pvk+t[] is	medium	1
+b-ristaus		d7f6895				
+b-serratiamarcescens		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-sikiönrhd-veriryhmäsuojaustavarten		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-sikiörh		b2a88b4	Manual mapping differences	The batch concept 46236730 Fetal RhD antigen in Plasma cell-free DNA by MS.MALDI-TOF was in ERROR:SpecimenMismatch; took the hand mapping's 3034603 RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal, which has no error	medium	1
 b-sop.koe		b2a88b4	Manual mapping differences	The batch concept 3004592 Major crossmatch [Interpretation] was in ERROR:SpecimenMismatch; took the hand mapping's 3029396 Erythrocyte agglutination [Presence] in Blood, which has no error	medium	1
+b-sopivuuskoenäyte		d7f6895				
+b-sopivuusnäyte		d7f6895				
+b-sopkoe		d7f6895				
+b-sopnäyt		d7f6895				
+b-staphylococcusaureus		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-staphylococcusepidermidis		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-staphylococcuslugdunensis		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-staphylococcussp.		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-streptococcusagalactiae		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-streptococcuspyogenes		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-tni		d7f6895				
+b-tromabo		d7f6895				
+b-vana/b-geeni		d7f6895				
+b-vasseu2		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-verab-o		d7f6895				
+b-verensopivuuskoe		d7f6895				
+b-verensopivuuskoenäyte		d7f6895				
+b-veriryhmä,vasta-aineet,tunnistus		d7f6895				
+b-veriryhmävasta-aineet,raskaudenaikaiset		d7f6895				
+b-veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte)		d7f6895				
+b-veriryhmävasta-aineet,raskaudenaikaiset,seurantatutkimus		d7f6895				
+b-veriryhmävasta-aineet,tunnistus		d7f6895				
+b-vim,karbapenemaasigeeni		d7f6895				
+b-vrab-gr		d7f6895				
+b-vrab-ne		d7f6895				
+b-vrab-o		d7f6895				
+b-vrabgrs		d7f6895				
+b-vrabtnä		d7f6895				
+b-vrabtsp		d7f6895				
+b-vrabtu		d7f6895				
+b-vrabtu1		d7f6895				
+b-vrabtu4		d7f6895				
+b-vrabtu5		d7f6895				
+b-vrabtua		d7f6895				
+b-vrabtus		d7f6895				
 b-vthba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-xkoe		b2a88b4	Manual mapping differences	The batch concept 3004592 Major crossmatch [Interpretation] was in ERROR:SpecimenMismatch; took the hand mapping's 3044640 Blood type and Crossmatch panel - Blood, which has no error	medium	1
 b-xkoe	form	b2a88b4	Manual mapping differences	The batch concept 3004592 Major crossmatch [Interpretation] was in ERROR:SpecimenMismatch; took the hand mapping's 3044640 Blood type and Crossmatch panel - Blood, which has no error	medium	1
+b-xkoespr		d7f6895				
+b-xkoever		d7f6895				
+b-xveri		d7f6895				
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-inr-hoi		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
@@ -163,8 +265,17 @@ u-tubulep		05bd082	Manual mapping differences	The batch concept 3015023 Epitheli
 u-tubulep	u/field	05bd082	Manual mapping differences	The batch concept 1091888 Epithelial cells.renal [#/area] in Urine sediment was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 vb-hbo2	%	f89baa8				
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+vp-cl		d7f6895				
+vp-cl	mmol/l	d7f6895				
+vp-hco3st		d7f6895				
+vp-k		d7f6895				
+vp-k	mmol/l	d7f6895				
+vp-laktaat		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+vp-laktaat	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 vp-na		b2a88b4	Manual mapping differences	The batch concept 3041473 Sodium [Moles/volume] in Venous blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 vp-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3041473 Sodium [Moles/volume] in Venous blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
+vp-ph		d7f6895				
+vp-shco3		d7f6895				
 zb-o2-vol		05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	vol%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
