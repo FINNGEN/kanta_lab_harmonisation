@@ -352,10 +352,10 @@ l-erytroblastit	u/100le	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100le' un
 l-erytroblastit	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 la-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 li-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
-li-igg-ind		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
-li-igg-ind	index	a288265				
-li-igg-ind	osuus	a288265				
-li-igg-ind	ratio	a288265				
+li-igg-ind		a288265,0e9d6ba	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+li-igg-ind	index	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no target unit and no rule from ratio for property Ratio; the IgG index is a unitless ratio (deciles 0.40-0.93), target set to 1 with ratio -> 1 x1	high	1
+li-igg-ind	osuus	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no target unit and no rule from ratio for property Ratio; the IgG index is a unitless ratio (deciles 0.41-0.96), target set to 1 with ratio -> 1 x1	high	1
+li-igg-ind	ratio	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no target unit and no rule from ratio for property Ratio; the IgG index is a unitless ratio (deciles 0.37-0.88), target set to 1 with ratio -> 1 x1	high	1
 li-igg/alb	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 li-iglck-i		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-unäkö-s		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
