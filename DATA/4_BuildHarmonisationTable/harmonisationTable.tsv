@@ -2690,7 +2690,7 @@ MAPPED	alfa2-glob	g/l	g/l		3005229		2868-8	Alpha 2 globulin [Mass/volume] in Ser
 MAPPED	alfa2-glob				3005229		2868-8	Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Alpha 2 globulin	Mass Concentration	1094404	LG51637-3	Alpha 2 globulin|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean			
 MAPPED	alfa2-globuliini,seerumi,elektroforeesifraktio,osatutk.2522	g/l	g/l		3005229		2868-8	Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Alpha 2 globulin	Mass Concentration	1094404	LG51637-3	Alpha 2 globulin|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean	g/L	1	
 NOT-MAPPED	alfalakalb	u/ml	u/ml		0															
-NOT-MAPPED	alfalinoleenihappo	%	%		0															
+UNDECIDED	alfalinoleenihappo	%	%		0	Alpha-linolenic acid C18:3w3 as % of total fatty acids (serum fatty acid profile, % deciles 0.5-1.3, as eikosapentaeenihappo[%] 36303532); the target has no Alpha linolenate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3031177														
 NOT-MAPPED	alkaalinenfosfataasi(kela65)	u/l	u/l		0															
 NOT-MAPPED	alkal.fosfataasi,isoentsyymit				0															
 MAPPED	alkalinenfosfataasi	u/l	u/l		3035995		6768-6	Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Alkaline phosphatase	Catalytic Concentration	40652549	LG5665-7	Alkaline phosphatase|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean	U/L	1	
@@ -7129,7 +7129,7 @@ MAPPED	dientamoebafragilisnukleiinihappo(kval)				42868766		70295-1	Dientamoeba 
 NOT-MAPPED	diffuusiokapasiteetti,kertahengitysmenetelmä,ilmanlausunto				0															
 IGNORE	digiekgmak				3013512	Observation concept, not a measurement	11524-6	EKG study	LOINC	FALSE	EKG study	Finding								
 NOT-MAPPED	digoksiini,seerumista	ug/l	ug/l		0															
-NOT-MAPPED	dihomo-gamma-linoleenihappo	%	%		0															
+UNDECIDED	dihomo-gamma-linoleenihappo	%	%		0	Dihomo-gamma-linolenic acid C20:3w6 as % of total fatty acids (serum fatty acid profile, % deciles 0.9-1.8, as eikosapentaeenihappo[%] 36303532); the target has no Dihomogammalinolenate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3051398														
 NOT-MAPPED	dihydropyrimidiinidehydrogenaasi-geeninvariaatioidendna-tukimus				0															
 NOT-MAPPED	dio2-geeninrs225014t>c				0															
 NOT-MAPPED	dio2-geeninvariaatiotutkimus				0															
@@ -7666,9 +7666,9 @@ NOT-MAPPED	ehec(enterohemorraaginene.coli),nho,ulosteesta				0
 MAPPED	ehec(enterohemorraaginene.coli)nukl.haponos.osatutk8905				1469822		106554-9	Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection	LOINC	FALSE	Escherichia coli shiga-like toxin DNA	Presence or Threshold					isQualitative			
 MAPPED	ehecnho				1469822		106554-9	Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection	LOINC	FALSE	Escherichia coli shiga-like toxin DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	ehecviljelyjatoksiininosoitus				0															
-NOT-MAPPED	eikosadieenihappo	%	%		0															
+UNDECIDED	eikosadieenihappo	%	%		0	Eicosadienoic acid C20:2w6 as % of total fatty acids (serum fatty acid profile, % deciles 0.1-0.2, as eikosapentaeenihappo[%] 36303532); the target has no Eicosadienoate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 21491414														
 MAPPED	eikosapentaeenihappo	%	%		36303532		88997-2	Eicosapentaenoate (C20:5w3)/Fatty acids.C14-C24 in Serum or Plasma	LOINC	FALSE	Eicosapentaenoate/Fatty acids.C14-C24	Substance Fraction				%	lab2clean	%	1	
-NOT-MAPPED	eikoseenihappo	%	%		0															
+UNDECIDED	eikoseenihappo	%	%		0	Eicosenoic acid C20:1 as % of total fatty acids (serum fatty acid profile, % deciles 0.1-0.2, as eikosapentaeenihappo[%] 36303532); the target has no Eicosenoate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 21491419														
 NOT-MAPPED	eikäytössä	mg/l	mg/l		0															
 NOT-MAPPED	eikäytössä	ug/l	ug/l		0															
 NOT-MAPPED	eikäytössä				0															
@@ -9318,11 +9318,11 @@ NOT-MAPPED	fs-lipaasi	u/l	u/l		0
 MAPPED	fs-lipalat				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	fs-lipalat(rasvat+alat)				0															
 MAPPED	fs-lipider				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
-NOT-MAPPED	fs-lipidit	form	form		0															
+MAPPED	fs-lipidit	form		MEASUREMENT_UNIT 'form' marks a panel order (no values), not a unit; the panel has no unit, no conversion, same concept as fs-lipidit[]	1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 MAPPED	fs-lipidit	g/l	g/l		3003624		2569-2	Lipids [Mass/volume] in Serum	LOINC	FALSE	Lipids	Mass Concentration				mg/L	lab2clean	mg/L	1000	
-NOT-MAPPED	fs-lipidit	mmol/l	mmol/l		0															
+UNDECIDED	fs-lipidit	mmol/l	mmol/l		0	Mixed analytes in one pair: values under the lipid panel code (deciles 0.94-5.6 mmol/l, ~4 results per subject, ref 0-5) are the panel components (cholesterol, HDL, LDL, triglycerides) reported together, not one analyte. Options: 1761868 Lipid panel as fs-lipidit[] (gives PropertyUnitMismatch, the panel has no property; Ignore warning has no precedent) or Suggest IGNORE (Mixed scales, fractions and percent in one pair, as precedent for mixed pairs)														
 MAPPED	fs-lipidit	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as fs-lipidit[]	1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
-NOT-MAPPED	fs-lipidit	tehty	tehty		0															
+MAPPED	fs-lipidit	tehty		MEASUREMENT_UNIT 'tehty' (done) marks a panel order (no values), not a unit; the panel has no unit, no conversion, same concept as fs-lipidit[]	1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 MAPPED	fs-lipidit				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	fs-lipidit,paketti(kol,hdl,ldl,trigly)				0															
 MAPPED	fs-lipidit,paketti(kol,hdl,trigly,ldl)				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
@@ -9491,7 +9491,7 @@ MAPPED	gamma-glob	g/l	g/l		3023465		2874-6	Gamma globulin [Mass/volume] in Serum
 MAPPED	gamma-glob				3023465		2874-6	Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Gamma globulin	Mass Concentration	1990630	LG51332-1	Gamma globulin|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean			
 NOT-MAPPED	gamma-globuliini()	%	%		0															
 MAPPED	gamma-globuliini,seerumi,elektroforeesifraktio,osatutk.2522	g/l	g/l		3023465		2874-6	Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Gamma globulin	Mass Concentration	1990630	LG51332-1	Gamma globulin|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean	g/L	1	
-NOT-MAPPED	gamma-linoleenihappo	%	%		0															
+UNDECIDED	gamma-linoleenihappo	%	%		0	Gamma-linolenic acid C18:3w6 as % of total fatty acids (serum fatty acid profile, % deciles 0.2-0.6, as eikosapentaeenihappo[%] 36303532); the target has no Gamma linolenate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3031167														
 NOT-MAPPED	gammaglob	g/l	g/l		0															
 NOT-MAPPED	gammaglobuliini	g/l	g/l		0															
 NOT-MAPPED	gammaglobuliini,fraktio,seerumi	g/l	g/l		0															
@@ -13793,7 +13793,7 @@ NOT-MAPPED	myocap,lihasdystrofioihinjamyopatioihinkohdistettugeenipaneeli				0
 NOT-MAPPED	myoglobiini	ug/l	ug/l		0															
 UNDECIDED	myosiittitutkimus,vasta-aineet				0	Myositis antibody panel order (S -Myosiittitutkimus, vasta-aineet; no values), as s-myosab: the target has no myositis Ab panel. Options: none in the target; 1176189 Extractable nuclear antigen Ab.IgG panel is a different panel; the results are in the component codes (jo-1, mda5, tif1y, ...)														
 MAPPED	mypnnho				3002482		29257-3	Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma pneumoniae DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	myristiinihappo	%	%		0															
+UNDECIDED	myristiinihappo	%	%		0	Myristic acid C14:0 as % of total fatty acids (serum fatty acid profile, % deciles 0.5-1.6, as eikosapentaeenihappo[%] 36303532); the target has no Myristate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032613														
 NOT-MAPPED	myvoplasmagenitalium,nukleiinihappo(kval)				0															
 NOT-MAPPED	n-otto				0															
 MAPPED	n-terminaalinenpro-bnp(nt-probnp)	ng/l	ng/l		3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
@@ -14248,7 +14248,7 @@ MAPPED	oksikodoni				3007534		32101-8	oxyCODONE [Presence] in Specimen	LOINC	FAL
 NOT-MAPPED	oksikodoni,kval,osatutk11880				0															
 NOT-MAPPED	oksikodoniportinhuumeseulaavarten				0															
 NOT-MAPPED	oksim				0															
-NOT-MAPPED	oleiinihappo	%	%		0															
+UNDECIDED	oleiinihappo	%	%		0	Oleic acid C18:1w9 as % of total fatty acids (serum fatty acid profile, % deciles 18.6-26.3, as eikosapentaeenihappo[%] 36303532); the target has no Oleate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3031429														
 NOT-MAPPED	oma				0															
 NOT-MAPPED	oma,pvk+t	e12/l	e12/l		0															
 NOT-MAPPED	oma,pvk+t	e9/l	e9/l		0															
@@ -14437,8 +14437,8 @@ NOT-MAPPED	omapikanieluviljely				0
 NOT-MAPPED	omaverenketoaineet	1	1		0															
 NOT-MAPPED	omaverenketoaineet				0															
 NOT-MAPPED	omavirtsanliuskatutkimus				0															
-NOT-MAPPED	omega3-rasvahappojenkokonaismäärä	%	%		0															
-NOT-MAPPED	omega6-rasvahappojenkokonaismäärä	%	%		0															
+UNDECIDED	omega3-rasvahappojenkokonaismäärä	%	%		0	Total omega-3 fatty acids as % of total fatty acids (serum fatty acid profile, % deciles 4.1-9.5, as eikosapentaeenihappo[%] 36303532); the target has no Omega 3 fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032325; 36303453 Omega-3 (EPA+DHA) index covers only EPA+DHA														
+UNDECIDED	omega6-rasvahappojenkokonaismäärä	%	%		0	Total omega-6 fatty acids as % of total fatty acids (serum fatty acid profile, % deciles 32.4-43.8, as eikosapentaeenihappo[%] 36303532); the target has no Omega 6 fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032337														
 MAPPED	omega6/omega3suhdeluku				3053248		48382-6	Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Molar ratio] in Serum or Plasma	LOINC	FALSE	Fatty acids.omega 6/Fatty acids.omega 3	Substance Ratio								
 NOT-MAPPED	omena	u/ml	u/ml		0															
 NOT-MAPPED	omena				0															
@@ -16741,8 +16741,8 @@ NOT-MAPPED	paksuneulabiopsia				0
 MAPPED	paksuneulabiopsianhistologinentutkimus				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	paksuneulanäyte,kudosnos				0															
 MAPPED	paksupisar				3019631		637-9	Plasmodium sp identified in Blood by Thick film	LOINC	FALSE	Plasmodium sp	Presence or Identity								
-NOT-MAPPED	palmitiinihappo	%	%		0															
-NOT-MAPPED	palmitoleiinihappo	%	%		0															
+UNDECIDED	palmitiinihappo	%	%		0	Palmitic acid C16:0 as % of total fatty acids (serum fatty acid profile, % deciles 20-26.6, as eikosapentaeenihappo[%] 36303532); the target has no Palmitate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3031146														
+UNDECIDED	palmitoleiinihappo	%	%		0	Palmitoleic acid C16:1w7 as % of total fatty acids (serum fatty acid profile, % deciles 1-3.2, as eikosapentaeenihappo[%] 36303532); the target has no Palmitoleate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3031157														
 NOT-MAPPED	palvelumaksu				0															
 NOT-MAPPED	pan-dermatofyytti,nukleiinihaponosoitus				0															
 NOT-MAPPED	pan-dermatofyytti,nukleiinihappo(kval)				0															
@@ -22352,7 +22352,7 @@ MAPPED	s-kem10.1				4078134		275711006	Serum chemistry test	SNOMED	FALSE	Substan
 UNDECIDED	s-kemkäs				0	Suggest IGNORE (Sample collection/processing code): chemical/chemistry handling of a serum sample (käsittely), not a lab result; no value, test_outcome N only; as s-prkäsit[] (IGNORE)														
 NOT-MAPPED	s-kemtutk				0															
 NOT-MAPPED	s-keram				0															
-NOT-MAPPED	s-kertatyydyttymättömienrasvahappojensuhdekoko	%	%		0															
+UNDECIDED	s-kertatyydyttymättömienrasvahappojensuhdekoko	%	%		0	Serum monounsaturated fatty acids as % of total fatty acids (deciles 22.4-28.4), as s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%] 36305503; the target has no Monounsaturated fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032911														
 MAPPED	s-kertatyydyttymättömätrasvahapot	mmol/l	mmol/l		3032911		35176-7	Monounsaturated fatty acids [Moles/volume] in Serum or Plasma	LOINC	FALSE	Monounsaturated fatty acids	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	s-kerulo	g/l	g/l		3022756		2064-4	Ceruloplasmin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Ceruloplasmin	Mass Concentration				mg/L	lab2clean	mg/L	1000	
 MAPPED	s-kerulo	mg/l	mg/l		3022756		2064-4	Ceruloplasmin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Ceruloplasmin	Mass Concentration				mg/L	lab2clean	mg/L	1	
@@ -23107,8 +23107,8 @@ NOT-MAPPED	s-mogab	titre	titre		0
 MAPPED	s-mogab				37020271		91544-7	Myelin oligodendrocyte glycoprotein Ab [Titer] in Serum by Cell binding immunofluorescent assay	LOINC	FALSE	Myelin oligodendrocyte glycoprotein Ab	Titer				1	lab2clean			
 MAPPED	s-monab-o				3033533		31418-7	Heterophile Ab [Presence] in Serum	LOINC	FALSE	Heterophile Ab	Presence or Threshold					isQualitative			
 MAPPED	s-monabo				3033533		31418-7	Heterophile Ab [Presence] in Serum	LOINC	FALSE	Heterophile Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-monityydyttymättömienrasvahappojensuhdekerta				0															
-NOT-MAPPED	s-monityydyttymättömienrasvahappojensuhdekokon	%	%		0															
+UNDECIDED	s-monityydyttymättömienrasvahappojensuhdekerta				0	Serum ratio of polyunsaturated to monounsaturated fatty acids (deciles 1.42-2.1, no unit), sibling of the s- fatty acid codes; the target has no PUFA/MUFA ratio concept and none exists in LOINC (Hecate); options: a PUFA/MUFA ratio concept if one is added to the target														
+UNDECIDED	s-monityydyttymättömienrasvahappojensuhdekokon	%	%		0	Serum polyunsaturated fatty acids as % of total fatty acids (deciles 39.4-47.4), as s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%] 36305503; the target has no Polyunsaturated fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032924														
 NOT-MAPPED	s-monityydyttymättömienrasvahappojensuhdekokon				0															
 MAPPED	s-monityydyttymättömätrasvahapot	mmol/l	mmol/l		3032924		35177-5	Polyunsaturated fatty acids [Moles/volume] in Serum or Plasma	LOINC	FALSE	Polyunsaturated fatty acids	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	s-monityydyttymättömätrasvahapot				0															
@@ -23445,10 +23445,10 @@ NOT-MAPPED	s-olantsapiini				0
 MAPPED	s-om5glie	u/ml	u/ml		40761846		58752-7	Wheat recombinant (rTri a) 19 IgE Ab [Units/volume] in Serum	LOINC	FALSE	Wheat (Triticum aestivum) recombinant (rTri a) 19 IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-om5glie				40761846		58752-7	Wheat recombinant (rTri a) 19 IgE Ab [Units/volume] in Serum	LOINC	FALSE	Wheat (Triticum aestivum) recombinant (rTri a) 19 IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 MAPPED	s-omega-3-rasvahapot	mmol/l	mmol/l		3032325		35178-3	Omega 3 fatty acids (w3) [Moles/volume] in Serum or Plasma	LOINC	FALSE	Omega 3 fatty acids (w3)	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
-NOT-MAPPED	s-omega-3-rasvahappojensuhdekokonaisrasvahappoi	%	%		0															
+UNDECIDED	s-omega-3-rasvahappojensuhdekokonaisrasvahappoi	%	%		0	Serum omega-3 fatty acids as % of total fatty acids (deciles 3.6-6.8), as s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%] 36305503; the target has no Omega 3 fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032325; 36303453 Omega-3 (EPA+DHA) index covers only EPA+DHA														
 MAPPED	s-omega-6-rasvahapot	mmol/l	mmol/l		3032337		35179-1	Omega 6 fatty acids (w6) [Moles/volume] in Serum or Plasma	LOINC	FALSE	Omega 6 fatty acids (w6)	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	s-omega-6-rasvahapot				0															
-NOT-MAPPED	s-omega-6-rasvahappojensuhdekokonaisrasvahappoi	%	%		0															
+UNDECIDED	s-omega-6-rasvahappojensuhdekokonaisrasvahappoi	%	%		0	Serum omega-6 fatty acids as % of total fatty acids (deciles 34.3-42), as s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%] 36305503; the target has no Omega 6 fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032337														
 NOT-MAPPED	s-omega-6-rasvahappojensuhdekokonaisrasvahappoi				0															
 MAPPED	s-omega-6-rasvahappojensuhdenomega-3-rasvahappo				3053248		48382-6	Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Molar ratio] in Serum or Plasma	LOINC	FALSE	Fatty acids.omega 6/Fatty acids.omega 3	Substance Ratio								
 MAPPED	s-omenae	u/ml	u/ml		3033893		6021-0	Apple IgE Ab [Units/volume] in Serum	LOINC	FALSE	Apple (Malus sylvestris) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
@@ -24064,7 +24064,7 @@ NOT-MAPPED	s-rarah9eosatutkimus				0
 NOT-MAPPED	s-raskaudenaikainenbiopankkinäyte				0															
 MAPPED	s-raskaudenaikaisetinfektioseulonnat				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-raskauteenliittyväplasmaproteiinia				0															
-NOT-MAPPED	s-rasvahappotasapaino				0															
+UNDECIDED	s-rasvahappotasapaino				0	Serum fatty acid balance (rasvahappotasapaino) of the s- fatty acid profile, an index of deciles 52-89 with no unit; its formula is not known (no Finnish source found) and the target has no fatty acid balance or index concept; options: none in the target														
 MAPPED	s-rbere1e	u/ml	u/ml		40767663		64963-2	Brazil Nut recombinant (rBer e) 1 IgE Ab [Units/volume] in Serum	LOINC	FALSE	Brazil Nut (Bertholletia excelsa) recombinant (rBer e) 1 IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 NOT-MAPPED	s-rbere1e				0															
 NOT-MAPPED	s-rbetv1e	u/ml	u/ml		0															
@@ -25216,7 +25216,7 @@ NOT-MAPPED	s-tyroksiini,vapaapakettiin	pmol/l	pmol/l		0
 NOT-MAPPED	s-tyroksiini,vapaatth	pmol/l	pmol/l		0															
 MAPPED	s-tyrosiini	mmol/l	mmol/l		3004955		20660-7	Tyrosine [Moles/volume] in Serum or Plasma	LOINC	FALSE	Tyrosine	Substance Concentration				umol/L	lab2clean	umol/L	1000	
 MAPPED	s-tyydyttyneetrasvahapot	mmol/l	mmol/l		3032897		35175-9	Saturated fatty acids [Moles/volume] in Serum or Plasma	LOINC	FALSE	Saturated fatty acids	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
-NOT-MAPPED	s-tyydyttyneidenrasvahappojensuhdekokonaisrasv	%	%		0															
+UNDECIDED	s-tyydyttyneidenrasvahappojensuhdekokonaisrasv	%	%		0	Serum saturated fatty acids as % of total fatty acids (deciles 29-33.4), as s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%] 36305503; the target has no Saturated fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032897														
 MAPPED	s-tyypin2diabetesriski	%	%		36031264		95546-8	Diabetes 8Y risk [Likelihood] Calculation	LOINC	FALSE	Diabetes 8Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %	%	1	
 MAPPED	s-tyypin2diabetesriskinpisteytys				36659912		94560-0	Diabetes risk [Score] Calculated	LOINC	FALSE	Diabetes risk	Score								
 MAPPED	s-ucrp	mg/l	mg/l		3010156		30522-7	C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	C reactive protein	Mass Concentration				mg/L	lab2clean	mg/L	1	
@@ -26057,9 +26057,9 @@ NOT-MAPPED	staphylococcusepidermidis,nukleiinihaponosoitusosatutk.				0
 NOT-MAPPED	staphylococcuslugdunensis,nukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	staphylococcussp.,nukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	statiinienaih.myopatia,dna-tutkimus,veri				0															
-NOT-MAPPED	stearidonihappo	%	%		0															
-NOT-MAPPED	stearidonihappo				0															
-NOT-MAPPED	steariinihappo	%	%		0															
+UNDECIDED	stearidonihappo	%	%		0	Stearidonic acid C18:4w3 as % of total fatty acids (serum fatty acid profile, % deciles 0.02-0.07, as eikosapentaeenihappo[%] 36303532); the target has no Stearidonate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property														
+UNDECIDED	stearidonihappo				0	Stearidonic acid C18:4w3 of the serum fatty acid profile without unit (N flags only, no values), the unitless row of stearidonihappo[%]; the target has no stearidonate concept (fraction or concentration); options: a stearidonate fraction concept if one is added to the target, then as stearidonihappo[%]														
+UNDECIDED	steariinihappo	%	%		0	Stearic acid C18:0 as % of total fatty acids (serum fatty acid profile, % deciles 5.9-7.8, as eikosapentaeenihappo[%] 36303532); the target has no Stearate/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3031148 Octadecanoate														
 NOT-MAPPED	stenotrophomonasmaltophilia,nukleiinihaponosoitusosatutk.				0															
 MAPPED	steptococcuspneumoniae,nukleiinihappo(kval),likvori				21493353		82187-6	Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection	LOINC	FALSE	Streptococcus pneumoniae DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	sternaalinäytteenotto				0															
