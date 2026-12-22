@@ -32,6 +32,8 @@ afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usab
 afer-mns	e8/kg	6c08596	Fix errors one by one	The MNC dose concept had no target unit; it gets 10*8/kg with an e8/kg x1 rule (deciles 2.3-6.9 x10^8/kg)	high	1
 afer-mnst	e9/tuote	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e9/tuote' unitFixed to e9; Unit e9 had no rule for Number (count); rule added (e9 = 10*9)	high	1
 aika/ed.virt		0755520				
+alkoholimaksasairausriski		bcf6a10	Map NOT-MAPPED by records	Alcoholic liver disease risk group; the target has no such risk concept; left undecided, Suggest IGNORE as an option	high	1
+alkoholimaksasairausriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 ap-cl		b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-cl	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk		b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
@@ -410,6 +412,10 @@ hoitajienhemoglobiini-a1c		aa46947	Manual mapping differences	HbA1c reported as 
 hoitajienhemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 kardiolipiini,iggvasta-aineet,plasma	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 kardiolipiini,igmvasta-aineet,plasma	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+keuhkoahtaumatautiriski(tupakoivilla)		bcf6a10	Map NOT-MAPPED by records	COPD risk group (smokers) of the blood-test risk report; the target has no COPD risk concept; left undecided, Suggest IGNORE as an option	high	1
+keuhkoahtaumatautiriski(tupakoivilla),vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+keuhkosyöpäriski(tupakoivilla)		bcf6a10	Map NOT-MAPPED by records	Lung cancer risk group (smokers); the target has only other named calculators (QCancer, PLCOm2012); left undecided, Suggest IGNORE as an option	high	1
+keuhkosyöpäriski(tupakoivilla),vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 kol-hdl/kol	mmol/l	020e472,3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 kol.kvot		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kol/hdl		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -423,6 +429,8 @@ kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Choleste
 kreatiniini		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	mmol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	umol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+krooninenmunuaistenvajaatoimintariski		bcf6a10	Map NOT-MAPPED by records	Chronic kidney disease risk group; the target has no fitting CKD risk concept (QKidney is another model); left undecided, Suggest IGNORE as an option	high	1
+krooninenmunuaistenvajaatoimintariski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 l-erblast	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100le	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100le' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
@@ -443,6 +451,7 @@ ly-cd4/cd8		05bd082
 ly-t-cd4/8	ratio	05bd082				
 ly-tbspota	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
 ly-tbspotb	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
+metabolinenikä		bcf6a10	Map NOT-MAPPED by records	Metabolic age (years) calculated from the disease risks; not a lab measurement, no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 myeliiniinassosioituvaglykoproteiini,vasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-6 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 no-ex		e97fdba				
@@ -553,6 +562,7 @@ rakkoaika		0755520
 rakkoaika	h	0755520				
 rasvahappoprofiili		d53ec3c	Fix errors one by one	Unprefixed fatty acid profile order had no concept; mapped to the Serum or Plasma fatty acid panel the batch chose for its paketti unit (no specimen in the code)	medium	1
 rasvahappoprofiili	paketti	d53ec3c	Fix errors one by one	'paketti' marks a fatty acid panel order, not a unit; unit fixed to empty and rasvahappoprofiili[] mapped to the panel the batch chose	medium	1
+rasvamaksatautiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 retikulosyytit(lask.)	e9/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 10*9/L	high	1
 retikulosyytit,indeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-1.7 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 retikulosyytit,tuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-2.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
@@ -678,6 +688,10 @@ seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable uni
 sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+sydän-javerisuonitautiriski		bcf6a10	Map NOT-MAPPED by records	Cardiovascular disease risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the CVD risk concept of s-sydäntautiriski[%] and s-kvriski[]	medium	1
+sydän-javerisuonitautiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+sydäninfarktiriski		bcf6a10	Map NOT-MAPPED by records	Myocardial infarction risk group; no infarction risk concept in the target, only broader ones (4201940, 1988260); left undecided for a person to choose or IGNORE	medium	1
+sydäninfarktiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix errors one by one	osuus is a fraction (deciles 0.09-0.43); unit fixed to ratio as fs-trfesat[osuus->ratio], converted x100 to %	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 ts-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
@@ -691,6 +705,8 @@ ts-padendo	form	66c8627	Fix errors one by one	The [] row of the same pathology r
 ts-padkolp	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
 ts-tupa15	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 tu-fish	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+tyypin2diabetesriski		bcf6a10	Map NOT-MAPPED by records	Type 2 diabetes risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the diabetes risk concept of s-tyypin2diabetesriski[%]	medium	1
+tyypin2diabetesriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 u-alb-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-alb-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-annat	u/field	66c8627	Fix errors one by one	Other elements of the urine sediment is a finding with no count concept in the target; only 10-12 records carry 0; unit removed so the pair joins the [] row of the test	medium	1
 u-bakteerintunnistusjaherkkyys		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
