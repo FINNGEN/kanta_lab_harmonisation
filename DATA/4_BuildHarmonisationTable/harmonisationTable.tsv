@@ -1025,7 +1025,7 @@ NOT-MAPPED	-nt.	mm	mm		0
 MAPPED	-nudt15				1002050		93194-9	NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	NUDT15 gene targeted mutation analysis	Presence or Identity								
 NOT-MAPPED	-nudt15-geeninnukleotidivariaatiot,dna-tutkimus				0															
 NOT-MAPPED	-nukleiinihappoinsitu-hybridisaatio,fish-menetelmä				0															
-NOT-MAPPED	-nxp2				0															
+UNDECIDED	-nxp2				0	Anti-NXP2 (MORC3) Ab of the myositis line-blot panel, qualitative (NEG/POS, no unit). Options: 648947 NXP-2 Ab [Presence] in Serum or Plasma, the right concept but not in the target (gap); no other NXP2 concept exists. Map to 648947 once it is added to the target														
 NOT-MAPPED	-näyspr2				0															
 MAPPED	-näythem				3004309		20393-5	Sample hemolyzed [Presence] of Serum or Plasma Qualitative	LOINC	FALSE	Sample hemolyzed	Presence or Threshold					isQualitative			
 NOT-MAPPED	-näytkäs				0															
@@ -1276,7 +1276,7 @@ NOT-MAPPED	-s-proteinaasi,vasta-aineet,pika				0
 MAPPED	-s.aureus-viljely,nenästä				1761890		100897-8	Staphylococcus aureus [Presence] in Specimen by Organism specific culture	LOINC	FALSE	Staphylococcus aureus	Presence or Threshold					isQualitative			
 MAPPED	-s.yht.	e6	e6		1469793		107184-4	Spermatozoa [#] in Semen	LOINC	FALSE	Spermatozoa	Number (count)				10*6	lab2clean	10*6	1	
 NOT-MAPPED	-s.yht.				0															
-NOT-MAPPED	-sae1				0															
+MAPPED	-sae1				42529598		82440-9	SUMO-activating enzyme subunit 1 Ab [Presence] in Serum by Line blot	LOINC	FALSE	SUMO-activating enzyme subunit 1 Ab	Presence or Threshold					isQualitative			
 MAPPED	-sameus				3025856		20513-8	Turbidity [Presence] of Body fluid Qualitative	LOINC	FALSE	Turbidity	Presence or Threshold					isQualitative			
 NOT-MAPPED	-sbrenho				0															
 NOT-MAPPED	-sbrenho(-scopulariopsisbrevicaulisnho)				0															
@@ -1388,7 +1388,7 @@ NOT-MAPPED	-tetyöun				0
 MAPPED	-tffesat	%	%		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	1	
 MAPPED	-tffesat				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
 MAPPED	-th/to(ib)				21494125		81743-7	Th-To Ab [Presence] in Serum by Line blot	LOINC	FALSE	Th-To Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	-tif1y				0															
+MAPPED	-tif1y				42528593		82448-2	TIF1-gamma Ab [Presence] in Serum by Line blot	LOINC	FALSE	TIF1-gamma Ab	Presence or Threshold					isQualitative			
 MAPPED	-tilav.	ml	ml		3001894		3160-9	Volume of Semen	LOINC	FALSE	Specimen volume	Volume				mL	lab2clean	mL	1	
 MAPPED	-tintnho				3964938		101756-5	Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton interdigitale DNA	Presence or Threshold					isQualitative			
 MAPPED	-tmennho				3965321		101757-3	Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton mentagrophytes DNA	Presence or Threshold					isQualitative			
@@ -13331,7 +13331,7 @@ NOT-MAPPED	mcr-1-geeni,nukleiinihaponosoitusosatutk.				0
 MAPPED	mcv	fl	fl		3024731		30428-7	MCV [Entitic mean volume] in Red Blood Cells	LOINC	FALSE	Observation	Entitic mean volume				fL	lab2clean	fL	1	
 MAPPED	mcv				3024731		30428-7	MCV [Entitic mean volume] in Red Blood Cells	LOINC	FALSE	Observation	Entitic mean volume				fL	lab2clean			
 MAPPED	mda5				42529582		82424-3	MDA5 Ab [Presence] in Serum by Line blot	LOINC	FALSE	MDA5 Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	mda5,vasta-aine				0															
+MAPPED	mda5,vasta-aine				42529582		82424-3	MDA5 Ab [Presence] in Serum by Line blot	LOINC	FALSE	MDA5 Ab	Presence or Threshold					isQualitative			
 MAPPED	mdma				3041060		40481-4	Methylenedioxymethamphetamine [Presence] in Specimen	LOINC	FALSE	Methylenedioxymethamphetamine	Presence or Threshold					isQualitative			
 NOT-MAPPED	mdma(kval)				0															
 NOT-MAPPED	meca/c-geeni,nukleiinihaponosoitusosatutk.				0															
@@ -13791,7 +13791,7 @@ NOT-MAPPED	mykoplasma,vasta-aineet(cf)/virus,laaj				0
 NOT-MAPPED	mykoplasmapneumoniae,nukleiinihappo(kval)				0															
 NOT-MAPPED	myocap,lihasdystrofioihinjamyopatioihinkohdistettugeenipaneeli				0															
 NOT-MAPPED	myoglobiini	ug/l	ug/l		0															
-NOT-MAPPED	myosiittitutkimus,vasta-aineet				0															
+UNDECIDED	myosiittitutkimus,vasta-aineet				0	Myositis antibody panel order (S -Myosiittitutkimus, vasta-aineet; no values), as s-myosab: the target has no myositis Ab panel. Options: none in the target; 1176189 Extractable nuclear antigen Ab.IgG panel is a different panel; the results are in the component codes (jo-1, mda5, tif1y, ...)														
 MAPPED	mypnnho				3002482		29257-3	Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma pneumoniae DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	myristiinihappo	%	%		0															
 NOT-MAPPED	myvoplasmagenitalium,nukleiinihappo(kval)				0															
@@ -14194,8 +14194,8 @@ NOT-MAPPED	nudt15-geeninnukleotidivariaa				0
 MAPPED	nudt15-geeninnukleotidivariaatiot,dna-tutkimus				1002050		93194-9	NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	NUDT15 gene targeted mutation analysis	Presence or Identity								
 NOT-MAPPED	nukleiinihappoinsitu-hybridisaatio,fish-menetelmä				0															
 NOT-MAPPED	nurminata	u/ml	u/ml		0															
-NOT-MAPPED	nxp2				0															
-NOT-MAPPED	nxp2,vasta-aine				0															
+UNDECIDED	nxp2				0	Anti-NXP2 (MORC3) Ab of the myositis line-blot panel, qualitative (NEG/POS, no unit). Options: 648947 NXP-2 Ab [Presence] in Serum or Plasma, the right concept but not in the target (gap); no other NXP2 concept exists. Map to 648947 once it is added to the target														
+UNDECIDED	nxp2,vasta-aine				0	Anti-NXP2 (MORC3) Ab of the myositis line-blot panel, qualitative (NEG/POS, no unit). Options: 648947 NXP-2 Ab [Presence] in Serum or Plasma, the right concept but not in the target (gap); no other NXP2 concept exists. Map to 648947 once it is added to the target														
 NOT-MAPPED	näkös				0															
 MAPPED	näköseula				4239582		363983007	Visual acuity	SNOMED	FALSE										
 NOT-MAPPED	näkötutkimus:värinäkö(testikirja)				0															
@@ -22604,12 +22604,12 @@ NOT-MAPPED	s-kryoglobuliinien(kryoproteiinien)osoittaminen				0
 MAPPED	s-kryopre	g/l	g/l		21491868		78989-1	Cryoglobulin [Mass/volume] in Serum	LOINC	FALSE	Cryoglobulin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	s-kryopre				21491868		78989-1	Cryoglobulin [Mass/volume] in Serum	LOINC	FALSE	Cryoglobulin	Mass Concentration				g/L	lab2clean			
 NOT-MAPPED	s-ku,vasta-aineet(kval)				0															
-NOT-MAPPED	s-ku72/86				0															
+MAPPED	s-ku72/86				3022761		18484-6	Ku Ab [Presence] in Serum	LOINC	FALSE	Ku Ab	Presence or Threshold	40653226	LG6118-6	Ku Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-kuab-o				3022761		18484-6	Ku Ab [Presence] in Serum	LOINC	FALSE	Ku Ab	Presence or Threshold	40653226	LG6118-6	Ku Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 NOT-MAPPED	s-kubico				0															
-NOT-MAPPED	s-kudos,vasta-aineet				0															
+UNDECIDED	s-kudos,vasta-aineet				0	Tissue autoantibody screen order (S -Kudosvasta-aineet: rodent tissue IIF for AMA, SMA, parietal cell, LKM), no result of its own (no values, few N/NEG flags); the target has no tissue Ab screen panel. Options: none in the target; 36659620 Liver diseases autoimmune Ab panel covers only part of the screen														
 NOT-MAPPED	s-kudos,vasta-aineet,klooni				0															
-NOT-MAPPED	s-kudosab				0															
+UNDECIDED	s-kudosab				0	Tissue autoantibody screen order (S -Kudosvasta-aineet: rodent tissue IIF for AMA, SMA, parietal cell, LKM), no result of its own (no values, few N/NEG flags); the target has no tissue Ab screen panel. Options: none in the target; 36659620 Liver diseases autoimmune Ab panel covers only part of the screen														
 NOT-MAPPED	s-kudosl				0															
 MAPPED	s-kudostransglutamin11sta-aineetosatutk.				3019050		31017-7	Tissue transglutaminase IgA Ab [Units/volume] in Serum	LOINC	FALSE	Tissue Transglutaminase IgA	Arbitrary Concentration	40653843	LG12238-8	Tissue transglutaminase Ab.IgA|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[arb'U]/L	lab2clean			
 MAPPED	s-kudostransglutamin12a-aineet(keliakia)				3019050		31017-7	Tissue transglutaminase IgA Ab [Units/volume] in Serum	LOINC	FALSE	Tissue Transglutaminase IgA	Arbitrary Concentration	40653843	LG12238-8	Tissue transglutaminase Ab.IgA|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[arb'U]/L	lab2clean			
@@ -22630,7 +22630,7 @@ MAPPED	s-kudostransglutaminaasi,iggva(keliakia)				3046870		32998-7	Tissue trans
 NOT-MAPPED	s-kudostransglutaminaasi,iggvasta-aineet	u/ml	u/ml		0															
 MAPPED	s-kudostransglutaminaasi,iggvasta-aineet				3046870		32998-7	Tissue transglutaminase IgG Ab [Units/volume] in Serum	LOINC	FALSE	Tissue Transglutaminase IgG	Arbitrary Concentration	40653845	LG13588-5	Tissue transglutaminase Ab.IgG|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean gives [arb'U] with no volume; Tissue transglutaminase IgG Ab is reported in U/mL			
 MAPPED	s-kudostransglutaminaasiigava:t				3019050		31017-7	Tissue transglutaminase IgA Ab [Units/volume] in Serum	LOINC	FALSE	Tissue Transglutaminase IgA	Arbitrary Concentration	40653843	LG12238-8	Tissue transglutaminase Ab.IgA|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[arb'U]/L	lab2clean			
-NOT-MAPPED	s-kudosvasta-aineet				0															
+UNDECIDED	s-kudosvasta-aineet				0	Tissue autoantibody screen order (S -Kudosvasta-aineet: rodent tissue IIF for AMA, SMA, parietal cell, LKM), no result of its own (no values, few N/NEG flags); the target has no tissue Ab screen panel. Options: none in the target; 36659620 Liver diseases autoimmune Ab panel covers only part of the screen														
 NOT-MAPPED	s-kudosvasta-aineetlaajapakettitutkimus				0															
 NOT-MAPPED	s-kukaale	u/ml	u/ml		0															
 NOT-MAPPED	s-kukkryh	u/ml	u/ml		0															
@@ -22802,7 +22802,7 @@ NOT-MAPPED	s-leptospirakirsc.cynopteri,vasta-aineet				0
 NOT-MAPPED	s-leptospirakirsc.grippotypho,vasta-aineet				0															
 NOT-MAPPED	s-lepänsiitepöly,igevasta-aineet	u/ml	u/ml		0															
 MAPPED	s-leu-eo				3042733		44534-6	HLA Ab [Presence] in Serum	LOINC	FALSE	HLA Ab	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-leu-es				0															
+UNDECIDED	s-leu-es				0	Likely a leukocyte (HLA) antibody order of the s-leu-* family (s-leu-eo = Leukosyyttivasta-aineet, elinsiirtoa odottava, mapped to 3042733), perhaps the graft follow-up order (Veripalvelu 005368), but the abbreviation Leu-ES is not found in a Finnish catalogue; no values or POS/NEG. Options: 3042733 Leukocyte Ab [Presence] in Serum if confirmed as a leukocyte Ab order; else Suggest IGNORE as an unidentified order														
 NOT-MAPPED	s-leu-ks				0															
 MAPPED	s-leuab1				36660377		95269-7	HLA-A+B+C (class I) Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	HLA-A+B+C Ab	Presence or Threshold					isQualitative			
 MAPPED	s-leuab2				43055285		72321-3	HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay	LOINC	FALSE	HLA-DP+DQ+DR IgG	Presence or Threshold					isQualitative			
@@ -23023,7 +23023,7 @@ MAPPED	s-matoab				4213164		39611002	Parasite serologic study	SNOMED	FALSE	Paras
 NOT-MAPPED	s-matriksinmetalloproteinaasinkudosestäjä-1	ug/l	ug/l		0															
 NOT-MAPPED	s-maufx70	u/ml	u/ml		0															
 NOT-MAPPED	s-maufx71	u/ml	u/ml		0															
-NOT-MAPPED	s-mda5				0															
+MAPPED	s-mda5				42529582		82424-3	MDA5 Ab [Presence] in Serum by Line blot	LOINC	FALSE	MDA5 Ab	Presence or Threshold					isQualitative			
 MAPPED	s-mda5-o				42529582		82424-3	MDA5 Ab [Presence] in Serum by Line blot	LOINC	FALSE	MDA5 Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-mdie	u/ml	u/ml		0															
 NOT-MAPPED	s-mdie				0															
@@ -23071,9 +23071,9 @@ MAPPED	s-mg-ion	mmol/l	mmol/l		3021197		2600-5	Magnesium Ionized [Moles/volume] 
 MAPPED	s-mg-ion				3021197		2600-5	Magnesium Ionized [Moles/volume] in Serum or Plasma	LOINC	FALSE	Magnesium Ionized	Substance Concentration	40653290	LG9523-4	Magnesium.ionized|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	s-mi-2	u/ml	u/ml		0															
 MAPPED	s-mi-2				40759756		56637-2	Mi-2 Ab [Units/volume] in Serum by Immunoassay	LOINC	FALSE	Mi-2 Ab	Arbitrary Concentration	1094449	LG51672-0	Mi-2 Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	s-mi-2a				0															
+MAPPED	s-mi-2a				42529125		82997-8	Mi-2 alpha IgG Ab [Presence] in Serum by Line blot	LOINC	FALSE	Mi-2 alpha IgG	Presence or Threshold					isQualitative			
 MAPPED	s-mi-2a-o				42529125		82997-8	Mi-2 alpha IgG Ab [Presence] in Serum by Line blot	LOINC	FALSE	Mi-2 alpha IgG	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-mi-2b				0															
+MAPPED	s-mi-2b				42529124		82996-0	Mi-2 beta IgG Ab [Presence] in Serum by Line blot	LOINC	FALSE	Mi-2 beta IgG	Presence or Threshold					isQualitative			
 MAPPED	s-mi-2b-o				42529124		82996-0	Mi-2 beta IgG Ab [Presence] in Serum by Line blot	LOINC	FALSE	Mi-2 beta IgG	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-mi2ab-o				0															
 NOT-MAPPED	s-micfaee	u/ml	u/ml		0															
@@ -23215,7 +23215,7 @@ MAPPED	s-mykoplasmapneumoniae,igmvasta-aineet				3021082		21406-4	Mycoplasma pne
 MAPPED	s-myogl	ug/l	ug/l		3005895		2639-3	Myoglobin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Myoglobin	Mass Concentration	40653378	LG10799-1	Myoglobin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	s-myogl				3005895		2639-3	Myoglobin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Myoglobin	Mass Concentration	40653378	LG10799-1	Myoglobin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 UNDECIDED	s-myosab				0	Myositis antibody panel order (S -Myosiittitutkimus, vasta-aineet; no values, N/A flags only); the target has no myositis Ab panel. Options: none in the target; 43055089 Myosin Ab [Presence] (the old mapping) is another analyte and not in the target; 1176189 Extractable nuclear antigen Ab.IgG panel is a different panel														
-NOT-MAPPED	s-myosiittitutkimus,vasta-aineet				0															
+UNDECIDED	s-myosiittitutkimus,vasta-aineet				0	Myositis antibody panel order (S -Myosiittitutkimus, vasta-aineet; no values), as s-myosab: the target has no myositis Ab panel. Options: none in the target; 1176189 Extractable nuclear antigen Ab.IgG panel is a different panel; the results are in the component codes (jo-1, mda5, tif1y, ...)														
 MAPPED	s-mypabm-o				3021082		21406-4	Mycoplasma pneumoniae IgM Ab [Presence] in Serum	LOINC	FALSE	Mycoplasma pneumoniae IgM	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-mypl-ab				0															
 NOT-MAPPED	s-myplabg	eiu	eiu		0															
@@ -23407,8 +23407,8 @@ MAPPED	s-nurnate	u/ml	u/ml		3009208		6169-7	Meadow Fescue IgE Ab [Units/volume] 
 MAPPED	s-nurnate				3009208		6169-7	Meadow Fescue IgE Ab [Units/volume] in Serum	LOINC	FALSE	Meadow Fescue (Festuca elatior) IgE	Arbitrary Concentration	40652983	LG26148-3	Festuca elatior Ab.IgE|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-nurnspe	u/ml	u/ml		0															
 NOT-MAPPED	s-nurnspe				0															
-NOT-MAPPED	s-nxp2				0															
-NOT-MAPPED	s-nxp2-o				0															
+UNDECIDED	s-nxp2				0	Anti-NXP2 (MORC3) Ab of the myositis line-blot panel, qualitative (NEG/POS, no unit). Options: 648947 NXP-2 Ab [Presence] in Serum or Plasma, the right concept but not in the target (gap); no other NXP2 concept exists. Map to 648947 once it is added to the target														
+UNDECIDED	s-nxp2-o				0	Anti-NXP2 (MORC3) Ab of the myositis line-blot panel, qualitative (NEG/POS, no unit). Options: 648947 NXP-2 Ab [Presence] in Serum or Plasma, the right concept but not in the target (gap); no other NXP2 concept exists. Map to 648947 once it is added to the target														
 NOT-MAPPED	s-näyotst				0															
 NOT-MAPPED	s-näytteenotto,veriviljely				0															
 NOT-MAPPED	s-o4.5.12	titre	titre		0															
@@ -24310,8 +24310,8 @@ NOT-MAPPED	s-saccharomycescerevisiae,igavasta-aineet				0
 NOT-MAPPED	s-saccharomycescerevisiae,iggvasta-aineet				0															
 NOT-MAPPED	s-saccharomycescerevisiae,vasta-aineet				0															
 NOT-MAPPED	s-sacrece				0															
-NOT-MAPPED	s-sae1				0															
-NOT-MAPPED	s-sae1-o				0															
+MAPPED	s-sae1				42529598		82440-9	SUMO-activating enzyme subunit 1 Ab [Presence] in Serum by Line blot	LOINC	FALSE	SUMO-activating enzyme subunit 1 Ab	Presence or Threshold					isQualitative			
+MAPPED	s-sae1-o				42529598		82440-9	SUMO-activating enzyme subunit 1 Ab [Presence] in Serum by Line blot	LOINC	FALSE	SUMO-activating enzyme subunit 1 Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-saksanpähkinä(f256),ige-vasta-aineet	u/ml	u/ml		0															
 NOT-MAPPED	s-saksanpähkinä(f256),igevasta-aineet,seerumista	u/ml	u/ml		0															
 NOT-MAPPED	s-saksanpähkinä(f256),igevasta-aineet,seerumista				0															
@@ -24887,8 +24887,8 @@ MAPPED	s-thevulg				3044291		34190-9	Thermoactinomyces vulgaris IgG Ab [Mass/vol
 NOT-MAPPED	s-thsd7ab				0															
 NOT-MAPPED	s-tick-borneencephalitisvirus,iggvasta-aineet				0															
 NOT-MAPPED	s-tick-borneencephalitisvirus,igmvasta-aineet				0															
-NOT-MAPPED	s-tif1g-o				0															
-NOT-MAPPED	s-tif1y				0															
+MAPPED	s-tif1g-o				42528593		82448-2	TIF1-gamma Ab [Presence] in Serum by Line blot	LOINC	FALSE	TIF1-gamma Ab	Presence or Threshold					isQualitative			
+MAPPED	s-tif1y				42528593		82448-2	TIF1-gamma Ab [Presence] in Serum by Line blot	LOINC	FALSE	TIF1-gamma Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-timjame	u/ml	u/ml		0															
 MAPPED	s-timospe	u/ml	u/ml		3003888		6265-3	Timothy IgE Ab [Units/volume] in Serum	LOINC	FALSE	Timothy (Phleum pratense) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-timospe				3003888		6265-3	Timothy IgE Ab [Units/volume] in Serum	LOINC	FALSE	Timothy (Phleum pratense) IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
@@ -25578,8 +25578,8 @@ NOT-MAPPED	sa-kortisoli	nmol/l	nmol/l		0
 NOT-MAPPED	saag	g/l	g/l		0															
 NOT-MAPPED	saag				0															
 NOT-MAPPED	saantoprosentti				0															
-NOT-MAPPED	sae1				0															
-NOT-MAPPED	sae1,vasta-aine				0															
+MAPPED	sae1				42529598		82440-9	SUMO-activating enzyme subunit 1 Ab [Presence] in Serum by Line blot	LOINC	FALSE	SUMO-activating enzyme subunit 1 Ab	Presence or Threshold					isQualitative			
+MAPPED	sae1,vasta-aine				42529598		82440-9	SUMO-activating enzyme subunit 1 Ab [Presence] in Serum by Line blot	LOINC	FALSE	SUMO-activating enzyme subunit 1 Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	sakka				0															
 NOT-MAPPED	sakkaropiini				0															
 NOT-MAPPED	saksanpähkinä(f256),igevast				0															
@@ -26585,8 +26585,8 @@ NOT-MAPPED	thoraxinröntgen				0
 NOT-MAPPED	thoraxinröntgenmakuuasennossa				0															
 NOT-MAPPED	thoraxinröntgenradiologianyksikönulkopuolella				0															
 NOT-MAPPED	thoraxintietokonetomografiatutkimus				0															
-NOT-MAPPED	tif1y				0															
-NOT-MAPPED	tif1y,vasta-aine				0															
+MAPPED	tif1y				42528593		82448-2	TIF1-gamma Ab [Presence] in Serum by Line blot	LOINC	FALSE	TIF1-gamma Ab	Presence or Threshold					isQualitative			
+MAPPED	tif1y,vasta-aine				42528593		82448-2	TIF1-gamma Ab [Presence] in Serum by Line blot	LOINC	FALSE	TIF1-gamma Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	tiivistutkimuspaketti				0															
 NOT-MAPPED	til.yks.				0															
 MAPPED	tilaatämä,hepatiittib-virus,core-antigeenivasta-aineet,seerumista				3021879		16933-4	Hepatitis B virus core Ab [Presence] in Serum	LOINC	FALSE	Hepatitis B virus core Ab	Presence or Threshold					isQualitative			
