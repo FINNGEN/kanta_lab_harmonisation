@@ -537,6 +537,7 @@ f-tricna		e0c7dec	Map NOT-MAPPED by records	Trichomonas wet preparation in stool
 f-virag		e0c7dec	Map NOT-MAPPED by records	Stool virus antigen order whose results are the adeno, rota and norovirus antigens (f-adenag, f-rotaag, f-noroag); mapped to the Adenovirus+Norovirus+Rotavirus Ag panel in Stool	medium	1
 f-viruspatogeenit,nukleiinihappo(kval)		b53329e	Map NOT-MAPPED by records	Stool viral pathogens nucleic acid panel (POS/NEG); mapped to the concept of the ulosteenripulivirukset,nukleiinihappo(kval) orders	high	1
 fe-b2-vit	ug/l	0755520	Batch error fixing	SNOMED concept with no unit; harmonisedUnitOverwrite to ug/L and concept rule ug/l to ug/L	medium	1
+fibrosis-4-indeksi		5196d7d	Fix errors one by one	No unit given; FIB-4 deciles 0.74-2.55 are the dimensionless index; unit fixed to ratio (-> 1, x1) like pt-fibrosis-4indeksi (KS 0.2, AGREE)	high	1
 fosfatidyyli,verestä	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	medium	1
 fosfatidyylietanoli		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
 fosfatidyylietanoli	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
@@ -840,7 +841,8 @@ pt-enmgbo2		6a4662f	Map NOT-MAPPED by records	Botulinum toxin treatment under EM
 pt-erist		1a35f53	Map NOT-MAPPED by records	Patient isolation status, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	high	1
 pt-fdg-pet		2881467	Map NOT-MAPPED by records	18F-FDG PET imaging, not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet[]	high	1
 pt-fdgvpet		6a4662f	Map NOT-MAPPED by records	Whole-body FDG PET imaging, not a lab test; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as pt-fdg-pet and pt-psmapet	high	1
-pt-fibrosis-4indeksi	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+pt-fib-4		5196d7d	Fix errors one by one	No unit given; FIB-4 deciles 0.55-2.38 and range [,2.67] are the dimensionless index; unit fixed to ratio (-> 1, x1) like pt-fibrosis-4indeksi (KS 0.2, AGREE)	high	1
+pt-fibrosis-4indeksi	1	cd53f13,5196d7d	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfre-cg	ml/min	85e88f1	Map NOT-MAPPED by records	Unindexed Cockcroft-Gault clearance in ml/min, not in the target; options: 40771922 GFR/1.73 sq M with a unit fix as the other units (ignores body surface area) or a Cockcroft-Gault concept if added	medium	2
