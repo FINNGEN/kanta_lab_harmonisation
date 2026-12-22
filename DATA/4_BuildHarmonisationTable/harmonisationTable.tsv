@@ -3384,7 +3384,7 @@ NOT-MAPPED	b-cparnho				0
 MAPPED	b-cr	ug/l	ug/l		3025577		5619-2	Chromium [Mass/volume] in Blood	LOINC	FALSE	Chromium	Mass Concentration	40652816	LG23134-6	Chromium|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	b-cr				3025577		5619-2	Chromium [Mass/volume] in Blood	LOINC	FALSE	Chromium	Mass Concentration	40652816	LG23134-6	Chromium|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 MAPPED	b-crcmut				1092197		105197-8	Hereditary nonpolyposis colorectal cancer multigene analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	Hereditary nonpolyposis colorectal cancer multigene analysis	Finding								
-NOT-MAPPED	b-crco				0															
+UNDECIDED	b-crco				0	Blood chromium and cobalt panel order, no value, test_outcome N[764]; its components are reported as b-cr[ug/l] (3025577) and b-co[ug/l] (3026470). The target has no Chromium and cobalt panel in Blood: options: 36032319 Chromium and cobalt panel - Synovial fluid: against, wrong system; add a Blood Cr+Co panel to the target; or Suggest IGNORE (Bundled test package) as the components are mapped on their own rows														
 NOT-MAPPED	b-crcomom				0															
 NOT-MAPPED	b-crcoti				0															
 MAPPED	b-crp	mg/l	mg/l		1091617		105126-7	C reactive protein [Mass/volume] in Serum, Plasma or Blood	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
@@ -12092,8 +12092,8 @@ NOT-MAPPED	laajakvantitatiivinenhuume-jalääkeainetutkimus,verestä				0
 NOT-MAPPED	laajangstuumoriprofilointid				0															
 NOT-MAPPED	laajangstuumoriprofilointidna+rna(523+55geeniä)				0															
 MAPPED	laajasemikvantitatiivinenhuume-jalääkeainetutkimus,virtsasta				3040711		41270-0	Drugs identified in Urine	LOINC	FALSE	Drugs	Presence or Identity								
-NOT-MAPPED	laajatutkimuspaketti,mies				0															
-NOT-MAPPED	laajatutkimuspaketti,nainen				0															
+UNDECIDED	laajatutkimuspaketti,mies				0	Suggest IGNORE (Bundled test package): comprehensive check-up test package for mies (laaja tutkimuspaketti) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
+UNDECIDED	laajatutkimuspaketti,nainen				0	Suggest IGNORE (Bundled test package): comprehensive check-up test package for nainen (laaja tutkimuspaketti) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	laboratoriolähetetekemättä				0															
 NOT-MAPPED	laboratoriopaketti				0															
 NOT-MAPPED	laboratorioppäivystyslisäspr				0															
@@ -13320,7 +13320,7 @@ MAPPED	mb-vekaion				3039402		51973-6	Gas panel - Mixed venous blood	LOINC	TRUE	
 NOT-MAPPED	mbo-paketti				0															
 NOT-MAPPED	mbo-tutkimuspaketti				0															
 NOT-MAPPED	mbopak-6				0															
-NOT-MAPPED	mbopak-7				0															
+UNDECIDED	mbopak-7				0	Suggest IGNORE (Bundled test package): metabolic syndrome (metabolinen oireyhtymä, MBO) test package of 7 tests, one of a numbered series (mbopak-6, mbopak-7, mbopak-9) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if it is to be mapped: 3661627 Serum metabolic panel (as metaboliapaketti[], fs-metabol[], batch low), against: a metabolic syndrome package (glucose, lipids) is not the electrolyte/renal metabolic panel														
 NOT-MAPPED	mbopak-9				0															
 NOT-MAPPED	mcannho				0															
 MAPPED	mch	pg	pg		3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean	pg	1	
@@ -18746,7 +18746,7 @@ MAPPED	pt-ureaind				37208932		1110511000000102	Kt/V (clearance multiplied by ti
 MAPPED	pt-ureaindeksi				40757587		54456-9	Urea reduction ratio in Serum or Plasma	LOINC	FALSE	Urea reduction ratio	Substance Fraction				%	lab2clean			
 NOT-MAPPED	pt-uresi	ml	ml		0															
 NOT-MAPPED	pt-urhpak				0															
-NOT-MAPPED	pt-utp-1				0															
+MAPPED	pt-utp-1				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 MAPPED	pt-utp-2				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 MAPPED	pt-utp-3				1002224		90568-7	Polysomnography panel	LOINC	TRUE	Polysomnography panel	-					panel			
 NOT-MAPPED	pt-uvb				0															
@@ -25548,7 +25548,7 @@ NOT-MAPPED	s-äggvita				0
 NOT-MAPPED	s-äit-seu,s-hbsag-gr				0															
 NOT-MAPPED	s-äit-seu,s-hivab-gr				0															
 NOT-MAPPED	s-äit-seu,s-trpa-ab-gr				0															
-NOT-MAPPED	s-äit-seul				0															
+MAPPED	s-äit-seul				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-äit-seul,s-hbsag-gr				0															
 NOT-MAPPED	s-äit-seul,s-hivab-gr				0															
 NOT-MAPPED	s-äit-seul,s-trpa-ab-gr				0															
@@ -25561,7 +25561,7 @@ NOT-MAPPED	s-äitiysneuvoloideninfektioseulontapaketti,osatutk.				0
 NOT-MAPPED	s-äitiysneuvoloideninfektioseulontapaketti,otsikko				0															
 NOT-MAPPED	s-äitiysneuvoloidenseulontatutkimus				0															
 NOT-MAPPED	s-äitiysneuvoloidenseulontatutkimus(paketinosana)				0															
-NOT-MAPPED	s-äitseul				0															
+MAPPED	s-äitseul				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	s-äitseul,osatutkimus				0															
 MAPPED	s.anca-t				3001334		5128-4	Neutrophil cytoplasmic Ab [Units/volume] in Serum	LOINC	FALSE	Neutrophil cytoplasmic Ab	Arbitrary Concentration	40653415	LG354-7	Neutrophil cytoplasmic Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	s/p-hae				0															
@@ -27272,7 +27272,7 @@ NOT-MAPPED	tth-laaja				0
 NOT-MAPPED	tth-miesl				0															
 NOT-MAPPED	tth-nainl				0															
 MAPPED	tth-paketti				4101715		28040002	General health panel	SNOMED	FALSE										
-NOT-MAPPED	tth-pakettia				0															
+UNDECIDED	tth-pakettia				0	Suggest IGNORE (Bundled test package): occupational health (tth) test package A, one of a lettered series (tth-paketti, tth-pakettia, tth-pakettia(ilmanpaastoa), tth-pakettid) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 MAPPED	tth-pakettia(ilmanpaastoa)				4101715		28040002	General health panel	SNOMED	FALSE										
 NOT-MAPPED	tth-pakettialisäpalveluna				0															
 NOT-MAPPED	tth-pakettid				0															
@@ -27281,17 +27281,17 @@ NOT-MAPPED	tth-sclape				0
 NOT-MAPPED	tth-sclpng				0															
 NOT-MAPPED	tth-scng				0															
 NOT-MAPPED	tth-scpng				0															
-NOT-MAPPED	tth-scrcdt				0															
+UNDECIDED	tth-scrcdt				0	Suggest IGNORE (Bundled test package): tth-scrcdt is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 MAPPED	tth-screen				21494755		81959-9	Public health laboratory ask at order entry panel	LOINC	TRUE	Public health laboratory ask at order entry panel	-					panel			
 NOT-MAPPED	tth-screencdt				0															
 NOT-MAPPED	tth-screenlaajapethnextgen				0															
-NOT-MAPPED	tth-screennextgen				0															
-NOT-MAPPED	tth-screenpethnextgen				0															
+UNDECIDED	tth-screennextgen				0	Suggest IGNORE (Bundled test package): tth-screennextgen is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
+UNDECIDED	tth-screenpethnextgen				0	Suggest IGNORE (Bundled test package): tth-screenpethnextgen is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	tth-screensuppea				0															
 NOT-MAPPED	tth-scrkih				0															
-NOT-MAPPED	tth-scrlaa				0															
+UNDECIDED	tth-scrlaa				0	Suggest IGNORE (Bundled test package): tth-scrlaa is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	tth-scrpet				0															
-NOT-MAPPED	tth-scrsup				0															
+UNDECIDED	tth-scrsup				0	Suggest IGNORE (Bundled test package): tth-scrsup is an occupational health (tth, työterveyshuolto) screening order of the tth-screen/tth-scr series (tth-screen, tth-screennextgen, tth-scrcdt, tth-scrsup, tth-scrlaa, tth-screenpethnextgen, tth-scrpet, tth-scrkih) whose content is not stated; no value, no test_outcome; tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, as tth-paketti[], tth-pakettia(ilmanpaastoa)[], tthmiehentutkimuspaketti[] (batch, MAPPED); against: tark1/tark2 on the same concept were set IGNORE by a person														
 NOT-MAPPED	tth-tnt-pikatesti				0															
 NOT-MAPPED	tth1				0															
 NOT-MAPPED	tth2				0															
