@@ -18,6 +18,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -nt		0755520				
 -nt	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 -nxp2		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the only NXP2 concept (648947) is not in the target, so it cannot be mapped yet	high	1
+-pakfin1		1a69947	Map NOT-MAPPED by records	Package-like order code (with -pakfinag3, paketinosa) not identified; no value or flag	medium	1
 -papilloomavirus(hpv),suurenriskin,dna-osoitus		1e21d96	Map NOT-MAPPED by records	High-risk HPV DNA detection (POS 689, NEG 1006); mapped to the high-risk HPV types DNA Presence in Specimen	medium	1
 -pes.jäl	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 -povnh		b53329e	Map NOT-MAPPED by records	Polyomavirus (BK, JC) nucleic acid with POS/NEG flags; mapped to the BK+JC concept of povnh[] and polyoomavirus,nukleiinihappo[]	high	1
@@ -123,6 +124,7 @@ b-cardiac,ckmb		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum o
 b-cardiac,ckmb	ng/ml	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-cd8-positiivisett-lymfosyytit	e6/l	24e2f6a	Map NOT-MAPPED by records	CD8-positive T lymphocyte count in blood (deciles 105-1400 e6/l); mapped to the concept of b-t-cd8[e6/l] (deciles 142-1170)	high	1
 b-crco		141db0b	Map NOT-MAPPED by records	Blood Cr+Co panel order; the target has only the Synovial fluid Cr+Co panel; components b-cr and b-co are mapped on their own rows	high	2
+b-crcoti		1a69947	Map NOT-MAPPED by records	Blood Cr+Co+Ti panel order; components mapped on b-cr, b-co, b-ti; no such panel in Blood in the target, as b-crco[]	high	1
 b-crp-tth		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crp-tth	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crppika		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
@@ -227,6 +229,7 @@ b-nipttri		d7f6895	Batch error fixing	The prefix covers the has_system of the co
 b-non-invasiivinenprenataalitutkimus,seulonta		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-nrbc	/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT '/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 b-oxa-48,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-panel-s		1a69947	Map NOT-MAPPED by records	Blood panel order (with b-panel-m, b-panel-l) whose content is not stated and not found in a Finnish catalogue	medium	1
 b-pbnp-pt	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-perusverenkuva,leukos.kon.eritt.,tromb.jaretik.		8a9105a	Map NOT-MAPPED by records	Blood count + automated differential + reticulocytes order; mapped to the CBC W Auto Differential panel as the other koneellinen erittelylaskenta orders	medium	1
 b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos.		8a9105a	Map NOT-MAPPED by records	Blood count + automated differential + reticulocytes order; mapped to the CBC W Auto Differential panel as the other koneellinen erittelylaskenta orders	medium	1
@@ -448,8 +451,13 @@ fs-kolesteroli/hdl-kolesteroli-suhde		020e472	Manual mapping differences	Cholest
 fs-kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-lipalat		1e21d96	Map NOT-MAPPED by records	Fasting lipids + ALAT order; mapped to the lipid panel it contains, as fs-lipidit[]	medium	1
 fs-lipidit	paketti	d53ec3c	Fix errors one by one	'paketti' marks a lipid panel order, not a unit; unit fixed to empty so the pair joins fs-lipidit[] on the Lipid panel	high	1
+fs-mbopak9		1a69947	Map NOT-MAPPED by records	Metabolic syndrome package of 9 tests, content not stated, no value; as mbopak-7[] (Suggest IGNORE, Bundled test package)	high	1
 fs-non-hdl	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
+fs-pak-1		1a69947	Map NOT-MAPPED by records	Numbered fasting-serum package (fs-pak-1..8), content not stated, no value or flag; a package order, not a result (Bundled test package)	medium	1
+fs-pak-4		1a69947	Map NOT-MAPPED by records	Numbered fasting-serum package (fs-pak-1..8), content not stated, no value or flag; a package order, not a result (Bundled test package)	medium	1
 fs-tp-1		1e21d96	Map NOT-MAPPED by records	Numbered fasting-serum package (fs-tp-1..8) of unstated content; Suggest IGNORE (Bundled test package) as tark1/tark2	low	1
+fs-tp-3		1a69947	Map NOT-MAPPED by records	Numbered fasting-serum test package (fs-tp-1..8), content not stated, no value; as fs-tp-1[] (Suggest IGNORE, Bundled test package)	medium	1
+fs-tp-4		1a69947	Map NOT-MAPPED by records	Numbered fasting-serum test package (fs-tp-1..8), content not stated, no value; as fs-tp-1[] (Suggest IGNORE, Bundled test package)	medium	1
 fs-ttpaka		1e21d96	Map NOT-MAPPED by records	Occupational health fasting-serum package of unstated content; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	1
 ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -747,6 +755,7 @@ s-leuabpr	form	8455fb3	Fix errors one by one	form is a report with no values (10
 s-leuxcdc		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-leveti	umol/l	0755520	Batch error fixing	Target mol/L had no rule; harmonisedUnitOverwrite to umol/L	high	1
 s-lipalat		1e21d96	Map NOT-MAPPED by records	Lipids + ALAT order; mapped to the lipid panel it contains, as fs-lipidit[] (ALAT comes as its own row, as in cbc-panel-orders)	medium	1
+s-liv2x10		1a69947	Map NOT-MAPPED by records	Likely a liver tissue autoantibody screen (N flags only), code not decoded; options the liver autoimmune Ab panel or LKM Ab	medium	1
 s-mda5		8361b9e	Map NOT-MAPPED by records	Anti-MDA5 order of the myositis panel; mapped to the concept of mda5[], -mda5[] and s-mda5-o[]	high	1
 s-mi-2a		8361b9e	Map NOT-MAPPED by records	Anti-Mi-2 alpha order of the myositis panel; mapped to the concept of mi-2a[], -mi-2a[], s-mi-2a-o[]	high	1
 s-mi-2b		8361b9e	Map NOT-MAPPED by records	Anti-Mi-2 beta order of the myositis panel; mapped to the concept of mi-2b[], -mi-2b[], s-mi-2b-o[]	high	1
@@ -813,6 +822,7 @@ s-vzvabg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/m
 s-vzvabg	iu/l	48bd32d				
 s-vzvabg	miu/ml	48bd32d				
 s-äit-seul		141db0b	Map NOT-MAPPED by records	Maternity infection screening order (components s-äit-seul,s-hbsag/hivab/trpa-ab-gr); mapped to the prenatal panel of s-äit-seula[]	medium	2
+s-äitiysneuvoloideninfektioseulontapaketti		1a69947	Map NOT-MAPPED by records	Long name of the maternity clinic infection screen (S -Äit-seul); mapped to the panel of s-äitseul[], s-äit-seul[] and s-äit-seula[]	medium	1
 s-äitseul		141db0b	Map NOT-MAPPED by records	Maternity infection screening order (HBsAg, HIV Ab, Treponema Ab); mapped to the prenatal panel of s-äit-seula[] and äit-seula[]	medium	2
 sae1		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 sae1,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
@@ -826,6 +836,7 @@ sydän-javerisuonitautiriski		bcf6a10	Map NOT-MAPPED by records	Cardiovascular d
 sydän-javerisuonitautiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 sydäninfarktiriski		bcf6a10	Map NOT-MAPPED by records	Myocardial infarction risk group; no infarction risk concept in the target, only broader ones (4201940, 1988260); left undecided for a person to choose or IGNORE	medium	1
 sydäninfarktiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+tarkastuspaketti1		1a69947	Map NOT-MAPPED by records	Check-up package 1, the long form of tark1 (IGNORE, Bundled test package); no value; option 4101715 as tarkastuspaketti[]	high	1
 tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 tif1y,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix errors one by one	osuus is a fraction (deciles 0.09-0.43); unit fixed to ratio as fs-trfesat[osuus->ratio], converted x100 to %	high	1
@@ -893,6 +904,7 @@ u-tutk-1,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only w
 u-tutk/ottotapa		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ulosteenhemoglobiini		0755520				
 ulosteenveri(kvant)		0755520				
+ultramaxtutkimusvastaanotolla		1a69947	Map NOT-MAPPED by records	'Ultramax examination at the clinic visit', not identified as a lab test; no value or flag	medium	1
 vb-happamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 vb-hbo2	%	f89baa8				
 vb-he-tase,p-k	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -914,6 +926,7 @@ virtsanliuskakoe(labmuu),osavastausu-nitr-o	1	47c88f3	Fix errors one by one	'1' 
 virtsanliuskakoe(labmuu),osavastausu-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 virtsanliuskakoe(labmuu),osavastausu-prot-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsansolujenhl7-siirtoon	e6/l	93cd6d8	Map NOT-MAPPED by records	Name does not say which urine cell is counted; values resemble epithelial cells (3000850, tested AGREE) but the analyte needs a Finnish lab to confirm	medium	1
+vitascreen		1a69947	Map NOT-MAPPED by records	Named screening order not identified (N/A flags only); no analyte or panel can be named	medium	1
 vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-cl	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-hco3st		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
@@ -928,6 +941,7 @@ vp-ph		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-bl
 vp-shco3		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 vp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 vymp	cm	e97fdba	Fix errors one by one	The SNOMED waist circumference concept has no unit; target unit set to cm with a Circumference cm -> cm rule	high	1
+väsymyslaaja		1a69947	Map NOT-MAPPED by records	Broad fatigue work-up package, content not stated, no value; no fatigue lab panel in the target (Bundled test package)	medium	1
 yersinia		b53329e	Map NOT-MAPPED by records	Bare yersinia, NEG flags; culture, PCR or antibody cannot be told apart	medium	1
 zb-o2-vol		05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
