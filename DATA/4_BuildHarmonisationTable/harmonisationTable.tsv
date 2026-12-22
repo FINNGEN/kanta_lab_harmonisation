@@ -1484,7 +1484,7 @@ NOT-MAPPED	-urogenitaalinäytteenseulonta,nukl.os				0
 MAPPED	-urpanho				42868423		69933-0	Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	U parvum DNA	Presence or Threshold					isQualitative			
 MAPPED	-ururnho				3039962		51988-4	Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Ureaplasma urealyticum DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-uusikoronavirus,covid-19,nukleiinihaponosoitus				0															
-NOT-MAPPED	-vainajansäilytys				0															
+UNDECIDED	-vainajansäilytys				0	Suggest IGNORE (Non-test metadata/admin field): storage of a deceased person (vainajan säilytys), a mortuary service, not a lab result; no value, test_outcome N[66] only; as pt-vainaja[] (UNDECIDED, Suggest IGNORE); siblings vainaja[], vainajansäilytys[], pt-vainajansäilytysjakäsittely[]														
 NOT-MAPPED	-valetutkimus1				0															
 NOT-MAPPED	-vankomysiinilleresistenttienterokokki,viljely				0															
 NOT-MAPPED	-vankomysiiniresistenttienterokokki,(vre)viljely				0															
@@ -3088,11 +3088,11 @@ NOT-MAPPED	audiogramm				0
 NOT-MAPPED	audiogramma,tavallinen				0															
 NOT-MAPPED	audiogramma,vaativa				0															
 NOT-MAPPED	audiogvanl				0															
-NOT-MAPPED	audit	form	form		0															
+UNDECIDED	audit	form	form		0	Suggest IGNORE (Non-test metadata/admin field): AUDIT alcohol use questionnaire score (integers, deciles 0-9), not a lab result; the target has no AUDIT total score concept; as audit[] (UNDECIDED, Suggest IGNORE) and mmse[] (a questionnaire score, IGNORE with this reason); audit[form], auditkysely[form], pt-audit[], audit-c[] are the same questionnaire														
 UNDECIDED	audit				0	Suggest IGNORE (Non-test metadata/admin field): AUDIT alcohol use questionnaire score (integers, deciles 0-8), not a lab result, and the target has no AUDIT total score concept; mmse (a questionnaire score) is IGNORE with this reason; audit[form], auditkysely[form], pt-audit[], audit-c[] are the same questionnaire														
 NOT-MAPPED	audit-10				0															
-NOT-MAPPED	audit-c				0															
-NOT-MAPPED	auditkysely	form	form		0															
+UNDECIDED	audit-c				0	Suggest IGNORE (Non-test metadata/admin field): AUDIT-C, the 3-item consumption part of the AUDIT alcohol use questionnaire (integers, deciles 1-5), not a lab result; the target has no AUDIT total score concept; as audit[] (UNDECIDED, Suggest IGNORE) and mmse[] (a questionnaire score, IGNORE with this reason); audit[form], auditkysely[form], pt-audit[], audit-c[] are the same questionnaire														
+UNDECIDED	auditkysely	form	form		0	Suggest IGNORE (Non-test metadata/admin field): AUDIT alcohol use questionnaire (auditkysely) score (integers, deciles 0-7), not a lab result; the target has no AUDIT total score concept; as audit[] (UNDECIDED, Suggest IGNORE) and mmse[] (a questionnaire score, IGNORE with this reason); audit[form], auditkysely[form], pt-audit[], audit-c[] are the same questionnaire														
 NOT-MAPPED	aureobasidiumpullulans,igg	mg/l	mg/l		0															
 NOT-MAPPED	aureobasidiumpullulans,iggvasta-aineet	mg/l	mg/l		0															
 NOT-MAPPED	autherm				0															
@@ -5332,7 +5332,7 @@ UNDECIDED	b-talt.kn				0	Suggest IGNORE (Sample collection/processing code): blo
 UNDECIDED	b-talt.kt				0	Suggest IGNORE (Sample collection/processing code): blood sample saved for later (talteen), as s-talt.kn[] and p-talt.kn[] (UNDECIDED, Suggest IGNORE); no value														
 NOT-MAPPED	b-talteen				0															
 NOT-MAPPED	b-talteen(kokoveri,ks.erillinennäytteenotto-ohje)				0															
-NOT-MAPPED	b-talteen.kttutkimusnäytteille				0															
+UNDECIDED	b-talteen.kttutkimusnäytteille				0	Suggest IGNORE (Sample collection/processing code): blood sample saved (talteen) for research samples (tutkimusnäytteille), not a lab result; no value, no test_outcome; as s-talteen[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE); p-, s-, b-, u-talteen.kttutkimusnäytteille are the same code for plasma, serum, blood and urine														
 NOT-MAPPED	b-tb1	iu/ml	iu/ml		0															
 MAPPED	b-tb1				40766800		64084-7	Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood	LOINC	FALSE	Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells^^corrected for background	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 MAPPED	b-tb1,osatutkimus				3050388		46217-6	Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood	LOINC	FALSE	Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
@@ -5855,7 +5855,7 @@ UNDECIDED	bioneuvola				0	Suggest IGNORE (Sample collection/processing code): bi
 NOT-MAPPED	biopankki				0															
 NOT-MAPPED	biopankkinäyte,verestä,lapset				0															
 IGNORE	biopankkinäyte,veri,helsinginbiobankki				0	Sample collection/processing code														
-NOT-MAPPED	biopankkinäyte,veri,helsinginbiopankki				0															
+UNDECIDED	biopankkinäyte,veri,helsinginbiopankki				0	Suggest IGNORE (Sample collection/processing code): Helsinki Biobank blood sample (biopankkinäyte), not a lab result; no value, no test_outcome; a spelling of biopankkinäyte,veri,helsinginbiobankki[] (IGNORE with this reason), as pt-biopankkinäyte[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	biopankkisolunulkoinendna				0															
 UNDECIDED	biopctdna				0	Suggest IGNORE (Sample collection/processing code): biobank circulating tumour DNA sample (bio + p + ctdna), not a lab result; no value, no test_outcome; as biopdna[] and b-biodna[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)														
 UNDECIDED	biopdna				0	Suggest IGNORE (Sample collection/processing code): biobank DNA sample (bio + p + dna, as biopctdna[], b-biodna[]), not a lab result; no value, test_outcome N only or none; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
@@ -9627,7 +9627,7 @@ NOT-MAPPED	gluk				0
 NOT-MAPPED	gluk-5min				0															
 MAPPED	gluk-pika	mmol/l	mmol/l		43055143		72516-8	Glucose [Moles/volume] in Blood by Automated test strip	LOINC	FALSE	Glucose	Substance Concentration	40653087	LG2432-5	Glucose|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	gluk-pika				43055143		72516-8	Glucose [Moles/volume] in Blood by Automated test strip	LOINC	FALSE	Glucose	Substance Concentration	40653087	LG2432-5	Glucose|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
-NOT-MAPPED	gluk-r,rasituksenvalmistelut				0															
+UNDECIDED	gluk-r,rasituksenvalmistelut				0	Suggest IGNORE (Sample collection/processing code): preparations for a glucose tolerance test (glukoosirasituksen valmistelut), a pre-analytical step, not a lab result; no value, no test_outcome; the glucose results of the test have their own rows (p-glukoosirasitus,0-näyte[mmol/l], p-glukoosirasitus,120minnäyte[mmol/l], MAPPED); as pt-näytteenotto,normaali[] (IGNORE)														
 NOT-MAPPED	gluk-r-0				0															
 NOT-MAPPED	gluk-r-2				0															
 NOT-MAPPED	gluk-r0-h				0															
@@ -11512,7 +11512,7 @@ MAPPED	konediffi,neuttot	e9/l	e9/l		3013650		751-8	Neutrophils [#/volume] in Blo
 MAPPED	konediffi,neuttot				3013650		751-8	Neutrophils [#/volume] in Blood by Automated count	LOINC	FALSE	Neutrophils	Number Concentration	40654088	LG32886-0	Neutrophils|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
 NOT-MAPPED	konsulf				0															
 NOT-MAPPED	konsultaationäyte				0															
-NOT-MAPPED	konsultaatiopyyntöerikoislääkärille				0															
+UNDECIDED	konsultaatiopyyntöerikoislääkärille				0	Suggest IGNORE (Non-test metadata/admin field): consultation request to a specialist physician (konsultaatiopyyntö erikoislääkärille), not a lab result; no decile values, no test_outcome; as lähetefysikaaliseenhoitoon[] (UNDECIDED, Suggest IGNORE) and pt-lisälau[] (IGNORE)														
 NOT-MAPPED	kontrollinäytesukulaisensekv				0															
 NOT-MAPPED	kontrollinäytesukulaisensekvensointitutkimukseen,veri				0															
 NOT-MAPPED	kopeptiini	pmol/l	pmol/l		0															
@@ -13178,13 +13178,13 @@ NOT-MAPPED	lähetefysioterapeuttiseenkonsultaatioon				0
 NOT-MAPPED	lähetegastroskopiaan				0															
 NOT-MAPPED	lähetekolonoskopiaan				0															
 NOT-MAPPED	läheteoptikolle				0															
-NOT-MAPPED	lähetetyöpsykologille				0															
+UNDECIDED	lähetetyöpsykologille				0	Suggest IGNORE (Non-test metadata/admin field): referral to an occupational psychologist (lähete työpsykologille), not a lab result; no decile values, no test_outcome; as lähetefysikaaliseenhoitoon[] (UNDECIDED, Suggest IGNORE) and pt-lisälau[] (IGNORE)														
 NOT-MAPPED	läheteyleislääkärille				0															
 NOT-MAPPED	lähetys				0															
 NOT-MAPPED	lämpö	°c	°c		0															
 MAPPED	lämpöt.	°c	°c		3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean	°c	1	
 NOT-MAPPED	lämpötila,arteriaverestä,osatutk	°c	°c		0															
-NOT-MAPPED	lääkmää	mg/24h	mg/24h		0															
+UNDECIDED	lääkmää	mg/24h	mg/24h		0	Suggest IGNORE (Patient characteristic/vital sign): lääkmää (lääkemäärä) is the daily medication dose given with a drug level request (deciles 150-700 mg/24h), not a lab result, as tupakka[u/24h] (IGNORE with this reason); the target has no [Mass/time] dose concept; option: 40768505 Medication [Mass/volume] Dose (as lääkmää[], MAPPED with no values): against, mg/24h is not a mass concentration														
 MAPPED	lääkmää				40768505		65818-7	Medication [Mass/volume] Dose	LOINC	FALSE	Medication XXX	Mass Concentration								
 NOT-MAPPED	m-fish				0															
 NOT-MAPPED	m-fish,moniväritutkimus				0															
@@ -16300,7 +16300,7 @@ MAPPED	p-t4v				3008486		14920-3	Thyroxine (T4) free [Moles/volume] in Serum or 
 NOT-MAPPED	p-talt.ed				0															
 UNDECIDED	p-talt.kn				0	Suggest IGNORE (Sample collection/processing code): plasma sample saved for later (talteen, as p-talteen.kttutkimusnäytteille[] and talteen(plasma,kts.näytteenotto-ohje)[]); no value; siblings p-talt.kt, s-talt.kn, b-talt.kn, li-talt.kn														
 UNDECIDED	p-talt.kt				0	Suggest IGNORE (Sample collection/processing code): plasma sample saved for later (talteen), as p-talt.kn[] (UNDECIDED, Suggest IGNORE) and p-talteen.kttutkimusnäytteille[]; no value														
-NOT-MAPPED	p-talteen.kttutkimusnäytteille				0															
+UNDECIDED	p-talteen.kttutkimusnäytteille				0	Suggest IGNORE (Sample collection/processing code): plasma sample saved (talteen) for research samples (tutkimusnäytteille), not a lab result; no value, no test_outcome; as s-talteen[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE); p-, s-, b-, u-talteen.kttutkimusnäytteille are the same code for plasma, serum, blood and urine														
 NOT-MAPPED	p-tati	ug/l	ug/l		0															
 MAPPED	p-tau-217	ng/l	ng/l		1092155		104663-0	Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	Tau protein.phosphorylated 217	Mass Concentration				ng/L	lab2clean	ng/L	1	
 MAPPED	p-tau-217				1092155		104663-0	Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	Tau protein.phosphorylated 217	Mass Concentration				ng/L	lab2clean			
@@ -17770,7 +17770,7 @@ NOT-MAPPED	pt-audio/s				0
 NOT-MAPPED	pt-audio/seula				0															
 NOT-MAPPED	pt-audiogramma,tavalline				0															
 NOT-MAPPED	pt-audiop				0															
-NOT-MAPPED	pt-audit				0															
+UNDECIDED	pt-audit				0	Suggest IGNORE (Non-test metadata/admin field): AUDIT alcohol use questionnaire score (integers, deciles 0-8), not a lab result; the target has no AUDIT total score concept; as audit[] (UNDECIDED, Suggest IGNORE) and mmse[] (a questionnaire score, IGNORE with this reason); audit[form], auditkysely[form], pt-audit[], audit-c[] are the same questionnaire														
 NOT-MAPPED	pt-avogtt				0															
 NOT-MAPPED	pt-avoveri				0															
 NOT-MAPPED	pt-azar01				0															
@@ -18427,7 +18427,7 @@ MAPPED	pt-luutil2				42529473		83311-1	Bone density quantitative measurement by 
 MAPPED	pt-luutil3				42529473		83311-1	Bone density quantitative measurement by DXA panel	LOINC	TRUE	Bone density quantitative measurement panel	-					panel			
 NOT-MAPPED	pt-luuttbs				0															
 NOT-MAPPED	pt-lä-m				0															
-NOT-MAPPED	pt-lähetys				0															
+UNDECIDED	pt-lähetys				0	Suggest IGNORE (Non-test metadata/admin field): dispatch or referral (lähetys) code, an ordering or logistics field, not a lab result; no value, no test_outcome; as lähetefysikaaliseenhoitoon[] (UNDECIDED, Suggest IGNORE) and pt-lisälau[] (IGNORE)														
 NOT-MAPPED	pt-lämpöt	%	%		0															
 MAPPED	pt-lämpöt	°c	°c		3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean	°c	1	
 MAPPED	pt-lämpöt				3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean			
@@ -18522,7 +18522,7 @@ IGNORE	pt-näytott				0	Sample collection/processing code
 NOT-MAPPED	pt-näytteenlähetys				0															
 NOT-MAPPED	pt-näytteenotto,muu				0															
 IGNORE	pt-näytteenotto,normaali				0	Sample collection/processing code														
-NOT-MAPPED	pt-näytteenotto,päivystys				0															
+UNDECIDED	pt-näytteenotto,päivystys				0	Suggest IGNORE (Sample collection/processing code): emergency (päivystys) specimen collection, not a lab result; no value, no test_outcome; pt-näytteenotto,normaali[] is IGNORE with this reason														
 IGNORE	pt-näytteenottomaksu(oletus)				0	Sample collection/processing code														
 NOT-MAPPED	pt-näytteenottomaksu,erityisenvaativa				0															
 NOT-MAPPED	pt-näytteenottomaksu,kotinäytteenotto				0															
@@ -24786,7 +24786,7 @@ NOT-MAPPED	s-taimene	u/ml	u/ml		0
 UNDECIDED	s-talt.kn				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen, as s-talteen.kttutkimusnäytteille[] and talteen(seerumi,kts.näytteenotto-ohje)[]); no value; siblings s-talt.kt, p-talt.kn, b-talt.kn, li-talt.kn														
 UNDECIDED	s-talt.kt				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen), as s-talt.kn[] and p-talt.kn[] (UNDECIDED, Suggest IGNORE) and s-talteen.kttutkimusnäytteille[]; no value														
 UNDECIDED	s-talteen				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen), not a lab result; no value, no test_outcome; as s-talt.kn[] and s-talt.kt[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
-NOT-MAPPED	s-talteen.kttutkimusnäytteille				0															
+UNDECIDED	s-talteen.kttutkimusnäytteille				0	Suggest IGNORE (Sample collection/processing code): serum sample saved (talteen) for research samples (tutkimusnäytteille), not a lab result; no value, no test_outcome; as s-talteen[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE); p-, s-, b-, u-talteen.kttutkimusnäytteille are the same code for plasma, serum, blood and urine														
 NOT-MAPPED	s-tammie	u/ml	u/ml		0															
 NOT-MAPPED	s-tammie				0															
 UNDECIDED	s-tati	nmol/l	nmol/l		0	s-tati is tumour-associated trypsin inhibitor (TATI, SPINK1): nmol/l deciles 1.3-6.1 ref <2.9, ug/l deciles 6.7-32 ref <16 (about 6 kDa, consistent); the target has no TATI concept (findConcepts trypsin inhibitor/SPINK finds none); options: a TATI concept if one is added to the target														
@@ -25724,7 +25724,7 @@ MAPPED	seeruminprealbumiini				3013742		14338-8	Prealbumin [Mass/volume] in Seru
 NOT-MAPPED	seeruminsemikvantitatiivineniga-määritys				0															
 MAPPED	seerumintestosteroni,vapaalaskettu	pmol/l	pmol/l		36032269		96559-0	Testosterone Free [Moles/volume] in Serum or Plasma by calculation	LOINC	FALSE	Testosterone Free	Substance Concentration				pmol/L	lab2clean	pmol/L	1	
 MAPPED	seerumintestosteroni,vapaalaskettu				36032269		96559-0	Testosterone Free [Moles/volume] in Serum or Plasma by calculation	LOINC	FALSE	Testosterone Free	Substance Concentration				pmol/L	lab2clean			
-NOT-MAPPED	seerumisilmätippojennäytteenottoja-käsittely				0															
+UNDECIDED	seerumisilmätippojennäytteenottoja-käsittely				0	Suggest IGNORE (Sample collection/processing code): blood collection and processing for autologous serum eye drops (seerumisilmätippojen näytteenotto ja käsittely), a treatment preparation, not a lab result; no value, test_outcome N[44] only; as näyte[] and näyt.käsit[] (IGNORE)														
 NOT-MAPPED	seerumnäyt				0															
 NOT-MAPPED	seesam.sie	u/ml	u/ml		0															
 NOT-MAPPED	seksitautientestipakettimiesasiakaspaketti				0															
@@ -27456,14 +27456,14 @@ UNDECIDED	tyypin2diabetesriski,vertailu				0	Suggest IGNORE (Calculated risk ind
 MAPPED	tyyppi16hpv				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
 MAPPED	tyyppi18hpv				40764134		61373-7	Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	työelämänhuumenäytteenotto,valvonnalinen				0															
-NOT-MAPPED	työkyky	form	form		0															
-NOT-MAPPED	työkyky				0															
-NOT-MAPPED	työkyky0-10	form	form		0															
-NOT-MAPPED	työkyky0-10				0															
-NOT-MAPPED	työkyky2	form	form		0															
-NOT-MAPPED	työkyky2				0															
-NOT-MAPPED	työkyky2vuotta	form	form		0															
-NOT-MAPPED	työkyky2vuotta				0															
+UNDECIDED	työkyky	form	form		0	Suggest IGNORE (Non-test metadata/admin field): self-rated current work ability (työkyky; deciles 7-10, as työkyky0-10[form]), a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
+UNDECIDED	työkyky				0	Suggest IGNORE (Non-test metadata/admin field): self-rated work ability (työkyky) with no value, a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
+UNDECIDED	työkyky0-10	form	form		0	Suggest IGNORE (Non-test metadata/admin field): self-rated current work ability on a 0-10 scale (työkyky 0-10, the first item of the work ability index; deciles 7-10), a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
+UNDECIDED	työkyky0-10				0	Suggest IGNORE (Non-test metadata/admin field): self-rated current work ability on a 0-10 scale (työkyky 0-10) with no value, a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
+UNDECIDED	työkyky2	form	form		0	Suggest IGNORE (Non-test metadata/admin field): self-rated prognosis of work ability two years from now (short form of työkyky2vuotta; deciles 2-9, mostly 2), a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
+UNDECIDED	työkyky2				0	Suggest IGNORE (Non-test metadata/admin field): self-rated prognosis of work ability (short form of työkyky2vuotta) with no value, a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
+UNDECIDED	työkyky2vuotta	form	form		0	Suggest IGNORE (Non-test metadata/admin field): self-rated prognosis of work ability two years from now (työkyky 2 vuotta; deciles 1-10, mostly 2), a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
+UNDECIDED	työkyky2vuotta				0	Suggest IGNORE (Non-test metadata/admin field): self-rated prognosis of work ability two years from now (työkyky 2 vuotta) with no value, a questionnaire item, not a lab result; the target has no work ability score concept; option: 44802392 Work ability index (SNOMED, no LOINC Group): against, it is the composite 7-49 index, not a single 0-10 item; as mmse[] (a questionnaire score, IGNORE with this reason) and audit[] (UNDECIDED, Suggest IGNORE); työkyky, työkyky0-10, työkyky2, työkyky2vuotta are the same questionnaire														
 NOT-MAPPED	työkykyriski				0															
 NOT-MAPPED	työpaikanhuumeseula5b				0															
 NOT-MAPPED	työpaikanhuumeseulonta4ryhmää				0															
@@ -29080,7 +29080,7 @@ NOT-MAPPED	u-syto-2				0
 NOT-MAPPED	u-sytoa				0															
 NOT-MAPPED	u-talt.kn				0															
 NOT-MAPPED	u-talt.kt				0															
-NOT-MAPPED	u-talteen.kttutkimusnäytteille				0															
+UNDECIDED	u-talteen.kttutkimusnäytteille				0	Suggest IGNORE (Sample collection/processing code): urine sample saved (talteen) for research samples (tutkimusnäytteille), not a lab result; no value, no test_outcome; as s-talteen[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE); p-, s-, b-, u-talteen.kttutkimusnäytteille are the same code for plasma, serum, blood and urine														
 MAPPED	u-tbvi				3004178		541-3	Mycobacterium sp identified in Urine by Organism specific culture	LOINC	FALSE	Mycobacterium sp	Presence or Identity								
 MAPPED	u-thc				3028064		3426-4	Tetrahydrocannabinol [Presence] in Urine	LOINC	FALSE	Tetrahydrocannabinol	Presence or Threshold	40653815	LG2849-0	Tetrahydrocannabinol|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative			
 NOT-MAPPED	u-thc-hy				0															
@@ -29540,7 +29540,7 @@ NOT-MAPPED	vara-pf				0
 NOT-MAPPED	varainr				0															
 NOT-MAPPED	varanäyte1,aivoselkäydinnesteestä				0															
 NOT-MAPPED	varanäyte2,aivoselkäydinnesteestä				0															
-NOT-MAPPED	varanäytepyyntö,likvori				0															
+UNDECIDED	varanäytepyyntö,likvori				0	Suggest IGNORE (Sample collection/processing code): request for a spare CSF sample (varanäyte, likvori), not a lab result; no value; as varanäytepyyntö,seerumi[] and li-vara[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	varanäytepyyntö,seerumi				0	Suggest IGNORE (Sample collection/processing code): request for a spare serum sample (varanäyte), not a lab result; no value; as li-vara[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	varaputki				0															
 NOT-MAPPED	varaputki,likvor,varalle				0															
