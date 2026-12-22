@@ -1308,3 +1308,22 @@ Pirha) as Sample collection/processing code, `-dnaex` (DNA isolation) as Procedu
 
 Result: 10 pairs MAPPED (28,037 records), 12 UNDECIDED (53,810 records; 7 of them Suggest IGNORE, 20,162 records).
 NOT-MAPPED 15,959 -> 15,937.
+
+## screens-packages (`141db0b`)
+
+Pairs: `s-äitseul`, `s-äit-seul`, `tth-screennextgen`, `tth-scrcdt`, `tth-scrsup`, `tth-screenpethnextgen`, `tth-scrlaa`,
+`tth-pakettia`, `laajatutkimuspaketti,mies`, `laajatutkimuspaketti,nainen`, `mbopak-7`, `b-crco`, `pt-utp-1`, all `[]`.
+
+All are orders with no value. The maternity infection screen (`s-äit-seul`, whose component rows name HBsAg, HIV Ab and
+Treponema pallidum Ab) is mapped to 1761394 Routine prenatal assessment panel as `s-äit-seula[]` and `äit-seula[]`
+(medium), and `pt-utp-1` to 1002224 Polysomnography panel as `pt-utp-2[]` and `pt-utp-3[]` (low, the code is not
+decoded). The target has no Chromium and cobalt panel in Blood (only Synovial fluid): `b-crco` is left UNDECIDED. The
+occupational health screening and package orders, the comprehensive check-up packages and the metabolic syndrome
+package `mbopak-7` have no stated content and are left UNDECIDED with "Suggest IGNORE (Bundled test package)", as
+tark1/tark2; 4101715 General health panel (11 batch-mapped packages, `tth-pakettia(ilmanpaastoa)[]` among them) and
+3661627 Serum metabolic panel are named as the options. No side effects. Found on the way: `tth-screen[]` (64,145
+records) is on 21494755 Public health laboratory ask at order entry panel, which does not fit; `neuvola1[]` is IGNORE
+while `-neuvola1[]` is MAPPED to 1761394.
+
+Result: 3 pairs MAPPED (37,037 records), 10 UNDECIDED (51,725 records; 9 of them Suggest IGNORE, 48,012 records).
+NOT-MAPPED 15,937 -> 15,924.
