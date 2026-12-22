@@ -13,6 +13,10 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -gluk-tir	%	8455fb3	Fix errors one by one	No LOINC time-in-range concept in the target; the SNOMED concept gets target % and a Time ratio % -> % x1 rule	high	1
 -glutamyylitransferaasi-desialotransferriini-indeksi		24e2f6a	Map NOT-MAPPED by records	Long name of the GGT-CDT index (deciles 2.5-4.6); no index concept in the target, as gt-cdt-ind[] (UNDECIDED)	high	1
 -hcgbsuh		1e21d96	Map NOT-MAPPED by records	Free beta-hCG / total hCG ratio; the target has no such ratio concept	high	1
+-humanpapillomavirusgenotyyppi45		ed604e5	Fix errors one by one	HPV genotype 45 channel; mapped as -hr45nho[]	high	1
+-humanpapillomavirusgenotyyppia		ed604e5	Fix errors one by one	HPV genotype group A (reported beside 16, 18, 45 and B); mapped as -hranho[]	medium	1
+-humanpapillomavirusgenotyyppib		ed604e5	Fix errors one by one	HPV genotype group B (reported beside 16, 18, 45 and A); mapped as -hrbnho[]	medium	1
+-humanpapillomavirusgenotyyppimuupatogeeninenhpv		ed604e5	Fix errors one by one	Other pathogenic HPV besides genotypes 16/18; mapped to the pooled other high-risk types concept as muuhpvtyyppikuin16/18[]	medium	1
 -inabrsnho		44e4186	Map NOT-MAPPED by records	Influenza A, B and RSV nucleic acid; the batch chose an out-of-target Specimen panel; mapped to the in-target panel of -inabrsv[] and infrsvnho[]	high	1
 -influenssaa,bjarsv-virus,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the influenza A, B and RSV nucleic acid test; mapped to the in-target panel of -inabrsv[]	high	1
 -influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as its twin -influenssavirus,nukleiinihaponosoitus.[] and -inabnho[]	medium	1
@@ -40,6 +44,8 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -pakfin1		1a69947	Map NOT-MAPPED by records	Package-like order code (with -pakfinag3, paketinosa) not identified; no value or flag	medium	1
 -papilloomavirus(hpv),suurenriskin,dna-osoitus		1e21d96	Map NOT-MAPPED by records	High-risk HPV DNA detection (POS 689, NEG 1006); mapped to the high-risk HPV types DNA Presence in Specimen	medium	1
 -papilloomavirus,muukorkeanriskintyyppi		e0c7dec	Map NOT-MAPPED by records	Other high-risk HPV types (non-16/18) result of the HPV genotyping panel, same records as its type 16/18 rows; mapped to HPV 31+33+...+68 DNA as muuhpvtyyppikuin16/18[]	high	1
+-papilloomavirus,muusuurenriskintyyppi,nuklei		ed604e5	Fix errors one by one	Other high-risk HPV types channel (n 259, like -papilloomavirus,tyyppi16/18,nukleiinihappo(kval)); mapped as -papilloomavirus,muukorkeanriskintyyppi[]	high	1
+-papilloomavirus,nukleiinihappo,suurenriskin(kval)		ed604e5	Fix errors one by one	Dash-prefixed spelling of the high-risk HPV nucleic acid test; same concept	medium	1
 -pes.jäl	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 -povnh		b53329e	Map NOT-MAPPED by records	Polyomavirus (BK, JC) nucleic acid with POS/NEG flags; mapped to the BK+JC concept of povnh[] and polyoomavirus,nukleiinihappo[]	high	1
 -pyör.s.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
@@ -771,6 +777,22 @@ hoighb-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol)
 hoihba1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoitajienhemoglobiini-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoitajienhemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+hpv-genotyyppi,osatutkimus		ed604e5	Fix errors one by one	HPV genotyping summary sub-test; mapped as -hpvnhty[], -hhpvgt[]	medium	1
+hpv-genotyyppi16,osatutkimus		ed604e5	Fix errors one by one	HPV genotype 16 sub-test; mapped as the other genotype 16 codes	high	1
+hpv-genotyyppi18,osatutkimus		ed604e5	Fix errors one by one	HPV genotype 18 sub-test; mapped as the other genotype 18 codes	high	1
+hpv-genotyyppi45,osatutkimus		ed604e5	Fix errors one by one	HPV genotype 45 sub-test; mapped as -hr45nho[]	high	1
+hpv-genotyyppia,osatutkimus		ed604e5	Fix errors one by one	HPV genotype group A sub-test; mapped as -hranho[]	medium	1
+hpv-genotyyppib,osatutkimus		ed604e5	Fix errors one by one	HPV genotype group B sub-test; mapped as -hrbnho[]	medium	1
+hpv-gt16aptimapanther,apututkimustulostensiirtoon		ed604e5	Fix errors one by one	Aptima HPV 16 genotype (E6/E7 mRNA) result; the target has the HPV 16 mRNA concept only in Cervix, the specimen of the Aptima genotype assay	medium	1
+hpv-gt18-45aptimapanther,apututkimustulostensiirtoon		ed604e5	Fix errors one by one	Aptima HPV 18/45 genotype (E6/E7 mRNA) result; mapped to the HPV 18+45 mRNA concept in Cervix	medium	1
+hpvpapctgc		ed604e5	Fix errors one by one	Order bundle of HPV, Pap cytology and Chlamydia and gonorrhoea NAT, no value or outcome; no single concept covers it	high	1
+hpvrefctgc		ed604e5	Fix errors one by one	Order bundle of HPV with reflex cytology plus Chlamydia and gonorrhoea NAT, no value or outcome; no single concept covers it	high	1
+humanpapillomavirusgenotyyppi16		ed604e5	Fix errors one by one	HPV genotype 16 channel; mapped as -humanpapillomavirusgenotyyppi16[]	high	1
+humanpapillomavirusgenotyyppi18		ed604e5	Fix errors one by one	HPV genotype 18 channel; mapped as -humanpapillomavirusgenotyyppi18[]	high	1
+humanpapillomavirusgenotyyppi45		ed604e5	Fix errors one by one	HPV genotype 45 channel; mapped as -hr45nho[]	high	1
+humanpapillomavirusgenotyyppia		ed604e5	Fix errors one by one	HPV genotype group A; mapped as -hranho[]	medium	1
+humanpapillomavirusgenotyyppib		ed604e5	Fix errors one by one	HPV genotype group B; mapped as -hrbnho[]	medium	1
+humanpapillomavirusgenotyyppimuupatogeeninenhpv		ed604e5	Fix errors one by one	Spelling of the other pathogenic HPV channel; mapped as its dash-prefixed sibling	medium	1
 huumn.otto		1a35f53	Map NOT-MAPPED by records	Drug screen sampling code, not a result; Suggest IGNORE (Sample collection/processing code) as näytt.otto[]	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
 ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
@@ -1012,6 +1034,10 @@ painom	kg	e97fdba	Fix errors one by one	The body weight concepts had no target u
 painonmitt	kg	e97fdba				
 palmitiinihappo	%	1d464e1	Map NOT-MAPPED by records	Palmitic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 palmitoleiinihappo	%	1d464e1	Map NOT-MAPPED by records	Palmitoleic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
+papilloomavirus,muusuurenriskintyyppi,nukleii		ed604e5	Fix errors one by one	Spelling of the other high-risk HPV types channel; mapped as its dash-prefixed sibling	high	1
+papilloomavirus,nukleiinihappo,suurenriskin(kval)		ed604e5	Fix errors one by one	High-risk HPV nucleic acid (qualitative); mapped as -papilloomavirus(hpv),nukleiinihappo(kval),suu[] and the other HPV NAT codes	medium	1
+papilloomavirus,tyyppi16,nukleiinihappo(kval)		ed604e5	Fix errors one by one	Spelling of -papilloomavirus,tyyppi16,nukleiinihappo(kval)[]; same concept	high	1
+papilloomavirus,tyyppi18,nukleiinihappo(kval)		ed604e5	Fix errors one by one	Spelling of -papilloomavirus,tyyppi18,nukleiinihappo(kval)[]; same concept	high	1
 patologianlisävastaus1		564daf9	Map NOT-MAPPED by records	First pathology addendum report; mapped as patologianlisävastaus[]	medium	1
 paxgene		5a66ade	Map NOT-MAPPED by records	PAXgene blood stabilisation tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-edta[]	high	1
 perus-screen		0fe57f9	Fix errors one by one	Check-up package order with no stated content and no value, like tark1/tark2 (IGNORE); left undecided, Suggest IGNORE (Bundled test package)	high	1
@@ -1396,6 +1422,7 @@ sydäninfarktiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared wi
 tark4		0fe57f9	Fix errors one by one	Check-up package order with no stated content and no value, like tark1/tark2 (IGNORE); left undecided, Suggest IGNORE (Bundled test package)	high	1
 tarkastuspaketti1		1a69947	Map NOT-MAPPED by records	Check-up package 1, the long form of tark1 (IGNORE, Bundled test package); no value; option 4101715 as tarkastuspaketti[]	high	1
 tarkastuspaketti3		6a4662f	Map NOT-MAPPED by records	Numbered check-up package with no stated content and no value; left UNDECIDED, Suggest IGNORE (Bundled test package) as tarkastuspaketti1 and tark1/tark2	high	1
+tehtyposantutk.rek.siirtoavarten	ug/l	ed604e5	Fix errors one by one	Garbled transfer code (result done elsewhere, for register transfer); ug/l deciles 0.4-2.2 fit PSA or free PSA but the analyte is not named	medium	1
 tekonivelpotilaanlaboratoriotutkimuspaketti		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 tif1y,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
@@ -1546,6 +1573,7 @@ virtsanliuskakoe(labmuu),osavastausu-leuk-o	1	47c88f3	Fix errors one by one	'1' 
 virtsanliuskakoe(labmuu),osavastausu-nitr-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 virtsanliuskakoe(labmuu),osavastausu-prot-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
+virtsansolujenhl7-siirtoon		ed604e5	Fix errors one by one	Urine cells for HL7 transfer, cell type not named; all deciles 0; follows the e6/l unit of the same code, already UNDECIDED	high	1
 virtsansolujenhl7-siirtoon	e6/l	93cd6d8	Map NOT-MAPPED by records	Name does not say which urine cell is counted; values resemble epithelial cells (3000850, tested AGREE) but the analyte needs a Finnish lab to confirm	medium	1
 vitascreen		1a69947	Map NOT-MAPPED by records	Named screening order not identified (N/A flags only); no analyte or panel can be named	medium	1
 vitascreen,paketti		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
