@@ -548,11 +548,14 @@ ts-pad-ev		05bd082	Manual mapping differences	Same concepts as a pair decided ma
 ts-pad-tk		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
 ts-pad-y		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
 ts-tupa15	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+u-alb-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-alb-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-bakteerintunnistusjaherkkyys		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-bupre-o		3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
 u-bupre-o	estimate	3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
 u-eryt	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to u/field, checked against the deciles	high	1
 u-eryt	u/field	cd53f13				
+u-eryt-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-eryt-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-gluk-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-gluk-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-happamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 u-happamuusaste(kval)	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 u-hyalier	u/field	0755520	Batch error fixing	No rule to /[LPF]; added rule Number Areic (per area) u/field to /[LPF]	high	1
@@ -560,10 +563,14 @@ u-i/u-kreaosatutkimus	ug/g	3006e50	Batch error fixing	Unit ug/g had no rule for 
 u-intp	nmol/mmol	3006e50	Batch error fixing	Unit nmol/mmol had no rule for Substance Ratio; rule added (nmol/mmol = /10*6)	high	1
 u-kemseul,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
 u-kemseul,u-ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
+u-keto-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-keto-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-leuk-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-leuk-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-nitr-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-nitr-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-osmoest	e6/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e6/l' is not the unit of the values; unitFix to mosm/kgh2o, checked against the deciles	high	1
 u-ottotap		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-partik		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
 u-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+u-prot-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-prot-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-rakkoai	h	0755520	Batch error fixing	SNOMED concept with no unit; harmonisedUnitOverwrite to h and concept rule h to h	medium	1
 u-resist.		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-sakka,eryt	u/field	cd53f13				
@@ -590,7 +597,13 @@ vb-o2-sis	%	6a3695f
 vb-o2-sis	ml/l	6a3695f	Fix errors one by one	Mixed units in one pair: D1-D3 8.1-18.5 are vol%, D4-D9 56-152 are ml/l; one conversion is 10x wrong for about a third of the records	high	1
 vb-o2-vol	%	6a3695f				
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
+virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
+virtsanliuskakoe(labmuu),osavastausu-keto-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
+virtsanliuskakoe(labmuu),osavastausu-leuk-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
+virtsanliuskakoe(labmuu),osavastausu-nitr-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+virtsanliuskakoe(labmuu),osavastausu-prot-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-cl	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-hco3st		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
