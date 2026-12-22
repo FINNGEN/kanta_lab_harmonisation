@@ -17,7 +17,7 @@ ab-lämpöti	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; 
 ab-lämpötila(he-tase)	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 ab-o2-sis		05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2-sis	%	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
-ab-o2-sis	ml/l	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
+ab-o2-sis	ml/l	05bd082,6a3695f	Fix errors one by one	No rule from ml/l to % for Volume Fraction; added ml/l -> % x0.1 (119-202 ml/l = 12-20 vol%, as ab-o2-sis[%])	high	1
 ab-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-ph	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 ab-t	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
@@ -209,7 +209,7 @@ cb-kalsium,ionisoitunut		d74442b	Manual mapping differences	Ca-Ion is reported a
 cb-kalsium,ionisoitunut	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 cb-o2-sis		05bd082	Manual mapping differences	The batch concept 3004097 Oxygen content in Capillary blood was in ERROR; took the hand mapping's 40767503 Oxygen content in Capillary blood by calculation, which has no error	medium	1
 cb-o2-sis	%	05bd082	Manual mapping differences	The batch concept 3004097 Oxygen content in Capillary blood was in ERROR; took the hand mapping's 40767503 Oxygen content in Capillary blood by calculation, which has no error	medium	1
-cb-o2-sis	ml/l	05bd082	Manual mapping differences	The batch concept 3004097 Oxygen content in Capillary blood was in ERROR; took the hand mapping's 40767503 Oxygen content in Capillary blood by calculation, which has no error	medium	1
+cb-o2-sis	ml/l	05bd082,6a3695f	Fix errors one by one	No rule from ml/l to % for Volume Fraction; added ml/l -> % x0.1 (119-203 ml/l = 12-20 vol%, as cb-o2-sis[%])	high	1
 cb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 cb-tt-inr		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
 cb-tt-inr	inr	05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
@@ -298,6 +298,8 @@ ghbpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol
 glukoosinpikamittaus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 happi		0755520				
 happi	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to %	high	1
+happisisältö,laskimoveri		6a3695f	Fix errors one by one	Empty-unit row moved with happisisältö,laskimoveri[%] to the Volume Fraction venous concept (reference range 13-18 is vol%)	medium	1
+happisisältö,laskimoveri	%	6a3695f	Fix errors one by one	Batch chose the mol/L venous concept for a vol% test; remapped to the Volume Fraction venous concept, as vb-o2-sis[%] (same deciles 4.2-15.8)	high	1
 hba1c-pika		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hba1c-vieri	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hba1cpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -564,6 +566,10 @@ vb-he-tase,p-na	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no co
 vb-he-tase,vb-beecf	mmol/l	a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 vb-he-tase-pika,p-k	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 vb-he-tase-pika,p-na	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+vb-o2-sis		6a3695f	Fix errors one by one	Empty-unit row moved with vb-o2-sis[%] to the Volume Fraction venous concept; the mol/L concept does not fit (reference range 13-18 is vol%)	medium	1
+vb-o2-sis	%	6a3695f				
+vb-o2-sis	ml/l	6a3695f	Fix errors one by one	Mixed units in one pair: D1-D3 8.1-18.5 are vol%, D4-D9 56-152 are ml/l; one conversion is 10x wrong for about a third of the records	high	1
+vb-o2-vol	%	6a3695f				
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 virtsanliuskakoe(labmuu),osavastausu-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
