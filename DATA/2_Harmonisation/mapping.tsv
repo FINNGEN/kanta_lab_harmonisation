@@ -2704,7 +2704,7 @@ p-gluk.	mmol/l	3013826			6	high	Glucose bcs gluk in p-gluk. ; [Moles/volume] bcs
 fp-kalsium,ionisoitunut	mmol/l	3021347			186	medium	Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.15-1.32 ; in Serum or Plasma bcs prefix fp- (no fasting candidate available)	doubt: Code specifies fasting (fp-), which is not represented in the available LOINC candidates
 fp-kolesteroli,lowdensitylipoproteinit	mmol/l	3001308						
 fs-glukoosi,0-näyte	mmol/l	3018251						
-p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	3032080						
+p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	3022217						
 leukosyytit,pikatesti,veri	e9/l	3010813			266	high	Leukocytes bcs leukosyytit,pikatesti,veri ; [#/volume] bcs unit e9/l and values 5.2-13.6 ; in Blood bcs veri (no Rapid test method candidate)	
 b-neutmik		3017501						
 p-crpvieri	mg/l	3020460						
@@ -2874,7 +2874,7 @@ p-gluk-1	mmol/l	3015024
 b12-vitamiini,transkobalamiiniii:eens	pmol/l	43054903						
 s-triglyseridit	mmol/l	3025839			198	high	Triglyceride bcs triglyseridit in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and reference_ranges [,2] ; in Serum or Plasma bcs s- prefix (Serum)	
 vbhco3pika	mmol/l	3027273						
-b-keto/pi	mmol/l	3008116						
+b-keto/pi	mmol/l	3041426						
 abhco3pika	mmol/l	3008152						
 s-kalsium,ionisoitunut,ph7.4korjattu	mmol/l	3016431			186	high	Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 1.16-1.31 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix s-	
 p-gluk-vt/0m	mmol/l	3013826						
@@ -3168,7 +3168,7 @@ testosteronivapaa,laskettu	pmol/l	36032269
 s-normet	umol/l	3026179						
 bilirubiinikonjugaatit(bil-kj)	umol/l	3005772						
 b-inr-pik		3032080			96	high	INR bcs 'inr' in TEST_NAME and value_deciles [1..3.1] ; in Blood bcs 'b-' prefix and prefix_meaning Blood ; by Coagulation assay bcs standard INR method in LOINC	
-p-inrviitasaari	inr	3032080						
+p-inrviitasaari	inr	3022217						
 s-codiab	spu/ml	0						
 s-aspeag	index	0						
 s-crp-o	u/ml	0						
@@ -3389,7 +3389,7 @@ fs-jc-pept	nmol/l	3032836			21	medium	C peptide bcs c-pept in fs-jc-pept ; [Mole
 p-kupari	umol/l	3001186						
 s-salis	umol/l	3017950						
 s-klona	nmol/l	3005067						
-s-lamotrig	umol/l	40769427						
+s-lamotrig	umol/l	3037826						
 p-kor/0	nmol/l	3016976						
 s-folaat	nmol/l	3021960						
 p-na-pika	mmol/l	3019550						
@@ -3480,7 +3480,7 @@ c-pept	nmol/l	3032836
 estradioli,lapsinäyte	nmol/l	3026725						
 s-c-peptidi1haterianjälkeen	nmol/l	40759040			248	medium	C peptide bcs TEST_NAME c-peptidi ; [Moles/volume] bcs UNIT nmol/l, deciles 0.5-3.1, and reference_ranges [0.7,1.6] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; --post meal bcs TEST_NAME 1haterianjälkeen (no --1 hour post meal Moles/volume concept in candidates)	3047586 C peptide [Moles/volume] in Serum or Plasma --1 hour post XXX challenge: Captures the 1-hour timing (--1 hour post XXX challenge) in Moles/volume, though meal is replaced by generic XXX challenge.; 3048845 C peptide [Moles/volume] in Serum or Plasma --1 hour post dose glucose: Captures 1-hour timing in Moles/volume (--1 hour post dose glucose), though the code states meal (aterian jälkeen) rather than glucose.
 s-he4ihmisenepididymaalinenproteiini4	pmol/l	40758310						
-b-keton-sn	mmol/l	3008116						
+b-keton-sn	mmol/l	3041426						
 s-kolestroli,highdensitylipoproteiinit	mmol/l	3023602						
 s-kolestroli,lowdensitylipoproteiinit	mmol/l	3001308						
 testosteroni,vapaalaskettu(testo-vl)	pmol/l	36032269						
@@ -3500,7 +3500,7 @@ s-kolesteroli,lowdensitylipopoproteiinit	mmol/l	3001308
 b-b12-vit	pmol/l	3009035						
 s-d-25	mmol/l	40771025						
 s-keto-o	mmol/l	3008116						
-b-ketoaineet	mmol/l	3008116						
+b-ketoaineet	mmol/l	3041426						
 p-gluk-pi	mmol/l	3013826						
 p-uraattiviitasaar	umol/l	3026493						
 s-gabapen	umol/l	3026906						
@@ -3567,7 +3567,7 @@ p-gluk	°c	0
 p-nak		3045783			58	high	Sodium and Potassium panel bcs nak in p-nak and 100% missing values ; [Moles/volume] bcs standard electrolyte reporting ; Serum or Plasma bcs p- prefix	
 p-tromboplastiiniaika,inr	inr	3022217						
 tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	0			191		laaduntarkkailu in TEST_NAME indicates quality control (Control specimen), and no INR in Control specimen concept is present in the candidate list	
-p-ttinrspr	inr	3032080						
+p-ttinrspr	inr	3022217						
 p-inr(pikamittari)	inr	3042605						
 p-tt-inrq	inr	3032080						
 s-alb	mg/g	3013247						
@@ -3794,7 +3794,7 @@ p-natriureettinenpeptidi,b-tyypin(32-)	ng/l	3029187
 p-probnpv	ng/l	3029187						
 p-bnp	ng/ml	3011960						
 p-lipoa1	g/l	3008364			87	high	Apolipoprotein A-I bcs lipoa1 in p-lipoa1 and P -Lipoproteiini, apo A1 ; [Mass/volume] bcs UNIT g/l, values 1.23-2.05, and ref range >=1.2 ; in Serum or Plasma bcs prefix p-	
-s-crpsens	mg/l	3035320						
+s-crpsens	mg/l	3020460						
 p-lipob	g/l	3014791			87	high	Apolipoprotein B bcs lipob in p-lipob and P -Lipoproteiini, apo B ; [Mass/volume] bcs UNIT g/l, values 0.6-1.16, and ref range <=0.9 ; in Serum or Plasma bcs prefix p-	
 p-prbnp-vt	ng/l	3029187						
 s-risper	ug/l	3003195						
@@ -3817,7 +3817,7 @@ natriureettinenpeptidi(p-probnp)	ng/l	3029187
 p-transf	g/l	3004789						
 s-albÅl	g/l	3024561						
 s-immunoglobuliinig	g/l	3005719						
-p-crp-v	mg/l	3035320						
+p-crp-v	mg/l	3020460						
 fs-cga	ug/l	3006407						
 s-immunoglobuliinim	g/l	3028026						
 hb(vo.hoitaja)	g/l	3000963						
@@ -3896,7 +3896,7 @@ p-psa-v	%	0
 s-ca	g/l	3006906						
 fiddpika	mg/l	3051714						
 li-b2miglo	ug/l	3009385						
-pf-komplementtic3	g/l	3000620						
+pf-komplementtic3	g/l	3043323						
 probnp-pika	ng/l	3029187						
 s-komplementtic4	g/l	3017766			241	high	Complement C4 bcs komplementtic4 in s-komplementtic4 ; [Mass/volume] bcs UNIT is g/l and values 0.11-0.37 ; in Serum or Plasma bcs s- prefix (Serum)	
 troponiinit(pikatesti)(b-tnt-o)	ng/l	3019800						
@@ -4571,9 +4571,9 @@ b-kdiffi,mono		3011948
 b-kdiffi,neut		3008342						
 b-keto(vo.hoitaja)		3008116						
 b-keto-0		3008116						
-b-keto/pi		3008116						
+b-keto/pi		3041426						
 b-ketoaineet,pikahoitoyksiköt(beeta-hydroksibutyraatti)		0						
-b-keton-sn		3008116						
+b-keton-sn		3041426						
 b-konedif,neut		3008342						
 b-konedif,neuttot		3013650						
 b-la		3015183			59	high	same concept as b-la[mm/h], the TEST_NAME with a unit	
@@ -5503,7 +5503,7 @@ p-crp-oma		3020460			21	high	same concept as p-crp-oma[mg/l], the TEST_NAME with
 p-crp-p		3020460			21	medium	same concept as p-crp-p[mg/l], the TEST_NAME with a unit	1469985 C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: If -p in p-crp-p stands for pikatesti (rapid test) rather than paivystys (stat), Rapid immunoassay would apply.
 p-crp-poc		1469985			21	medium	same concept as p-crp-poc[mg/l], the TEST_NAME with a unit	3020460 C reactive protein [Mass/volume] in Serum or Plasma: Standard Serum or Plasma CRP concept without method qualifier (19.5M records).
 p-crp-pÄi		3020460						
-p-crp-v		3035320						
+p-crp-v		3020460						
 p-crp-vt		3020460			185	high	same concept as p-crp-vt[mg/l], the TEST_NAME with a unit	1469985 C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay: vieritutkimus (POCT) CRP tests are usually performed by rapid immunoassay
 p-crp.		3020460			21	high	same concept as p-crp.[mg/l], the TEST_NAME with a unit	
 p-crp/pik		1469985			33	high	same concept as p-crp/pik[mg/l], the TEST_NAME with a unit	doubt: UNIT is missing in this row, though reference_ranges [0,10] and ABOVE/BELOW censoring confirm mg/l
@@ -5646,7 +5646,7 @@ p-inr(pikamittari)		3022217			123	medium	INR bcs inr in TEST_NAME and deciles [1
 p-inr-pik		3022217			96	high	INR bcs 'inr' in TEST_NAME and value_deciles [1.9..3.3] ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR method in LOINC	
 p-inr-pika		3022217						
 p-inr-poc		3022217			96	medium	INR bcs 'inr' in TEST_NAME ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR method in LOINC	3032080 INR in Blood by Coagulation assay: POC devices often measure whole blood despite the 'p-' plasma prefix; 3051593 INR in Capillary blood by Coagulation assay: POC devices often measure capillary blood despite the 'p-' plasma prefix
-p-inrviitasaari		3032080						
+p-inrviitasaari		3022217						
 p-k		3023103			52	high	same concept as p-k[mmol/l], the TEST_NAME with a unit	
 p-k-hoi		3023103						
 p-k-pika		3023103						
@@ -5844,7 +5844,7 @@ p-trijodityroniini,vapaa,plasmasta		3026989
 p-trombai		3036489			118	medium	same concept as p-trombai[s], the TEST_NAME with a unit	doubt: UNIT is missing and candidate 3036489 omits Platelet poor plasma specimen.
 p-tromboplastiiniaika,inr		3022217			191	high	INR bcs inr in TEST_NAME and deciles 1.2-3.6 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR	
 p-tromboplastiiniaika,inr-tulostus		3022217			191	high	same concept as p-tromboplastiiniaika,inr-tulostus[inr], the TEST_NAME with a unit	
-p-tromboplastiiniaika,nycotest,pt,inr-tuloste		3032080						
+p-tromboplastiiniaika,nycotest,pt,inr-tuloste		3022217						
 p-tsh		3009201			94	high	same concept as p-tsh[mu/l], the TEST_NAME with a unit	doubt: No unit or numeric deciles present, [Units/volume] is inferred from reference range [0.4,4.2]
 p-tsh-0		3009201						
 p-tsh-20		3009201						
@@ -5867,7 +5867,7 @@ p-tt-spa		3033658			83	medium	same concept as p-tt-spa[%], the TEST_NAME with a 
 p-tt-spr		3005353						
 p-tt.		3005353			84	high	same concept as p-tt.[%], the TEST_NAME with a unit	
 p-ttinrsp		3022217						
-p-ttinrspr		3032080						
+p-ttinrspr		3022217						
 p-ttr		43055246						
 p-ttspr		3033658						
 p-tyreotropiini		3009201			94	high	same concept as p-tyreotropiini[mu/l], the TEST_NAME with a unit	
@@ -5932,7 +5932,7 @@ pf-gran		3026051			41	high	same concept as pf-gran[%], the TEST_NAME with a unit
 pf-granulosyytit		3026051						
 pf-kol		3041918			206	high	same concept as pf-kol[mmol/l], the TEST_NAME with a unit	
 pf-kol-hdl		3041918						
-pf-komplementtic3		3000620						
+pf-komplementtic3		3043323						
 pf-komplementtic4		3044416						
 pf-l/liusk		3026051			101	high	same concept as pf-l/liusk[%], the TEST_NAME with a unit	3000919 Neutrophils/Leukocytes in Pleural fluid: Neutrophils/Leukocytes in Pleural fluid if lab reports neutrophils rather than total granulocytes
 pf-l/yksit		3034459			101	high	same concept as pf-l/yksit[%], the TEST_NAME with a unit	
@@ -6202,7 +6202,7 @@ s-cmvabm		3013332			144	medium	Cytomegalovirus IgM Ab bcs cmvabm and LongName Ig
 s-codiab		3032026			141	medium	same concept as s-codiab[iu/ml], the TEST_NAME with a unit	3021097 Corynebacterium diphtheriae Ab [Units/volume] in Serum by Immunoassay: Omits unstated toxin, though adds by Immunoassay.; 3014373 Corynebacterium diphtheriae Ab [Units/volume] in Serum: Omits both toxin and method, though target_unit is arbitrary units.
 s-crp		3020460			185	high	same concept as s-crp[mg/l], the TEST_NAME with a unit	
 s-crp-o		3020460			185	high	same concept as s-crp-o[mg/l], the TEST_NAME with a unit	
-s-crpsens		3035320						
+s-crpsens		3020460						
 s-cu		3001186			41	high	same concept as s-cu[umol/l], the TEST_NAME with a unit	
 s-d-25		40771025			86	high	same concept as s-d-25[nmol/l], the TEST_NAME with a unit	doubt: Unit and numeric deciles are missing from this extract
 s-d-25-32		40771025			26	high	same concept as s-d-25-32[nmol/l], the TEST_NAME with a unit	
@@ -6410,7 +6410,7 @@ s-laktaattidehydrogenaasi,pitoisuus(s-ld-is)		3022250
 s-laktaattidehydrogenaasi2(s-ld-is)		3023919						
 s-laktaattidehydrogenaasi3(s-ld-is)		3007858						
 s-laktaattidehydrogenaasi4(s-ld-is)		3024830						
-s-lamotrig		40769427						
+s-lamotrig		3037826						
 s-ld		3016436						
 s-ld-2		3023919						
 s-ld-3		3007858						
@@ -8888,7 +8888,7 @@ b-lytbifn		44786924			229	medium	Mycobacterium tuberculosis stimulated gamma int
 vb-verikaasuanalyysilaaja,elektrolyytit,glu,lakt		3966454			253	low	Gas and electrolytes panel bcs verikaasuanalyysilaaja,elektrolyytit,glu,lakt explicitly includes blood gases and electrolytes (glucose and lactate are absent from candidate panel) ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood	1259993 Gas and Lactate panel - Venous blood: Covers lactate from the code name, though it omits electrolytes and glucose; doubt: No candidate includes gas, electrolytes, glucose, and lactate together
 u-valvott		0			64		u-valvott means supervised urine sampling / chain of custody (U -Valvottu), and no chain-of-custody or supervised-collection concept is in the candidate table	
 l-metamyelosyytti	%	3002179			268	high	Metamyelocytes bcs -metamyelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-5 and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated	
-p-omagluk,,potilasmittaringlukoosi		3001501			240	low	Glucose bcs omagluk and potilasmittaringlukoosi ; [Moles/volume] bcs standard Finnish glucose reporting in mmol/l though no unit/values in row ; in Capillary blood bcs patient home glucometer uses capillary blood despite plasma-calibrated p- prefix ; by Glucometer bcs potilasmittaringlukoosi	35609594 Blood glucose concentration using glucometer: SNOMED Blood glucose concentration using glucometer avoids specifying capillary blood over plasma, though it is non-LOINC and lacks unit/property.; 43055143 Glucose [Moles/volume] in Blood by Automated test strip: Glucose [Moles/volume] in Blood by Automated test strip avoids capillary vs plasma conflict, though omits glucometer.
+p-omagluk,,potilasmittaringlukoosi		3013826			240	low	Glucose bcs omagluk and potilasmittaringlukoosi ; [Moles/volume] bcs standard Finnish glucose reporting in mmol/l though no unit/values in row ; in Capillary blood bcs patient home glucometer uses capillary blood despite plasma-calibrated p- prefix ; by Glucometer bcs potilasmittaringlukoosi	35609594 Blood glucose concentration using glucometer: SNOMED Blood glucose concentration using glucometer avoids specifying capillary blood over plasma, though it is non-LOINC and lacks unit/property.; 43055143 Glucose [Moles/volume] in Blood by Automated test strip: Glucose [Moles/volume] in Blood by Automated test strip avoids capillary vs plasma conflict, though omits glucometer.
 l-myelosyytti	%	3017181			268	high	Myelocytes bcs -myelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-4 and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated	
 l-promyelosyytti	%	3021440			268	high	Promyelocytes bcs -promyelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-1 and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated	
 retikulosyyttienkeskimääräine	pg	3029080			266	high	Hemoglobin in Reticulocytes bcs truncated retikulosyyttienkeskimääräine ; [Entitic mass] bcs unit pg, values 28-38 and ref 32-39	
