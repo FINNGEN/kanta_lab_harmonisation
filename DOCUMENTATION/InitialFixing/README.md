@@ -1560,3 +1560,30 @@ the PPD-stimulated gamma interferon spot count, and the unindexed Cockcroft-Gaul
 siblings. No side effects. Reported: `s-gt-cdt[]` (the same GGT-CDT index) is MAPPED to 3003031 CDT disialo %.
 
 Result: 10 pairs MAPPED (3,858 records), 19 UNDECIDED (5,504 records; none Suggest IGNORE). NOT-MAPPED 15,701 -> 15,672.
+
+## packages-procedures-admin (`6a4662f`)
+
+Pairs: `fs-pak-3`, `tarkastuspaketti3`, `fs-mbopak7`, `s-neulanpisto,altistunut`, `s-pisto1`, `tth-scrpet`,
+`tth-screenlaajapethnextgen`, `pt-vitascr`, `fras,oksidatiivinenstressi`, `pt-fdgvpet`, `pt-eeg-ud`, `pt-lausklf`,
+`pt-enmgbo2`, `pt-konsul`, `lähetefysikaaliseenhoitoon`, `lisälausuntotutkimukselle`,
+`pt-lisälausuntoilmanlaboratoriotyötä`, `pt-valvot`, `kroon.inf.`, `s-tk-äpkl`, `pt-nainenl`, `pt-ttlaite`, `pt-klr-tau`,
+and the pregnancy infection screen `s-infektioseulonta,raskaudenaikainen` with its spellings
+`raskaudenaikaineninfektioseula,seerumista`, `s-raskaudenaikaisetinfektioseulonnat`,
+`äitiysneuvoloideninfektioseulontapaketti`, `äitiysneuvoloideninfektioseulontapaketti,seerumista`, `s-äitiseul`,
+`s-äitiseu`, all `[]`.
+
+None has a unit or a value. The 7 pregnancy infection screen orders follow `s-äitseul[]`, `s-äit-seul[]` and
+`s-äitiysneuvoloideninfektioseulontapaketti[]` to 1761394 Routine prenatal assessment panel (medium). The packages, screens
+and needlestick panels are left UNDECIDED with "Suggest IGNORE (Bundled test package)" (7), as `fs-pak-1[]`,
+`tarkastuspaketti1[]`, `fs-mbopak9[]`, `tth-screenpethnextgen[]`, `s-pisto2[]`; the PET, EEG and clinical physiology
+statement with "Diagnostic procedure, not lab test" (3), as `pt-fdg-pet[]`, `pt-eeg-ud2[]`, `pt-ekgkons[]`; the botulinum
+toxin treatment `pt-enmgbo2` with "Procedure concept, not a measurement", as `pt-uvb[]`; the consultation, referral and
+statement codes with "Non-test metadata/admin field" (4), as `pt-lisälau[]`; the supervised sampling `pt-valvot` with
+"Sample collection/processing code". `kroon.inf.`, `s-tk-äpkl`, `pt-nainenl` (option 4075941 Well women screening, as
+`pt-nainenp[]`), `pt-ttlaite`, `pt-klr-tau` and `pt-vitascr` could not be identified (no Finnish source found) and are left
+UNDECIDED with their options; `fras,oksidatiivinenstressi` (FRAS d-ROMs) has no concept in the target. No side effects.
+Still NOT-MAPPED, same kind: `pt-näesiv[]`, `perus-screen[]`, `kroonineninfektio/y[]`, `pt-ttlait2[]`, `pt-vitascreen[]`,
+`pt-valvottunäytteenotto[]`, the maternity screen component rows (`s-äit-seu,s-hbsag-gr[]` ...).
+
+Result: 7 pairs MAPPED (1,472 records), 23 UNDECIDED (13,525 records; 16 of them Suggest IGNORE, 9,276 records).
+NOT-MAPPED 15,672 -> 15,642.
