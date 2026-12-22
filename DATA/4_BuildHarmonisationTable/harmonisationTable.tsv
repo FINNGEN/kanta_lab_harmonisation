@@ -2549,7 +2549,7 @@ NOT-MAPPED	afer-leuk				0
 NOT-MAPPED	afer-leukt	e9/tuote	e9/tuote		0															
 NOT-MAPPED	afer-leukt				0															
 NOT-MAPPED	afer-ly-ty				0															
-ERROR:PropertyUnitMismatch	afer-mns	e8/kg	e8/kg		36031359		95837-1	Mononuclear cell dose in hematopoietic progenitor cell transfusion [#/mass]	LOINC	FALSE	Mononuclear cell dose in hematopoietic progenitor cell transfusion	Number Content								WrongProperty: has_property 'Number Content' and UNIT 'e8/kg' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 36031359 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'e8/kg' cannot be converted
+MAPPED	afer-mns	e8/kg	e8/kg		36031359		95837-1	Mononuclear cell dose in hematopoietic progenitor cell transfusion [#/mass]	LOINC	FALSE	Mononuclear cell dose in hematopoietic progenitor cell transfusion	Number Content				10*8/kg	not in lab2clean; the mononuclear cell dose of a stem cell graft is reported in 10^8 cells per kg of recipient weight	10*8/kg	1	
 NOT-MAPPED	afer-mns				0															
 MAPPED	afer-mnst	e9	e9		36031203		95834-8	Mononuclear cells [#] in Blood product unit	LOINC	FALSE	Mononuclear cells	Number (count)				10*9	lab2clean	10*9	1	
 MAPPED	afer-mnst	e9/tuote	e9	MEASUREMENT_UNIT 'e9/tuote' is the count per product unit, written e9 (Number (count)); deciles 18.2-55.9 are in e9	36031203		95834-8	Mononuclear cells [#] in Blood product unit	LOINC	FALSE	Mononuclear cells	Number (count)				10*9	lab2clean	10*9	1	
@@ -3107,14 +3107,14 @@ NOT-MAPPED	b-1555-d				0
 NOT-MAPPED	b-360ne-d				0															
 NOT-MAPPED	b-6-me-mp	pmol/02ml	pmol/02ml		0															
 NOT-MAPPED	b-6-me-mp	umol/l	umol/l		0															
-MAPPED	b-6-me-mp				3029161		32654-6	6-Methylmercaptopurine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Methylmercaptopurine	Entitic substance								
-ERROR:PropertyUnitMismatch	b-6-metyyli-merkaptopuriini	pmol/02ml	pmol/02ml		3029161		32654-6	6-Methylmercaptopurine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Methylmercaptopurine	Entitic substance								WrongProperty: has_property 'Entitic substance' and UNIT 'pmol/02ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3029161 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pmol/02ml' cannot be converted
+MAPPED	b-6-me-mp				3029161		32654-6	6-Methylmercaptopurine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Methylmercaptopurine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)			
+MAPPED	b-6-metyyli-merkaptopuriini	pmol/02ml	pmol/02ml		3029161		32654-6	6-Methylmercaptopurine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Methylmercaptopurine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)	pmol	1	
 NOT-MAPPED	b-6-metyyli-merkaptopuriini				0															
 NOT-MAPPED	b-6-metyylimerkaptopuriini	umol/l	umol/l		0															
 NOT-MAPPED	b-6-metyylimerkaptopuriini				0															
-ERROR:PropertyUnitMismatch	b-6-tgn	pmol/02ml	pmol/02ml		37172964		55911000237104	6-TGN (thioguanine nucleotide) molar concentration in red blood cells	SNOMED	FALSE	Purine nucleotide	Substance concentration								WrongProperty: has_property 'Substance concentration' and UNIT 'pmol/02ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 37172964 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pmol/02ml' cannot be converted
-ERROR:PropertyUnitMismatch	b-6-tgn	umol/l	umol/l		37172964		55911000237104	6-TGN (thioguanine nucleotide) molar concentration in red blood cells	SNOMED	FALSE	Purine nucleotide	Substance concentration								WrongProperty: has_property 'Substance concentration' and UNIT 'umol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 37172964 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'umol/l' cannot be converted
-MAPPED	b-6-tgn				37172964		55911000237104	6-TGN (thioguanine nucleotide) molar concentration in red blood cells	SNOMED	FALSE	Purine nucleotide	Substance concentration								
+MAPPED	b-6-tgn	pmol/02ml	pmol/02ml		3030951		32660-3	6-Thioguanine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Thioguanine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)	pmol	1	
+MAPPED	b-6-tgn	umol/l	umol/l		37172964		55911000237104	6-TGN (thioguanine nucleotide) molar concentration in red blood cells	SNOMED	FALSE	Purine nucleotide	Substance concentration				umol/L	SNOMED concept with no unit; 6-TGN molar concentration in red blood cells is reported in umol/L	umol/L	1	
+MAPPED	b-6-tgn				3030951		32660-3	6-Thioguanine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Thioguanine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)			
 NOT-MAPPED	b-abaunho				0															
 NOT-MAPPED	b-abl-mr				0															
 NOT-MAPPED	b-abl315				0															
@@ -5356,7 +5356,7 @@ MAPPED	b-ti	ug/l	ug/l		40762814		59753-4	Titanium [Mass/volume] in Blood	LOINC	F
 MAPPED	b-ti				40762814		59753-4	Titanium [Mass/volume] in Blood	LOINC	FALSE	Titanium	Mass Concentration	40653846	LG24826-6	Titanium|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	b-tioguan	umol/l	umol/l		0															
 NOT-MAPPED	b-tioguan				0															
-ERROR:PropertyUnitMismatch	b-tioguaniini	pmol/02ml	pmol/02ml		37172964		55911000237104	6-TGN (thioguanine nucleotide) molar concentration in red blood cells	SNOMED	FALSE	Purine nucleotide	Substance concentration								WrongProperty: has_property 'Substance concentration' and UNIT 'pmol/02ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 37172964 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pmol/02ml' cannot be converted
+MAPPED	b-tioguaniini	pmol/02ml	pmol/02ml		3030951		32660-3	6-Thioguanine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Thioguanine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)	pmol	1	
 NOT-MAPPED	b-tioguaniini	umol/l	umol/l		0															
 NOT-MAPPED	b-tioguaniini				0															
 NOT-MAPPED	b-tlr-d				0															
@@ -9168,7 +9168,7 @@ MAPPED	fs-b12-vit	pmol/l	pmol/l		3009035		14685-2	Cobalamin (Vitamin B12) [Moles
 MAPPED	fs-b12-vit				3009035		14685-2	Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cobalamin	Substance Concentration				pmol/L	lab2clean			
 NOT-MAPPED	fs-b12-vitamiini	pmol/l	pmol/l		0															
 NOT-MAPPED	fs-bkarot	nmol/l	nmol/l		0															
-ERROR:PropertyUnitMismatch	fs-bkarot	umol/l	umol/l		37173011		56341000237106	beta-Carotene molar concentration in serum	SNOMED	FALSE	Betacarotene	Substance concentration								WrongProperty: has_property 'Substance concentration' and UNIT 'umol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 37173011 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'umol/l' cannot be converted
+MAPPED	fs-bkarot	umol/l	umol/l		37173011		56341000237106	beta-Carotene molar concentration in serum	SNOMED	FALSE	Betacarotene	Substance concentration				umol/L	SNOMED concept with no unit; serum beta-carotene is reported in umol/L	umol/L	1	
 MAPPED	fs-c-pept	nmol/l	nmol/l		3032836		42180-0	C peptide [Moles/volume] in Serum or Plasma --fasting	LOINC	FALSE	C peptide^post CFst	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
 MAPPED	fs-c-pept				3032836		42180-0	C peptide [Moles/volume] in Serum or Plasma --fasting	LOINC	FALSE	C peptide^post CFst	Substance Concentration				nmol/L	lab2clean			
 MAPPED	fs-c-peptidi,proinsuliinin	nmol/l	nmol/l		3032836		42180-0	C peptide [Moles/volume] in Serum or Plasma --fasting	LOINC	FALSE	C peptide^post CFst	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
@@ -15641,8 +15641,8 @@ NOT-MAPPED	p-komplementtic6				0
 NOT-MAPPED	p-komplementtic7				0															
 NOT-MAPPED	p-komplementtic8				0															
 NOT-MAPPED	p-komplementtic9				0															
-ERROR:PropertyUnitMismatch	p-kopept	pmol/l	pmol/l		37169095		14851000237103	Copeptin molar concentration in plasma	SNOMED	FALSE	Posterior pituitary hormone	Substance concentration								WrongProperty: has_property 'Substance concentration' and UNIT 'pmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 37169095 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pmol/l' cannot be converted
-MAPPED	p-kopept				37169095		14851000237103	Copeptin molar concentration in plasma	SNOMED	FALSE	Posterior pituitary hormone	Substance concentration								
+MAPPED	p-kopept	pmol/l	pmol/l		37169095		14851000237103	Copeptin molar concentration in plasma	SNOMED	FALSE	Posterior pituitary hormone	Substance concentration				pmol/L	SNOMED concept with no unit; copeptin is reported in pmol/L	pmol/L	1	
+MAPPED	p-kopept				37169095		14851000237103	Copeptin molar concentration in plasma	SNOMED	FALSE	Posterior pituitary hormone	Substance concentration				pmol/L	SNOMED concept with no unit; copeptin is reported in pmol/L			
 NOT-MAPPED	p-kopeptiini	pmol/l	pmol/l		0															
 NOT-MAPPED	p-kopeptiini				0															
 MAPPED	p-kor/0	nmol/l	nmol/l		3016976		32315-4	Cortisol [Moles/volume] in Serum or Plasma --baseline	LOINC	FALSE	Cortisol^baseline	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
