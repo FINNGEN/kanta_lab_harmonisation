@@ -51,7 +51,7 @@ ts-pad-1		40768804			220	medium	Pathology biopsy report bcs 'pad-1' and LongName
 e-vrtark		46236098			76	medium	ABO and Rh group [Type] bcs vr (veriryhmä) ; in Blood bcs e- (Erythrocyte) prefix ; by Confirmatory method bcs tark (tarkistus = verification/confirmatory check)	3003694 ABO and Rh group [Type] in Blood: confirmatory ABO and Rh check is often mapped to plain ABO and Rh group [Type] in Blood
 p-asat	u/l	3013721			120	high	Aspartate aminotransferase bcs LongName P -Aspartaattiaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [15,35]/[15,45] ; in Serum or Plasma bcs prefix p- (Plasma)	
 p-tnt	ng/l	3019800			94	medium	Troponin T.cardiac bcs tnt and LongName P -Troponiini T ; [Mass/volume] bcs UNIT ng/l and values 7-102 ; in Serum or Plasma bcs prefix p-	40769783 Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method: Reference range [0,15] ng/l and deciles down to 7 ng/l fit high-sensitivity TnT, though the code does not state high sensitivity
-s-ca-ion	mmol/l	3021347			186	high	Calcium.ionized bcs s-ca-ion and LongName S -Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.14-1.32 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix s-	
+s-ca-ion	mmol/l	3016431			186	high	Calcium.ionized bcs s-ca-ion and LongName S -Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.14-1.32 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix s-	
 l-neut	%	3018010			261	high	Neutrophils/Leukocytes bcs l-neut and analyte_meaning Neutrofiilit ; % bcs UNIT %, values 40-76 and reference_ranges [37,75] ; in Blood bcs prefix l- (blood leukocyte differential)	
 p-tt-inr	inr	3022217			191	high	INR bcs p-tt-inr, LongName, UNIT inr, deciles 1-3.1 and ref 0.9-1.2/2-3 ; in Platelet poor plasma bcs p- prefix and Plasma prefix_meaning ; by Coagulation assay bcs standard LOINC coagulation method for INR	
 l-monos	%	3019069			269	high	Monocytes/Leukocytes bcs l-monos with prefix l- (Leukocyte) and analyte_meaning Monosyytit, unit %, values [5.2..13], and ref AF[3,11] ; in Blood bcs standard blood leukocyte differential convention	
@@ -85,7 +85,7 @@ s-hbsag		3019284			135	high	Hepatitis B virus surface Ag bcs s-hbsag and LongNam
 s-t4-v	pmol/l	3008486			197	high	Thyroxine (T4) free bcs t4-v and LongName Tyroksiini, vapaa ; [Moles/volume] bcs unit pmol/l and deciles 11-17.4 ; in Serum or Plasma bcs prefix s- (Serum)	
 p-ck	u/l	3007220			120	high	Creatine kinase bcs LongName P -Kreatiinikinaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [35,210]/[40,280] ; in Serum or Plasma bcs prefix p- (Plasma)	
 u-gcnho		3003510			172	medium	Neisseria gonorrhoeae DNA bcs gc and LongName Neisseria gonorrhoeae, nukleiinihappo ; [Presence] bcs o suffix, (kval), N[21398]/A[182], and POS <1%, NEG 98% ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh and nukleiinihappo	40763311 Neisseria gonorrhoeae rRNA [Presence] in Urine by NAA with probe detection: Finnish nukleiinihappo does not distinguish DNA from rRNA nucleic acid assays in urine.
-p-ca-ion.	mmol/l	3021347			20	high	Calcium.ionized bcs ca-ion in p-ca-ion. ; [Moles/volume] bcs UNIT mmol/l and deciles 1.03-1.25 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma ; no pH 7.4 adjustment stated in TEST_NAME	
+p-ca-ion.	mmol/l	3016431			20	high	Calcium.ionized bcs ca-ion in p-ca-ion. ; [Moles/volume] bcs UNIT mmol/l and deciles 1.03-1.25 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma ; no pH 7.4 adjustment stated in TEST_NAME	
 pu-baktvi1		46234833			182	medium	Bacteria identified bcs Bakt in TEST_NAME and Bakteeri in LongName ; in Abscess bcs pu- prefix and syvämärkä in LongName (deep pus) ; by Anaerobe+Aerobe culture bcs anaerobi + aerobiviljely in LongName	3024447 Bacteria identified in Specimen by Anaerobe+Aerobe culture: Bacteria identified in Specimen by Anaerobe+Aerobe culture avoids narrowing deep pus to Abscess; 1469525 Bacteria identified in Pus by Culture: Bacteria identified in Pus by Culture matches pu- directly but omits anaerobe+aerobe method
 s-tsh	mu/l	3009201			94	high	Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.61-3.5 ; in Serum or Plasma bcs prefix s-	
 l-lymf	%	3002030			108	high	Lymphocytes/Leukocytes bcs TEST_NAME l-lymf ; proportion (%) bcs UNIT %, values 12-44, ref AF[23,53] ; in Blood bcs Finnish L- leukocyte differential convention	
@@ -376,7 +376,7 @@ infanho		3044938			165	high	Influenza virus A RNA bcs infanho and analyte_meanin
 u-osmoest	mosm/kgh2o	3026782			127	medium	Osmolality bcs 'osmo' in TEST_NAME 'u-osmoest', UNIT 'mosm/kgh2o', values [335..1000], and reference_ranges [500,] ; in Urine bcs 'u-' prefix ; no method bcs 'est' denotes estimation rather than sum of electrolytes	3051698 Osmolality of Urine by calculated by sum of electrolytes: Includes a calculated method, though 'by calculated by sum of electrolytes' does not match conductivity/SG estimation.
 -ncovnho		706170			68	high	SARS-CoV-2 (COVID-19) RNA bcs ncov and nh in -ncovnho ; [Presence] bcs o suffix and POS 4%, NEG 44% in pos_neg_p ; in Specimen bcs no specimen prefix in -ncovnho ; by NAA with probe detection bcs nh in -ncovnho	
 ts-fnab		3043109			275			
-p-ca-ion	mmol/l	3021347			186	high	Calcium.ionized bcs p-ca-ion and LongName P -Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.09-1.27 and ref range 1.15-1.3 ; in Serum or Plasma bcs prefix p-	
+p-ca-ion	mmol/l	3016431			186	high	Calcium.ionized bcs p-ca-ion and LongName P -Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.09-1.27 and ref range 1.15-1.3 ; in Serum or Plasma bcs prefix p-	
 s-prl	mu/l	3021387			93	high	Prolactin bcs prl and LongName S -Prolaktiini ; [Units/volume] bcs UNIT mu/l and deciles 116-841 ; in Serum or Plasma bcs prefix s- (Serum)	
 s-shbg	nmol/l	3004248			240	high	Sex hormone binding globulin bcs s-shbg and LongName Sukupuolihormoneja sitova globuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [17..65], and reference_ranges AF[26,128] AM[18,71] ; in Serum or Plasma bcs prefix s-, prefix_meaning Serum, and LongName S -	
 -hmpvnho		3042194			160	high	Human metapneumovirus RNA bcs hmpvnho and LongName Humaani metapneumovirus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 1%, NEG 89% ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method	
@@ -2551,7 +2551,7 @@ s-hepy-ab		37074596	IGNORE	LOINC classification concept, not a standard measurem
 s-puumabg	eiu	0						
 du-sitraat	mmol	3012989			59	medium	Citrate bcs LongName 'dU-Sitraatti' and 'sitraat' ; [Moles/time] bcs UNIT 'mmol' with value_deciles [0.36..3.83] matching 24h excretion in mmol/24h (row 2767) rather than concentration ; in 24 hour Urine bcs 'du-'	3041314 Citrate [Molar amount] in Urine collected for unspecified duration: Citrate [Molar amount] in Urine collected for unspecified duration matches literal unit 'mmol', though 'du-' explicitly states 24-hour urine
 p-gluk2h	mmol/l	3016701			6	high	Glucose bcs gluk in p-gluk2h ; [Moles/volume] bcs UNIT mmol/l, deciles 4.6-10 and reference_ranges [0,7.8] ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs 2h	
-cb-kalsium,ionisoitunut	mmol/l	3035279			186	high	Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.13-1.32 ; in Capillary blood bcs prefix cb-	
+cb-kalsium,ionisoitunut	mmol/l	3039602			186	high	Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.13-1.32 ; in Capillary blood bcs prefix cb-	
 fp-ohbutyr	mmol/l	3003985						
 fb-gluc	mmol/l	46235168			6	high	Fasting glucose bcs f prefix and gluc in fb-gluc ; [Moles/volume] bcs UNIT mmol/l and reference_ranges 3.3-5.6 ; in Blood bcs prefix fb-	
 fp-gluk(0	mmol/l	3018251						
@@ -4735,7 +4735,7 @@ cb-he-tase,cb-hco3		3015235
 cb-inr-hoi		3051593			96	high	same concept as cb-inr-hoi[inr], the TEST_NAME with a unit	
 cb-k		3040893						
 cb-k-veka		3040893						
-cb-kalsium,ionisoitunut		3035279						
+cb-kalsium,ionisoitunut		3039602						
 cb-kalsium,ionisoitunut,kapillaariverestä		3039602						
 cb-kalsium,ionisoitunut,ph7.4-korjattu		3039602						
 cb-laktaat		3028271			56	high	same concept as cb-laktaat[mmol/l], the TEST_NAME with a unit	
@@ -5476,8 +5476,8 @@ p-ca		3015377			52	high	same concept as p-ca[mmol/l], the TEST_NAME with a unit
 p-ca(7.4)		3016431			20	high	same concept as p-ca(7.4)[mmol/l], the TEST_NAME with a unit	
 p-ca-12-5		3037551						
 p-ca-albk		3020059			192	high	same concept as p-ca-albk[mmol/l], the TEST_NAME with a unit	
-p-ca-ion		3021347			186	high	same concept as p-ca-ion[mmol/l], the TEST_NAME with a unit	
-p-ca-ion.		3021347			20	high	same concept as p-ca-ion.[mmol/l], the TEST_NAME with a unit	
+p-ca-ion		3016431			186	high	same concept as p-ca-ion[mmol/l], the TEST_NAME with a unit	
+p-ca-ion.		3016431			20	high	same concept as p-ca-ion.[mmol/l], the TEST_NAME with a unit	
 p-ca-ion:		3021347						
 p-ca-iona		3021347			20	high	same concept as p-ca-iona[mmol/l], the TEST_NAME with a unit	
 p-ca12-5		3037551			201	high	same concept as p-ca12-5[u/ml], the TEST_NAME with a unit	
@@ -6167,7 +6167,7 @@ s-ca-15-3		3006588
 s-ca-akt		3021347						
 s-ca-albk		3020059			192	high	same concept as s-ca-albk[mmol/l], the TEST_NAME with a unit	
 s-ca-i7.4		3016431			20	high	same concept as s-ca-i7.4[mmol/l], the TEST_NAME with a unit	
-s-ca-ion		3021347			186	high	same concept as s-ca-ion[mmol/l], the TEST_NAME with a unit	
+s-ca-ion		3016431			186	high	same concept as s-ca-ion[mmol/l], the TEST_NAME with a unit	
 s-ca-iona		3021347			20	high	same concept as s-ca-iona[mmol/l], the TEST_NAME with a unit	
 s-ca12-5		3037551			201	high	same concept as s-ca12-5[u/ml], the TEST_NAME with a unit	
 s-ca12-5antigeeni		3037551						
