@@ -53,6 +53,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 10900		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 11308		52c37e4	Fix errors one by one	Local numeric code with nmol/l values 0.1-0.3 near a detection limit; the analyte cannot be identified	high	1
 11308	nmol/l	52c37e4	Fix errors one by one	Local numeric code with nmol/l values 0.1-0.3 near a detection limit; the analyte cannot be identified	high	1
+11505		1755e1d	Fix errors one by one	Local numeric code with only POS/NEG or abnormal flags, no unit or values; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 11615		1f23bcf	Fix errors one by one	Local numeric code with ciclosporin trough values (61-248 ug/l), next to the tacrolimus code 11616; KS 0.2 AGREE with the ciclosporin Group; mapped to cycloSPORINE in Blood	medium	1
 11615	ug/l	1f23bcf	Fix errors one by one	Local numeric code with ciclosporin trough values (61-248 ug/l), next to the tacrolimus code 11616; KS 0.2 AGREE with the ciclosporin Group; mapped to cycloSPORINE in Blood	medium	1
 11616		85e88f1	Map NOT-MAPPED by records	Row of local code 11616 with no value (results below detection limit); follows 11616[ug/l] to Tacrolimus in Blood	high	2
@@ -62,6 +63,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 11663		1f23bcf	Fix errors one by one	Local numeric code with methotrexate washout values (0.05-1.54 umol/l, half abnormal) and many BELOW results, as s-mtx; mapped to Methotrexate in Serum or Plasma	medium	1
 11663	umol/l	1f23bcf	Fix errors one by one	Local numeric code with methotrexate washout values (0.05-1.54 umol/l, half abnormal) and many BELOW results, as s-mtx; mapped to Methotrexate in Serum or Plasma	medium	1
 11664		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
+11736		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 11784		52c37e4	Fix errors one by one	Local numeric code with nmol/l values 0.2-3 and 76% abnormal flags; fits several hormones, none clearly	high	1
 11784	nmol/l	52c37e4	Fix errors one by one	Local numeric code with nmol/l values 0.2-3 and 76% abnormal flags; fits several hormones, none clearly	high	1
 12510		1f23bcf	Fix errors one by one	Values like 11663 (methotrexate) but no BELOW results; a second local code for the same drug is not confirmed, left undecided with methotrexate as the option	medium	1
@@ -92,6 +94,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 21585		1f23bcf	Fix errors one by one	Local numeric code with ug/l values 0.09-10.4 (31% abnormal) that do not identify the analyte (PSA is only an option); left undecided	high	1
 21585	ug/l	1f23bcf	Fix errors one by one	Local numeric code with ug/l values 0.09-10.4 (31% abnormal) that do not identify the analyte (PSA is only an option); left undecided	high	1
 21586		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
+21594		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 21595		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21610		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21622		85e88f1	Map NOT-MAPPED by records	Row of local code 21622 with no value (results below detection limit); follows 21622[ug/l] to Tacrolimus in Blood	high	2
@@ -107,16 +110,23 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 21808		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21816		52c37e4	Fix errors one by one	Local numeric code with u/l values 0-20 that fit no common enzyme; not identified	high	1
 21816	u/l	52c37e4	Fix errors one by one	Local numeric code with u/l values 0-20 that fit no common enzyme; not identified	high	1
+21819		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+21820		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+21821		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+21822		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 21905		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21909		c957a7b	Fix errors one by one	Local numeric code not in the national code list; only POS/NEG or abnormal flags, no unit or values, so the analyte cannot be identified	high	1
 22059		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 22083		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
+22089		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 22102		52c37e4	Fix errors one by one	Local numeric code with nmol/l values 49-291 and 44% abnormal flags; fits several analytes, none clearly	high	1
 22102	nmol/l	52c37e4	Fix errors one by one	Local numeric code with nmol/l values 49-291 and 44% abnormal flags; fits several analytes, none clearly	high	1
 22108	s	1f23bcf	Fix errors one by one	Local numeric code with times of 31-57 s; aPTT or thrombin time cannot be told apart, left undecided	high	1
+23583		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 30431		c957a7b	Fix errors one by one	Local numeric code not in the national code list; only POS/NEG or abnormal flags, no unit or values, so the analyte cannot be identified	high	1
 3990ts-fnab		564daf9	Map NOT-MAPPED by records	3990 Ts-FNAB Ohutneulabiopsiatutkimus (national pathology list) with its number; mapped as ts-fnab[]	high	1
 4034ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti with its number; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
+50073		1755e1d	Fix errors one by one	Local numeric code with no unit or flag and only 13 values (too few for deciles); the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 5386		1f23bcf	Fix errors one by one	Base excess of the local blood gas panels (values -7 to +7 mmol/l like 5382, negatives without unit as in other BE codes); mapped to Base excess in Blood by calculation	high	1
 5386	mmol/l	1f23bcf	Fix errors one by one	Base excess of the local blood gas panels (values -7 to +7 mmol/l like 5382, negatives without unit as in other BE codes); mapped to Base excess in Blood by calculation	high	1
 5400		1f23bcf	Fix errors one by one	Base excess of the local blood gas panels (values -7 to +7 mmol/l like 5382, negatives without unit as in other BE codes); mapped to Base excess in Blood by calculation	high	1
@@ -125,6 +135,9 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 60mgluk	mmol/l	befb314				
 8119		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 8316		c957a7b	Fix errors one by one	Local numeric code not in the national code list; only POS/NEG or abnormal flags, no unit or values, so the analyte cannot be identified	high	1
+8595		1755e1d	Fix errors one by one	Local numeric code with only POS/NEG or abnormal flags, no unit or values; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8627		1755e1d	Fix errors one by one	Local numeric code with only POS/NEG or abnormal flags, no unit or values; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8628		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 8633		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8634		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8635		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
@@ -139,10 +152,23 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 8657		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8658		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8659		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
+8668		1755e1d	Fix errors one by one	Local numeric code with only POS/NEG or abnormal flags, no unit or values; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8669		1755e1d	Fix errors one by one	Local numeric code with only POS/NEG or abnormal flags, no unit or values; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8670		1755e1d	Fix errors one by one	Local numeric code with only POS/NEG or abnormal flags, no unit or values; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8671		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8672		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8673		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8674		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8675		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8676		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8677		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8678		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 8679		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 8680		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 8681		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 8682		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
+8692		1755e1d	Fix errors one by one	Local numeric code with only POS/NEG or abnormal flags, no unit or values; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
+8693		1755e1d	Fix errors one by one	Local numeric code with no unit, value or abnormal flag in Kanta; the analyte cannot be identified. Left undecided until the sending lab's local code list names it	high	1
 8818		c957a7b	Fix errors one by one	Local numeric code not in the national code list; only POS/NEG or abnormal flags, part of the 8819-8836 qualitative panel series already left undecided; analyte cannot be identified	high	1
 8819		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8821		c957a7b	Fix errors one by one	Local numeric code not in the national code list; only POS/NEG or abnormal flags, part of the 8819-8836 qualitative panel series already left undecided; analyte cannot be identified	high	1
