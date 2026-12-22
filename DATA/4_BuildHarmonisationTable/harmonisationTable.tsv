@@ -1009,8 +1009,8 @@ NOT-MAPPED	-neuvola1raskaudenaikaineninfektioseulonta				0
 NOT-MAPPED	-ngs-geenitutkimus,laskutuskulloisenkinpaneelinmukainen				0															
 NOT-MAPPED	-ngypnho				0															
 NOT-MAPPED	-ngypnho(-nannizziagypseanho)				0															
-ERROR:MissingConversion	-niskaturvotus	mm	mm		3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length								MissingConversion: concept_id 3030960 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mm' cannot be converted
-MAPPED	-niskaturvotus				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length								
+MAPPED	-niskaturvotus	mm	mm		3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length				mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm	mm	1	
+MAPPED	-niskaturvotus				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length				mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm			
 MAPPED	-nitrofurantoiini				3004202		18955-5	Nitrofurantoin [Susceptibility]	LOINC	FALSE	Nitrofurantoin	Susceptibility (microorganisms)	40657964	LG41084-1	NitrofurantoinSusc|Isolate					
 NOT-MAPPED	-nivenho				0															
 MAPPED	-nocavi				3046983		43365-6	Nocardia sp identified in Specimen by Organism specific culture	LOINC	FALSE	Nocardia sp	Presence or Identity								
@@ -1018,8 +1018,8 @@ NOT-MAPPED	-nor90(ib)				0
 MAPPED	-norfloksasiini				3006899		18956-3	Norfloxacin [Susceptibility]	LOINC	FALSE	Norfloxacin	Susceptibility (microorganisms)	40657967	LG41085-8	NorfloxacinSusc|Isolate					
 NOT-MAPPED	-nott/er				0															
 NOT-MAPPED	-nras/braf-mutaatiotesti				0															
-ERROR:MissingConversion	-nt	mm	mm		3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length								MissingConversion: concept_id 3030960 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mm' cannot be converted
-MAPPED	-nt				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length								
+MAPPED	-nt	mm	mm		3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length				mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm	mm	1	
+MAPPED	-nt				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length				mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm			
 NOT-MAPPED	-nt-probnp				0															
 NOT-MAPPED	-nt.	mm	mm		0															
 MAPPED	-nudt15				1002050		93194-9	NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	NUDT15 gene targeted mutation analysis	Presence or Identity								
@@ -2321,10 +2321,10 @@ MAPPED	ab-laktaat	mmol/l	mmol/l		3018405		2518-9	Lactate [Moles/volume] in Arter
 MAPPED	ab-laktaat				3018405		2518-9	Lactate [Moles/volume] in Arterial blood	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	ab-laktaatti	mmol/l	mmol/l		3018405		2518-9	Lactate [Moles/volume] in Arterial blood	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	ab-laktaatti				0															
-ERROR:MissingConversion	ab-lämpö	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					MissingConversion: concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted
-ERROR:MissingConversion	ab-lämpöti	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					MissingConversion: concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted
+MAPPED	ab-lämpö	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C	°c	1	
+MAPPED	ab-lämpöti	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C	°c	1	
 NOT-MAPPED	ab-lämpöti				0															
-ERROR:MissingConversion	ab-lämpötila(he-tase)	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					MissingConversion: concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted
+MAPPED	ab-lämpötila(he-tase)	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C	°c	1	
 MAPPED	ab-methemoglobiini	%	%		3006217		2615-3	Methemoglobin/Hemoglobin.total in Arterial blood	LOINC	FALSE	Methemoglobin/Hemoglobin.total	Mass fraction	40653325	LG9913-7	Methemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
 MAPPED	ab-methemoglobiini				3006217		2615-3	Methemoglobin/Hemoglobin.total in Arterial blood	LOINC	FALSE	Methemoglobin/Hemoglobin.total	Mass fraction	40653325	LG9913-7	Methemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 MAPPED	ab-na	mmol/l	mmol/l		3043706		32717-1	Sodium [Moles/volume] in Arterial blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -2378,11 +2378,11 @@ MAPPED	ab-shco3				3014218		19230-2	Bicarbonate [Moles/volume] standard in Arter
 NOT-MAPPED	ab-so2	%	%		0															
 MAPPED	ab-standardibikarbonaatti	mmol/l	mmol/l		3014218		19230-2	Bicarbonate [Moles/volume] standard in Arterial blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	ab-standardibikarbonaatti				0															
-ERROR:MissingConversion	ab-t	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					MissingConversion: concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted
+MAPPED	ab-t	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C	°c	1	
 NOT-MAPPED	ab-t				0															
 MAPPED	ab-tehopak				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
-ERROR:MissingConversion	ab-temp	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					MissingConversion: concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted
-MAPPED	ab-temp				21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					
+MAPPED	ab-temp	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C	°c	1	
+MAPPED	ab-temp				21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C			
 NOT-MAPPED	ab-thb	%	%		0															
 MAPPED	ab-thb	g/l	g/l		3002173		30313-1	Hemoglobin [Mass/volume] in Arterial blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	ab-thb	kpa	kpa		0															
@@ -2433,7 +2433,7 @@ MAPPED	ab-vka-o2s				3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	F
 MAPPED	ab-vklaaja				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	ab-vkperus				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	ab-vkteho				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
-MAPPED	ab-vktemp				21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					
+MAPPED	ab-vktemp				21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C			
 NOT-MAPPED	abcg2-geeninnukleotidivariaat				0															
 NOT-MAPPED	abcg2-geeninnukleotidivariaatiot,dna-tutkimus				0															
 MAPPED	abhbo2satp	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
@@ -2581,7 +2581,7 @@ NOT-MAPPED	ahg				0
 NOT-MAPPED	aiemmanmolekyyligeneettisentuloksenuudelleentulkinta				0															
 NOT-MAPPED	aiemmintehdynngs-tutkimuksentäydentäväanalyysi				0															
 IGNORE	aika/ed.virt	h	h		0	Patient characteristic/vital sign														
-MAPPED	aika/ed.virt				4088671		251411003	Time since previous micturition	SNOMED	FALSE										
+MAPPED	aika/ed.virt				4088671		251411003	Time since previous micturition	SNOMED	FALSE						h	SNOMED concept with no unit; time since previous micturition is reported in h			
 NOT-MAPPED	aika/ed.virt,osatutkimus	h	h		0															
 NOT-MAPPED	aikuistyypindiabetes,vuosikontrolli				0															
 NOT-MAPPED	aityövirta				0															
@@ -2963,7 +2963,7 @@ MAPPED	as-l/yksit	%	%		3022764		26495-2	Mononuclear cells/Leukocytes in Peritone
 MAPPED	as-l/yksit				3022764		26495-2	Mononuclear cells/Leukocytes in Peritoneal fluid	LOINC	FALSE	Mononuclear cells/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	as-laktaat	mmol/l	mmol/l		3009179		2523-9	Lactate [Moles/volume] in Peritoneal fluid	LOINC	FALSE	Lactate	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	as-laktaat				3009179		2523-9	Lactate [Moles/volume] in Peritoneal fluid	LOINC	FALSE	Lactate	Substance Concentration				mmol/L	lab2clean			
-ERROR:MissingConversion	as-ld	u/l	u/l		3008581		2531-2	Lactate dehydrogenase [Enzymatic activity/volume] in Peritoneal fluid	LOINC	FALSE	Lactate dehydrogenase	Catalytic Concentration								MissingConversion: concept_id 3008581 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'u/l' cannot be converted
+MAPPED	as-ld	u/l	u/l		3008581		2531-2	Lactate dehydrogenase [Enzymatic activity/volume] in Peritoneal fluid	LOINC	FALSE	Lactate dehydrogenase	Catalytic Concentration				U/L	lab2clean gives no unit; LD is reported in U/L like the other enzymes	U/L	1	
 NOT-MAPPED	as-ld				0															
 MAPPED	as-leuk	e6/l	e6/l		3023487		26468-9	Leukocytes [#/volume] in Peritoneal fluid	LOINC	FALSE	Leukocytes	Number Concentration	40654034	LG32861-3	Leukocytes|Number Concentration (count/vol)|Moment in time|Peritoneal fluid /ascites	10*9/L	lab2clean	10*9/L	0.001	
 MAPPED	as-leuk				3023487		26468-9	Leukocytes [#/volume] in Peritoneal fluid	LOINC	FALSE	Leukocytes	Number Concentration	40654034	LG32861-3	Leukocytes|Number Concentration (count/vol)|Moment in time|Peritoneal fluid /ascites	10*9/L	lab2clean			
@@ -3050,8 +3050,8 @@ MAPPED	asetoniaineet(kval),virtsasta,vieritesti				3028893		33903-6	Ketones [Pre
 NOT-MAPPED	asetyylikoliinireseptori,vasta-aineet	nmol/l	nmol/l		0															
 MAPPED	asetyylikoliinireseptori,vasta-aineet				3006257		20427-1	Acetylcholine receptor Ab [Moles/volume] in Serum	LOINC	FALSE	Acetylcholine receptor Ab	Substance Concentration	40652504	LG6812-4	Acetylcholine receptor Ab|Substance Concentration|Moment in time|Blood, Serum or Plasma	nmol/L	lab2clean			
 NOT-MAPPED	asetyylikoliinireseptori,vasta-aineet,seerumista				0															
-ERROR:MissingConversion	askivuosia	u/24h	u/24h		4151768		315609007	Pack years	SNOMED	FALSE										MissingConversion: concept_id 4151768 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'u/24h' cannot be converted
-NOT-MAPPED	askivuosia				0															
+MAPPED	askivuosia	u/24h		MEASUREMENT_UNIT 'u/24h' is meaningless for smoking pack-years (deciles 0-30), a count; no unit, no conversion	4151768		315609007	Pack years	SNOMED	FALSE										
+MAPPED	askivuosia				4151768		315609007	Pack years	SNOMED	FALSE										
 NOT-MAPPED	asparagiini	umol/l	umol/l		0															
 MAPPED	aspartaattiaminotransferaasi	u/l	u/l		3013721		1920-8	Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Aspartate aminotransferase	Catalytic Concentration	40652640	LG6033-7	Aspartate aminotransferase|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean	U/L	1	
 MAPPED	aspartaattiaminotransferaasi				3013721		1920-8	Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Aspartate aminotransferase	Catalytic Concentration	40652640	LG6033-7	Aspartate aminotransferase|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean			
@@ -3071,7 +3071,7 @@ NOT-MAPPED	aspergillusfumigatusige	u/ml	u/ml		0
 NOT-MAPPED	aspergillusversicolorige	u/ml	u/ml		0															
 NOT-MAPPED	astma-test				0															
 NOT-MAPPED	astma-testi				0															
-ERROR:MissingConversion	astmatesti	u	u		40481511		443450003	Asthma control test	SNOMED	FALSE										MissingConversion: concept_id 40481511 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'u' cannot be converted
+MAPPED	astmatesti	u		MEASUREMENT_UNIT 'u' is meaningless for the asthma control test score (deciles 14-24); no unit, no conversion	40481511		443450003	Asthma control test	SNOMED	FALSE										
 MAPPED	astmatesti				40481511		443450003	Asthma control test	SNOMED	FALSE										
 MAPPED	astmatesti,tk				40481511		443450003	Asthma control test	SNOMED	FALSE										
 MAPPED	astrivirus				42868428		69938-9	Astrovirus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Astrovirus RNA	Presence or Threshold					isQualitative			
@@ -3531,7 +3531,7 @@ NOT-MAPPED	b-dnaex				0
 NOT-MAPPED	b-dnahus				0															
 NOT-MAPPED	b-dnakuy				0															
 NOT-MAPPED	b-dnalask				0															
-ERROR:MissingConversion	b-dnamut	form	form		4038339		118117001	Gene mutation analysis	SNOMED	FALSE										MissingConversion: concept_id 4038339 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	b-dnamut	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 MAPPED	b-dnamut				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 NOT-MAPPED	b-dnaoys				0															
 NOT-MAPPED	b-dnatays				0															
@@ -5347,8 +5347,8 @@ MAPPED	b-tdif-fc				42870588		69738-3	Differential panel, method unspecified - B
 MAPPED	b-tem				40770392		67790-6	Thromboelastography panel - Blood	LOINC	TRUE	Thromboelastography panel	-					panel			
 NOT-MAPPED	b-tem-he				0															
 NOT-MAPPED	b-tem-hep				0															
-ERROR:MissingConversion	b-temp	°c	°c		21490586		60834-9	Blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					MissingConversion: concept_id 21490586 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted
-MAPPED	b-temp				21490586		60834-9	Blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					
+MAPPED	b-temp	°c	°c		21490586		60834-9	Blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; blood temperature is reported in °C	°c	1	
+MAPPED	b-temp				21490586		60834-9	Blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; blood temperature is reported in °C			
 NOT-MAPPED	b-tgd	%	%		0															
 MAPPED	b-thb	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	b-thb				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
@@ -6023,7 +6023,7 @@ MAPPED	bm-luuytimenhistologinentutkimus				3045142		33721-2	Bone marrow Patholog
 MAPPED	bm-lydikll				3047142		45269-8	Chronic leukemia panel - Specimen by Flow cytometry (FC)	LOINC	TRUE	Chronic leukemia panel	-					panel			
 NOT-MAPPED	bm-m-fish				0															
 MAPPED	bm-mgg				36303746		87966-8	Microscopic observation [Identifier] in Bone marrow by Giemsa stain	LOINC	FALSE	Observation	Presence or Identity								
-ERROR:MissingConversion	bm-mggfe	form	form		4243800		59985005	Bone marrow staining and interpretation	SNOMED	FALSE										MissingConversion: concept_id 4243800 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	bm-mggfe	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	4243800		59985005	Bone marrow staining and interpretation	SNOMED	FALSE										
 MAPPED	bm-mggfe				4243800		59985005	Bone marrow staining and interpretation	SNOMED	FALSE										
 NOT-MAPPED	bm-mkimer				0															
 MAPPED	bm-mm-ift				37020002		93022-2	Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC)	LOINC	TRUE	Multiple myeloma minimal residual disease panel	-					panel			
@@ -6897,10 +6897,10 @@ MAPPED	cu-a1miglo	ug/min	ug/min		3052615		48414-7	Alpha-1-Microglobulin [Mass/ti
 MAPPED	cu-a1miglo				3052615		48414-7	Alpha-1-Microglobulin [Mass/time] in 24 hour Urine	LOINC	FALSE	Alpha-1-Microglobulin	Mass Rate				mg/(24.h)	lab2clean			
 MAPPED	cu-aika(s)	s	s		3016750		13362-9	Collection duration of Urine	LOINC	FALSE	Collection duration	Time (e.g. seconds)	40656031	LG34665-6	Collection duration|Time|Urine	h	lab2clean	h	0.0002777777778	
 MAPPED	cu-aika(s)				3016750		13362-9	Collection duration of Urine	LOINC	FALSE	Collection duration	Time (e.g. seconds)	40656031	LG34665-6	Collection duration|Time|Urine	h	lab2clean			
-ERROR:MissingConversion	cu-alb	ug/min	ug/min		3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					MissingConversion: concept_id 3050449 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ug/min' cannot be converted
-MAPPED	cu-alb				3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					
-ERROR:MissingConversion	cu-alb-mi	ug/min	ug/min		3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					MissingConversion: concept_id 3050449 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ug/min' cannot be converted
-MAPPED	cu-alb-mi				3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					
+MAPPED	cu-alb	ug/min	ug/min		3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine	mg/(24.h)	lab2clean gives no unit; urine albumin excretion rate is harmonised to mg/24 h	mg/(24.h)	1.44	
+MAPPED	cu-alb				3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine	mg/(24.h)	lab2clean gives no unit; urine albumin excretion rate is harmonised to mg/24 h			
+MAPPED	cu-alb-mi	ug/min	ug/min		3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine	mg/(24.h)	lab2clean gives no unit; urine albumin excretion rate is harmonised to mg/24 h	mg/(24.h)	1.44	
+MAPPED	cu-alb-mi				3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine	mg/(24.h)	lab2clean gives no unit; urine albumin excretion rate is harmonised to mg/24 h			
 NOT-MAPPED	cu-albumiini	ug/min	ug/min		0															
 NOT-MAPPED	cu-albumiini				0															
 NOT-MAPPED	cu-albumiini,keräysvirtsasta	ug/min	ug/min		0															
@@ -8251,12 +8251,12 @@ NOT-MAPPED	f-hemoglobiini,ihmisen				0
 MAPPED	f-hemoglobiini,ihmisen(kval)				3012471		29771-3	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay	LOINC	FALSE	Hemoglobin.gastrointestinal.lower	Presence or Threshold					isQualitative			
 NOT-MAPPED	f-hemoglobiini,ihmisen(kval)(pi)				0															
 NOT-MAPPED	f-hemoglobiini,ihmisen(kval),ulosteesta				0															
-MAPPED	f-hemoglobiini,ihmisen(kvan)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
-MAPPED	f-hemoglobiini,ihmisen(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
+MAPPED	f-hemoglobiini,ihmisen(kvan)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
+MAPPED	f-hemoglobiini,ihmisen(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
 NOT-MAPPED	f-hemoglobiini,ihmisen(ulosteenkval)				0															
 NOT-MAPPED	f-hemoglobiini,ihmisen,kvant.				0															
 NOT-MAPPED	f-hemoglobiini,uloste(kvant				0															
-MAPPED	f-hemoglobiini,uloste(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
+MAPPED	f-hemoglobiini,uloste(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
 NOT-MAPPED	f-hemoglobiini2				0															
 NOT-MAPPED	f-hemoglobiiniihmisen(kval)				0															
 NOT-MAPPED	f-hemoglobiiniihmisen(kvant)				0															
@@ -8264,8 +8264,8 @@ NOT-MAPPED	f-hemoglopiini3				0
 MAPPED	f-hepy-ag				3013139		31843-6	Helicobacter pylori Ag [Presence] in Stool	LOINC	FALSE	Helicobacter pylori Ag	Presence or Threshold					isQualitative			
 MAPPED	f-hepyag				3013139		31843-6	Helicobacter pylori Ag [Presence] in Stool	LOINC	FALSE	Helicobacter pylori Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	f-hepynho				0															
-ERROR:MissingConversion	f-hhb	ug/g	ug/g		3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'ug/g' to the target unit '/10*9' for has_property 'Mass Content' or concept_id 3024966
-MAPPED	f-hhb				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
+MAPPED	f-hhb	ug/g	ug/g		3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6	/10*6	1	
+MAPPED	f-hhb				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
 MAPPED	f-hhb-1				40761014		57905-2	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --1st specimen	LOINC	FALSE	Hemoglobin.gastrointestinal.lower^1st specimen	Presence or Threshold					isQualitative			
 MAPPED	f-hhb-2				40759611		56490-6	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --2nd specimen	LOINC	FALSE	Hemoglobin.gastrointestinal.lower^2nd specimen	Presence or Threshold					isQualitative			
 MAPPED	f-hhb-o	estimate	estimate		3016251		2335-8	Hemoglobin.gastrointestinal [Presence] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Presence or Threshold	40653103	LG7849-5	Hemoglobin.gastrointestinal|Presence or Threshold|Moment in time|Stool		isQualitative		1	
@@ -8501,7 +8501,7 @@ NOT-MAPPED	fc-gluk-o				0
 NOT-MAPPED	fc-gluk-oliuska				0															
 MAPPED	fd-syto				3016825		11068-4	Microscopic observation [Identifier] in Body fluid by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
 NOT-MAPPED	fe-b1-vitentsyymiaktiivisuus				0															
-ERROR:MissingConversion	fe-b2-vit	ug/l	ug/l		4308989		391489002	Red cell vitamin B2 level	SNOMED	FALSE	Hematinic									MissingConversion: concept_id 4308989 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ug/l' cannot be converted
+MAPPED	fe-b2-vit	ug/l	ug/l		4308989		391489002	Red cell vitamin B2 level	SNOMED	FALSE	Hematinic					ug/L	SNOMED concept with no unit; red cell vitamin B2 is reported in ug/L	ug/L	1	
 NOT-MAPPED	fe-b2-vitentsyymiaktiivisuus				0															
 NOT-MAPPED	fe-b6-vitentsyymiaktiivisuus				0															
 MAPPED	fe-folaa1	nmol/l	nmol/l		3019309		14731-4	Folate [Moles/volume] in Red Blood Cells	LOINC	FALSE	Folate	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
@@ -9346,7 +9346,7 @@ NOT-MAPPED	fs-mun				0
 NOT-MAPPED	fs-munuais				0															
 NOT-MAPPED	fs-munupak				0															
 NOT-MAPPED	fs-nightingale				0															
-ERROR:MissingConversion	fs-non-hdl	%	%		3052202		47228-2	Cholesterol non HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.non HDL/Cholesterol.total	Mass Ratio								MissingConversion: concept_id 3052202 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted
+MAPPED	fs-non-hdl	%	%		3052202		47228-2	Cholesterol non HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.non HDL/Cholesterol.total	Mass Ratio				1	lab2clean gives no unit; a mass ratio is harmonised to 1, like the other cholesterol mass ratios	1	0.01	
 MAPPED	fs-non-hdl	mmol/l	mmol/l		42868678		70204-3	Cholesterol non HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol non HDL	Substance Concentration				nmol/L	lab2clean	nmol/L	1000000	
 MAPPED	fs-non-hdl				42868678		70204-3	Cholesterol non HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol non HDL	Substance Concentration				nmol/L	lab2clean			
 MAPPED	fs-non-hdl-kolesteroli	mmol/l	mmol/l		42868678		70204-3	Cholesterol non HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol non HDL	Substance Concentration				nmol/L	lab2clean	nmol/L	1000000	
@@ -9865,10 +9865,10 @@ MAPPED	happamuusaste,virtsasta	ph	ph		3015736		2756-5	pH of Urine	LOINC	FALSE	pH
 MAPPED	happamuusaste,virtsasta				3015736		2756-5	pH of Urine	LOINC	FALSE	pH	Log molar concentration	40656355;1472314	LG35753-9;LG51748-8	pH|Log Substance Concentration|Urine;pH|Log Substance Concentration|Moment in time|Any Urine specimen	[pH]	lab2clean	[pH]	1	
 MAPPED	happamuusaste,virtsasta,osatutk.				3015736		2756-5	pH of Urine	LOINC	FALSE	pH	Log molar concentration	40656355;1472314	LG35753-9;LG51748-8	pH|Log Substance Concentration|Urine;pH|Log Substance Concentration|Moment in time|Any Urine specimen	[pH]	lab2clean	[pH]	1	
 MAPPED	happamuusaste,virtsasta,vieritesti				3022621		5803-2	pH of Urine by Test strip	LOINC	FALSE	pH	Log molar concentration	40656355	LG35753-9	pH|Log Substance Concentration|Urine	[pH]	lab2clean	[pH]	1	
-ERROR:MissingConversion	happi	%	%		3020716		3150-0	Inhaled oxygen concentration	LOINC	FALSE	Oxygen/Gas.total	Volume Fraction								MissingConversion: concept_id 3020716 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted
+MAPPED	happi	%	%		3020716		3150-0	Inhaled oxygen concentration	LOINC	FALSE	Oxygen/Gas.total	Volume Fraction				%	lab2clean gives no unit; inhaled oxygen concentration is reported in %	%	1	
 ERROR:PropertyUnitMismatch	happi	l	l		3005629		3151-8	Inhaled oxygen flow rate	LOINC	FALSE	Oxygen inhaled	Volume Rate								WrongProperty: has_property 'Volume Rate' and UNIT 'l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3005629 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'l' cannot be converted
 NOT-MAPPED	happi	l/min	l/min		0															
-MAPPED	happi				3020716		3150-0	Inhaled oxygen concentration	LOINC	FALSE	Oxygen/Gas.total	Volume Fraction								
+MAPPED	happi				3020716		3150-0	Inhaled oxygen concentration	LOINC	FALSE	Oxygen/Gas.total	Volume Fraction				%	lab2clean gives no unit; inhaled oxygen concentration is reported in %			
 MAPPED	happikyllästeisyys(hemoglobiini),kapillaariverestä,pikatesti	%	%		3021901		2709-4	Oxygen saturation in Capillary blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %	%	1	
 MAPPED	happikyllästeisyys(hemoglobiini),kapillaariveri	%	%		3021901		2709-4	Oxygen saturation in Capillary blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %	%	1	
 MAPPED	happikyllästeisyys(hemoglobiini),kapillaariveri				3021901		2709-4	Oxygen saturation in Capillary blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %			
@@ -10061,7 +10061,7 @@ MAPPED	hemoglobiini,hiilimonoksidi,veri				3023081		20563-3	Carboxyhemoglobin/He
 NOT-MAPPED	hemoglobiini,ihmisen(kval)				0															
 MAPPED	hemoglobiini,ihmisen(kval),uloste				3012471		29771-3	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay	LOINC	FALSE	Hemoglobin.gastrointestinal.lower	Presence or Threshold					isQualitative			
 MAPPED	hemoglobiini,ihmisen(kval),ulosteesta				3012471		29771-3	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay	LOINC	FALSE	Hemoglobin.gastrointestinal.lower	Presence or Threshold					isQualitative			
-MAPPED	hemoglobiini,ihmisen(kvant.),ulosteesta				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
+MAPPED	hemoglobiini,ihmisen(kvant.),ulosteesta				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
 NOT-MAPPED	hemoglobiini,kapillaariverestäotettu				0															
 MAPPED	hemoglobiini,keskimassa	pg	pg		3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean	pg	1	
 MAPPED	hemoglobiini,keskimassa				3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean			
@@ -10078,7 +10078,7 @@ MAPPED	hemoglobiini,pikatesti,veri				3000963		718-7	Hemoglobin [Mass/volume] in
 NOT-MAPPED	hemoglobiini,pikatutkimus,verestä	g/l	g/l		0															
 NOT-MAPPED	hemoglobiini,pvkosatutkimus	g/l	g/l		0															
 MAPPED	hemoglobiini,tk:ntekemä				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
-MAPPED	hemoglobiini,uloste(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
+MAPPED	hemoglobiini,uloste(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
 NOT-MAPPED	hemoglobiini,ulosteenveri				0															
 MAPPED	hemoglobiini,venaverestä,osatutk	g/l	g/l		3004119		30350-3	Hemoglobin [Mass/volume] in Venous blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	hemoglobiini,verestä	g/l	g/l		0															
@@ -14145,7 +14145,7 @@ MAPPED	nst	%	%		3004809		26508-2	Band form neutrophils/Leukocytes in Blood	LOINC
 NOT-MAPPED	nst				0															
 NOT-MAPPED	nt				0															
 NOT-MAPPED	nt,niskaturvotus				0															
-MAPPED	nt-				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length								
+MAPPED	nt-				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length				mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm			
 NOT-MAPPED	nt-b-sikiö				0															
 MAPPED	nt-probnp	ng/l	ng/l		3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
 MAPPED	nt-probnp				3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean			
@@ -15094,7 +15094,7 @@ MAPPED	p-fviiiab				40761593		58493-8	Coagulation factor VIII Ab [Presence] in P
 NOT-MAPPED	p-fviiic	%	%		0															
 NOT-MAPPED	p-fviiiis	%	%		0															
 NOT-MAPPED	p-fviiiis				0															
-ERROR:MissingConversion	p-fviiikr	%	%		3032768		49865-9	Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method	LOINC	FALSE	Coagulation factor VIII activity actual/Normal	Relative Arbitrary Concentration								MissingConversion: concept_id 3032768 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted
+MAPPED	p-fviiikr	%	%		3032768		49865-9	Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method	LOINC	FALSE	Coagulation factor VIII activity actual/Normal	Relative Arbitrary Concentration				%	lab2clean gives no unit; factor VIII activity is reported in % of normal	%	1	
 NOT-MAPPED	p-fviiikr				0															
 MAPPED	p-fviiire	%	%		3019250		3209-4	Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Coagulation factor VIII activity actual/Normal	Relative time				%	lab2clean	%	1	
 NOT-MAPPED	p-fviiire	form	form		0															
@@ -15781,8 +15781,8 @@ MAPPED	p-la1-mix				46235126		75513-2	dRVVT with 1:1 PNP (LA mix)	LOINC	FALSE	dR
 NOT-MAPPED	p-la1-rvtt	s	s		0															
 MAPPED	p-la1/la2				40760300		57181-0	Lupus anticoagulant neutralization dilute phospholipid/Lupus anticoagulant neutralization.high phospholipid [Ratio] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization.dilute phospholipid/Lupus anticoagulant neutralization.high phospholipid	Ratio								
 NOT-MAPPED	p-la1/la2-suhde				0															
-ERROR:MissingConversion	p-la2	s	s		3027627		3283-9	Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization high phospholipid	Time (e.g. seconds)								MissingConversion: concept_id 3027627 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 's' cannot be converted
-MAPPED	p-la2				3027627		3283-9	Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization high phospholipid	Time (e.g. seconds)								
+MAPPED	p-la2	s	s		3027627		3283-9	Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization high phospholipid	Time (e.g. seconds)				s	lab2clean gives no unit; lupus anticoagulant clotting time is reported in s	s	1	
+MAPPED	p-la2				3027627		3283-9	Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization high phospholipid	Time (e.g. seconds)				s	lab2clean gives no unit; lupus anticoagulant clotting time is reported in s			
 NOT-MAPPED	p-la2-mix				0															
 NOT-MAPPED	p-laaptct	form	form		0															
 MAPPED	p-laaptct				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
@@ -15832,11 +15832,11 @@ MAPPED	p-lipoproteiinienbjaa1-suhde				3011912		1874-7	Apolipoprotein B/Apolipop
 NOT-MAPPED	p-lipoproteiinit,apoa1jaapob				0															
 NOT-MAPPED	p-lipoproteiinit,apoa1jaapobjasuhde				0															
 NOT-MAPPED	p-luakptt	form	form		0															
-ERROR:PropertyUnitMismatch	p-luakptt	ratio	ratio		3048518		48022-8	aPTT.lupus sensitive actual/normal (normalized LA screen)	LOINC	FALSE	Coagulation surface induced.lupus sensitive actual/Normal	Relative time								WrongProperty: has_property 'Relative time' and UNIT 'ratio' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3048518 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-MAPPED	p-luakptt				3048518		48022-8	aPTT.lupus sensitive actual/normal (normalized LA screen)	LOINC	FALSE	Coagulation surface induced.lupus sensitive actual/Normal	Relative time								
+MAPPED	p-luakptt	ratio	ratio		3048518		48022-8	aPTT.lupus sensitive actual/normal (normalized LA screen)	LOINC	FALSE	Coagulation surface induced.lupus sensitive actual/Normal	Relative time				1	lab2clean gives no unit; a normalised ratio (actual/normal) has no unit	1	1	
+MAPPED	p-luakptt				3048518		48022-8	aPTT.lupus sensitive actual/normal (normalized LA screen)	LOINC	FALSE	Coagulation surface induced.lupus sensitive actual/Normal	Relative time				1	lab2clean gives no unit; a normalised ratio (actual/normal) has no unit	1	1	
 NOT-MAPPED	p-luakrvv	form	form		0															
-ERROR:MissingConversion	p-luakrvv	ratio	ratio		4306273		165600005	Dilute Russell viper venom ratio measurement	SNOMED	FALSE	Lupus anticoagulant									MissingConversion: concept_id 4306273 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-MAPPED	p-luakrvv				4306273		165600005	Dilute Russell viper venom ratio measurement	SNOMED	FALSE	Lupus anticoagulant									
+MAPPED	p-luakrvv	ratio	ratio		3033295		50376-3	Lupus anticoagulant neutralization dilute phospholipid actual/normal in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization.dilute phospholipid actual/Normal	Relative time				1	lab2clean gives no unit; a normalised ratio (actual/normal) has no unit	1	1	
+MAPPED	p-luakrvv				3033295		50376-3	Lupus anticoagulant neutralization dilute phospholipid actual/normal in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Lupus anticoagulant neutralization.dilute phospholipid actual/Normal	Relative time				1	lab2clean gives no unit; a normalised ratio (actual/normal) has no unit	1	1	
 NOT-MAPPED	p-luakrvw				0															
 NOT-MAPPED	p-luakrw				0															
 NOT-MAPPED	p-lupakptt	ratio	ratio		0															
@@ -19007,8 +19007,8 @@ NOT-MAPPED	pölysekoitus				0
 NOT-MAPPED	pölyt				0															
 NOT-MAPPED	pölyt-sse				0															
 MAPPED	rajcv19				706170		94309-2	SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	SARS-CoV-2 (COVID-19) RNA	Presence or Threshold					isQualitative			
-IGNORE	rakkoaika	h	h		4088671	Patient characteristic/vital sign	251411003	Time since previous micturition	SNOMED	FALSE										
-IGNORE	rakkoaika				4088671	Patient characteristic/vital sign	251411003	Time since previous micturition	SNOMED	FALSE										
+IGNORE	rakkoaika	h	h		4088671	Patient characteristic/vital sign	251411003	Time since previous micturition	SNOMED	FALSE						h	SNOMED concept with no unit; time since previous micturition is reported in h	h	1	
+IGNORE	rakkoaika				4088671	Patient characteristic/vital sign	251411003	Time since previous micturition	SNOMED	FALSE						h	SNOMED concept with no unit; time since previous micturition is reported in h			
 IGNORE	ras.aika				0	Patient characteristic/vital sign														
 NOT-MAPPED	rasitus-ekg				0															
 NOT-MAPPED	rasitus-ukg				0															
@@ -19103,7 +19103,7 @@ MAPPED	retikulosyytit	e9/l	e9/l		3023520		14196-0	Reticulocytes [#/volume] in Bl
 NOT-MAPPED	retikulosyytit				0															
 NOT-MAPPED	retikulosyytit(2581b-retik)				0															
 NOT-MAPPED	retikulosyytit(b-retik)				0															
-ERROR:MissingConversion	retikulosyytit(lask.)	e9/l	e9/l		3037637		42758-3	Reticulocytes [#/volume] in Blood by calculation	LOINC	FALSE	Reticulocytes	Number Concentration	40654117	LG32882-9	Reticulocytes|Number Concentration (count/vol)|Moment in time|Blood					MissingConversion: concept_id 3037637 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'e9/l' cannot be converted
+MAPPED	retikulosyytit(lask.)	e9/l	e9/l		3037637		42758-3	Reticulocytes [#/volume] in Blood by calculation	LOINC	FALSE	Reticulocytes	Number Concentration	40654117	LG32882-9	Reticulocytes|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean gives no unit; reticulocytes are counted in 10*9/L	10*9/L	1	
 NOT-MAPPED	retikulosyytit(lask.)				0															
 ERROR:PropertyUnitMismatch	retikulosyytit,indeksi	osuus	osuus		3000012		31111-8	Reticulocyte production index	LOINC	FALSE	Reticulocytes/Erythrocytes^^hematocrit adjusted	Number Fraction				%	lab2clean			WrongProperty: has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Number Fraction' or concept_id 3000012
 MAPPED	retikulosyytit,indeksi				3000012		31111-8	Reticulocyte production index	LOINC	FALSE	Reticulocytes/Erythrocytes^^hematocrit adjusted	Number Fraction				%	lab2clean			
@@ -19289,8 +19289,8 @@ MAPPED	s-a1glob	g/l	g/l		1091762		104786-9	Alpha 1 globulin [Mass/volume] in Ser
 NOT-MAPPED	s-a1glob				0															
 MAPPED	s-a2glob	g/l	g/l		1092292		104799-2	Alpha 2 globulin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Alpha 2 globulin	Mass Concentration	1094404	LG51637-3	Alpha 2 globulin|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean	g/L	1	
 NOT-MAPPED	s-a2glob				0															
-ERROR:MissingConversion	s-aa	mg/l	mg/l		3003722		1847-3	Amyloid associated protein [Mass/volume] in Serum	LOINC	FALSE	Amyloid associated protein	Mass Concentration								MissingConversion: concept_id 3003722 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mg/l' cannot be converted
-MAPPED	s-aa				3003722		1847-3	Amyloid associated protein [Mass/volume] in Serum	LOINC	FALSE	Amyloid associated protein	Mass Concentration								
+MAPPED	s-aa	mg/l	mg/l		3003722		1847-3	Amyloid associated protein [Mass/volume] in Serum	LOINC	FALSE	Amyloid associated protein	Mass Concentration				mg/L	lab2clean gives no unit; serum amyloid A is reported in mg/L	mg/L	1	
+MAPPED	s-aa				3003722		1847-3	Amyloid associated protein [Mass/volume] in Serum	LOINC	FALSE	Amyloid associated protein	Mass Concentration				mg/L	lab2clean gives no unit; serum amyloid A is reported in mg/L			
 MAPPED	s-aaldos	pmol/l	pmol/l		3001788		14586-2	Aldosterone [Moles/volume] in Serum or Plasma	LOINC	FALSE	Aldosterone	Substance Concentration				pmol/L	lab2clean	pmol/L	1	
 NOT-MAPPED	s-aavhepe				0															
 NOT-MAPPED	s-abj				0															
@@ -19812,10 +19812,10 @@ NOT-MAPPED	s-arah1e				0
 NOT-MAPPED	s-aridhas	nmol/l	nmol/l		0															
 MAPPED	s-aridhas	ug/l	ug/l		3041293		38893-4	ARIPiprazole [Mass/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Mass Concentration	40652622	LG15542-0	Aripiprazole|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	s-aridhas				0															
-ERROR:MissingConversion	s-aripi	nmol/l	nmol/l		3052944		48354-5	ARIPiprazole [Moles/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Substance Concentration								MissingConversion: concept_id 3052944 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'nmol/l' cannot be converted
+MAPPED	s-aripi	nmol/l	nmol/l		3052944		48354-5	ARIPiprazole [Moles/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Substance Concentration				nmol/L	lab2clean gives no unit; aripiprazole is reported in nmol/L	nmol/L	1	
 MAPPED	s-aripi	ug/l	ug/l		3041293		38893-4	ARIPiprazole [Mass/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Mass Concentration	40652622	LG15542-0	Aripiprazole|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
-MAPPED	s-aripi				3052944		48354-5	ARIPiprazole [Moles/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Substance Concentration								
-ERROR:MissingConversion	s-aripipr	nmol/l	nmol/l		3052944		48354-5	ARIPiprazole [Moles/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Substance Concentration								MissingConversion: concept_id 3052944 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'nmol/l' cannot be converted
+MAPPED	s-aripi				3052944		48354-5	ARIPiprazole [Moles/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Substance Concentration				nmol/L	lab2clean gives no unit; aripiprazole is reported in nmol/L			
+MAPPED	s-aripipr	nmol/l	nmol/l		3052944		48354-5	ARIPiprazole [Moles/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Substance Concentration				nmol/L	lab2clean gives no unit; aripiprazole is reported in nmol/L	nmol/L	1	
 MAPPED	s-aripipr	ug/l	ug/l		3041293		38893-4	ARIPiprazole [Mass/volume] in Serum or Plasma	LOINC	FALSE	ARIPiprazole	Mass Concentration	40652622	LG15542-0	Aripiprazole|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	s-aripipr				0															
 NOT-MAPPED	s-aripipratsoli	nmol/l	nmol/l		0															
@@ -20576,7 +20576,7 @@ MAPPED	s-cora9e				40768453		65765-0	Hazelnut native (nCor a) 9 IgE Ab [Units/vo
 NOT-MAPPED	s-covid-19-koronavirus,vasta-aineet(kval)				0															
 MAPPED	s-covid-19-koronavirustauti,iga-vasta-aineet				723473		94562-6	SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) IgA	Presence or Threshold					isQualitative			
 MAPPED	s-covid-19-koronavirustauti,igg-vasta-aineet				723474		94563-4	SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) IgG	Presence or Threshold					isQualitative			
-ERROR:MissingConversion	s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet	au/ml	au/ml		586522		94769-7	SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ab	Arbitrary Concentration				10*3.[iU]/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'au/ml' to the target unit '10*3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 586522
+MAPPED	s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet	au/ml	au/ml		586522		94769-7	SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ab	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean gives 10*3.[iU]/L; AU/ml is a kit unit, not convertible to WHO BAU/IU without knowing the kit; relabelled like the other kit units	10*3.[arb'U]/L	1	
 NOT-MAPPED	s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet				0															
 NOT-MAPPED	s-covid-19-koronavirustauti,vasta-aineet,pakettitutkimus				0															
 NOT-MAPPED	s-coxiellaburnetii,igg-vasta-aineet				0															
@@ -20617,9 +20617,9 @@ NOT-MAPPED	s-cv19abl				0
 MAPPED	s-cv19abm				723475		94564-2	SARS-CoV-2 (COVID-19) IgM Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) IgM	Presence or Threshold					isQualitative			
 MAPPED	s-cv19abp				586515		94762-2	SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-cv19nab				0															
-ERROR:MissingConversion	s-cv19sab	au/ml	au/ml		586522		94769-7	SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ab	Arbitrary Concentration				10*3.[iU]/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'au/ml' to the target unit '10*3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 586522
+MAPPED	s-cv19sab	au/ml	au/ml		586522		94769-7	SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ab	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean gives 10*3.[iU]/L; AU/ml is a kit unit, not convertible to WHO BAU/IU without knowing the kit; relabelled like the other kit units	10*3.[arb'U]/L	1	
 NOT-MAPPED	s-cv19sab	u/ml	u/ml		0															
-MAPPED	s-cv19sab				586522		94769-7	SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ab	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
+MAPPED	s-cv19sab				586522		94769-7	SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ab	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean gives 10*3.[iU]/L; AU/ml is a kit unit, not convertible to WHO BAU/IU without knowing the kit; relabelled like the other kit units			
 NOT-MAPPED	s-cvdrisk	%	%		0															
 NOT-MAPPED	s-cvdscor				0															
 NOT-MAPPED	s-cyclos				0															
@@ -22835,7 +22835,7 @@ MAPPED	s-leusyto				3020628		31337-9	Cytotoxic percent reactive Ab [Presence] in
 NOT-MAPPED	s-leuxcdc	form	form		0															
 MAPPED	s-leuxcdc				43533832		73809-6	B cell+T cell crossmatch [Interpretation] Qualitative by Complement dependent cytotoxicity	LOINC	FALSE	B cell+T cell crossmatch	Impression/interpretation of study								SpecimenMismatch: the prefix 's-' of the TEST_NAME is not a specimen of concept_id 43533832 (has_system 'Serum and Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 NOT-MAPPED	s-leveti	mg/l	mg/l		0															
-ERROR:MissingConversion	s-leveti	umol/l	umol/l		3048822		48347-9	levETIRAcetam [Moles/volume] in Serum or Plasma	LOINC	FALSE	levETIRAcetam	Substance Concentration				mol/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'umol/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3048822
+MAPPED	s-leveti	umol/l	umol/l		3048822		48347-9	levETIRAcetam [Moles/volume] in Serum or Plasma	LOINC	FALSE	levETIRAcetam	Substance Concentration				umol/L	lab2clean gives mol/L; levetiracetam is reported in umol/L	umol/L	1	
 NOT-MAPPED	s-leveti				0															
 NOT-MAPPED	s-levetirasetaami	umol/l	umol/l		0															
 NOT-MAPPED	s-levomep	nmol/l	nmol/l		0															
@@ -23351,7 +23351,7 @@ NOT-MAPPED	s-niitspe				0
 NOT-MAPPED	s-niittyne	u/ml	u/ml		0															
 NOT-MAPPED	s-niittyne				0															
 NOT-MAPPED	s-nipam				0															
-MAPPED	s-niskaturvotus,2.-sikiö				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length								SpecimenMismatch: the prefix 's-' of the TEST_NAME is not a specimen of concept_id 3030960 (has_system 'Neck.soft tissue^Fetus'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
+MAPPED	s-niskaturvotus,2.-sikiö				3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length				mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm			SpecimenMismatch: the prefix 's-' of the TEST_NAME is not a specimen of concept_id 3030960 (has_system 'Neck.soft tissue^Fetus'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 MAPPED	s-nkaseie	u/ml	u/ml		3011897		6062-4	Casein IgE Ab [Units/volume] in Serum	LOINC	FALSE	Casein IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-nkaseie				3011897		6062-4	Casein IgE Ab [Units/volume] in Serum	LOINC	FALSE	Casein IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-nlaseul				0															
@@ -23397,7 +23397,7 @@ MAPPED	s-nse	ug/l	ug/l		3028531		15060-7	Enolase.neuron specific [Mass/volume] i
 MAPPED	s-nse				3028531		15060-7	Enolase.neuron specific [Mass/volume] in Serum or Plasma	LOINC	FALSE	Enolase.neuron specific	Mass Concentration	40652953	LG3260-9	Enolase.neuron specific|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	s-nse(pä)	ug/l	ug/l		0															
 NOT-MAPPED	s-nstar				0															
-ERROR:MissingConversion	s-nt	mm	mm		3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length								MissingConversion: concept_id 3030960 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'mm' cannot be converted | SpecimenMismatch: the prefix 's-' of the TEST_NAME is not a specimen of concept_id 3030960 (has_system 'Neck.soft tissue^Fetus'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
+ERROR:SpecimenMismatch	s-nt	mm	mm		3030960		33069-6	Fetal nuchal translucency measured by US	LOINC	FALSE	Width.translucency	Length				mm	lab2clean gives no unit; fetal nuchal translucency is measured in mm	mm	1	SpecimenMismatch: the prefix 's-' of the TEST_NAME is not a specimen of concept_id 3030960 (has_system 'Neck.soft tissue^Fetus'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 NOT-MAPPED	s-nt-2	mm	mm		0															
 MAPPED	s-ntmom	mom	mom		3048559		49035-9	Fetal Nuchal fold [Multiple of the median] Thickness US	LOINC	FALSE	Thickness	Multiple of the median				1	lab2clean gives no unit; a multiple of the median has no unit	1	1	SpecimenMismatch: the prefix 's-' of the TEST_NAME is not a specimen of concept_id 3048559 (has_system 'Nuchal fold^fetus'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 NOT-MAPPED	s-nuklab				0															
@@ -24227,8 +24227,8 @@ NOT-MAPPED	s-rsvabcf				0
 MAPPED	s-rsvabg	eiu	eiu		3028491		7991-3	Respiratory syncytial virus IgG Ab [Units/volume] in Serum	LOINC	FALSE	Respiratory syncytial virus IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean gives 1 with no volume; Respiratory syncytial virus IgG Ab is reported in U/mL	10*3.[arb'U]/L	1	
 NOT-MAPPED	s-rsvanho				0															
 NOT-MAPPED	s-rsvbnho				0															
-ERROR:MissingConversion	s-rsvcf	titre	titre		3035651		5294-4	Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Respiratory syncytial virus Ab	Titer								MissingConversion: concept_id 3035651 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'titre' cannot be converted
-MAPPED	s-rsvcf				3035651		5294-4	Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Respiratory syncytial virus Ab	Titer								
+MAPPED	s-rsvcf	titre	titre		3035651		5294-4	Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Respiratory syncytial virus Ab	Titer				1	lab2clean gives no unit; a titre has no unit	1	1	
+MAPPED	s-rsvcf				3035651		5294-4	Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Respiratory syncytial virus Ab	Titer				1	lab2clean gives no unit; a titre has no unit			
 MAPPED	s-rtri14e	u/ml	u/ml		40767666		64966-5	Wheat recombinant (rTri a) 14 IgE Ab [Units/volume] in Serum	LOINC	FALSE	Wheat (Triticum aestivum) recombinant (rTri a) 14 IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-rubeab				3030869		34952-2	Rubella virus IgG and IgM panel - Serum	LOINC	TRUE	Rubella virus IgG and IgM panel	-					panel			
 NOT-MAPPED	s-rubeabg	eiu	eiu		0															
@@ -26953,7 +26953,7 @@ NOT-MAPPED	ts-dnafc	form	form		0
 MAPPED	ts-dnafc				3036940		30917-9	DNA ploidy [Interpretation] in Specimen by Flow cytometry (FC) Narrative	LOINC	FALSE	DNA ploidy	Impression/interpretation of study								
 MAPPED	ts-dnaflow				3019766		30911-2	DNA ploidy [Identifier] in Specimen by Flow cytometry (FC) Nominal	LOINC	FALSE	DNA ploidy	Presence or Identity								
 NOT-MAPPED	ts-dnamet				0															
-ERROR:MissingConversion	ts-dnamut	form	form		4038339		118117001	Gene mutation analysis	SNOMED	FALSE										MissingConversion: concept_id 4038339 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	ts-dnamut	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 MAPPED	ts-dnamut				4038339		118117001	Gene mutation analysis	SNOMED	FALSE										
 NOT-MAPPED	ts-dnamut(kudosnäyte)				0															
 NOT-MAPPED	ts-dnauut				0															
@@ -27234,7 +27234,7 @@ NOT-MAPPED	ts-trimdel				0
 NOT-MAPPED	ts-trinho	form	form		0															
 MAPPED	ts-trinho				40760148		57029-1	Fetal chromosome 13+18+21+X+Y aneuploidy in Tissue by Molecular genetics method Nominal	LOINC	FALSE	Fetal chromosome 13+18+21+X+Y aneuploidy	Finding								
 NOT-MAPPED	ts-trisomia,nukleiinihappo,(kval)				0															
-ERROR:MissingConversion	ts-tupa15	form	form		4098214		252416005	Histopathology test	SNOMED	FALSE										MissingConversion: concept_id 4098214 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+IGNORE	ts-tupa15	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 IGNORE	ts-tupa15				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 NOT-MAPPED	ts-tupa500				0															
 NOT-MAPPED	ts-vartija				0															
@@ -28155,7 +28155,7 @@ NOT-MAPPED	u-hva-mom				0
 MAPPED	u-hyalie	e6/l	e6/l		1092199		105091-3	Hyaline casts [#/volume] in Urine	LOINC	FALSE	Hyaline casts	Number Concentration	1094439	LG51651-4	Hyaline casts|Number Concentration (count/vol)|Urine	10*6/L	lab2clean	10*6/L	1	
 MAPPED	u-hyalie				1092199		105091-3	Hyaline casts [#/volume] in Urine	LOINC	FALSE	Hyaline casts	Number Concentration	1094439	LG51651-4	Hyaline casts|Number Concentration (count/vol)|Urine	10*6/L	lab2clean			
 MAPPED	u-hyalier	e6/l	e6/l		1092199		105091-3	Hyaline casts [#/volume] in Urine	LOINC	FALSE	Hyaline casts	Number Concentration	1094439	LG51651-4	Hyaline casts|Number Concentration (count/vol)|Urine	10*6/L	lab2clean	10*6/L	1	
-ERROR:MissingConversion	u-hyalier	u/field	u/field		36306016		88966-7	Hyaline casts [#/area] in Urine sediment	LOINC	FALSE	Hyaline casts	Number Areic (per area)				/[LPF]	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'u/field' to the target unit '/[LPF]' for has_property 'Number Areic (per area)' or concept_id 36306016
+MAPPED	u-hyalier	u/field	u/field		36306016		88966-7	Hyaline casts [#/area] in Urine sediment	LOINC	FALSE	Hyaline casts	Number Areic (per area)				/[LPF]	lab2clean	/[LPF]	1	
 MAPPED	u-hyalier				1092199		105091-3	Hyaline casts [#/volume] in Urine	LOINC	FALSE	Hyaline casts	Number Concentration	1094439	LG51651-4	Hyaline casts|Number Concentration (count/vol)|Urine	10*6/L	lab2clean			
 MAPPED	u-hyaliinilieriöt	e6/l	e6/l		1092199		105091-3	Hyaline casts [#/volume] in Urine	LOINC	FALSE	Hyaline casts	Number Concentration	1094439	LG51651-4	Hyaline casts|Number Concentration (count/vol)|Urine	10*6/L	lab2clean	10*6/L	1	
 NOT-MAPPED	u-hyaliinilieriöt				0															
@@ -28883,7 +28883,7 @@ NOT-MAPPED	u-protpik				0
 MAPPED	u-punasolutstix				3045424		33051-4	Erythrocytes [Presence] in Urine	LOINC	FALSE	Erythrocytes	Presence or Threshold	40656108	LG36247-1	Erythrocytes|Presence or Threshold|Urine		isQualitative			
 NOT-MAPPED	u-pyr	ug/l	ug/l		0															
 NOT-MAPPED	u-pyr				0															
-ERROR:MissingConversion	u-rakkoai	h	h		4088671		251411003	Time since previous micturition	SNOMED	FALSE										MissingConversion: concept_id 4088671 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'h' cannot be converted
+MAPPED	u-rakkoai	h	h		4088671		251411003	Time since previous micturition	SNOMED	FALSE						h	SNOMED concept with no unit; time since previous micturition is reported in h	h	1	
 MAPPED	u-raskaus				3018954		2106-3	Choriogonadotropin [Presence] in Urine	LOINC	FALSE	Choriogonadotropin	Presence or Threshold	40656018;1177412;40652813	LG35129-2;LG50141-7;LG6578-1	Choriogonadotropin|Presence or Threshold|Urine;Pregnancy test;Choriogonadotropin|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative			
 NOT-MAPPED	u-raskauskoe				0															
 MAPPED	u-resist.				3020896		29576-6	Bacterial susceptibility panel	LOINC	FALSE	Bacterial susceptibility panel	-								
@@ -29322,7 +29322,7 @@ NOT-MAPPED	ulosteencalprotectin	ug/g	ug/g		0
 NOT-MAPPED	ulosteenenterohemorraginene.coli(ehec),nukleiinihaponosoitus				0															
 NOT-MAPPED	ulosteenenterotoksigeeninene.coli(etec),nukleiinihaponosoitus				0															
 NOT-MAPPED	ulosteenhemoglobiini	ug/g	ug/g		0															
-MAPPED	ulosteenhemoglobiini				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
+MAPPED	ulosteenhemoglobiini				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
 NOT-MAPPED	ulosteenkampylobakteeri,nukleeniinihaponosoitus				0															
 NOT-MAPPED	ulosteenparasiitit,nukleiini				0															
 NOT-MAPPED	ulosteenparasiitit,nukleiinihappo(kva				0															
@@ -29339,7 +29339,7 @@ NOT-MAPPED	ulosteensalmonella,nukleiinihaponosoitus				0
 MAPPED	ulosteensapovirus,nukleiinihappo				42869862		72111-8	Sapovirus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Sapovirus RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	ulosteenshigella/eiec,nukleiinihaponosuus				0															
 NOT-MAPPED	ulosteenveri(kvant)	ug/g	ug/g		0															
-MAPPED	ulosteenveri(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
+MAPPED	ulosteenveri(kvant)				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*6	lab2clean gives /10*9; faecal haemoglobin is reported in ug/g, which is /10*6			
 NOT-MAPPED	ulosteenvibrio,nukleiinihaponosoitus				0															
 NOT-MAPPED	ulosteenviruspatogeenit,nukleiinihaponosoitus				0															
 NOT-MAPPED	ulosteenyersiniaenterocolitica,nukleiinihaponosuus				0															
