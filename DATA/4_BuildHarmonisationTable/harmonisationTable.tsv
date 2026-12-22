@@ -1541,7 +1541,7 @@ MAPPED	0mtsh				3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LO
 NOT-MAPPED	1.savuk	u	u		0															
 NOT-MAPPED	1.savuk				0															
 NOT-MAPPED	1.savuke(min)				0															
-NOT-MAPPED	10081	mmol/l	mmol/l		0															
+UNDECIDED	10081	mmol/l	mmol/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; mmol/l with no deciles (240 results of 48 subjects, too few subjects to show them) and 111 abnormal flags, so the analyte cannot be checked; mmol/l fits many analytes (electrolytes, glucose, urea, lipids). Map it once the sending lab's local code list names it														
 NOT-MAPPED	10101ts-ngscomp				0															
 NOT-MAPPED	10113rna-fuusiogeenientutkimuskudosnäytteestä				0															
 NOT-MAPPED	10115ts-oncotype				0															
@@ -1555,7 +1555,7 @@ NOT-MAPPED	10333	%	%		0
 NOT-MAPPED	10335				0															
 NOT-MAPPED	10336				0															
 NOT-MAPPED	10337				0															
-NOT-MAPPED	10503	mmol/l	mmol/l		0															
+UNDECIDED	10503	mmol/l	mmol/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in mmol/l (deciles 2.4-14.2, median 6.8; 176 results, 149 subjects; no flags or reference range). Options: 3013826 Glucose [Moles/volume] in Serum or Plasma (fits an OGTT or glucose profile) or 3020779 Urea [Moles/volume] in Serum or Plasma (p-urea 4.2-25.3) (fits the range too), or a urine electrolyte; nothing in Kanta separates them. Map it once the sending lab's local code list names it														
 UNDECIDED	10900				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it, so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
 NOT-MAPPED	11079	pmol/l	pmol/l		0															
 MAPPED	11086	%	%		3002385		30385-9	Erythrocyte [DistWidth] in Red Blood Cells	LOINC	FALSE	Observation	DistWidth				%	lab2clean	%	1	
@@ -1569,8 +1569,8 @@ NOT-MAPPED	11094	au/ml	au/ml		0
 NOT-MAPPED	11094				0															
 NOT-MAPPED	11162	mmol/l	mmol/l		0															
 NOT-MAPPED	11253				0															
-NOT-MAPPED	11308	nmol/l	nmol/l		0															
-NOT-MAPPED	11308				0															
+UNDECIDED	11308	nmol/l	nmol/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in nmol/l (deciles 0.1-0.3, median 0.2; 246 results, 184 subjects; no flags or reference range) that fit several hormones or vitamins near a detection limit (e.g. estradiol, free T4 is pmol/l); the analyte cannot be identified. Map it once the sending lab's local code list names it														
+UNDECIDED	11308				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 11308[nmol/l], left undecided (values 0.1-0.3 nmol/l that do not identify the analyte)														
 NOT-MAPPED	11332	ng/l	ng/l		0															
 NOT-MAPPED	11332				0															
 NOT-MAPPED	11362	mg/l	mg/l		0															
@@ -1638,8 +1638,8 @@ NOT-MAPPED	11773				0
 NOT-MAPPED	11774				0															
 NOT-MAPPED	11776	au/ml	au/ml		0															
 NOT-MAPPED	11777				0															
-NOT-MAPPED	11784	nmol/l	nmol/l		0															
-NOT-MAPPED	11784				0															
+UNDECIDED	11784	nmol/l	nmol/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in nmol/l (deciles 0.2-3, median 0.5; 211 results, 181 subjects) with 161 abnormal flags (76%). Options: a sex hormone (e.g. estradiol, progesterone) or another nmol/l hormone; the values and flags fit none clearly. Map it once the sending lab's local code list names it														
+UNDECIDED	11784				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 11784[nmol/l], left undecided (values 0.2-3 nmol/l with 76% abnormal flags that do not identify the analyte)														
 NOT-MAPPED	11811	mmol/l	mmol/l		0															
 NOT-MAPPED	11813				0															
 MAPPED	11821	mosm/kgh2o	mosm/kgh2o		3026782		2695-5	Osmolality of Urine	LOINC	FALSE	Observation	Osmolality	40656347;1472312	LG35626-7;LG51749-6	Observation|Osmolality|Urine;Observation|Osmolality|Moment in time|Any Urine specimen	mmol/kg	lab2clean	mmol/kg	1	
@@ -1671,18 +1671,18 @@ NOT-MAPPED	13157				0
 NOT-MAPPED	13169				0															
 NOT-MAPPED	13176				0															
 NOT-MAPPED	13177				0															
-NOT-MAPPED	13185	%	%		0															
-NOT-MAPPED	13185				0															
-NOT-MAPPED	13187	%	%		0															
-NOT-MAPPED	13187				0															
-NOT-MAPPED	13189	%	%		0															
-NOT-MAPPED	13189				0															
-NOT-MAPPED	13191	%	%		0															
-NOT-MAPPED	13191				0															
-NOT-MAPPED	13192	%	%		0															
-NOT-MAPPED	13192				0															
-NOT-MAPPED	13193	%	%		0															
-NOT-MAPPED	13193				0															
+UNDECIDED	13185	%	%		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; percent values (deciles 43-96, median 82; 145 results, 95 subjects; no flags) in the % series 13185-13193 (13185, 13187, 13189, 13191, 13192, 13193; 13192 and 13193 share 211 results of 139 subjects and add up to 100%, deciles 0-84 and 18-100). Options: a share of a flow cytometry panel (lymphocyte subsets, kappa/lambda B cells) or a chimerism result (donor/recipient %); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13185				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 13185[%], left undecided (percent values 43-96 of the series 13185-13193 that do not identify the analyte)														
+UNDECIDED	13187	%	%		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; percent values (deciles 8-92, median 38; 1165 results, 761 subjects; no flags or reference range) in the % series 13185-13193 (13185, 13187, 13189, 13191, 13192, 13193; 13192 and 13193 share 211 results of 139 subjects and add up to 100%, deciles 0-84 and 18-100). Options: a share of a flow cytometry panel (lymphocyte subsets, kappa/lambda B cells) or a chimerism result (donor/recipient %); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13187				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 13187[%], left undecided (percent values 8-92 of the series 13185-13193 that do not identify the analyte)														
+UNDECIDED	13189	%	%		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; percent values (deciles 36-98, median 89; 558 results, 397 subjects; no flags) in the % series 13185-13193 (13185, 13187, 13189, 13191, 13192, 13193; 13192 and 13193 share 211 results of 139 subjects and add up to 100%, deciles 0-84 and 18-100). Options: a share of a flow cytometry panel (lymphocyte subsets, kappa/lambda B cells) or a chimerism result (donor/recipient %); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13189				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 13189[%], left undecided (percent values 36-98 of the series 13185-13193 that do not identify the analyte)														
+UNDECIDED	13191	%	%		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; percent values without deciles (78 results, 47 subjects, too few to show them), no flags in the % series 13185-13193 (13185, 13187, 13189, 13191, 13192, 13193; 13192 and 13193 share 211 results of 139 subjects and add up to 100%, deciles 0-84 and 18-100). Options: a share of a flow cytometry panel (lymphocyte subsets, kappa/lambda B cells) or a chimerism result (donor/recipient %); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13191				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 13191[%], left undecided (percent values of the series 13185-13193 that do not identify the analyte)														
+UNDECIDED	13192	%	%		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; percent values (deciles 0-84, median 22; 211 results, 139 subjects), the complement to 100% of 13193[%] (same results and subjects) in the % series 13185-13193 (13185, 13187, 13189, 13191, 13192, 13193; 13192 and 13193 share 211 results of 139 subjects and add up to 100%, deciles 0-84 and 18-100). Options: a share of a flow cytometry panel (lymphocyte subsets, kappa/lambda B cells) or a chimerism result (donor/recipient %); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13192				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row (600 results); it follows 13192[%], left undecided (percent values 0-84, complement of 13193, that do not identify the analyte)														
+UNDECIDED	13193	%	%		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; percent values (deciles 18-100, median 79; 211 results, 139 subjects), the complement to 100% of 13192[%] (same results and subjects) in the % series 13185-13193 (13185, 13187, 13189, 13191, 13192, 13193; 13192 and 13193 share 211 results of 139 subjects and add up to 100%, deciles 0-84 and 18-100). Options: a share of a flow cytometry panel (lymphocyte subsets, kappa/lambda B cells) or a chimerism result (donor/recipient %); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13193				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row (604 results); it follows 13193[%], left undecided (percent values 18-100, complement of 13192, that do not identify the analyte)														
 NOT-MAPPED	13195				0															
 NOT-MAPPED	13231				0															
 NOT-MAPPED	13906				0															
@@ -1702,7 +1702,7 @@ NOT-MAPPED	14076	nmol/l	nmol/l		0
 NOT-MAPPED	14077	ug/l	ug/l		0															
 NOT-MAPPED	14077				0															
 NOT-MAPPED	14078	ug/l	ug/l		0															
-NOT-MAPPED	14125	e9/l	e9/l		0															
+UNDECIDED	14125	e9/l	e9/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; cell counts in e9/l (deciles 2.2-59.9, median 19.4; 164 results, 95 subjects) with 139 abnormal flags (85%). Options: 3007461 Platelets in Blood (severe thrombocytopenia of haematology patients) or a leukocyte count (leukaemia); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
 NOT-MAPPED	14143	titre	titre		0															
 NOT-MAPPED	14143				0															
 NOT-MAPPED	14144				0															
@@ -1735,7 +1735,7 @@ MAPPED	14272	e9/l	e9/l		3017732		26499-4	Neutrophils [#/volume] in Blood	LOINC	F
 MAPPED	14272				3017732		26499-4	Neutrophils [#/volume] in Blood	LOINC	FALSE	Neutrophils	Number Concentration	40654088	LG32886-0	Neutrophils|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
 MAPPED	14273	e9/l	e9/l		3013115		26449-9	Eosinophils [#/volume] in Blood	LOINC	FALSE	Eosinophils	Number Concentration	40653994	LG32849-8	Eosinophils|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	14273				0															
-NOT-MAPPED	14286	ng/l	ng/l		0															
+UNDECIDED	14286	ng/l	ng/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in ng/l (deciles 3820-12400, median 7530; 219 results, 213 subjects; no flags or reference range); no common ng/l lab test has this range, so the analyte cannot be identified. Map it once the sending lab's local code list names it														
 NOT-MAPPED	14288				0															
 NOT-MAPPED	14301				0															
 NOT-MAPPED	14330				0															
@@ -1847,15 +1847,15 @@ NOT-MAPPED	21686				0
 NOT-MAPPED	21700				0															
 NOT-MAPPED	21731				0															
 NOT-MAPPED	21736				0															
-NOT-MAPPED	21741	u/ml	u/ml		0															
+UNDECIDED	21741	u/ml	u/ml		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in u/ml (deciles 0-16.9, mostly 0-0.1; 135 results, 120 subjects) with 31 abnormal flags: an antibody titre, but which antibody cannot be identified. Map it once the sending lab's local code list names it														
 NOT-MAPPED	21742				0															
 NOT-MAPPED	21743				0															
 NOT-MAPPED	21758				0															
 NOT-MAPPED	21763	u/ml	u/ml		0															
 NOT-MAPPED	21764	u/ml	u/ml		0															
-NOT-MAPPED	21767	u/ml	u/ml		0															
+UNDECIDED	21767	u/ml	u/ml		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in u/ml (deciles 0.02-0.9, median 0.08; 220 results, 218 subjects) with 37 abnormal flags. Option: heparin anti-Xa activity (3025684 Heparin unfractionated in Platelet poor plasma, as p-antifxa 0.13-0.9 u/ml), against: lower values and one result per subject, unlike heparin monitoring; or an antibody in u/ml; not confirmed. Map it once the sending lab's local code list names it														
 UNDECIDED	21773				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it (21550: only 72 NEG), so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
-NOT-MAPPED	21777	mg/l	mg/l		0															
+UNDECIDED	21777	mg/l	mg/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in mg/l (deciles 16-85, median 37; 246 results, 242 subjects) with 140 abnormal flags (57%). Options: 3020460 C reactive protein (against: no value under 10 mg/l; p-crp 3-131), free kappa or lambda light chains (mg/l, similar range), urine albumin; nothing in Kanta separates them. Map it once the sending lab's local code list names it														
 NOT-MAPPED	21780				0															
 NOT-MAPPED	21781				0															
 NOT-MAPPED	21782				0															
@@ -1873,8 +1873,8 @@ NOT-MAPPED	21802				0
 UNDECIDED	21808				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it, so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
 NOT-MAPPED	21809				0															
 NOT-MAPPED	21814				0															
-NOT-MAPPED	21816	u/l	u/l		0															
-NOT-MAPPED	21816				0															
+UNDECIDED	21816	u/l	u/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in u/l (deciles 0-20, mostly 0-5; 256 results, 206 subjects; no flags or reference range) that fit no common enzyme range; the analyte cannot be identified. Map it once the sending lab's local code list names it														
+UNDECIDED	21816				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 21816[u/l], left undecided (values 0-20 u/l that do not identify the analyte)														
 NOT-MAPPED	21819				0															
 NOT-MAPPED	21820				0															
 NOT-MAPPED	21821				0															
@@ -1920,8 +1920,8 @@ NOT-MAPPED	22087				0
 NOT-MAPPED	22089				0															
 NOT-MAPPED	22100				0															
 NOT-MAPPED	22101	umol/l	umol/l		0															
-NOT-MAPPED	22102	nmol/l	nmol/l		0															
-NOT-MAPPED	22102				0															
+UNDECIDED	22102	nmol/l	nmol/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in nmol/l (deciles 49-291, median 99; 218 results, 165 subjects) with 95 abnormal flags (44%). Options: 40771025 25-Hydroxyvitamin D3+D2 (against: s-d-25 has 47-117, these go up to 291), cortisol (against: low median for a morning cortisol), 3014620 Thyroxine (T4); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	22102				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 22102[nmol/l], left undecided (values 49-291 nmol/l that do not identify the analyte)														
 UNDECIDED	22108	s	s		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; a time in seconds (deciles 31-57, median 37; about one result per subject in 646 subjects), no flags or reference range. Options: 3018677 aPTT in Platelet poor plasma by Coagulation assay (median above the usual Finnish APTT range) or 3036489 Thrombin time (values too long for it); nothing confirms either. Map it once the sending lab's local code list names it														
 NOT-MAPPED	22108				0															
 NOT-MAPPED	22681				0															
