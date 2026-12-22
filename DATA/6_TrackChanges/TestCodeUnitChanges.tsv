@@ -46,6 +46,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -trichophytonschoenleinii/quinckeanum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the same T. schoenleinii/quinckeanum PCR target; mapped to T. schoenleinii DNA	medium	1
 -trichophytonschoenleinii/quinckeanumnho		44e4186	Map NOT-MAPPED by records	One PCR target for T. schoenleinii/quinckeanum; no combined concept; mapped to the first-named species, T. schoenleinii DNA	medium	1
 -tschnho		44e4186	Map NOT-MAPPED by records	Short code of -trichophytonschoenleinii/quinckeanumnho (Kanta also has -tschnho(-trichophytonschoenleinii/quinckeanumnho)); mapped to T. schoenleinii DNA	medium	1
+-vainajansäilytys		f487030	Fix errors one by one	Storage of a deceased person, a mortuary service, not a lab result; left UNDECIDED, Suggest IGNORE, as pt-vainaja[] (UNDECIDED)	high	1
 -zoonnho		b53329e	Map NOT-MAPPED by records	Zoonosis virus nucleic acid order (HUS 20857), the agent named on the request (avian influenza, MERS); no single concept fits	high	1
 10081	mmol/l	52c37e4	Fix errors one by one	Local numeric code in mmol/l with no deciles (48 subjects); the analyte cannot be checked	high	1
 10503	mmol/l	52c37e4	Fix errors one by one	Local numeric code with mmol/l values 2.4-14.2 that fit glucose, urea or urine electrolytes; not identified	high	1
@@ -232,6 +233,9 @@ askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askiv
 askivuosia	u/24h	0755520	Batch error fixing	Pack-years count, the unit is meaningless; unitFix u/24h to no unit	medium	1
 astmatesti	u	0755520	Batch error fixing	Asthma control test score, the unit is meaningless; unitFix u to no unit	medium	1
 audit		24e2f6a	Map NOT-MAPPED by records	AUDIT alcohol questionnaire score (0-8), not a lab result; no AUDIT concept in the target; mmse is IGNORE as Non-test metadata/admin field	high	1
+audit	form	f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
+audit-c		f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
+auditkysely	form	f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
 b-6-me-mp		6c08596				
 b-6-metyyli-merkaptopuriini	pmol/02ml	6c08596	Fix errors one by one	The concept was right (per 8x10^8 RBC, deciles 85-6140) but had no target unit; it gets pmol with a pmol/02ml x1 rule	medium	1
 b-6-tgn		6c08596				
@@ -438,6 +442,7 @@ b-streptococcusagalactiae		d7f6895	Batch error fixing	The prefix covers the has_
 b-streptococcuspyogenes		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-talt.kn		1a35f53	Map NOT-MAPPED by records	Blood sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
 b-talt.kt		1a35f53	Map NOT-MAPPED by records	Blood sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
+b-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
 b-temp		0755520				
 b-temp	°c	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
 b-tioguaniini	pmol/02ml	6c08596	Fix errors one by one	Same 6-TGN test and unit as b-6-tgn[pmol/02ml] (deciles 92-358); remapped to the LOINC per-RBC concept, target pmol	medium	1
@@ -486,6 +491,7 @@ bio-nla-b		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample of the bio-nla
 bio-nla-p		8d96b3e	Map NOT-MAPPED by records	Biobank plasma sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bio-nla-s		8d96b3e	Map NOT-MAPPED by records	Biobank serum sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bioneuvola		8d96b3e	Map NOT-MAPPED by records	Biobank sample taken at a maternity clinic, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
+biopankkinäyte,veri,helsinginbiopankki		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 biopctdna		5a66ade	Map NOT-MAPPED by records	Biobank circulating tumour DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopdna[]	high	1
 biopdna		8d96b3e	Map NOT-MAPPED by records	Biobank DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 bl-bal		968d3a2	Map NOT-MAPPED by records	Hospital-specific BAL group order of varying content; options are 3044045 as bl-bal-1[] or Suggest IGNORE (Bundled test package)	medium	1
@@ -677,6 +683,7 @@ gamma-linoleenihappo	%	1d464e1	Map NOT-MAPPED by records	Gamma-linolenic acid % 
 ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghbpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+gluk-r,rasituksenvalmistelut		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 glukoosinpikamittaus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 glutamyylitransferaasi-desialortrasferriini	paketti	85e88f1	Map NOT-MAPPED by records	Misspelt GGT-CDT order (deciles 2.7-4.9, paketti is not a unit), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
 glutamyylitransferaasi-desialotransf.indeksi		85e88f1	Map NOT-MAPPED by records	Short name of the GGT-CDT index (deciles 3.3-5.8), no concept in the target; left UNDECIDED with the reason of gt-cdt-ind[]	high	2
@@ -741,6 +748,7 @@ kolesterolinjahdl-kolest.suhde		020e472	Manual mapping differences	Cholesterol t
 kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolonoskopianäyte,suolistosyöpäseulonta		564daf9	Map NOT-MAPPED by records	Name of Ts-ColSeul, histology of colorectal cancer screening colonoscopy samples; mapped as ts-colseul[] (no colon pathology report in the target)	medium	1
 kolonoskopianäytteenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
+konsultaatiopyyntöerikoislääkärille		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
 kreatiniini		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	mmol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	umol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
@@ -786,6 +794,8 @@ ly-tbspppd	sp/e6lym	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma inter
 ly-tbspppd	spot/e6ly	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT; the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 ly-tbspppd	spot/e6lymfos	85e88f1	Map NOT-MAPPED by records	PPD-stimulated gamma interferon spot count of T-SPOT (deciles 0-531); the target has ESAT-6 and CFP10 spot counts but no PPD spot count	high	2
 lähetefysikaaliseenhoitoon		6a4662f	Map NOT-MAPPED by records	Referral to physical therapy, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
+lähetetyöpsykologille		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
+lääkmää	mg/24h	f487030	Fix errors one by one	Daily medication dose (150-700 mg/24h) given with a drug level request, not a lab result, as tupakka[u/24h] (IGNORE); left UNDECIDED, Suggest IGNORE; the target has no [Mass/time] dose concept	high	1
 marevan-hoidonseur.tatesti,hoitoyksikkötekeesormenpäänäyte		b081607				
 mbo-paketti		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
 mbo-tutkimuspaketti		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
@@ -920,6 +930,7 @@ p-sit3.1		1a35f53	Map NOT-MAPPED by records	3.1 % citrate plasma tube, not a lab
 p-sitr3.8		1a35f53	Map NOT-MAPPED by records	3.8 % citrate plasma tube, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 p-talt.kn		1e21d96	Map NOT-MAPPED by records	Plasma sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
 p-talt.kt		1a35f53	Map NOT-MAPPED by records	Plasma sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as p-talt.kn[]	high	1
+p-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
 p-tnl	ng/l	05bd082	Manual mapping differences	The batch concept 36306105 Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method was in ERROR; took the hand mapping's 3021337 Troponin I.cardiac [Mass/volume] in Serum or Plasma, which has no error	medium	1
 p-tnl	ug/l	05bd082				
 p-tromboplastiiniaika,inr-tulos	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
@@ -952,6 +963,7 @@ polikliininennäytteenotto		007eddf	Map NOT-MAPPED by records	Outpatient samplin
 pp-bakteeri,nukleiinihappo(kvant),ientasku		44e4186	Map NOT-MAPPED by records	Long name of pp-baktnh (periodontal pocket bacteria, quantitative); no fitting concept in the target, left undecided with the same options	medium	1
 pp-baktnh		44e4186	Map NOT-MAPPED by records	Quantitative periodontal pocket bacteria PCR; no periodontal pathogen panel in the target; 1092116 Bacteria DNA loses panel and quantity	medium	1
 provtagnin		007eddf	Map NOT-MAPPED by records	Swedish sampling code (provtagning), not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
+pt-audit		f487030	Fix errors one by one	AUDIT alcohol questionnaire score, not a lab result and no AUDIT concept in the target; left UNDECIDED, Suggest IGNORE, as audit[] (UNDECIDED) and mmse[] (IGNORE)	high	1
 pt-biomam		1a35f53	Map NOT-MAPPED by records	Patient biobank sampling code (biomam series), not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 pt-biopankkinäyte		5a66ade	Map NOT-MAPPED by records	Biobank sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as biopankkinäyte,veri,helsinginbiobankki[]	high	1
 pt-bmi	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
@@ -983,11 +995,13 @@ pt-lausklf		6a4662f	Map NOT-MAPPED by records	Statement of a clinical physiology
 pt-lisäla2		1a35f53	Map NOT-MAPPED by records	Additional statement 2, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau[]	high	1
 pt-lisälausuntoilmanlaboratoriotyötä		6a4662f	Map NOT-MAPPED by records	Additional statement without laboratory work, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau	high	1
 pt-luustog		968d3a2	Map NOT-MAPPED by records	Nuclear medicine bone scintigraphy, imaging not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet[]	high	1
+pt-lähetys		f487030	Fix errors one by one	Referral, dispatch or consultation request with no value, not a lab result; left UNDECIDED, Suggest IGNORE, as lähetefysikaaliseenhoitoon[] (UNDECIDED) and pt-lisälau[] (IGNORE)	high	1
 pt-miesl		1a35f53	Map NOT-MAPPED by records	Code not identified (no LongName, unit or value, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
 pt-nainenl		6a4662f	Map NOT-MAPPED by records	Women's code with an undecoded suffix, not identified; left UNDECIDED as pt-miesl, options 4075941 as pt-nainenp or Bundled test package	medium	1
 pt-nenänielunäytteenotto		007eddf	Map NOT-MAPPED by records	Nasopharyngeal sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottocovid[]	high	1
 pt-notto2		007eddf	Map NOT-MAPPED by records	Patient sampling code 2, not a lab result; Suggest IGNORE (Sample collection/processing code) as pt-notto3[]	high	1
 pt-nottopä		1a35f53	Map NOT-MAPPED by records	On-call sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottopkl[]	high	1
+pt-näytteenotto,päivystys		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 pt-näytteensaapuminenjakäsittely		1a35f53	Map NOT-MAPPED by records	Sample arrival and handling, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 pt-obd-his		968d3a2	Map NOT-MAPPED by records	Histology of a clinical autopsy, not a lab result; Suggest IGNORE (Procedure concept, not a measurement) as pt-obd-1[]	high	1
 pt-paino		e97fdba				
@@ -1206,6 +1220,7 @@ s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the 
 s-talt.kn		1e21d96	Map NOT-MAPPED by records	Serum sample saved for later (talteen), not a result; Suggest IGNORE (Sample collection/processing code)	medium	1
 s-talt.kt		1a35f53	Map NOT-MAPPED by records	Serum sample saved for later (talteen), not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
 s-talteen		5a66ade	Map NOT-MAPPED by records	Serum sample saved for later, not a lab result; Suggest IGNORE (Sample collection/processing code) as s-talt.kn[]	high	1
+s-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
 s-tati		85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1), row with no value; the target has no TATI concept	high	2
 s-tati	nmol/l	85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1); the target has no TATI concept	high	2
 s-tati	ug/l	85e88f1	Map NOT-MAPPED by records	Tumour-associated trypsin inhibitor (TATI, SPINK1); the target has no TATI concept	high	2
@@ -1250,6 +1265,7 @@ saline		24e2f6a	Map NOT-MAPPED by records	Saline negative control reading (all v
 sao2		9f07a90	Fix errors one by one	No unit given; arterial oxygen saturation deciles 94..99 are % like sao2[%] and ab-o2sat[%]; unit fixed to %, concept kept, now agrees with the Group	high	1
 satks,haj		b53329e	Map NOT-MAPPED by records	Local code that cannot be identified (no LongName, unit, values or flags)	high	1
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+seerumisilmätippojennäytteenottoja-käsittely		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 sienvi,viljely(pintasieniviljely,sisältäävärjäyksen)		e0c7dec	Map NOT-MAPPED by records	Superficial fungal culture with stain, no specimen prefix; mapped to Fungus identified in Specimen by Culture as sienvi[] and sieni,viljely[]	medium	1
 sitrver3.8		5a66ade	Map NOT-MAPPED by records	3.8 % citrated blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as p-sitr3.8[]	high	1
 sjukhus		5a66ade	Map NOT-MAPPED by records	Swedish for hospital, a location/admin entry, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
@@ -1320,6 +1336,14 @@ tth-scrsup		141db0b	Map NOT-MAPPED by records	Narrow occupational health screeni
 tu-fish	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 tyypin2diabetesriski		bcf6a10	Map NOT-MAPPED by records	Type 2 diabetes risk group of the Nightingale blood-test risk report (no value, only flags); mapped to the diabetes risk concept of s-tyypin2diabetesriski[%]	medium	1
 tyypin2diabetesriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+työkyky		f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
+työkyky	form	f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
+työkyky0-10		f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
+työkyky0-10	form	f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
+työkyky2		f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
+työkyky2	form	f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
+työkyky2vuotta		f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
+työkyky2vuotta	form	f487030	Fix errors one by one	Self-rated work ability questionnaire item, not a lab result; left UNDECIDED, Suggest IGNORE, as mmse[] (IGNORE); 44802392 Work ability index is the composite index, not this item	high	1
 täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet		8d96b3e	Map NOT-MAPPED by records	Zero sampling fee billing code, not a lab result; Suggest IGNORE (Sample collection/processing code) as pt-näytteenottomaksu(oletus)[]	high	1
 u-alb-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-alb-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-albkrea		944b03b	Fix errors one by one	No unit given; deciles 0.4-37.6 and ranges [,3.5]/[,2.5] are urine albumin/creatinine in mg/mmol as u-albkrea[mg/mmol]; unit fixed to mg/mmol (KS 0.2, median higher than the Group)	high	1
@@ -1363,6 +1387,7 @@ u-solu.		3ef4328	Manual mapping differences	Urine sediment cells: Cells panel - 
 u-solutla		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
 u-suhteellinentiheys	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 u-suhti	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+u-talteen.kttutkimusnäytteille		f487030	Fix errors one by one	Sample saved for research samples, no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as s-talteen[] (UNDECIDED) and näyte[] (IGNORE)	high	1
 u-tubulep		05bd082	Manual mapping differences	The batch concept 3015023 Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tubulep	u/field	05bd082	Manual mapping differences	The batch concept 1091888 Epithelial cells.renal [#/area] in Urine sediment was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tutk-1,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
@@ -1372,6 +1397,7 @@ ulosteenhemoglobiini		0755520
 ulosteenveri(kvant)		0755520				
 ultramaxtutkimusvastaanotolla		1a69947	Map NOT-MAPPED by records	'Ultramax examination at the clinic visit', not identified as a lab test; no value or flag	medium	1
 valvottuvirtsanäytteenotto		007eddf	Map NOT-MAPPED by records	Supervised urine sampling, not a lab result; Suggest IGNORE (Sample collection/processing code) as valv.notto[]	high	1
+varanäytepyyntö,likvori		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 varanäytepyyntö,seerumi		007eddf	Map NOT-MAPPED by records	Request for a spare serum sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as li-vara[]	high	1
 vb-happamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 vb-hbo2	%	f89baa8				
