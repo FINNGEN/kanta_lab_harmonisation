@@ -434,3 +434,509 @@ They are applied to the pairs below the top 100 that still disagree and no earli
 - Result: 25 pairs ERROR -> `MAPPED` (44,296 records: 10 `MissingConversion`, 5 `PropertyUnitMismatch`, 10
   `SharedProperty`), 20 `MAPPED` pairs change concept; `cb-o2-sis[ml/l]` and `ab-o2-sis[ml/l]` stay in
   `ERROR:PropertyUnitMismatch`; no pair gets worse.
+
+# Batch error fixing
+
+After the manual mapping differences, the errors left are fixed by looking for causes that many pairs share, so that one
+decision fixes many pairs at once, instead of fixing each pair alone.
+
+## Status before the batch error fixing
+
+`mapping_status` of the evaluated table after the manual mapping differences (`72b856e`):
+
+| mapping_status | n pairs | % pairs | n records | % records |
+|---|---:|---:|---:|---:|
+| MAPPED | 11,978 | 41.6% | 276,527,426 | 98.4% |
+| NOT-MAPPED | 16,052 | 55.8% | 1,621,995 | 0.6% |
+| ERROR:MissingConversion | 35 | 0.1% | 60,015 | 0.0% |
+| ERROR:PropertyUnitMismatch | 282 | 1.0% | 287,697 | 0.1% |
+| ERROR:SharedProperty | 30 | 0.1% | 151,778 | 0.1% |
+| ERROR:SpecimenMismatch | 160 | 0.6% | 360,375 | 0.1% |
+| IGNORE | 238 | 0.8% | 1,950,345 | 0.7% |
+| **Total** | 28,775 | 100.0% | 280,959,631 | 100.0% |
+
+507 pairs (859,865 records) are in ERROR.
+
+## Common causes
+
+### ERROR:SpecimenMismatch
+
+Grouped by the prefix of the `TEST_NAME` and the `has_system` of the concept (the largest groups):
+
+| Prefix | has_system of the concept | Pairs | Records | Example |
+|---|---|---:|---:|---|
+| `b-` | Serum or Plasma | 42 | 105,641 | `b-cardiac,ckmb[ng/ml]` |
+| `cp-` | Blood capillary | 23 | 71,282 | `cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä[mg/l]` |
+| `ap-` | Plasma arterial | 5 | 56,210 | `ap-lakt[mmol/l]` |
+| `ap-` | Blood arterial | 3 | 50,764 | `ap-k[mmol/l]` |
+| `vp-` | Blood venous | 5 | 27,263 | `vp-cl[mmol/l]` |
+| `vp-` | Plasma venous | 2 | 11,072 | `vp-laktaat[mmol/l]` |
+| `u-` | Urine collection method | 2 | 6,286 | `u-ottotap[]` |
+| `b-` | Serum | 6 | 6,151 | `b-hepartp[u/ml]` |
+| `b-` | Positive blood culture | 16 | 5,891 | `b-acinetobactercalcoaceticus-baumannii[]` |
+| `b-` | Plasma cell-free DNA | 5 | 5,120 | `b-niptdel[]` |
+| `b-` | Isolate or Specimen | 8 | 2,977 | `b-ctx-m-geeni[]` |
+| `ab-` | Arterial system | 2 | 2,823 | `ab-temp[]` |
+
+- Gaps in `specimenSystems.tsv` rather than wrong concepts: `ap-` (arterial plasma) does not list `Plasma arterial`,
+  `vp-` (venous plasma) does not list `Plasma venous`; `b-` does not list `Positive blood culture`, `DBS` or
+  `Plasma cell-free DNA`; `ab-` does not list `Arterial system`.
+- Plasma prefix on a whole blood concept: `cp-`, `ap-`, `vp-` mapped to `Blood capillary`, `Blood arterial`,
+  `Blood venous` (point-of-care and blood gas analysers measure whole blood and report it as plasma).
+- Blood prefix on a serum or plasma concept: `b-` mapped to `Serum or Plasma` or `Serum`.
+
+### ERROR:PropertyUnitMismatch
+
+Grouped by the `has_property` of the concept and the `UNIT` (the largest groups):
+
+| has_property | UNIT | Pairs | Records |
+|---|---|---:|---:|
+| Specific gravity | `1` | 2 | 26,109 |
+| Relative time | `1` | 3 | 23,171 |
+| Arbitrary Concentration | `eiu` | 18 | 22,546 |
+| Substance Concentration | `ml/l` | 1 | 15,632 |
+| Mass Rate | `mg` | 4 | 12,258 |
+| Substance Concentration | `1` | 11 | 8,901 |
+| Log molar concentration | `1` | 8 | 8,748 |
+| Substance Rate | `mmol` | 9 | 7,447 |
+| Arbitrary Concentration | `index` | 7 | 7,052 |
+| Presence or Threshold | `form` | 8 | 5,616 |
+| Number Fraction | `osuus` | 8 | 4,339 |
+
+- A unitless property with a unit that means "no unit" (`1`, `ratio`, `form`, `osuus`, `index`): rules missing from
+  `unitHarmonisation.tsv` (Specific gravity, Relative time, pH as Log molar concentration, Number Fraction in `osuus`).
+- An amount for a rate (`mg`, `mmol` for Mass Rate, Substance Rate): 24 h urine collections that give the amount
+  per collection.
+- Arbitrary units of a kit (`eiu`, `ru/ml`, `responseequivalent/ml`): rules missing for Arbitrary Concentration.
+- A unit `1` on a concentration: the value was written without its unit; the concept may be right.
+
+### ERROR:MissingConversion
+
+Most have no target unit (empty `target_unit`): `mm`, `°c`, `ug/min`, `ratio`, `form`, `%`. The concept has no target
+unit, so the fix is a `harmonisedUnitOverwrite.tsv` row per concept rather than a conversion.
+
+### ERROR:SharedProperty
+
+30 pairs of 17 `TEST_NAME`s; the largest: `kreatiniini`, `erytrosyytit`, `s-hepyabg`, `s-cmvabg`, `u-kemseul,ph`,
+and the standard bicarbonate codes (`vp-shco3`, `cp-shco3`, `ap-hco3st`, `cp-hco3st`, `ap-shco3`). These are decided
+per `TEST_NAME`, by making its units agree on one concept.
+
+## Plan
+
+The groups of errors, roughly from the easiest to fix:
+
+1. [x] **SpecimenMismatch, gaps in `specimenSystems.tsv`.** Some prefixes are missing a specimen they plainly cover, so
+   these are table gaps rather than wrong concepts (done, see [Fixes](#fixes)):
+   - `ap-` is missing Plasma arterial (5 pairs, 56k records).
+   - `vp-` is missing Plasma venous (2 pairs, 11k).
+   - `b-` is missing Positive blood culture, DBS and Plasma cell-free DNA (24 pairs, about 9k).
+   - `ab-` is missing Arterial system (2 pairs, 3k).
+2. [x] **SpecimenMismatch, plasma code on a whole-blood concept.** Codes starting `cp-`, `ap-` or `vp-` are mapped to
+   capillary, arterial or venous blood (31 pairs, 149k), e.g. point-of-care CRP and blood gas potassium. This needs a
+   decision: either let the plasma prefixes cover those blood systems, or move the codes to plasma concepts (done: plasma
+   concepts, see [Fixes](#fixes)).
+3. [x] **SpecimenMismatch, blood code on a serum or plasma concept.** Codes starting `b-` are mapped to Serum or Plasma
+   or Serum (48 pairs, 112k), e.g. `b-cardiac,ckmb`. The concepts are probably right and the prefix is loose, but this
+   also needs a decision (done: per group, see [Fixes](#fixes)).
+4. [~] **PropertyUnitMismatch, rules missing from `unitHarmonisation.tsv`:**
+   - Properties that have no unit, given as `1`, `osuus`, `form` or `index`: specific gravity, relative time, pH,
+     number fraction.
+   - Kit arbitrary units: `eiu`, `ru/ml`.
+
+   About 60 pairs could be fixed with a handful of rules.
+
+   Done for the units given as no unit, per test in `unitFix.tsv`, and for the kit arbitrary units (`eiu`, `ru/ml`,
+   `responseequivalent/ml`, `mpl`, `gpl`, `bu/ml`: 31 pairs, 35,774 records), relabelled to `10*3.[arb'U]/L` (see
+   [Fixes](#fixes)); moved: index or
+   ratio results on a Units/volume concept (`index`, `od`, `s/co`, `auc`, `pru`, `au`: about 20 pairs, a concept or
+   UNDECIDED), the reticulocyte production index (an index, not a fraction), and the pairs with no target unit
+   (item 6; `p-luakptt[ratio]` done there).
+
+   Group A, a unit of another property: done for A1 (the source unit written wrongly, fixed per test in
+   `unitFix.tsv`) and A2 (real units missing a rule), 50 pairs, 33,247 records (see [Fixes](#fixes)). Left in
+   group A (A3): `vb-o2-sis[ml/l]`, `cb-o2-sis[ml/l]`, `ab-o2-sis[ml/l]` (oxygen content); ethanol in promille
+   (`p-etoh[promille]`, `s-etoh[promille]`, `p-etanoli[promille]`, `p-etoh[promillea]`; the ‰ conversion needs a
+   Finnish source); `ly-tbspota[spot/e6lymfos]`, `ly-tbspotb[spot/e6lymfos]`; the myelin and sulfatide antibodies
+   in `e6/l`; `e-mchc[e9/l]`; and `b-pvk+t[%g]`, `b-pvk+t[%l]`, `b-pvk+t[%m]` (left out of A1, see Fixes).
+5. [x] **PropertyUnitMismatch, an amount given for a rate.** `mg` and `mmol` on 24 h urine concepts (13 pairs, about
+   20k). Each one needs a choice between a "per collection" concept and a conversion (done, see [Fixes](#fixes)).
+6. [x] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
+   `harmonisedUnitOverwrite.tsv` (done, see [Fixes](#fixes)).
+7. [x] **SharedProperty.** 17 `TEST_NAME`s to decide one at a time, including the standard bicarbonate group (done,
+   see [Fixes](#fixes)).
+8. [x] **SpecimenMismatch, the rest** (47 pairs, 17k): gaps, wrong concepts and accepted warnings (done, see
+   [Fixes](#fixes)).
+
+## Fixes
+
+### Gaps in `specimenSystems.tsv` (`d7f6895`)
+
+Added the `has_system` values that a prefix covers but were missing:
+
+| Prefix | Added has_system |
+|---|---|
+| `ap` (arterial plasma) | Plasma arterial |
+| `vp` (venous plasma) | Plasma venous |
+| `b` (blood) | Positive blood culture, DBS, Plasma cell-free DNA |
+| `ab` (arterial blood) | Arterial system |
+
+Result: 33 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (81,674 records), e.g. `ap-lakt[mmol/l]`, `vp-laktaat[mmol/l]`,
+`b-nipttri[]`, `ab-vktemp[]`; no other pair changes `mapping_status`.
+
+### Plasma code on a whole-blood concept: plasma concepts (`1aff49f`)
+
+The `cp-`, `ap-` and `vp-` codes (capillary, arterial, venous plasma) mapped to a capillary, arterial or venous blood
+concept were moved to the plasma concept, instead of letting these prefixes cover the blood systems in
+`specimenSystems.tsv`:
+
+- The letter of the code is the specimen of the result (P plasma, B blood): Laboratoriotutkimusnimikkeistö
+  (Kuntaliitto), Terveyskylä. Point-of-care devices measure whole blood but report the plasma concentration, e.g.
+  QuikRead go CRP corrects for the haematocrit (Finnish instructions of the kit).
+- Their siblings were already on the plasma concept: `ap-na`, `vp-na`, `vp-gluk` and the other `cp-crp` codes on
+  Serum or Plasma, while `ap-k`, `vp-k`, `vp-cl` and `cp-crp-hy` were on blood.
+- The blood and the plasma concepts are in the same LOINC group, so the harmonised values do not change; only INR
+  changes from a concept with no LOINC group and no target unit to one with unit `1`.
+- What is lost: arterial, venous or capillary; Serum or Plasma has no such variant (only lactate has one, already used).
+
+| From (blood) | To (plasma) | Rows |
+|---|---|---:|
+| Potassium in Arterial, Capillary, Venous blood | 3023103 Potassium in Serum or Plasma | 6 |
+| 3035285 Chloride in Venous blood | 3014576 Chloride in Serum or Plasma | 2 |
+| 44786996 Sodium and Potassium panel - Blood | 3045783 Sodium and Potassium panel - Serum or Plasma | 1 |
+| 3051387 C reactive protein in Capillary blood | 3020460 C reactive protein in Serum or Plasma | 4 |
+| Glucose in Capillary blood (and by Glucometer) | 3013826 Glucose in Serum or Plasma | 13 |
+| 3051593 INR in Capillary blood | 3022217 INR in Platelet poor plasma | 3 |
+| pH of Arterial, Capillary, Venous blood | 3018418 pH of Serum or Plasma | 6 |
+
+Result: 32 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (149,464 records): 9 values AGREE, 19 with no value, 4 WARNING;
+no other pair changes. The 4 WARNINGs are point-of-care glucose (`cp-gluk-hy`, `cp-gluk-lb`, `cp-gluk-po`,
+`cp-glukoosi,ihopistosn,vieritestihoitoyksikössä`) in `range_test_warning.tsv`: their reference range is 4-11 mmol/l
+(random glucose) against 4-6 (fasting) of the group, as `vp-gluk` already was; the values agree.
+
+### Blood code on a serum or plasma concept: per group (`0228ce2`)
+
+The `b-` codes mapped to a Serum or Plasma or Serum concept were decided per group, instead of letting `b` cover these
+systems in `specimenSystems.tsv`: `b` is the largest prefix, and the check would stop catching a whole-blood test
+(Hb, leukocytes, HbA1c) wrongly put on a serum concept.
+
+| Group | Pairs | Records | Blood concept in LOINC | Decision |
+|---|---:|---:|---|---|
+| Point-of-care and cardiac | 10 | 308 | Yes, same LOINC group | Remapped to the blood concept |
+| Blood bank: crossmatch, antibody screen and identification | 30 | 104,712 | No | Warning accepted |
+| Serology: mitochondria Ab, HIT Ab, JC virus Ab, platelet Ab | 8 | 6,772 | No | Warning accepted |
+
+Remapped:
+
+| Code | From | To |
+|---|---|---|
+| `b-cardiac,ckmb` | 3005785 | 3033236 Creatine kinase.MB in Blood |
+| `b-tni` | 3021337 | 3033745 Troponin I.cardiac in Blood |
+| `b-k-v` | 3023103 | 3005456 Potassium in Blood |
+| `b-crp-tth` | 3020460 | 1091617 C reactive protein in Serum, Plasma or Blood |
+| `b-crppika` | 3020460 | 1469985 C reactive protein in Serum, Plasma or Blood by Rapid immunoassay ("pika", quick test) |
+| `b-pbnp-pt`, `b-probnpo` | 3029187 | 42870364 NT-proBNP in Blood by Immunoassay (the only blood concepts name a method) |
+
+Accepted: `ignore` = `TRUE` on the 38 rows of the blood bank and serology codes in
+`testname_specimen_mismatch_warning.tsv`. The concept is right and LOINC has no blood variant; the `b` names the EDTA
+blood tube. The national names use the tube or the plasma: crossmatch 2935 B-XKoe, antibody screen 4577 P-VRAb-O
+"plasmasta", both taken in an EDTA tube (NordLab, Veripalvelu).
+
+Result: 48 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (111,792 records), all with no value to compare; no other pair
+changes. With the two fixes before, `ERROR:SpecimenMismatch` goes from 160 to 47 pairs.
+
+### The remaining SpecimenMismatch pairs (`a288265`)
+
+The 47 pairs left after the three groups, 17,445 records, fixed in three ways:
+
+A. Gaps in `specimenSystems.tsv` (21 pairs, 12,684 records): the concept is right and the prefix covers its system.
+
+| Prefix | Added has_system | Pairs | Codes |
+|---|---|---:|---|
+| `u` (urine) | Urine collection method | 2 | `u-tutk/ottotapa`, `u-ottotap` |
+| `u` | Isolate | 2 | `u-resist.`, `u-bakteerintunnistusjaherkkyys` (urine culture) |
+| `b` (blood) | Isolate or Specimen | 8 | resistance genes of a blood culture: `b-ctx-m-geeni`, `b-kpc,karbapenemaasigeeni`, `b-vana/b-geeni` |
+| `bm` (bone marrow) | Blood or Tissue | 5 | leukaemia panels: `bm-blapcr`, `bm-myelmut`, `bm-myd88-d` |
+| `li` (CSF) | Spun Cerebral spinal fluid | 2 | `li-unäkö-s`, `li-värisup` |
+| `li` | Serum and CSF | 2 | `li-iglck-i`, `li-igg-ind` (CSF/serum indexes) |
+| `vb` (venous blood) | Extracellular fluid | 1 | `vb-he-tase,vb-beecf` (base excess, calculated for extracellular fluid) |
+
+B. Wrong concept, remapped (16 pairs, 1,922 records; 20 rows of `mapping.tsv`):
+
+| Code | From | To |
+|---|---|---|
+| `p-omagluk,,potilasmittaringlukoosi` | 3001501 Glucose in Capillary blood by Glucometer | 3013826 Glucose in Serum or Plasma (as the `cp-` codes) |
+| `b-ketoaineet`, `b-keto/pi`, `b-keton-sn` | 3008116 Ketones in **Urine** by Test strip | 3041426 Ketones in Blood |
+| `p-inrviitasaari`, `p-tromboplastiiniaika,nycotest,pt,inr-tuloste`, `p-ttinrspr` | 3032080 INR in Blood | 3022217 INR in Platelet poor plasma (as `cp-inr`) |
+| `p-crp-v`, `s-crpsens` | 3035320 CRP in **Body fluid** | 3020460 CRP in Serum or Plasma |
+| `s-lamotrig` | 40769427 **Triglyceride** in Peritoneal fluid | 3037826 lamoTRIgine in Serum or Plasma (as its sibling `s-lamotri`) |
+| `pf-komplementtic3` | 3000620 Complement C3 in Serum or Plasma | 3043323 Complement C3 in Pleural fluid (`pf` is pleural fluid) |
+
+C. Concept right, no concept of the specimen of the prefix: warning accepted, `ignore` = `TRUE` (10 pairs, 2,839
+records):
+
+| Code | Why |
+|---|---|
+| `s-ntmom`, `s-niskaturvotus,2.-sikiö` | fetal ultrasound nuchal measures; the prefix means nothing here |
+| `s-leuxcdc` | B and T cell crossmatch, system Serum and Blood |
+| `vb-he-tase,p-k`, `vb-he-tase,p-na` and their `-pika` versions | the name says `p-k`, `p-na`: plasma values of the venous blood gas panel |
+| `e-allover` | blood bank antibody screen, as the `b-` blood bank codes |
+| `s-sänka` | ESR ("sänka", Swedish), whose LOINC system is Red Blood Cells |
+| `b-fidd-p`, `b-fidd-pika` | point-of-care D-dimer; LOINC has it only in Platelet poor plasma |
+
+Result: 47 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (17,445 records), all with no value to compare; no other pair
+changes. `ERROR:SpecimenMismatch` is now 0 pairs.
+
+Lesson: an accepted warning is kept only while its message stays the same; step 4 takes a changed message as a new
+warning and resets `ignore` to FALSE. Adding `Isolate or Specimen` to `b` changed the list of systems in the message of
+every `b-` warning, so the 38 rows accepted in `0228ce2` went back to `ERROR:SpecimenMismatch`; they were set to
+`TRUE` again, the finding being the same. After a change to `specimenSystems.tsv`, check that the accepted warnings of
+that prefix are still accepted.
+
+### Units given as no unit: per test in `unitFix.tsv` (`cd53f13`)
+
+`1` and `form` mean "no unit given", and `osuus`, `l/l`, `ml/min` have no rule for the property of the concept. Fixed per
+test in `unitFix.tsv`, the convention of the table (`u-ph[form]` -> `ph`, `p-tt-inr[form]` -> `inr`, `osuus` ->
+`ratio`), instead of property rules for `1` or `form` in `unitHarmonisation.tsv`: a property rule applies to every
+concept of the property, where `1` can be ambiguous (haematocrit 0.4 or 40) or a missing unit of any size
+(Substance Concentration in mmol/l or nmol/l). Each new `UNIT` was checked against the deciles of the code, and the
+existing rules convert it (`ratio` -> % x 100, `inr` -> 1, `ph` -> [pH]).
+
+| Property | MEASUREMENT_UNIT | UNIT | Pairs | Example (deciles) |
+|---|---|---|---:|---|
+| Specific gravity | `1` | `ratio` | 2 | `u-suhteellinentiheys` 1.01-1.02 |
+| Relative time (INR) | `1`, `form` | `inr` | 4 | `p-tromboplastiiniaika,inr-tulos` 1.8-3.4 |
+| Log molar concentration (pH) | `1`, `form` | `ph` | 10 | `vb-happamuusaste` 7.31-7.43, `u-ph` 5-7 |
+| Volume Rate/Area (eGFR) | `form`, `ml/min`, `1` | `ml/min/173m2` | 4 | `pt-gfreepi` 34-93 |
+| Volume Fraction (haematocrit) | `osuus`, `l/l`, `1` | `ratio`; `%` for `oma-hct(hematokriitti)epoc` (33-49) | 7 | `b-hkr` 0.36-0.44 |
+| Mass Ratio | `1`, `osuus` | `ratio` | 2 | kappa/lambda 0.23-9, `li-igg/alb` 0.09-0.2 |
+| Time Ratio | `form` | `ratio` | 1 | `p-apcres.` 2.5-3.2 |
+| Number Areic | `form` | `u/field` | 1 | `u-eryt` 0-5 |
+| Score | `1` | `ratio` | 1 | `pt-fibrosis-4indeksi` 0.65-2.5 |
+| Mass fraction | `form` | `%` | 1 | `p-psa-suh` 10-35 |
+| Number Fraction | `osuus` | `ratio` | 3 | `sy-mononuk` 0.06-0.9 |
+| Substance, Mass Concentration, Partial pressure | `1` | `mmol/l`, `umol/l`, `mg/l`, `g/l`, `kpa` | 16 | `p-k-vt` 3.4-4.5, epoc point-of-care panel |
+
+- `unitFix.tsv`: 52 rows; `unitHarmonisation.tsv`: `Score | ratio -> 1` and `Time Ratio | ratio -> 1`.
+- `mapping.tsv`: the row of each pair moved to its new `UNIT` (33); 19 rows removed where a row of the new `UNIT`
+  with the same concept already existed (step 4 does not allow a `TEST_NAME[MEASUREMENT_UNIT]` of `unitFix.tsv` in
+  `mapping.tsv`).
+- Left out: the reticulocyte production index in `osuus` (0.4-2.4 is an index, not a fraction).
+- The commit message counts pH as 12 and haematocrit as 8 pairs; they are 10 and 7 (52 in all).
+
+Result: 52 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (108,036 records): 17 with values that AGREE, 4 not
+compared, 31 with no value; `u-eryt[u/field]` and `u-sakka,eryt[u/field]`, already `MAPPED`, go to AGREE; no pair
+gets worse.
+
+### Kit arbitrary units and amounts given for a 24 h rate (`48bd32d`)
+
+**Kit arbitrary units.** `eiu`, `ru/ml`, `responseequivalent/ml`, `mpl`, `gpl` and `bu/ml` on Arbitrary Concentration
+concepts are units of one kit per volume, like the `u/ml`, `au/ml` and `eliau/ml` already relabelled to
+`10*3.[arb'U]/L` (x1). The same rules are added for them. Only the unit is relabelled: values of different kits are
+not comparable, so value warnings are expected and are left for review. Four concepts had the target unit `1` from
+lab2clean (Units/volume with no volume, as for the EBV and Borrelia concepts already overwritten), and get
+`10*3.[arb'U]/L` in `harmonisedUnitOverwrite.tsv`.
+
+**An amount for a 24 h rate.** `mg`, `g`, `mmol`, `umol` and `nmol` on 24 h urine concepts (Mass Rate, Substance Rate)
+are the amount of the 24 h collection. Fixed per test in `unitFix.tsv` to `<unit>/24h`, like `du-na[mmol]` ->
+`mmol/24h`; the deciles of each code are per-24 h ranges and agree with the `<unit>/24h` pairs of the same code.
+
+| Group | Table | Change |
+|---|---|---|
+| Kit arbitrary units | `unitHarmonisation.tsv` | Arbitrary Concentration: `bu/ml`, `eiu`, `gpl`, `mpl`, `responseequivalent/ml`, `ru/ml` -> `10*3.[arb'U]/L` x1 (6 rows) |
+| Kit arbitrary units | `harmonisedUnitOverwrite.tsv` | adenovirus, influenza B, parainfluenza 1 and RSV IgG Ab [Units/volume] -> `10*3.[arb'U]/L` (4 rows) |
+| 24 h amount | `unitFix.tsv` | 19 rows: `mg`, `g` for `du-prot`, `du-proteiini`, `du-iglck`, `du-iglcl` (e.g. `du-prot` 99-4350 mg/24h); `mmol` for `du-cl`, `du-k`, `du-kalsium`, `du-krea`, `du-mg`, `du-sitraat`, `du-uraat`, `du-urea` (e.g. `du-k` 39-133); `umol` for `du-5hiaa`, `du-metnef`, `du-normet`; `nmol` for `du-aldos` (10.3-75) |
+| 24 h amount | `unitHarmonisation.tsv` | Mass Rate: `g/24h` -> `mg/(24.h)` x1000 (for `du-iglcl[g]`) |
+| 24 h amount | `mapping.tsv` | the row of 5 pairs moved to the new `UNIT`; 14 rows removed where a row of the new `UNIT` with the same concept existed |
+
+- Left out: `du-pi[mmol]` (629 records): `mapping.tsv` already has `du-pi[mmol/24h]` with another concept (3032333,
+  Phosphate [Mass or Moles] in 24 hour Urine) than `du-pi[mmol]` (3010600, [Moles/time]); one of the two needs a
+  decision.
+- `s-cmvabg[eiu]` and `s-hepyabg[eiu]` (1,881 records) go to `ERROR:SharedProperty`, the conflict their `TEST_NAME`
+  already had (item 7).
+
+Result: 48 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (56,898 records). Kit arbitrary units: 29 of 31 pairs
+(33,893 records), 21 with no value, 4 not compared, 2 AGREE, 1 WARNING (`s-borrabm[responseequivalent/ml]`, range
+test) and 1 DISAGREE (`s-vzvabg[eiu]`, KS test). 24 h amount: 19 pairs (23,005 records), 14 with no value, 4 not
+compared, 1 AGREE. Pairs already `MAPPED` and now compared with the new ones: `du-prot[g]`, `du-prot.[mg]`,
+`s-borrabg[au/ml]`, `s-borrabm[au/ml]` and `s-vlseabm[au/ml]` go to AGREE; `s-vlseabg[au/ml]` goes to WARNING and
+`s-vzvabg[miu/ml]`, `s-vzvabg[iu/l]` go to DISAGREE (KS test; kits in IU and in EIU are not comparable). No `ignore`
+flag set. `ERROR:PropertyUnitMismatch` 230 -> 180, `ERROR:SharedProperty` 30 -> 32.
+
+### A unit of another property: source units written wrongly and missing rules (`3006e50`)
+
+**A1, the source unit written wrongly.** The `MEASUREMENT_UNIT` of these pairs is not a unit of the property of the
+concept (HbA1c in `mmol`, creatinine in `umol`, haemoglobin in `e9/l`, MCV in `pg`, ESR in `mmol`), and the deciles
+show the unit the values are in, the unit of the other pairs of the same code. Fixed per test in `unitFix.tsv`;
+the existing rules convert the new `UNIT` (HbA1c `mmol/mol` -> % with `(X+23.50)/10.93`).
+
+| Pairs | MEASUREMENT_UNIT | UNIT | Example (deciles) |
+|---|---|---|---|
+| `b-hba1c`, `oma-hba1c` | `mmol`, `mmol/ml`, `mmol/l` | `mmol/mol` | `b-hba1c[mmol]` 34-61 |
+| `p-krea` | `umol` | `umol/l` | 57-120 |
+| `p-gluk`; `p-kalium`, `p-k` | `mmol`; `mmol/mol` | `mmol/l` | `p-kalium` 3.3-4.5 |
+| `b-hb` | `e9/l` | `g/l` | 106-152 |
+| `b-leuk`, `b-leuk-vt` | `g/l`, `ng/l` | `e9/l` | `b-leuk` 4.7-9.7 |
+| `e-mcv`; `e-mch` | `pg`; `fl`, `g/l` | `fl`; `pg` | `e-mcv` 87-97, `e-mch[fl]` 29-32 |
+| `p-asat` | `umol/l` | `u/l` | 18-51 |
+| `b-la` (ESR) | `mmol` | `mm/h` | 3-40 |
+| `u-osmoest` | `e6/l` | `mosm/kgh2o` | 330-920 |
+| `kol-hdl/kol`, `s-cer1/3`, `s-cer2/3`, `s-igf1sds` | `mmol/l`, `umol/l`, `nmol/l` | `ratio` | `kol-hdl/kol` 0.2-0.44, `s-igf1sds` -2.3 to 2.3 |
+| `p-inr` | `ng` | `inr` | no deciles (382 records) |
+
+- `unitHarmonisation.tsv`: `Z-score | ratio -> 1` and `Substance Ratio | ratio -> 1` (the ceramide ratios have the
+  target unit `1`; the only Substance Ratio rule for `ratio` went to `/10*3`).
+- Left out: `b-pvk+t[%g]`, `b-pvk+t[%l]`, `b-pvk+t[%m]` (687 records): the values are in %, but `mapping.tsv`
+  already has `b-pvk+t[%]` with another concept (3002385) than each of them (granulocytes, lymphocytes, monocytes
+  per leukocytes), so a unit fix to `%` would merge three components into one pair; they need a decision.
+
+**A2, real units missing a rule.** The unit is right but had no rule for the property of the concept. Each rule is
+x1 to the target unit of the concepts. Two user decisions: the nucleated red cell variants `u/100leuk`, `/100leuk`
+and `u/100le` are fixed to `u/100l` in `unitFix.tsv` and covered by one rule, instead of a rule per spelling; and
+`afer-mnst[e9/tuote]` (count per product unit) is fixed to `e9`.
+
+| Property | UNIT | Target | Pairs |
+|---|---|---|---|
+| Number Concentration | `e6/ml` | `10*9/L` | sperm counts `-siitt.`, `-pyör.s.`, `-pes.jäl` |
+| Number Concentration | `e3/ul` | `10*9/L` | `b-mon,tmd` |
+| Number Concentration | `gekv/ml` (genome equivalents) | `10*3/L` | `p-ebvnh` |
+| Number (count) | `e6`; `e9` | `10*6`; `10*9` | `-s.yht.`; `afer-mnst` (after the unit fix) |
+| Number Content | `e6/kg` | `10*6/kg` | `afer-cd34`, `la-cd34` |
+| Ratio | `u/100l` | `%` | `b-erytbl`, `b-erytrosyytit,normoblastit,mikroskopointi`; after the unit fix `l-erblast`, `l-erytroblastit` (2), `b-nrbc` |
+| Number Fraction | `%/lymf` | `%` | `cd4` |
+| Substance Ratio | `nmol/mmol` | `/10*6` | `u-intp` |
+| Mass Ratio | `ug/g` | `/10*6` | `u-i/u-kreaosatutkimus` |
+| Viscosity | `mpas` | `cP` | `p-viskos` |
+| Mass Concentration | `ug/mlgmc`; `ugeq/ml` | `mg/L` | 8 pneumococcal serotype IgG `s-stpn*`; `s-cic` |
+
+- `unitFix.tsv`: 27 rows (22 A1, 5 A2); `unitHarmonisation.tsv`: 15 rows (2 A1, 13 A2); no
+  `harmonisedUnitOverwrite.tsv` row (every target unit matches its rule).
+- `mapping.tsv`: the row of 8 pairs moved to the new `UNIT`; 19 rows removed where a row of the new `UNIT` with the
+  same concept already existed.
+
+Result: 50 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (33,247 records). A1: 22 pairs (13,250 records), 17 with no
+value, 3 AGREE, 1 not compared, 1 WARNING (`u-osmoest[e6/l]`, range test: the reference range [500,] against the
+group range [50,1200]). A2: 28 pairs (19,997 records), 19 with no value, 6 not compared, 2 AGREE, 1 WARNING
+(`b-nrbc[/100leuk]`, KS test 0.6: values mostly 0, against 1-9 for the other nucleated red cell codes). No other pair
+changes status; no `ignore` flag set. `ERROR:PropertyUnitMismatch` 180 -> 130.
+
+### Missing conversions: target units for concepts with none and missing rules (`0755520`)
+
+Most of the 35 `ERROR:MissingConversion` pairs are on a concept with no target unit (not in lab2clean), so the unit
+cannot be converted to anything: each concept gets a row in `harmonisedUnitOverwrite.tsv`, and the rule that already
+exists for its property converts the unit. A few have a target unit with no rule, and a few are on concepts that are
+not lab tests with a unit (reports, a count, a score). `p-luakptt[ratio]` (`ERROR:PropertyUnitMismatch`, item 4) has
+the same cause and is fixed here.
+
+**Group 1, LOINC concept with no target unit.** 13 rows in `harmonisedUnitOverwrite.tsv`; the rules exist.
+
+| Concept | Target | Pairs |
+|---|---|---|
+| 3030960 Fetal nuchal translucency | `mm` | `-nt`, `s-nt`, `-niskaturvotus` [`mm`] |
+| 21490586 Blood temperature | `°c` | `b-temp[°c]` |
+| 21490587 Arterial blood temperature | `°c` | `ab-t`, `ab-temp`, `ab-lämpö`, `ab-lämpöti`, `ab-lämpötila(he-tase)` [`°c`] |
+| 3050449 Albumin [Mass/time] in Urine | `mg/(24.h)` | `cu-alb`, `cu-alb-mi` [`ug/min`] (x1.44) |
+| 3052944 Aripiprazole | `nmol/L` | `s-aripi`, `s-aripipr` [`nmol/l`] |
+| 3020716 Inhaled oxygen concentration | `%` | `happi[%]` |
+| 3035651 RSV Ab titre | `1` | `s-rsvcf[titre]` |
+| 3052202 Cholesterol non HDL/total [Mass Ratio] | `1` | `fs-non-hdl[%]` (x0.01, like the other cholesterol mass ratios) |
+| 3027627 Lupus anticoagulant high phospholipid time | `s` | `p-la2[s]` |
+| 3037637 Reticulocytes by calculation | `10*9/L` | `retikulosyytit(lask.)[e9/l]` |
+| 3008581 LD in Peritoneal fluid | `U/L` | `as-ld[u/l]` |
+| 3032768 Factor VIII activity actual/normal | `%` | `p-fviiikr[%]` |
+| 3003722 Amyloid associated protein | `mg/L` | `s-aa[mg/l]` |
+
+**Group 2, a target unit with no rule.** User decision: the SARS-CoV-2 Ab concept 586522 gets `10*3.[arb'U]/L`
+instead of `10*3.[iU]/L`: AU/ml is a kit unit, not convertible to WHO BAU/IU without knowing the kit, so it is
+relabelled like the other kit units.
+
+| Pairs | Fix |
+|---|---|
+| `s-leveti[umol/l]` | overwrite 3048822 `mol/L` -> `umol/L` |
+| `f-hhb[ug/g]` | overwrite 3024966 `/10*9` -> `/10*6` |
+| `u-hyalier[u/field]` | rule Number Areic (per area) `u/field` -> `/[LPF]` x1 (casts are counted per low-power field) |
+| `s-cv19sab[au/ml]`, `s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet[au/ml]` | overwrite 586522 `10*3.[iU]/L` -> `10*3.[arb'U]/L` |
+
+**Group 3, concepts that are not LOINC tests with a unit.**
+
+| Pairs | Fix |
+|---|---|
+| `bm-mggfe`, `b-dnamut`, `ts-dnamut`, `ts-tupa15` [`form`] | `unitFix.tsv` `form` -> no unit (a report) |
+| `askivuosia[u/24h]` (pack-years, 0-30), `astmatesti[u]` (asthma control test score, 14-24) | `unitFix.tsv` -> no unit |
+| `p-luakrvv[ratio]` | remapped from 4306273 (non-LOINC dRVVT ratio) to 3033295 Lupus anticoagulant neutralization dilute phospholipid actual/normal; overwrite 3033295 -> `1`; rule Relative time `ratio` -> `1` x1 |
+| `p-luakptt[ratio]` | overwrite 3048518 -> `1`; the same rule |
+| `u-rakkoai[h]` | overwrite 4088671 -> `h`; concept rule 4088671 `h` -> `h` x1 |
+| `fe-b2-vit[ug/l]` | overwrite 4308989 -> `ug/L`; concept rule 4308989 `ug/l` -> `ug/L` x1 |
+
+- `harmonisedUnitOverwrite.tsv`: 20 rows (13, 3, 4); `unitHarmonisation.tsv`: 4 rows; `unitFix.tsv`: 6 rows.
+- `mapping.tsv`: 5 `[form]`/`[u]` rows removed where a row of the empty `UNIT` with the same concept existed;
+  `askivuosia[u/24h]` moved to the empty `UNIT`, replacing its unmapped row (concept 0); `p-luakrvv[ratio]` and
+  `p-luakrvv[]` remapped to 3033295.
+- Not `MAPPED`: `s-nt[mm]` (987 records) goes to `ERROR:SpecimenMismatch` (prefix `s-` on a fetal concept; its warning
+  was already there, hidden by the missing conversion, and needs an `ignore` by a person); `ts-tupa15[form]` (238
+  records) goes to `IGNORE`, the flag a person already set on `ts-tupa15[]`.
+
+Result: 34 of the 36 pairs -> `MAPPED` (62,005 records). Group 1: 20 of 21 pairs (52,144 records), 13 with no value,
+4 AGREE (the temperatures), 1 not compared, 2 WARNING (`cu-alb[ug/min]` and `cu-alb-mi[ug/min]`, KS test 0.2: the two
+codes against each other, medians 40 and 17 mg/24 h). Group 2: 5 pairs (1,282 records), all with no value. Group 3: 9
+of 10 pairs (8,579 records), 7 with no value, 2 not compared. Side effects: `askivuosia[]` `NOT-MAPPED` -> `MAPPED`
+(24 records); `du-alb[mg]` not compared -> AGREE; the other pairs on the overwritten concepts get the new target unit
+with no status change. No `ignore` flag set. `ERROR:MissingConversion` 35 -> 0, `ERROR:PropertyUnitMismatch` 130 ->
+129, `ERROR:SpecimenMismatch` 0 -> 1.
+
+### SharedProperty: three generic names accepted, one concept per `TEST_NAME` for the rest (`81a409f`)
+
+The 32 `ERROR:SharedProperty` pairs (153,659 records) are 17 `TEST_NAME`s whose rows in `mapping.tsv` (rows of units
+with no Kanta data included) put the same `has_property` on different concepts.
+
+**Group 1-2, a generic name for two specimens or two components.** `kreatiniini` (Substance Concentration: serum or
+plasma in `umol/l`, urine in `mmol/l`), `erytrosyytit` (Number Concentration: blood in `e12/l`, urine in `e6/l`) and
+`b-pvk` (Number Concentration: erythrocytes in `e12/l`, leukocytes in `e9/l`, of the blood count panel) are told apart
+by the unit, so both concepts are right. User decision: the warning is accepted (`ignore` = `TRUE` in
+`testname_property_shared_warning.tsv`), as for `albumiini` and `leukosyytit`. `b-pvk+t` is not accepted: its pairs
+are `ERROR:PropertyUnitMismatch` and need their own decision.
+
+**Group 3, standard bicarbonate.** The `mmol/l` rows of the `ap-`, `cp-` and `vp-` codes are on 42868453 Bicarbonate
+[Moles/volume] standard in Plasma; their no-unit rows were on the arterial, capillary or venous blood concept. The
+prefix says plasma, so they move to the plasma concept, as in the fix of plasma codes on whole-blood concepts
+(`1aff49f`).
+
+**Group 4, method named or not.** A method only when the code states it: `s-cmvabg[eiu]` and `s-hepyabg[index]` lose
+"by Immunoassay", like their other units; the urine pH codes of a chemical screening (`kemiallinen seulonta`, a test
+strip) get "by Test strip" for `[ph]`, like their no-unit rows; `p-inr(pikamittari)[]` (`pikamittari`, a
+point-of-care meter on capillary blood) gets "in Platelet poor plasma or blood", like its `[inr]` row.
+
+**Group 5, `pt-krea-cl`.** The name does not state 24 h, so the rows on the 24 hour concept move to the unspecified
+duration. 3035532 has no target unit (not in lab2clean): it gets `mL/min` in `harmonisedUnitOverwrite.tsv`, as
+3027108, so the rule Volume Rate/Area `ml/s/173m2` -> `mL/min` x60 applies (not in the plan; added so that the remap
+does not leave the pairs in `ERROR:MissingConversion`).
+
+| Group | Pairs | Change |
+|---|---|---|
+| 1-2 | `kreatiniini`, `erytrosyytit`, `b-pvk` | warning accepted (`ignore` = `TRUE`) |
+| 3 | `ap-hco3st`, `ap-shco3` [] | 3014218 (Arterial blood) -> 42868453 (standard in Plasma) |
+| 3 | `cp-hco3st`, `cp-shco3` [] | 3004490 (Capillary blood) -> 42868453 |
+| 3 | `vp-hco3st`, `vp-shco3` [] | 3007628 (Venous blood) -> 42868453 |
+| 4 | `s-cmvabg[eiu]` | 3005356 (by Immunoassay) -> 3010130 (no method) |
+| 4 | `s-hepyabg[index]` | 3027491 (by Immunoassay) -> 3004806 (no method) |
+| 4 | `u-kemseul,ph`, `u-kemseul,u-ph`, `u-tutk-1,ph` [`ph`] | 3015736 (pH of Urine) -> 3022621 (by Test strip) |
+| 4 | `p-inr(pikamittari)[]` | 3022217 (INR in Platelet poor plasma) -> 3042605 (in Platelet poor plasma or blood) |
+| 5 | `pt-krea-cl` [`ml/s/173m2`], [`ml/min/173m2`], [] | 3027108 (24 hour Urine) -> 3035532 (unspecified duration) |
+| 5 | `pt-krea-cl[ml/s/173]` | `unitFix.tsv` `ml/s/173` -> `ml/s/173m2`; its `mapping.tsv` row removed (same concept on `[ml/s/173m2]`) |
+| 5 | 3035532 | `harmonisedUnitOverwrite.tsv` -> `mL/min` |
+
+- `mapping.tsv`: 15 rows remapped, 1 removed; `unitFix.tsv`: 1 row; `harmonisedUnitOverwrite.tsv`: 1 row; 3 `ignore`
+  flags set (user decision).
+- Not `MAPPED`: `p-inr(pikamittari)[]` (481 records) goes to `ERROR:SpecimenMismatch` (the prefix `p-` is not a
+  specimen of 'Platelet poor plasma or blood'; the warning was already there on its `[inr]` row and needs a decision
+  by a person); `s-hepyabg[index]` (1,202 records) stays `ERROR:PropertyUnitMismatch` (no rule from `index` to
+  `10*3.[arb'U]/L`), as expected.
+- An accepted SharedProperty warning is reset to `ignore` = `FALSE` when its message changes (a new concept on any row
+  of the `TEST_NAME`): the three flags must then be set again.
+
+Result: 31 of the 32 pairs -> `MAPPED` (153,178 records), plus `pt-krea-cl[ml/s/173]` `ERROR:PropertyUnitMismatch` ->
+`MAPPED` (185 records): 32 pairs, 153,363 records. Group 1-2: 8 pairs (90,350 records), 3 AGREE, 5 with no value.
+Group 3: 11 pairs (10,696 records), 2 AGREE, 9 with no value. Group 4: 10 pairs (51,653 records), 5 AGREE, 3 with no
+value, 1 not compared (`s-hepyabg[u/ml]`), 1 WARNING (`s-cmvabg[eiu]`, KS test 0.7, log10 D5 -0.495: `eiu` values
+21-103 against the `au/ml` and `u/ml` pairs, a new row in `ks_test_warning.tsv`). Group 5: 3 pairs (664 records), all
+with no value. No other pair changes status. `ERROR:SharedProperty` 32 -> 0, `ERROR:PropertyUnitMismatch` 129 -> 128,
+`ERROR:SpecimenMismatch` 1 -> 2.

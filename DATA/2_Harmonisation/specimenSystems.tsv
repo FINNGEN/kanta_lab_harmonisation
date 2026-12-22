@@ -14,6 +14,10 @@ b	blood	Leukocytes
 b	blood	Platelets
 b	blood	Blood or Tissue
 b	blood	Serum, Plasma or Blood
+b	blood	Positive blood culture
+b	blood	DBS
+b	blood	Plasma cell-free DNA
+b	blood	Isolate or Specimen
 fb	fasting blood	Blood
 fb	fasting blood	Blood venous
 fb	fasting blood	Blood arterial
@@ -63,9 +67,11 @@ vb	venous blood	Blood
 vb	venous blood	Blood venous
 vb	venous blood	Blood mixed venous
 vb	venous blood	Blood central venous
+vb	venous blood	Extracellular fluid
 ab	arterial blood	Blood
 ab	arterial blood	Blood arterial
 ab	arterial blood	Blood cord arterial
+ab	arterial blood	Arterial system
 cb	capillary blood	Blood
 cb	capillary blood	Blood capillary
 p	plasma	Serum or Plasma
@@ -98,12 +104,14 @@ vp	venous plasma	Plasma
 vp	venous plasma	Platelet poor plasma
 vp	venous plasma	Serum, Plasma or Blood
 vp	venous plasma	Serum or Plasma and CSF
+vp	venous plasma	Plasma venous
 ap	arterial plasma	Serum or Plasma
 ap	arterial plasma	Serum
 ap	arterial plasma	Plasma
 ap	arterial plasma	Platelet poor plasma
 ap	arterial plasma	Serum, Plasma or Blood
 ap	arterial plasma	Serum or Plasma and CSF
+ap	arterial plasma	Plasma arterial
 cp	capillary plasma	Serum or Plasma
 cp	capillary plasma	Serum
 cp	capillary plasma	Plasma
@@ -112,12 +120,16 @@ cp	capillary plasma	Serum, Plasma or Blood
 cp	capillary plasma	Serum or Plasma and CSF
 u	urine	Urine
 u	urine	Urine sediment
+u	urine	Urine collection method
+u	urine	Isolate
 du	24 h urine	Urine
 du	24 h urine	Urine sediment
 cu	collected urine	Urine
 cu	collected urine	Urine sediment
 li	cerebrospinal fluid	Cerebral spinal fluid
 li	cerebrospinal fluid	Serum or Plasma and CSF
+li	cerebrospinal fluid	Spun Cerebral spinal fluid
+li	cerebrospinal fluid	Serum and CSF
 f	faeces	Stool
 pf	pleural fluid	Pleural fluid
 pf	pleural fluid	Pleura
@@ -130,3 +142,4 @@ pd	peritoneal dialysis fluid	Dialysis fluid peritoneal
 pd	peritoneal dialysis fluid	Peritoneal fluid
 pd	peritoneal dialysis fluid	Body fluid
 bm	bone marrow	Bone marrow
+bm	bone marrow	Blood or Tissue

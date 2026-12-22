@@ -16,6 +16,7 @@ b-hba1cp	%	WARNING	0.5	0.062	1621295	FALSE
 b-hba1cp	mmol/mol	WARNING	0.5	0.081	1621295	FALSE
 b-hba1cvt	%	WARNING	0.5	0.075	1621295	FALSE
 b-hba1cvt	mmol/mol	WARNING	0.6	0.098	1621295	FALSE
+b-nrbc	/100leuk	WARNING	0.6		concept_id	FALSE
 b-pvk+t	%	WARNING	0.6	-0.368	concept_id	FALSE
 b-pvk+tkd,baso	%	WARNING	0.6	-0.398	concept_id	FALSE
 b-tnt-o	ng/l	WARNING	0.6	0.469	40653874	FALSE
@@ -26,6 +27,8 @@ cb-hbo2sat	%	WARNING	0.6	-0.024	40654168	FALSE
 cb-o2hb	%	WARNING	0.5	-0.02	40653482	FALSE
 cbhbo2satp	%	WARNING	0.7	-0.033	40654168	FALSE
 crp(vo:nyhteydessäotettu),tth	mg/l	WARNING	0.3	-0.419	40652733	FALSE
+cu-alb	ug/min	WARNING	0.2	0.368	40655891	FALSE
+cu-alb-mi	ug/min	WARNING	0.2	-0.368	40655891	FALSE
 cu-tilav	ml	WARNING	0.7	-0.427	40656452	FALSE
 cu-vm	ml	WARNING	0.8	-0.498	40656452	FALSE
 f-kalprotektiini,ulosteesta	ug/g	WARNING	0.3	0.507	concept_id	FALSE
@@ -50,7 +53,7 @@ p-bil-lap	umol/l	WARNING	0.7	1.014	40652712	FALSE
 p-fidd	mg/l	WARNING	0.4	0.368	concept_id	FALSE
 p-fidd-o	mg/l	WARNING	0.4	-0.368	concept_id	FALSE
 p-gfreepi	ml/min/173m2	WARNING	0.5	-0.17	36662614	FALSE
-p-gluk-o	mmol/l	WARNING	0.6	-0.129	40653087	FALSE
+p-gluk-o	mmol/l	WARNING	0.6	-0.136	40653087	FALSE
 p-hstni	ng/l	WARNING	0.3	-0.426	concept_id	FALSE
 p-inr-pika	%	DISAGREE	0.9	-1.947	concept_id	FALSE
 p-inr-vt	inr	WARNING	0.4	-0.32	concept_id	FALSE
@@ -74,6 +77,7 @@ pt-gfrekys	ml/min/173m2	WARNING	0.6	-0.392	36662614	FALSE
 pt-glomerulussuodosnopeus,estimoitu,kystatiinic-kaava	ml/min/173m2	WARNING	0.6	-0.392	36662614	FALSE
 s-albumiini-fraktio	g/l	WARNING	0.5	0.063	40652534	FALSE
 s-alfa-1	g/l	WARNING	0.5	0.161	1094403	FALSE
+s-cmvabg	eiu	WARNING	0.7	-0.495	concept_id	FALSE
 s-crp	mg/l	WARNING	0.3	-0.322	40652733	FALSE
 s-dnaab	iu/ml	WARNING	0.7	1.161	40652934	FALSE
 s-dnanab	iu/ml	WARNING	0.4	0.786	40652934	FALSE
@@ -82,6 +86,10 @@ s-probnp	ng/l	WARNING	0.5	-0.784	40653381	FALSE
 s-tsh-abr	mu/l	DISAGREE	0.9	-3.368	40653834	FALSE
 s-tshrab	iu/l	DISAGREE	0.9	3.368	40653834	FALSE
 s-tyglab	u/ml	WARNING	0.5	-0.182	40653829	FALSE
+s-vlseabg	au/ml	WARNING	0.4	0.352	concept_id	FALSE
+s-vzvabg	eiu	DISAGREE	0.9	1.709	concept_id	FALSE
+s-vzvabg	iu/l	DISAGREE	0.9	-1.657	concept_id	FALSE
+s-vzvabg	miu/ml	DISAGREE	0.9	-1.709	concept_id	FALSE
 u-bakteerit	e6/l	WARNING	0.2	0.539	1761301	FALSE
 u-epipien	e6/l	WARNING	0.5		concept_id	FALSE
 vb-happikyllästeisyys(hemoglobiini)	%	DISAGREE	0.9	-0.232	40654168	FALSE
