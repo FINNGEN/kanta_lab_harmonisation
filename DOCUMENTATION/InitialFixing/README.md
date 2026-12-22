@@ -1327,3 +1327,21 @@ while `-neuvola1[]` is MAPPED to 1761394.
 
 Result: 3 pairs MAPPED (37,037 records), 10 UNDECIDED (51,725 records; 9 of them Suggest IGNORE, 48,012 records).
 NOT-MAPPED 15,937 -> 15,924.
+
+## samples-admin (`8d96b3e`)
+
+Pairs: `b-bio-0`, `s-bio`, `b-bio`, `u-bio`, `bioneuvola`, `bio-nla-b`, `bio-nla-p`, `bio-nla-s`, `biopdna`, `b-edtanäy`,
+`b-edta-näy`, `b-edta10ml`, `b-nil`, `b-auria10`, `-kskäynt`, `lisäpyyntö`, `pt-vainaja`,
+`täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet`, `pt-konsulp`, `pt-vartig`, all `[]`.
+
+All have no unit and no value. `b-nil` is the Nil (background) tube of the QuantiFERON IGRA: its flags N[2355] match the
+TB antigen tubes `b-tb1[]` and `b-tb2[]` (N[2356]), and `b-nil,osatutkimus[]` is already on 1092385 Gamma interferon
+background [Units/volume] in Blood, so it is mapped there (high). The other codes are not results and are left UNDECIDED
+with "Suggest IGNORE": the biobank samples (including Auria Biobank `b-auria10`), the EDTA tubes and the zero sampling
+fee as Sample collection/processing code (as `biopankkinäyte,veri,helsinginbiobankki[]`, `näyte[]`,
+`pt-näytteenottomaksu(oletus)[]`), the visit, extra request and deceased codes as Non-test metadata/admin field (as
+`lisävast[]`, `pt-lisälau[]`), and the pathology consultation `pt-konsulp` as Histology/pathology procedure.
+`pt-vartig` could not be identified (no LongName, flag or Finnish source) and is left UNDECIDED. No side effects.
+
+Result: 1 pair MAPPED (5,239 records), 19 UNDECIDED (155,168 records; 18 of them Suggest IGNORE, 152,353 records).
+NOT-MAPPED 15,924 -> 15,904.
