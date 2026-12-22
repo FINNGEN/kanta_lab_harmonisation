@@ -1377,3 +1377,22 @@ leukocyte antibody order like `s-leu-eo` (3042733), but the abbreviation is not 
 No side effects.
 
 Result: 15 pairs MAPPED (7,291 records), 11 UNDECIDED (7,411 records; none Suggest IGNORE). NOT-MAPPED 15,900 -> 15,874.
+
+## microbiology-nat (`b53329e`)
+
+Pairs: `-povnh`, `u-povnh`, `-zoonnho`, `infrsvnho`, `enrirsvnho`, `-infrpak`, `-ebvnh`, `yersinia`, `-agglut`, `s-virab`,
+`f-cldivit`, `f-viruspatogeenit,nukleiinihappo(kval)`, `s-hephiv`, `li-mypnabm`, `li-tbeab`, `s-spnabvt`,
+`s-transglutaminaasivasta-aineet`, `satks,haj`, all `[]`.
+
+None has a value, only flags. Seven are mapped to the concepts of their siblings already MAPPED: the polyomavirus codes
+to 1176173 BK virus + JC virus DNA [Presence] (as `povnh[]`; `u-povnh` medium, a kvant urine test), the influenza and RSV
+panels `infrsvnho` and `-infrpak` (medium, NAA assumed) to 36203320 (as `-inabrsv[]`, `-infrsv[]`), the stool viral panel to
+37021229 (as `f-virnho[]`), `f-cldivit` to 3032068 C. difficile toxin A+B (as `f-cldivtx[]`, medium) and `li-mypnabm` to
+3016955 Units/volume in CSF (as its IgG sibling, medium). The other eleven are left UNDECIDED with their options: the zoonosis
+order `-ZoonNhO` (HUS 20857, the agent named on the request), the rhino-entero-RSV panel (no 3-virus panel), `-ebvnh` (U/ml;
+the Units/volume in Specimen concept is not in the target), bare `yersinia` (culture, PCR or antibody), `-agglut` (analyte
+unknown), the virus, hepatitis+HIV, CSF TBE and 10-serotype pneumococcal orders (no panel in the target), tTG Ab with no Ig
+class (IgA or IgG), and `satks,haj` (not identified). None is Suggest IGNORE. Source: the HUS virology request form. No side
+effects.
+
+Result: 7 pairs MAPPED (8,669 records), 11 UNDECIDED (12,832 records; none Suggest IGNORE). NOT-MAPPED 15,874 -> 15,856.
