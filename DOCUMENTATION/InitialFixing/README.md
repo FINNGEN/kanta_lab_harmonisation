@@ -1137,3 +1137,22 @@ kU/l, no factor) are left UNDECIDED, with IGNORE as an option. The decision rest
 
 Result: 12 pairs MAPPED (3,305 records), 2 UNDECIDED (1,014 records), none still in ERROR. `b-trveasa[au]`
 (UNDECIDED) gets a conversion from the `au` rule. `li-borrabm[u]` (71 records, NOT-MAPPED) is left for a later case.
+
+## drugs-nonloinc (`6c08596`)
+
+Pairs: `p-kopept[pmol/l]`, `fs-bkarot[umol/l]`, `b-6-tgn[pmol/02ml]`, `b-6-tgn[umol/l]`, `b-tioguaniini[pmol/02ml]`,
+`b-6-metyyli-merkaptopuriini[pmol/02ml]`, `afer-mns[e8/kg]` (all `ERROR:PropertyUnitMismatch`, on concepts with no
+target unit).
+
+The target has no LOINC copeptin or beta-carotene concept, so the SNOMED concepts are kept and given a target unit
+(`pmol/L`, `umol/L`) with x1 concept rules, as 4308989; the mononuclear cell dose concept gets `10*8/kg` with a Number
+Content rule `e8/kg` x1. `pmol/02ml` is the usual pmol per 8x10^8 red cells (about 0.2 ml of blood): the values (6-TGN
+77-386, 6-MMP 85-6140) are on that scale, about 60 times the `b-6-tgn[umol/l]` values. It is not a molar
+concentration, so the `pmol/02ml` 6-TGN rows and `b-6-tgn[]` move to LOINC 3030951 6-Thioguanine [Entitic substance]
+in RBC, as 6-MMP on 3029161; both get the target `pmol`, as the other Entitic substance concepts, with a rule
+`pmol/02ml` -> `pmol` x1. `b-6-tgn[umol/l]` stays on the SNOMED molar concept with target `umol/L`. No Finnish source
+was found for the unit; the decision rests on the repo data.
+
+Result: 7 pairs MAPPED (2,330 records), none UNDECIDED or still in ERROR; values not compared (fewer than 1000 values).
+`ERROR:PropertyUnitMismatch` -7. The other units of these tests (`b-tioguaniini[umol/l]`, `fs-bkarot[nmol/l]`,
+`6-metyylimerkaptopuriini[pmol/02ml]`, ...) stay NOT-MAPPED.
