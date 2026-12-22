@@ -550,7 +550,7 @@ The groups of errors, roughly from the easiest to fix:
    [Fixes](#fixes)); moved: index or
    ratio results on a Units/volume concept (`index`, `od`, `s/co`, `auc`, `pru`, `au`: about 20 pairs, a concept or
    UNDECIDED), the reticulocyte production index (an index, not a fraction), and the pairs with no target unit
-   (item 6).
+   (item 6; `p-luakptt[ratio]` done there).
 
    Group A, a unit of another property: done for A1 (the source unit written wrongly, fixed per test in
    `unitFix.tsv`) and A2 (real units missing a rule), 50 pairs, 33,247 records (see [Fixes](#fixes)). Left in
@@ -560,8 +560,8 @@ The groups of errors, roughly from the easiest to fix:
    in `e6/l`; `e-mchc[e9/l]`; and `b-pvk+t[%g]`, `b-pvk+t[%l]`, `b-pvk+t[%m]` (left out of A1, see Fixes).
 5. [x] **PropertyUnitMismatch, an amount given for a rate.** `mg` and `mmol` on 24 h urine concepts (13 pairs, about
    20k). Each one needs a choice between a "per collection" concept and a conversion (done, see [Fixes](#fixes)).
-6. [ ] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
-   `harmonisedUnitOverwrite.tsv`.
+6. [x] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
+   `harmonisedUnitOverwrite.tsv` (done, see [Fixes](#fixes)).
 7. [ ] **SharedProperty.** 17 `TEST_NAME`s to decide one at a time, including the standard bicarbonate group.
 8. [x] **SpecimenMismatch, the rest** (47 pairs, 17k): gaps, wrong concepts and accepted warnings (done, see
    [Fixes](#fixes)).
@@ -817,3 +817,67 @@ value, 3 AGREE, 1 not compared, 1 WARNING (`u-osmoest[e6/l]`, range test: the re
 group range [50,1200]). A2: 28 pairs (19,997 records), 19 with no value, 6 not compared, 2 AGREE, 1 WARNING
 (`b-nrbc[/100leuk]`, KS test 0.6: values mostly 0, against 1-9 for the other nucleated red cell codes). No other pair
 changes status; no `ignore` flag set. `ERROR:PropertyUnitMismatch` 180 -> 130.
+
+### Missing conversions: target units for concepts with none and missing rules (`0755520`)
+
+Most of the 35 `ERROR:MissingConversion` pairs are on a concept with no target unit (not in lab2clean), so the unit
+cannot be converted to anything: each concept gets a row in `harmonisedUnitOverwrite.tsv`, and the rule that already
+exists for its property converts the unit. A few have a target unit with no rule, and a few are on concepts that are
+not lab tests with a unit (reports, a count, a score). `p-luakptt[ratio]` (`ERROR:PropertyUnitMismatch`, item 4) has
+the same cause and is fixed here.
+
+**Group 1, LOINC concept with no target unit.** 13 rows in `harmonisedUnitOverwrite.tsv`; the rules exist.
+
+| Concept | Target | Pairs |
+|---|---|---|
+| 3030960 Fetal nuchal translucency | `mm` | `-nt`, `s-nt`, `-niskaturvotus` [`mm`] |
+| 21490586 Blood temperature | `°c` | `b-temp[°c]` |
+| 21490587 Arterial blood temperature | `°c` | `ab-t`, `ab-temp`, `ab-lämpö`, `ab-lämpöti`, `ab-lämpötila(he-tase)` [`°c`] |
+| 3050449 Albumin [Mass/time] in Urine | `mg/(24.h)` | `cu-alb`, `cu-alb-mi` [`ug/min`] (x1.44) |
+| 3052944 Aripiprazole | `nmol/L` | `s-aripi`, `s-aripipr` [`nmol/l`] |
+| 3020716 Inhaled oxygen concentration | `%` | `happi[%]` |
+| 3035651 RSV Ab titre | `1` | `s-rsvcf[titre]` |
+| 3052202 Cholesterol non HDL/total [Mass Ratio] | `1` | `fs-non-hdl[%]` (x0.01, like the other cholesterol mass ratios) |
+| 3027627 Lupus anticoagulant high phospholipid time | `s` | `p-la2[s]` |
+| 3037637 Reticulocytes by calculation | `10*9/L` | `retikulosyytit(lask.)[e9/l]` |
+| 3008581 LD in Peritoneal fluid | `U/L` | `as-ld[u/l]` |
+| 3032768 Factor VIII activity actual/normal | `%` | `p-fviiikr[%]` |
+| 3003722 Amyloid associated protein | `mg/L` | `s-aa[mg/l]` |
+
+**Group 2, a target unit with no rule.** User decision: the SARS-CoV-2 Ab concept 586522 gets `10*3.[arb'U]/L`
+instead of `10*3.[iU]/L`: AU/ml is a kit unit, not convertible to WHO BAU/IU without knowing the kit, so it is
+relabelled like the other kit units.
+
+| Pairs | Fix |
+|---|---|
+| `s-leveti[umol/l]` | overwrite 3048822 `mol/L` -> `umol/L` |
+| `f-hhb[ug/g]` | overwrite 3024966 `/10*9` -> `/10*6` |
+| `u-hyalier[u/field]` | rule Number Areic (per area) `u/field` -> `/[LPF]` x1 (casts are counted per low-power field) |
+| `s-cv19sab[au/ml]`, `s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet[au/ml]` | overwrite 586522 `10*3.[iU]/L` -> `10*3.[arb'U]/L` |
+
+**Group 3, concepts that are not LOINC tests with a unit.**
+
+| Pairs | Fix |
+|---|---|
+| `bm-mggfe`, `b-dnamut`, `ts-dnamut`, `ts-tupa15` [`form`] | `unitFix.tsv` `form` -> no unit (a report) |
+| `askivuosia[u/24h]` (pack-years, 0-30), `astmatesti[u]` (asthma control test score, 14-24) | `unitFix.tsv` -> no unit |
+| `p-luakrvv[ratio]` | remapped from 4306273 (non-LOINC dRVVT ratio) to 3033295 Lupus anticoagulant neutralization dilute phospholipid actual/normal; overwrite 3033295 -> `1`; rule Relative time `ratio` -> `1` x1 |
+| `p-luakptt[ratio]` | overwrite 3048518 -> `1`; the same rule |
+| `u-rakkoai[h]` | overwrite 4088671 -> `h`; concept rule 4088671 `h` -> `h` x1 |
+| `fe-b2-vit[ug/l]` | overwrite 4308989 -> `ug/L`; concept rule 4308989 `ug/l` -> `ug/L` x1 |
+
+- `harmonisedUnitOverwrite.tsv`: 20 rows (13, 3, 4); `unitHarmonisation.tsv`: 4 rows; `unitFix.tsv`: 6 rows.
+- `mapping.tsv`: 5 `[form]`/`[u]` rows removed where a row of the empty `UNIT` with the same concept existed;
+  `askivuosia[u/24h]` moved to the empty `UNIT`, replacing its unmapped row (concept 0); `p-luakrvv[ratio]` and
+  `p-luakrvv[]` remapped to 3033295.
+- Not `MAPPED`: `s-nt[mm]` (987 records) goes to `ERROR:SpecimenMismatch` (prefix `s-` on a fetal concept; its warning
+  was already there, hidden by the missing conversion, and needs an `ignore` by a person); `ts-tupa15[form]` (238
+  records) goes to `IGNORE`, the flag a person already set on `ts-tupa15[]`.
+
+Result: 34 of the 36 pairs -> `MAPPED` (62,005 records). Group 1: 20 of 21 pairs (52,144 records), 13 with no value,
+4 AGREE (the temperatures), 1 not compared, 2 WARNING (`cu-alb[ug/min]` and `cu-alb-mi[ug/min]`, KS test 0.2: the two
+codes against each other, medians 40 and 17 mg/24 h). Group 2: 5 pairs (1,282 records), all with no value. Group 3: 9
+of 10 pairs (8,579 records), 7 with no value, 2 not compared. Side effects: `askivuosia[]` `NOT-MAPPED` -> `MAPPED`
+(24 records); `du-alb[mg]` not compared -> AGREE; the other pairs on the overwritten concepts get the new target unit
+with no status change. No `ignore` flag set. `ERROR:MissingConversion` 35 -> 0, `ERROR:PropertyUnitMismatch` 130 ->
+129, `ERROR:SpecimenMismatch` 0 -> 1.
