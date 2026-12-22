@@ -5057,7 +5057,7 @@ MAPPED	b-pvk	e9/l	e9/l		3010813		26464-8	Leukocytes [#/volume] in Blood	LOINC	FA
 MAPPED	b-pvk	fl	fl		3024731		30428-7	MCV [Entitic mean volume] in Red Blood Cells	LOINC	FALSE	Observation	Entitic mean volume				fL	lab2clean	fL	1	
 NOT-MAPPED	b-pvk	form	form		0															
 MAPPED	b-pvk	g/l	g/l		3003338		28540-3	MCHC [Entitic Mass/volume] in Red Blood Cells	LOINC	FALSE	Hemoglobin	Entitic Mass/volume				g/L	lab2clean	g/L	1	
-ERROR:PropertyUnitMismatch	b-pvk	paketti	paketti		40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			WrongProperty: has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
+MAPPED	b-pvk	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as b-pvk[]	40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk	pg	pg		3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean	pg	1	
 NOT-MAPPED	b-pvk	ph	ph		0															
 MAPPED	b-pvk				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
@@ -5068,15 +5068,15 @@ MAPPED	b-pvk+ne				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	
 NOT-MAPPED	b-pvk+ner				0															
 MAPPED	b-pvk+neut				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
 MAPPED	b-pvk+t	%	%		3002385		30385-9	Erythrocyte [DistWidth] in Red Blood Cells	LOINC	FALSE	Observation	DistWidth				%	lab2clean	%	1	
-ERROR:PropertyUnitMismatch	b-pvk+t	%g	%g		3035933		30395-8	Granulocytes/Leukocytes in Blood	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean			WrongProperty: has_property 'Number Fraction' and UNIT '%g' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3002030 (Lymphocytes/Leukocytes in Blood) | 3019069 (Monocytes/Leukocytes in Blood) | 3035933 (Granulocytes/Leukocytes in Blood) | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%g' to the target unit '%' for has_property 'Number Fraction' or concept_id 3035933
-ERROR:PropertyUnitMismatch	b-pvk+t	%l	%l		3002030		26478-8	Lymphocytes/Leukocytes in Blood	LOINC	FALSE	Lymphocytes/leukocytes	Number Fraction				%	lab2clean			WrongProperty: has_property 'Number Fraction' and UNIT '%l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3002030 (Lymphocytes/Leukocytes in Blood) | 3019069 (Monocytes/Leukocytes in Blood) | 3035933 (Granulocytes/Leukocytes in Blood) | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%l' to the target unit '%' for has_property 'Number Fraction' or concept_id 3002030
-ERROR:PropertyUnitMismatch	b-pvk+t	%m	%m		3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean			WrongProperty: has_property 'Number Fraction' and UNIT '%m' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3002030 (Lymphocytes/Leukocytes in Blood) | 3019069 (Monocytes/Leukocytes in Blood) | 3035933 (Granulocytes/Leukocytes in Blood) | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%m' to the target unit '%' for has_property 'Number Fraction' or concept_id 3019069
+MAPPED	b-pvk+t	%g	%g		3035933		30395-8	Granulocytes/Leukocytes in Blood	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3002030 (Lymphocytes/Leukocytes in Blood) | 3019069 (Monocytes/Leukocytes in Blood) | 3035933 (Granulocytes/Leukocytes in Blood)
+MAPPED	b-pvk+t	%l	%l		3002030		26478-8	Lymphocytes/Leukocytes in Blood	LOINC	FALSE	Lymphocytes/leukocytes	Number Fraction				%	lab2clean	%	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3002030 (Lymphocytes/Leukocytes in Blood) | 3019069 (Monocytes/Leukocytes in Blood) | 3035933 (Granulocytes/Leukocytes in Blood)
+MAPPED	b-pvk+t	%m	%m		3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean	%	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3002030 (Lymphocytes/Leukocytes in Blood) | 3019069 (Monocytes/Leukocytes in Blood) | 3035933 (Granulocytes/Leukocytes in Blood)
 NOT-MAPPED	b-pvk+t	e12/l	e12/l		0															
 MAPPED	b-pvk+t	e9/l	e9/l		3010813		26464-8	Leukocytes [#/volume] in Blood	LOINC	FALSE	Leukocytes	Number Concentration	40654026	LG32857-1	Leukocytes|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	b-pvk+t	fl	fl		0															
-ERROR:PropertyUnitMismatch	b-pvk+t	form	form		40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			WrongProperty: has_property '-' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
+MAPPED	b-pvk+t	form		MEASUREMENT_UNIT 'form' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as b-pvk+t[]	40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+t	g/l	g/l		3003338		28540-3	MCHC [Entitic Mass/volume] in Red Blood Cells	LOINC	FALSE	Hemoglobin	Entitic Mass/volume				g/L	lab2clean	g/L	1	
-ERROR:PropertyUnitMismatch	b-pvk+t	paketti	paketti		40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			WrongProperty: has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
+MAPPED	b-pvk+t	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as b-pvk+t[]	40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+t	pg	pg		3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean	pg	1	
 NOT-MAPPED	b-pvk+t	tehty	tehty		0															
 MAPPED	b-pvk+t				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
@@ -9320,7 +9320,7 @@ MAPPED	fs-lipider				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	
 NOT-MAPPED	fs-lipidit	form	form		0															
 MAPPED	fs-lipidit	g/l	g/l		3003624		2569-2	Lipids [Mass/volume] in Serum	LOINC	FALSE	Lipids	Mass Concentration				mg/L	lab2clean	mg/L	1000	
 NOT-MAPPED	fs-lipidit	mmol/l	mmol/l		0															
-ERROR:PropertyUnitMismatch	fs-lipidit	paketti	paketti		1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			WrongProperty: has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
+MAPPED	fs-lipidit	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as fs-lipidit[]	1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	fs-lipidit	tehty	tehty		0															
 MAPPED	fs-lipidit				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	fs-lipidit,paketti(kol,hdl,ldl,trigly)				0															
@@ -19025,8 +19025,8 @@ NOT-MAPPED	raskausviikko				0
 NOT-MAPPED	raskauttasuunnittelevanlaajatutkimuspaketti				0															
 NOT-MAPPED	raskauttasuunnittelevantutkimuspaketti				0															
 NOT-MAPPED	raskkesto				0															
-ERROR:PropertyUnitMismatch	rasvahappoprofiili	paketti	paketti		3045669		43674-1	Fatty acid comprehensive (C8-C26) panel - Serum or Plasma	LOINC	TRUE	Fatty acid comprehensive (C8-C26) panel	-					panel			WrongProperty: has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
-NOT-MAPPED	rasvahappoprofiili				0															
+MAPPED	rasvahappoprofiili	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as rasvahappoprofiili[]	3045669		43674-1	Fatty acid comprehensive (C8-C26) panel - Serum or Plasma	LOINC	TRUE	Fatty acid comprehensive (C8-C26) panel	-					panel			
+MAPPED	rasvahappoprofiili				3045669		43674-1	Fatty acid comprehensive (C8-C26) panel - Serum or Plasma	LOINC	TRUE	Fatty acid comprehensive (C8-C26) panel	-					panel			
 NOT-MAPPED	rasvamaksatautiriski,vertailu				0															
 MAPPED	rasvapaketti(6027fp-lipidit)				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 MAPPED	rasvapaketti(fp-lipidit)				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
