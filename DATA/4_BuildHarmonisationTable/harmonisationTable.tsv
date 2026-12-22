@@ -1596,7 +1596,7 @@ NOT-MAPPED	11611				0
 NOT-MAPPED	11615	ug/l	ug/l		0															
 NOT-MAPPED	11615				0															
 MAPPED	11616	ug/l	ug/l		3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
-NOT-MAPPED	11616				0															
+MAPPED	11616				3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	11618				0															
 NOT-MAPPED	11622				0															
 NOT-MAPPED	11623				0															
@@ -1829,7 +1829,7 @@ NOT-MAPPED	21595				0
 NOT-MAPPED	21599				0															
 NOT-MAPPED	21610				0															
 MAPPED	21622	ug/l	ug/l		3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
-NOT-MAPPED	21622				0															
+MAPPED	21622				3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	21623	ug/l	ug/l		0															
 NOT-MAPPED	21623				0															
 NOT-MAPPED	21624	ug/l	ug/l		0															
@@ -2159,7 +2159,7 @@ MAPPED	9944ts-ngssca1				3049172		48014-5	Sequence variation panel - Blood or Ti
 NOT-MAPPED	9989glutamyylitransferaasi,plasmasta				0															
 NOT-MAPPED	99999				0															
 NOT-MAPPED	:f-dientamoebafragilisnukleiinihappo(kval)				0															
-NOT-MAPPED	:glutamyylitransferaasi-desialotransferriini-indeksi				0															
+UNDECIDED	:glutamyylitransferaasi-desialotransferriini-indeksi				0	Spelling of the GT-CDT index: the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index) (deciles 2.4-4.5)														
 NOT-MAPPED	a-vitamiini	umol/l	umol/l		0															
 NOT-MAPPED	a.fumigatu				0															
 NOT-MAPPED	a.pullulan				0															
@@ -4595,7 +4595,7 @@ MAPPED	b-lymfosyytit,t-cd3-solut	e6/l	e6/l		3011412		8122-4	CD3 cells [#/volume]
 NOT-MAPPED	b-lymfosyytit,t-cd3-solut				0															
 MAPPED	b-lymfosyytit,t-cd4-solut	e6/l	e6/l		3028167		24467-3	CD3+CD4+ (T4 helper) cells [#/volume] in Blood	LOINC	FALSE	CD3+CD4+ (T4 helper) cells	Number Concentration				10*6/L	lab2clean	10*6/L	1	
 NOT-MAPPED	b-lymfosyytit,t-cd4-solut				0															
-NOT-MAPPED	b-lymfosyytit,t-cd8-solut	e6/l	e6/l		0															
+MAPPED	b-lymfosyytit,t-cd8-solut	e6/l	e6/l		3001405		14135-8	CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood	LOINC	FALSE	CD3+CD8+ (T8 suppressor) cells	Number Concentration				10*6/L	lab2clean	10*6/L	1	
 NOT-MAPPED	b-lymfosyytit,t-cd8-solut				0															
 NOT-MAPPED	b-lymfosyytit,t-estäjäsolujenmäärä	e9/l	e9/l		0															
 NOT-MAPPED	b-lymfosyytit,t-solujenmäärä	e9/l	e9/l		0															
@@ -4724,8 +4724,8 @@ MAPPED	b-muubat	%	%		44816914		75023-2	CD63 (Activated) Basophils/Basophils in B
 NOT-MAPPED	b-muubat				0															
 MAPPED	b-muut	e9/l	e9/l		3008511		30406-3	Leukocytes other [#/volume] in Blood	LOINC	FALSE	Leukocytes other	Number Concentration	40654019	LG33001-5	Leukocytes other|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	b-muuta				0															
-NOT-MAPPED	b-mxa	ug/l	ug/l		0															
-NOT-MAPPED	b-mxa				0															
+UNDECIDED	b-mxa	ug/l	ug/l		0	b-mxa is the myxovirus resistance protein A (MxA) in blood, a marker of viral infection (ug/l deciles 40-730); the target has no MxA concept; options: an MxA concept if one is added to the target														
+UNDECIDED	b-mxa				0	b-mxa is the myxovirus resistance protein A (MxA) in blood, a marker of viral infection (ug/l deciles 40-730); the target has no MxA concept; options: an MxA concept if one is added to the target														
 MAPPED	b-mxd	%	%		3010557		32350-1	Basophils+Eosinophils+Monocytes/Leukocytes in Blood	LOINC	FALSE	Basophils+Eosinophils+Monocytes/Leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	b-mxd	e9/l	e9/l		3005836		32349-3	Basophils+Eosinophils+Monocytes [#/volume] in Blood	LOINC	FALSE	Basophils+Eosinophils+Monocytes	Number Concentration	40653989	LG32868-8	Basophils+Eosinophils+Monocytes|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
 NOT-MAPPED	b-mxd				0															
@@ -9780,13 +9780,13 @@ MAPPED	glutamyylitransferaasi				3026910		2324-2	Gamma glutamyl transferase [Enz
 MAPPED	glutamyylitransferaasi(gamma-gt)	u/l	u/l		3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	glutamyylitransferaasi(gamma-gt)				3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean			
 NOT-MAPPED	glutamyylitransferaasi,plasmasta	u/l	u/l		0															
-NOT-MAPPED	glutamyylitransferaasi-desialortrasferriini	paketti	paketti		0															
-NOT-MAPPED	glutamyylitransferaasi-desialotransf.indeksi				0															
-NOT-MAPPED	glutamyylitransferaasi-desialotransferriini,seerumista	u/l	u/l		0															
-NOT-MAPPED	glutamyylitransferaasi-desialotransferriini,seerumista				0															
-NOT-MAPPED	glutamyylitransferaasi-desialotransferriini-indeks				0															
-NOT-MAPPED	glutamyylitransferaasi-desialotransferriini-indeksi	1	1		0															
-NOT-MAPPED	glutamyylitransferaasi-desialotransferriini-indeksi				0															
+UNDECIDED	glutamyylitransferaasi-desialortrasferriini	paketti	paketti		0	Misspelt GT-CDT order ('paketti' is not a unit): the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index) (deciles 2.7-4.9)														
+UNDECIDED	glutamyylitransferaasi-desialotransf.indeksi				0	Short name of the GT-CDT index: the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index) (deciles 3.3-5.8)														
+UNDECIDED	glutamyylitransferaasi-desialotransferriini,seerumista	u/l	u/l		0	GT-CDT from serum (u/l is the unit of GT, not of the index): the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index)														
+UNDECIDED	glutamyylitransferaasi-desialotransferriini,seerumista				0	GT-CDT from serum: the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index)														
+UNDECIDED	glutamyylitransferaasi-desialotransferriini-indeks				0	Spelling of the GT-CDT index: the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index) (deciles 2.7-5.3)														
+UNDECIDED	glutamyylitransferaasi-desialotransferriini-indeksi	1	1		0	Long name of gt-cdt-ind: the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index) (ref <3.5 / <4)														
+UNDECIDED	glutamyylitransferaasi-desialotransferriini-indeksi				0	Long name of gt-cdt-ind: the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index) (deciles 2.6-5.2)														
 NOT-MAPPED	glutamyylitransferaasi-pa	u/l	u/l		0															
 NOT-MAPPED	gluteeni	u/ml	u/ml		0															
 MAPPED	gluteeni				3028520		6125-9	Gluten IgE Ab [Units/volume] in Serum	LOINC	FALSE	Gluten IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
@@ -11945,7 +11945,7 @@ MAPPED	l-monosyytit	%	%		3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FA
 MAPPED	l-monosyytit				3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	l-monosyytit(konediffi)	%	%		0															
 MAPPED	l-monosyytit(l-mono)	%	%		3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
-NOT-MAPPED	l-monosyytit+muut	%	%		0															
+MAPPED	l-monosyytit+muut	%	%		3013727		26471-3	Leukocytes other/Leukocytes in Blood	LOINC	FALSE	Leukocytes other/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	l-monosyytit,absoluuttiset	%	%		3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	l-monosyytit,absoluuttiset				3019069		26485-3	Monocytes/Leukocytes in Blood	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean			
 MAPPED	l-monosyytit,automaatio	%	%		3011948		5905-5	Monocytes/Leukocytes in Blood by Automated count	LOINC	FALSE	Monocytes/leukocytes	Number Fraction				%	lab2clean	%	1	
@@ -13077,10 +13077,10 @@ NOT-MAPPED	ly-tbspotb	sp/e6lym	sp/e6lym		0
 NOT-MAPPED	ly-tbspotb	spot/e6ly	spot/e6ly		0															
 MAPPED	ly-tbspotb	spot/e6lymfos	spot/e6lymfos		44786920		74277-5	Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count [#] in Blood	LOINC	FALSE	Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count	Number (count)				1	lab2clean	1	1	
 MAPPED	ly-tbspotb				44786920		74277-5	Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count [#] in Blood	LOINC	FALSE	Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count	Number (count)				1	lab2clean			
-NOT-MAPPED	ly-tbspppd	sp/e6lym	sp/e6lym		0															
-NOT-MAPPED	ly-tbspppd	spot/e6ly	spot/e6ly		0															
-NOT-MAPPED	ly-tbspppd	spot/e6lymfos	spot/e6lymfos		0															
-NOT-MAPPED	ly-tbspppd				0															
+UNDECIDED	ly-tbspppd	sp/e6lym	sp/e6lym		0	ly-tbspppd is the PPD (tuberculin) stimulated gamma interferon spot count of the T-SPOT test (deciles 0-531 spots/1e6 lymphocytes), sibling of ly-tbspota/ly-tbspotb (ESAT-6 44786921, CFP10 44786920); the target has no PPD spot count concept; options: a tuberculin spot count concept if one is added to the target; 3046425 tuberculin gamma interferon [Presence] is qualitative and does not fit a count														
+UNDECIDED	ly-tbspppd	spot/e6ly	spot/e6ly		0	ly-tbspppd is the PPD (tuberculin) stimulated gamma interferon spot count of the T-SPOT test (deciles 0-531 spots/1e6 lymphocytes), sibling of ly-tbspota/ly-tbspotb (ESAT-6 44786921, CFP10 44786920); the target has no PPD spot count concept; options: a tuberculin spot count concept if one is added to the target; 3046425 tuberculin gamma interferon [Presence] is qualitative and does not fit a count														
+UNDECIDED	ly-tbspppd	spot/e6lymfos	spot/e6lymfos		0	ly-tbspppd is the PPD (tuberculin) stimulated gamma interferon spot count of the T-SPOT test (deciles 0-531 spots/1e6 lymphocytes), sibling of ly-tbspota/ly-tbspotb (ESAT-6 44786921, CFP10 44786920); the target has no PPD spot count concept; options: a tuberculin spot count concept if one is added to the target; 3046425 tuberculin gamma interferon [Presence] is qualitative and does not fit a count														
+UNDECIDED	ly-tbspppd				0	ly-tbspppd is the PPD (tuberculin) stimulated gamma interferon spot count of the T-SPOT test (deciles 0-531 spots/1e6 lymphocytes), sibling of ly-tbspota/ly-tbspotb (ESAT-6 44786921, CFP10 44786920); the target has no PPD spot count concept; options: a tuberculin spot count concept if one is added to the target; 3046425 tuberculin gamma interferon [Presence] is qualitative and does not fit a count														
 NOT-MAPPED	ly-tcd4/8				0															
 MAPPED	ly-tcd4/8.				40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean			
 NOT-MAPPED	ly-tsc-fc	form	form		0															
@@ -16077,7 +16077,7 @@ NOT-MAPPED	p-prl	nmol/l	nmol/l		0
 MAPPED	p-prl				3021387		15081-3	Prolactin [Units/volume] in Serum or Plasma	LOINC	FALSE	Prolactin	Arbitrary Concentration	40653604	LG3282-3	Prolactin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean			
 MAPPED	p-pro-bnp	ng/l	ng/l		3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
 MAPPED	p-pro-bnp				3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean			
-NOT-MAPPED	p-proaika	s	s		0															
+MAPPED	p-proaika	s	s		3034426		5902-2	Prothrombin time (PT)	LOINC	FALSE	Prothrombin time (PT)	Time (e.g. seconds)				s	lab2clean	s	1	
 MAPPED	p-probnp	ng/l	ng/l		3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
 MAPPED	p-probnp				3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean			
 MAPPED	p-probnp(	ng/l	ng/l		3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
@@ -18020,7 +18020,7 @@ MAPPED	pt-gfre	ml/min/173m2	ml/min/173m2		40771922		69405-9	Glomerular filtratio
 MAPPED	pt-gfre				40771922		69405-9	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M	LOINC	FALSE	Glomerular filtration rate	Volume Rate/Area	36662614	LG50986-5	Glomerular filtration rate|Volume Rate/Area|Moment in time|Blood, Serum or Plasma	mL/min	lab2clean			
 MAPPED	pt-gfre-3	ml/min/173m2	ml/min/173m2		40771922		69405-9	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M	LOINC	FALSE	Glomerular filtration rate	Volume Rate/Area	36662614	LG50986-5	Glomerular filtration rate|Volume Rate/Area|Moment in time|Blood, Serum or Plasma	mL/min	lab2clean	mL/min	1	
 MAPPED	pt-gfre-3				40771922		69405-9	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M	LOINC	FALSE	Glomerular filtration rate	Volume Rate/Area	36662614	LG50986-5	Glomerular filtration rate|Volume Rate/Area|Moment in time|Blood, Serum or Plasma	mL/min	lab2clean			
-NOT-MAPPED	pt-gfre-cg	ml/min	ml/min		0															
+UNDECIDED	pt-gfre-cg	ml/min	ml/min		0	pt-gfre-cg is the Cockcroft-Gault estimate (deciles 42-113 ml/min, ref AF/AM >90); with ml/min it is the unindexed clearance (LOINC 35591-7), not in the target; options: 40771922 GFR/1.73 sq M with a unitFix ml/min->ml/min/173m2 as pt-gfre-cg[] and [ml/min/173m2] (ignores body surface area, low); a Cockcroft-Gault [Volume Rate] concept if one is added to the target														
 MAPPED	pt-gfre-cg	ml/min/173m2	ml/min/173m2		40771922		69405-9	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M	LOINC	FALSE	Glomerular filtration rate	Volume Rate/Area	36662614	LG50986-5	Glomerular filtration rate|Volume Rate/Area|Moment in time|Blood, Serum or Plasma	mL/min	lab2clean	mL/min	1	
 MAPPED	pt-gfre-cg				40771922		69405-9	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M	LOINC	FALSE	Glomerular filtration rate	Volume Rate/Area	36662614	LG50986-5	Glomerular filtration rate|Volume Rate/Area|Moment in time|Blood, Serum or Plasma	mL/min	lab2clean			
 NOT-MAPPED	pt-gfre-md	form	form		0															
@@ -21231,7 +21231,7 @@ NOT-MAPPED	s-glutamaatttidekarboksylaasi(gad),vasta-aineet				0
 NOT-MAPPED	s-glutamyylitranferaasi-desialotransferriini				0															
 MAPPED	s-glutamyylitransferaasi	u/l	u/l		3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	s-glutamyylitransferaasi				3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean			
-NOT-MAPPED	s-glutamyylitransferaasi-desialotransferriini				0															
+UNDECIDED	s-glutamyylitransferaasi-desialotransferriini				0	S -GT-CDT: the combined GGT-CDT index (like gt-cdt-ind[] and -glutamyylitransferaasi-desialotransferriini-indeksi[], which are UNDECIDED with this reason), and the target has no GGT-CDT index concept; options: a GGT-CDT index concept if one is added to the target; 3003031 or 3052708 (CDT %) do not fit (CDT % is about 1-2, not an index) (deciles 2.7-4.5)														
 MAPPED	s-glutamyylitransferaasipakettiin	u/l	u/l		3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	s-glutamyylitransferaasipakettiin				3026910		2324-2	Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Gamma glutamyl transferase	Catalytic Concentration				U/L	lab2clean			
 MAPPED	s-gluteee	u/ml	u/ml		3028520		6125-9	Gluten IgE Ab [Units/volume] in Serum	LOINC	FALSE	Gluten IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
@@ -21872,11 +21872,11 @@ NOT-MAPPED	s-ige-2,pölyryhmäseulonta	u/ml	u/ml		0
 NOT-MAPPED	s-ige-2,ruokaryhmä,seulonta	u/ml	u/ml		0															
 NOT-MAPPED	s-ige-et				0															
 NOT-MAPPED	s-ige-ps				0															
-NOT-MAPPED	s-ige-pse	u/ml	u/ml		0															
+MAPPED	s-ige-pse	u/ml	u/ml		21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-ige-pse				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
 NOT-MAPPED	s-ige-ss	u/ml	u/ml		0															
 NOT-MAPPED	s-ige-ss				0															
-NOT-MAPPED	s-ige-sse	u/ml	u/ml		0															
+MAPPED	s-ige-sse	u/ml	u/ml		21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-ige-sse				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
 NOT-MAPPED	s-ige-sse,pähkinäryhmä2/nötter2	u/ml	u/ml		0															
 NOT-MAPPED	s-ige-sse,pähkinäryhmä2/nötter2				0															
@@ -24765,9 +24765,9 @@ UNDECIDED	s-talteen				0	Suggest IGNORE (Sample collection/processing code): ser
 NOT-MAPPED	s-talteen.kttutkimusnäytteille				0															
 NOT-MAPPED	s-tammie	u/ml	u/ml		0															
 NOT-MAPPED	s-tammie				0															
-NOT-MAPPED	s-tati	nmol/l	nmol/l		0															
-NOT-MAPPED	s-tati	ug/l	ug/l		0															
-NOT-MAPPED	s-tati				0															
+UNDECIDED	s-tati	nmol/l	nmol/l		0	s-tati is tumour-associated trypsin inhibitor (TATI, SPINK1): nmol/l deciles 1.3-6.1 ref <2.9, ug/l deciles 6.7-32 ref <16 (about 6 kDa, consistent); the target has no TATI concept (findConcepts trypsin inhibitor/SPINK finds none); options: a TATI concept if one is added to the target														
+UNDECIDED	s-tati	ug/l	ug/l		0	s-tati is tumour-associated trypsin inhibitor (TATI, SPINK1): nmol/l deciles 1.3-6.1 ref <2.9, ug/l deciles 6.7-32 ref <16 (about 6 kDa, consistent); the target has no TATI concept (findConcepts trypsin inhibitor/SPINK finds none); options: a TATI concept if one is added to the target														
+UNDECIDED	s-tati				0	s-tati is tumour-associated trypsin inhibitor (TATI, SPINK1): nmol/l deciles 1.3-6.1 ref <2.9, ug/l deciles 6.7-32 ref <16 (about 6 kDa, consistent); the target has no TATI concept (findConcepts trypsin inhibitor/SPINK finds none); options: a TATI concept if one is added to the target														
 NOT-MAPPED	s-tattare	u/ml	u/ml		0															
 NOT-MAPPED	s-tattare				0															
 NOT-MAPPED	s-tbe-abg				0															
@@ -26872,7 +26872,7 @@ NOT-MAPPED	trop-t	ng/l	ng/l		0
 MAPPED	trop-t				3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	tropo				0															
 MAPPED	troponiini	ng/l	ng/l		3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
-NOT-MAPPED	troponiini				0															
+MAPPED	troponiini				3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	troponiini,pikatesti,veri	ng/l	ng/l		0															
 NOT-MAPPED	troponiini,pikatesti,veri				0															
 NOT-MAPPED	troponiini-t(labmuu)				0															
@@ -30175,8 +30175,8 @@ NOT-MAPPED	väsymysasiakaspaketti				0
 UNDECIDED	väsymyslaaja				0	Suggest IGNORE (Bundled test package): broad fatigue work-up package (laaja väsymyspaketti) whose content is not stated; no value, no test_outcome; the target has no fatigue work-up lab panel (only fatigue questionnaires); tark1/tark2 are IGNORE with this reason. Option if packages are to be mapped: 4101715 General health panel, against: not a health check														
 NOT-MAPPED	väsymyspaketti				0															
 NOT-MAPPED	väsymyssuppea				0															
-NOT-MAPPED	wbc-largecellcount	e9/l	e9/l		0															
-NOT-MAPPED	wbc-middlecellratio	%	%		0															
+MAPPED	wbc-largecellcount	e9/l	e9/l		3035715		30394-1	Granulocytes [#/volume] in Blood	LOINC	FALSE	Granulocytes	Number Concentration	40654016	LG32846-4	Granulocytes|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean	10*9/L	1	
+MAPPED	wbc-middlecellratio	%	%		3013727		26471-3	Leukocytes other/Leukocytes in Blood	LOINC	FALSE	Leukocytes other/leukocytes	Number Fraction				%	lab2clean	%	1	
 NOT-MAPPED	xkompl				0															
 MAPPED	xtc/mdm500				3002148		19568-5	Methylenedioxymethamphetamine [Presence] in Urine by Screen method	LOINC	FALSE	Methylenedioxymethamphetamine	Presence or Threshold					isQualitative			
 MAPPED	xxbaso	%	%		3022096		30180-4	Basophils/Leukocytes in Blood	LOINC	FALSE	Basophils/leukocytes	Number Fraction				%	lab2clean	%	1	
