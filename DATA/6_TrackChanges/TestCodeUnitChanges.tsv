@@ -26,6 +26,7 @@ ab-temp	°c	d7f6895,0755520	Batch error fixing	Concept had no target unit; harmo
 ab-vktemp		d7f6895,0755520	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 afer-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+afer-mns	e8/kg	6c08596	Fix errors one by one	The MNC dose concept had no target unit; it gets 10*8/kg with an e8/kg x1 rule (deciles 2.3-6.9 x10^8/kg)	high	1
 afer-mnst	e9/tuote	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e9/tuote' unitFixed to e9; Unit e9 had no rule for Number (count); rule added (e9 = 10*9)	high	1
 aika/ed.virt		0755520				
 ap-cl		b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
@@ -54,6 +55,11 @@ as-ld	u/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitO
 askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askivuosia[u/24h] moved to no unit (concept 4151768)	medium	1
 askivuosia	u/24h	0755520	Batch error fixing	Pack-years count, the unit is meaningless; unitFix u/24h to no unit	medium	1
 astmatesti	u	0755520	Batch error fixing	Asthma control test score, the unit is meaningless; unitFix u to no unit	medium	1
+b-6-me-mp		6c08596				
+b-6-metyyli-merkaptopuriini	pmol/02ml	6c08596	Fix errors one by one	The concept was right (per 8x10^8 RBC, deciles 85-6140) but had no target unit; it gets pmol with a pmol/02ml x1 rule	medium	1
+b-6-tgn		6c08596				
+b-6-tgn	pmol/02ml	6c08596	Fix errors one by one	pmol/02ml is pmol per 8x10^8 RBC (about 0.2 ml blood), not a molar concentration; remapped to the LOINC per-RBC concept, target pmol	medium	1
+b-6-tgn	umol/l	6c08596	Fix errors one by one	A true molar concentration in RBC (deciles 1.5-6.1 umol/l); the SNOMED concept had no target unit and gets umol/L x1	medium	1
 b-acinetobactercalcoaceticus-baumannii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-adp	auc	d18d8a1	Fix errors one by one	Multiplate ADP area under curve in U (deciles 9-83, same scale as b-mpadp[u]) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -181,6 +187,7 @@ b-streptococcusagalactiae		d7f6895	Batch error fixing	The prefix covers the has_
 b-streptococcuspyogenes		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-temp		0755520				
 b-temp	°c	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to °c	high	1
+b-tioguaniini	pmol/02ml	6c08596	Fix errors one by one	Same 6-TGN test and unit as b-6-tgn[pmol/02ml] (deciles 92-358); remapped to the LOINC per-RBC concept, target pmol	medium	1
 b-tni		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-trap	auc	d18d8a1	Fix errors one by one	Multiplate TRAP-6 area under curve in U (deciles 29-126) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-tromabo		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -311,6 +318,7 @@ f-hhb	ug/g	0755520	Batch error fixing	Target /10*9 had no rule; harmonisedUnitOv
 f-hhb-o		3ef4328	Manual mapping differences	Faecal haemoglobin, qualitative: Hemoglobin.gastrointestinal [Presence] in Stool, as in the hand mapping (the name states neither lower GI nor immunoassay)	medium	1
 f-hhb-o	estimate	3ef4328	Manual mapping differences	Faecal haemoglobin, qualitative: Hemoglobin.gastrointestinal [Presence] in Stool, as in the hand mapping (the name states neither lower GI nor immunoassay)	medium	1
 fe-b2-vit	ug/l	0755520	Batch error fixing	SNOMED concept with no unit; harmonisedUnitOverwrite to ug/L and concept rule ug/l to ug/L	medium	1
+fs-bkarot	umol/l	6c08596	Fix errors one by one	The SNOMED beta-carotene concept had no target unit and no LOINC beta-carotene exists; it gets umol/L with a umol/l x1 rule	high	1
 fs-kol/hdl/mbo		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesteroli/hdl-kolesteroli-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 fs-kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -436,6 +444,8 @@ p-k-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; u
 p-kalium	mmol/mol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol/mol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
 p-kardabg	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 p-kardabm	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+p-kopept		6c08596				
+p-kopept	pmol/l	6c08596	Fix errors one by one	The SNOMED copeptin concept had no target unit; it gets pmol/L with a pmol/l x1 rule (deciles 2-33, range 0.8-28.2)	high	1
 p-krea	umol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol' is not the unit of the values; unitFix to umol/l, checked against the deciles	high	1
 p-la2		0755520				
 p-la2	s	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to s	high	1
