@@ -63,6 +63,8 @@ Mass Concentration	ug/l	mg/L	0.001
 Mass Concentration	ug/l	ng/L	1000	
 Mass Concentration	ug/l	ug/L	1	
 Mass Concentration	umol/l	umol/L	1	
+Mass Concentration	ug/mlgmc	mg/L	1	
+Mass Concentration	ugeq/ml	mg/L	1	
 Mass Content	ug/g	/10*3	0.001	
 Mass Content	ug/g	/10*6	1	
 Mass Rate	g/24h	g/(24.h)	1	
@@ -72,11 +74,14 @@ Mass Rate	mg/24h	mg/(24.h)	1
 Mass Rate	ug/min	mg/(24.h)	1.44	
 Mass Ratio	%	1	0.01	
 Mass Ratio	ratio	1	1	
+Mass Ratio	ug/g	/10*6	1	
 Mass fraction	%	%	1	
 Mass fraction	ratio	%	100	
 Mass fraction	ug/g	%	0.0001	
 Multiple of the median	mom	1	1	
 Multiple of the median	ratio	1	1	
+Number (count)	e6	10*6	1	
+Number (count)	e9	10*9	1	
 Number Areic (per area)	u/field	/[HPF]	1	
 Number Concentration	e12/l	10*12/L	1	
 Number Concentration	e12/l	10*9/L	1000	
@@ -87,8 +92,13 @@ Number Concentration	e6/l	10*9/L	0.001
 Number Concentration	e9/l	10*12/L	0.001	
 Number Concentration	e9/l	10*6/L	1000	
 Number Concentration	e9/l	10*9/L	1	
+Number Concentration	e6/ml	10*9/L	1	
+Number Concentration	e3/ul	10*9/L	1	
+Number Concentration	gekv/ml	10*3/L	1	
+Number Content	e6/kg	10*6/kg	1	
 Number Fraction	%	%	1	
 Number Fraction	ratio	%	100	
+Number Fraction	%/lymf	%	1	
 Number Ratio	ratio	%	100	
 Osmolality	mosm/kgh2o	mmol/kg	1	
 Partial pressure	kpa	mm[Hg]	7.500637554	
@@ -98,6 +108,7 @@ Ratio	g/mol	g/mol	1
 Ratio	g/mol	kg/mol	0.001	
 Ratio	mg/mmol	g/mol	1	
 Ratio	mg/mmol	kg/mol	0.001	
+Ratio	u/100l	%	1	
 Relative Arbitrary Concentration	%	%	1	
 Relative Mass Concentration	%	%	1	
 Relative Ratio	%	%	1	
@@ -132,6 +143,8 @@ Substance Rate	umol/24h	nmol/(24.h)	1000
 Substance Rate	umol/24h	umol/(24.h)	1	
 Substance Ratio	%	/10*3	10	
 Substance Ratio	ratio	/10*3	1000	
+Substance Ratio	nmol/mmol	/10*6	1	
+Substance Ratio	ratio	1	1	
 Temperature	°c	°c	1	
 Time (e.g. seconds)	min	h	0.01666666667	
 Time (e.g. seconds)	s	h	0.0002777777778	
@@ -139,6 +152,7 @@ Time (e.g. seconds)	s	s	1
 Time Ratio	ratio	1	1	
 Titer	titre	1	1	
 Velocity (distance/time)	mm/h	mm/h	1	
+Viscosity	mpas	cP	1	
 Volume	l	mL	1000	
 Volume	ml	mL	1	
 Volume Fraction	%	%	1	
@@ -148,6 +162,7 @@ Volume Fraction	vol%	%	1
 Volume Rate/Area	ml/s	mL/min	60	
 Volume Rate/Area	ml/min/173m2	mL/min	1	
 Volume Rate/Area	ml/s/173m2	mL/min	60	
+Z-score	ratio	1	1	
 3004410	mmol/mol	%	(X+23.50)/10.93	
 3004410	%	%	1	
 44816559	mg/l	ug/L	703*X+0	
