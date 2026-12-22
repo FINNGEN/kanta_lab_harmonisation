@@ -6269,7 +6269,8 @@ NOT-MAPPED	c-reaktiivinenproteiini,plasmasta	mg/l	mg/l		0
 NOT-MAPPED	c-reaktiivinenproteiini,plasmasta				0															
 MAPPED	c-reaktiivinenproteiini,plasmasta,vieritesti	mg/l	mg/l		3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	c-reaktiivinenproteiini,plasmasta,vieritesti				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-MAPPED	c-reaktiivinenproteiini,tk:ntekemä				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
+MAPPED	c-reaktiivinenproteiini,tk:ntekemä	mg/l	mg/l		3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
+MAPPED	c-reaktiivinenproteiini,tk:ntekemä		mg/l	No unit given; CRP made by the health centre, deciles 1.8-92 are mg/l, as crp,tk[->mg/l] (2-73) and c-reaktiivinenproteiini[mg/l] (4-125)	3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 NOT-MAPPED	c-reaktiivinenproteiini,vieritest				0															
 NOT-MAPPED	c-reaktiivinenproteiini,vieritesti	mg/l	mg/l		0															
 MAPPED	c-reaktiivinenproteiini,vieritesti				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
@@ -6857,7 +6858,8 @@ MAPPED	crp-pitoisuus,hoitoyksikkömittaavieritestilaitteella	mg/l	mg/l		1469985	
 MAPPED	crp-pitoisuus,hoitoyksikkömittaavieritestilaitteella				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	crp-quikread				0															
 NOT-MAPPED	crp-vier				0															
-MAPPED	crp-vieri				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
+MAPPED	crp-vieri	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
+MAPPED	crp-vieri		mg/l	No unit given; point-of-care CRP, deciles 6-103 and reference range 0-10 are mg/l, as crp-pika[mg/l] (6-104, range 0-10)	1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	crp-vt				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	crphbpika				0															
 NOT-MAPPED	crpherkkä	mg/l	mg/l		0															
@@ -10328,8 +10330,8 @@ NOT-MAPPED	hmgcr,vasta-aineet,osatutkim				0
 NOT-MAPPED	hmpva				0															
 MAPPED	hmpvag				40763480		60425-6	Human metapneumovirus Ag [Presence] in Specimen	LOINC	FALSE	Human metapneumovirus Ag	Presence or Threshold					isQualitative			
 MAPPED	hmpvnho				3042194		38917-1	Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human metapneumovirus RNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	hoi-crp-pi	mg/l	mg/l		0															
-MAPPED	hoi-crp-pi				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
+MAPPED	hoi-crp-pi	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
+MAPPED	hoi-crp-pi		mg/l	No unit given; nursing rapid CRP, deciles 7-99 with the POC floor are mg/l, as crp-pika[mg/l] (6-104)	1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 NOT-MAPPED	hoiamfet-o				0															
 NOT-MAPPED	hoiastmate				0															
 NOT-MAPPED	hoiaudit10				0															
@@ -10339,7 +10341,7 @@ NOT-MAPPED	hoibendi-o				0
 NOT-MAPPED	hoibupre				0															
 NOT-MAPPED	hoicanna-o				0															
 MAPPED	hoicrp	mg/l	mg/l		1091617		105126-7	C reactive protein [Mass/volume] in Serum, Plasma or Blood	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
-MAPPED	hoicrp				1091617		105126-7	C reactive protein [Mass/volume] in Serum, Plasma or Blood	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
+MAPPED	hoicrp		mg/l	No unit given; nursing CRP, deciles 7-95 as hoicrp[mg/l] (7-84)	1091617		105126-7	C reactive protein [Mass/volume] in Serum, Plasma or Blood	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	hoiekg				3013512		11524-6	EKG study	LOINC	FALSE	EKG study	Finding								
 MAPPED	hoighb-a1c				3004410		4548-4	Hemoglobin A1c/Hemoglobin.total in Blood	LOINC	FALSE	Hemoglobin A1c/Hemoglobin.total	Mass fraction	1621295	LG51070-7	Hemoglobin A1c/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 MAPPED	hoigluk				3020491		15074-8	Glucose [Moles/volume] in Blood	LOINC	FALSE	Glucose	Substance Concentration	40653087	LG2432-5	Glucose|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
@@ -14750,7 +14752,7 @@ MAPPED	p-c-reaktiivinenproteiini,hoitoyksikkö	1	mg/l	MEASUREMENT_UNIT '1' means
 MAPPED	p-c-reaktiivinenproteiini,hoitoyksikkö	mg/l	mg/l		3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	p-c-reaktiivinenproteiini,hoitoyksikkö				3020460		1988-5	C reactive protein [Mass/volume] in Serum or Plasma	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 MAPPED	p-c-reaktiivinenproteiini,pikatesti	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
-MAPPED	p-c-reaktiivinenproteiini,pikatesti				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
+MAPPED	p-c-reaktiivinenproteiini,pikatesti		mg/l	No unit given; rapid CRP, deciles 6-97 as p-c-reaktiivinenproteiini,pikatesti[mg/l] (6-86)	1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	p-c-reaktiivinenproteiini,pikatutkimus	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	p-c-reaktiivinenproteiini,pikatutkimus				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	p-c-reaktiivinenproteiini,päivystysnäyte	mg/l	mg/l		0															
@@ -25902,7 +25904,8 @@ UNDECIDED	sms-1mak				0	Code not identified: likely an SMS result message fee (s
 NOT-MAPPED	smta				0															
 NOT-MAPPED	smycoplasmapneumoniae,abgvasta-aineet	eiu	eiu		0															
 NOT-MAPPED	smycoplasmapneumoniae,abgvasta-aineet				0															
-MAPPED	snabb-crp				1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
+MAPPED	snabb-crp	mg/l	mg/l		1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
+MAPPED	snabb-crp		mg/l	No unit given; rapid CRP, deciles 3.7-84 and reference range 0-8 are mg/l, as crp-pika[mg/l] (6-104, range 0-10)	1469985		106736-2	C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	C reactive protein	Mass Concentration	40652733	LG6212-7	C reactive protein|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1	
 MAPPED	snabb-inr				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 NOT-MAPPED	snabbcrp				0															
 NOT-MAPPED	snabbsvalg				0															
