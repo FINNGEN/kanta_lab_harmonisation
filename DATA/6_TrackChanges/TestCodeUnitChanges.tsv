@@ -57,6 +57,7 @@ astmatesti	u	0755520	Batch error fixing	Asthma control test score, the unit is m
 b-acinetobactercalcoaceticus-baumannii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-agalak		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-asyykar		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-bcr-qr	form	66c8627	Fix errors one by one	'form' is not a unit and no record carries a value (as in b-bcr-qr[]); unit removed so it joins b-bcr-qr[] on the same concept	medium	1
 b-cardiac,ckmb		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-cardiac,ckmb	ng/ml	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
 b-crp-tth		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
@@ -66,6 +67,7 @@ b-crppika	mg/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or
 b-cryptococcusneoformans/gattii		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-ctx-m-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+b-dpyd-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-enterobacterales		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-enterobactercloacaecomplex		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-enterococcusfaecalis		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -75,6 +77,8 @@ b-erytrosyytit(tilavuusosuus)	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 
 b-erytrosyytit,normoblastit,mikroskopointi	u/100l	3006e50	Batch error fixing	Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 b-fidd-p	mg/l	d7f6895,a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-fidd-pika	mg/l	d7f6895,a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-fii-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+b-fv-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-ghb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-ghb-a1cv	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 b-hb	e9/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e9/l' is not the unit of the values; unitFix to g/l, checked against the deciles	high	1
@@ -113,6 +117,7 @@ b-hepartp		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the
 b-hepartp	u/ml	d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-hkr	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 b-imp,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-jak2-d	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-jcv-ab		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-jcvab		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-jxkoe		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -131,6 +136,7 @@ b-mcr-1-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_syst
 b-mito		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-mito.		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-mon,tmd	e3/ul	3006e50	Batch error fixing	Unit e3/ul had no rule for Number Concentration; rule added (e3/ul = 10*9/L)	high	1
+b-morfo	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-ndm,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-niptdel		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-niptseu		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -196,6 +202,7 @@ b-xkoever		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the
 b-xveri		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 bm-blapcr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-fuus-mr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+bm-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 bm-mggfe	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 bm-molbiot		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myd88-d		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -484,6 +491,7 @@ s-hsv1abg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-igf1sds	nmol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'nmol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
+s-immfix	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 s-infaabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-infbabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -542,13 +550,18 @@ sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no us
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 ts-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+ts-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 ts-pad-4		3ef4328	Manual mapping differences	Histopathology of tissue: the LOINC Tissue Pathology biopsy report, as in the hand mapping, rather than a non-LOINC procedure concept	medium	1
 ts-pad-5tu		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
 ts-pad-ev		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
 ts-pad-tk		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
 ts-pad-y		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
+ts-padendo	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
+ts-padkolp	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
 ts-tupa15	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+tu-fish	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 u-alb-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-alb-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-annat	u/field	66c8627	Fix errors one by one	Other elements of the urine sediment is a finding with no count concept in the target; only 10-12 records carry 0; unit removed so the pair joins the [] row of the test	medium	1
 u-bakteerintunnistusjaherkkyys		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-bupre-o		3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
 u-bupre-o	estimate	3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
@@ -565,6 +578,7 @@ u-kemseul,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only 
 u-kemseul,u-ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
 u-keto-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-keto-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-leuk-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-leuk-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
+u-muuta	u/field	66c8627	Fix errors one by one	Other elements of the urine sediment is a finding with no count concept in the target; only 10-12 records carry 0; unit removed so the pair joins the [] row of the test	medium	1
 u-nitr-o	form	47c88f3	Fix errors one by one	'form' is not a unit; the ordinal strip result is a Presence estimate as in u-nitr-o[estimate] and u-hb-o[form->estimate]; unit fixed to estimate, concept kept	high	1
 u-osmoest	e6/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e6/l' is not the unit of the values; unitFix to mosm/kgh2o, checked against the deciles	high	1
 u-ottotap		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -597,6 +611,7 @@ vb-o2-sis	%	6a3695f
 vb-o2-sis	ml/l	6a3695f	Fix errors one by one	Mixed units in one pair: D1-D3 8.1-18.5 are vol%, D4-D9 56-152 are ml/l; one conversion is 10x wrong for about a third of the records	high	1
 vb-o2-vol	%	6a3695f				
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+vi	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-keto-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
