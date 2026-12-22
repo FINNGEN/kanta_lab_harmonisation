@@ -11246,7 +11246,7 @@ pt-polambl		1002224			42	medium	Polysomnography panel bcs pt- Patient prefix and
 s-treponemapallidumhemagglutinaatio		3028061			138	medium	Treponema pallidum Ab bcs treponemapallidumhemagglutinaatio ; [Presence] bcs value_missing_p 100, N[10], and no unit or titer reference range ; in Serum bcs prefix s- ; by Hemagglutination bcs hemagglutinaatio in TEST_NAME	3019539 Treponema pallidum Ab [Titer] in Serum by Hemagglutination: Serum hemagglutination (TPHA) is often reported as a titer, though no unit, values, or reference_ranges are present here
 seleenikokoveren	umol/l	21491252			211	high	Selenium bcs 'seleeni' ; [Moles/volume] bcs UNIT 'umol/l' and values [1.7..3.6] ; in Blood bcs 'kokoveren' (whole blood)	
 u-chlamydiatrachomatis+neisseriagonorrhoeae,nu		42868635			171	medium	Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatis+neisseriagonorrhoeae in TEST_NAME ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs truncated ,nu (nukleiinihappo) in TEST_NAME	doubt: Truncated ,nu (nukleiinihappo) does not specify DNA vs rRNA, and no CT+NG DNA panel - Urine is in the candidate list
--hcgbsuh	%	0			29		No candidate has the right component and property: -hcgbsuh is free beta-hCG to total hCG ratio (suh = suhde) reported in % (values 2 to 53.8%), and the candidate list contains only concentration and MoM concepts for hCG.	
+-hcgbsuh	%	0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason	29		No candidate has the right component and property: -hcgbsuh is free beta-hCG to total hCG ratio (suh = suhde) reported in % (values 2 to 53.8%), and the candidate list contains only concentration and MoM concepts for hCG.	
 huumeseulonta,virtsa		42870589			221	medium	Drugs of abuse panel bcs huumeseulonta ; in Urine bcs virtsa ; by Screen method bcs seulonta	4192939 Drugs of abuse urine screening test: SNOMED urine screening test if reported as a single test rather than a panel
 no-ex	ppb	36031807			231	medium	nitric oxide bcs no- in TEST_NAME and typpioksidi in LongName ; Fractional concentration bcs UNIT ppb and value_deciles [8, 11, 13, 15, 18, 22, 28, 36, 58] ; of exhaled bcs -ex in TEST_NAME and Uloshengityskaasun in LongName	44787012 Nitric oxide [Moles/volume] in Exhaled gas: High record_count (63,810) for exhaled nitric oxide, though [Moles/volume] with target_unit umol/L does not match ppb volume fraction
 oma-huums-o		42870589			50	medium	Drugs of abuse panel bcs huums-o stands for huumeseula (drug abuse screen) and value_missing_p 100 ; in Urine bcs Finnish U-Huum-O is a urine screen ; by Screen method bcs huums = huumeseula (screen)	3011288 Drugs identified in Urine by Screen method Nominal: If oma-huums-o reports identified drug names rather than acting as a panel order; 4192939 Drugs of abuse urine screening test: SNOMED single screening test concept if it reports an overall qualitative screen result rather than a panel
@@ -15111,7 +15111,7 @@ li-liuskat		3042847			101	low	Granulocytes/Leukocytes bcs liuskat (liuskatumaise
 näytteenottojakäsittel		0			242		Not a laboratory test: näytteenottojakäsittel is sample collection and handling	
 s-ampmyre		3025103			147	high	same concept as s-ampmyre[u/ml], the TEST_NAME with a unit	
 s-cv19abm		723475			213	high	SARS-CoV-2 (COVID-19) IgM Ab bcs s-cv19abm and LongName IgM- vasta-aineet ; [Presence] bcs NEG 85% ; in Serum or Plasma bcs s- prefix and LongName S ; by Immunoassay bcs standard serology method	
-s-hcgbsuh		0			29		No candidate has the right component and property: s-hcgbsuh is serum free beta-hCG to total hCG ratio (suh = suhde), and the candidate list contains only concentration and MoM concepts for hCG.	
+s-hcgbsuh		0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason	29		No candidate has the right component and property: s-hcgbsuh is serum free beta-hCG to total hCG ratio (suh = suhde), and the candidate list contains only concentration and MoM concepts for hCG.	
 s-hepatiitticvirus,vasta-aineet		3017143			135	medium	Hepatitis C virus Ab bcs hepatiitticvirus,vasta-aineet ; [Presence] bcs value_missing_p 100 and qualitative serology ; in Serum bcs s- prefix	doubt: no pos_neg_p or test_outcome to independently confirm [Presence]
 s-kalsium-ioni.aktuaali		3021347			192	high	same concept as s-kalsium-ioni.aktuaali[mmol/l], the TEST_NAME with a unit	doubt: Row has no unit or values (evidence_level 'name'), mmol/l is inferred from Finnish laboratory convention
 s-rubeabg		3016999			146	high	same concept as s-rubeabg[iu/ml], the TEST_NAME with a unit	
@@ -16253,7 +16253,7 @@ cfp-10	tpl	0
 diabetes-laskuri	form	0						
 ex-tbnho		0						
 f-proj		0						
-hcgvb/dkmo		0						
+hcgvb/dkmo		3011372						
 hepatiittie-virus,vasta-aineet,seerumista		0						
 hoitajienelektrolyyttinämittaamaglukoosi		0						
 hoitajienelektrolyyttinämittaamaurea		0						
@@ -16378,7 +16378,7 @@ chlamydiatrachomatis,nukleiinihaponosoitus(chtrnho)		0
 cytomegalovirus,vasta-aineet		0						
 epidermophytonfloccosum,nukleiinihappo(kval),osatutk.6371		0						
 gammaglob	g/l	0						
-hcgb-v/hcg		0						
+hcgb-v/hcg		0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason				
 infabag,cv19agjacrppyhdistelmävieritutkimus		0						
 konsultaationäyte		0						
 koriongonadotropiini(kval)		0						
@@ -21403,7 +21403,7 @@ pt-acthneo		0
 pt-afpmom	mom	0						
 pt-avogtt		0						
 pt-fvspiro	form	0						
-pt-hcgbmom	mom	0						
+pt-hcgbmom	mom	3011372						
 pt-icsi-paketti		0						
 pt-kir-muu		0						
 pt-näytteenottomaksu,kotinäytteenotto		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): sampling fee of a home visit (kotinäytteenotto), a billing code, not a lab result (26 records on 9 subjects, no value or test_outcome); pt-näytteenottomaksu(oletus)[] is IGNORE with this reason				
@@ -25238,7 +25238,7 @@ glukoosikoe,oraalinen,2intervallia		0
 happiosapaine,valtimoveri		0						
 hasselpähkinä(f17),ige-vasta-aineet		0						
 hasselpähkinä,rekombinantticoraa9(f440),ige-vasta-aineet		0						
-hcgb-v/hcg	%	0						
+hcgb-v/hcg	%	0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason				
 hiivaviljely(candida),emätineritteestä		0						
 hoiaudit3		0						
 holter-ekg		0						
@@ -27655,7 +27655,7 @@ s-glpepigg	au	0
 s-glutamaattidekarboksylaasi(gad),v-a)		0						
 s-hasselpähkinä,igevasta-aineet	u/ml	0						
 s-hbsagct		0						
-s-hcgbsuh	%	0						
+s-hcgbsuh	%	0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason				
 s-helicobacterpylori,iga-vasta-aineet	u/ml	0						
 s-hepyab	titre	0						
 s-herpessimplexvirus1,iggvasta-aineet	index	0						
@@ -29381,8 +29381,8 @@ yksittäisengeeninläpisekvens		0
 -gammaglobuliini,seerumi,elektroforeesifraktio		0						
 -genlisä		0						
 -haurashermosyndrooma,17p11.2-alueenkopioluvunmääritysverestä		0						
--hcgb-v/hcg		0						
--hcgb-v/hcg	%	0						
+-hcgb-v/hcg		0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason				
+-hcgb-v/hcg	%	0	UNDECIDED	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason				
 -hematologinenlisävastausaiemmintutkitullenäytteelle		0						
 -hhv7nho		0						
 -idh1-2mutaatiotesti		0						

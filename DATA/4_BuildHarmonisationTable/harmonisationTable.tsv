@@ -467,9 +467,9 @@ NOT-MAPPED	-hbpika				0
 MAPPED	-hbvnh	iu/ml	iu/ml		3033240		49360-1	Hepatitis B virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis B virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	-hbvnh				3033240		49360-1	Hepatitis B virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis B virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	-hbvnho				0															
-NOT-MAPPED	-hcgb-v/hcg	%	%		0															
-NOT-MAPPED	-hcgb-v/hcg				0															
-NOT-MAPPED	-hcgbsuh	%	%		0															
+UNDECIDED	-hcgb-v/hcg	%	%		0	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason														
+UNDECIDED	-hcgb-v/hcg				0	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason														
+UNDECIDED	-hcgbsuh	%	%		0	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason														
 UNDECIDED	-hcgbsuh				0	Ratio of free beta-hCG to total hCG (suh = suhde; the % row -hcgbsuh[%] has deciles 2-54%); the target has no free beta-hCG/hCG ratio concept, only concentrations and MoM. Options: none in the target														
 NOT-MAPPED	-hcvabct				0															
 MAPPED	-hcvnho				3015451		5012-0	Hepatitis C virus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Presence or Threshold					isQualitative			
@@ -9970,13 +9970,13 @@ MAPPED	hbsag-o/lä				3019284		5195-3	Hepatitis B virus surface Ag [Presence] in
 MAPPED	hbvieri	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	hbvieri				3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
 MAPPED	hc-diffi				3044045		34557-9	Cell count and Differential panel - Body fluid	LOINC	TRUE	Cell count and Differential panel	-					panel			
-NOT-MAPPED	hcgb-v/hcg	%	%		0															
-NOT-MAPPED	hcgb-v/hcg				0															
+UNDECIDED	hcgb-v/hcg	%	%		0	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason														
+UNDECIDED	hcgb-v/hcg				0	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason														
 NOT-MAPPED	hcgbv	ug/l	ug/l		0															
 NOT-MAPPED	hcgbv				0															
 MAPPED	hcgbvkmom	ratio	ratio		3011372		32122-4	Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Multiple of the median				1	lab2clean	1	1	
 MAPPED	hcgbvkmom		ratio	This is a statistical value. It's a deviation from the median. ratio is the best we have	3011372		32122-4	Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Multiple of the median				1	lab2clean	1	1	
-NOT-MAPPED	hcgvb/dkmo				0															
+MAPPED	hcgvb/dkmo				3011372		32122-4	Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Multiple of the median				1	lab2clean			
 MAPPED	hcov				3031229		41454-0	Human coronavirus identified in Specimen	LOINC	FALSE	Human coronavirus	Presence or Identity								
 NOT-MAPPED	hcov,ihmisenkoronavirus				0															
 MAPPED	hct	%	%		3009542		20570-8	Hematocrit [Volume Fraction] of Blood by calculation	LOINC	FALSE	Erythrocyte/Blood	Volume Fraction				%	lab2clean	%	1	
@@ -18236,7 +18236,7 @@ MAPPED	pt-gynekologinenirtosolututkimus				3025156		19765-7	Microscopic observat
 MAPPED	pt-gynekologinenirtosolututkimus,seulonta				3025156		19765-7	Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
 NOT-MAPPED	pt-hajautetutnäytteet,käsittelymaksu				0															
 NOT-MAPPED	pt-hajuais				0															
-NOT-MAPPED	pt-hcgbmom	mom	mom		0															
+MAPPED	pt-hcgbmom	mom	mom		3011372		32122-4	Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Multiple of the median				1	lab2clean	1	1	
 NOT-MAPPED	pt-helico				0															
 MAPPED	pt-hembio				4082814		277917001	Thoracic impedance cardiography	SNOMED	FALSE										
 NOT-MAPPED	pt-hembiop				0															
@@ -21394,8 +21394,8 @@ NOT-MAPPED	s-hcgb	ug/l	ug/l		0
 MAPPED	s-hcgb-alayksikkö,vapaa	ug/l	ug/l		3019145		25373-2	Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Mass Concentration				ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	s-hcgb-v	pmol/l	pmol/l		0															
 NOT-MAPPED	s-hcgb-v				0															
-NOT-MAPPED	s-hcgbsuh	%	%		0															
-NOT-MAPPED	s-hcgbsuh				0															
+UNDECIDED	s-hcgbsuh	%	%		0	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason														
+UNDECIDED	s-hcgbsuh				0	Ratio of free beta-hCG to total hCG (suh = suhde, hCGb-V/hCG), a first-trimester screening value in %; the target has no free beta-hCG/hCG ratio concept, only hCG and free beta-hCG concentrations and MoM. Options: none in the target; -hcgbsuh[] is UNDECIDED with this reason														
 MAPPED	s-hcgbv	ug/l	ug/l		3019145		25373-2	Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Mass Concentration				ug/L	lab2clean	ug/L	1	
 MAPPED	s-hcgbv				3019145		25373-2	Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma	LOINC	FALSE	Choriogonadotropin.beta subunit free	Mass Concentration				ug/L	lab2clean			
 NOT-MAPPED	s-hcgbv-w	ug/l	ug/l		0															
