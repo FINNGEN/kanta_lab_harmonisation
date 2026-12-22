@@ -1652,3 +1652,28 @@ metadata/admin field" (3), as `lisävast[]`, `kiire[]`. Medium decodings: `p-pbm
 
 Result: 0 pairs MAPPED, 27 UNDECIDED (11,136 records; 26 of them Suggest IGNORE, 10,565 records). NOT-MAPPED
 15,585 -> 15,558.
+
+## blood-bank (`8739e0d`)
+
+Pairs: `e-luov-vr` (the largest non-numeric NOT-MAPPED pair, 538 records), `p-aboabg`, `p-aboabm`,
+`b-sopivuuskoelaskutustavarten`, `p-vrabos`, `s-veriryhmävasta-aineet,tunnistus`,
+`b-veriryhmä,vasta-aineet,tunnistus(nla-näytteet)`, `s-vrabtu1`, `b-abo-spr`, `aborh+kort`, `abovrab`,
+`p-punasoluvasta-aineet,seulonta(kval)`, `b-veriryhmävasta-aineet,raskaudenaikaiset(äidin`, `e-aborhs`, `e-vrabosp`,
+`aborhkortt`, `e-coombs,suora(kval)(polyspesifinen)`, `p-veriryhmävasta-aineet,tunnistus`,
+`veriryhmävasta-aineet,tunnistus,lisänäyte`, `e-aborhgr`, `b-abojarh-veriryhmämääritysjavasta-aineiden`, `aborh`,
+`punasoluvasta-aineidentunnistus(spr3408)`, `b-sopivuuskoe`, `b-vrab,tunnistus,spr`, `b-punasoluvasta-aine,tunnistus`,
+`b-aborhab`, `b-veriryhmävasta-aineet,seulonta`, all `[]`.
+
+None has a unit or a value. The blood group, antibody screen, antibody identification, typing + screen panel, crossmatch
+and direct Coombs codes follow their MAPPED siblings (3003694, 3001079, 3036472, 3044649, 3004592, 3022907 as `e-aborh`,
+`p-vrab-o`, `s-vrabtu`, `b-vr+vrab`, `b-verensopivuuskoe`, `e-coombp`); `b-abo-spr` goes to ABO only 3002529 (medium).
+The anti-A + anti-B IgG and IgM titre orders `p-aboabg` and `p-aboabm` (their single titres already MAPPED) go to the
+SNOMED 4013273 A,B blood group antibody identification (medium, no ABO antibody panel in the target). Seven `b-`/`e-`
+codes on Serum or Plasma concepts get Ignore warning SpecimenMismatch, as `b-vrab-gr`, `b-vrabtu1`, `b-verensopivuuskoe`
+and `e-allover`. `e-luov-vr` is left UNDECIDED (donor or released-unit blood group, 3004607 or 3000437; no Finnish source
+found) and the crossmatch billing code `b-sopivuuskoelaskutustavarten` with "Suggest IGNORE (Non-test metadata/admin
+field)". No side effects. Still NOT-MAPPED, same kind: the `sikiönrhd-veriryhmäsuojaustavarten` rows, `luov.seul.`,
+`s-hla-luovuttajaspesifisetvasta-aineet`.
+
+Result: 26 pairs MAPPED (2,459 records), 2 UNDECIDED (960 records; 1 of them Suggest IGNORE, 422 records). NOT-MAPPED
+15,558 -> 15,530.
