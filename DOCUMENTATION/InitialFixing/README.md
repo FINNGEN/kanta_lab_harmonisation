@@ -1175,3 +1175,17 @@ Finnish source opened confirmed the risk tests; the decision rests on the repo d
 
 Result: 13 pairs MAPPED (3,396 records), none UNDECIDED or still in ERROR; values not compared (fewer than 1000 values).
 `ERROR` 22 -> 9. `36659912` still holds `s-tyypin2diabetesriskinpisteytys[]` (60-93, another scale) and `-t2drc[]`.
+
+## wrong-unit-misc (`983e1e9`)
+
+Pairs: `b-trom[%]`, `b-pvk+tmd[%]`, `b-retik[%]`, `eosinofiilit,absoluuttiset/tvk[%]`, `s-valpr[%]`, `e-mchc[e9/l]`,
+`du-pi[mmol]`, `ly-tbspota[spot/e6lymfos]`, `ly-tbspotb[spot/e6lymfos]` (all `ERROR:PropertyUnitMismatch`).
+
+`du-pi[mmol]` (14-51.8, range 20-50) is the amount of a 24 h collection: it stays on 3010600 with a concept rule `mmol`
+-> `mmol/(24.h)` x1 (`du-pi[mmol/24h]` on 3032333 has no records). The T-SPOT.TB pairs keep their spot-count concepts
+with a rule Number (count) `spot/e6lymfos` -> `1` x1. The `%` pairs on count or molar concepts have values (0% missing)
+whose deciles are not published (fewer than 60 subjects), so no unit fix can be checked, and `e-mchc[e9/l]` (186-340)
+looks like platelet counts rather than MCHC: these 6 are left UNDECIDED with their options. No Finnish source was found
+for T-SPOT; the decision rests on the repo data.
+
+Result: 3 pairs MAPPED (2,031 records), 6 UNDECIDED (439 records), none still in ERROR. `ERROR` 9 -> 0.
