@@ -1059,3 +1059,17 @@ alternative of a unitless target (`1`) also fixed them, but moved the target uni
 lab2clean and the accepted `b-retind`. No outside source was needed.
 
 Result: 5 pairs MAPPED (3,610 records), none UNDECIDED or still in ERROR. `ERROR:PropertyUnitMismatch` -5.
+
+## CSF IgG index (`0e9d6ba`)
+
+Pairs: `li-igg-ind[osuus->ratio]`, `li-igg-ind[index->ratio]`, `li-igg-ind[ratio]` (all `ERROR:PropertyUnitMismatch` on
+3020222 IgG clearance/Albumin clearance [Ratio] in Serum and CSF).
+
+The concept is right (the batch chose it with high confidence) and `osuus` and `index` were already fixed to `ratio`,
+but 3020222 had no target unit (not in lab2clean) and property Ratio had no rule from `ratio`. The deciles (0.4-0.9,
+around the lab upper limit 0.6) are a unitless ratio, so a row of `harmonisedUnitOverwrite.tsv` gives 3020222 the
+target `1`, as the other unitless ratios (3033295, 3052202), with the property rule `Ratio ratio -> 1 x1`;
+`li-igg-ind` is the only Ratio pair in `ratio`, so nothing else moves. No outside source was needed.
+
+Result: 3 pairs MAPPED (3,911 records), none UNDECIDED or still in ERROR. `ERROR:PropertyUnitMismatch` -3.
+`li-igg-ind[g/l]` (39 records) stays NOT-MAPPED, outside the case.
