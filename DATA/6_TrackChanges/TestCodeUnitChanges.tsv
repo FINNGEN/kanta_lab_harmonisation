@@ -185,7 +185,7 @@ b-tni		d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma 
 b-trap	auc	d18d8a1	Fix errors one by one	Multiplate TRAP-6 area under curve in U (deciles 29-126) had no rule from auc; concept rule auc -> 10*3.[arb'U]/L x1	high	1
 b-tromabo		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-trveadp	pru	d18d8a1	Fix errors one by one	VerifyNow PRU (deciles 20-216) is another instrument and scale than the Multiplate U of 3042234, and the target has no VerifyNow concept; a person must choose	medium	1
-b-trveasa	au	d18d8a1	Fix errors one by one	VerifyNow ARU (deciles 374-567) is another instrument and scale than the Multiplate U of 3039998, and the target has no VerifyNow concept; a person must choose	medium	1
+b-trveasa	au	d18d8a1,81146ba	Fix errors one by one	VerifyNow ARU (deciles 374-567) is another instrument and scale than the Multiplate U of 3039998, and the target has no VerifyNow concept; a person must choose	medium	1
 b-vana/b-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-vasseu2		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-verab-o		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -364,6 +364,9 @@ l-erblast	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unit
 l-erytroblastit	u/100le	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100le' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 la-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
+li-borrabg	u	81146ba	Fix errors one by one	Unit 'u' (deciles 6-2240, scale of the wme pair) had no rule; concept rule relabels it to 10*3.[arb'U]/L x1	medium	1
+li-borrabg	wme	81146ba	Fix errors one by one	Kit unit 'wme' (only on li-borrab*) had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
+li-borrabm	wme	81146ba	Fix errors one by one	Kit unit 'wme' had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
 li-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 li-igg-ind		a288265,0e9d6ba	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-igg-ind	index	a288265,0e9d6ba	Fix errors one by one	Concept 3020222 had no target unit and no rule from ratio for property Ratio; the IgG index is a unitless ratio (deciles 0.40-0.93), target set to 1 with ratio -> 1 x1	high	1
@@ -376,6 +379,7 @@ li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the 
 ly-cd4/cd8		05bd082				
 ly-t-cd4/8	ratio	05bd082				
 mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+myeliiniinassosioituvaglykoproteiini,vasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-6 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 no-ex		e97fdba				
 no-ex	ppb	e97fdba	Fix errors one by one	FeNO had no target unit (not in lab2clean); target unit set to [ppb] (UCUM), the unit FeNO is reported in	high	1
 nt-		0755520				
@@ -498,6 +502,7 @@ s-borrabm	responseequivalent/ml	48bd32d	Batch error fixing	kit arbitrary unit re
 s-borrabm	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 s-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
+s-ccpab	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.6-2.2 and range [0,6.9] are those of s-ccpab[u/ml], unit fixed to u/ml	high	1
 s-cer1/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 s-cer2/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
 s-chpnaba	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -515,10 +520,14 @@ s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; 
 s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-cv19sab		0755520				
 s-cv19sab	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
+s-dgpaba	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml	high	1
+s-dgpabg	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml and the kit units of 48bd32d	high	1
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match s-etoh[g/l])	medium	1
 s-fascab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-filaab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
+s-gadab	ru	81146ba	Fix errors one by one	Kit relative unit 'ru' had no rule; relabelled to 10*3.[arb'U]/L x1 like ru/ml	high	1
+s-glpepabg	au	81146ba	Fix errors one by one	Kit arbitrary unit 'au' had no rule; relabelled to 10*3.[arb'U]/L x1 like au/ml	high	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hepyabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
@@ -553,8 +562,11 @@ s-mypnabm	s/co	4cde30d	Fix errors one by one	Signal-to-cutoff result on a [Units
 s-niskaturvotus,2.-sikiö		a288265,0755520	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-nt	mm	0755520,279f676	Fix errors one by one	Fetal nuchal translucency (ultrasound, mm) filed under the s- prenatal screening bundle; no serum concept exists, so the SpecimenMismatch warning is accepted as for s-ntmom	high	1
 s-ntmom	mom	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+s-pappa	form	81146ba	Fix errors one by one	'form' is no unit; deciles 311-2120 are those of s-pappa[mu/l] (270-2220), unit fixed to mu/l	high	1
 s-parvabg	index	4cde30d	Fix errors one by one	Index unit with deciles 10-43 against a reference range [0,0.9]: the unit itself is in doubt; rule index -> 1, Fix unit or [Presence] for a person to choose	high	1
 s-pin1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-pujoe	ucor	81146ba	Fix errors one by one	Deciles 2090-2960 are not kU/l (sibling u/ml 0.01-1.9) and no factor relates them; unit unknown	medium	1
+s-päivke	ucarr	81146ba	Fix errors one by one	Deciles 310-537 are not kU/l (allergen IgE) and no factor relates them; unit unknown	medium	1
 s-rsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-rsvcf		0755520				
 s-rsvcf	titre	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
@@ -579,6 +591,7 @@ s-tsh-abr	iu/ml	05bd082	Manual mapping differences	The batch concept 3009201 Thy
 s-tsh-abr	mu/l	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tshrab	iu/l	05bd082				
 s-tshrab	u/l	05bd082				
+s-ttgaba	form	81146ba	Fix errors one by one	'form' is no unit; deciles 0.2-2.1 and range [0,7] are those of s-ttgaba[u/ml], unit fixed to u/ml	high	1
 s-vlseabg	au/ml	48bd32d				
 s-vlseabm	au/ml	48bd32d				
 s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -586,6 +599,7 @@ s-vzvabg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/m
 s-vzvabg	iu/l	48bd32d				
 s-vzvabg	miu/ml	48bd32d				
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+sulfatidi,igmvasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-4 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
