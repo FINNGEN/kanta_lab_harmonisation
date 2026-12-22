@@ -1248,3 +1248,20 @@ left UNDECIDED with their options. The 8 comparisons and `metabolinenikä` are l
 Result: 2 pairs MAPPED (38,195 records), 14 UNDECIDED (131,625 records; 9 of them Suggest IGNORE). NOT-MAPPED
 16,007 -> 15,991. The commit message of `bcf6a10` says "9 ,vertailu" and "12 Suggest IGNORE": the right counts are 8
 and 9.
+
+## numeric-codes (`772b156`)
+
+Pairs: the purely numeric TEST_NAMEs among the largest NOT-MAPPED pairs: `21622[ug/l]`, `11616[ug/l]`, `8836[]`,
+`22083[]`, `21795[]`, `21550[]`, `21773[]`, `21586[]`, `8826[]`, `8656[]`-`8659[]`, `8633[]`-`8641[]`, `8819[]`,
+`8824[]`.
+
+None of the codes is in the national lab code list (THL code server, Kuntaliitto Laboratoriotutkimusnimikkeistö: active
+codes 1001-7933): they are local codes of a sending lab, with no name in Kanta. `21622[ug/l]` and `11616[ug/l]` have the
+trough values of tacrolimus (medians 8.1 and 8.0 ug/l, about 20 results per patient, KS AGREE with `b-tacro`), and the
+neighbour `11615[ug/l]` has those of ciclosporin (median 118); ferritin (hint) is ruled out by the values and sirolimus
+by the patient count. Both are mapped to 3026250 Tacrolimus [Mass/volume] in Blood (medium: the code itself is not
+decoded). The 17 qualitative codes (POS/NEG series sharing their patients, like an antibody panel) and the 5 codes with
+no result at all are left UNDECIDED: the analyte cannot be identified. No side effects.
+
+Result: 2 pairs MAPPED (19,447 records), 22 UNDECIDED (49,693 records). NOT-MAPPED 15,991 -> 15,967. Still NOT-MAPPED
+and next to the tacrolimus codes: `21622[]`, `11616[]` (BELOW only), `11615[ug/l]`, `21623[ug/l]`, `21624[ug/l]`.
