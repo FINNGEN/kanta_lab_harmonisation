@@ -198,8 +198,8 @@ table.data .sub { color: var(--muted); }
     { key: "group_name", label: "Group Name", type: "text", grey: true, w: 130 },
     { key: "concept_id", keys: ["concept_id", "concept_pos"], label: "OMOP<br>Concept", html: true, type: "idpos", w: 74 },
     { key: "concept_name", label: "OMOP Name", type: "text", w: 135 },
-    // group_id and confidence of Batch_AgentMapping; the reason and the alternative mapping on hover
-    { key: "map_conf", keys: ["map_conf", "map_group", "map_reason", "map_alt"], label: "Mapping<br>Notes", html: true, type: "notes", w: 70 },
+    // group_id and confidence (of the correction when there is one, else of the batch); the notes on hover
+    { key: "map_conf", keys: ["map_conf", "map_group", "map_batch_conf", "map_reason", "map_alt", "corr_source", "corr_reason", "corr_conf", "corr_iter", "changes"], label: "Mapping<br>Notes", html: true, type: "notes", w: 70 },
     { key: "harm_unit", label: "Harm.<br>Unit", html: true, type: "text", w: 60 },
     { key: "quantity", label: "OMOP quantity", type: "text", w: 82 },
     { key: "unit_change", label: "Unit change", type: "text", grey: true, w: 74 },
@@ -217,8 +217,7 @@ table.data .sub { color: var(--muted); }
     { key: "ref_range_h", label: "Reference range harmonised", type: "text", cls: "dec", split: ";", w: 100 },
     { key: "ref_range_group", label: "Reference range group", type: "text", cls: "dec", split: ";", w: 100 },
     { key: "range_match", label: "Range match<br>(records)", html: true, type: "range", w: 70 },
-    { key: "message", label: "Warnings", type: "text", cls: "msg", grey: true, w: 170 },
-    { key: "changes", label: "Change Log", type: "changes", grey: true, w: 90 }
+    { key: "message", label: "Warnings", type: "text", cls: "msg", grey: true, w: 170 }
   ];
   COLS.forEach(function (c) { c.keys = c.keys || [c.key]; });
   var BAR_COLORS = ["var(--bar-source)", "var(--bar-extracted)", "var(--bar-qc)", "var(--bar-na)"];
@@ -421,15 +420,6 @@ table.data .sub { color: var(--muted); }
         return '<td><div class="notes" data-tip="' + c.key + '" data-i="' + i + '">' +
           (gid == null ? "" : '<span class="gid">' + esc(gid) + "</span>") +
           (v == null ? "" : '<span class="ks ' + confClass + '">' + esc(v) + "</span>") + "</div></td>";
-      case "changes":
-        // A comma separated list of commits, or #<issue>:<commit> for a change made through a GitHub issue.
-        if (v == null) return "<td></td>";
-        return "<td>" + String(v).split(",").map(function (entry) {
-          var m = entry.trim().match(/^#(\d+):(\w+)$/);
-          var link = function (path, text) { return '<a href="' + esc(CFG.githubUrl + path) + '" target="_blank">' + esc(text) + "</a>"; };
-          if (m) return link("/issues/" + m[1], "#" + m[1]) + ":" + link("/commit/" + m[2], m[2]);
-          return link("/commit/" + entry.trim(), entry.trim());
-        }).join("<br>") + "</td>";
       default:
         var text = v == null ? "" : (c.split ? String(v).split(c.split).map(esc).join("<br>") : esc(v));
         return "<td" + (c.cls ? ' class="' + c.cls + '"' : "") + ">" + text + "</td>";
@@ -444,8 +434,19 @@ table.data .sub { color: var(--muted); }
   function tipHtml(key, i) {
     var col = COLS.filter(function (c) { return c.key === key; })[0];
     if (col.type === "notes") {
-      return '<table class="notes"><tbody><tr><td>reason:</td><td>' + esc(D.map_reason[i] || "") +
-        "</td></tr><tr><td>alternative mapping:</td><td>" + esc(D.map_alt[i] || "") + "</td></tr></tbody></table>";
+      var section = function (title, text) {
+        return '<tr><td>' + title + '</td><td>' + esc(text || "") + "</td></tr>";
+      };
+      var conf = function (c) { return c ? " (" + esc(c) + ")" : ""; };
+      var corrected = D.corr_reason[i] == null ? "" : D.corr_reason[i] +
+        (D.corr_iter[i] == null ? "" : " [" + D.corr_iter[i] + (Number(D.corr_iter[i]) === 1 ? " iteration]" : " iterations]"));
+      // the changelog: the commits (or #<issue>:<commit>) that changed the pair, oldest first
+      var log = D.changes[i] == null ? "" : String(D.changes[i]).split(",").map(function (e) { return e.trim(); }).join(", ");
+      return '<table class="notes"><tbody>' +
+        section("Initial reason" + conf(D.map_batch_conf[i]) + ":", D.map_reason[i]) +
+        section("Alternative mapping:", D.map_alt[i]) +
+        section("Corrected mapping: " + esc(D.corr_source[i] || "") + conf(D.corr_conf[i]), corrected) +
+        section("Changelog:", log) + "</tbody></table>";
     }
     if (col.type === "counts") {
       var cs = countShares(D[key][i], i);

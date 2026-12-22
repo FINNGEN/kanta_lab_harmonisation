@@ -44,7 +44,7 @@ ksDisagree <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "ks_disagree
 rangePass <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "range_match_pass")
 # A shift of the median of at least this |log10_D5| is a WARNING.
 log10D5Warning <- readSetting(settingsFile, "5_EvaluateHarmonisedData", "log10_d5_warning_threshold")
-# The GitHub repository the Change Log column links to.
+# The GitHub repository the changelog of the Mapping Notes hover refers to.
 githubUrl <- sub("/+$", "", yaml::read_yaml(settingsFile)[["7_BuildDashboard"]][["github_url"]])
 if (!is.character(githubUrl) || length(githubUrl) != 1) stop("7_BuildDashboard: github_url is missing in ", settingsFile)
 
@@ -744,7 +744,7 @@ table <- tibble::tibble(
   range_n = evaluated$range_match_n_records,
   message = evaluated$mapping_warning_messages
 )
-# The Change Log of each pair: the commits (or #<issue>:<commit>) of TestCodeUnitChanges.tsv.
+# The changelog of each pair (shown in the Mapping Notes hover): the commits (or #<issue>:<commit>) of TestCodeUnitChanges.tsv.
 duplicatedChanges <- changes |> dplyr::count(TEST_NAME, MEASUREMENT_UNIT) |> dplyr::filter(n > 1)
 if (nrow(duplicatedChanges) > 0) {
   stop("TEST_NAME + MEASUREMENT_UNIT are not unique in ", changesFile, ", e.g. ", duplicatedChanges$TEST_NAME[1])
@@ -757,8 +757,16 @@ unknownChanges <- dplyr::anti_join(changes, evaluated, by = c("TEST_NAME", "MEAS
 if (nrow(unknownChanges) > 0) {
   ParallelLogger::logWarn(nrow(unknownChanges), " pairs of ", changesFile, " are not in the Kanta data, e.g. ", unknownChanges$TEST_NAME[1])
 }
-ParallelLogger::logInfo(sum(!is.na(pairChanges$changes)), " pairs with a Change Log")
+ParallelLogger::logInfo(sum(!is.na(pairChanges$changes)), " pairs with a changelog")
 table$changes <- pairChanges$changes
+# The correction of a pair (written by accept-fix into TestCodeUnitChanges.tsv, empty when the pair was never corrected).
+for (column in c("correction_source", "correction_reason", "correction_reason_confidence", "number_of_iterations")) {
+  if (!column %in% names(pairChanges)) pairChanges[[column]] <- NA_character_
+}
+table$corr_source <- pairChanges$correction_source
+table$corr_reason <- pairChanges$correction_reason
+table$corr_conf <- pairChanges$correction_reason_confidence
+table$corr_iter <- pairChanges$number_of_iterations
 
 # The Mapping Notes of each pair: group_id, confidence, reason and alternative_mapping of mapping.tsv (written by
 # Batch_AgentMapping; empty for a pair it did not map, or when mapping.tsv has no such columns). Joined on
@@ -775,7 +783,9 @@ pairNotes <- evaluated |>
 stopifnot(nrow(pairNotes) == nrow(evaluated))
 ParallelLogger::logInfo(sum(!is.na(pairNotes$confidence)), " pairs with Mapping Notes (a confidence)")
 table$map_group <- pairNotes$group_id
-table$map_conf <- pairNotes$confidence
+# The confidence shown in the Mapping Notes column is that of the correction when there is one, else that of the batch.
+table$map_batch_conf <- pairNotes$confidence
+table$map_conf <- dplyr::coalesce(table$corr_conf, pairNotes$confidence)
 table$map_reason <- pairNotes$reason
 table$map_alt <- pairNotes$alternative_mapping
 
