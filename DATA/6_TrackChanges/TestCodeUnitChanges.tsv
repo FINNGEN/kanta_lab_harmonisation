@@ -693,6 +693,8 @@ myristiinihappo	%	1d464e1	Map NOT-MAPPED by records	Myristic acid % of total fat
 nielunag(strepa+adeno)		e0c7dec	Map NOT-MAPPED by records	Combined throat Strep A + adenovirus antigen test; no combined concept in the target; left UNDECIDED with the two single-antigen options	medium	1
 no-ex		e97fdba				
 no-ex	ppb	e97fdba	Fix errors one by one	FeNO had no target unit (not in lab2clean); target unit set to [ppb] (UCUM), the unit FeNO is reported in	high	1
+non-hdl(paasto)		6819edd	Fix errors one by one	No unit given; non-HDL cholesterol deciles 2.1-4.8 are mmol/l as non-hdl[->mmol/l]; unit fixed to mmol/l, now AGREE (KS 0.3)	high	1
+non-hdlvv65		6819edd	Fix errors one by one	No unit given; non-HDL cholesterol deciles 2.1-4.5 are mmol/l as non-hdl[->mmol/l]; unit fixed to mmol/l so the values are harmonised	high	1
 notto,tyks		007eddf	Map NOT-MAPPED by records	Sampling at TYKS, not a lab result; Suggest IGNORE (Sample collection/processing code) as notto,neuv[]	high	1
 notto/eris		007eddf	Map NOT-MAPPED by records	Sampling code (näytteenotto erikseen/eristys), not a lab result; Suggest IGNORE (Sample collection/processing code) as notto[]	high	1
 np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)		44e4186	Map NOT-MAPPED by records	Long name of EnRiRSVNhO (enrirsvnho[], UNDECIDED); no rhino+entero+RSV panel in the target, left undecided with the same options	high	1
@@ -791,6 +793,7 @@ p-luakptt	ratio	0755520	Batch error fixing	Concept had no target unit; harmonise
 p-luakrvv		0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 with target 1, like p-luakrvv[ratio]	medium	1
 p-luakrvv	ratio	0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 with target 1 and rule Relative time ratio to 1	medium	1
 p-nkäs10		1a35f53	Map NOT-MAPPED by records	Plasma sample handling code (näytteen käsittely, as pt-nkäsp), no value; Suggest IGNORE (Sample collection/processing code)	medium	1
+p-non-hdl.		6819edd	Fix errors one by one	No unit given; non-HDL cholesterol deciles 1.6-4.1 are mmol/l as p-non-hdl[mmol/l]; unit fixed to mmol/l, now AGREE (KS 0.2)	high	1
 p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on a capillary blood glucometer concept; remapped to Glucose in Serum or Plasma, as cp- codes	high	1
 p-pbmcbio		007eddf	Map NOT-MAPPED by records	Biobank plasma and PBMC sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	medium	1
 p-proaika	s	85e88f1	Map NOT-MAPPED by records	Plasma prothrombin time in seconds (proaika); mapped to Prothrombin time (PT) as p-pt[s]	medium	2
