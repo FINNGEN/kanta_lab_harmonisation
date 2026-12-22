@@ -1189,3 +1189,23 @@ looks like platelet counts rather than MCHC: these 6 are left UNDECIDED with the
 for T-SPOT; the decision rests on the repo data.
 
 Result: 3 pairs MAPPED (2,031 records), 6 UNDECIDED (439 records), none still in ERROR. `ERROR` 9 -> 0.
+
+# Mapping the NOT-MAPPED pairs by records
+
+The largest NOT-MAPPED pairs are mapped case by case with fix-errors and accept-fix, source "Map NOT-MAPPED by records".
+
+## peth (`0a2b9ae`)
+
+Pairs: the 28 NOT-MAPPED phosphatidylethanol codes, `[]` and `[umol/l]`: `b-fosfatidyylietanoli`,
+`fosfatidyylietanoli,verestä`, `fosfatidyylietanoli`, `b-fosfatidyylietanoli,verestä`, `fosfatidyylietanoli,veri` and
+the smaller spellings (`b-fosfatidyylietanolivita`, `fosfatidyylietanoli(12510b-peth)`, `b-peth,fosfatidyylietanoli`,
+the sensitive-method research codes, ...).
+
+The batch left them at 0 because the values are umol/l and the target has only 44816559 Phosphatidylethanol
+[Mass/volume] in Blood (ug/L). `b-peth` is already on 44816559, its umol/l values converted by x703 (the molar mass of
+PEth 16:0/18:1, #85), and the deciles (0.05-1.5) and the 0.3 umol/l limit of every code match it. The 28 pairs are
+mapped to 44816559 with a concept rule 44816559 `umol/l` -> `ug/L` 703*X+0 (the alternative, 13 unitFix rows `umol/l` ->
+`mg/l` as `b-peth`, gives the same values). The 4 large umol/l pairs AGREE with `b-peth` (KS 0.1). The occupational
+screen bundles `tth-screenpethnextgen[]` and `tth-screenlaajapethnextgen[]` stay NOT-MAPPED.
+
+Result: 28 pairs MAPPED (38,712 records), none UNDECIDED. NOT-MAPPED 16,049 -> 16,021.
