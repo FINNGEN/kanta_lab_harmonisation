@@ -36,7 +36,8 @@ Notes:
   report, and `accept-fix` logs it in `DATA/6_TrackChanges/TestCodeUnitChanges.tsv`, which the dashboard shows as the
   **Corrected mapping**. A new row (MISSING pair) has them empty. Example: `--set concept_id=3001308`
 - A row of `mapping.tsv` is checked before it is written: `concept_id` a number (a new row with none gets `0`),
-  `ignore_undecided` empty, `IGNORE` or `UNDECIDED`, and its reason set with it.
+  `ignore_undecided` empty or `UNDECIDED`, and its reason set with it. **`IGNORE` is never written by the skill:**
+  a person sets it by hand; `setRow.py` refuses to set it, remove it, or edit or delete a row that has it.
 - Adding a row to `unitFix.tsv` (no final newline) also shows its previous last line in the diff; that is expected.
 - A row added to `unitHarmonisation.tsv` goes at the end, after the concept rules; the order does not matter.
 - To see the tabs of a file on macOS use `cat -et` or `git diff` (`cat -A` is GNU only).

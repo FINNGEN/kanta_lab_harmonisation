@@ -11,8 +11,9 @@ clean. The user's choice of a scenario ("accept S2") is the request to merge **a
 place where an agent commits without a second ask. It never pushes and never amends.
 
 The final decision of every case pair is `MAPPED` or `UNDECIDED` (the `ignore_undecided` flag of `mapping.tsv`,
-with its reason): the scenario already holds it. `IGNORE` is a person's decision: it is merged only when the user
-named it in this request.
+with its reason): the scenario already holds it. **`IGNORE` is never merged by this skill**: it is set only by a
+person, by hand (`README.md`, "Harmonisation workflow"). If the diff of the scenario sets, removes or changes an
+`IGNORE` in `mapping.tsv`, stop and do not merge.
 
 ## Accept S<n>
 

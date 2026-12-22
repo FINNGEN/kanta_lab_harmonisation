@@ -6,8 +6,8 @@ description: Use when the user (or another step) gives one or more Kanta pairs T
 # Fix errors
 
 **Given one or more pairs, and optionally hints on them, make each pair `MAPPED`, or leave it `UNDECIDED` with
-the options a person has to choose from** (or, when the evidence shows the code should not be mapped, propose
-`IGNORE` for a person to confirm). This is the **fix-errors** action of the Harmonisation workflow
+the options a person has to choose from** (when the evidence shows the code should not be mapped, it is left
+`UNDECIDED` with a reason that suggests `IGNORE`: **the skill never sets `IGNORE`**, a person does, by hand). This is the **fix-errors** action of the Harmonisation workflow
 (`README.md`): fix, test, and fix again until the errors are gone, or until they cannot be fixed with certainty.
 
 **Fetch only what helps.** Each round starts from what the last one showed and asks what is still unknown. The
@@ -63,9 +63,12 @@ per call (`DATA/settings.yaml`). Gathering evidence is not a round.
     `MAPPED`. Only for a warning of the pairs of the call, and only with evidence that the difference is real.
   - **Leave undecided**: `ignore_undecided` = `UNDECIDED` and an `ignore_undecided_reason` in `mapping.tsv`. The
     errors cannot be fixed with certainty; the reason names the options left (`<concept_id> <name>: <for/against>`).
-  - **Ignore mapping**: `ignore_undecided` = `IGNORE`. A decision of a person: it can be tested in a worktree like
-    any scenario (e.g. a lost ignore: siblings of the same group or unit are `IGNORE` with a reason that fits), and is
-    listed under Decisions for you; it reaches the main tree only when a person accepts it. Never set it otherwise.
+  - **Ignore mapping** (`ignore_undecided` = `IGNORE`): **NEVER set by the skill, not even in a worktree.** It is
+    set only by a person, by hand (`README.md`, "Harmonisation workflow"). When the evidence points to it (a code
+    that is not a lab test; a lost ignore: siblings of the same group or unit are `IGNORE` with a reason that fits),
+    the scenario is **Leave undecided** with the reason `Suggest IGNORE (<the reason to reuse>): <evidence>`, listed
+    under Decisions for you and under Left out / reported. Never remove an `IGNORE` either, nor edit a row that has
+    it: report it. `setRow.py` refuses all of these.
 - Never leave a pair at `concept_id` = `0` with no flag (`NOT-MAPPED`) as an outcome: map it, or Leave undecided.
 - Fix the pairs you were given. Errors a fix brings out in other pairs (a reference that moves, a sibling that now
   disagrees) are reported under "Left out / reported", not fixed. Two exceptions, listed under Decisions for you: the
@@ -149,7 +152,12 @@ Usual first evidence per error (a guide, not a limit):
 - **One scenario is enough at high confidence.** Test two or more only when the evidence leaves a real choice.
   Don't test scenarios equivalent by construction: list them as equivalent.
 - **Leave undecided** is the scenario of a pair when no other one is reliable and nothing is left to fetch, or when
-  the rounds run out. Its reason names the options and what would decide between them.
+  the rounds run out. Its reason names the options and what would decide between them: they are assessed again
+  when the pair is taken up later, not now.
+- **A pair left undecided is in one scenario only.** Never test two scenarios that both leave the same pair
+  `UNDECIDED`, whether they differ in its reason or in what they do to other pairs of the call. When the other pairs
+  still have a real choice, test their alternatives in scenarios that do not touch the undecided pair, or list them
+  as untested alternatives; never multiply them by the undecided pair.
 
 ## 4. Test, in parallel worktrees
 
@@ -264,7 +272,7 @@ the **Rounds** of the report.
 - <scenario>: <why not> (equivalent scenarios: <which>)
 
 ### Left out / reported
-- <errors the fix brings out in other pairs; gaps of the target; code or input problems; Ignore mapping suggested to a person>
+- <errors the fix brings out in other pairs; gaps of the target; code or input problems; pairs left UNDECIDED with "Suggest IGNORE", for a person to set IGNORE by hand>
 
 **Dashboard (HEAD):** file://<repo>/DATA/7_BuildDashboard/dashboard.html?tab=mappingtable&<filter> | not built (<reason>)
 **Side by side:** file://<repo>/.worktrees/compare.html | not built (<reason>)
