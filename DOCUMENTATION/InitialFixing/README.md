@@ -549,6 +549,8 @@ The groups of errors, roughly from the easiest to fix:
 6. [ ] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
    `harmonisedUnitOverwrite.tsv`.
 7. [ ] **SharedProperty.** 17 `TEST_NAME`s to decide one at a time, including the standard bicarbonate group.
+8. [x] **SpecimenMismatch, the rest** (47 pairs, 17k): gaps, wrong concepts and accepted warnings (done, see
+   [Fixes](#fixes)).
 
 ## Fixes
 
@@ -626,3 +628,51 @@ blood tube. The national names use the tube or the plasma: crossmatch 2935 B-XKo
 
 Result: 48 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (111,792 records), all with no value to compare; no other pair
 changes. With the two fixes before, `ERROR:SpecimenMismatch` goes from 160 to 47 pairs.
+
+### The remaining SpecimenMismatch pairs (`a288265`)
+
+The 47 pairs left after the three groups, 17,445 records, fixed in three ways:
+
+A. Gaps in `specimenSystems.tsv` (21 pairs, 12,684 records): the concept is right and the prefix covers its system.
+
+| Prefix | Added has_system | Pairs | Codes |
+|---|---|---:|---|
+| `u` (urine) | Urine collection method | 2 | `u-tutk/ottotapa`, `u-ottotap` |
+| `u` | Isolate | 2 | `u-resist.`, `u-bakteerintunnistusjaherkkyys` (urine culture) |
+| `b` (blood) | Isolate or Specimen | 8 | resistance genes of a blood culture: `b-ctx-m-geeni`, `b-kpc,karbapenemaasigeeni`, `b-vana/b-geeni` |
+| `bm` (bone marrow) | Blood or Tissue | 5 | leukaemia panels: `bm-blapcr`, `bm-myelmut`, `bm-myd88-d` |
+| `li` (CSF) | Spun Cerebral spinal fluid | 2 | `li-unäkö-s`, `li-värisup` |
+| `li` | Serum and CSF | 2 | `li-iglck-i`, `li-igg-ind` (CSF/serum indexes) |
+| `vb` (venous blood) | Extracellular fluid | 1 | `vb-he-tase,vb-beecf` (base excess, calculated for extracellular fluid) |
+
+B. Wrong concept, remapped (16 pairs, 1,922 records; 20 rows of `mapping.tsv`):
+
+| Code | From | To |
+|---|---|---|
+| `p-omagluk,,potilasmittaringlukoosi` | 3001501 Glucose in Capillary blood by Glucometer | 3013826 Glucose in Serum or Plasma (as the `cp-` codes) |
+| `b-ketoaineet`, `b-keto/pi`, `b-keton-sn` | 3008116 Ketones in **Urine** by Test strip | 3041426 Ketones in Blood |
+| `p-inrviitasaari`, `p-tromboplastiiniaika,nycotest,pt,inr-tuloste`, `p-ttinrspr` | 3032080 INR in Blood | 3022217 INR in Platelet poor plasma (as `cp-inr`) |
+| `p-crp-v`, `s-crpsens` | 3035320 CRP in **Body fluid** | 3020460 CRP in Serum or Plasma |
+| `s-lamotrig` | 40769427 **Triglyceride** in Peritoneal fluid | 3037826 lamoTRIgine in Serum or Plasma (as its sibling `s-lamotri`) |
+| `pf-komplementtic3` | 3000620 Complement C3 in Serum or Plasma | 3043323 Complement C3 in Pleural fluid (`pf` is pleural fluid) |
+
+C. Concept right, no concept of the specimen of the prefix: warning accepted, `ignore` = `TRUE` (10 pairs, 2,839
+records):
+
+| Code | Why |
+|---|---|
+| `s-ntmom`, `s-niskaturvotus,2.-sikiö` | fetal ultrasound nuchal measures; the prefix means nothing here |
+| `s-leuxcdc` | B and T cell crossmatch, system Serum and Blood |
+| `vb-he-tase,p-k`, `vb-he-tase,p-na` and their `-pika` versions | the name says `p-k`, `p-na`: plasma values of the venous blood gas panel |
+| `e-allover` | blood bank antibody screen, as the `b-` blood bank codes |
+| `s-sänka` | ESR ("sänka", Swedish), whose LOINC system is Red Blood Cells |
+| `b-fidd-p`, `b-fidd-pika` | point-of-care D-dimer; LOINC has it only in Platelet poor plasma |
+
+Result: 47 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (17,445 records), all with no value to compare; no other pair
+changes. `ERROR:SpecimenMismatch` is now 0 pairs.
+
+Lesson: an accepted warning is kept only while its message stays the same; step 4 takes a changed message as a new
+warning and resets `ignore` to FALSE. Adding `Isolate or Specimen` to `b` changed the list of systems in the message of
+every `b-` warning, so the 38 rows accepted in `0228ce2` went back to `ERROR:SpecimenMismatch`; they were set to
+`TRUE` again, the finding being the same. After a change to `specimenSystems.tsv`, check that the accepted warnings of
+that prefix are still accepted.
