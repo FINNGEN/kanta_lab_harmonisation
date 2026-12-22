@@ -434,3 +434,164 @@ They are applied to the pairs below the top 100 that still disagree and no earli
 - Result: 25 pairs ERROR -> `MAPPED` (44,296 records: 10 `MissingConversion`, 5 `PropertyUnitMismatch`, 10
   `SharedProperty`), 20 `MAPPED` pairs change concept; `cb-o2-sis[ml/l]` and `ab-o2-sis[ml/l]` stay in
   `ERROR:PropertyUnitMismatch`; no pair gets worse.
+
+# Batch error fixing
+
+After the manual mapping differences, the errors left are fixed by looking for causes that many pairs share, so that one
+decision fixes many pairs at once, instead of fixing each pair alone.
+
+## Status before the batch error fixing
+
+`mapping_status` of the evaluated table after the manual mapping differences (`72b856e`):
+
+| mapping_status | n pairs | % pairs | n records | % records |
+|---|---:|---:|---:|---:|
+| MAPPED | 11,978 | 41.6% | 276,527,426 | 98.4% |
+| NOT-MAPPED | 16,052 | 55.8% | 1,621,995 | 0.6% |
+| ERROR:MissingConversion | 35 | 0.1% | 60,015 | 0.0% |
+| ERROR:PropertyUnitMismatch | 282 | 1.0% | 287,697 | 0.1% |
+| ERROR:SharedProperty | 30 | 0.1% | 151,778 | 0.1% |
+| ERROR:SpecimenMismatch | 160 | 0.6% | 360,375 | 0.1% |
+| IGNORE | 238 | 0.8% | 1,950,345 | 0.7% |
+| **Total** | 28,775 | 100.0% | 280,959,631 | 100.0% |
+
+507 pairs (859,865 records) are in ERROR.
+
+## Common causes
+
+### ERROR:SpecimenMismatch
+
+Grouped by the prefix of the `TEST_NAME` and the `has_system` of the concept (the largest groups):
+
+| Prefix | has_system of the concept | Pairs | Records | Example |
+|---|---|---:|---:|---|
+| `b-` | Serum or Plasma | 42 | 105,641 | `b-cardiac,ckmb[ng/ml]` |
+| `cp-` | Blood capillary | 23 | 71,282 | `cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä[mg/l]` |
+| `ap-` | Plasma arterial | 5 | 56,210 | `ap-lakt[mmol/l]` |
+| `ap-` | Blood arterial | 3 | 50,764 | `ap-k[mmol/l]` |
+| `vp-` | Blood venous | 5 | 27,263 | `vp-cl[mmol/l]` |
+| `vp-` | Plasma venous | 2 | 11,072 | `vp-laktaat[mmol/l]` |
+| `u-` | Urine collection method | 2 | 6,286 | `u-ottotap[]` |
+| `b-` | Serum | 6 | 6,151 | `b-hepartp[u/ml]` |
+| `b-` | Positive blood culture | 16 | 5,891 | `b-acinetobactercalcoaceticus-baumannii[]` |
+| `b-` | Plasma cell-free DNA | 5 | 5,120 | `b-niptdel[]` |
+| `b-` | Isolate or Specimen | 8 | 2,977 | `b-ctx-m-geeni[]` |
+| `ab-` | Arterial system | 2 | 2,823 | `ab-temp[]` |
+
+- Gaps in `specimenSystems.tsv` rather than wrong concepts: `ap-` (arterial plasma) does not list `Plasma arterial`,
+  `vp-` (venous plasma) does not list `Plasma venous`; `b-` does not list `Positive blood culture`, `DBS` or
+  `Plasma cell-free DNA`; `ab-` does not list `Arterial system`.
+- Plasma prefix on a whole blood concept: `cp-`, `ap-`, `vp-` mapped to `Blood capillary`, `Blood arterial`,
+  `Blood venous` (point-of-care and blood gas analysers measure whole blood and report it as plasma).
+- Blood prefix on a serum or plasma concept: `b-` mapped to `Serum or Plasma` or `Serum`.
+
+### ERROR:PropertyUnitMismatch
+
+Grouped by the `has_property` of the concept and the `UNIT` (the largest groups):
+
+| has_property | UNIT | Pairs | Records |
+|---|---|---:|---:|
+| Specific gravity | `1` | 2 | 26,109 |
+| Relative time | `1` | 3 | 23,171 |
+| Arbitrary Concentration | `eiu` | 18 | 22,546 |
+| Substance Concentration | `ml/l` | 1 | 15,632 |
+| Mass Rate | `mg` | 4 | 12,258 |
+| Substance Concentration | `1` | 11 | 8,901 |
+| Log molar concentration | `1` | 8 | 8,748 |
+| Substance Rate | `mmol` | 9 | 7,447 |
+| Arbitrary Concentration | `index` | 7 | 7,052 |
+| Presence or Threshold | `form` | 8 | 5,616 |
+| Number Fraction | `osuus` | 8 | 4,339 |
+
+- A unitless property with a unit that means "no unit" (`1`, `ratio`, `form`, `osuus`, `index`): rules missing from
+  `unitHarmonisation.tsv` (Specific gravity, Relative time, pH as Log molar concentration, Number Fraction in `osuus`).
+- An amount for a rate (`mg`, `mmol` for Mass Rate, Substance Rate): 24 h urine collections that give the amount
+  per collection.
+- Arbitrary units of a kit (`eiu`, `ru/ml`, `responseequivalent/ml`): rules missing for Arbitrary Concentration.
+- A unit `1` on a concentration: the value was written without its unit; the concept may be right.
+
+### ERROR:MissingConversion
+
+Most have no target unit (empty `target_unit`): `mm`, `°c`, `ug/min`, `ratio`, `form`, `%`. The concept has no target
+unit, so the fix is a `harmonisedUnitOverwrite.tsv` row per concept rather than a conversion.
+
+### ERROR:SharedProperty
+
+30 pairs of 17 `TEST_NAME`s; the largest: `kreatiniini`, `erytrosyytit`, `s-hepyabg`, `s-cmvabg`, `u-kemseul,ph`,
+and the standard bicarbonate codes (`vp-shco3`, `cp-shco3`, `ap-hco3st`, `cp-hco3st`, `ap-shco3`). These are decided
+per `TEST_NAME`, by making its units agree on one concept.
+
+## Plan
+
+The groups of errors, roughly from the easiest to fix:
+
+1. [x] **SpecimenMismatch, gaps in `specimenSystems.tsv`.** Some prefixes are missing a specimen they plainly cover, so
+   these are table gaps rather than wrong concepts (done, see [Fixes](#fixes)):
+   - `ap-` is missing Plasma arterial (5 pairs, 56k records).
+   - `vp-` is missing Plasma venous (2 pairs, 11k).
+   - `b-` is missing Positive blood culture, DBS and Plasma cell-free DNA (24 pairs, about 9k).
+   - `ab-` is missing Arterial system (2 pairs, 3k).
+2. [x] **SpecimenMismatch, plasma code on a whole-blood concept.** Codes starting `cp-`, `ap-` or `vp-` are mapped to
+   capillary, arterial or venous blood (31 pairs, 149k), e.g. point-of-care CRP and blood gas potassium. This needs a
+   decision: either let the plasma prefixes cover those blood systems, or move the codes to plasma concepts (done: plasma
+   concepts, see [Fixes](#fixes)).
+3. [ ] **SpecimenMismatch, blood code on a serum or plasma concept.** Codes starting `b-` are mapped to Serum or Plasma
+   or Serum (48 pairs, 112k), e.g. `b-cardiac,ckmb`. The concepts are probably right and the prefix is loose, but this
+   also needs a decision.
+4. [ ] **PropertyUnitMismatch, rules missing from `unitHarmonisation.tsv`:**
+   - Properties that have no unit, given as `1`, `osuus`, `form` or `index`: specific gravity, relative time, pH,
+     number fraction.
+   - Kit arbitrary units: `eiu`, `ru/ml`.
+
+   About 60 pairs could be fixed with a handful of rules.
+5. [ ] **PropertyUnitMismatch, an amount given for a rate.** `mg` and `mmol` on 24 h urine concepts (13 pairs, about
+   20k). Each one needs a choice between a "per collection" concept and a conversion.
+6. [ ] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
+   `harmonisedUnitOverwrite.tsv`.
+7. [ ] **SharedProperty.** 17 `TEST_NAME`s to decide one at a time, including the standard bicarbonate group.
+
+## Fixes
+
+### Gaps in `specimenSystems.tsv` (`d7f6895`)
+
+Added the `has_system` values that a prefix covers but were missing:
+
+| Prefix | Added has_system |
+|---|---|
+| `ap` (arterial plasma) | Plasma arterial |
+| `vp` (venous plasma) | Plasma venous |
+| `b` (blood) | Positive blood culture, DBS, Plasma cell-free DNA |
+| `ab` (arterial blood) | Arterial system |
+
+Result: 33 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (81,674 records), e.g. `ap-lakt[mmol/l]`, `vp-laktaat[mmol/l]`,
+`b-nipttri[]`, `ab-vktemp[]`; no other pair changes `mapping_status`.
+
+### Plasma code on a whole-blood concept: plasma concepts (`1aff49f`)
+
+The `cp-`, `ap-` and `vp-` codes (capillary, arterial, venous plasma) mapped to a capillary, arterial or venous blood
+concept were moved to the plasma concept, instead of letting these prefixes cover the blood systems in
+`specimenSystems.tsv`:
+
+- The letter of the code is the specimen of the result (P plasma, B blood): Laboratoriotutkimusnimikkeistö
+  (Kuntaliitto), Terveyskylä. Point-of-care devices measure whole blood but report the plasma concentration, e.g.
+  QuikRead go CRP corrects for the haematocrit (Finnish instructions of the kit).
+- Their siblings were already on the plasma concept: `ap-na`, `vp-na`, `vp-gluk` and the other `cp-crp` codes on
+  Serum or Plasma, while `ap-k`, `vp-k`, `vp-cl` and `cp-crp-hy` were on blood.
+- The blood and the plasma concepts are in the same LOINC group, so the harmonised values do not change; only INR
+  changes from a concept with no LOINC group and no target unit to one with unit `1`.
+- What is lost: arterial, venous or capillary; Serum or Plasma has no such variant (only lactate has one, already used).
+
+| From (blood) | To (plasma) | Rows |
+|---|---|---:|
+| Potassium in Arterial, Capillary, Venous blood | 3023103 Potassium in Serum or Plasma | 6 |
+| 3035285 Chloride in Venous blood | 3014576 Chloride in Serum or Plasma | 2 |
+| 44786996 Sodium and Potassium panel - Blood | 3045783 Sodium and Potassium panel - Serum or Plasma | 1 |
+| 3051387 C reactive protein in Capillary blood | 3020460 C reactive protein in Serum or Plasma | 4 |
+| Glucose in Capillary blood (and by Glucometer) | 3013826 Glucose in Serum or Plasma | 13 |
+| 3051593 INR in Capillary blood | 3022217 INR in Platelet poor plasma | 3 |
+| pH of Arterial, Capillary, Venous blood | 3018418 pH of Serum or Plasma | 6 |
+
+Result: 32 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (149,464 records): 9 values AGREE, 19 with no value, 4 WARNING;
+no other pair changes. The 4 WARNINGs are point-of-care glucose (`cp-gluk-hy`, `cp-gluk-lb`, `cp-gluk-po`,
+`cp-glukoosi,ihopistosn,vieritestihoitoyksikössä`) in `range_test_warning.tsv`: their reference range is 4-11 mmol/l
+(random glucose) against 4-6 (fasting) of the group, as `vp-gluk` already was; the values agree.
