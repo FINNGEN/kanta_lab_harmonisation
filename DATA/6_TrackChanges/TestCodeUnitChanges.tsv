@@ -12,10 +12,15 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -gluk-tir	%	8455fb3	Fix errors one by one	No LOINC time-in-range concept in the target; the SNOMED concept gets target % and a Time ratio % -> % x1 rule	high	1
 -glutamyylitransferaasi-desialotransferriini-indeksi		24e2f6a	Map NOT-MAPPED by records	Long name of the GGT-CDT index (deciles 2.5-4.6); no index concept in the target, as gt-cdt-ind[] (UNDECIDED)	high	1
 -hcgbsuh		1e21d96	Map NOT-MAPPED by records	Free beta-hCG / total hCG ratio; the target has no such ratio concept	high	1
+-inabrsnho		44e4186	Map NOT-MAPPED by records	Influenza A, B and RSV nucleic acid; the batch chose an out-of-target Specimen panel; mapped to the in-target panel of -inabrsv[] and infrsvnho[]	high	1
+-influenssaa,bjarsv-virus,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the influenza A, B and RSV nucleic acid test; mapped to the in-target panel of -inabrsv[]	high	1
+-influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as its twin -influenssavirus,nukleiinihaponosoitus.[] and -inabnho[]	medium	1
 -infrpak		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV package (N flags only); mapped to the panel of -inabrsv[] and -infrsv[]; NAA is assumed, the code does not state it	medium	1
 -kskäynt		8d96b3e	Map NOT-MAPPED by records	Visit (käynti) code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 -kvriski		8455fb3				
 -lisämaksukiireellisenäpyydetyllenäytteelle		1a35f53	Map NOT-MAPPED by records	Urgent sample fee, same text as an IGNORE row; Suggest IGNORE (Sample collection/processing code)	high	1
+-microsporumcanis/ferrugineum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	One PCR target for M. canis/ferrugineum; mapped to M. canis DNA as -mcannho[]	medium	1
+-microsporumcanis/ferrugineumnho		44e4186	Map NOT-MAPPED by records	One PCR target for M. canis/ferrugineum; no combined concept; mapped to M. canis DNA as -mcannho[] and microsporumcanis,nukleiinihappo(kval)[]	medium	1
 -niskaturvotus		0755520				
 -niskaturvotus	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 -nt		0755520				
@@ -27,10 +32,15 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -povnh		b53329e	Map NOT-MAPPED by records	Polyomavirus (BK, JC) nucleic acid with POS/NEG flags; mapped to the BK+JC concept of povnh[] and polyoomavirus,nukleiinihappo[]	high	1
 -pyör.s.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 -rbaktnho		1e21d96	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel (M. pneumoniae and other atypical bacteria); mapped to the atypical pneumonia pathogens NAA panel, as -rvirnho on the viral panel	medium	1
+-respiratoristenbakteeriennukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel; mapped to the atypical pneumonia pathogens NAA panel, as -rbaktnho[]	medium	1
 -s.yht.	e6	3006e50	Batch error fixing	Unit e6 had no rule for Number (count); rule added (e6 = 10*6)	high	1
 -sae1		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis line-blot panel (NEG/POS, no unit); the batch's SAE-1 concept is not in the target, mapped to the in-target SUMO-activating enzyme subunit 1 Ab Presence by Line blot	high	1
 -siitt.	e6/ml	3006e50	Batch error fixing	Unit e6/ml had no rule for Number Concentration; rule added (e6/ml = 10*9/L)	high	1
 -tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
+-trichophytoninterdigitale/mentagrophytesnho		44e4186	Map NOT-MAPPED by records	One PCR target for the T. interdigitale/mentagrophytes complex; mapped to T. mentagrophytes DNA as trichophytonmentagrophytescomplex[]	medium	1
+-trichophytonschoenleinii/quinckeanum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	Long name of the same T. schoenleinii/quinckeanum PCR target; mapped to T. schoenleinii DNA	medium	1
+-trichophytonschoenleinii/quinckeanumnho		44e4186	Map NOT-MAPPED by records	One PCR target for T. schoenleinii/quinckeanum; no combined concept; mapped to the first-named species, T. schoenleinii DNA	medium	1
+-tschnho		44e4186	Map NOT-MAPPED by records	Short code of -trichophytonschoenleinii/quinckeanumnho (Kanta also has -tschnho(-trichophytonschoenleinii/quinckeanumnho)); mapped to T. schoenleinii DNA	medium	1
 -zoonnho		b53329e	Map NOT-MAPPED by records	Zoonosis virus nucleic acid order (HUS 20857), the agent named on the request (avian influenza, MERS); no single concept fits	high	1
 11616	ug/l	772b156	Map NOT-MAPPED by records	Local numeric code with tacrolimus trough values (ug/l, median 8.0, KS AGREE); neighbour 11615 has ciclosporin values; mapped to Tacrolimus in Blood	medium	1
 21550		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
@@ -394,6 +404,7 @@ cu-alb		0755520
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cu-alb-mi		0755520				
 cu-alb-mi	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
+cv-trinho		44e4186	Map NOT-MAPPED by records	Chorionic villus trisomy by nucleic acid (QF-PCR); no CVS molecular concept; mapped to the fetal tissue concept of ts-trinho[] (am-trinho[] is on amniotic fluid)	medium	1
 cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -cyp3a5 of the same pharmacogenetic panel; mapped to its concept	high	1
 cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -cyp4f2 (same genotype codes 11/13, same N flags); mapped to its concept	high	1
 diabetes	form	8455fb3	Fix errors one by one	Points 3-17 are the Finnish FINDRISC questionnaire (0-26), the batch alternative; remapped to it, form fixed to ratio, target 1	medium	1
@@ -502,6 +513,7 @@ hoitajienhemoglobiini-a1c		aa46947	Manual mapping differences	HbA1c reported as 
 hoitajienhemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 huumn.otto		1a35f53	Map NOT-MAPPED by records	Drug screen sampling code, not a result; Suggest IGNORE (Sample collection/processing code) as näytt.otto[]	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
+influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as -influenssavirus,nukleiinihaponosoitus.[]	medium	1
 infrsvnho		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV RNA panel; the Specimen panel is not in the target, mapped to the in-target panel of -infrsv[], -inabrsv[] and np-pinfrsv[]	high	1
 jäku		1a35f53	Map NOT-MAPPED by records	Code not identified (no LongName, unit or value, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
 kardiolipiini,iggvasta-aineet,plasma	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -553,12 +565,16 @@ ly-tbspota	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count repo
 ly-tbspotb	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
 mbopak-7		141db0b	Map NOT-MAPPED by records	Metabolic syndrome package of 7 tests, content unstated; Suggest IGNORE (Bundled test package); option 3661627 Serum metabolic panel as metaboliapaketti[]	low	2
 mda5,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-MDA5 order of the myositis panel; mapped to the concept of mda5[], -mda5[] and s-mda5-o[]	high	1
+mentagrophytescomplex,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	T. mentagrophytes complex PCR; mapped as trichophytonmentagrophytescomplex[]	high	1
 metabolinenikä		bcf6a10	Map NOT-MAPPED by records	Metabolic age (years) calculated from the disease risks; not a lab measurement, no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+microsporumspp.,nho		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
+microsporumspp.,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
 mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 myeliiniinassosioituvaglykoproteiini,vasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-6 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 myosiittitutkimus,vasta-aineet		8361b9e	Map NOT-MAPPED by records	Myositis antibody panel order with no values, as s-myosab; the target has no myositis Ab panel	high	1
 no-ex		e97fdba				
 no-ex	ppb	e97fdba	Fix errors one by one	FeNO had no target unit (not in lab2clean); target unit set to [ppb] (UCUM), the unit FeNO is reported in	high	1
+np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)		44e4186	Map NOT-MAPPED by records	Long name of EnRiRSVNhO (enrirsvnho[], UNDECIDED); no rhino+entero+RSV panel in the target, left undecided with the same options	high	1
 nt-		0755520				
 nu-alb		05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
 nu-alb	ug/min	05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
@@ -658,6 +674,8 @@ pika-ghb-a1c,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c report
 pituus	cm	e97fdba				
 pituus(cm)		e97fdba				
 plasmanph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+pp-bakteeri,nukleiinihappo(kvant),ientasku		44e4186	Map NOT-MAPPED by records	Long name of pp-baktnh (periodontal pocket bacteria, quantitative); no fitting concept in the target, left undecided with the same options	medium	1
+pp-baktnh		44e4186	Map NOT-MAPPED by records	Quantitative periodontal pocket bacteria PCR; no periodontal pathogen panel in the target; 1092116 Bacteria DNA loses panel and quantity	medium	1
 pt-biomam		1a35f53	Map NOT-MAPPED by records	Patient biobank sampling code (biomam series), not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 pt-bmi	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
 pt-eeg-3		2881467	Map NOT-MAPPED by records	Very demanding EEG recording, a neurophysiology procedure, not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-enmg-2[]	high	1
@@ -700,6 +718,10 @@ rakkoaika	h	0755520
 rasvahappoprofiili		d53ec3c	Fix errors one by one	Unprefixed fatty acid profile order had no concept; mapped to the Serum or Plasma fatty acid panel the batch chose for its paketti unit (no specimen in the code)	medium	1
 rasvahappoprofiili	paketti	d53ec3c	Fix errors one by one	'paketti' marks a fatty acid panel order, not a unit; unit fixed to empty and rasvahappoprofiili[] mapped to the panel the batch chose	medium	1
 rasvamaksatautiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
+resbaktnho		44e4186	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel (Res = respiratory, as ResNhO); mapped to the atypical pneumonia pathogens NAA panel, as -rbaktnho[]	medium	1
+respiratorisetbakteerit,nukleiinihaponosoitus(pcr)		44e4186	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid (PCR) panel; mapped to the atypical pneumonia pathogens NAA panel, as -rbaktnho[]	medium	1
+respiratorisetbakteerit,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel (qualitative); mapped to the atypical pneumonia pathogens NAA panel, as -rbaktnho[]	medium	1
+respiratoristenbakteereidennukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Respiratory bacteria nucleic acid panel; mapped to the atypical pneumonia pathogens NAA panel, as -rbaktnho[]	medium	1
 retikulosyytit(lask.)	e9/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 10*9/L	high	1
 retikulosyytit,indeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-1.7 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 retikulosyytit,tuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-2.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
@@ -889,6 +911,9 @@ tarkastuspaketti1		1a69947	Map NOT-MAPPED by records	Check-up package 1, the lon
 tif1y		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 tif1y,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myositis line-blot panel (NEG/POS, no unit); mapped to the in-target Presence by Line blot concept, as the MDA5 and Mi-2 results of the same panel	high	1
 transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix errors one by one	osuus is a fraction (deciles 0.09-0.43); unit fixed to ratio as fs-trfesat[osuus->ratio], converted x100 to %	high	1
+trichophytonmentagrophytescomplex,nho		44e4186	Map NOT-MAPPED by records	T. mentagrophytes complex PCR; mapped as trichophytonmentagrophytescomplex[]	high	1
+trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum complex PCR; mapped as trichophytonrubrumcomplex[]	high	1
+trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
 ts-colseul		968d3a2	Map NOT-MAPPED by records	Histology of colonoscopy samples of colorectal cancer screening (6606 Ts-ColSeul); no colon pathology report in the target, so mapped to Tissue Pathology biopsy report as ts-padcolo[]	medium	1
