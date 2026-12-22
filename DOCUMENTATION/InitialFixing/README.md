@@ -79,3 +79,64 @@ the first rule that applies, in the order of the table.
 | X→Y: different time aspect | 6 | 0 | 3 | 0 |
 | X→Y: other | 5 | 0 | 0 | 0 |
 | **Total** | **1,146** | **292** | **101** | **61** |
+
+## Resolving the stability errors
+
+Each pair whose `concept_id` differs between the two iterations takes the concept of one of them, by the first rule
+that applies:
+
+1. the one with the higher batch `confidence` (high > medium > low > none; none is no concept, or a concept from
+   before the batch);
+2. with the same confidence, the one with no error (`MAPPED`);
+3. with the same confidence and both in error, the error first in this order: `MissingConversion`,
+   `PropertyUnitMismatch`, `SharedProperty` (any other status, such as `SpecimenMismatch`, `NOT-MAPPED` or `IGNORE`,
+   comes after them);
+4. otherwise, the second iteration.
+
+The status of each option is its `mapping_status` in its own iteration (the evaluated table at `aa023ae^` and at
+`e0bcf4c`). A pair that takes the first iteration gets back its `concept_id` and the batch columns of the first
+iteration (`group_id`, `confidence`, `reason`, `alternative_mapping`); its `ignore_undecided` flag is kept.
+
+Decision for the 1,598 pairs (`b-pvk+ne[]` was already fixed):
+
+| Rule | First iteration: pairs (records) | Second iteration: pairs (records) |
+|---|---:|---:|
+| 1. Higher confidence | 412 (2,015,918) | 476 (2,392,792) |
+| 2. Same confidence, no error | 26 (46,763) | 7 (31,726) |
+| 2-3. Same confidence, the other one in an unlisted status | 39 (371,315) | 16 (37,062) |
+| 3. Same confidence, order of the errors | 0 | 3 (3,951) |
+| 4. Otherwise, the second iteration | – | 619 (6,563,775) |
+| **Total** | **477 (2,433,996)** | **1,121 (9,029,306)** |
+
+| Kind of change | First iteration | Second iteration |
+|---|---:|---:|
+| 0→X: newly mapped | 0 | 207 |
+| X→0: lost its concept | 289 (gets it back) | 13 (stays not mapped) |
+| X→Y: different concept | 188 | 901 |
+
+Applied: 464 pairs take the first iteration. The 13 `IGNORE` pairs among the 477 are left as they are (`IGNORE` is
+changed only by a person, by hand): `aika/ed.virt[h]`, `fish-dg[]`, `neuvola1[]`, `ts-padendo[]`, `ras.aika[]`,
+`oma-hba1c[]`, `oma-ghb-a1c[]`, `oma-ghb-a1[]`, `ts-padgas2[]`, `pt-pef-vrk[]`,
+`pt-yöpolygrafia,ambulatorinen,hyvinsuppeaunirekisteröintikotona[]`, `ihottumanäytteenhistologinentutkimus[]`,
+`sk-ihottumanäytteenhistologinentutkimus[]`.
+
+`mapping_status` of the evaluated table, before -> after (steps 4, 5 and 7 rerun, all exit 0):
+
+| mapping_status | pairs before | pairs after | records before | records after |
+|---|---:|---:|---:|---:|
+| MAPPED | 11,582 | 11,890 | 272,240,382 | 273,233,734 |
+| NOT-MAPPED | 16,334 | 16,052 | 2,297,547 | 1,621,995 |
+| ERROR:MissingConversion | 60 | 50 | 204,104 | 193,948 |
+| ERROR:PropertyUnitMismatch | 321 | 328 | 3,306,759 | 2,982,623 |
+| ERROR:SharedProperty | 66 | 40 | 154,505 | 163,606 |
+| ERROR:SpecimenMismatch | 174 | 177 | 805,989 | 813,380 |
+| IGNORE | 238 | 238 | 1,950,345 | 1,950,345 |
+
+- The 465 rows of the reverted pairs (2,365,124 records): NOT-MAPPED -> MAPPED 262; MAPPED -> MAPPED 136; ERROR ->
+  MAPPED 37; NOT-MAPPED -> ERROR 20 (12 PropertyUnitMismatch, 8 SpecimenMismatch); MAPPED -> ERROR 2; still in error 8.
+- Other pairs (side effects): 13 leave `SharedProperty` (their units agree again, e.g. `album[g/l]`, `cd4[]`); 2
+  enter it, `s-hepyabg[]` and `s-hepyabg[u/ml]`.
+- `harmonisation_values_status` of the MAPPED pairs: AGREE 1,123 -> 1,135; WARNING 145 -> 148; DISAGREE 9 -> 9.
+- To review: `b-pvk[]` (1,119,310 records) is back on 3002385 Erythrocyte [DistWidth] in Red Blood Cells (first
+  iteration, high). That high confidence came from copying the concept of `b-pvk[%]`, the behaviour `44c1926` fixed;
+  the second iteration had the CBC panel.
