@@ -1012,3 +1012,20 @@ UNIT of the hint is equivalent; `estimate` follows the precedents of the family.
 
 Result: 13 pairs MAPPED (6,137 records), none UNDECIDED or still in ERROR; values not compared (qualitative).
 `ERROR:PropertyUnitMismatch` -13.
+
+## Reports and findings (`66c8627`)
+
+Pairs: `bm-hemafc[form]`, `ts-hemafc[form]`, `s-immfix[form]`, `b-dpyd-d[form]`, `b-jak2-d[form]`, `b-fv-d[form]`,
+`b-fii-d[form]`, `b-morfo[form]`, `tu-fish[form]`, `vi[form]`, `b-bcr-qr[form]`, `u-muuta[u/field]`,
+`u-annat[u/field]`, `ts-padendo[form]`, `ts-padkolp[form]` (all `ERROR:PropertyUnitMismatch`, on report, finding or
+genotype concepts with no target unit).
+
+Each test already has a `[]` row MAPPED on the same concept with no values, so, as in `0755520`, the placeholder unit
+is removed (`unitFix.tsv` `form` or `u/field` -> no unit) and the 13 `[form]`/`[u/field]` rows of `mapping.tsv` are
+removed. `b-bcr-qr` carries no value in either unit, so the ratio concept is kept; `u-muuta`/`u-annat` (other elements
+of the urine sediment) have only 10-12 records each, all 0, and the target has no count concept for them.
+`ts-padendo[form]` and `ts-padkolp[form]` are left `UNDECIDED` with "Suggest IGNORE (Histology/pathology procedure)":
+their `[]` rows are IGNORE, set by a person. No outside source was needed.
+
+Result: 13 pairs MAPPED (2,249 records), 2 UNDECIDED (2,089 records), none still in ERROR. `ERROR:PropertyUnitMismatch`
+-15.
