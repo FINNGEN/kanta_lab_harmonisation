@@ -937,6 +937,7 @@ s-afos-is	u/l	05bd082	Manual mapping differences	The batch concept 3028089 Alkal
 s-aripi		0755520				
 s-aripi	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
 s-aripipr	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
+s-b12-vitamiini,transkobalamiiniii:eensitoutunut		8956fd3	Fix errors one by one	No unit given; active B12 deciles 58..203 with reference range [38,] are pmol/L like the [pmol/l] pairs of the concept; unit fixed to pmol/l, concept kept, now agrees	high	1
 s-bio		8d96b3e	Map NOT-MAPPED by records	Biobank serum sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 s-biofmc		1a35f53	Map NOT-MAPPED by records	Biobank serum sample (bio prefix; fmc not decoded with certainty), no value; Suggest IGNORE (Sample collection/processing code)	medium	1
 s-biol		5a66ade	Map NOT-MAPPED by records	Likely a biobank serum sample of the s-bio series (batch group with them), not a lab result; Suggest IGNORE (Sample collection/processing code), not confirmed by a Finnish source	medium	1
