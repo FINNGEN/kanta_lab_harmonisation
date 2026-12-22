@@ -89,7 +89,7 @@ NOT-MAPPED	-aptem/ml	%	%		0
 NOT-MAPPED	-artriittitutkimus,lausunto				0															
 NOT-MAPPED	-askirje				0															
 NOT-MAPPED	-aspeag	index	index		0															
-NOT-MAPPED	-aspeag				0															
+MAPPED	-aspeag				3036424		35671-7	Galactomannan Ag [Units/volume] in Specimen	LOINC	FALSE	Galactomannan Ag	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 MAPPED	-aspenho				3033060		49863-4	Aspergillus sp DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Aspergillus sp DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-aspergillus,antigeeni				0															
 NOT-MAPPED	-audiogram				0															
@@ -157,7 +157,7 @@ NOT-MAPPED	-bordetellapertussis,nukleiinihappo(kval),vieritutkimus				0
 NOT-MAPPED	-bordetellapertussis,nukleiinihappo,(kval)				0															
 NOT-MAPPED	-borreliaburgdorferi,nukleiinihappo(kval)				0															
 NOT-MAPPED	-borreliaburgdorferi,osoittaminendna-tekniikall				0															
-NOT-MAPPED	-borrnho				0															
+MAPPED	-borrnho				1091135		105638-1	Borreliella sp DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Borreliella sp DNA	Presence or Threshold					isQualitative			
 MAPPED	-bparnho				3037875		29723-4	Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Bordetella parapertussis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-buptulos				0															
 NOT-MAPPED	-c-reaktiivinenproteiini(kval)				0															
@@ -359,7 +359,7 @@ NOT-MAPPED	-dmriski				0
 NOT-MAPPED	-dna-läh				0															
 NOT-MAPPED	-dna-näytteenlähetyskulut				0															
 NOT-MAPPED	-dna:neristys				0															
-NOT-MAPPED	-dnaex				0															
+UNDECIDED	-dnaex				0	Suggest IGNORE (Procedure concept, not a measurement): DNA isolation (eristys), a pre-analytical step with no result (b-dnaex, bm-dnaex, ts-dnaex are its siblings); dna-uutos[] (DNA extract) is IGNORE with this reason														
 NOT-MAPPED	-down-riskisuhde				0															
 MAPPED	-dpyd				1001873		93199-8	DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	DPYD gene targeted mutation analysis	Finding								
 NOT-MAPPED	-dpyd-geeninnukleotidivariaatiot,dna-tutkimus				0															
@@ -470,7 +470,7 @@ NOT-MAPPED	-hbvnho				0
 NOT-MAPPED	-hcgb-v/hcg	%	%		0															
 NOT-MAPPED	-hcgb-v/hcg				0															
 NOT-MAPPED	-hcgbsuh	%	%		0															
-NOT-MAPPED	-hcgbsuh				0															
+UNDECIDED	-hcgbsuh				0	Ratio of free beta-hCG to total hCG (suh = suhde; the % row -hcgbsuh[%] has deciles 2-54%); the target has no free beta-hCG/hCG ratio concept, only concentrations and MoM. Options: none in the target														
 NOT-MAPPED	-hcvabct				0															
 MAPPED	-hcvnho				3015451		5012-0	Hepatitis C virus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Presence or Threshold					isQualitative			
 MAPPED	-hcvnhty				3048542		48575-5	Hepatitis C virus genotype [Identifier] in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis C virus genotype	Presence or Identity								
@@ -1055,7 +1055,7 @@ NOT-MAPPED	-papactgc				0
 NOT-MAPPED	-paperilähetteenkäsittely				0															
 MAPPED	-papilloomavirus(hpv),nukleiinihappo(kval)				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 MAPPED	-papilloomavirus(hpv),nukleiinihappo(kval),suu				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-papilloomavirus(hpv),suurenriskin,dna-osoitus				0															
+MAPPED	-papilloomavirus(hpv),suurenriskin,dna-osoitus				3032431		49896-4	Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-papilloomavirus,genotyypinmääritys				0															
 NOT-MAPPED	-papilloomavirus,muukorkeanriskintyyppi				0															
 NOT-MAPPED	-papilloomavirus,muusuurenriskintyyppi,nuklei				0															
@@ -1195,7 +1195,7 @@ NOT-MAPPED	-päivystyslisäkolmestatutkimuksesta				0
 MAPPED	-rajcv19				1092311		105909-6	SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen	LOINC	FALSE	SARS-CoV-2 (COVID-19) RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-rbaknho				0															
 NOT-MAPPED	-rbaktnh				0															
-NOT-MAPPED	-rbaktnho				0															
+MAPPED	-rbaktnho				1176256		90439-1	Atypical pneumonia pathogens panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Atypical pneumonia pathogens panel	-					panel			
 MAPPED	-rcomnho				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
 NOT-MAPPED	-resbaknho				0															
 MAPPED	-rescov				3042596		41001-9	Human coronavirus RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human coronavirus RNA	Presence or Threshold					isQualitative			
@@ -9315,7 +9315,7 @@ NOT-MAPPED	fs-ldlber	mmol/l	mmol/l		0
 MAPPED	fs-lipaas	u/l	u/l		3004905		3040-3	Lipase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Triacylglycerol lipase	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	fs-lipaas				3004905		3040-3	Lipase [Enzymatic activity/volume] in Serum or Plasma	LOINC	FALSE	Triacylglycerol lipase	Catalytic Concentration				U/L	lab2clean			
 NOT-MAPPED	fs-lipaasi	u/l	u/l		0															
-NOT-MAPPED	fs-lipalat				0															
+MAPPED	fs-lipalat				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	fs-lipalat(rasvat+alat)				0															
 MAPPED	fs-lipider				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	fs-lipidit	form	form		0															
@@ -9409,7 +9409,7 @@ NOT-MAPPED	fs-tark-3				0
 NOT-MAPPED	fs-tervsup				0															
 MAPPED	fs-tffesat	%	%		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	1	
 MAPPED	fs-tffesat				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
-NOT-MAPPED	fs-tp-1				0															
+UNDECIDED	fs-tp-1				0	Suggest IGNORE (Bundled test package): numbered fasting-serum test package (tp, series fs-tp-1 to fs-tp-8) whose content is not stated; no value, no LongName; tark1/tark2 are IGNORE with this reason. Low confidence on the decoding of tp														
 NOT-MAPPED	fs-tp-3				0															
 NOT-MAPPED	fs-tp-4				0															
 NOT-MAPPED	fs-tp-5				0															
@@ -9452,7 +9452,7 @@ NOT-MAPPED	fs-ttpak12				0
 NOT-MAPPED	fs-ttpak13				0															
 NOT-MAPPED	fs-ttpak15				0															
 NOT-MAPPED	fs-ttpak7				0															
-NOT-MAPPED	fs-ttpaka				0															
+UNDECIDED	fs-ttpaka				0	Suggest IGNORE (Bundled test package): occupational health (tt) fasting-serum test package (paka), one of a numbered series (fs-ttpak7, fs-ttpak11-15, fs-ttpakmu, s-ttpaka) whose content is not stated; no value; tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	fs-ttpakc				0															
 NOT-MAPPED	fs-ttpakmu				0															
 MAPPED	fs-työterveyshuollonperuspaketti				4101715		28040002	General health panel	SNOMED	FALSE										
@@ -12829,7 +12829,7 @@ MAPPED	li-unäkö				3023410		10333-3	Appearance of Cerebral spinal fluid	LOINC	
 MAPPED	li-unäkö-n				3023410		10333-3	Appearance of Cerebral spinal fluid	LOINC	FALSE	Observation	Appearance								
 MAPPED	li-unäkö-o				3023410		10333-3	Appearance of Cerebral spinal fluid	LOINC	FALSE	Observation	Appearance								
 MAPPED	li-unäkö-s				3033870		11135-1	Appearance of Spun Cerebral spinal fluid	LOINC	FALSE	Observation	Appearance								
-NOT-MAPPED	li-vara				0															
+UNDECIDED	li-vara				0	Suggest IGNORE (Sample collection/processing code): Li-Vara, national code 15001, the spare CSF tube kept for later extra requests (Pirha CNS infection test table); no value; siblings s-vara, b-vara, u-vara, edta-vara														
 NOT-MAPPED	li-varalikvori				0															
 NOT-MAPPED	li-varaliq				0															
 NOT-MAPPED	li-varanä1				0															
@@ -15338,7 +15338,7 @@ MAPPED	p-hb	g/l	g/l		3022493		721-1	Free Hemoglobin [Mass/volume] in Plasma	LOIN
 MAPPED	p-hb	mg/l	mg/l		3022493		721-1	Free Hemoglobin [Mass/volume] in Plasma	LOINC	FALSE	Free Hemoglobin	Mass Concentration				mg/L	lab2clean	mg/L	1	
 MAPPED	p-hb				3022493		721-1	Free Hemoglobin [Mass/volume] in Plasma	LOINC	FALSE	Free Hemoglobin	Mass Concentration				mg/L	lab2clean			
 NOT-MAPPED	p-hb-o				0															
-NOT-MAPPED	p-hbcfdn				0															
+UNDECIDED	p-hbcfdn				0	Suggest IGNORE (Sample collection/processing code): Helsinki Biobank cell-free DNA plasma sample (hb + cfdn, as p-hbcfdna[] and biopankkisolunulkoinendna[]); no value; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	p-hbcfdna				0															
 MAPPED	p-hbvnh	iu/ml	iu/ml		3032567		42595-9	Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis B virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	p-hbvnh				3032567		42595-9	Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis B virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
@@ -15432,7 +15432,7 @@ NOT-MAPPED	p-hyytymistekijäxiii	%	%		0
 NOT-MAPPED	p-hyytymistekijäxiii(huslab)	%	%		0															
 NOT-MAPPED	p-hyytymistutkimus,suppea				0															
 NOT-MAPPED	p-hyytymistutkimus,suppea,plasmasta				0															
-NOT-MAPPED	p-ig				0															
+MAPPED	p-ig				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 MAPPED	p-iga	g/l	g/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	p-iga				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
 NOT-MAPPED	p-iga+g+m				0															
@@ -16280,7 +16280,7 @@ MAPPED	p-t4-vver				3008486		14920-3	Thyroxine (T4) free [Moles/volume] in Serum
 MAPPED	p-t4v	pmol/l	pmol/l		3008486		14920-3	Thyroxine (T4) free [Moles/volume] in Serum or Plasma	LOINC	FALSE	Thyroxine free	Substance Concentration	40653839	LG2976-1	Thyroxine.free|Substance Concentration|Moment in time|Blood, Serum or Plasma	pmol/L	lab2clean	pmol/L	1	
 MAPPED	p-t4v				3008486		14920-3	Thyroxine (T4) free [Moles/volume] in Serum or Plasma	LOINC	FALSE	Thyroxine free	Substance Concentration	40653839	LG2976-1	Thyroxine.free|Substance Concentration|Moment in time|Blood, Serum or Plasma	pmol/L	lab2clean			
 NOT-MAPPED	p-talt.ed				0															
-NOT-MAPPED	p-talt.kn				0															
+UNDECIDED	p-talt.kn				0	Suggest IGNORE (Sample collection/processing code): plasma sample saved for later (talteen, as p-talteen.kttutkimusnäytteille[] and talteen(plasma,kts.näytteenotto-ohje)[]); no value; siblings p-talt.kt, s-talt.kn, b-talt.kn, li-talt.kn														
 NOT-MAPPED	p-talt.kt				0															
 NOT-MAPPED	p-talteen.kttutkimusnäytteille				0															
 NOT-MAPPED	p-tati	ug/l	ug/l		0															
@@ -21873,11 +21873,11 @@ NOT-MAPPED	s-ige-2,ruokaryhmä,seulonta	u/ml	u/ml		0
 NOT-MAPPED	s-ige-et				0															
 NOT-MAPPED	s-ige-ps				0															
 NOT-MAPPED	s-ige-pse	u/ml	u/ml		0															
-NOT-MAPPED	s-ige-pse				0															
+MAPPED	s-ige-pse				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
 NOT-MAPPED	s-ige-ss	u/ml	u/ml		0															
 NOT-MAPPED	s-ige-ss				0															
 NOT-MAPPED	s-ige-sse	u/ml	u/ml		0															
-NOT-MAPPED	s-ige-sse				0															
+MAPPED	s-ige-sse				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
 NOT-MAPPED	s-ige-sse,pähkinäryhmä2/nötter2	u/ml	u/ml		0															
 NOT-MAPPED	s-ige-sse,pähkinäryhmä2/nötter2				0															
 MAPPED	s-ige-sse,pölyryhmä,seulontajaerittely				36031523		96185-4	Indoor respiratory allergen IgE panel - Serum	LOINC	TRUE	Indoor respiratory allergen IgE panel	-					panel			
@@ -22372,7 +22372,7 @@ MAPPED	s-kiivie	u/ml	u/ml		3000936		6154-9	Kiwifruit IgE Ab [Units/volume] in Se
 MAPPED	s-kiivie				3000936		6154-9	Kiwifruit IgE Ab [Units/volume] in Serum	LOINC	FALSE	Kiwifruit (Actinidia chinensis) IgE	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	s-kikhere	u/ml	u/ml		0															
 NOT-MAPPED	s-kikoige				0															
-NOT-MAPPED	s-kilpirauhashormonit				0															
+MAPPED	s-kilpirauhashormonit				4261836		35650009	Thyroid panel	SNOMED	FALSE										
 NOT-MAPPED	s-kilpirauhastutkimuspa				0															
 NOT-MAPPED	s-kilpirauhastutkimuspaketti				0															
 MAPPED	s-kilpirauhastutkimuspaketti(s-t4vjas-tsh)				3001019		24348-5	Free T4 and TSH panel - Serum or Plasma	LOINC	TRUE	Free T4 and TSH panel	-					panel			
@@ -22855,7 +22855,7 @@ NOT-MAPPED	s-linetso				0
 NOT-MAPPED	s-linssie	u/ml	u/ml		0															
 NOT-MAPPED	s-lipa				0															
 NOT-MAPPED	s-lipa(lipidipakettiilmanpaastoa)				0															
-NOT-MAPPED	s-lipalat				0															
+MAPPED	s-lipalat				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	s-lipidit	mmol/l	mmol/l		0															
 NOT-MAPPED	s-lipidit	tehty	tehty		0															
 MAPPED	s-lipidit				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
@@ -23214,7 +23214,7 @@ NOT-MAPPED	s-mykoplasmapneumoniae,igmvasta-aineet	index	index		0
 MAPPED	s-mykoplasmapneumoniae,igmvasta-aineet				3021082		21406-4	Mycoplasma pneumoniae IgM Ab [Presence] in Serum	LOINC	FALSE	Mycoplasma pneumoniae IgM	Presence or Threshold					isQualitative			
 MAPPED	s-myogl	ug/l	ug/l		3005895		2639-3	Myoglobin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Myoglobin	Mass Concentration	40653378	LG10799-1	Myoglobin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	s-myogl				3005895		2639-3	Myoglobin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Myoglobin	Mass Concentration	40653378	LG10799-1	Myoglobin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
-NOT-MAPPED	s-myosab				0															
+UNDECIDED	s-myosab				0	Myositis antibody panel order (S -Myosiittitutkimus, vasta-aineet; no values, N/A flags only); the target has no myositis Ab panel. Options: none in the target; 43055089 Myosin Ab [Presence] (the old mapping) is another analyte and not in the target; 1176189 Extractable nuclear antigen Ab.IgG panel is a different panel														
 NOT-MAPPED	s-myosiittitutkimus,vasta-aineet				0															
 MAPPED	s-mypabm-o				3021082		21406-4	Mycoplasma pneumoniae IgM Ab [Presence] in Serum	LOINC	FALSE	Mycoplasma pneumoniae IgM	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-mypl-ab				0															
@@ -23331,7 +23331,7 @@ MAPPED	s-nglym6e	u/ml	u/ml		40768460		65772-6	Soybean native (nGly m) 6 IgE Ab [
 MAPPED	s-nglym6e				40768460		65772-6	Soybean native (nGly m) 6 IgE Ab [Units/volume] in Serum	LOINC	FALSE	Soybean (Glycine max) native (nGly m) 6 IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-ngmufa	%	%		0															
 NOT-MAPPED	s-ngmufa	mmol/l	mmol/l		0															
-NOT-MAPPED	s-ngmuut				0															
+UNDECIDED	s-ngmuut				0	Unidentified local code (S + ng + muut 'other'; 23,270 records with no value, no unit and no flags, nearly one per subject); no LongName, no sibling and no Finnish source decodes it, so it cannot be told whether it is a lab result. Options: none until the code is identified (possibly a sample or order code: then IGNORE)														
 NOT-MAPPED	s-ngphe	mmol/l	mmol/l		0															
 NOT-MAPPED	s-ngpu/mu				0															
 NOT-MAPPED	s-ngpufa	%	%		0															
@@ -23583,7 +23583,7 @@ MAPPED	s-pct	ug/l	ug/l		3046279		33959-8	Procalcitonin [Mass/volume] in Serum or
 MAPPED	s-pct				3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	s-pdgfr				0															
 NOT-MAPPED	s-pdgfr(ib)				0															
-NOT-MAPPED	s-pdhab-o				0															
+UNDECIDED	s-pdhab-o				0	Qualitative pyruvate dehydrogenase (PDH, the mitochondrial M2 antigen) antibody in serum (POS 147, NEG 2967; no values); the target has no PDH Ab [Presence]. Options: 42868723 Pyruvate dehydrogenase IgG Ab [Units/volume] in Serum by Immunoassay (right analyte, quantitative scale); 3016156 Mitochondria M2 Ab [Presence] in Serum (right scale, the antigen named as M2)														
 NOT-MAPPED	s-pdtab				0															
 NOT-MAPPED	s-peak-1	g/l	g/l		0															
 NOT-MAPPED	s-peak-1				0															
@@ -23956,7 +23956,7 @@ NOT-MAPPED	s-puumalavirus,vasta-aineet				0
 NOT-MAPPED	s-puumalavirus,vasta-aineet,aviditeetti				0															
 MAPPED	s-puumalavirus,vasta-aineet,igmluokanvasta-aineidenpikatesti				42868544		70058-3	Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence	LOINC	FALSE	Hantavirus puumala IgM	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-puumalavirus,vasta-aineidenaviditeetti				0															
-NOT-MAPPED	s-puumavi				0															
+UNDECIDED	s-puumavi				0	Puumala virus IgG antibody avidity (S -Puumala-virus, vasta-aineet, aviditeetti; values 99% missing); the target has no Hantavirus puumala avidity concept (only IgG/IgM Ab and the avidity of CMV, EBV, Toxoplasma, rubella). Options: none in the target; 3007471 Hantavirus puumala IgG Ab [Units/volume] would lose the avidity														
 MAPPED	s-puumpik				3964760		101215-2	Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Line blot	LOINC	FALSE	Hantavirus puumala IgM	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-puuryh	u/ml	u/ml		0															
 NOT-MAPPED	s-puutiaisaivokuumevirus,igg-vasta-aineet				0															
@@ -24759,7 +24759,7 @@ NOT-MAPPED	s-t4vvert	pmol/l	pmol/l		0
 NOT-MAPPED	s-t4vvert				0															
 NOT-MAPPED	s-taatele	u/ml	u/ml		0															
 NOT-MAPPED	s-taimene	u/ml	u/ml		0															
-NOT-MAPPED	s-talt.kn				0															
+UNDECIDED	s-talt.kn				0	Suggest IGNORE (Sample collection/processing code): serum sample saved for later (talteen, as s-talteen.kttutkimusnäytteille[] and talteen(seerumi,kts.näytteenotto-ohje)[]); no value; siblings s-talt.kt, p-talt.kn, b-talt.kn, li-talt.kn														
 NOT-MAPPED	s-talt.kt				0															
 NOT-MAPPED	s-talteen				0															
 NOT-MAPPED	s-talteen.kttutkimusnäytteille				0															
