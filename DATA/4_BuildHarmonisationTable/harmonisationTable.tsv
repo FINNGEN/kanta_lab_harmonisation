@@ -17810,7 +17810,7 @@ NOT-MAPPED	pt-dxm-r1:p-korsol	nmol/l	nmol/l		0
 NOT-MAPPED	pt-echavuo				0															
 NOT-MAPPED	pt-eeg-1				0															
 NOT-MAPPED	pt-eeg-2				0															
-NOT-MAPPED	pt-eeg-3				0															
+UNDECIDED	pt-eeg-3				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-3 is a very demanding EEG recording (clinical neurophysiology), like its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ai				0															
 NOT-MAPPED	pt-eeg-häl				0															
 NOT-MAPPED	pt-eeg-mo1				0															
@@ -17818,7 +17818,7 @@ NOT-MAPPED	pt-eeg-p1				0
 NOT-MAPPED	pt-eeg-p2				0															
 NOT-MAPPED	pt-eeg-pvl				0															
 NOT-MAPPED	pt-eeg-sep				0															
-NOT-MAPPED	pt-eeg-tav				0															
+UNDECIDED	pt-eeg-tav				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-eeg-tav is an awake EEG recording (clinical neurophysiology), like its group siblings pt-enmg-2 and pt-enmg-3 that a person set IGNORE; no value, no lab specimen														
 NOT-MAPPED	pt-eeg-ud				0															
 NOT-MAPPED	pt-eeg-ud2				0															
 NOT-MAPPED	pt-eeg-ud3				0															
@@ -17974,7 +17974,7 @@ NOT-MAPPED	pt-esophpa				0
 MAPPED	pt-esozmot				3030793		51393-7	Esophageal manometry study	LOINC	FALSE	Esophageal manometry study	Finding								
 NOT-MAPPED	pt-esozpa				0															
 NOT-MAPPED	pt-expkond				0															
-NOT-MAPPED	pt-fdg-pet				0															
+UNDECIDED	pt-fdg-pet				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-fdg-pet is 18F-FDG PET imaging, like pt-psmapet that a person set IGNORE (Diagnostic procedure, not lab test); no value, no lab specimen, no PET concept in the target														
 NOT-MAPPED	pt-fdgvpet				0															
 NOT-MAPPED	pt-fev1	%	%		0															
 NOT-MAPPED	pt-fev1				0															
@@ -27168,7 +27168,7 @@ MAPPED	ts-padbrea				40768793		66110-8	Breast Pathology biopsy report	LOINC	FALS
 NOT-MAPPED	ts-padbrearinnanpaksuneulabiopsianhistologinentutkimus				0															
 IGNORE	ts-padcns				40768792	Histology/pathology procedure	66109-0	Brain Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ts-padcol				0															
-NOT-MAPPED	ts-padcolo				0															
+MAPPED	ts-padcolo				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ts-padcyst				0															
 NOT-MAPPED	ts-paddent				0															
 UNDECIDED	ts-padendo	form	form		40768796	Suggest IGNORE (Histology/pathology procedure): ts-padendo[form] is the pathology report of ts-padendo with no unit, which a person set IGNORE (Histology/pathology procedure); no unit, no value	66113-2	Uterus Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
