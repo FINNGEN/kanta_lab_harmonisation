@@ -10741,7 +10741,7 @@ c-reaktiivinenproteiini,vieritutkimus,plasmasta		3020460			185	high	same concept
 ly-cd16/cd56	%	3015455			27	high	CD16+CD56+ cells bcs cd16/cd56 in TEST_NAME ; /cells bcs ly- prefix and UNIT % with value_deciles 5-36 and ref 5-30 ; in Blood bcs ly- lymphocyte subset in blood	
 ly-cd19lymfosyytit	%	1092118			268	medium	CD19 cells bcs -cd19lymfosyytit ; /Lymphocytes bcs prefix ly- (Lymphocyte) and reference_ranges [6,24] matching CD19% of lymphocytes ; in Blood inferred from lymphocyte subset testing (no specimen stated in code)	3016228 CD19 cells/cells in Blood: Higher record count in OHDSI and some labs map CD19 percentage to CD19 cells/cells in Blood, though prefix ly- and range [6,24] fit /Lymphocytes.
 pt-pentaca		4099372			73	medium	Corneal topography bcs TEST_NAME pt-pentaca (truncated Pentacam, a Scheimpflug corneal topographer/tomographer) and prefix_meaning Patient ; no unit or values present	4212972 Elevation-based corneal topography: Pentacam uses Scheimpflug elevation-based imaging, though the code itself does not specify elevation-based and the plain Corneal topography concept has 70,730 records vs 0.; doubt: Pentacam also measures corneal thickness (pachymetry) and anterior segment parameters, and no LongName or numeric values are present to confirm which output is recorded under pt-pentaca.
-tehtyposantutk.rek.siirtoavarten	ug/l	0			227		Code 'tehtyposantutk.rek.siirtoavarten' is too truncated/garbled to identify the analyte ('posan') with certainty and no matching concept exists in the candidate list	
+tehtyposantutk.rek.siirtoavarten	ug/l	0	UNDECIDED	Unidentified analyte: tehtyposantutk.rek.siirtoavarten reads as a result done elsewhere and entered for register transfer (tehty ... tutk., rek. siirtoa varten), the analyte part (posan) is garbled; values in ug/l (deciles 0.4-2.2, no reference range, 281 subjects) fit PSA (s-psa[ug/l] 0.39-5.4) or free PSA (s-psa-v[ug/l] 0.4-1.59) but also other ug/l tests; options: 3013603 Prostate specific Ag [Mass/volume] in Serum or Plasma (as s-psa[ug/l]) or 3005013 free PSA (as s-psa-v[ug/l]) if a Finnish lab confirms the analyte, else Suggest IGNORE (Non-test metadata/admin field)	227		Code 'tehtyposantutk.rek.siirtoavarten' is too truncated/garbled to identify the analyte ('posan') with certainty and no matching concept exists in the candidate list	
 vp-gluk-2h		3016701			24	high	same concept as vp-gluk-2h[mmol/l], the TEST_NAME with a unit	
 ab-veka+el		1988420			72	high	Gas and electrolytes panel bcs veka+el (verikaasut + elektrolyytit) with no unit or values indicating a bundle order ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood	
 neutrofiilit+eosinofiilit,selkäydinneste		3042847			263	medium	Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs standard % reporting for CSF granulocyte differential though no unit/values present ; in Cerebral spinal fluid bcs ,selkäydinneste ; no method stated in code	3022356 Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid: Out-of-target synonym (Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid), Granulocytes/Leukocytes chosen as in_target
@@ -11226,7 +11226,7 @@ p-c-reaktiininenproteiini,vieritutkimus		3020460			185	high	same concept as p-c-
 p-c-reaktiivinenproteiini(pikanäyte)		1469985			185	medium	C reactive protein bcs c-reaktiivinenproteiini in TEST_NAME ; [Mass/volume] bcs value_deciles 1.5-80 ; in Serum, Plasma or Blood bcs p- prefix (Plasma) ; by Rapid immunoassay bcs pikanäyte in TEST_NAME	3020460 C reactive protein [Mass/volume] in Serum or Plasma: pikanäyte may mean an urgent/stat routine plasma sample rather than a rapid immunoassay
 s-pakaste		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakaste), not a lab result; no value, test_outcome N only; as s-pakkas[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)	46		s-pakaste is a frozen serum sample/storage code (pakasteseerumi = frozen serum) rather than a laboratory analyte, and no candidate matches	
 s-sikiönkehityshäiriöidenseulonnat,1.trimesteri		3050129			221	medium	First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonnat,1.trimesteri ; in Serum or Plasma bcs s- prefix	
-virtsansolujenhl7-siirtoon		0			227		Code 'virtsansolujenhl7-siirtoon' specifies generic urine cells ('virtsan solujen') without specifying cell type; candidate list has no 'Cells [#/volume] in Urine' concept, and 43054874 is in Body fluid (wrong specimen)	
+virtsansolujenhl7-siirtoon		0	UNDECIDED	virtsansolujenhl7-siirtoon (urine cells for HL7 transfer) does not say which cell is counted; this unitless pair has all deciles 0 and test_outcome N[14] only; it follows virtsansolujenhl7-siirtoon[e6/l] (UNDECIDED, deciles 0.1-12.6 e6/l resembling epithelial cells); options: 3000850 Epithelial cells [#/volume] in Urine if a Finnish lab confirms the analyte; 3029287 Urinalysis microscopic panel	227		Code 'virtsansolujenhl7-siirtoon' specifies generic urine cells ('virtsan solujen') without specifying cell type; candidate list has no 'Cells [#/volume] in Urine' concept, and 43054874 is in Body fluid (wrong specimen)	
 hi-virus,antigeenijavasta-aineet,seerumista(akkred.)		1091714			136	high	HIV 1+2 Ab+HIV1 p24 Ag bcs TEST_NAME 'hi-virus,antigeenijavasta-aineet,seerumista(akkred.)' ; [Presence] bcs pos_neg_p NEG 98% ; in Serum or Plasma bcs 'seerumista' in TEST_NAME ; no method bcs no method stated in code	40760007 HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay: Same component, property and system with by Immunoassay and 6.8M record_count, whereas 1091714 has 0 records
 pt-notto2		0	UNDECIDED	Suggest IGNORE (Sample collection/processing code): patient sampling (näytteenotto) 2, not a lab result; no value; as pt-notto3[] and pt-notto4[] (IGNORE)	104		Local administrative/procedure code for patient specimen collection (pt-notto2 = potilaan näytteenotto), not a laboratory measurement, and no candidate fits.	
 s-nglym6e	u/ml	40768460			147	high	Soybean native (nGly m) 6 IgE Ab bcs LongName S -Soijapapu, natiivi (nGly m 6, f432), IgE vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [0..1.9] ; in Serum bcs S- prefix in TEST_NAME and LongName	
@@ -12066,7 +12066,7 @@ s-omega-6-rasvahapot	mmol/l	3032337			176	high	Omega 6 fatty acids (w6) bcs TEST
 s-omega-6-rasvahappojensuhdekokonaisrasvahappoi	%	0	UNDECIDED	Serum omega-6 fatty acids as % of total fatty acids (deciles 34.3-42), as s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%] 36305503; the target has no Omega 6 fatty acids/total fatty acids fraction (%) concept and none exists in LOINC (Hecate); options: a fraction concept if one is added to the target; the [Moles/volume] concept has the wrong property: 3032337	176		Omega-6 fatty acids as a percentage of total fatty acids (% in UNIT, values 34.3-42); candidates only offer Omega 6 fatty acids [Moles/volume] (3032337) and no percentage or ratio concept	
 u-kemseu,nit		3021601			9	medium	Nitrite bcs nit ; [Presence] bcs value_missing_p 100% and POS 9% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)	3042812 Nitrite [Presence] in Urine: Plain Nitrite [Presence] in Urine without method if kemseu is not treated as stating Test strip.
 -hr16nho		40764133			66	medium	Human papilloma virus 16 DNA bcs hr16nh in -hr16nho ; [Presence] bcs -o suffix and pos_neg_p NEG 92% ; in Specimen bcs leading - states no specific specimen ; by NAA with probe detection bcs nh suffix indicates nucleic acid amplification	46236100 Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection: Same analyte in Cervix, which is the most common clinical specimen for high-risk HPV testing and has higher record_count, though Cervix is not stated in -hr16nho.
--papilloomavirus,muusuurenriskintyyppi,nuklei		0			214		Code specifies other high-risk HPV type nucleic acid (muusuurenriskintyyppi,nuklei); no high-risk or other-high-risk HPV DNA concept is in the candidate list.	
+-papilloomavirus,muusuurenriskintyyppi,nuklei		46236080			214		Code specifies other high-risk HPV type nucleic acid (muusuurenriskintyyppi,nuklei); no high-risk or other-high-risk HPV DNA concept is in the candidate list.	
 -papilloomavirus,tyyppi16,nukleiinihappo(kval)		40764133			163	high	Human papilloma virus 16 DNA bcs papilloomavirus,tyyppi16,nukleiinihappo ; [Presence] bcs (kval) and NEG 98% ; in Specimen bcs leading - prefix for unspecified specimen ; by NAA with probe detection bcs nukleiinihappo	
 -papilloomavirus,tyyppi18,nukleiinihappo(kval)		40764134			163	high	Human papilloma virus 18 DNA bcs papilloomavirus,tyyppi18,nukleiinihappo ; [Presence] bcs (kval) and NEG 97% ; in Specimen bcs leading - prefix for unspecified specimen ; by NAA with probe detection bcs nukleiinihappo	
 ab-hemoglobiini,kokonais-	g/l	3002173			256	high	Hemoglobin bcs hemoglobiini,kokonais- in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 93-152 ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood	
@@ -12148,7 +12148,7 @@ til.yks.		0	UNDECIDED	Suggest IGNORE (Non-test metadata/admin field): ordering u
 u-tutk-1,leuk-0		3000348			82	medium	Leukocyte esterase bcs leuk in u-tutk-1,leuk-0 (dipstick leukocyte pad) ; [Presence] bcs -0 (qualitative -O) and POS 40% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel	3045414 Leukocytes [Presence] in Urine: Methodless Leukocytes [Presence] in Urine if mapped strictly to Leukocytes without assuming dipstick esterase
 u-tutk-1,nitr-0		3021601			82	medium	Nitrite bcs nitr in u-tutk-1,nitr-0 ; [Presence] bcs -0 (qualitative -O) and POS 13% in pos_neg_p ; in Urine bcs u- prefix ; by Test strip bcs tutk-1 denotes the Finnish urine dipstick screening panel	3042812 Nitrite [Presence] in Urine: Methodless Nitrite [Presence] in Urine if tutk-1 is not treated as explicitly stating Test strip
 v-hb		3004119			26	high	Hemoglobin bcs hb in v-hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs deciles 109-163 g/L ; in Venous blood bcs v- prefix ; no method stated	
--humanpapillomavirusgenotyyppimuupatogeeninenhpv		0			214		Code specifies other pathogenic HPV (muupatogeeninenhpv, i.e. pooled non-16/18 high-risk HPV); no high-risk or other-high-risk HPV DNA concept is in the candidate list, and generic HPV DNA would misrepresent negative results when HPV 16 or 18 is positive.	
+-humanpapillomavirusgenotyyppimuupatogeeninenhpv		46236080			214		Code specifies other pathogenic HPV (muupatogeeninenhpv, i.e. pooled non-16/18 high-risk HPV); no high-risk or other-high-risk HPV DNA concept is in the candidate list, and generic HPV DNA would misrepresent negative results when HPV 16 or 18 is positive.	
 -sytokiir		3025986			109	medium	Microscopic observation bcs syto in -sytokiir ; [Identifier] bcs qualitative cytology with A[19] flags ; in Specimen bcs no specimen stated in -sytokiir ; by Cyto stain bcs sytokiir denotes urgent cytology	
 as-baktvr		3033336			183	medium	Microscopic observation [Identifier] bcs baktvr and analyte_meaning Bakteeri, värjäys ; in Peritoneal fluid bcs as- prefix meaning Ascitic fluid ; by Gram stain bcs vr (värjäys) for bacteria implies Gram stain though not literally stated	
 bakteeri,viljely,ysköksestä		3023419			184	high	Bacteria identified bcs TEST_NAME contains bakteeri ; in Sputum bcs ysköksestä in TEST_NAME ; by Culture bcs viljely in TEST_NAME	
@@ -12236,8 +12236,8 @@ s-fenytv	umol/l	3009264			119	high	Phenytoin Free bcs LongName S -Fenytoiini, va
 ts-aa-o		3011035			188	medium	Amyloid A component Ag bcs 'aa' in TEST_NAME and 'Amyloidi' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and '(kval)' in LongName ; in Tissue bcs 'ts-' prefix_meaning Tissue ; by Immune stain bcs immunohistochemistry is standard for qualitative tissue AA amyloid and no methodless candidate exists	doubt: Method 'by Immune stain' is inferred from clinical practice rather than explicitly stated in TEST_NAME or LongName
 u-leuk-pika		3045414			34	high	Leukocytes bcs leuk in TEST_NAME ; [Presence] bcs pos_neg_p NEG 55%, value_missing_p 62.86, and integer value_deciles 1 to 4 representing ordinal dipstick grades ; in Urine bcs u- prefix	
 -sieni,natiivivalmiste		40758434			245	medium	Fungus bcs sieni in TEST_NAME ; [Presence] bcs NEG 54% in pos_neg_p and N[211] in test_outcome ; in Specimen bcs leading hyphen with no specimen prefix ; by KOH preparation bcs natiivivalmiste (fungal native wet mount preparation)	1091634 Fungus [Presence] in Specimen: Method-free Fungus [Presence] in Specimen if natiivivalmiste was unstained wet mount without KOH
-hpv-gt16aptimapanther,apututkimustulostensiirtoon		0			227	high	Human papilloma virus 16 E6+E7 mRNA bcs 'hpv-gt16aptimapanther' (Hologic Aptima HPV targets E6/E7 mRNA; out-of-target gap as no in_target HPV 16 mRNA concept exists) ; [Presence] bcs pos_neg_p 'POS 19%, NEG 81%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther assay	
-hpv-gt18-45aptimapanther,apututkimustulostensiirtoon		0			227	high	Human papilloma virus 18+45 E6+E7 mRNA bcs 'hpv-gt18-45aptimapanther' (Hologic Aptima HPV targets E6/E7 mRNA; out-of-target gap as no in_target Specimen concept exists) ; [Presence] bcs pos_neg_p 'POS 13%, NEG 87%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther assay	
+hpv-gt16aptimapanther,apututkimustulostensiirtoon		42528601			227	high	Human papilloma virus 16 E6+E7 mRNA bcs 'hpv-gt16aptimapanther' (Hologic Aptima HPV targets E6/E7 mRNA; out-of-target gap as no in_target HPV 16 mRNA concept exists) ; [Presence] bcs pos_neg_p 'POS 19%, NEG 81%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther assay	
+hpv-gt18-45aptimapanther,apututkimustulostensiirtoon		46235476			227	high	Human papilloma virus 18+45 E6+E7 mRNA bcs 'hpv-gt18-45aptimapanther' (Hologic Aptima HPV targets E6/E7 mRNA; out-of-target gap as no in_target Specimen concept exists) ; [Presence] bcs pos_neg_p 'POS 13%, NEG 87%' ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther assay	
 li-perust2		40757361			43	low	Cell count and Diff panel with Gluc and Prot bcs -perust2 (tube 2 basic CSF panel) ; - Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)	3044290 Cell count panel - Cerebral spinal fluid: Cell count panel - Cerebral spinal fluid if numbered li-perust2 orders only cell count on tube 2; 3044298 Cell count and Differential panel - Cerebral spinal fluid: Cell count and Differential panel - Cerebral spinal fluid if tube 2 covers cell count and differential
 pt-abiras		46237026			237	medium	Ankle-brachial index bcs pt-abiras in TEST_NAME and Alaraajavaltimoiden verenkierron mittaus in analyte_meaning ; post-exercise qualifier bcs rasituksen yhteydessa in analyte_meaning is absent from candidates	40489833 Ankle brachial pressure index: SNOMED Ankle brachial pressure index, also missing the post-exercise qualifier.; doubt: Code specifies exercise (rasituksen yhteydessa), which is absent from the candidate concept.
 s-ribosomip-proteiini,vasta-aineet,immunoblott		40759851			153	high	Ribosomal P Ab bcs TEST_NAME ribosomip-proteiini,vasta-aineet ; [Presence] bcs pos_neg_p NEG 100% and immunoblott ; in Serum bcs prefix s- (Serum) ; by Immunoblot bcs TEST_NAME immunoblott	
@@ -14076,7 +14076,7 @@ bakteeri,viljely1(salmonella,shigella,yersinia,campylobacter)		1259619			182	med
 cb-vekaos		3022313			75	medium	Gas panel bcs veka (blood gas) and os (partial/subset) in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood	
 e-plasnho		3050655			62	medium	Plasmodium sp DNA bcs plasnh (plas + nh nucleic acid) ; [Presence] bcs suffix o (qualitative) ; in Blood bcs prefix e- (Erythrocyte) has no RBC candidate so Blood is closest ; by NAA with probe detection bcs nh indicates nucleic acid amplification	3966798 Plasmodium sp DNA [Presence] in Blood by NAA with non-probe detection: NAA with non-probe detection if probe detection is not used; doubt: Prefix e- specifies Erythrocyte/Red Blood Cells rather than whole Blood
 hemoglobiini,uloste(kvant)		3024966			257	medium	Hemoglobin.gastrointestinal bcs hemoglobiini ; [Mass/mass] bcs (kvant), BELOW 58%, and Finnish standard ug/g ; in Stool bcs uloste	40761554 Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay: Alternative if reported as [Mass/volume] in buffer (ug/L) rather than [Mass/mass]
-hpvrefctgc		0			19		hpvrefctgc combines HPV (with reflex) and Chlamydia trachomatis + Neisseria gonorrhoeae; no candidate panel covers both HPV and Ct/Gc	
+hpvrefctgc		0	UNDECIDED	Suggest IGNORE (Bundled test package): hpvrefctgc orders HPV with reflex cytology (ref) together with Chlamydia trachomatis and Neisseria gonorrhoeae (ct, gc) nucleic acid tests, no value and no test_outcome; no concept covers HPV and Ct/Gc; options if mapped: 3966445 HPV cytology and high-risk genotypes panel - Cervix (loses Ct/Gc) or 40766734 C trachomatis+N gonorrhoeae DNA (loses HPV)	19		hpvrefctgc combines HPV (with reflex) and Chlamydia trachomatis + Neisseria gonorrhoeae; no candidate panel covers both HPV and Ct/Gc	
 l-segm	%	3017354			129	high	Segmented neutrophils/Leukocytes bcs 'l-' + 'segm', UNIT '%', deciles 8-74, and reference ranges 40-75 ; in Blood bcs leukocyte differential in blood ; no method stated in 'l-segm'	
 li-samesup		3005920			62	medium	Turbidity bcs same ; [Presence] Qualitative bcs sameus without numeric values ; of Cerebral spinal fluid bcs prefix li- (supernatant qualifier sup is not represented)	3029810 Clarity of Cerebral spinal fluid: Clarity of Cerebral spinal fluid is an alternative qualitative clarity concept; doubt: Suffix sup (supernatant) is not distinguished from native CSF in this concept
 ly-t-cd3,t-solujenosuus	%	1175426			133	medium	CD3 cells bcs t-cd3,t-solujenosuus ; /Lymphocytes bcs ly- prefix, UNIT %, and deciles 63-93 ; in Blood bcs specimen not stated in code, inferred from peripheral lymphocyte subset panel	3022533 CD3 cells/cells in Blood: CD3 cells/cells in Blood has 793,800 records in OHDSI, though Lymphocytes is the explicit denominator.
@@ -14231,7 +14231,7 @@ kalsium,ionisoitunut		3021347			186	low	Calcium.ionized bcs kalsium,ionisoitunut
 kol-hdl/kol	ratio	3023884			132	medium	Cholesterol in HDL/Cholesterol.total bcs kol-hdl/kol and deciles 0.2-0.44 ; [Molar ratio] bcs UNIT mmol/l contradicts deciles 0.2-0.44 so unit is distrusted and Finnish cholesterol is molar ; no specimen stated in code	3023884 Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma: Mass ratio is numerically identical to molar ratio, has 5.1M records and target_unit 1 instead of /10*3.
 ly-b-cd19,b-solujenosuus	%	1092118			133	medium	CD19 cells bcs b-cd19,b-solujenosuus ; /Lymphocytes bcs ly- prefix (Lymphocyte), UNIT %, and deciles 0-11 ; in Blood bcs specimen not stated in code, inferred from peripheral lymphocyte subset test	3016228 CD19 cells/cells in Blood: CD19 cells/cells in Blood has 204,270 records in OHDSI, though Lymphocytes is the explicit denominator.
 oskhi-r		37165677			234	low	Airway resistance using impulse oscillometry bcs TEST_NAME oskhi-r and LongName Oskillometrisen hengityselimistön impedanssi, altistus (SNOMED concept chosen as no LOINC oscillometry candidate exists, though challenge qualifier altistus and full impedance are not captured)	doubt: Impedance panel with challenge is missing from LOINC candidates, SNOMED concept covers only airway resistance by impulse oscillometry.
-papilloomavirus,nukleiinihappo,suurenriskin(kval)		0			163		search returned no high-risk HPV DNA [Presence] concept in Specimen ; TEST_NAME specifies suurenriskin(kval), whereas 3029511 omits high risk and 36031337 is a Cervix panel	
+papilloomavirus,nukleiinihappo,suurenriskin(kval)		3029511			163		search returned no high-risk HPV DNA [Presence] concept in Specimen ; TEST_NAME specifies suurenriskin(kval), whereas 3029511 omits high risk and 36031337 is a Cervix panel	
 pt-glomerulussuodosnopeus,estimoitukystatiinic:stä	ml/min/173m2	3029859			199	high	Glomerular filtration rate bcs pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and values [14..84.42] ; in Serum, Plasma or Blood bcs prefix pt- ; by Cystatin C-based formula bcs kystatiinic:stä in TEST_NAME	
 respiratorisetmikrobit,nukleiinihaponosoittaminen(kval)		37021212			164	medium	Respiratory pathogens DNA and RNA panel bcs respiratorisetmikrobit ; in Respiratory system specimen bcs no specimen stated in code but respiratory pathogens implies respiratory system specimen ; by NAA with probe detection bcs nukleiinihaponosoittaminen(kval)	647875 Respiratory pathogens DNA and RNA panel - Specimen by NAA with non-probe detection: Uses unspecified Specimen matching the code, but is non-probe detection and not in_target; 3029826 Respiratory pathogens DNA and RNA 12a panel - Specimen by NAA with probe detection: Uses unspecified Specimen with probe detection, but specifies 12a panel which is not stated in the code
 s-eläiner		3017617			115	medium	same concept as s-eläiner[u/ml], the TEST_NAME with a unit	doubt: Code does not explicitly list the 4 species or Multidisk method, and unit is missing
@@ -14603,7 +14603,7 @@ bm-molbiot		3029547			131	low	Molecular diagnostic overall interpretation bcs 'm
 cp-glukpaa	mmol/l	3013826			24	medium	Glucose bcs gluk in cp-glukpaa ; [Moles/volume] bcs UNIT mmol/l ; in Capillary blood bcs c in cp-glukpaa (no methodless fasting capillary concept exists in candidates)	3017703 Fasting glucose [Moles/volume] in Capillary blood by Glucometer: Captures fasting (paa = paasto), though it adds by Glucometer which is not stated in the code; 3018251 Fasting glucose [Moles/volume] in Serum or Plasma: Captures fasting and plasma, but loses Capillary specimen
 f-transfo		4291178			262	low	Lymphocyte blast cell transformation assay bcs analyte_meaning Lymfoblastitransformaatio and pos_neg_p NEG 70% with test_outcome A[29] ; no LOINC candidate for lymphocyte transformation is present so SNOMED assay concept fits ; prefix f- decoded as Feces is biologically implausible here	4069828 Lymphocyte transformation, PHA: Could be PHA-stimulated lymphocyte transformation if mitogen is PHA; 4061319 Lymphocyte transformation, antigen induced: Could be antigen-induced lymphocyte transformation if stimulated by specific antigen; 4285572 Lymphocyte transformation, spontaneous blastogenesis: Could be spontaneous blastogenesis if unstimulated
 gynekologisennäytteenotto		0			242		Not a laboratory test: gynekologisennäytteenotto is gynecological sample collection	
-hpvpapctgc		0			19		hpvpapctgc combines HPV, Pap (cervical cytology), and Chlamydia trachomatis + Neisseria gonorrhoeae; no candidate panel covers both HPV/cytology and Ct/Gc	
+hpvpapctgc		0	UNDECIDED	Suggest IGNORE (Bundled test package): hpvpapctgc orders HPV, Pap cytology (pap) and Chlamydia trachomatis and Neisseria gonorrhoeae (ct, gc) nucleic acid tests together, no value and no test_outcome; no concept covers HPV/cytology and Ct/Gc; options if mapped: 3966445 HPV cytology and high-risk genotypes panel - Cervix (loses Ct/Gc) or 40766734 C trachomatis+N gonorrhoeae DNA (loses HPV)	19		hpvpapctgc combines HPV, Pap (cervical cytology), and Chlamydia trachomatis + Neisseria gonorrhoeae; no candidate panel covers both HPV/cytology and Ct/Gc	
 immunoglobuliinig,alaluokat		3050039			260	medium	IgG subclass panel bcs TEST_NAME is immunoglobuliinig,alaluokat and value_missing_p is 100 ; [Mass/volume] bcs standard reporting for IgG subclasses in Finland is g/l ; - Serum bcs no specimen is stated in TEST_NAME and Serum is the candidate specimen	doubt: Specimen is not explicitly stated in TEST_NAME
 klr-tjj		4213739			242	medium	Cardiovascular stress test bcs klr-tjj and LongName Kliininen rasituskoe, työjohteinen ; using treadmill bcs juoksumatto	4098518 Progressive exercise test on treadmill: Progressive exercise test on treadmill also matches incremental treadmill test (työjohteinen, juoksumatto)
 leukosyytit,vasta-aineet,seerumista		3042733			203	low	HLA Ab bcs leukosyytit,vasta-aineet (Finnish leukocyte antibodies typically denotes HLA antibodies) ; [Presence] bcs no unit or values ; in Serum bcs seerumista	3043889 HLA Ab in Serum: Could be percentage PRA (HLA Ab in Serum, target_unit %) if quantified.; 3001307 Neutrophil Ab [Presence] in Serum: Could be Neutrophil Ab [Presence] in Serum if granulocyte/neutrophil antibodies rather than HLA antibodies were tested.
@@ -17662,8 +17662,8 @@ y.pse1aba		0
 y.pse1abg		0						
 -c19nho		0						
 -dmriski	%	0						
--humanpapillomavirusgenotyyppia		0						
--humanpapillomavirusgenotyyppib		0						
+-humanpapillomavirusgenotyyppia		1259531						
+-humanpapillomavirusgenotyyppib		1091437						
 -legionella,viljely		0						
 -pan-dermatofyytti,nukleiinihappo		0						
 21625		0						
@@ -17863,9 +17863,9 @@ gp210		0
 hb(päiv.hoitaja)	g/l	0						
 hepatiittie-virus,igg-vasta-aineet		0						
 hevonen(hilse)igevasta-aineet	u/ml	0						
-hpv-genotyyppi16,osatutkimus		0						
-hpv-genotyyppi18,osatutkimus		0						
-humanpapillomavirusgenotyyppi45		0						
+hpv-genotyyppi16,osatutkimus		40764133						
+hpv-genotyyppi18,osatutkimus		40764134						
+humanpapillomavirusgenotyyppi45		40764141						
 insuliininkaltainenkasvutekijä1,seerumista	nmol/l	0						
 kalsium(4598p-ca),osatutkimus	mmol/l	0						
 koiranhilse(e5),ige-vasta-aineet		0						
@@ -20209,8 +20209,8 @@ haemophilusinfluenzae,nukleiinihaponosoitusosatutk.		0
 happoemästasejahappi,valtimoverestä		0						
 hemoglobiini(kval,hemolex)		0						
 hsort		0						
-humanpapillomavirusgenotyyppi16		0						
-humanpapillomavirusgenotyyppi18		0						
+humanpapillomavirusgenotyyppi16		40764133						
+humanpapillomavirusgenotyyppi18		40764134						
 huumenotto		0						
 huumepika		0						
 hyytymiserikoistutkimus,plasma		0						
@@ -20567,7 +20567,7 @@ fp-aaa		0
 fp-gluk-p3		0						
 glukras-0		0						
 haemophilusinfluenzae,nukleinihappo(kval),likvori		0						
-hpv-genotyyppi,osatutkimus		0						
+hpv-genotyyppi,osatutkimus		3049514						
 igepujo/grabo		0						
 immunoglobuliinig,oligoklonaalinen,likvor		0						
 immunohistokemiallinenvärjäys4-7		0						
@@ -22248,9 +22248,9 @@ hevosenhilse(e3),ige-vasta-aineet		0
 hoiopiaa-o		0						
 hoitml		0						
 homepöly,iggvasta-aineet		0						
-hpv-genotyyppi45,osatutkimus		0						
-hpv-genotyyppia,osatutkimus		0						
-hpv-genotyyppib,osatutkimus		0						
+hpv-genotyyppi45,osatutkimus		40764141						
+hpv-genotyyppia,osatutkimus		1259531						
+hpv-genotyyppib,osatutkimus		1091437						
 humanimmunodeficiencyvirus,antigeeni		0						
 huumeseula(ds5)+bupre-0		0						
 huumeseulonta6,virtsasta		0						
@@ -22652,7 +22652,7 @@ vuototaipumuksenselvittely,plasmasta		0
 vzvag		0						
 -audiogram		0						
 -dermatofyytit,nukleiinihappo(kval)		0						
--humanpapillomavirusgenotyyppi45		0						
+-humanpapillomavirusgenotyyppi45		40764141						
 -liik.ab		0						
 -liik.abc		0						
 -puumala-virus,iggvasta-aineet		0						
@@ -23269,7 +23269,7 @@ zb-biodna		0
 -infbnh		0						
 -influenssabvirus,antigeeni		0						
 -leisnho		0						
--papilloomavirus,nukleiinihappo,suurenriskin(kval)		0						
+-papilloomavirus,nukleiinihappo,suurenriskin(kval)		3029511						
 -s-c-anca-vasta-aineet,pika		0						
 -s-myeloperoksidaasi,vasta-aineet,pika		0						
 -s-p-anca-vasta-aineet,pika		0						
@@ -23371,8 +23371,8 @@ hepatitisbvirus,c-antigeeni,vasta-ai		0
 hiv,antigeenijavasta-aineet,yhdistelmätutkimus		0						
 hla2		0						
 hoiastmate		0						
-humanpapillomavirusgenotyyppia		0						
-humanpapillomavirusgenotyyppib		0						
+humanpapillomavirusgenotyyppia		1259531						
+humanpapillomavirusgenotyyppib		1091437						
 huumeds5b		0						
 hyaliinilieriöt	e6/l	0						
 hyytymistekijäv,plasmasta	%	0						
@@ -24808,7 +24808,7 @@ hladr+,cd38+(aktivoituneet)cd4t-solut	%	0
 hladr+,cd38+(aktivoituneet)cd8t-solut	%	0						
 hoihcg-0		0						
 holter-ekg24h		0						
-humanpapillomavirusgenotyyppimuupatogeeninenhpv		0						
+humanpapillomavirusgenotyyppimuupatogeeninenhpv		46236080						
 huoleton		0						
 huume-jalääkeainetutkimus,semikvantitatiivinen,virtsasta		0						
 huume-jalääkeinetutkimus,laaja,varmistus		0						
@@ -26338,9 +26338,9 @@ p-vrabtu4		0
 pakettib-hba1c		0						
 pakettis-k		0						
 papilloomavirus,(hpv),highrisk,dna-osoitus(kval)		0						
-papilloomavirus,muusuurenriskintyyppi,nukleii		0						
-papilloomavirus,tyyppi16,nukleiinihappo(kval)		0						
-papilloomavirus,tyyppi18,nukleiinihappo(kval)		0						
+papilloomavirus,muusuurenriskintyyppi,nukleii		46236080						
+papilloomavirus,tyyppi16,nukleiinihappo(kval)		40764133						
+papilloomavirus,tyyppi18,nukleiinihappo(kval)		40764134						
 paprika	u/ml	0						
 paraneoplastistenneurologistensyndroomienimmunologiset		0						
 penicillium(5lajia),iggvasta-aineet	mg/l	0						

@@ -560,10 +560,10 @@ NOT-MAPPED	-humaanimetapneumovirusantigeeni				0
 NOT-MAPPED	-humanherpesvirus6,nukleiinihappo(kval)				0															
 MAPPED	-humanpapillomavirusgenotyyppi16				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
 MAPPED	-humanpapillomavirusgenotyyppi18				40764134		61373-7	Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18 DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-humanpapillomavirusgenotyyppi45				0															
-NOT-MAPPED	-humanpapillomavirusgenotyyppia				0															
-NOT-MAPPED	-humanpapillomavirusgenotyyppib				0															
-NOT-MAPPED	-humanpapillomavirusgenotyyppimuupatogeeninenhpv				0															
+MAPPED	-humanpapillomavirusgenotyyppi45				40764141		61380-2	Human papilloma virus 45 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 45 DNA	Presence or Threshold					isQualitative			
+MAPPED	-humanpapillomavirusgenotyyppia				1259531		104170-6	Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+52+58 DNA	Presence or Threshold					isQualitative			
+MAPPED	-humanpapillomavirusgenotyyppib				1091437		106051-6	Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 35+39+51+56+59+66+68 DNA	Presence or Threshold					isQualitative			
+MAPPED	-humanpapillomavirusgenotyyppimuupatogeeninenhpv				46236080		77375-4	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA	Presence or Threshold					isQualitative			
 MAPPED	-hvag				40757376		54245-6	Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence	LOINC	FALSE	Respiratory virus Ag	Presence or Identity								
 NOT-MAPPED	-hvnho				0															
 MAPPED	-hygvi				3002619		6463-4	Bacteria identified in Specimen by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
@@ -1058,9 +1058,9 @@ MAPPED	-papilloomavirus(hpv),nukleiinihappo(kval),suu				3029511		49891-5	Human 
 MAPPED	-papilloomavirus(hpv),suurenriskin,dna-osoitus				3032431		49896-4	Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-papilloomavirus,genotyypinmääritys				0															
 MAPPED	-papilloomavirus,muukorkeanriskintyyppi				46236080		77375-4	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-papilloomavirus,muusuurenriskintyyppi,nuklei				0															
+MAPPED	-papilloomavirus,muusuurenriskintyyppi,nuklei				46236080		77375-4	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-papilloomavirus,nukleiinihappo(kval)				0															
-NOT-MAPPED	-papilloomavirus,nukleiinihappo,suurenriskin(kval)				0															
+MAPPED	-papilloomavirus,nukleiinihappo,suurenriskin(kval)				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 MAPPED	-papilloomavirus,tyyppi16				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
 MAPPED	-papilloomavirus,tyyppi16,nukleiinihappo(kval)				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
 MAPPED	-papilloomavirus,tyyppi18				40764134		61373-7	Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18 DNA	Presence or Threshold					isQualitative			
@@ -10408,14 +10408,14 @@ MAPPED	homokysteiini				3016724		13965-9	Homocysteine [Moles/volume] in Serum or
 MAPPED	hpv+nestepapa,refleksitutkimus				3966445		101822-5	Human papilloma virus cytology and high-risk genotypes panel - Cervix	LOINC	TRUE	Human papilloma virus cytology and high-risk genotypes panel	-					panel			
 MAPPED	hpv+nestepapayhdistelmä				3966445		101822-5	Human papilloma virus cytology and high-risk genotypes panel - Cervix	LOINC	TRUE	Human papilloma virus cytology and high-risk genotypes panel	-					panel			
 NOT-MAPPED	hpv,papa,gcnho,chtrnho				0															
-NOT-MAPPED	hpv-genotyyppi,osatutkimus				0															
-NOT-MAPPED	hpv-genotyyppi16,osatutkimus				0															
-NOT-MAPPED	hpv-genotyyppi18,osatutkimus				0															
-NOT-MAPPED	hpv-genotyyppi45,osatutkimus				0															
-NOT-MAPPED	hpv-genotyyppia,osatutkimus				0															
-NOT-MAPPED	hpv-genotyyppib,osatutkimus				0															
-NOT-MAPPED	hpv-gt16aptimapanther,apututkimustulostensiirtoon				0															
-NOT-MAPPED	hpv-gt18-45aptimapanther,apututkimustulostensiirtoon				0															
+MAPPED	hpv-genotyyppi,osatutkimus				3049514		48560-7	Human papilloma virus genotype [Identifier] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus genotype	Presence or Identity								
+MAPPED	hpv-genotyyppi16,osatutkimus				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
+MAPPED	hpv-genotyyppi18,osatutkimus				40764134		61373-7	Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18 DNA	Presence or Threshold					isQualitative			
+MAPPED	hpv-genotyyppi45,osatutkimus				40764141		61380-2	Human papilloma virus 45 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 45 DNA	Presence or Threshold					isQualitative			
+MAPPED	hpv-genotyyppia,osatutkimus				1259531		104170-6	Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+52+58 DNA	Presence or Threshold					isQualitative			
+MAPPED	hpv-genotyyppib,osatutkimus				1091437		106051-6	Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 35+39+51+56+59+66+68 DNA	Presence or Threshold					isQualitative			
+MAPPED	hpv-gt16aptimapanther,apututkimustulostensiirtoon				42528601		82456-5	Human papilloma virus 16 E6+E7 mRNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 E6+E7 mRNA	Presence or Threshold					isQualitative			
+MAPPED	hpv-gt18-45aptimapanther,apututkimustulostensiirtoon				46235476		75694-0	Human papilloma virus 18+45 E6+E7 mRNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18+45 E6+E7 mRNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	hpv16osatutkimus				0															
 NOT-MAPPED	hpv18osatutkimus				0															
 MAPPED	hpvaptimapanther,apututkimustulostensiirtoon				36660114		94425-6	Human papilloma virus E6+E7 mRNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus E6+E7 mRNA	Presence or Threshold					isQualitative			
@@ -10429,8 +10429,8 @@ NOT-MAPPED	hpvnhoj				0
 MAPPED	hpvnhojarefnestepapa				3966445		101822-5	Human papilloma virus cytology and high-risk genotypes panel - Cervix	LOINC	TRUE	Human papilloma virus cytology and high-risk genotypes panel	-					panel			
 NOT-MAPPED	hpvohrosatutkimus				0															
 MAPPED	hpvpapa				3966445		101822-5	Human papilloma virus cytology and high-risk genotypes panel - Cervix	LOINC	TRUE	Human papilloma virus cytology and high-risk genotypes panel	-					panel			
-NOT-MAPPED	hpvpapctgc				0															
-NOT-MAPPED	hpvrefctgc				0															
+UNDECIDED	hpvpapctgc				0	Suggest IGNORE (Bundled test package): hpvpapctgc orders HPV, Pap cytology (pap) and Chlamydia trachomatis and Neisseria gonorrhoeae (ct, gc) nucleic acid tests together, no value and no test_outcome; no concept covers HPV/cytology and Ct/Gc; options if mapped: 3966445 HPV cytology and high-risk genotypes panel - Cervix (loses Ct/Gc) or 40766734 C trachomatis+N gonorrhoeae DNA (loses HPV)														
+UNDECIDED	hpvrefctgc				0	Suggest IGNORE (Bundled test package): hpvrefctgc orders HPV with reflex cytology (ref) together with Chlamydia trachomatis and Neisseria gonorrhoeae (ct, gc) nucleic acid tests, no value and no test_outcome; no concept covers HPV and Ct/Gc; options if mapped: 3966445 HPV cytology and high-risk genotypes panel - Cervix (loses Ct/Gc) or 40766734 C trachomatis+N gonorrhoeae DNA (loses HPV)														
 MAPPED	hpvrefpapa				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 MAPPED	hpvseul				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	hsort				0															
@@ -10450,12 +10450,12 @@ NOT-MAPPED	humanimmunodeficiencyvirus,antigeeni				0
 MAPPED	humanimmunodeficiencyvirus,antigeenijavasta-				1091714		105080-6	HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma	LOINC	FALSE	HIV 1+2 Ab+HIV1 p24 Ag	Presence or Threshold					isQualitative			
 MAPPED	humanimmunodeficiencyvirus,antigeenijavasta-aineet,yhd				1091714		105080-6	HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma	LOINC	FALSE	HIV 1+2 Ab+HIV1 p24 Ag	Presence or Threshold					isQualitative			
 MAPPED	humanmetapneumovirus,ag				40763480		60425-6	Human metapneumovirus Ag [Presence] in Specimen	LOINC	FALSE	Human metapneumovirus Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	humanpapillomavirusgenotyyppi16				0															
-NOT-MAPPED	humanpapillomavirusgenotyyppi18				0															
-NOT-MAPPED	humanpapillomavirusgenotyyppi45				0															
-NOT-MAPPED	humanpapillomavirusgenotyyppia				0															
-NOT-MAPPED	humanpapillomavirusgenotyyppib				0															
-NOT-MAPPED	humanpapillomavirusgenotyyppimuupatogeeninenhpv				0															
+MAPPED	humanpapillomavirusgenotyyppi16				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
+MAPPED	humanpapillomavirusgenotyyppi18				40764134		61373-7	Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18 DNA	Presence or Threshold					isQualitative			
+MAPPED	humanpapillomavirusgenotyyppi45				40764141		61380-2	Human papilloma virus 45 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 45 DNA	Presence or Threshold					isQualitative			
+MAPPED	humanpapillomavirusgenotyyppia				1259531		104170-6	Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+52+58 DNA	Presence or Threshold					isQualitative			
+MAPPED	humanpapillomavirusgenotyyppib				1091437		106051-6	Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection	LOINC	FALSE	Human papilloma virus 35+39+51+56+59+66+68 DNA	Presence or Threshold					isQualitative			
+MAPPED	humanpapillomavirusgenotyyppimuupatogeeninenhpv				46236080		77375-4	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	humant-cellleukemia-virus(htlv),vasta-aineet,seerumista				0															
 NOT-MAPPED	hummeri	u/ml	u/ml		0															
 NOT-MAPPED	huoleton				0															
@@ -16777,14 +16777,14 @@ MAPPED	papilloomavirus(hpv),suurenriskin,mrna-osoitus				36660114		94425-6	Human
 NOT-MAPPED	papilloomavirus(hpv),tyypitys				0															
 NOT-MAPPED	papilloomavirus,(hpv),highrisk,dna-osoitus(kval)				0															
 NOT-MAPPED	papilloomavirus,genotyypinmääritys				0															
-NOT-MAPPED	papilloomavirus,muusuurenriskintyyppi,nukleii				0															
+MAPPED	papilloomavirus,muusuurenriskintyyppi,nukleii				46236080		77375-4	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA	Presence or Threshold					isQualitative			
 MAPPED	papilloomavirus,nukleiinihappo(kval)				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	papilloomavirus,nukleiinihappo(kval),suurenriskin,vainnaistennäytteet				0															
 MAPPED	papilloomavirus,nukleiinihappo,(kval)				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	papilloomavirus,nukleiinihappo,suurenriskin(kval)				0															
+MAPPED	papilloomavirus,nukleiinihappo,suurenriskin(kval)				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 MAPPED	papilloomavirus,seulonta				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	papilloomavirus,tyyppi16,nukleiinihappo(kval)				0															
-NOT-MAPPED	papilloomavirus,tyyppi18,nukleiinihappo(kval)				0															
+MAPPED	papilloomavirus,tyyppi16,nukleiinihappo(kval)				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
+MAPPED	papilloomavirus,tyyppi18,nukleiinihappo(kval)				40764134		61373-7	Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18 DNA	Presence or Threshold					isQualitative			
 MAPPED	papiloomavirusseulonta				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 MAPPED	pappakmom	ratio	ratio		46235831		76348-2	Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma	LOINC	FALSE	Pregnancy associated plasma protein A^^adjusted	Multiple of the median				1	lab2clean	1	1	
 MAPPED	pappakmom		ratio	This is a statistical value. It's a deviation from the median. ratio is the best we have	46235831		76348-2	Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma	LOINC	FALSE	Pregnancy associated plasma protein A^^adjusted	Multiple of the median				1	lab2clean	1	1	
@@ -26518,7 +26518,7 @@ NOT-MAPPED	tcrg/d-cd3				0
 NOT-MAPPED	tcrgd-cd4	%	%		0															
 NOT-MAPPED	tcrgd-cd8	%	%		0															
 NOT-MAPPED	tebi				0															
-NOT-MAPPED	tehtyposantutk.rek.siirtoavarten	ug/l	ug/l		0															
+UNDECIDED	tehtyposantutk.rek.siirtoavarten	ug/l	ug/l		0	Unidentified analyte: tehtyposantutk.rek.siirtoavarten reads as a result done elsewhere and entered for register transfer (tehty ... tutk., rek. siirtoa varten), the analyte part (posan) is garbled; values in ug/l (deciles 0.4-2.2, no reference range, 281 subjects) fit PSA (s-psa[ug/l] 0.39-5.4) or free PSA (s-psa-v[ug/l] 0.4-1.59) but also other ug/l tests; options: 3013603 Prostate specific Ag [Mass/volume] in Serum or Plasma (as s-psa[ug/l]) or 3005013 free PSA (as s-psa-v[ug/l]) if a Finnish lab confirms the analyte, else Suggest IGNORE (Non-test metadata/admin field)														
 NOT-MAPPED	tekonivel-paketti				0															
 UNDECIDED	tekonivelpotilaanlaboratoriotutkimuspaketti				0	Suggest IGNORE (Bundled test package): laboratory test package for joint prosthesis (tekonivel) patients whose content is not stated; no value, no test_outcome; siblings tekonivelpotilaidentutkimus[], tekonivel-paketti[]; tark1/tark2 are IGNORE with this reason														
 NOT-MAPPED	tekonivelpotilaidentutkimus				0															
@@ -30095,7 +30095,7 @@ NOT-MAPPED	virtsansakka(u-sakka)				0
 NOT-MAPPED	virtsansokeri				0															
 NOT-MAPPED	virtsansokeri,vieritesti				0															
 UNDECIDED	virtsansolujenhl7-siirtoon	e6/l	e6/l		0	virtsansolujenhl7-siirtoon (urine cells for HL7 transfer) does not say which cell is counted; deciles 0.1-12.6 e6/l with ref 0-10 resemble epithelial cells (u-epiteelit[e6/l] 0.2-12.9 on 3000850), not leukocytes (u-leuk tail to 277) nor erythrocytes (ref 0-15/18); options: 3000850 Epithelial cells [#/volume] in Urine if a Finnish lab confirms the analyte; 3029287 Urinalysis microscopic panel														
-NOT-MAPPED	virtsansolujenhl7-siirtoon				0															
+UNDECIDED	virtsansolujenhl7-siirtoon				0	virtsansolujenhl7-siirtoon (urine cells for HL7 transfer) does not say which cell is counted; this unitless pair has all deciles 0 and test_outcome N[14] only; it follows virtsansolujenhl7-siirtoon[e6/l] (UNDECIDED, deciles 0.1-12.6 e6/l resembling epithelial cells); options: 3000850 Epithelial cells [#/volume] in Urine if a Finnish lab confirms the analyte; 3029287 Urinalysis microscopic panel														
 NOT-MAPPED	virtsanstixerytrosyytit				0															
 NOT-MAPPED	virtsanstixglukoosi				0															
 NOT-MAPPED	virtsanstixit				0															
