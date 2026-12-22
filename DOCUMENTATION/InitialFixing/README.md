@@ -1396,3 +1396,20 @@ class (IgA or IgG), and `satks,haj` (not identified). None is Suggest IGNORE. So
 effects.
 
 Result: 7 pairs MAPPED (8,669 records), 11 UNDECIDED (12,832 records; none Suggest IGNORE). NOT-MAPPED 15,874 -> 15,856.
+
+## values-and-genetics (`24e2f6a`)
+
+Pairs: `b-gal[mmol/l]`, `-glutamyylitransferaasi-desialotransferriini-indeksi[]`, `b-cd8-positiivisett-lymfosyytit[e6/l]`,
+`audit[]`, `saline[]`, `b-fibtem[]`, `c-solubl[]`, `s-hladsa[]`, `cyp4f2-`, `cyp3a5-`, `abcg2-geeninnukleotidivariaatiot,dna-tutkimus[]`,
+`-genpyy[]`, `-genläh[]`, `botnia[]`.
+
+The three long pharmacogenetic names are mapped to the concepts of their short codes `-cyp4f2`, `-cyp3a5`, `-abcg2` (same
+genotype values and flags; high), the CD8-positive T cell count to 3001405 as `b-t-cd8[e6/l]` (same deciles; high), the FIBTEM
+order to 40770392 Thromboelastography panel as `b-tem[]` and `b-rotem[]` (no FIBTEM panel in the target; medium), and blood
+galactose in mmol/l to 3007783 Galactose [Mass/volume] in Blood with a new concept rule mmol/l -> mg/L x 180.16 (the target has
+no Moles/volume in Blood concept; medium). The GGT-CDT index long name is left UNDECIDED as `gt-cdt-ind[]` (no index concept),
+`s-hladsa` with its options (the combined donor-specific concept is not in the target), and `botnia` as not identified. Five are
+UNDECIDED with Suggest IGNORE: `audit` (questionnaire score, as `mmse`), `saline` (negative control), `-genpyy` and `-genläh`
+(ordering fields) and `c-solubl` (cytology cell block). No Finnish source was found for B -Galaktoosi or botnia. No side effects.
+
+Result: 6 pairs MAPPED (5,665 records), 8 UNDECIDED (7,355 records; 5 Suggest IGNORE). NOT-MAPPED 15,856 -> 15,842.
