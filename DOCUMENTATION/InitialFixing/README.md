@@ -1359,3 +1359,21 @@ are not lab results and are left UNDECIDED with "Suggest IGNORE (Diagnostic proc
 and `pt-psmapet[]`. No side effects.
 
 Result: 1 pair MAPPED (77,083 records), 3 UNDECIDED (7,205 records; all Suggest IGNORE). NOT-MAPPED 15,904 -> 15,900.
+
+## myositis-antibodies (`8361b9e`)
+
+Pairs: `tif1y`, `-tif1y`, `s-tif1g-o`, `tif1y,vasta-aine`, `s-tif1y`, `sae1`, `-sae1`, `s-sae1-o`, `sae1,vasta-aine`,
+`s-sae1`, `nxp2`, `-nxp2`, `s-nxp2-o`, `nxp2,vasta-aine`, `s-nxp2`, `mda5,vasta-aine`, `s-mda5`, `s-mi-2a`, `s-mi-2b`,
+`s-ku72/86`, `s-kudosab`, `s-kudos,vasta-aineet`, `s-kudosvasta-aineet`, `s-leu-es`, `s-myosiittitutkimus,vasta-aineet`,
+`myosiittitutkimus,vasta-aineet`, all `[]`.
+
+The antibody codes are the results of one myositis line-blot panel (NEG/POS flags, no unit), with the same record counts
+as `mda5`, `mi-2a`, `mi-2b`, already MAPPED to the Presence by Line blot concepts. TIF1-gamma is mapped to 42528593 and
+SAE1 to 42529598 (Presence in Serum by Line blot; the methodless concepts are not in the target), and the extra orders of
+MDA5, Mi-2 alpha/beta and Ku to the concepts of their siblings (high). NXP2 is left UNDECIDED: its only concept, 648947
+NXP-2 Ab [Presence] in Serum or Plasma, is not in the target. The tissue autoantibody screen orders and the two myositis
+panel orders have no result of their own and no panel in the target (UNDECIDED, as `s-myosab`). `s-leu-es` is likely a
+leukocyte antibody order like `s-leu-eo` (3042733), but the abbreviation is not found in a Finnish catalogue (UNDECIDED).
+No side effects.
+
+Result: 15 pairs MAPPED (7,291 records), 11 UNDECIDED (7,411 records; none Suggest IGNORE). NOT-MAPPED 15,900 -> 15,874.
