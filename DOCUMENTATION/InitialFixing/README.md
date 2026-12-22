@@ -1538,3 +1538,25 @@ NOT-MAPPED, same kind: `verinäyte[]`, `b-edta2[]`, `p-edta2[]`, `s-extra2[]`, `
 
 Result: 0 pairs MAPPED, 26 UNDECIDED (16,218 records; 24 of them Suggest IGNORE, 14,915 records). NOT-MAPPED
 15,727 -> 15,701.
+
+## lab-tests-with-values-2 (`85e88f1`)
+
+Pairs: `s-glutamyylitransferaasi-desialotransferriini[]` and its GGT-CDT spellings (`:glutamyylitransferaasi-desialotransferriini-indeksi[]`,
+`glutamyylitransferaasi-desialotransferriini-indeksi[]` and `[1]`, `glutamyylitransferaasi-desialotransferriini-indeks[]`,
+`glutamyylitransferaasi-desialotransferriini,seerumista[]` and `[u/l]`, `glutamyylitransferaasi-desialortrasferriini[paketti]`,
+`glutamyylitransferaasi-desialotransf.indeksi[]`), `s-ige-sse[u/ml]`, `s-ige-pse[u/ml]`, `wbc-largecellcount[e9/l]`,
+`wbc-middlecellratio[%]`, `l-monosyytit+muut[%]`, `b-lymfosyytit,t-cd8-solut[e6/l]`, `p-proaika[s]`, `pt-gfre-cg[ml/min]`,
+`s-tati[nmol/l]`, `[ug/l]`, `[]`, `b-mxa[ug/l]`, `[]`, `ly-tbspppd[]`, `[spot/e6lymfos]`, `[sp/e6lym]`, `[spot/e6ly]`, and the siblings
+`troponiini[]`, `21622[]`, `11616[]`.
+
+The rows with no value follow their unit rows (`troponiini[]` to 3019800 Troponin T, `21622[]` and `11616[]` to 3026250
+Tacrolimus). The CD8 count follows `b-t-cd8[e6/l]` to 3001405, the prothrombin time in seconds `p-pt[s]` to 3034426, the
+3-part differential mid cells (`l-monosyytit+muut`, `wbc-middlecellratio`) `l-mid[%]` to 3013727 Leukocytes other/Leukocytes,
+and the large cell count (granulocytes) goes to 3035715. The allergen IgE results in u/ml go to 21492784 Miscellaneous
+allergen IgE Ab [Units/volume] as `s-allige[u/ml]` (round 2: 4018041 of their `[]` rows has no unit and gave
+MissingConversion). Left UNDECIDED, no concept in the target: the GGT-CDT index (as `gt-cdt-ind[]`), TATI (SPINK1), MxA protein,
+the PPD-stimulated gamma interferon spot count, and the unindexed Cockcroft-Gault clearance `pt-gfre-cg[ml/min]` (option:
+40771922 with a unit fix). None of the mapped pairs has enough values for the KS test; their deciles agree with the
+siblings. No side effects. Reported: `s-gt-cdt[]` (the same GGT-CDT index) is MAPPED to 3003031 CDT disialo %.
+
+Result: 10 pairs MAPPED (3,858 records), 19 UNDECIDED (5,504 records; none Suggest IGNORE). NOT-MAPPED 15,701 -> 15,672.
