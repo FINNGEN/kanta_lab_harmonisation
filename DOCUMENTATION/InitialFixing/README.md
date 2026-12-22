@@ -996,3 +996,19 @@ index range [0,0.9]). `s-cmvavi[index]` (avidity as a fraction, deciles 0.07-0.7
 
 Result: 1 pair MAPPED (120 records), 15 UNDECIDED (9,539 records), none still in ERROR. `ERROR:PropertyUnitMismatch`
 -16.
+
+## Urine strip presence (`47c88f3`)
+
+Pairs: `u-keto-o[form]`, `u-prot-o[form]`, `u-leuk-o[form]`, `u-gluk-o[form]`, `u-nitr-o[form]`, `u-eryt-o[form]`,
+`u-alb-o[form]`, and `virtsanliuskakoe(labmuu),osavastausu-{eryt,gluk,keto,prot,nitr,leuk}-o[1]` (all
+`ERROR:PropertyUnitMismatch`, on urine [Presence] concepts, which have no target unit).
+
+`form` and `1` are placeholders: the results are ordinal strip readings (0-3) of a qualitative concept, whose only
+unit rule is Presence or Threshold `estimate` x1. The same tests are already mapped as `[]` and `[estimate]` on the
+same concepts, and `u-hb-o[form]`, `u-veri-o[form]` were already fixed to `estimate`, so the 13 pairs get a
+`unitFix.tsv` row to `estimate`; the 7 `[form]` rows of `mapping.tsv` were removed (their `[estimate]` rows map to
+the same concept) and the 6 `virtsanliuskakoe` rows moved from UNIT `1` to `estimate`, concepts kept. The empty
+UNIT of the hint is equivalent; `estimate` follows the precedents of the family. No outside source was needed.
+
+Result: 13 pairs MAPPED (6,137 records), none UNDECIDED or still in ERROR; values not compared (qualitative).
+`ERROR:PropertyUnitMismatch` -13.
