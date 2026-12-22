@@ -749,6 +749,7 @@ p-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; add
 p-etoh	promillea	2435887	Fix errors one by one	promillea is promille in the Finnish partitive; unitFix to promille, mapped through the p-etoh[promille] row with the new x1000 rule	high	1
 p-fs-mix		93cd6d8	Map NOT-MAPPED by records	Factor-sensitive aPTT 1:1 mix of the LA panel (p-fs on aPTT.lupus insensitive, p-fsl-mix on the LA mix); mapped to the factor-sensitive aPTT 1:1 PNP concept	medium	1
 p-fviiikr	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to %	high	1
+p-gfrtest		57e085e	Fix errors one by one	No unit given; eGFR deciles 70.8-110 (all N) are in ml/min/173m2 like the Group; unit fixed to ml/min/173m2 (KS 0.3, AGREE)	high	1
 p-gluk	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
 p-gluk-0min		befb314	Fix errors one by one	No unit given; OGTT baseline glucose deciles 4.5-6.7 are mmol/l as its mmol/l siblings; unit fixed to mmol/l (KS 0.2)	high	1
 p-gluk-0min	mmol/l	befb314	Fix errors one by one	Same OGTT baseline code with its unit; mapped to the concept of p-gluk-0min[], whose no-unit records now join this row	high	1
@@ -844,7 +845,10 @@ pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no 
 pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfre-cg	ml/min	85e88f1	Map NOT-MAPPED by records	Unindexed Cockcroft-Gault clearance in ml/min, not in the target; options: 40771922 GFR/1.73 sq M with a unit fix as the other units (ignores body surface area) or a Cockcroft-Gault concept if added	medium	2
 pt-gfreepi	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-gfreepinosatutkimus		57e085e	Fix errors one by one	No unit given; CKD-EPI eGFR deciles 67-109 are in ml/min/173m2 like pt-gfreepi[ml/min/173m2]; unit fixed to ml/min/173m2 (KS 0.3, AGREE)	high	1
+pt-gfrekre		57e085e	Fix errors one by one	No unit given; creatinine eGFR deciles 46-95 and range [59,] are in ml/min/173m2 like the Group; unit fixed to ml/min/173m2 (KS 0.2, AGREE)	high	1
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-glomerulussuodosnopeus,estimoitu,kreatiniinista		57e085e	Fix errors one by one	No unit given; creatinine eGFR deciles 42-95 and range [59,] are in ml/min/173m2 like the Group; unit fixed to ml/min/173m2 (KS 0.2, AGREE)	high	1
 pt-klr-tau		6a4662f	Map NOT-MAPPED by records	Clinical exercise test (klr series) of an undecoded variant; left UNDECIDED with the options 4065416 or Diagnostic procedure, not lab test	medium	1
 pt-konsul		6a4662f	Map NOT-MAPPED by records	Consultation request, not a lab result; left UNDECIDED, Suggest IGNORE (Non-test metadata/admin field), the kind of consultation is not stated	medium	1
 pt-konsulp		8d96b3e	Map NOT-MAPPED by records	Pathology consultation, not a lab result; Suggest IGNORE (Histology/pathology procedure)	high	1
