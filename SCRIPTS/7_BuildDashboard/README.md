@@ -86,7 +86,7 @@ In `DATA/7_BuildDashboard/`:
       `OMOP Name` (with ` (panel)` added when the concept is a panel), `Mapping Notes` (the `group_id` of the
       `Batch_AgentMapping` call, and below it a confidence in a box: green `high`, yellow `medium`, red `low`; it is
       the `correction_reason_confidence` when the pair has a correction, else the `confidence` of the batch;
-      hover for four sections, always shown, empty when there is no text: `Initial reason (<batch confidence>)`
+      a grey `ⓘ see notes` box below shows there is more on hover (when any of the four sections has text); hover for four sections, always shown, empty when there is no text: `Initial reason (<batch confidence>)`
       (`reason` of the batch), `Alternative mapping`, `Corrected mapping: <correction_source> (<correction confidence>)` (the
       `correction_reason` and its number of iterations) and `Changelog` (the commits, oldest first); empty for a
       pair with no batch row and no change; sorted by confidence; the filter takes group ids, exact, `|` between several), `Harm. Unit` (the target unit of the
@@ -111,7 +111,9 @@ In `DATA/7_BuildDashboard/`:
       `AF[117,155](8)`), one demographic bin per line, and `Range match` (`range_match`, green from
       `range_match_pass` of `settings.yaml` on, red under it, with `range_match_n_records` below it; the
       filter and the sort are those of `range_match`).
-    - Grey: the warning messages. (The changelog is in the Mapping Notes hover, there is no Change Log column.)
+    - Grey: `Warnings`: the number of warning messages of the pair (`mapping_warning_messages`, separated by ` | `)
+      and a grey `ⓘ see warnings` box; hover for the messages, one paragraph each; sorted by the number; the filter
+      searches the text of the messages. (The changelog is in the Mapping Notes hover, there is no Change Log column.)
 
     The columns have fixed, narrow widths. Click a header to sort; every column has a filter: text matches
     anywhere (case insensitive), numeric columns take `>0.5`, `<=2`, `=0.3` or a range `0.2..0.5`, and the
