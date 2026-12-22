@@ -1073,3 +1073,20 @@ target `1`, as the other unitless ratios (3033295, 3052202), with the property r
 
 Result: 3 pairs MAPPED (3,911 records), none UNDECIDED or still in ERROR. `ERROR:PropertyUnitMismatch` -3.
 `li-igg-ind[g/l]` (39 records) stays NOT-MAPPED, outside the case.
+
+## Platelet aggregation (`d18d8a1`)
+
+Pairs: `b-mpadp[u]`, `b-adp[auc]`, `b-aspi[auc]`, `b-trap[auc]` (Multiplate) and `b-trveadp[pru]`, `b-trveasa[au]`
+(VerifyNow), all `ERROR:PropertyUnitMismatch` on the [Units/volume] platelet aggregation concepts 3042234 (ADP), 3039998
+(arachidonate) and 21491243 (TRAP-6).
+
+The Multiplate pairs are on the right concepts (whole-blood impedance aggregation in U; `b-multiplateadp[]` is already
+MAPPED to 3042234 with the same deciles, 16-74), only the rule from `u` / `auc` was missing. Four concept rules
+`u` / `auc` -> `10*3.[arb'U]/L` x1 map them, as other kit units of Arbitrary Concentration (eiu, gpl, mpl), with no
+side effect. The VerifyNow pairs report reaction units (PRU 20-216, ARU 374-567), another instrument and scale than
+the Multiplate U, and the target has no VerifyNow concept: they are left UNDECIDED with the options (x1 on the
+Multiplate concept, the SNOMED platelet aggregation tests with a target unit, or a new concept). No Finnish source was
+found; the decision rests on the repo data.
+
+Result: 4 pairs MAPPED (2,050 records), 2 UNDECIDED (1,107 records), none still in ERROR.
+`ERROR:PropertyUnitMismatch` -6.
