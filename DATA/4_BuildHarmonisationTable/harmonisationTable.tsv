@@ -17716,8 +17716,8 @@ NOT-MAPPED	pt-acthr1a				0
 NOT-MAPPED	pt-acthr1d				0															
 NOT-MAPPED	pt-acthr1k				0															
 NOT-MAPPED	pt-acthr1p				0															
-NOT-MAPPED	pt-acthrma				0															
-NOT-MAPPED	pt-acthrmk				0															
+UNDECIDED	pt-acthrma				0	pt-acthrma is an ACTH stimulation test variant (Pt-ACTH-R family; the suffix rm and the last letter, k or a, are not decoded: k may be cortisol and a aldosterone or androstenedione; siblings pt-acthr1k, pt-acthr1a, pt-acth/lk, pt-acth/la are NOT-MAPPED); no value, no test_outcome; not in the national code list (only Pt-ACTH-R1 to R4) and no Finnish source found. Options: 2212138 ACTH stimulation panel (cortisol), as pt-acth-r1[] (MAPPED): for k, against a; 4089510 Cosyntropin test (SNOMED, any variant); a person should decide the whole pt-acth* family together														
+UNDECIDED	pt-acthrmk				0	pt-acthrmk is an ACTH stimulation test variant (Pt-ACTH-R family; the suffix rm and the last letter, k or a, are not decoded: k may be cortisol and a aldosterone or androstenedione; siblings pt-acthr1k, pt-acthr1a, pt-acth/lk, pt-acth/la are NOT-MAPPED); no value, no test_outcome; not in the national code list (only Pt-ACTH-R1 to R4) and no Finnish source found. Options: 2212138 ACTH stimulation panel (cortisol), as pt-acth-r1[] (MAPPED): for k, against a; 4089510 Cosyntropin test (SNOMED, any variant); a person should decide the whole pt-acth* family together														
 NOT-MAPPED	pt-ada-i				0															
 IGNORE	pt-ada-ind				0	Diagnostic procedure, not lab test														
 NOT-MAPPED	pt-ada-indeksi				0															
@@ -17744,7 +17744,7 @@ NOT-MAPPED	pt-anemia				0
 NOT-MAPPED	pt-anemiak				0															
 NOT-MAPPED	pt-anemial				0															
 NOT-MAPPED	pt-anemias				0															
-NOT-MAPPED	pt-angirtg				0															
+UNDECIDED	pt-angirtg				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-angirtg is an X-ray angiography (angiografia, röntgen), radiology imaging, like pt-psmapet[] that a person set IGNORE with this reason and pt-fdg-pet[], pt-luustog[] (UNDECIDED, Suggest IGNORE); no value, no test_outcome, no lab specimen														
 NOT-MAPPED	pt-apr!				0															
 MAPPED	pt-apri				36204154		86465-2	AST to platelet ratio index in Serum and Blood by calculation	LOINC	FALSE	AST to platelet ratio index	Ratio				%	lab2clean			
 MAPPED	pt-ar-r				4090960		252175007	Arginine stimulation test	SNOMED	FALSE										
@@ -17817,7 +17817,7 @@ NOT-MAPPED	pt-diffuusiokapasiteetti,single-breath-men,tav.perusmittaus				0
 IGNORE	pt-diffuusiokapasiteetti,single-breath-menetelmä,tavallinenperusmittaus				3008905	Diagnostic procedure, not lab test	19911-7	Diffusion capacity.carbon monoxide	LOINC	FALSE	Diffusion capacity.carbon monoxide	Fluid Conductance								
 NOT-MAPPED	pt-dm				0															
 NOT-MAPPED	pt-donor				0															
-NOT-MAPPED	pt-dopatrg				0															
+UNDECIDED	pt-dopatrg				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-dopatrg is a brain dopamine transporter SPECT (DaTscan, nuclear medicine imaging), like pt-psmapet[] that a person set IGNORE with this reason and pt-fdg-pet[], pt-luustog[] (UNDECIDED, Suggest IGNORE); no value, no test_outcome, no lab specimen														
 MAPPED	pt-down,trisomianmääritettyriskisuhde				3043238		43995-0	Trisomy 21 risk [Likelihood] in Fetus	LOINC	FALSE	Fetal trisomy 21 risk	Likelihood				1	lab2clean			
 MAPPED	pt-down,äidiniänmukainenriskisuhde				3049207		49090-4	Fetal Trisomy 21 risk [Likelihood] Based on maternal age	LOINC	FALSE	Fetal trisomy 21 risk	Likelihood				1	lab2clean			
 MAPPED	pt-downiri				3049207		49090-4	Fetal Trisomy 21 risk [Likelihood] Based on maternal age	LOINC	FALSE	Fetal trisomy 21 risk	Likelihood				1	lab2clean			
@@ -17977,7 +17977,7 @@ NOT-MAPPED	pt-enmg-ik				0
 NOT-MAPPED	pt-enmg-l				0															
 MAPPED	pt-enmg-my				1988279		98706-5	Repetitive motor nerve stimulation panel Nerve	LOINC	TRUE	Repetitive motor nerve stimulation panel	-					panel			
 NOT-MAPPED	pt-enmg-p1				0															
-NOT-MAPPED	pt-enmgbo1				0															
+UNDECIDED	pt-enmgbo1				0	Suggest IGNORE (Procedure concept, not a measurement): Pt-ENMGBo1 is botulinum toxin treatment under EMG guidance, ordinary (national code 4923, Pt-Botuliinihoito elektromyografia (EMG) ohjauksessa, tavallinen), a treatment, not a measurement; no value, no test_outcome; as pt-enmgbo2[] (UNDECIDED, Suggest IGNORE) and pt-obd-1[] (IGNORE)														
 UNDECIDED	pt-enmgbo2				0	Suggest IGNORE (Procedure concept, not a measurement): pt-enmgbo2 is a botulinum toxin treatment under EMG guidance (ENMG series; 523 records on 88 subjects, repeated sessions), a treatment, not a measurement; as pt-uvb[] (UNDECIDED, Suggest IGNORE) and pt-obd-1[] (IGNORE)														
 NOT-MAPPED	pt-enmgbol				0															
 NOT-MAPPED	pt-epikut				0															
@@ -18289,7 +18289,7 @@ MAPPED	pt-kalsium,ionisoitunut	mmol/l	mmol/l		3021119		1994-3	Calcium.ionized [M
 MAPPED	pt-kalsiumionisoitunutph7.4	mmol/l	mmol/l		3048816		47598-8	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood	LOINC	FALSE	Calcium.ionized^^adjusted to pH 7.4	Substance Concentration	40652741	LG5743-2	Calcium.ionized^^adjusted to pH 7.4|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	pt-kalsiumionisoitunutph7.4				3048816		47598-8	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood	LOINC	FALSE	Calcium.ionized^^adjusted to pH 7.4	Substance Concentration	40652741	LG5743-2	Calcium.ionized^^adjusted to pH 7.4|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	pt-kasvis				0															
-NOT-MAPPED	pt-kauvduä				0															
+UNDECIDED	pt-kauvduä				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-kauvduä is a carotid artery Doppler ultrasound (kaulavaltimoiden doppler-ultraääni), imaging, like pt-psmapet[] that a person set IGNORE with this reason and pt-fdg-pet[], pt-luustog[] (UNDECIDED, Suggest IGNORE); no value, no test_outcome, no lab specimen; option: a carotid US concept if the imaging studies are mapped like pt-sydänuä[] (40762372), but the target has only side-specific carotid pulse wave concepts														
 NOT-MAPPED	pt-kauveu[				0															
 MAPPED	pt-keli-la				36660697		94494-2	Celiac disease serology panel - Serum	LOINC	TRUE	Celiac disease serology panel	-					panel			
 MAPPED	pt-keli-su				4310351		391475007	Celiac disease screen	SNOMED	FALSE										
@@ -18331,13 +18331,13 @@ UNDECIDED	pt-klr-tau				0	pt-klr-tau is a clinical exercise test (klr, kliininen
 NOT-MAPPED	pt-klr-tje	form	form		0															
 MAPPED	pt-klr-tje				4094501		26046004	Cardiovascular stress test using bicycle ergometer	SNOMED	FALSE										
 NOT-MAPPED	pt-klr-tjj				0															
-NOT-MAPPED	pt-klr-tjm				0															
+UNDECIDED	pt-klr-tjm				0	pt-klr-tjm is a clinical exercise test (klr, kliininen rasituskoe) of the tj type whose last letter (e ergometer in pt-klr-tje[] on 4094501, j treadmill in klr-tjj[] on 4213739) is m, not decoded; no value, no test_outcome; not in the national code list. As pt-klr-tau[] (UNDECIDED). Options: 4065416 Exercise tolerance test (as klr-vap[]), or Suggest IGNORE (Diagnostic procedure, not lab test) as the clinical physiology recordings (pt-ekg-*, pt-spiro*)														
 NOT-MAPPED	pt-klrasituskoe,työjohteinen,pyöräergometri				0															
 NOT-MAPPED	pt-kohrr				0															
 NOT-MAPPED	pt-kohrrs				0															
 NOT-MAPPED	pt-kokokehonkoostumuksenmittaus(dexa),ilmanlausuntoa				0															
 NOT-MAPPED	pt-kolmaslisälausuntoilmanlaboratoriotyötä				0															
-NOT-MAPPED	pt-kons-1				0															
+UNDECIDED	pt-kons-1				0	Suggest IGNORE (Non-test metadata/admin field): pt-kons-1 is a consultation or statement (konsultaatio, lausunto) 1, not a lab result; no value, flags N[23];A[25];AA[49] mark the statement, as pt-lisälau[] (IGNORE with this reason); as pt-konsul[] (UNDECIDED, Suggest IGNORE); option: Diagnostic procedure, not lab test if it is the neurophysiology statement Pt-KonsN-1 of the national list														
 NOT-MAPPED	pt-kons-2				0															
 NOT-MAPPED	pt-kons-3				0															
 NOT-MAPPED	pt-kons-en				0															
@@ -18457,9 +18457,9 @@ NOT-MAPPED	pt-metakoliiniprovokaatio,bronkospasminentutkimus				0
 NOT-MAPPED	pt-metakp				0															
 NOT-MAPPED	pt-mies				0															
 UNDECIDED	pt-miesl				0	Code not identified: pt- (patient) prefix, no LongName, unit, value or test_outcome; possibly a men's check-up or package (miesl), not confirmed; a person must identify it before mapping or IGNORE														
-NOT-MAPPED	pt-miesp				0															
-NOT-MAPPED	pt-miespak				0															
-NOT-MAPPED	pt-miestp				0															
+MAPPED	pt-miesp				4076660		225059004	Well men screening	SNOMED	FALSE										
+MAPPED	pt-miespak				4076660		225059004	Well men screening	SNOMED	FALSE										
+MAPPED	pt-miestp				4076660		225059004	Well men screening	SNOMED	FALSE										
 NOT-MAPPED	pt-mikrosp				0															
 NOT-MAPPED	pt-mit				0															
 NOT-MAPPED	pt-mit(f)				0															
@@ -18493,7 +18493,7 @@ NOT-MAPPED	pt-nokäs				0
 NOT-MAPPED	pt-notsd				0															
 NOT-MAPPED	pt-notsd2				0															
 MAPPED	pt-notto				4034850		15220000	Laboratory test	SNOMED	FALSE										
-NOT-MAPPED	pt-notto-h				0															
+UNDECIDED	pt-notto-h				0	Suggest IGNORE (Sample collection/processing code): patient specimen collection (näytteenotto) of variant h, not a lab result; no value, no test_outcome; as pt-nottopä[] (UNDECIDED, Suggest IGNORE) and pt-notto3[], pt-notto4[], pt-nottono[] (IGNORE)														
 MAPPED	pt-notto1				4034850		15220000	Laboratory test	SNOMED	FALSE										
 UNDECIDED	pt-notto2				0	Suggest IGNORE (Sample collection/processing code): patient sampling (näytteenotto) 2, not a lab result; no value; as pt-notto3[] and pt-notto4[] (IGNORE)														
 IGNORE	pt-notto3				0	Sample collection/processing code														
@@ -18502,11 +18502,11 @@ NOT-MAPPED	pt-nottomu				0
 IGNORE	pt-nottono				0	Sample collection/processing code														
 UNDECIDED	pt-nottopä				0	Suggest IGNORE (Sample collection/processing code): on-call sampling (näytteenotto, päivystys), not a lab result; no value; as nottopkl[] and näytt.otto[] (IGNORE)														
 NOT-MAPPED	pt-notyk				0															
-NOT-MAPPED	pt-nselv				0															
+UNDECIDED	pt-nselv				0	pt-nselv is not identified (selv likely selvitys, an investigation or clarification, as pt-selvit[] that a person set IGNORE as Non-test metadata/admin field; n not decoded): no LongName, no value, no test_outcome; not in the national code list and no Finnish source found. Options: Suggest IGNORE (Non-test metadata/admin field) as pt-selvit[], or map it once its meaning is known														
 NOT-MAPPED	pt-ntd				0															
 NOT-MAPPED	pt-ntms-pu				0															
 NOT-MAPPED	pt-nuomtp				0															
-NOT-MAPPED	pt-näesiv				0															
+UNDECIDED	pt-näesiv				0	pt-näesiv is not identified (perhaps sample pre-processing, näytteen esivalmistelu, not confirmed): no LongName, no value, test_outcome N[48] only, 482 records on 156 subjects; not in the national code list and no Finnish source found. Options: Suggest IGNORE (Sample collection/processing code) if it is sample handling, or map it once its meaning is known														
 MAPPED	pt-näkös				4237318		408760009	Vision screening	SNOMED	FALSE										
 NOT-MAPPED	pt-näköseu				0															
 NOT-MAPPED	pt-näontutkimus				0															
@@ -18560,7 +18560,7 @@ NOT-MAPPED	pt-papa1lb				0
 MAPPED	pt-papahpv				3966445		101822-5	Human papilloma virus cytology and high-risk genotypes panel - Cervix	LOINC	TRUE	Human papilloma virus cytology and high-risk genotypes panel	-					panel			
 MAPPED	pt-papalbc				3018006		18500-9	Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	pt-papanes				3051971		47527-7	Cytology report of Cervical or vaginal smear or scraping Cyto stain.thin prep	LOINC	FALSE	Cytology report	Finding								
-NOT-MAPPED	pt-papepyy				0															
+UNDECIDED	pt-papepyy				0	pt-papepyy is not identified (pape may be the Papa gynaecological cytology and pyy a request, pyyntö, not confirmed): no LongName, no value, no test_outcome; not in the national code list (Pt-Papa-1, Pt-Papa-2) and no Finnish source found. Options: 3050380 as pt-papa[] or 3025156 as pt-papa-1[] if it is the cytology; Suggest IGNORE (Non-test metadata/admin field) if it is an order or request														
 NOT-MAPPED	pt-paperipyyntö				0															
 NOT-MAPPED	pt-paraspq				0															
 NOT-MAPPED	pt-paratyg				0															
@@ -18622,7 +18622,7 @@ NOT-MAPPED	pt-puutlä				0
 NOT-MAPPED	pt-pystyasennonsietokoe				0															
 NOT-MAPPED	pt-raajojenvaltimopaineenmittaus(pletysmografialla)				0															
 NOT-MAPPED	pt-radfosh				0															
-NOT-MAPPED	pt-radjodh				0															
+UNDECIDED	pt-radjodh				0	Suggest IGNORE (Procedure concept, not a measurement): pt-radjodh is radioactive iodine treatment of the thyroid (radiojodihoito), a nuclear medicine treatment, not a measurement; no value, no test_outcome; as pt-uvb[] (UNDECIDED, Suggest IGNORE) and pt-obd-1[] (IGNORE)														
 NOT-MAPPED	pt-ras-ekg				0															
 NOT-MAPPED	pt-raskaudenaikaisetbiopankkinäytteet				0															
 MAPPED	pt-rasukg				40762373		59282-4	Cardiac stress echo study	LOINC	FALSE	Cardiac stress echo study	Finding								
@@ -18653,11 +18653,11 @@ MAPPED	pt-sep				46235082		77199-8	Evoked potential study	LOINC	FALSE	Evoked pot
 NOT-MAPPED	pt-sep2				0															
 NOT-MAPPED	pt-siemennestetutkimus,laaja				0															
 NOT-MAPPED	pt-siemennestetutkimus,suppea				0															
-NOT-MAPPED	pt-sik				0															
+UNDECIDED	pt-sik				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-sik is a fetal (sikiö) EKG or heart monitoring study, a recording, not a lab result; no value, test_outcome N[165] only; the EKG recordings (pt-ekg-*, pt-ekg-tk) are IGNORE with this reason														
 NOT-MAPPED	pt-silväri				0															
 NOT-MAPPED	pt-siskon				0															
-NOT-MAPPED	pt-skoorah				0															
-NOT-MAPPED	pt-som-pet				0															
+UNDECIDED	pt-skoorah				0	pt-skoorah is not identified (perhaps a scoring, skooraus, by a nurse, hoitaja, of a sleep or neurophysiology recording, not confirmed): no LongName, no value, test_outcome N[14] only; not in the national code list and no Finnish source found. Options: Suggest IGNORE (Diagnostic procedure, not lab test) if it is a recording scoring, as the pt-eeg-* codes, or map it once its meaning is known														
+UNDECIDED	pt-som-pet				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-som-pet is somatostatin receptor PET imaging (nuclear medicine), like pt-psmapet[] that a person set IGNORE with this reason and pt-fdg-pet[], pt-luustog[] (UNDECIDED, Suggest IGNORE); no value, no test_outcome, no lab specimen														
 NOT-MAPPED	pt-somvpet				0															
 NOT-MAPPED	pt-sper-1	u/nke	u/nke		0															
 MAPPED	pt-sper-1				3008607		13361-1	Semen analysis panel	LOINC	TRUE	Semen analysis panel	-					panel			
@@ -18706,7 +18706,7 @@ MAPPED	pt-sthlm3				745527		0495U	Oncology (prostate), analysis of circulating p
 NOT-MAPPED	pt-str-hy				0															
 NOT-MAPPED	pt-suoli				0															
 NOT-MAPPED	pt-suolist				0															
-NOT-MAPPED	pt-syd-pet				0															
+UNDECIDED	pt-syd-pet				0	Suggest IGNORE (Diagnostic procedure, not lab test): pt-syd-pet is a cardiac (sydän) PET imaging study, like pt-psmapet[] that a person set IGNORE with this reason and pt-fdg-pet[], pt-luustog[] (UNDECIDED, Suggest IGNORE); no value, no test_outcome, no lab specimen														
 MAPPED	pt-sydperg				4261794		46136006	Electrocardiogram with exercise test	SNOMED	FALSE										
 MAPPED	pt-sydperq				4261794		46136006	Electrocardiogram with exercise test	SNOMED	FALSE										
 MAPPED	pt-sydrasq				4261794		46136006	Electrocardiogram with exercise test	SNOMED	FALSE										
@@ -18725,7 +18725,7 @@ NOT-MAPPED	pt-taksim3				0
 NOT-MAPPED	pt-taksim4				0															
 NOT-MAPPED	pt-tavall.aika-tilav.spirometr.+bronkodil.koe				0															
 NOT-MAPPED	pt-tdcs				0															
-NOT-MAPPED	pt-terta				0															
+UNDECIDED	pt-terta				0	pt-terta is not identified (terta is a common short form of terveystarkastus, health check, not confirmed for this code): no LongName, no value, no test_outcome, 456 records on 362 subjects; not in the national code list. Options: 4077808 Screening - health check; Suggest IGNORE (Bundled test package) if it is a check-up order whose content is not stated, as laajatutkimuspaketti,nainen[] (UNDECIDED)														
 NOT-MAPPED	pt-terveystarkastus				0															
 IGNORE	pt-tk-ekg				3013512	Diagnostic procedure, not lab test	11524-6	EKG study	LOINC	FALSE	EKG study	Finding								
 NOT-MAPPED	pt-tkfvspi				0															
@@ -18749,7 +18749,7 @@ NOT-MAPPED	pt-tulehlg				0
 NOT-MAPPED	pt-tupakoi				0															
 NOT-MAPPED	pt-tupakointi				0															
 NOT-MAPPED	pt-tutkimusnäyte2				0															
-NOT-MAPPED	pt-tutkimusnäyte3				0															
+UNDECIDED	pt-tutkimusnäyte3				0	Suggest IGNORE (Sample collection/processing code): research sample 3 (tutkimusnäyte), a sample taken for a study, not a lab result; no value, no test_outcome, 341 records on 38 subjects; as the talteen.kttutkimusnäytteille codes (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 IGNORE	pt-tutkn-2				0	Diagnostic procedure, not lab test														
 NOT-MAPPED	pt-tutkn-3				0															
 NOT-MAPPED	pt-tutknä				0															
@@ -18829,9 +18829,9 @@ NOT-MAPPED	pt-virtsanvirtaama				0
 NOT-MAPPED	pt-visiittikäynti				0															
 UNDECIDED	pt-vitascr				0	pt-vitascr is the vitascreen order (as vitascreen[], UNDECIDED, and pt-vitascreen[], vitascreen,paketti[]) whose content and specimen are not identified: no LongName, no value, no test_outcome; not found in a Finnish catalogue. Suggest IGNORE (Bundled test package) if it is confirmed to be a package order; a single analyte cannot be named														
 NOT-MAPPED	pt-vitascreen				0															
-NOT-MAPPED	pt-vitrif				0															
-NOT-MAPPED	pt-vitrifikaatio				0															
-NOT-MAPPED	pt-vitrifioitujenmunasolujen/alkioidenlämmitys				0															
+UNDECIDED	pt-vitrif				0	Suggest IGNORE (Procedure concept, not a measurement): pt-vitrif is an IVF laboratory procedure (vitrification, cryopreservation of oocytes or embryos), a treatment step, not a measurement; no value, no test_outcome; as pt-uvb[] and pt-enmgbo2[] (UNDECIDED, Suggest IGNORE) and pt-obd-1[] (IGNORE); pt-vitrifikaatio[] is the same code														
+UNDECIDED	pt-vitrifikaatio				0	Suggest IGNORE (Procedure concept, not a measurement): pt-vitrifikaatio is an IVF laboratory procedure (vitrification, cryopreservation of oocytes or embryos), a treatment step, not a measurement; no value, no test_outcome; as pt-uvb[] and pt-enmgbo2[] (UNDECIDED, Suggest IGNORE) and pt-obd-1[] (IGNORE); the long name of pt-vitrif[]														
+UNDECIDED	pt-vitrifioitujenmunasolujen/alkioidenlämmitys				0	Suggest IGNORE (Procedure concept, not a measurement): warming of vitrified oocytes or embryos (vitrifioitujen munasolujen/alkioiden lämmitys), an IVF laboratory procedure (vitrification, cryopreservation of oocytes or embryos), a treatment step, not a measurement; no value, no test_outcome; as pt-uvb[] and pt-enmgbo2[] (UNDECIDED, Suggest IGNORE) and pt-obd-1[] (IGNORE)														
 NOT-MAPPED	pt-vp-coa				0															
 NOT-MAPPED	pt-vp-dop				0															
 MAPPED	pt-vp-ple				4354254		251076008	Non-invasive arterial pressure	SNOMED	FALSE		Pressure								
@@ -18843,7 +18843,7 @@ NOT-MAPPED	pt-vti				0
 NOT-MAPPED	pt-vymp	cm	cm		0															
 NOT-MAPPED	pt-väsla				0															
 NOT-MAPPED	pt-väsvu				0															
-NOT-MAPPED	pt-warm				0															
+UNDECIDED	pt-warm				0	pt-warm is not identified with certainty: likely the warfarin (Marevan) anticoagulation treatment follow-up or dosing, not the INR result itself; no LongName, no value, no test_outcome, 282 records on 121 subjects; no Finnish source found. Options: Suggest IGNORE (Non-test metadata/admin field) if it is treatment management, as pt-ttlaite[] (UNDECIDED); the INR itself is mapped through p-tt-inr														
 NOT-MAPPED	pt-yleinen				0															
 NOT-MAPPED	pt-yleinentutkimus				0															
 NOT-MAPPED	pt-ylävla				0															
