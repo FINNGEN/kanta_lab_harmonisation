@@ -963,7 +963,7 @@ NOT-MAPPED	-mycoplasmapneumoniaenukleiinihaponos.				0
 MAPPED	-mycoty				3011423		9825-1	Mycobacterium sp identified in Isolate	LOINC	FALSE	Mycobacterium sp	Presence or Identity								
 NOT-MAPPED	-mygehe				0															
 MAPPED	-mygenho				42868425		69935-5	Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma genitalium DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-myhecp				0															
+UNDECIDED	-myhecp				0	-myhecp could not be identified (no prefix, LongName, unit or values; N[100] only) and no Finnish source was found. Options: 42870504 Mycoplasma hominis DNA [Presence] (if myhe = Mycoplasma hominis): against, not decoded														
 MAPPED	-myhonho				42870504		68546-1	Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Mycoplasma hominis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-myhonho,osatutk.8578				0															
 NOT-MAPPED	-mykoplasmapneumoniae,nukleiinihappo(kval)				0															
@@ -1057,7 +1057,7 @@ MAPPED	-papilloomavirus(hpv),nukleiinihappo(kval)				3029511		49891-5	Human papi
 MAPPED	-papilloomavirus(hpv),nukleiinihappo(kval),suu				3029511		49891-5	Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus DNA	Presence or Threshold					isQualitative			
 MAPPED	-papilloomavirus(hpv),suurenriskin,dna-osoitus				3032431		49896-4	Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-papilloomavirus,genotyypinmääritys				0															
-NOT-MAPPED	-papilloomavirus,muukorkeanriskintyyppi				0															
+MAPPED	-papilloomavirus,muukorkeanriskintyyppi				46236080		77375-4	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-papilloomavirus,muusuurenriskintyyppi,nuklei				0															
 NOT-MAPPED	-papilloomavirus,nukleiinihappo(kval)				0															
 NOT-MAPPED	-papilloomavirus,nukleiinihappo,suurenriskin(kval)				0															
@@ -4637,7 +4637,7 @@ MAPPED	b-mcv	fl	fl		3024731		30428-7	MCV [Entitic mean volume] in Red Blood Cell
 MAPPED	b-mcv				3024731		30428-7	MCV [Entitic mean volume] in Red Blood Cells	LOINC	FALSE	Observation	Entitic mean volume				fL	lab2clean			
 NOT-MAPPED	b-mdc	%leuk	%leuk		0															
 NOT-MAPPED	b-mdc				0															
-NOT-MAPPED	b-meca/c-geeni				0															
+MAPPED	b-meca/c-geeni				37021134		92968-7	Methicillin resistance mecA+mecC genes [Presence] in Isolate or Specimen by Molecular genetics method	LOINC	FALSE	Bacterial methicillin resistance mecA+mecC genes	Presence or Threshold					isQualitative			
 MAPPED	b-meca/cjamrej				3033966		35492-8	Methicillin resistant Staphylococcus aureus (MRSA) DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Methicillin resistant Staphylococcus aureus DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-mecnho				0															
 NOT-MAPPED	b-melas-d				0															
@@ -4919,7 +4919,7 @@ MAPPED	b-pbnp-vt				1469712		106735-4	Natriuretic peptide.B prohormone N-Termina
 NOT-MAPPED	b-pbnp-vt(viitas.)	ng/l	ng/l		0															
 MAPPED	b-pco2	kpa	kpa		3013290		11557-6	Carbon dioxide [Partial pressure] in Blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 MAPPED	b-pco2				3013290		11557-6	Carbon dioxide [Partial pressure] in Blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean			
-NOT-MAPPED	b-pcr-kim				0															
+UNDECIDED	b-pcr-kim				0	Chimerism analysis in blood by PCR after stem cell transplant (b-pcr-kim; N flags, no values): the target has no LOINC chimerism concept in Blood (3964788 is Plasma cell-free DNA by Sequencing). Options: 42742320 Chimerism (engraftment) analysis, CPT4: for, the procedure; against, not a measurement concept														
 ERROR:SpecimenMismatch	b-pct	ug/l	ug/l		3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3046279 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 ERROR:SpecimenMismatch	b-pct				3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3046279 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 NOT-MAPPED	b-pdc	%leuk	%leuk		0															
@@ -5040,7 +5040,7 @@ MAPPED	b-proteussp.				36203579		85776-3	Proteus sp DNA [Presence] by NAA with n
 NOT-MAPPED	b-protnho				0															
 NOT-MAPPED	b-protrombiini(hyytymistekijäii)geeninnukleotidivariaationosoitus				0															
 MAPPED	b-protrombiinigeeni,dna-tutkimus				3025008		24475-6	F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	F2 gene c.20210G>A	Genotype								
-NOT-MAPPED	b-pseudomonasaeruginosa				0															
+MAPPED	b-pseudomonasaeruginosa				36203227		85780-5	Pseudomonas aeruginosa DNA [Presence] by NAA with non-probe detection in Positive blood culture	LOINC	FALSE	Pseudomonas aeruginosa DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-pseudotrombosytopenianselvittely	e9/l	e9/l		0															
 NOT-MAPPED	b-pseudotrombosytopenianselvittely				0															
 MAPPED	b-pseudtr				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
@@ -5281,7 +5281,7 @@ MAPPED	b-staphylococcusepidermidis				36031504		96310-8	Staphylococcus epidermid
 MAPPED	b-staphylococcuslugdunensis				36032325		96311-6	Staphylococcus lugdunensis DNA [Presence] by NAA with non-probe detection in Positive blood culture	LOINC	FALSE	Staphylococcus lugdunensis DNA	Presence or Threshold					isQualitative			
 MAPPED	b-staphylococcussp.				36204426		85764-9	Staphylococcus sp DNA [Presence] by NAA with non-probe detection in Positive blood culture	LOINC	FALSE	Staphylococcus sp DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-stapnho				0															
-NOT-MAPPED	b-stenotrophomonasmaltophilia				0															
+MAPPED	b-stenotrophomonasmaltophilia				36031280		96312-4	Stenotrophomonas maltophilia DNA [Presence] by NAA with non-probe detection in Positive blood culture	LOINC	FALSE	Stenotrophomonas maltophilia DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-stranho				0															
 NOT-MAPPED	b-strbnho				0															
 NOT-MAPPED	b-streck				0															
@@ -5911,7 +5911,7 @@ NOT-MAPPED	bm-alkurna				0
 NOT-MAPPED	bm-amlpika				0															
 NOT-MAPPED	bm-aso-d				0															
 NOT-MAPPED	bm-aso-qd				0															
-NOT-MAPPED	bm-aso2-qd				0															
+UNDECIDED	bm-aso2-qd				0	Quantitative ASO-PCR minimal residual disease assay in bone marrow (bm-aso2-qd; N flags, no values): the target has no MRD by allele-specific PCR concept in Bone marrow. Options: none in the target														
 NOT-MAPPED	bm-asoal-d				0															
 NOT-MAPPED	bm-asp-e				0															
 MAPPED	bm-aspir				3042111		51628-6	Morphology [Interpretation] in Bone marrow Narrative	LOINC	FALSE	Morphology	Impression/interpretation of study								
@@ -8388,7 +8388,7 @@ NOT-MAPPED	f-tbvi				0
 NOT-MAPPED	f-transf2				0															
 NOT-MAPPED	f-transf3				0															
 MAPPED	f-transfo				4291178		37455005	Lymphocyte blast cell transformation assay	SNOMED	FALSE	Immunologic substance									
-NOT-MAPPED	f-tricna				0															
+UNDECIDED	f-tricna				0	Trichomonas native (wet) preparation in stool (batch LongName F -Trichomonas, natiivivalmiste; N flags, no values): the target has no Trichomonas concept in Stool. Options: 3003327 Ova and parasites identified in Stool by Light microscopy: for, a stool microscopy for parasites; against, broader than Trichomonas														
 NOT-MAPPED	f-tutk				0															
 NOT-MAPPED	f-uloste				0															
 MAPPED	f-ulosteenbakteeripatogeenit,nukleiinihaponosoitus				37019628		92695-6	Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection	LOINC	TRUE	Gastrointestinal bacterial pathogens panel	-					panel			
@@ -8417,7 +8417,7 @@ NOT-MAPPED	f-vibriovulnificusnukleiinihappo(kval),osatutk.				0
 MAPPED	f-vibrnho				21493468		82200-7	Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection	LOINC	FALSE	Vibrio cholerae+parahaemolyticus+vulnificus DNA	Presence or Threshold					isQualitative			
 MAPPED	f-vichnho				1617673		97314-9	Vibrio cholerae DNA [Presence] in Stool by NAA with probe detection	LOINC	FALSE	Vibrio cholerae DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	f-vichvi				0															
-NOT-MAPPED	f-virag				0															
+MAPPED	f-virag				42529121		80374-2	Adenovirus and Norovirus and Rotavirus Ag panel - Stool by Rapid immunoassay	LOINC	TRUE	Adenovirus and Norovirus and Rotavirus Ag panel	-					panel			
 MAPPED	f-virem				3007147		10737-5	Virus identified in Stool by Electron microscopy	LOINC	FALSE	Virus	Presence or Identity								
 NOT-MAPPED	f-virepid				0															
 MAPPED	f-virnho				37021229		92696-4	Gastrointestinal viral pathogens panel - Stool by NAA with probe detection	LOINC	TRUE	Gastrointestinal viral pathogens panel	-					panel			
@@ -10855,7 +10855,7 @@ NOT-MAPPED	influenssaaalatyyppih1n1/2009				0
 NOT-MAPPED	influenssaaalatyyppih3,osatutk.8818				0															
 MAPPED	influenssaah1nho(kval),osatutk.				3030120		49521-8	Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A H1 RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	influenssaajab,covid-19nukleiinihappo(kval)				0															
-NOT-MAPPED	influenssaajab,cv19jarsvantigeeni(kval)				0															
+UNDECIDED	influenssaajab,cv19jarsvantigeeni(kval)				0	Influenza A and B, SARS-CoV-2 and RSV antigen test (no values or flags): the target has no 4-virus Ag panel. Options: 36033643 Influenza virus A and B and SARS-CoV-2 Ag panel - Upper respiratory specimen by Rapid immunoassay: for, in the target; against, omits RSV														
 NOT-MAPPED	influenssaajab,cv19jarsvnukl.happo(kval)				0															
 NOT-MAPPED	influenssaajab,rsv,covid-19,nukleiinihappo				0															
 NOT-MAPPED	influenssaajab,rsv,covid-19,nukleiinihappo(kval)				0															
@@ -12378,7 +12378,7 @@ MAPPED	li-borrabg	u	u		3010380		22126-7	Borrelia burgdorferi IgG Ab [Units/volum
 MAPPED	li-borrabg	u/ml	u/ml		3010380		22126-7	Borrelia burgdorferi IgG Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Borrelia burgdorferi IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 MAPPED	li-borrabg	wme	wme		3010380		22126-7	Borrelia burgdorferi IgG Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Borrelia burgdorferi IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 MAPPED	li-borrabg				3010380		22126-7	Borrelia burgdorferi IgG Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Borrelia burgdorferi IgG	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	li-borrabl				0															
+UNDECIDED	li-borrabl				0	Borrelia burgdorferi Ab immunoblot in CSF (li-borrabl; no values or flags): the target has CSF immunoblot concepts only for IgA, IgG band pattern or single kD bands, and no total or IgG+IgM CSF immunoblot. Options: 1616570 Borrelia burgdorferi IgG and IgM panel - CSF by Immunoassay: against, another method; 3011678 IgG band pattern in CSF by Immunoblot: against, IgG only														
 MAPPED	li-borrabm	au/ml	au/ml		3014973		22133-3	Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Borrelia burgdorferi IgM	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 NOT-MAPPED	li-borrabm	u	u		0															
 MAPPED	li-borrabm	wme	wme		3014973		22133-3	Borrelia burgdorferi IgM Ab [Units/volume] in Cerebral spinal fluid	LOINC	FALSE	Borrelia burgdorferi IgM	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
@@ -14022,7 +14022,7 @@ NOT-MAPPED	neuvolanäytteenotto				0
 MAPPED	neuvolapaketti1				1761394		100230-2	Routine prenatal assessment panel	LOINC	TRUE	Routine prenatal assessment panel	-					panel			
 NOT-MAPPED	ngs1-geenipaneelitutkimus				0															
 MAPPED	ngspanel				3049172		48014-5	Sequence variation panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	Sequence variation panel	-					panel			
-NOT-MAPPED	nielunag(strepa+adeno)				0															
+UNDECIDED	nielunag(strepa+adeno)				0	Throat antigen test for both Streptococcus pyogenes and adenovirus (nielunag(strepa+adeno); no values or flags): the target has no combined Strep A + adenovirus Ag concept. Options: 3033319 Streptococcus pyogenes Ag [Presence] in Throat (as ps-straag[]): covers one of the two; 3035162 Adenovirus Ag [Presence] in Nasopharynx (as ps-adenag[]): covers the other														
 NOT-MAPPED	nielunäytteenotto				0															
 NOT-MAPPED	niittynur.	mm	mm		0															
 NOT-MAPPED	nikkeli	ug/l	ug/l		0															
@@ -15373,7 +15373,7 @@ MAPPED	p-hepar10				40769146		66483-9	Heparin unfractionated [Units/volume] in P
 MAPPED	p-hepar5				40769146		66483-9	Heparin unfractionated [Units/volume] in Platelet poor plasma	LOINC	FALSE	Heparin unfractionated	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
 NOT-MAPPED	p-hepariini,pienimolekyylinen,estovaikutusakt.	iu/ml	iu/ml		0															
 MAPPED	p-heparm				3045452		32684-3	LMW Heparin [Units/volume] in Platelet poor plasma	LOINC	FALSE	LMW Heparin	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
-NOT-MAPPED	p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)				0															
+UNDECIDED	p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)				0	Combined HCV IgG Ab and quantitative HCV RNA order (N flags, no values): the target has no panel with both. Options: 36659896 Hepatitis C virus Ab panel - Serum or Plasma: covers the antibody only; 3030141 Hepatitis C virus RNA panel (viral load): covers the RNA only														
 NOT-MAPPED	p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant),osa				0															
 NOT-MAPPED	p-hepatiittic-virus,genotyypitys				0															
 MAPPED	p-hepg				3003728		16937-5	Hepatitis G virus RNA [Presence] in Serum by NAA with probe detection	LOINC	FALSE	Hepatitis G virus RNA	Presence or Threshold					isQualitative			
@@ -15435,7 +15435,7 @@ NOT-MAPPED	p-hyytymistutkimus,suppea,plasmasta				0
 MAPPED	p-ig				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 MAPPED	p-iga	g/l	g/l		3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	p-iga				3007164		2458-8	IgA [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgA	Mass Concentration	40653141	LG9788-3	IgA|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-NOT-MAPPED	p-iga+g+m				0															
+MAPPED	p-iga+g+m				3044917		34550-4	Immunoglobulin panel [Mass/volume] - Serum	LOINC	TRUE	Immunoglobulin panel	Mass Concentration					panel			
 MAPPED	p-ige	u/ml	u/ml		3005322		19113-0	IgE [Units/volume] in Serum or Plasma	LOINC	FALSE	IgE	Arbitrary Concentration	40653147	LG5901-6	IgE|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean	[iU]/L	1000	
 MAPPED	p-ige				3005322		19113-0	IgE [Units/volume] in Serum or Plasma	LOINC	FALSE	IgE	Arbitrary Concentration	40653147	LG5901-6	IgE|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean			
 MAPPED	p-igg	g/l	g/l		3005719		2465-3	IgG [Mass/volume] in Serum or Plasma	LOINC	FALSE	IgG	Mass Concentration	40653151	LG9795-8	IgG|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
@@ -21505,10 +21505,10 @@ NOT-MAPPED	s-hepatiittib-virus,vasta-aineetpinta-antigeenille.				0
 NOT-MAPPED	s-hepatiittib-virus,vasta-aineetydinantigeeni				0															
 NOT-MAPPED	s-hepatiittib-virus,vasta-aineetydinantigeenille				0															
 MAPPED	s-hepatiittib-virustutkimus				3019284		5195-3	Hepatitis B virus surface Ag [Presence] in Serum	LOINC	FALSE	Hepatitis B virus surface Ag	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca				0															
+MAPPED	s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca				46237023		77190-7	Hepatitis B virus core and surface Ab and surface Ag panel - Serum	LOINC	TRUE	Hepatitis B virus core and surface Ab and surface Ag panel	-					panel			
 NOT-MAPPED	s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm				0															
 NOT-MAPPED	s-hepatiittib-virustutkimus,hbsag+hbcabjatarvittaessahbcabm				0															
-NOT-MAPPED	s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab				0															
+MAPPED	s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab				46237023		77190-7	Hepatitis B virus core and surface Ab and surface Ag panel - Serum	LOINC	TRUE	Hepatitis B virus core and surface Ab and surface Ag panel	-					panel			
 NOT-MAPPED	s-hepatiittibvirus,c-antigeeni,igmvasta-aineet				0															
 MAPPED	s-hepatiittibvirus,c-antigeeni,vasta-aineet				3021879		16933-4	Hepatitis B virus core Ab [Presence] in Serum	LOINC	FALSE	Hepatitis B virus core Ab	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-hepatiittibvirus,c-antigeenivasta-aineet				0															
@@ -21569,7 +21569,7 @@ NOT-MAPPED	s-hepatitise-virus,iggvasta-aineet				0
 NOT-MAPPED	s-hepatitise-virus,igmvasta-aineet				0															
 NOT-MAPPED	s-hepatitise-virus,vasta-aineet				0															
 NOT-MAPPED	s-hepatitisevirus,vasta-aineet				0															
-NOT-MAPPED	s-hepbc				0															
+MAPPED	s-hepbc				37019734		92889-5	Chronic hepatitis differentiation between hepatitis B and C virus panel - Serum or Plasma	LOINC	TRUE	Chronic hepatitis differentiation between hepatitis B and C virus panel	-					panel			
 NOT-MAPPED	s-hepfu				0															
 UNDECIDED	s-hephiv				0	Combined hepatitis and HIV serology order (s-hephiv; N/A flags, no values): no target panel covers hepatitis B/C and HIV antibodies together (the HIV+HCV+HBV concepts in the target are blood-donor NAT screens). Options: none in the target														
 MAPPED	s-hepsid	mmol/l	mmol/l		42870325		71386-7	Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma	LOINC	FALSE	Hepcidin 25 amino acid peptide	Substance Concentration				nmol/L	lab2clean	nmol/L	1000000	
@@ -21871,11 +21871,11 @@ MAPPED	s-ige-2,pölyryhmä,seulonta	u/ml	u/ml		3021147		6145-7	House dust IgE Ab
 NOT-MAPPED	s-ige-2,pölyryhmäseulonta	u/ml	u/ml		0															
 NOT-MAPPED	s-ige-2,ruokaryhmä,seulonta	u/ml	u/ml		0															
 NOT-MAPPED	s-ige-et				0															
-NOT-MAPPED	s-ige-ps				0															
+MAPPED	s-ige-ps				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
 MAPPED	s-ige-pse	u/ml	u/ml		21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-ige-pse				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
-NOT-MAPPED	s-ige-ss	u/ml	u/ml		0															
-NOT-MAPPED	s-ige-ss				0															
+MAPPED	s-ige-ss	u/ml	u/ml		21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
+MAPPED	s-ige-ss				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
 MAPPED	s-ige-sse	u/ml	u/ml		21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-ige-sse				4018041		104381000	Allergen specific IgE antibody measurement	SNOMED	FALSE	Allergen specific immunoglobulin E									
 NOT-MAPPED	s-ige-sse,pähkinäryhmä2/nötter2	u/ml	u/ml		0															
@@ -21889,8 +21889,8 @@ NOT-MAPPED	s-ige-sse,ruokaryhmä,seulontajaerittely				0
 NOT-MAPPED	s-ige-sse,viljaryhmä:tattare,seessie,vehnjae,kaurae,maissie				0															
 MAPPED	s-ige2pöl	u/ml	u/ml		3021147		6145-7	House dust IgE Ab [Units/volume] in Serum	LOINC	FALSE	House dust IgE	Arbitrary Concentration	40653122	LG25859-6	House dust Ab.IgE|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	s-ige2pöl				3021147		6145-7	House dust IgE Ab [Units/volume] in Serum	LOINC	FALSE	House dust IgE	Arbitrary Concentration	40653122	LG25859-6	House dust Ab.IgE|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*3.[iU]/L	lab2clean			
-NOT-MAPPED	s-ige2ruo	u/ml	u/ml		0															
-NOT-MAPPED	s-ige2ruo				0															
+MAPPED	s-ige2ruo	u/ml	u/ml		21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
+MAPPED	s-ige2ruo				21492784		79420-6	Miscellaneous allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Allergen.miscellaneous IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 MAPPED	s-ige3pöl				3002670		7492-2	Multiple inhalant allergen IgE Ab [Units/volume] in Serum	LOINC	FALSE	Multiple inhalant allergen IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-ige3pölsatadiag				0															
 NOT-MAPPED	s-ige3ruo				0															
@@ -22366,7 +22366,7 @@ NOT-MAPPED	s-ketiapiini				0
 MAPPED	s-keto,tk				3007268		32547-2	Ketones [Moles/volume] in Serum or Plasma by Test strip	LOINC	FALSE	Ketones	Substance Concentration	40653223	LG12888-0	Ketones|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 ERROR:SpecimenMismatch	s-keto-o	mmol/l	mmol/l		3008116		22702-5	Ketones [Moles/volume] in Urine by Test strip	LOINC	FALSE	Ketones	Substance Concentration	40656265	LG35294-4	Ketones|Substance Concentration|Urine	mmol/L	lab2clean	mmol/L	1	SpecimenMismatch: the prefix 's-' of the TEST_NAME is not a specimen of concept_id 3008116 (has_system 'Urine'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 MAPPED	s-keto-o				3035132		2513-0	Ketones [Presence] in Serum or Plasma	LOINC	FALSE	Ketones	Presence or Threshold	40653221	LG8863-5	Ketones|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
-NOT-MAPPED	s-kid10				0															
+UNDECIDED	s-kid10				0	s-kid10 is likely a kidney tissue autoantibody screen at 1:10 (like s-liv2x10[] for liver), test_outcome N[8] only, no values; the code is not found in a Finnish catalogue, so the antibodies it screens are not known, and the target has no kidney or tissue Ab screen concept. Options: none in the target; 3009731 Liver kidney microsomal Ab [Presence] in Serum: against, names no LKM														
 NOT-MAPPED	s-kiirevzv				0															
 MAPPED	s-kiivie	u/ml	u/ml		3000936		6154-9	Kiwifruit IgE Ab [Units/volume] in Serum	LOINC	FALSE	Kiwifruit (Actinidia chinensis) IgE	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean	10*3.[arb'U]/L	1	
 MAPPED	s-kiivie				3000936		6154-9	Kiwifruit IgE Ab [Units/volume] in Serum	LOINC	FALSE	Kiwifruit (Actinidia chinensis) IgE	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
@@ -23550,8 +23550,8 @@ NOT-MAPPED	s-parvabg	iu/ml	iu/ml		0
 MAPPED	s-parvabg	titre	titre		3009550		25630-5	Parvovirus B19 IgG Ab [Titer] in Serum	LOINC	FALSE	Parvovirus B19 IgG	Titer				1	lab2clean	1	1	
 MAPPED	s-parvabg				3009550		25630-5	Parvovirus B19 IgG Ab [Titer] in Serum	LOINC	FALSE	Parvovirus B19 IgG	Titer				1	lab2clean			
 MAPPED	s-parvabm				3008321		7981-4	Parvovirus B19 IgM Ab [Presence] in Serum	LOINC	FALSE	Parvovirus B19 IgM	Presence or Threshold					isQualitative			
-NOT-MAPPED	s-parvavi	%	%		0															
-NOT-MAPPED	s-parvavi				0															
+UNDECIDED	s-parvavi	%	%		0	Parvovirus B19 IgG Ab avidity in % (as s-parvavi[]): the target has avidity [Ratio] concepts for CMV, EBV and Toxoplasma but none for Parvovirus B19. Options: none in the target														
+UNDECIDED	s-parvavi				0	Parvovirus B19 IgG Ab avidity (batch LongName S -Parvovirus, vasta-aineet, aviditeetti; N flags, no values): the target has avidity concepts for CMV, EBV and Toxoplasma but none for Parvovirus B19. Options: none in the target; 3006120 Parvovirus B19 IgG Ab [Units/volume] in Serum: against, not the avidity														
 NOT-MAPPED	s-parvigg	titre	titre		0															
 NOT-MAPPED	s-parvigg				0															
 NOT-MAPPED	s-parvigm				0															
@@ -24559,7 +24559,7 @@ MAPPED	s-sp100ab				3050937		54024-5	sp100 Ab [Presence] in Serum	LOINC	FALSE	sp
 NOT-MAPPED	s-sperab				0															
 NOT-MAPPED	s-spho3ry	u/ml	u/ml		0															
 NOT-MAPPED	s-spho3ry				0															
-NOT-MAPPED	s-spnabnv				0															
+UNDECIDED	s-spnabnv				0	Pneumococcal IgG Ab order for 9 non-vaccine serotypes (2, 8, 10A, 11A, 12F, 15B, 17F, 20A, 33F; N flags only): the target has single-serotype concepts but no panel of these serotypes, as s-spnabvt[]. Options: none in the target														
 UNDECIDED	s-spnabvt				0	Pneumococcal IgG Ab order for the 10 vaccine serotypes (1, 4, 5, 6B, 7F, 9V, 14, 18C, 19F, 23F; N flags only): the target has the single-serotype concepts (e.g. 36203821 serotype 1 IgG) but no 10-serotype panel, as s-spnabnv[]. Options: none in the target														
 NOT-MAPPED	s-sprxkoe				0															
 NOT-MAPPED	s-squamouscellcarsinoma,antigeeni	ug/l	ug/l		0															
@@ -25760,7 +25760,7 @@ NOT-MAPPED	sieniviljely,pinnallinen				0
 NOT-MAPPED	sieniviljely,syväkudos-taieritenäytteestä				0															
 MAPPED	siennho				1091162		105685-2	Fungus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Fungus DNA	Presence or Threshold					isQualitative			
 MAPPED	sienvi				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
-NOT-MAPPED	sienvi,viljely(pintasieniviljely,sisältäävärjäyksen)				0															
+MAPPED	sienvi,viljely(pintasieniviljely,sisältäävärjäyksen)				3000494		580-1	Fungus identified in Specimen by Culture	LOINC	FALSE	Fungus	Presence or Identity								
 MAPPED	sienvr				1091634		105069-9	Fungus [Presence] in Specimen	LOINC	FALSE	Fungus	Presence or Threshold					isQualitative			
 NOT-MAPPED	siittiöidenkokonaismäärä,siemennestetutkimuksenosatutkimus				0															
 NOT-MAPPED	siittiöt				0															
@@ -28458,7 +28458,7 @@ MAPPED	u-legionella,antigeeni				3046861		32781-7	Legionella sp Ag [Presence] in
 NOT-MAPPED	u-legionellalongbeachae,antigeeni				0															
 NOT-MAPPED	u-legionellapneumophila,antigeeni				0															
 NOT-MAPPED	u-legionellapneumophila,antigeeninosoitus				0															
-NOT-MAPPED	u-leloag				0															
+UNDECIDED	u-leloag				0	Legionella longbeachae antigen in urine (u-leloag; no values or flags): the target has L. longbeachae only as serum Ab concepts. Options: 3046861 Legionella sp Ag [Presence] in Urine (as u-legiag[]): for, urine Legionella antigen; against, genus, not the species														
 MAPPED	u-lepnag				3003479		31870-9	Legionella pneumophila Ag [Presence] in Urine	LOINC	FALSE	Legionella pneumophila Ag	Presence or Threshold	40655774;40656270;40658098	LG34179-8;LG35071-6;LG41638-4	Legionella pneumophila Ag|Presence or Threshold|Any Genital specimen;Legionella pneumophila Ag|Presence or Threshold|Urine;Legionella		isQualitative			
 MAPPED	u-leu	e6/l	e6/l		3018095		30405-5	Leukocytes [#/volume] in Urine	LOINC	FALSE	Leukocytes	Number Concentration	40656278	LG35159-9	Leukocytes|Number Concentration (count/vol)|Urine	10*6/L	lab2clean	10*6/L	1	
 MAPPED	u-leu				3018095		30405-5	Leukocytes [#/volume] in Urine	LOINC	FALSE	Leukocytes	Number Concentration	40656278	LG35159-9	Leukocytes|Number Concentration (count/vol)|Urine	10*6/L	lab2clean			
