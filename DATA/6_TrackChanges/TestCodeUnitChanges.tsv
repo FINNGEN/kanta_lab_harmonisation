@@ -30,6 +30,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -kvriski		8455fb3				
 -lisäma1		ed1b0fb	Fix errors one by one	Additional report, statement, surcharge, investigation-work or diagnosis field, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
 -lisämaksukiireellisenäpyydetyllenäytteelle		1a35f53	Map NOT-MAPPED by records	Urgent sample fee, same text as an IGNORE row; Suggest IGNORE (Sample collection/processing code)	high	1
+-lisätutkimuspyyntöaiemmintutkitullenäytteelle		212bfa6	Fix errors one by one	Additional test request on an already tested sample, an ordering field; left UNDECIDED suggesting IGNORE	high	1
 -lisävastaus2laskutuskuitatullenäytteelle		5a66ade	Map NOT-MAPPED by records	Billing of a second additional report on a signed-off sample, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
 -lähete		1b9718f	Fix errors one by one	No-value administrative note, not a lab result; left UNDECIDED with Suggest IGNORE (Non-test metadata/admin field), following the precedents of its series	high	1
 -microsporumcanis/ferrugineum,nukleiinihappo		44e4186	Map NOT-MAPPED by records	One PCR target for M. canis/ferrugineum; mapped to M. canis DNA as -mcannho[]	medium	1
@@ -276,6 +277,7 @@ afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usab
 afer-mns	e8/kg	6c08596	Fix errors one by one	The MNC dose concept had no target unit; it gets 10*8/kg with an e8/kg x1 rule (deciles 2.3-6.9 x10^8/kg)	high	1
 afer-mnst	e9/tuote	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e9/tuote' unitFixed to e9; Unit e9 had no rule for Number (count); rule added (e9 = 10*9)	high	1
 aika/ed.virt		0755520				
+aikuistyypindiabetes,vuosikontrolli		212bfa6	Fix errors one by one	Type 2 diabetes yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE, as verenpainetauti,vuosikontrolli	high	1
 alfalinoleenihappo	%	1d464e1	Map NOT-MAPPED by records	Alpha-linolenic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 alkoholimaksasairausriski		bcf6a10	Map NOT-MAPPED by records	Alcoholic liver disease risk group; the target has no such risk concept; left undecided, Suggest IGNORE as an option	high	1
 alkoholimaksasairausriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
@@ -633,6 +635,7 @@ cb-tt-inrpika		b081607	Fix errors one by one	Concept 3051593 had no target unit 
 cb-ttinrvt		b081607				
 cd4	%/lymf	3006e50	Batch error fixing	Unit %/lymf had no rule for Number Fraction; rule added (%/lymf = %)	high	1
 cd4/cd8		05bd082	Manual mapping differences	The batch concept 3020073 CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen was in ERROR; took the hand mapping's 40757349 CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood, which has no error	medium	1
+covid-19-koronavirustauti,poistettukäytöstä1.11.2023		212bfa6	Fix errors one by one	Withdrawn COVID-19 code whose name does not say whether it was a nucleic acid, antigen or antibody test; left UNDECIDED with the options	high	1
 cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä	mg/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-crp-hy		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
@@ -671,11 +674,15 @@ cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedU
 cu-alb-mi		0755520				
 cu-alb-mi	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
 cv-trinho		44e4186	Map NOT-MAPPED by records	Chorionic villus trisomy by nucleic acid (QF-PCR); no CVS molecular concept; mapped to the fetal tissue concept of ts-trinho[] (am-trinho[] is on amniotic fluid)	medium	1
+cvvuosikontrollit		212bfa6	Fix errors one by one	Cardiovascular yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
 cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -cyp3a5 of the same pharmacogenetic panel; mapped to its concept	high	1
 cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus		24e2f6a	Map NOT-MAPPED by records	Long name of -cyp4f2 (same genotype codes 11/13, same N flags); mapped to its concept	high	1
+diabeetikonvuosikontrolli		212bfa6	Fix errors one by one	Diabetic yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
 diabetes	form	8455fb3	Fix errors one by one	Points 3-17 are the Finnish FINDRISC questionnaire (0-26), the batch alternative; remapped to it, form fixed to ratio, target 1	medium	1
+diabetesvuosikontrolli		212bfa6	Fix errors one by one	Diabetes yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
 dihomo-gamma-linoleenihappo	%	1d464e1	Map NOT-MAPPED by records	DGLA % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 dna-läh		ed1b0fb	Fix errors one by one	Special agreement, referral, DNA send-out, ordering unit or analyser name, not a lab result; left undecided with Suggest IGNORE (Non-test metadata/admin field)	high	1
+docratessytostaattirutiinit1		212bfa6	Fix errors one by one	Clinic package of routine tests before cytostatic treatment, content not stated, no value; left UNDECIDED suggesting IGNORE	high	1
 dokosaheksaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1	high	1
 du-5hiaa	umol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to umol/24h	high	1
 du-alb	mg	0755520				
@@ -845,7 +852,9 @@ humanpapillomavirusgenotyyppi45		ed604e5	Fix errors one by one	HPV genotype 45 c
 humanpapillomavirusgenotyyppia		ed604e5	Fix errors one by one	HPV genotype group A; mapped as -hranho[]	medium	1
 humanpapillomavirusgenotyyppib		ed604e5	Fix errors one by one	HPV genotype group B; mapped as -hrbnho[]	medium	1
 humanpapillomavirusgenotyyppimuupatogeeninenhpv		ed604e5	Fix errors one by one	Spelling of the other pathogenic HPV channel; mapped as its dash-prefixed sibling	medium	1
+huumeseulonnannäytteenottomaksu		212bfa6	Fix errors one by one	Sampling fee of a drug screen, a billing code; left UNDECIDED suggesting IGNORE	high	1
 huumn.otto		1a35f53	Map NOT-MAPPED by records	Drug screen sampling code, not a result; Suggest IGNORE (Sample collection/processing code) as näytt.otto[]	high	1
+hyperkolesterolemia,vuosikontrolli		212bfa6	Fix errors one by one	Hypercholesterolaemia yearly follow-up package with no value of its own; left UNDECIDED suggesting IGNORE	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
 ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 immi		99cc6fd	Fix errors one by one	Immunohistochemistry tier I order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
@@ -859,6 +868,7 @@ jäku		1a35f53	Map NOT-MAPPED by records	Code not identified (no LongName, unit 
 k-vitamiinitk1jak2,pakettitutkimus		0fe57f9	Fix errors one by one	Vitamin K1 and K2 package order with no value; component on its own row, no vitamin K concept in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
 kardiolipiini,iggvasta-aineet,plasma	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 kardiolipiini,igmvasta-aineet,plasma	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+keliakiatutkimus,lausunto		212bfa6	Fix errors one by one	Statement on a celiac serology study; mapped to the only celiac serology interpretation concept (tTG IgA + DGP IgA/IgG, the antibodies of the Finnish celiac packages)	medium	1
 keuhkoahtaumatautiriski(tupakoivilla)		bcf6a10	Map NOT-MAPPED by records	COPD risk group (smokers) of the blood-test risk report; the target has no COPD risk concept; left undecided, Suggest IGNORE as an option	high	1
 keuhkoahtaumatautiriski(tupakoivilla),vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 keuhkosyöpäriski(tupakoivilla)		bcf6a10	Map NOT-MAPPED by records	Lung cancer risk group (smokers); the target has only other named calculators (QCancer, PLCOm2012); left undecided, Suggest IGNORE as an option	high	1
@@ -890,6 +900,7 @@ l-monosyytit+muut	%	85e88f1	Map NOT-MAPPED by records	3-part differential mid ce
 la-cd34	e6/kg	3006e50	Batch error fixing	Unit e6/kg had no rule for Number Content; rule added (e6/kg = 10*6/kg)	high	1
 laajatutkimuspaketti,mies		141db0b	Map NOT-MAPPED by records	Comprehensive male check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 laajatutkimuspaketti,nainen		141db0b	Map NOT-MAPPED by records	Comprehensive female check-up package of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
+lausunto,hemostaasi-jatrombosyyttitutkimukset		212bfa6	Fix errors one by one	Specialist statement on hemostasis and platelet studies; mapped to Coagulation specialist review of results, as hyytlaus[]	high	1
 li-bio		007eddf	Map NOT-MAPPED by records	Biobank CSF sample, not a lab result; Suggest IGNORE (Sample collection/processing code) as b-bio[]	high	1
 li-borrabg	u	81146ba	Fix errors one by one	Unit 'u' (deciles 6-2240, scale of the wme pair) had no rule; concept rule relabels it to 10*3.[arb'U]/L x1	medium	1
 li-borrabg	wme	81146ba	Fix errors one by one	Kit unit 'wme' (only on li-borrab*) had no rule; relabelled to 10*3.[arb'U]/L x1, values of different kits not comparable	medium	1
@@ -983,6 +994,8 @@ nxp2,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis pan
 näytekulje		007eddf	Map NOT-MAPPED by records	Sample transport code, not a lab result; Suggest IGNORE (Sample collection/processing code) as näyt.käsit[]	high	1
 näytteenot		5a66ade	Map NOT-MAPPED by records	Sampling (näytteenotto), not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
 näytteenottoislab		5a66ade	Map NOT-MAPPED by records	Sampling at ISLAB, not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
+näytteenottomaksu		212bfa6	Fix errors one by one	Sampling fee, a billing code, not a lab result; left UNDECIDED suggesting IGNORE, as pt-näytteenottomaksu(oletus)	high	1
+näytteenottomaksus.		212bfa6	Fix errors one by one	Sampling fee (abbreviated), a billing code; left UNDECIDED suggesting IGNORE	high	1
 näytteenottomaksuvalinnanvapauskokeilu65v.		007eddf	Map NOT-MAPPED by records	Sampling fee of the 65+ freedom of choice pilot, a billing code; Suggest IGNORE (Sample collection/processing code) as pt-näytteenottomaksu(oletus)[]	high	1
 o2-virt		e97fdba				
 oleiinihappo	%	1d464e1	Map NOT-MAPPED by records	Oleic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
@@ -1101,6 +1114,10 @@ paino		e97fdba
 paino	kg	e97fdba				
 painom	kg	e97fdba	Fix errors one by one	The body weight concepts had no target unit (not in lab2clean); target unit set to kg with a Mass kg -> kg rule	high	1
 painonmitt	kg	e97fdba				
+paketinosa		212bfa6	Fix errors one by one	Placeholder name 'part of a package' that does not name the analyte; left UNDECIDED suggesting IGNORE	high	1
+paketinosa	%	212bfa6	Fix errors one by one	Placeholder name 'part of a package' in %, no values, the analyte is not named; left UNDECIDED suggesting IGNORE	high	1
+paketinosa	ug/l	212bfa6	Fix errors one by one	Placeholder name 'part of a package' in ug/l, no values, the analyte is not named; left UNDECIDED suggesting IGNORE	high	1
+paketinosa,eivoipyytääerikseen		212bfa6	Fix errors one by one	Placeholder 'part of a package, cannot be ordered separately', analyte not named; left UNDECIDED suggesting IGNORE	high	1
 palmitiinihappo	%	1d464e1	Map NOT-MAPPED by records	Palmitic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 palmitoleiinihappo	%	1d464e1	Map NOT-MAPPED by records	Palmitoleic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 papilloomavirus,muusuurenriskintyyppi,nukleii		ed604e5	Fix errors one by one	Spelling of the other high-risk HPV types channel; mapped as its dash-prefixed sibling	high	1
@@ -1122,6 +1139,7 @@ pituus	cm	e97fdba
 pituus(cm)		e97fdba				
 plasmanph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 polikliininennäytteenotto		007eddf	Map NOT-MAPPED by records	Outpatient sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottopkl[]	high	1
+pot.syönyt(pvm,klo)		212bfa6	Fix errors one by one	Fasting-status field (patient has eaten, date and time) of the request, not a lab result; left UNDECIDED suggesting IGNORE	high	1
 pp-bakteeri,nukleiinihappo(kvant),ientasku		44e4186	Map NOT-MAPPED by records	Long name of pp-baktnh (periodontal pocket bacteria, quantitative); no fitting concept in the target, left undecided with the same options	medium	1
 pp-baktnh		44e4186	Map NOT-MAPPED by records	Quantitative periodontal pocket bacteria PCR; no periodontal pathogen panel in the target; 1092116 Bacteria DNA loses panel and quantity	medium	1
 provtagnin		007eddf	Map NOT-MAPPED by records	Swedish sampling code (provtagning), not a lab result; Suggest IGNORE (Sample collection/processing code) as näytteenotto[]	high	1
@@ -1180,6 +1198,8 @@ pt-nottopä		1a35f53	Map NOT-MAPPED by records	On-call sampling code, not a lab 
 pt-nselv		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
 pt-näesiv		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
 pt-näytteenotto,päivystys		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
+pt-näytteenottomaksu,erityisenvaativa		212bfa6	Fix errors one by one	Sampling fee for an especially demanding sampling, a billing code; left UNDECIDED suggesting IGNORE	high	1
+pt-näytteenottomaksu,kotinäytteenotto		212bfa6	Fix errors one by one	Sampling fee of a home visit, a billing code; left UNDECIDED suggesting IGNORE	high	1
 pt-näytteensaapuminenjakäsittely		1a35f53	Map NOT-MAPPED by records	Sample arrival and handling, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
 pt-obd-his		968d3a2	Map NOT-MAPPED by records	Histology of a clinical autopsy, not a lab result; Suggest IGNORE (Procedure concept, not a measurement) as pt-obd-1[]	high	1
 pt-paino		e97fdba				
@@ -1187,6 +1207,9 @@ pt-paino	kg	e97fdba	Fix errors one by one	The body weight concepts had no target
 pt-papepyy		a1ea974	Fix errors one by one	Local pt- code not in the national list, no LongName and no value, meaning only guessed; left UNDECIDED with options until a person identifies it	medium	1
 pt-pituus	cm	e97fdba	Fix errors one by one	Body height had no target unit (not in lab2clean); target unit set to cm with a Length cm -> cm rule	high	1
 pt-pol-eil		968d3a2	Map NOT-MAPPED by records	Code not identified (not in the national KNF list); options are Polysomnography panel as pt-pol[] or Suggest IGNORE as pt-pol-as[]	medium	1
+pt-potilastap.kliinispatologinenkäsittelyeilisälaus		212bfa6	Fix errors one by one	Clinicopathological case review without extra statement, a pathology procedure; left UNDECIDED suggesting IGNORE	high	1
+pt-potilastapauksenkliinispatologinenkäsittely		212bfa6	Fix errors one by one	Clinicopathological case review, a pathology procedure, not a lab result; left UNDECIDED suggesting IGNORE	high	1
+pt-potilastapkliinispat.käsitt.kokous,eilisälau		212bfa6	Fix errors one by one	Clinicopathological case review meeting, a pathology procedure, not a lab result; left UNDECIDED suggesting IGNORE	high	1
 pt-pulssi	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
 pt-radjodh		a1ea974	Fix errors one by one	Treatment (botulinum toxin under EMG or radioiodine therapy), not a measurement; left UNDECIDED, Suggest IGNORE (Procedure concept, not a measurement) as pt-enmgbo2 and pt-uvb	high	1
 pt-sik		a1ea974	Fix errors one by one	Fetal EKG or heart monitoring recording, not a lab result; left UNDECIDED, Suggest IGNORE (Diagnostic procedure, not lab test) as the pt-ekg recordings	medium	1
@@ -1480,6 +1503,7 @@ satks,haj		b53329e	Map NOT-MAPPED by records	Local code that cannot be identifie
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 seerumisilmätippojennäytteenottoja-käsittely		f487030	Fix errors one by one	Sample collection, spare or biobank sample, or test preparation code with no value, not a lab result; left UNDECIDED, Suggest IGNORE (Sample collection/processing code), as pt-näytteenotto,normaali[] (IGNORE)	high	1
 sienvi,viljely(pintasieniviljely,sisältäävärjäyksen)		e0c7dec	Map NOT-MAPPED by records	Superficial fungal culture with stain, no specimen prefix; mapped to Fungus identified in Specimen by Culture as sienvi[] and sieni,viljely[]	medium	1
+sisäilmayhteydenotto		212bfa6	Fix errors one by one	Occupational health indoor-air contact record (every value 1), not a lab result; left UNDECIDED suggesting IGNORE	high	1
 sitrver3.8		5a66ade	Map NOT-MAPPED by records	3.8 % citrated blood tube, not a lab result; Suggest IGNORE (Sample collection/processing code) as p-sitr3.8[]	high	1
 sjukhus		5a66ade	Map NOT-MAPPED by records	Swedish for hospital, a location/admin entry, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 sk-padnerv		564daf9	Map NOT-MAPPED by records	6413 Sk-PADnerv Sk-Ihohermotutkimus, skin biopsy nerve study; mapped to Skin Pathology biopsy report as sk-padihot[]	medium	1
@@ -1684,6 +1708,10 @@ wbc-largecellcount	e9/l	85e88f1	Map NOT-MAPPED by records	3-part differential la
 wbc-middlecellratio	%	85e88f1	Map NOT-MAPPED by records	3-part differential middle cell ratio (W-MCR); mapped to Leukocytes other/Leukocytes as l-mid[%]; values not shown (41 subjects)	medium	2
 yersinia		b53329e	Map NOT-MAPPED by records	Bare yersinia, NEG flags; culture, PCR or antibody cannot be told apart	medium	1
 yliannos		1a35f53	Map NOT-MAPPED by records	Overdose code with no value: a package or a clinical note, not identified; a person must decide	medium	1
+ylävatsalaaja		212bfa6	Fix errors one by one	Extensive upper abdomen imaging study, not a lab result; left UNDECIDED suggesting IGNORE	high	1
+ylävatsalaajatutkimus		212bfa6	Fix errors one by one	Extensive upper abdomen (ultrasound) imaging study, not a lab result; left UNDECIDED suggesting IGNORE	high	1
+ylävatsanultraäänitutkimus		212bfa6	Fix errors one by one	Upper abdomen ultrasound, an imaging study, not a lab result; left UNDECIDED suggesting IGNORE	high	1
+ylävatsasuppea		212bfa6	Fix errors one by one	Limited upper abdomen (ultrasound) imaging study, not a lab result; left UNDECIDED suggesting IGNORE	high	1
 zb-o2-vol		05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	vol%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
