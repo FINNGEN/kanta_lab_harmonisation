@@ -1677,3 +1677,23 @@ field)". No side effects. Still NOT-MAPPED, same kind: the `sikiönrhd-veriryhm�
 
 Result: 26 pairs MAPPED (2,459 records), 2 UNDECIDED (960 records; 1 of them Suggest IGNORE, 422 records). NOT-MAPPED
 15,558 -> 15,530.
+
+## fatty-acids-lipids (`1d464e1`)
+
+Pairs: `fs-lipidit[mmol/l]` (the largest non-numeric NOT-MAPPED pair, 512 records), `fs-lipidit[form]`, `fs-lipidit[tehty]`;
+the serum fatty acid profile in % of total fatty acids `eikosadieenihappo`, `dihomo-gamma-linoleenihappo`, `eikoseenihappo`,
+`alfalinoleenihappo`, `omega3-rasvahappojenkokonaismäärä`, `omega6-rasvahappojenkokonaismäärä`, `palmitiinihappo`,
+`palmitoleiinihappo`, `steariinihappo`, `gamma-linoleenihappo`, `myristiinihappo`, `oleiinihappo`, `stearidonihappo`, all `[%]`,
+and `stearidonihappo[]`; the `s-` fatty acid ratios `s-omega-3-...`, `s-omega-6-...`, `s-tyydyttyneiden...`,
+`s-kertatyydyttymättömien...`, `s-monityydyttymättömien...suhdekokon` (all `[%]`), `s-monityydyttymättömienrasvahappojensuhdekerta[]`
+and `s-rasvahappotasapaino[]`.
+
+The lipid panel order flags `fs-lipidit[form]` and `[tehty]` (no values) get a unitFix to no unit and join `fs-lipidit[]` on
+1761868 Lipid panel, as `fs-lipidit[paketti]`. The fatty acid fractions are left UNDECIDED: the target has only `[Moles/volume]`
+concepts for them (fraction concepts exist only for EPA, DHA, DPA, arachidonate and linoleate, already MAPPED), and Hecate
+returned no fraction concept; `s-rasvahappotasapaino[]` (index 52-89) could not be identified (no Finnish source found).
+`fs-lipidit[mmol/l]` holds the panel components mixed in one pair (deciles 0.94-5.6, about 4 results per subject): mapped to
+1761868 it gives PropertyUnitMismatch, with no precedent to ignore it, so it is left UNDECIDED between the panel and IGNORE
+(mixed pairs). No side effects. Still NOT-MAPPED, same panel: the `fp-` fatty acid profile rows (11-13 records each).
+
+Result: 2 pairs MAPPED (62 records), 22 UNDECIDED (6,466 records; none Suggest IGNORE). NOT-MAPPED 15,530 -> 15,506.
