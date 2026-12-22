@@ -2327,9 +2327,9 @@ MAPPED	ab-methemoglobiini	%	%		3006217		2615-3	Methemoglobin/Hemoglobin.total in
 MAPPED	ab-methemoglobiini				3006217		2615-3	Methemoglobin/Hemoglobin.total in Arterial blood	LOINC	FALSE	Methemoglobin/Hemoglobin.total	Mass fraction	40653325	LG9913-7	Methemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 MAPPED	ab-na	mmol/l	mmol/l		3043706		32717-1	Sodium [Moles/volume] in Arterial blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	ab-natrium	mmol/l	mmol/l		3043706		32717-1	Sodium [Moles/volume] in Arterial blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
-ERROR:PropertyUnitMismatch	ab-o2-sis	%	%		3017569		19218-7	Oxygen content in Arterial blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			WrongProperty: has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569
-ERROR:PropertyUnitMismatch	ab-o2-sis	ml/l	ml/l		3017569		19218-7	Oxygen content in Arterial blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			WrongProperty: has_property 'Substance Concentration' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569
-MAPPED	ab-o2-sis				3017569		19218-7	Oxygen content in Arterial blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			
+MAPPED	ab-o2-sis	%	%		40762365		59274-1	Oxygen content in Arterial blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
+ERROR:PropertyUnitMismatch	ab-o2-sis	ml/l	ml/l		40762365		59274-1	Oxygen content in Arterial blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			WrongProperty: has_property 'Volume Fraction' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit '%' for has_property 'Volume Fraction' or concept_id 40762365
+MAPPED	ab-o2-sis				40762365		59274-1	Oxygen content in Arterial blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			
 MAPPED	ab-o2-vol	%	%		40762365		59274-1	Oxygen content in Arterial blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
 MAPPED	ab-o2-vol	vol%	vol%		40762365		59274-1	Oxygen content in Arterial blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
 MAPPED	ab-o2-vol				40762365		59274-1	Oxygen content in Arterial blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			
@@ -2883,8 +2883,8 @@ ERROR:SharedProperty	ap-hco3st				3014218		19230-2	Bicarbonate [Moles/volume] st
 NOT-MAPPED	ap-k	kpa	kpa		0															
 ERROR:SpecimenMismatch	ap-k	mmol/l	mmol/l		3043409		32713-0	Potassium [Moles/volume] in Arterial blood	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3043409 (has_system 'Blood arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 ERROR:SpecimenMismatch	ap-k				3043409		32713-0	Potassium [Moles/volume] in Arterial blood	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3043409 (has_system 'Blood arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
-ERROR:SharedProperty	ap-kalium	mmol/l	mmol/l		3023103		2823-3	Potassium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Concentration' maps to different concept ids: 3023103 (Potassium [Moles/volume] in Serum or Plasma) | 3043409 (Potassium [Moles/volume] in Arterial blood)
-ERROR:SharedProperty	ap-kalium				3043409		32713-0	Potassium [Moles/volume] in Arterial blood	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Concentration' maps to different concept ids: 3023103 (Potassium [Moles/volume] in Serum or Plasma) | 3043409 (Potassium [Moles/volume] in Arterial blood) | SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3043409 (has_system 'Blood arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
+MAPPED	ap-kalium	mmol/l	mmol/l		3023103		2823-3	Potassium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
+MAPPED	ap-kalium				3023103		2823-3	Potassium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Potassium	Substance Concentration	40653596	LG10990-6	Potassium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 ERROR:SpecimenMismatch	ap-lakt	mmol/l	mmol/l		3020410		32132-3	Lactate [Moles/volume] in Arterial plasma	LOINC	FALSE	Lactate	Substance Concentration				mmol/L	lab2clean	mmol/L	1	SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3020410 (has_system 'Plasma arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 ERROR:SpecimenMismatch	ap-lakt				3020410		32132-3	Lactate [Moles/volume] in Arterial plasma	LOINC	FALSE	Lactate	Substance Concentration				mmol/L	lab2clean			SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3020410 (has_system 'Plasma arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 ERROR:PropertyUnitMismatch	ap-laktaat	%	%		3020410		32132-3	Lactate [Moles/volume] in Arterial plasma	LOINC	FALSE	Lactate	Substance Concentration				mmol/L	lab2clean			WrongProperty: has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mmol/L' for has_property 'Substance Concentration' or concept_id 3020410 | SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3020410 (has_system 'Plasma arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
@@ -2899,8 +2899,8 @@ NOT-MAPPED	ap-na	kpa	kpa		0
 MAPPED	ap-na	mmol/l	mmol/l		3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	ap-na				3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 ERROR:SpecimenMismatch	ap-nak				44786996		74353-4	Sodium and Potassium panel [Moles/volume] - Blood	LOINC	TRUE	Sodium and Potassium panel	Substance Concentration					panel			SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 44786996 (has_system 'Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
-ERROR:SharedProperty	ap-natrium	mmol/l	mmol/l		3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Concentration' maps to different concept ids: 3019550 (Sodium [Moles/volume] in Serum or Plasma) | 3043706 (Sodium [Moles/volume] in Arterial blood)
-ERROR:SharedProperty	ap-natrium				3043706		32717-1	Sodium [Moles/volume] in Arterial blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Concentration' maps to different concept ids: 3019550 (Sodium [Moles/volume] in Serum or Plasma) | 3043706 (Sodium [Moles/volume] in Arterial blood) | SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3043706 (has_system 'Blood arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
+MAPPED	ap-natrium	mmol/l	mmol/l		3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
+MAPPED	ap-natrium				3019550		2951-2	Sodium [Moles/volume] in Serum or Plasma	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 ERROR:SpecimenMismatch	ap-ph	ph	ph		3019977		2744-1	pH of Arterial blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3019977 (has_system 'Blood arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 ERROR:SpecimenMismatch	ap-ph				3019977		2744-1	pH of Arterial blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	SpecimenMismatch: the prefix 'ap-' of the TEST_NAME is not a specimen of concept_id 3019977 (has_system 'Blood arterial'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
 ERROR:SharedProperty	ap-shco3	mmol/l	mmol/l		42868453		69964-5	Bicarbonate [Moles/volume] standard in Plasma	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Concentration' maps to different concept ids: 3014218 (Bicarbonate [Moles/volume] standard in Arterial blood) | 42868453 (Bicarbonate [Moles/volume] standard in Plasma)
@@ -6437,8 +6437,8 @@ MAPPED	cb-hetiong				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas
 MAPPED	cb-hiilidioksidiosapaine	kpa	kpa		3023024		2020-6	Carbon dioxide [Partial pressure] in Capillary blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 NOT-MAPPED	cb-hiilidioksidiosapaine				0															
 MAPPED	cb-inr,pikamääritys				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
-ERROR:MissingConversion	cb-inr-hoi	inr	inr		3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								MissingConversion: concept_id 3051593 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'inr' cannot be converted
-MAPPED	cb-inr-hoi				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	cb-inr-hoi	inr	inr		3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
+MAPPED	cb-inr-hoi				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	cb-inr-o				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
 MAPPED	cb-inr-oma				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
 MAPPED	cb-inr-vt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
@@ -6475,9 +6475,9 @@ MAPPED	cb-na	mmol/l	mmol/l		3038702		39792-7	Sodium [Moles/volume] in Capillary 
 MAPPED	cb-na				3038702		39792-7	Sodium [Moles/volume] in Capillary blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	cb-na-veka	mmol/l	mmol/l		3038702		39792-7	Sodium [Moles/volume] in Capillary blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	cb-na-veka				3038702		39792-7	Sodium [Moles/volume] in Capillary blood	LOINC	FALSE	Sodium	Substance Concentration	40653762	LG11363-5	Sodium|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
-ERROR:PropertyUnitMismatch	cb-o2-sis	%	%		3004097		19219-5	Oxygen content in Capillary blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			WrongProperty: has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3004097
-ERROR:PropertyUnitMismatch	cb-o2-sis	ml/l	ml/l		3004097		19219-5	Oxygen content in Capillary blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			WrongProperty: has_property 'Substance Concentration' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3004097
-MAPPED	cb-o2-sis				3004097		19219-5	Oxygen content in Capillary blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			
+MAPPED	cb-o2-sis	%	%		40767503		64799-0	Oxygen content in Capillary blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
+ERROR:PropertyUnitMismatch	cb-o2-sis	ml/l	ml/l		40767503		64799-0	Oxygen content in Capillary blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			WrongProperty: has_property 'Volume Fraction' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'ml/l' to the target unit '%' for has_property 'Volume Fraction' or concept_id 40767503
+MAPPED	cb-o2-sis				40767503		64799-0	Oxygen content in Capillary blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			
 MAPPED	cb-o2hb	%	%		3022806		2715-1	Fractional oxyhemoglobin in Capillary blood	LOINC	FALSE	Oxyhemoglobin/Hemoglobin.total	Mass fraction	40653482	LG346-3	Oxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
 MAPPED	cb-o2hb				3022806		2715-1	Fractional oxyhemoglobin in Capillary blood	LOINC	FALSE	Oxyhemoglobin/Hemoglobin.total	Mass fraction	40653482	LG346-3	Oxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 MAPPED	cb-o2sat	%	%		3021901		2709-4	Oxygen saturation in Capillary blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %	%	1	
@@ -6506,8 +6506,8 @@ MAPPED	cb-thb				3006184		30352-9	Hemoglobin [Mass/volume] in Capillary blood	LO
 MAPPED	cb-to2c	%	%		40767503		64799-0	Oxygen content in Capillary blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
 MAPPED	cb-to2c	ml/dl	ml/dl		40767503		64799-0	Oxygen content in Capillary blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
 MAPPED	cb-to2c				40767503		64799-0	Oxygen content in Capillary blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			
-ERROR:MissingConversion	cb-tt-inr	inr	inr		3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								MissingConversion: concept_id 3051593 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'inr' cannot be converted
-MAPPED	cb-tt-inr				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
+MAPPED	cb-tt-inr	inr	inr		3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
+MAPPED	cb-tt-inr				3032080		34714-6	INR in Blood by Coagulation assay	LOINC	FALSE	INR	Relative time				1	lab2clean	1	1	
 MAPPED	cb-tt-inrp				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
 MAPPED	cb-tt-inrpika				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
 MAPPED	cb-ttinrvt				3051593		46418-0	INR in Capillary blood by Coagulation assay	LOINC	FALSE	INR	Relative time								
@@ -6557,8 +6557,8 @@ MAPPED	cd4				21494815		80223-1	CD4 cells/Lymphocytes in Specimen	LOINC	FALSE	Ce
 NOT-MAPPED	cd4+solut	e9/l	e9/l		0															
 NOT-MAPPED	cd4+solut				0															
 NOT-MAPPED	cd4+tsolut	e9/l	e9/l		0															
-ERROR:MissingConversion	cd4/cd8	ratio	ratio		3020073		20607-8	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio								MissingConversion: concept_id 3020073 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	cd4/cd8		ratio	No harmonized reference data	3020073		20607-8	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio								MissingConversion: concept_id 3020073 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
+MAPPED	cd4/cd8	ratio	ratio		40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
+MAPPED	cd4/cd8		ratio	No harmonized reference data	40757349		54218-3	CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood	LOINC	FALSE	Cells.CD3+CD4+/Cells.CD3+CD8+	Number Ratio				%	lab2clean	%	100	
 NOT-MAPPED	cd4/cd8suh				0															
 NOT-MAPPED	cd45ra+,ccr7+cd4t-solut	%	%		0															
 NOT-MAPPED	cd45ra+,ccr7+cd8t-solut	%	%		0															
@@ -14144,12 +14144,12 @@ NOT-MAPPED	nu-6c-porf	nmol/l	nmol/l		0
 NOT-MAPPED	nu-6c-porf				0															
 NOT-MAPPED	nu-7c-porf	nmol/l	nmol/l		0															
 NOT-MAPPED	nu-7c-porf				0															
-ERROR:MissingConversion	nu-alb	ug/min	ug/min		3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					MissingConversion: concept_id 3050449 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ug/min' cannot be converted
-MAPPED	nu-alb				3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					
+MAPPED	nu-alb	ug/min	ug/min		3049506		49023-5	Microalbumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40656530	LG37541-6	Microalbumin|Mass Rate|Urine	mg/(24.h)	lab2clean	mg/(24.h)	1.44	
+MAPPED	nu-alb				3049506		49023-5	Microalbumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40656530	LG37541-6	Microalbumin|Mass Rate|Urine	mg/(24.h)	lab2clean			
 NOT-MAPPED	nu-alb-12h	ug/min	ug/min		0															
 NOT-MAPPED	nu-alb-mi	mg/12h	mg/12h		0															
-ERROR:MissingConversion	nu-alb-mi	ug/min	ug/min		3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					MissingConversion: concept_id 3050449 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ug/min' cannot be converted
-MAPPED	nu-alb-mi				3050449		49002-9	Albumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40655891	LG35055-9	Albumin|Mass Rate|Urine					
+MAPPED	nu-alb-mi	ug/min	ug/min		3049506		49023-5	Microalbumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40656530	LG37541-6	Microalbumin|Mass Rate|Urine	mg/(24.h)	lab2clean	mg/(24.h)	1.44	
+MAPPED	nu-alb-mi				3049506		49023-5	Microalbumin [Mass/time] in Urine collected for unspecified duration	LOINC	FALSE	Albumin	Mass Rate	40656530	LG37541-6	Microalbumin|Mass Rate|Urine	mg/(24.h)	lab2clean			
 MAPPED	nu-albkre	mg/mmol	mg/mmol		3020682		32294-1	Albumin/Creatinine [Ratio] in Urine	LOINC	FALSE	Albumin/Creatinine	Ratio	40652526;40655886	LG11837-8;LG35830-5	Albumin/Creatinine|Ratio|Moment in time|Any Urine specimen;Albumin/Creatinine|Ratio|Urine	g/mol	lab2clean	g/mol	1	
 MAPPED	nu-albkre				3020682		32294-1	Albumin/Creatinine [Ratio] in Urine	LOINC	FALSE	Albumin/Creatinine	Ratio	40652526;40655886	LG11837-8;LG35830-5	Albumin/Creatinine|Ratio|Moment in time|Any Urine specimen;Albumin/Creatinine|Ratio|Urine	g/mol	lab2clean			
 MAPPED	nu-albkrea	mg/mmol	mg/mmol		3020682		32294-1	Albumin/Creatinine [Ratio] in Urine	LOINC	FALSE	Albumin/Creatinine	Ratio	40652526;40655886	LG11837-8;LG35830-5	Albumin/Creatinine|Ratio|Moment in time|Any Urine specimen;Albumin/Creatinine|Ratio|Urine	g/mol	lab2clean	g/mol	1	
@@ -14585,8 +14585,8 @@ MAPPED	p-aptaika				3018677		14979-9	aPTT in Platelet poor plasma by Coagulation
 MAPPED	p-aptt	s	s		3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean	s	1	
 MAPPED	p-aptt				3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean			
 MAPPED	p-aptt-l				3027184		3281-3	Lupus anticoagulant [Interpretation] in Platelet poor plasma	LOINC	FALSE	Lupus anticoagulant	Impression/interpretation of study								
-ERROR:SharedProperty	p-aptt.	s	s		3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean	s	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Time (e.g. seconds)' maps to different concept ids: 3013466 (aPTT in Blood by Coagulation assay) | 3018677 (aPTT in Platelet poor plasma by Coagulation assay)
-ERROR:SharedProperty	p-aptt.				3013466		3173-2	aPTT in Blood by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean			SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Time (e.g. seconds)' maps to different concept ids: 3013466 (aPTT in Blood by Coagulation assay) | 3018677 (aPTT in Platelet poor plasma by Coagulation assay) | SpecimenMismatch: the prefix 'p-' of the TEST_NAME is not a specimen of concept_id 3013466 (has_system 'Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'
+MAPPED	p-aptt.	s	s		3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean	s	1	
+MAPPED	p-aptt.				3018677		14979-9	aPTT in Platelet poor plasma by Coagulation assay	LOINC	FALSE	aPTT	Time (e.g. seconds)				s	lab2clean			
 NOT-MAPPED	p-apttapc				0															
 NOT-MAPPED	p-apttchr				0															
 MAPPED	p-apttm/m				40766287		63561-5	aPTT actual/normal in Platelet poor plasma by Coagulation assay	LOINC	FALSE	Coagulation surface induced actual/Normal	Relative time				1	lab2clean	1	1	
@@ -15321,8 +15321,8 @@ NOT-MAPPED	p-hcgo-lb				0
 MAPPED	p-hco3	mmol/l	mmol/l		3016293		1963-8	Bicarbonate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	p-hco3				3016293		1963-8	Bicarbonate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	p-hcvkombo				0															
-ERROR:MissingConversion	p-hcvnh	iu/ml	iu/ml		3018447		11011-4	Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*6.[iU]/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'iu/ml' to the target unit '10*6.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3018447
-MAPPED	p-hcvnh				3018447		11011-4	Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*6.[iU]/L	lab2clean			
+MAPPED	p-hcvnh	iu/ml	iu/ml		3029536		49376-7	Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
+MAPPED	p-hcvnh				3029536		49376-7	Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 MAPPED	p-hcvnhjt				3021125		11259-9	Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Presence or Threshold					isQualitative			
 MAPPED	p-hcvnho				3021125		11259-9	Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	p-hcvnhre				0															
@@ -16281,8 +16281,8 @@ MAPPED	p-tni.				3021337		10839-9	Troponin I.cardiac [Mass/volume] in Serum or P
 MAPPED	p-tnih	ng/l	ng/l		36306105		89579-7	Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	Troponin I.cardiac	Mass Concentration				ng/L	lab2clean	ng/L	1	
 MAPPED	p-tnih				36306105		89579-7	Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	Troponin I.cardiac	Mass Concentration				ng/L	lab2clean			
 NOT-MAPPED	p-tnios	ug/l	ug/l		0															
-ERROR:SharedProperty	p-tnl	ng/l	ng/l		36306105		89579-7	Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	Troponin I.cardiac	Mass Concentration				ng/L	lab2clean	ng/L	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Mass Concentration' maps to different concept ids: 3021337 (Troponin I.cardiac [Mass/volume] in Serum or Plasma) | 36306105 (Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method)
-ERROR:SharedProperty	p-tnl	ug/l	ug/l		3021337		10839-9	Troponin I.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin I.cardiac	Mass Concentration	40653873	LG433-9	Troponin I.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Mass Concentration' maps to different concept ids: 3021337 (Troponin I.cardiac [Mass/volume] in Serum or Plasma) | 36306105 (Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method)
+MAPPED	p-tnl	ng/l	ng/l		3021337		10839-9	Troponin I.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin I.cardiac	Mass Concentration	40653873	LG433-9	Troponin I.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
+MAPPED	p-tnl	ug/l	ug/l		3021337		10839-9	Troponin I.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin I.cardiac	Mass Concentration	40653873	LG433-9	Troponin I.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	p-tnl				0															
 MAPPED	p-tnt	ng/l	ng/l		3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
 MAPPED	p-tnt	ug/l	ug/l		3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
@@ -17043,8 +17043,8 @@ NOT-MAPPED	pf-laktaattidehydrogenaasi	u/l	u/l		0
 NOT-MAPPED	pf-laktaattidehydrogenaasi				0															
 MAPPED	pf-laktteh	mmol/l	mmol/l		3023383		2522-1	Lactate [Moles/volume] in Pleural fluid	LOINC	FALSE	Lactate	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	pf-laktteh				3023383		2522-1	Lactate [Moles/volume] in Pleural fluid	LOINC	FALSE	Lactate	Substance Concentration				mmol/L	lab2clean			
-ERROR:MissingConversion	pf-ld	u/l	u/l		3015054		2530-4	Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid	LOINC	FALSE	Lactate dehydrogenase	Catalytic Concentration								MissingConversion: concept_id 3015054 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'u/l' cannot be converted
-MAPPED	pf-ld				3015054		2530-4	Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid	LOINC	FALSE	Lactate dehydrogenase	Catalytic Concentration								
+MAPPED	pf-ld	u/l	u/l		40763082		60022-1	Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction	LOINC	FALSE	Lactate dehydrogenase	Catalytic Concentration				U/L	lab2clean	U/L	1	
+MAPPED	pf-ld				40763082		60022-1	Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction	LOINC	FALSE	Lactate dehydrogenase	Catalytic Concentration				U/L	lab2clean			
 MAPPED	pf-leuk	e6/l	e6/l		3023199		26467-1	Leukocytes [#/volume] in Pleural fluid	LOINC	FALSE	Leukocytes	Number Concentration	40654035	LG32860-5	Leukocytes|Number Concentration (count/vol)|Moment in time|Pleural fluid	10*9/L	lab2clean	10*9/L	0.001	
 MAPPED	pf-leuk	e9/l	e9/l		3023199		26467-1	Leukocytes [#/volume] in Pleural fluid	LOINC	FALSE	Leukocytes	Number Concentration	40654035	LG32860-5	Leukocytes|Number Concentration (count/vol)|Moment in time|Pleural fluid	10*9/L	lab2clean	10*9/L	1	
 MAPPED	pf-leuk				3023199		26467-1	Leukocytes [#/volume] in Pleural fluid	LOINC	FALSE	Leukocytes	Number Concentration	40654035	LG32860-5	Leukocytes|Number Concentration (count/vol)|Moment in time|Pleural fluid	10*9/L	lab2clean			
@@ -19342,7 +19342,7 @@ NOT-MAPPED	s-afos,isoentsyymit				0
 NOT-MAPPED	s-afos,maksa-2-isoents	u/l	u/l		0															
 NOT-MAPPED	s-afos,maksa1-isoents	u/l	u/l		0															
 NOT-MAPPED	s-afos,suolistoisoents	u/l	u/l		0															
-ERROR:MissingConversion	s-afos-is	u/l	u/l		3028089		12805-8	Alkaline phosphatase isoenzyme [Units/volume] in Serum or Plasma	LOINC	FALSE	Alkaline phosphatase isoenzyme	Arbitrary Concentration				[arb'U]/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'u/l' to the target unit '[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3028089
+MAPPED	s-afos-is	u/l	u/l		3021952		16182-8	Alkaline phosphatase isoenzymes [Enzymatic activity/volume] in Serum or Plasma by Heat stability	LOINC	FALSE	Alkaline phosphatase isoenzymes	Catalytic Concentration	40652545	LG4193-1	Alkaline phosphatase isoenzymes|Catalytic Concentration|Moment in time|Blood, Serum or Plasma	U/L	lab2clean	U/L	1	
 MAPPED	s-afos-is				3028564		24332-9	Alkaline phosphatase isoenz panel - Serum or Plasma	LOINC	TRUE	Alkaline phosphatase isoenz panel	-					panel			
 NOT-MAPPED	s-afos-lsapututkimus	u/l	u/l		0															
 NOT-MAPPED	s-afos-luustoper.isoents	u/l	u/l		0															
@@ -21357,8 +21357,8 @@ NOT-MAPPED	s-hcvabg				0
 MAPPED	s-hcvabjt				3017143		16128-1	Hepatitis C virus Ab [Presence] in Serum	LOINC	FALSE	Hepatitis C virus Ab	Presence or Threshold					isQualitative			
 MAPPED	s-hcvagab				21494565		81116-6	Hepatitis C virus core Ab+Ag [Presence] in Serum	LOINC	FALSE	Hepatitis C virus core Ab+Ag	Presence or Threshold					isQualitative			
 NOT-MAPPED	s-hcvnh	e6	e6		0															
-ERROR:MissingConversion	s-hcvnh	iu/ml	iu/ml		3018447		11011-4	Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*6.[iU]/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'iu/ml' to the target unit '10*6.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3018447
-MAPPED	s-hcvnh				3018447		11011-4	Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*6.[iU]/L	lab2clean			
+MAPPED	s-hcvnh	iu/ml	iu/ml		3029536		49376-7	Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
+MAPPED	s-hcvnh				3029536		49376-7	Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 MAPPED	s-hcvnho				3021125		11259-9	Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus RNA	Presence or Threshold					isQualitative			
 MAPPED	s-hcvnhty				3002653		32286-7	Hepatitis C virus genotype [Identifier] in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Hepatitis C virus genotype	Presence or Identity								
 MAPPED	s-hcyst	umol/l	umol/l		3016724		13965-9	Homocysteine [Moles/volume] in Serum or Plasma	LOINC	FALSE	Homocysteine	Substance Concentration				umol/L	lab2clean	umol/L	1	
@@ -22486,8 +22486,8 @@ NOT-MAPPED	s-konalbe	u/ml	u/ml		0
 NOT-MAPPED	s-konalbe				0															
 NOT-MAPPED	s-koopähe	u/ml	u/ml		0															
 NOT-MAPPED	s-koopähe				0															
-ERROR:PropertyUnitMismatch	s-kopept	pmol/l	pmol/l		37155455		13261000237104	Copeptin molar concentration in serum	SNOMED	FALSE	Posterior pituitary hormone	Substance concentration								WrongProperty: has_property 'Substance concentration' and UNIT 'pmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 37155455 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'pmol/l' cannot be converted
-MAPPED	s-kopept				37155455		13261000237104	Copeptin molar concentration in serum	SNOMED	FALSE	Posterior pituitary hormone	Substance concentration								
+MAPPED	s-kopept	pmol/l	pmol/l		21491866		78987-5	Provasopressin.C-terminal [Moles/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	Provasopressin.C-terminal	Substance Concentration				pmol/L	lab2clean	pmol/L	1	
+MAPPED	s-kopept				21491866		78987-5	Provasopressin.C-terminal [Moles/volume] in Serum or Plasma by Immunoassay	LOINC	FALSE	Provasopressin.C-terminal	Substance Concentration				pmol/L	lab2clean			
 NOT-MAPPED	s-kopeptiini				0															
 NOT-MAPPED	s-kopöryh	u/ml	u/ml		0															
 NOT-MAPPED	s-kopöryh				0															
@@ -25039,10 +25039,10 @@ MAPPED	s-tsh	mu/l	mu/l		3009201		3016-3	Thyrotropin [Units/volume] in Serum or P
 MAPPED	s-tsh	u/l	u/l		3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean	10*-3.[iU]/L	1000	
 MAPPED	s-tsh				3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean			
 MAPPED	s-tsh,s-t4v				3001019		24348-5	Free T4 and TSH panel - Serum or Plasma	LOINC	TRUE	Free T4 and TSH panel	-					panel			
-ERROR:MissingConversion	s-tsh-abr	iu/l	iu/l		3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'iu/l' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201
-ERROR:MissingConversion	s-tsh-abr	iu/ml	iu/ml		3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean			MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'iu/ml' to the target unit '10*-3.[iU]/L' for has_property 'Arbitrary Concentration' or concept_id 3009201
-MAPPED	s-tsh-abr	mu/l	mu/l		3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean	10*-3.[iU]/L	1	
-MAPPED	s-tsh-abr				3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean			
+MAPPED	s-tsh-abr	iu/l	iu/l		3017044		5385-0	Thyrotropin receptor Ab [Units/volume] in Serum	LOINC	FALSE	Thyrotropin receptor Ab	Arbitrary Concentration	40653834	LG22315-2	Thyrotropin receptor Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean	[iU]/L	1	
+MAPPED	s-tsh-abr	iu/ml	iu/ml		3017044		5385-0	Thyrotropin receptor Ab [Units/volume] in Serum	LOINC	FALSE	Thyrotropin receptor Ab	Arbitrary Concentration	40653834	LG22315-2	Thyrotropin receptor Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean	[iU]/L	1000	
+MAPPED	s-tsh-abr	mu/l	mu/l		3017044		5385-0	Thyrotropin receptor Ab [Units/volume] in Serum	LOINC	FALSE	Thyrotropin receptor Ab	Arbitrary Concentration	40653834	LG22315-2	Thyrotropin receptor Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean	[iU]/L	0.001	
+MAPPED	s-tsh-abr				3017044		5385-0	Thyrotropin receptor Ab [Units/volume] in Serum	LOINC	FALSE	Thyrotropin receptor Ab	Arbitrary Concentration	40653834	LG22315-2	Thyrotropin receptor Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean			
 MAPPED	s-tsh-peg	mu/l	mu/l		3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean	10*-3.[iU]/L	1	
 MAPPED	s-tsh-peg				3009201		3016-3	Thyrotropin [Units/volume] in Serum or Plasma	LOINC	FALSE	Thyrotropin	Arbitrary Concentration	40653836	LG11757-8	Thyrotropin|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	10*-3.[iU]/L	lab2clean			
 MAPPED	s-tsh-reseptori,vasta-aineet	iu/l	iu/l		3017044		5385-0	Thyrotropin receptor Ab [Units/volume] in Serum	LOINC	FALSE	Thyrotropin receptor Ab	Arbitrary Concentration	40653834	LG22315-2	Thyrotropin receptor Ab|Arbitrary Concentration|Moment in time|Blood, Serum or Plasma	[iU]/L	lab2clean	[iU]/L	1	
@@ -27097,12 +27097,12 @@ IGNORE	ts-pad-3tu				4098214	Histology/pathology procedure	252416005	Histopathol
 MAPPED	ts-pad-4				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-pad-4tu				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 IGNORE	ts-pad-5				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
-MAPPED	ts-pad-5tu				4098214		252416005	Histopathology test	SNOMED	FALSE										
+MAPPED	ts-pad-5tu				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-pad-bio				40768804	Histology/pathology procedure	66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ts-pad-eh				0															
 MAPPED	ts-pad-em				3017281		20881-9	Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	ts-pad-endo				40768796		66113-2	Uterus Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
-MAPPED	ts-pad-ev				4098214		252416005	Histopathology test	SNOMED	FALSE										
+MAPPED	ts-pad-ev				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 MAPPED	ts-pad-if				3037320		35347-4	Microscopic observation [Identifier] in Specimen by Immunofluorescence	LOINC	FALSE	Observation	Presence or Identity								
 MAPPED	ts-pad-ih				4035726		117617002	Immunohistochemistry procedure	SNOMED	FALSE										
 MAPPED	ts-pad-ih2				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
@@ -27113,8 +27113,8 @@ MAPPED	ts-pad-ish				3049539		48674-6	Genetic diseases [Identifier] in Blood or 
 IGNORE	ts-pad-lau				3025891	Histology/pathology procedure	22637-3	Pathology report final diagnosis Narrative	LOINC	FALSE	Path report.final diagnosis	Impression/interpretation of study								
 IGNORE	ts-pad-pnb				40768804	Histology/pathology procedure	66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 MAPPED	ts-pad-pol				4098214		252416005	Histopathology test	SNOMED	FALSE										
-MAPPED	ts-pad-tk				4098214		252416005	Histopathology test	SNOMED	FALSE										
-MAPPED	ts-pad-y				4098214		252416005	Histopathology test	SNOMED	FALSE										
+MAPPED	ts-pad-tk				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
+MAPPED	ts-pad-y				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-pad1				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 MAPPED	ts-pad2				4098214		252416005	Histopathology test	SNOMED	FALSE										
 NOT-MAPPED	ts-pad3				0															
@@ -28715,7 +28715,7 @@ NOT-MAPPED	u-pakkasl				0
 NOT-MAPPED	u-pancr				0															
 MAPPED	u-paras-o				3001526		3299-5	Acetaminophen [Presence] in Urine	LOINC	FALSE	Acetaminophen	Presence or Threshold					isQualitative			
 NOT-MAPPED	u-parprot				0															
-MAPPED	u-partik				3022113		24365-9	Urinalysis microscopic panel - Urine sediment	LOINC	TRUE	Urinalysis microscopic panel	-					panel			
+MAPPED	u-partik				40761535		58434-2	Cells panel - Urine sediment	LOINC	TRUE	Cells panel	-					panel			
 NOT-MAPPED	u-partik,epit(viite<10)				0															
 NOT-MAPPED	u-partik,eryt(viite<10)				0															
 NOT-MAPPED	u-partik,eryt(viite<15)				0															
@@ -28916,7 +28916,7 @@ MAPPED	u-sg	kg/l	kg/l		3000330		5811-5	Specific gravity of Urine by Test strip	L
 NOT-MAPPED	u-sg				0															
 NOT-MAPPED	u-siitt.	e6/ml	e6/ml		0															
 MAPPED	u-sokeristix				3009261		25428-4	Glucose [Presence] in Urine by Test strip	LOINC	FALSE	Glucose	Presence or Threshold	40656147	LG35248-0	Glucose|Presence or Threshold|Urine		isQualitative			
-MAPPED	u-solu				3022113		24365-9	Urinalysis microscopic panel - Urine sediment	LOINC	TRUE	Urinalysis microscopic panel	-					panel			
+MAPPED	u-solu				40761535		58434-2	Cells panel - Urine sediment	LOINC	TRUE	Cells panel	-					panel			
 MAPPED	u-solu,osatutkimus				40761539		58438-3	Cells [Type] in Urine sediment by Light microscopy	LOINC	FALSE	Cells	Type								
 MAPPED	u-solu.				40761535		58434-2	Cells panel - Urine sediment	LOINC	TRUE	Cells panel	-					panel			
 MAPPED	u-solut	e6/l	e6/l		3029287		50554-5	Urinalysis microscopic panel [#/volume] - Urine by Automated count	LOINC	TRUE	Urinalysis microscopic panel	Number Concentration					panel			
@@ -28942,7 +28942,7 @@ MAPPED	u-solut,partikkelienperuslaskenta=u-sakka				3022113		24365-9	Urinalysis 
 MAPPED	u-solut,peruslaskenta				40761535		58434-2	Cells panel - Urine sediment	LOINC	TRUE	Cells panel	-					panel			
 NOT-MAPPED	u-solut,välim.epit				0															
 MAPPED	u-solut.				3022113		24365-9	Urinalysis microscopic panel - Urine sediment	LOINC	TRUE	Urinalysis microscopic panel	-					panel			
-MAPPED	u-solutla				3022113		24365-9	Urinalysis microscopic panel - Urine sediment	LOINC	TRUE	Urinalysis microscopic panel	-					panel			
+MAPPED	u-solutla				40761535		58434-2	Cells panel - Urine sediment	LOINC	TRUE	Cells panel	-					panel			
 NOT-MAPPED	u-solutosatutkimus				0															
 NOT-MAPPED	u-solutsis.kemseul				0															
 MAPPED	u-solutsiskem.seul				3036941		24356-8	Urinalysis complete panel - Urine	LOINC	TRUE	Urinalysis complete panel	-					panel			
@@ -29041,8 +29041,8 @@ MAPPED	u-tub.ep				1091888		105116-8	Epithelial cells.renal [#/area] in Urine se
 NOT-MAPPED	u-tuberkuloosibakteeri,viljely				0															
 NOT-MAPPED	u-tublier	u/field	u/field		0															
 NOT-MAPPED	u-tublier				0															
-ERROR:SharedProperty	u-tubulep	u/field	u/field		1091888		105116-8	Epithelial cells.renal [#/area] in Urine sediment	LOINC	FALSE	Epithelial cells.renal	Number Areic (per area)				/[HPF]	lab2clean	/[HPF]	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Areic (per area)' maps to different concept ids: 1091888 (Epithelial cells.renal [#/area] in Urine sediment) | 3015023 (Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field)
-ERROR:SharedProperty	u-tubulep				3015023		26052-1	Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field	LOINC	FALSE	Epithelial cells.renal	Number Areic (per area)				/[HPF]	lab2clean			SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Areic (per area)' maps to different concept ids: 1091888 (Epithelial cells.renal [#/area] in Urine sediment) | 3015023 (Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field)
+MAPPED	u-tubulep	u/field	u/field		3043138		33221-3	Epithelial cells.renal [#/area] in Urine by Computer assisted method	LOINC	FALSE	Epithelial cells.renal	Number Areic (per area)				/[HPF]	lab2clean	/[HPF]	1	
+MAPPED	u-tubulep				3043138		33221-3	Epithelial cells.renal [#/area] in Urine by Computer assisted method	LOINC	FALSE	Epithelial cells.renal	Number Areic (per area)				/[HPF]	lab2clean			
 NOT-MAPPED	u-tutk-1	form	form		0															
 MAPPED	u-tutk-1				3037467		24357-6	Urinalysis macro (dipstick) panel - Urine	LOINC	TRUE	Urinalysis macro (dipstick) panel	-					panel			
 NOT-MAPPED	u-tutk-1(oma),eryt				0															
@@ -30191,9 +30191,9 @@ MAPPED	zb-hbo2sat	%	%		1616373		97549-0	Oxygen saturation in Central venous bloo
 MAPPED	zb-hbo2sat				1616373		97549-0	Oxygen saturation in Central venous blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean			
 MAPPED	zb-hco3	mmol/l	mmol/l		3006576		1959-6	Bicarbonate [Moles/volume] in Blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	zb-hco3				3006576		1959-6	Bicarbonate [Moles/volume] in Blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
-ERROR:PropertyUnitMismatch	zb-o2-vol	%	%		1617445		97542-5	Oxygen content in Central venous blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			WrongProperty: has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 1617445
-ERROR:PropertyUnitMismatch	zb-o2-vol	vol%	vol%		1617445		97542-5	Oxygen content in Central venous blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			WrongProperty: has_property 'Substance Concentration' and UNIT 'vol%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'vol%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 1617445
-MAPPED	zb-o2-vol				1617445		97542-5	Oxygen content in Central venous blood	LOINC	FALSE	Oxygen content	Substance Concentration				mol/L	lab2clean			
+MAPPED	zb-o2-vol	%	%		40767502		64798-2	Oxygen content in Mixed venous blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
+MAPPED	zb-o2-vol	vol%	vol%		40767502		64798-2	Oxygen content in Mixed venous blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean	%	1	
+MAPPED	zb-o2-vol				40767502		64798-2	Oxygen content in Mixed venous blood by calculation	LOINC	FALSE	Oxygen content	Volume Fraction				%	lab2clean			
 MAPPED	zb-pco2	kpa	kpa		1616989		97538-3	Carbon dioxide [Partial pressure] in Central venous blood	LOINC	FALSE	Carbon dioxide	Partial pressure				mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 MAPPED	zb-pco2				1616989		97538-3	Carbon dioxide [Partial pressure] in Central venous blood	LOINC	FALSE	Carbon dioxide	Partial pressure				mm[Hg]	lab2clean			
 MAPPED	zb-pco2(t)	kpa	kpa		3029306		50981-0	Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood	LOINC	FALSE	Carbon dioxide^^adjusted to patient's actual temperature	Partial pressure	40652758	LG13382-3	Carbon dioxide^^adjusted to patient's actual temperature|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
