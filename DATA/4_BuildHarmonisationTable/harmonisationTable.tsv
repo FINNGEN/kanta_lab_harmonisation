@@ -2171,14 +2171,14 @@ MAPPED	ab-ahco3vt	mmol/l	mmol/l		3008152		1960-4	Bicarbonate [Moles/volume] in A
 MAPPED	ab-ahco3vt				3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	ab-aktuaalibikarbonaatti	mmol/l	mmol/l		3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	ab-aktuaalibikarbonaatti				0															
-NOT-MAPPED	ab-aktuaalibikarbonaatti-vt				0															
+MAPPED	ab-aktuaalibikarbonaatti-vt				3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	ab-arteriaverikaasuanalyysi				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	ab-artkaas				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 NOT-MAPPED	ab-be	ml	ml		0															
 MAPPED	ab-be	mmol/l	mmol/l		3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	ab-be				3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 NOT-MAPPED	ab-be(b)	mmol/l	mmol/l		0															
-NOT-MAPPED	ab-be-vt	mmol/l	mmol/l		0															
+MAPPED	ab-be-vt	mmol/l	mmol/l		3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	ab-be-vt				3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 NOT-MAPPED	ab-bepika	mmol/l	mmol/l		0															
 NOT-MAPPED	ab-bepika				0															
@@ -2201,7 +2201,7 @@ MAPPED	ab-chco3	mmol/l	mmol/l		3008152		1960-4	Bicarbonate [Moles/volume] in Art
 MAPPED	ab-chco3				3008152		1960-4	Bicarbonate [Moles/volume] in Arterial blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	ab-cl	mmol/l	mmol/l		3031248		41650-3	Chloride [Moles/volume] in Arterial blood	LOINC	FALSE	Chloride	Substance Concentration	40652796	LG6373-7	Chloride|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	ab-emäsylimäärä	mmol/l	mmol/l		3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
-NOT-MAPPED	ab-emäsylimäärä				0															
+MAPPED	ab-emäsylimäärä				3003396		1925-7	Base excess in Arterial blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 MAPPED	ab-erytrosyytit,tilavuusosuus	osuus	ratio	MEASUREMENT_UNIT 'osuus' has no rule for the property (Volume Fraction); deciles 0.3-0.47 are in ratio	3023230		32354-3	Hematocrit [Volume Fraction] of Arterial blood by calculation	LOINC	FALSE	Erythrocyte/Arterial blood	Volume Fraction				%	lab2clean	%	100	
 MAPPED	ab-erytrosyytit,tilavuusosuus	ratio	ratio		3023230		32354-3	Hematocrit [Volume Fraction] of Arterial blood by calculation	LOINC	FALSE	Erythrocyte/Arterial blood	Volume Fraction				%	lab2clean	%	100	
 NOT-MAPPED	ab-erytrosyytit,tilavuusosuus				0															
@@ -2212,19 +2212,19 @@ NOT-MAPPED	ab-glukoosi				0
 NOT-MAPPED	ab-happamuusaste	1	1		0															
 MAPPED	ab-happamuusaste				3019977		2744-1	pH of Arterial blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
 MAPPED	ab-happamuusaste,lämpötilakorjattu				3029473		33254-4	pH of Arterial blood adjusted to patient's actual temperature	LOINC	FALSE	pH^^adjusted to patient's actual temperature	Log molar concentration	40653528	LG13263-5	pH^^adjusted to patient's actual temperature|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
-NOT-MAPPED	ab-happamuusaste-vt				0															
+MAPPED	ab-happamuusaste-vt				3019977		2744-1	pH of Arterial blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
 MAPPED	ab-happikyllästeisyys	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
 NOT-MAPPED	ab-happikyllästeisyys				0															
 MAPPED	ab-happikyllästeisyys(hemoglobiini)	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
 NOT-MAPPED	ab-happikyllästeisyys(hemoglobiini)				0															
 MAPPED	ab-happikyllästeisyys(hemoglobiini),eitilattava	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
 NOT-MAPPED	ab-happikyllästeisyys(hemoglobiini),eitilattava				0															
-NOT-MAPPED	ab-happikyllästeisyys(hemoglobiinin,osuustoimin	%	%		0															
+MAPPED	ab-happikyllästeisyys(hemoglobiinin,osuustoimin	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
 MAPPED	ab-happiosapaine	kpa	kpa		3027801		2703-7	Oxygen [Partial pressure] in Arterial blood	LOINC	FALSE	Oxygen	Partial pressure				mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 NOT-MAPPED	ab-happiosapaine				0															
 MAPPED	ab-happiosapaine,lämpötilakorjattu	kpa	kpa		3022803		19255-9	Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood	LOINC	FALSE	Oxygen^^adjusted to patient's actual temperature	Partial pressure				mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 NOT-MAPPED	ab-happiosapaine,lämpötilakorjattu				0															
-NOT-MAPPED	ab-happiosapaine-vt				0															
+MAPPED	ab-happiosapaine-vt				3027801		2703-7	Oxygen [Partial pressure] in Arterial blood	LOINC	FALSE	Oxygen	Partial pressure				mm[Hg]	lab2clean			
 MAPPED	ab-happoemästase,laajapaketti				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	ab-hb	g/l	g/l		3002173		30313-1	Hemoglobin [Mass/volume] in Arterial blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	ab-hb				3002173		30313-1	Hemoglobin [Mass/volume] in Arterial blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
@@ -2283,14 +2283,14 @@ NOT-MAPPED	ab-hemoglobiini,hiilimonoksidi				0
 MAPPED	ab-hemoglobiini,kokonais-	g/l	g/l		3002173		30313-1	Hemoglobin [Mass/volume] in Arterial blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 MAPPED	ab-heräpak				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	ab-het-ion				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
-NOT-MAPPED	ab-het-oks				0															
-NOT-MAPPED	ab-hetasel				0															
+MAPPED	ab-het-oks				3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean			
+MAPPED	ab-hetasel				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	ab-hetiogl				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	ab-hiilidioksidiosapaine	kpa	kpa		3027946		2019-8	Carbon dioxide [Partial pressure] in Arterial blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 NOT-MAPPED	ab-hiilidioksidiosapaine				0															
 MAPPED	ab-hiilidioksidiosapaine,lämpötilakorjattu	kpa	kpa		3045156		32771-8	Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood	LOINC	FALSE	Carbon dioxide^^adjusted to patient's actual temperature	Partial pressure	40652758	LG13382-3	Carbon dioxide^^adjusted to patient's actual temperature|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 NOT-MAPPED	ab-hiilidioksidiosapaine,lämpötilakorjattu				0															
-NOT-MAPPED	ab-hiilidioksidiosapaine-vt				0															
+MAPPED	ab-hiilidioksidiosapaine-vt				3027946		2019-8	Carbon dioxide [Partial pressure] in Arterial blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean			
 MAPPED	ab-hiilimonoksidi-hb	%	%		3028653		2030-5	Carboxyhemoglobin/Hemoglobin.total in Arterial blood	LOINC	FALSE	Carboxyhemoglobin/Hemoglobin.total	Mass fraction	40652768	LG6297-8	Carboxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
 MAPPED	ab-hiilimonoksidi-hb				3028653		2030-5	Carboxyhemoglobin/Hemoglobin.total in Arterial blood	LOINC	FALSE	Carboxyhemoglobin/Hemoglobin.total	Mass fraction	40652768	LG6297-8	Carboxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 MAPPED	ab-hiilimonoksidihemoglobiini	%	%		3028653		2030-5	Carboxyhemoglobin/Hemoglobin.total in Arterial blood	LOINC	FALSE	Carboxyhemoglobin/Hemoglobin.total	Mass fraction	40652768	LG6297-8	Carboxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean	%	1	
@@ -2313,8 +2313,8 @@ MAPPED	ab-kalsium,ionisoitunut,ph7.4:ssa	mmol/l	mmol/l		3041706		53138-4	Calcium
 MAPPED	ab-kloridi	mmol/l	mmol/l		3031248		41650-3	Chloride [Moles/volume] in Arterial blood	LOINC	FALSE	Chloride	Substance Concentration	40652796	LG6373-7	Chloride|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	ab-kloridi				0															
 MAPPED	ab-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	g/l		3002173		30313-1	Hemoglobin [Mass/volume] in Arterial blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
-NOT-MAPPED	ab-kokonaishemoglobiini,verikaasuanalysaattorista				0															
-NOT-MAPPED	ab-kokonaishemoglobiiniverikaasuanalysaattorista	g/l	g/l		0															
+MAPPED	ab-kokonaishemoglobiini,verikaasuanalysaattorista				3002173		30313-1	Hemoglobin [Mass/volume] in Arterial blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
+MAPPED	ab-kokonaishemoglobiiniverikaasuanalysaattorista	g/l	g/l		3002173		30313-1	Hemoglobin [Mass/volume] in Arterial blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	ab-krea-hy	umol/l	umol/l		0															
 MAPPED	ab-laaj-he				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	ab-laktaat	mmol/l	mmol/l		3018405		2518-9	Lactate [Moles/volume] in Arterial blood	LOINC	FALSE	Lactate	Substance Concentration	40653238	LG6039-4	Lactate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -2339,8 +2339,8 @@ MAPPED	ab-o2hb	%	%		3014007		2714-4	Fractional oxyhemoglobin in Arterial blood	L
 MAPPED	ab-o2hb				3014007		2714-4	Fractional oxyhemoglobin in Arterial blood	LOINC	FALSE	Oxyhemoglobin/Hemoglobin.total	Mass fraction	40653482	LG346-3	Oxyhemoglobin/Hemoglobin.total|Mass Fraction|Moment in time|Blood, Serum or Plasma	%	lab2clean			
 MAPPED	ab-o2sat	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
 MAPPED	ab-o2sat				3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean			
-NOT-MAPPED	ab-o2sat1	%	%		0															
-NOT-MAPPED	ab-o2sat2	%	%		0															
+MAPPED	ab-o2sat1	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
+MAPPED	ab-o2sat2	%	%		3016502		2708-6	Oxygen saturation in Arterial blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean	%	1	
 NOT-MAPPED	ab-oksihemoglobiini	%	%		0															
 ERROR:PropertyUnitMismatch	ab-pco2	%	%		3027946		2019-8	Carbon dioxide [Partial pressure] in Arterial blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean			WrongProperty: has_property 'Partial pressure' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mm[Hg]' for has_property 'Partial pressure' or concept_id 3027946
 MAPPED	ab-pco2	kpa	kpa		3027946		2019-8	Carbon dioxide [Partial pressure] in Arterial blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
@@ -2349,7 +2349,7 @@ NOT-MAPPED	ab-pco2	°c	°c		0
 MAPPED	ab-pco2				3027946		2019-8	Carbon dioxide [Partial pressure] in Arterial blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean			
 MAPPED	ab-pco2(t)	kpa	kpa		3045156		32771-8	Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood	LOINC	FALSE	Carbon dioxide^^adjusted to patient's actual temperature	Partial pressure	40652758	LG13382-3	Carbon dioxide^^adjusted to patient's actual temperature|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 MAPPED	ab-pco2(t)				3045156		32771-8	Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood	LOINC	FALSE	Carbon dioxide^^adjusted to patient's actual temperature	Partial pressure	40652758	LG13382-3	Carbon dioxide^^adjusted to patient's actual temperature|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean			
-NOT-MAPPED	ab-pco2-vt	kpa	kpa		0															
+MAPPED	ab-pco2-vt	kpa	kpa		3027946		2019-8	Carbon dioxide [Partial pressure] in Arterial blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 MAPPED	ab-pco2-vt				3027946		2019-8	Carbon dioxide [Partial pressure] in Arterial blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean			
 NOT-MAPPED	ab-ph	%	%		0															
 MAPPED	ab-ph	form	ph	MEASUREMENT_UNIT 'form' means no unit given (Log molar concentration); deciles 7.37-7.49 are in ph	3019977		2744-1	pH of Arterial blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
@@ -2370,14 +2370,14 @@ MAPPED	ab-po2	mmol/l	mmol/l		40762495		59404-4	Oxygen capacity [Moles/volume] in
 MAPPED	ab-po2				3027801		2703-7	Oxygen [Partial pressure] in Arterial blood	LOINC	FALSE	Oxygen	Partial pressure				mm[Hg]	lab2clean			
 MAPPED	ab-po2(t)	kpa	kpa		3022803		19255-9	Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood	LOINC	FALSE	Oxygen^^adjusted to patient's actual temperature	Partial pressure				mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 MAPPED	ab-po2(t)				3022803		19255-9	Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood	LOINC	FALSE	Oxygen^^adjusted to patient's actual temperature	Partial pressure				mm[Hg]	lab2clean			
-NOT-MAPPED	ab-po2-vt	kpa	kpa		0															
+MAPPED	ab-po2-vt	kpa	kpa		3027801		2703-7	Oxygen [Partial pressure] in Arterial blood	LOINC	FALSE	Oxygen	Partial pressure				mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 MAPPED	ab-po2-vt				3027801		2703-7	Oxygen [Partial pressure] in Arterial blood	LOINC	FALSE	Oxygen	Partial pressure				mm[Hg]	lab2clean			
 MAPPED	ab-sbc	mmol/l	mmol/l		3014218		19230-2	Bicarbonate [Moles/volume] standard in Arterial blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	ab-shco3	mmol/l	mmol/l		3014218		19230-2	Bicarbonate [Moles/volume] standard in Arterial blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	ab-shco3				3014218		19230-2	Bicarbonate [Moles/volume] standard in Arterial blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	ab-so2	%	%		0															
 MAPPED	ab-standardibikarbonaatti	mmol/l	mmol/l		3014218		19230-2	Bicarbonate [Moles/volume] standard in Arterial blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
-NOT-MAPPED	ab-standardibikarbonaatti				0															
+MAPPED	ab-standardibikarbonaatti				3014218		19230-2	Bicarbonate [Moles/volume] standard in Arterial blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	ab-t	°c	°c		21490587		60835-6	Arterial blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	lab2clean gives no unit; arterial blood temperature is reported in °C	°c	1	
 NOT-MAPPED	ab-t				0															
 MAPPED	ab-tehopak				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
@@ -2420,8 +2420,8 @@ NOT-MAPPED	ab-vekacg4				0
 MAPPED	ab-vekael3				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	ab-vekaion				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	ab-vekapkt				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
-NOT-MAPPED	ab-vekapoc				0															
-NOT-MAPPED	ab-verikaasuanalyysi(po2,pco2,ph,laskenta)				0															
+MAPPED	ab-vekapoc				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
+MAPPED	ab-verikaasuanalyysi(po2,pco2,ph,laskenta)				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	ab-verikaasuanalyysi,laaja				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	ab-verikaasuanalyysi,laaja,astrupl				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	ab-verikaasuanalyysi,perus				3019060		24336-0	Gas panel - Arterial blood	LOINC	TRUE	Gas panel	-					panel			
@@ -4321,7 +4321,7 @@ MAPPED	b-koboltti	ug/l	ug/l		3026470		5625-9	Cobalt [Mass/volume] in Blood	LOINC
 NOT-MAPPED	b-koboltti				0															
 NOT-MAPPED	b-kokoeksomi(wes)tutkimus				0															
 NOT-MAPPED	b-kokoeksomitrio(wes)tutkimus				0															
-NOT-MAPPED	b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	g/l		0															
+MAPPED	b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	b-kokoverinäyte,edta,10ml				0															
 NOT-MAPPED	b-kokoverinäyte,edta,5ml				0															
 NOT-MAPPED	b-kokoverinäyte,paxgeneblooddna,10ml				0															
@@ -6434,10 +6434,10 @@ NOT-MAPPED	cb-hemoglobiini				0
 NOT-MAPPED	cb-hemoglobiini,pikatesti	g/l	g/l		0															
 MAPPED	cb-hemoglobiini,vieritestihoitoyksikössä	g/l	g/l		3006184		30352-9	Hemoglobin [Mass/volume] in Capillary blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	cb-hemoglobiini-a1c,ihopistosn,vierithoitoy:ssä	mmol/mol	mmol/mol		0															
-NOT-MAPPED	cb-het+nak				0															
+MAPPED	cb-het+nak				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-het-ion				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-heta+el				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
-NOT-MAPPED	cb-heta-mi				0															
+MAPPED	cb-heta-mi				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-hetaypk				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-hetiong				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-hiilidioksidiosapaine	kpa	kpa		3023024		2020-6	Carbon dioxide [Partial pressure] in Capillary blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
@@ -6492,7 +6492,7 @@ MAPPED	cb-pco2	kpa	kpa		3023024		2020-6	Carbon dioxide [Partial pressure] in Cap
 MAPPED	cb-pco2				3023024		2020-6	Carbon dioxide [Partial pressure] in Capillary blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean			
 NOT-MAPPED	cb-pco2-mi	kpa	kpa		0															
 NOT-MAPPED	cb-pco2-mi				0															
-NOT-MAPPED	cb-pedveka				0															
+MAPPED	cb-pedveka				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	cb-ph	ph	ph		3009343		2745-8	pH of Capillary blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
 MAPPED	cb-ph				3009343		2745-8	pH of Capillary blood	LOINC	FALSE	pH	Log molar concentration	40653530	LG345-5	pH|Log Substance Concentration|Moment in time|Blood, Serum or Plasma	[pH]	lab2clean	[pH]	1	
 NOT-MAPPED	cb-ph-mi				0															
@@ -29669,11 +29669,11 @@ MAPPED	vb-hemoglobiini,hiilimonoksidi	%	%		3010517		2032-1	Carboxyhemoglobin/Hem
 NOT-MAPPED	vb-hemoglobiini,hiilimonoksidi				0															
 MAPPED	vb-het-ion				3966454		101473-7	Gas and electrolytes panel - Venous blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	vb-het-oks				3024928		2711-0	Oxygen saturation in Venous blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %			
-NOT-MAPPED	vb-hetapäi				0															
-NOT-MAPPED	vb-hetasel				0															
+MAPPED	vb-hetapäi				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
+MAPPED	vb-hetasel				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	vb-hetiogl				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	vb-hetiong				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
-NOT-MAPPED	vb-hetoksi				0															
+MAPPED	vb-hetoksi				3024928		2711-0	Oxygen saturation in Venous blood	LOINC	FALSE	Oxygen saturation	Mass fraction	40654168	LG33051-0	Oxygen saturation|Mass Fraction|Moment in time|Without specimen	%	lab2clean gives no unit; the Oxygen saturation Group (40654168) is in %			
 MAPPED	vb-hiilidioksidiosapaine	kpa	kpa		3021447		2021-4	Carbon dioxide [Partial pressure] in Venous blood	LOINC	FALSE	Carbon dioxide	Partial pressure	40652759	LG344-8	Carbon dioxide|Pressure (partial)|Moment in time|Blood, Serum or Plasma	mm[Hg]	lab2clean	mm[Hg]	7.500637554	
 NOT-MAPPED	vb-hiilidioksidiosapaine				0															
 NOT-MAPPED	vb-hiilidioksidiosapaine,vierilaitteella	kpa	kpa		0															
@@ -29697,7 +29697,7 @@ NOT-MAPPED	vb-kalsium,ionisoitunut,eitilattava				0
 MAPPED	vb-kalsium,ionisoitunut,ph7.4-korjattu	mmol/l	mmol/l		3041671		53140-0	Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood	LOINC	FALSE	Calcium.ionized^^adjusted to pH 7.4	Substance Concentration	40652741	LG5743-2	Calcium.ionized^^adjusted to pH 7.4|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	vb-kalsium,ionisoitunut,ph7.4-korjattu				0															
 MAPPED	vb-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	g/l		3004119		30350-3	Hemoglobin [Mass/volume] in Venous blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
-NOT-MAPPED	vb-kokonaishemoglobiini,verikaasuanalysaattorista				0															
+MAPPED	vb-kokonaishemoglobiini,verikaasuanalysaattorista				3004119		30350-3	Hemoglobin [Mass/volume] in Venous blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean			
 NOT-MAPPED	vb-krea-hy	umol/l	umol/l		0															
 MAPPED	vb-krea-vt				3964702		101475-2	Creatinine [Moles/volume] in Venous blood	LOINC	FALSE	Creatinine	Substance Concentration	40652874	LG2923-3	Creatinine|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean			
 NOT-MAPPED	vb-krea-vt,vieritesti				0															
@@ -29753,7 +29753,7 @@ MAPPED	vb-sbc	mmol/l	mmol/l		3007628		19232-8	Bicarbonate [Moles/volume] standar
 MAPPED	vb-shco3	mmol/l	mmol/l		3007628		19232-8	Bicarbonate [Moles/volume] standard in Venous blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	vb-shco3				3007628		19232-8	Bicarbonate [Moles/volume] standard in Venous blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 MAPPED	vb-standardibikarbonaatti	mmol/l	mmol/l		3007628		19232-8	Bicarbonate [Moles/volume] standard in Venous blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
-NOT-MAPPED	vb-standardibikarbonaatti				0															
+MAPPED	vb-standardibikarbonaatti				3007628		19232-8	Bicarbonate [Moles/volume] standard in Venous blood	LOINC	FALSE	Bicarbonate^^standard	Substance Concentration	40652702	LG6038-6	Bicarbonate^^standard|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 IGNORE	vb-temp	°c	°c		21490769	Patient characteristic/vital sign	75987-8	Venous blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					
 IGNORE	vb-temp				21490769	Patient characteristic/vital sign	75987-8	Venous blood temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen					
 MAPPED	vb-thb	g/l	g/l		3004119		30350-3	Hemoglobin [Mass/volume] in Venous blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
@@ -29793,7 +29793,7 @@ MAPPED	vb-vekacg4				1259993		104075-7	Gas and Lactate panel - Venous blood	LOIN
 MAPPED	vb-vekaion				3966454		101473-7	Gas and electrolytes panel - Venous blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	vb-vekalab				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
 MAPPED	vb-vekapkt				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
-NOT-MAPPED	vb-vekapoc				0															
+MAPPED	vb-vekapoc				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
 NOT-MAPPED	vb-vekavt4				0															
 MAPPED	vb-verikaasuanalyysi(po2,pco2,ph,laskenta)				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
 NOT-MAPPED	vb-verikaasuanalyysi(po2,pco2,phjalaskenta)				0															
@@ -29888,7 +29888,7 @@ NOT-MAPPED	verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavasta
 MAPPED	verikaasuanalyysi,kapillaariveri				3022313		24337-8	Gas panel - Capillary blood	LOINC	TRUE	Gas panel	-					panel			
 NOT-MAPPED	verikaasuanalyysi,laaja,kapillaariverestä				0															
 MAPPED	verikaasuanalyysi,laaja,laskimoverestä				3966454		101473-7	Gas and electrolytes panel - Venous blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
-NOT-MAPPED	verikaasuanalyysi,laaja,valtimoverestä				0															
+MAPPED	verikaasuanalyysi,laaja,valtimoverestä				1988420		99548-0	Gas and electrolytes panel - Arterial blood	LOINC	TRUE	Gas and electrolytes panel	-					panel			
 MAPPED	verikaasuanalyysi,laskimoveri				3000991		24339-4	Gas panel - Venous blood	LOINC	TRUE	Gas panel	-					panel			
 NOT-MAPPED	verikaasuanalyysi,lämpötilakorjattu,valtimoverestä				0															
 NOT-MAPPED	verikaasuanalyysi,perus,valtimoverestä				0															

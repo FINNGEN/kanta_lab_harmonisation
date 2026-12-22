@@ -4339,7 +4339,7 @@ ab-he-tase,ab-hco3		3041008
 ab-hiilimonoksidi-hb		3028653						
 ab-hkr		3023230			267	high	same concept as ab-hkr[osuus], the TEST_NAME with a unit	
 ab-kalsium,ionisoitunut,ph7.4-korjattu		3041706						
-ab-kokonaishemoglobiini,verikaasuanalysaattorista		0						
+ab-kokonaishemoglobiini,verikaasuanalysaattorista		3002173						
 ab-laktaat		3018405			56	high	same concept as ab-laktaat[mmol/l], the TEST_NAME with a unit	
 ab-o2-vol		40762365			131	high	same concept as ab-o2-vol[%], the TEST_NAME with a unit	
 ab-o2hb		3014007						
@@ -6961,7 +6961,7 @@ vb-he-tase-pika,p-k		3023103
 vb-he-tase-pika,p-na		3019550						
 vb-hiilimonoksidi-hb		3010517			252	high	same concept as vb-hiilimonoksidi-hb[%], the TEST_NAME with a unit	
 vb-hkr		3009542						
-vb-kokonaishemoglobiini,verikaasuanalysaattorista		0						
+vb-kokonaishemoglobiini,verikaasuanalysaattorista		3004119						
 vb-laktaat		3008037			56	high	same concept as vb-laktaat[mmol/l], the TEST_NAME with a unit	
 vb-o2-sis		40763791			252	medium	same concept as vb-o2-sis[ml/l], the TEST_NAME with a unit	doubt: UNIT is missing and reference range [13,18] fits vol% (volume fraction), whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol).
 vb-o2-vol		40763791						
@@ -10112,7 +10112,7 @@ e-erytrosyytit,keskitilavuus,poc-tutkimus	fl	3024731			267	high	MCV bcs keskitil
 -tbennho		3965812			68	low	Trichophyton benhamiae (yellow) DNA bcs tben and nh in -tbennho (yellow clade is the predominant European/Finnish variant) ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -tbennho ; by NAA with probe detection bcs nh in -tbennho	3966285 Trichophyton benhamiae (Afr.) DNA [Presence] in Specimen by NAA with probe detection: Code -tbennho does not distinguish Trichophyton benhamiae (yellow) from Trichophyton benhamiae (Afr.)
 -tvernho		3966760			68	high	Trichophyton verrucosum DNA bcs tver and nh in -tvernho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -tvernho ; by NAA with probe detection bcs nh in -tvernho	
 -tvionho		3964786			68	high	Trichophyton violaceum DNA bcs tvio and nh in -tvionho ; [Presence] bcs o suffix and NEG 98% in pos_neg_p ; in Specimen bcs no specimen prefix in -tvionho ; by NAA with probe detection bcs nh in -tvionho	
-ab-het-oks		0			109		the search returned no arterial oximetry panel concept for ab-het-oks (arterial spot oximetry) and the abbreviation het-oks is somewhat ambiguous	
+ab-het-oks		3016502			109		the search returned no arterial oximetry panel concept for ab-het-oks (arterial spot oximetry) and the abbreviation het-oks is somewhat ambiguous	
 b-leukosyytit,poc-tutkimus	e9/l	3010813			280	high	Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e9/l, value_deciles [4.7..10.2], and reference_ranges [3.4,8.2] ; in Blood bcs prefix b- and prefix_meaning Blood ; no method chosen bcs poc-tutkimus indicates POCT and no POCT-specific method candidate exists	
 e-hemoglobiini,keskimassa,poc-tutkimus	pg	3035941			258	medium	MCH bcs e-hemoglobiini,keskimassa ; [Entitic mass] bcs UNIT pg and deciles 28.1-32.4 and ref 27-33 ; Red Blood Cells system implied by e- prefix (Erythrocyte) though omitted in LOINC name ; poc-tutkimus method not represented in candidates	doubt: TEST_NAME specifies poc-tutkimus (point-of-care), which is not represented in the candidate list
 e-hemoglobiini,keskimassakonsentraatiopoc-tutkimus	g/l	3003338			258	medium	MCHC bcs e-hemoglobiini,keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and deciles 318-344 and ref 320-355 ; in Red Blood Cells bcs e- prefix (Erythrocyte) ; poc-tutkimus method not represented in candidates	doubt: TEST_NAME specifies poc-tutkimus (point-of-care), which is not represented in the candidate list
@@ -15175,7 +15175,7 @@ yöpolygrafia,ambulatorinen,suppeaunirekisteröintikotona		0
 23578		0						
 b-dnatays		0						
 b-keto		0						
-b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	0						
+b-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	3000963						
 b-mpadphs	u	0						
 borreliaigm,varmistus,seerumista	au/ml	0						
 c-reaktiivinenproteiini,vieritutkimusnordlab		0						
@@ -15249,7 +15249,7 @@ sytologinenirtosolututkimus		0
 u-baktalv,ampisill		0						
 u-baktalv,kts.kom		0						
 ulosteenhemoglobiini	ug/g	0						
-vb-standardibikarbonaatti		0						
+vb-standardibikarbonaatti		3007628						
 -chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappoosoitus		0						
 11611		0						
 b-ohbutvt	mmol/l	0						
@@ -15294,7 +15294,7 @@ verialtistus,tutkimuksetverenlähteestä		0
 -parenho		0						
 -toimitusmaksudiagnostisillelainapyynnöille		0						
 9944ts-ngssca1		3049172						
-ab-happikyllästeisyys(hemoglobiinin,osuustoimin	%	0						
+ab-happikyllästeisyys(hemoglobiinin,osuustoimin	%	3016502						
 angio(rtg)verikaasupak		0						
 b-hlareu		0						
 bu-solut	e6/l	0						
@@ -15349,18 +15349,18 @@ u-baktalv,norfloks		0
 u-baktalv,trim/sul		0						
 u-baktalv,trimetop		0						
 u-happamuusaste,osatutkperustutkimuksissa		0						
-verikaasuanalyysi,laaja,valtimoverestä		0						
+verikaasuanalyysi,laaja,valtimoverestä		1988420						
 viimp-kreaarvo		0						
 -näytspr		0						
 -pikacrp		0						
 4040bf-syto		0						
-ab-po2-vt	kpa	0						
+ab-po2-vt	kpa	3027801						
 b-gluk-pt		0						
 b-glukhoi		0						
 b-neutrofiilit,kiireellinentutkimus	e9/l	0						
 bb-pcr		0						
 bm-kll-res		0						
-cb-pedveka		0						
+cb-pedveka		3022313						
 cp-glukpaa		0						
 fp-ammonium-ioni		0						
 hoitajienekg		0						
@@ -15477,9 +15477,9 @@ sprv-ktlau		0
 ts-sekvy-d		0						
 u-baktalv,kefotaks		0						
 -vks/vcs		0						
-ab-emäsylimäärä		0						
-ab-pco2-vt	kpa	0						
-ab-verikaasuanalyysi(po2,pco2,ph,laskenta)		0						
+ab-emäsylimäärä		3003396						
+ab-pco2-vt	kpa	3027946						
+ab-verikaasuanalyysi(po2,pco2,ph,laskenta)		3019060						
 b-veriryhmä,vasta-aineet,tunnistus(nla-näytteet)		0						
 bm-estf-vr	e6/l	0						
 bzo/bzd		0						
@@ -15520,7 +15520,7 @@ streptoc.		0
 sytokromip4502d6variaatioidendna-tutkimus,veri		0						
 u-chlamydiatrachomatis,nukleiinihaponosoittaminen		0						
 vb-glukoosi	mmol/l	0						
-vb-vekapoc		0						
+vb-vekapoc		3000991						
 -cea	ug/l	0						
 -kiirlve		0						
 -neursyf		0						
@@ -15847,7 +15847,7 @@ trichophytonmentagrophytes		0
 trombiiniaika,plasma	s	0						
 ts-ertutk		0						
 u-huume-7		0						
-vb-hetapäi		0						
+vb-hetapäi		3000991						
 -respiratoristenvirustennukleiinihaponosoitus		0						
 6-metyylimerkaptopuriini		0						
 6149ug-pad-4		0						
@@ -16247,7 +16247,7 @@ scopulariopsisspp.,nukleiinihappo(kval)		0
 streptococcus,viljely,nielusta		0						
 trichophytonspp.,nukleiinihappo(kval)		0						
 u-kit/sak		0						
-vb-hetasel		0						
+vb-hetasel		3000991						
 -lisäma2		0						
 -parvnho		0						
 -streptococcuspneumoniae,antigeeni		0						
@@ -16484,7 +16484,7 @@ vb-vekaas5,chgb	g/l	0
 vb-vekaas5,ctc02	mmol/l	0						
 vb-vekaas5,hct	l/l	0						
 -tutkimuspyyntö,kuneispesifistätutkimusnumeroa		0						
-ab-vekapoc		0						
+ab-vekapoc		3019060						
 alkalinenfosfataasi,isoentsyymit		0						
 b-hyytymistekijävjaprotrombiinigeeni,dna-tutkimus		0						
 b-kromos	form	0						
@@ -17216,7 +17216,7 @@ virvi		0
 4721ts-her2ish		0						
 5383		0						
 ab-hemoglobiini		0						
-ab-kokonaishemoglobiiniverikaasuanalysaattorista	g/l	0						
+ab-kokonaishemoglobiiniverikaasuanalysaattorista	g/l	3002173						
 as-mononukleaarisetvalkosolut	%	0						
 as-polymorfonukleaarisetvalkosolut	%	0						
 b-dend-fc		0						
@@ -17755,7 +17755,7 @@ ylipainonlaajaseuranta		0
 -trichophytonschoenleinii/quinckeanum,nukleiinihappo		3964624						
 10101ts-ngscomp		0						
 14638	nmol/l	0						
-ab-hetasel		0						
+ab-hetasel		3019060						
 af-mononuk	%	0						
 b-erytbl	%	0						
 b-gluk-pt	mmol/l	0						
@@ -18202,7 +18202,7 @@ verensopivuuskoe,spr		0
 -toimenpidec.trachomatisjan.gonorrhoeae,nukleiinihappo		0						
 21780		0						
 8688		0						
-ab-o2sat1	%	0						
+ab-o2sat1	%	3016502						
 b-cftr-d		0						
 b-gluk,vieritesti		0						
 b-gluk,vieritesti	mmol/l	0						
@@ -18286,7 +18286,7 @@ viljalajit		0
 11845		0						
 6274ts-pad-pnb		0						
 ab-krea-hy	umol/l	0						
-ab-o2sat2	%	0						
+ab-o2sat2	%	3016502						
 afer-cd3	e8/kg	0						
 alfa-1-fetoproteiini,seerumista		0						
 allergeeni,pähkinäseulontajakomponenttierittelyigevasta-aineet		0						
@@ -18469,7 +18469,7 @@ vzvnho		0
 -papactgc		0						
 -viljely		0						
 14187		0						
-ab-be-vt	mmol/l	0						
+ab-be-vt	mmol/l	3003396						
 adenovirus,nukleiinihaponosoitus(pcr)		0						
 af-solut	e6/l	0						
 afer-leuk	e8/kg	0						
@@ -19725,7 +19725,7 @@ yersiniaenterocolitica,nho,ulosteesta		0
 11605		0						
 4066ki-pad-if		0						
 5388		0						
-ab-standardibikarbonaatti		0						
+ab-standardibikarbonaatti		3014218						
 af-eryt	e6/l	0						
 alkalinenfosfataasi,plasmasta	u/l	0						
 allergeeni,pölyerittely(phadiatop)/inhalations	u/ml	0						
@@ -21511,7 +21511,7 @@ välimuotoisetepiteelit,virtsansolujenerittelylaskenta		0
 99112764fl-clue-solut		0						
 99112764fl-hiiva-natiivivalmiste		0						
 99112764fl-tricomonas,natiivivalmiste		0						
-ab-happamuusaste-vt		0						
+ab-happamuusaste-vt		3019977						
 alaniiniaminotransferaasi,plasmasta		0						
 aripipratsoli	ug/l	0						
 as-leukosyytit	e6/l	0						
@@ -21534,7 +21534,7 @@ beeta-1-gl	%	0
 bm-aso-d		0						
 bu-gran		0						
 bu-lymf		0						
-cb-heta-mi		0						
+cb-heta-mi		3022313						
 chlamydiatrachomatis,nukl.happo		0						
 chlamydiatrachomatisjaneisseriagonorrhoeaenukleiinihappo		0						
 crp,pikaquikreadpolab	mg/l	0						
@@ -22197,7 +22197,7 @@ yersinia,vasta-aineet		0
 14804	g/l	0						
 21623		0						
 23579		0						
-ab-happiosapaine-vt		0						
+ab-happiosapaine-vt		3027801						
 af-leuk		0						
 albumiininjakreatiniininsuhde(virtsasta)		0						
 alfa-1-glo	%	0						
@@ -22396,7 +22396,7 @@ ub-leuk-pu	e9/l	0
 uv-pco2		0						
 v-so2	%	0						
 vb-erytrosyytit,tilavuusosuus,vierilaitteella		0						
-vb-hetoksi		0						
+vb-hetoksi		3024928						
 verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausagapk	mmol/l	0						
 verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastauschgb	g/l	0						
 verikaasuanalyysi+hbo2sat+hb+na+k+ca-ion+gluklaskimoveresrä,osavastausctc02	mmol/l	0						
@@ -22422,7 +22422,7 @@ vuototaipumuksenselvittely		0
 11403	ug/l	0						
 4055ts-pad-2		0						
 8648		0						
-ab-aktuaalibikarbonaatti-vt		0						
+ab-aktuaalibikarbonaatti-vt		3008152						
 aldosteroni,vasenlisämunuain	pmol/l	0						
 as-ly+mono	%	0						
 b-artr		0						
@@ -22672,7 +22672,7 @@ vzvag		0
 30mkors	nmol/l	0						
 8647		0						
 8649		0						
-ab-hiilidioksidiosapaine-vt		0						
+ab-hiilidioksidiosapaine-vt		3027946						
 af-amyl	u/l	0						
 afer-cd34		0						
 aktiv-cd4	%	0						
@@ -23016,7 +23016,7 @@ bm-myelooistenverisyöpiengeenimutaatioidendna-sekvensointiluuytimestä		0
 bm-tp53-d		0						
 c-syto		0						
 cb-hemoglobiini-a1c,ihopistosn,vierithoitoy:ssä	mmol/mol	0						
-cb-het+nak		0						
+cb-het+nak		3022313						
 cmvnho		0						
 cp-gluk-o-120min		0						
 dcos-b1o		0						
