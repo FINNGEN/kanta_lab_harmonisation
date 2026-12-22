@@ -3226,7 +3226,7 @@ MAPPED	b-basofiilit,suhde				3022096		30180-4	Basophils/Leukocytes in Blood	LOIN
 MAPPED	b-basofiilit-act5diffillä	%	%		3013869		706-2	Basophils/Leukocytes in Blood by Automated count	LOINC	FALSE	Basophils/leukocytes	Number Fraction				%	lab2clean	%	1	
 MAPPED	b-basofiilit-act5diffillä				3013869		706-2	Basophils/Leukocytes in Blood by Automated count	LOINC	FALSE	Basophils/leukocytes	Number Fraction				%	lab2clean			
 NOT-MAPPED	b-basofiilitabsoluuttinenmäärä				0															
-ERROR:PropertyUnitMismatch	b-bcr-qr	form	form		3049056		46434-7	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript	Number Ratio				1	lab2clean			WrongProperty: has_property 'Number Ratio' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'form' to the target unit '1' for has_property 'Number Ratio' or concept_id 3049056
+MAPPED	b-bcr-qr	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no values in form or in b-bcr-qr[], same concept as b-bcr-qr[]; no unit, no conversion	3049056		46434-7	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript	Number Ratio				1	lab2clean			
 MAPPED	b-bcr-qr				3049056		46434-7	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript	Number Ratio				1	lab2clean			
 MAPPED	b-bcr/abl-geeninfuusio-rnakr.myel.leukemiassa				3028956		50014-0	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by Molecular genetics method	LOINC	FALSE	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript	Finding								
 MAPPED	b-bcr/abl-geeninfuusio-rnakroonisessamyelooisessaleukemiassa				3028956		50014-0	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by Molecular genetics method	LOINC	FALSE	t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript	Finding								
@@ -3539,7 +3539,7 @@ NOT-MAPPED	b-dnatutk				0
 NOT-MAPPED	b-dnatuy				0															
 NOT-MAPPED	b-dnatyks				0															
 NOT-MAPPED	b-dpd				0															
-ERROR:PropertyUnitMismatch	b-dpyd-d	form	form		1001873		93199-8	DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	DPYD gene targeted mutation analysis	Finding								WrongProperty: has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 1001873 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	b-dpyd-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	1001873		93199-8	DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	DPYD gene targeted mutation analysis	Finding								
 MAPPED	b-dpyd-d				1001873		93199-8	DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	DPYD gene targeted mutation analysis	Finding								
 MAPPED	b-dpyd-geeninvarianttientutkimus				1001873		93199-8	DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	DPYD gene targeted mutation analysis	Finding								
 NOT-MAPPED	b-dpyd-geeninvarianttientutkimusverestä				0															
@@ -3727,7 +3727,7 @@ MAPPED	b-fiddp				42870366		71427-9	Fibrin D-dimer [Mass/volume] in Blood by Rap
 NOT-MAPPED	b-fiddpik				0															
 ERROR:SpecimenMismatch	b-fiddpika	mg/l	mg/l		3051714		48065-7	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma	LOINC	FALSE	Fibrin D-dimer	Mass Concentration				ug/L	lab2clean	ug/L	1000	SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3051714 (has_system 'Platelet poor plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
 ERROR:SpecimenMismatch	b-fiddpika				3051714		48065-7	Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma	LOINC	FALSE	Fibrin D-dimer	Mass Concentration				ug/L	lab2clean			SpecimenMismatch: the prefix 'b-' of the TEST_NAME is not a specimen of concept_id 3051714 (has_system 'Platelet poor plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood', 'Positive blood culture', 'DBS', 'Plasma cell-free DNA', 'Isolate or Specimen'
-ERROR:PropertyUnitMismatch	b-fii-d	form	form		3025008		24475-6	F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	F2 gene c.20210G>A	Genotype								WrongProperty: has_property 'Genotype' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3025008 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	b-fii-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3025008		24475-6	F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	F2 gene c.20210G>A	Genotype								
 MAPPED	b-fii-d				3025008		24475-6	F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal	LOINC	FALSE	F2 gene c.20210G>A	Genotype								
 NOT-MAPPED	b-finngen				0															
 NOT-MAPPED	b-fip1l1				0															
@@ -3758,7 +3758,7 @@ NOT-MAPPED	b-frda-d				0
 NOT-MAPPED	b-fuus-mr	form	form		0															
 MAPPED	b-fuus-mr				42869858		72103-5	Acute and chronic leukemia fusion transcript panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	Acute and chronic leukemia fusion transcript panel	-					panel			
 NOT-MAPPED	b-fuus-qr				0															
-ERROR:PropertyUnitMismatch	b-fv-d	form	form		3015816		21668-9	F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	F5 gene p.Arg506Gln	Presence or Threshold					isQualitative			WrongProperty: has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
+MAPPED	b-fv-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3015816		21668-9	F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	F5 gene p.Arg506Gln	Presence or Threshold					isQualitative			
 MAPPED	b-fv-d				3015816		21668-9	F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method	LOINC	FALSE	F5 gene p.Arg506Gln	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-fvfii-d	form	form		0															
 MAPPED	b-fvfii-d				36660277		94469-4	F2 gene.c.20210G>A and c.1691G>A panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	F2 gene.c.20210G>A and c.1691G>A panel	-					panel			
@@ -4196,7 +4196,7 @@ MAPPED	b-intoks				3017324		29587-3	Toxicology panel - Blood	LOINC	FALSE	Toxicol
 NOT-MAPPED	b-intoksikaatioveri				0															
 NOT-MAPPED	b-intoksikaatioverinäyte,varalle				0															
 NOT-MAPPED	b-isyys-2				0															
-ERROR:PropertyUnitMismatch	b-jak2-d	form	form		3048870		48726-4	JAK2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	JAK2 gene targeted mutation analysis	Finding								WrongProperty: has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3048870 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	b-jak2-d	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3048870		48726-4	JAK2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	JAK2 gene targeted mutation analysis	Finding								
 MAPPED	b-jak2-d				3048870		48726-4	JAK2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	JAK2 gene targeted mutation analysis	Finding								
 MAPPED	b-jak2-geeninmutaatio,dna-tutkimus				3048870		48726-4	JAK2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method	LOINC	FALSE	JAK2 gene targeted mutation analysis	Finding								
 NOT-MAPPED	b-jak2-geeninmutaatioanalyydi,dna-tutkimus				0															
@@ -4699,7 +4699,7 @@ MAPPED	b-monosyytitsuhde	%	%		3019069		26485-3	Monocytes/Leukocytes in Blood	LOI
 NOT-MAPPED	b-monosyytti	%	%		0															
 NOT-MAPPED	b-monosyytti	e9/l	e9/l		0															
 NOT-MAPPED	b-morfekks				0															
-ERROR:PropertyUnitMismatch	b-morfo	form	form		3018760		5909-7	Blood smear finding [Identifier] in Blood by Light microscopy	LOINC	FALSE	Blood smear finding	Presence or Identity								WrongProperty: has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3018760 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	b-morfo	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3018760		5909-7	Blood smear finding [Identifier] in Blood by Light microscopy	LOINC	FALSE	Blood smear finding	Presence or Identity								
 MAPPED	b-morfo				3018760		5909-7	Blood smear finding [Identifier] in Blood by Light microscopy	LOINC	FALSE	Blood smear finding	Presence or Identity								
 NOT-MAPPED	b-morfola				0															
 ERROR:PropertyUnitMismatch	b-mpadp	u	u		3042234		53813-2	Platelet aggregation ADP induced [Units/volume] in Blood	LOINC	FALSE	Platelet aggregation ADP induced	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			WrongProperty: has_property 'Arbitrary Concentration' and UNIT 'u' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'u' to the target unit '10*3.[arb'U]/L' for has_property 'Arbitrary Concentration' or concept_id 3042234
@@ -5975,7 +5975,7 @@ NOT-MAPPED	bm-fuus2-r				0
 NOT-MAPPED	bm-genesik				0															
 NOT-MAPPED	bm-genetiikanesikäsittely,luuydin				0															
 NOT-MAPPED	bm-hb	g/l	g/l		0															
-ERROR:PropertyUnitMismatch	bm-hemafc	form	form		3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								WrongProperty: has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3966204 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	bm-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 MAPPED	bm-hemafc				3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 NOT-MAPPED	bm-hematologinenfluoresenssiinsituhybridisaatio,luuydin				0															
 NOT-MAPPED	bm-hematologinenfuusiogeeniseulonta				0															
@@ -21969,7 +21969,7 @@ MAPPED	s-il2r	u/ml	u/ml		3007847		9654-5	Interleukin 2 Receptor Soluble [Units/v
 NOT-MAPPED	s-il2r				0															
 NOT-MAPPED	s-imm-fix				0															
 NOT-MAPPED	s-imm-ong				0															
-ERROR:PropertyUnitMismatch	s-immfix	form	form		3037756		25700-6	Immunofixation for Serum or Plasma	LOINC	FALSE	Interpretation	Impression/interpretation of study	40653198	LG2070-3	Interpretation|Impression/interpretation of study|Moment in time|Blood, Serum or Plasma					WrongProperty: has_property 'Impression/interpretation of study' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3037756 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	s-immfix	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3037756		25700-6	Immunofixation for Serum or Plasma	LOINC	FALSE	Interpretation	Impression/interpretation of study	40653198	LG2070-3	Interpretation|Impression/interpretation of study|Moment in time|Blood, Serum or Plasma					
 NOT-MAPPED	s-immfix	g/l	g/l		0															
 MAPPED	s-immfix				3037756		25700-6	Immunofixation for Serum or Plasma	LOINC	FALSE	Interpretation	Impression/interpretation of study	40653198	LG2070-3	Interpretation|Impression/interpretation of study|Moment in time|Blood, Serum or Plasma					
 NOT-MAPPED	s-immuno				0															
@@ -26988,7 +26988,7 @@ NOT-MAPPED	ts-geneseq				0
 NOT-MAPPED	ts-gistmut				0															
 NOT-MAPPED	ts-graci-d				0															
 NOT-MAPPED	ts-helicobacterpylori,viljely				0															
-ERROR:PropertyUnitMismatch	ts-hemafc	form	form		3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								WrongProperty: has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3966204 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	ts-hemafc	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 MAPPED	ts-hemafc				3966204		101119-6	Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)	LOINC	FALSE	Leukemia and lymphoma immunophenotyping	Finding								
 NOT-MAPPED	ts-hemfuus				0															
 NOT-MAPPED	ts-hemmut				0															
@@ -27168,7 +27168,7 @@ NOT-MAPPED	ts-padcol				0
 NOT-MAPPED	ts-padcolo				0															
 NOT-MAPPED	ts-padcyst				0															
 NOT-MAPPED	ts-paddent				0															
-ERROR:PropertyUnitMismatch	ts-padendo	form	form		40768796		66113-2	Uterus Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								WrongProperty: has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 40768796 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+UNDECIDED	ts-padendo	form	form		40768796	Suggest IGNORE (Histology/pathology procedure): ts-padendo[form] is the pathology report of ts-padendo with no unit, which a person set IGNORE (Histology/pathology procedure); no unit, no value	66113-2	Uterus Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-padendo				3039150	Histology/pathology procedure	52121-1	Biopsy [Interpretation] in Specimen Narrative	LOINC	FALSE	Biopsy	Impression/interpretation of study								
 MAPPED	ts-padfish				40762143		59050-5	Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative	LOINC	FALSE	Chromosome analysis.interphase	Impression/interpretation of study								
 NOT-MAPPED	ts-padg-2				0															
@@ -27176,7 +27176,7 @@ MAPPED	ts-padgas				40768797		66114-0	Stomach Pathology biopsy report	LOINC	FALS
 IGNORE	ts-padgas2				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 MAPPED	ts-padgast				40768797		66114-0	Stomach Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 MAPPED	ts-padgyn				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
-ERROR:PropertyUnitMismatch	ts-padkolp	form	form		40768442		65753-6	Cervix Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								WrongProperty: has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 40768442 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+UNDECIDED	ts-padkolp	form	form		40768442	Suggest IGNORE (Histology/pathology procedure): ts-padkolp[form] is the pathology report of ts-padkolp with no unit, which a person set IGNORE (Histology/pathology procedure); no unit, no value	65753-6	Cervix Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-padkolp				40768442	Histology/pathology procedure	65753-6	Cervix Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-padlis1				3032321	Histology/pathology procedure	35265-8	Pathology report addendum in Specimen Narrative	LOINC	FALSE	Path report.addendum	Finding								
 NOT-MAPPED	ts-padlis2				0															
@@ -27307,7 +27307,7 @@ NOT-MAPPED	ttpaasto				0
 NOT-MAPPED	ttyreotropiini	mu/l	mu/l		0															
 NOT-MAPPED	ttyroksiini,vapaa	pmol/l	pmol/l		0															
 NOT-MAPPED	ttäydellinenverenkuva				0															
-ERROR:PropertyUnitMismatch	tu-fish	form	form		40759151		56030-0	Karyotype [Identifier] in Urine by FISH Narrative	LOINC	FALSE	Karyotype	Presence or Identity	40656259	LG36084-8	Karyotype|Presence or Identity|Urine					WrongProperty: has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 40759151 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	tu-fish	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	40759151		56030-0	Karyotype [Identifier] in Urine by FISH Narrative	LOINC	FALSE	Karyotype	Presence or Identity	40656259	LG36084-8	Karyotype|Presence or Identity|Urine					
 MAPPED	tu-fish				40759151		56030-0	Karyotype [Identifier] in Urine by FISH Narrative	LOINC	FALSE	Karyotype	Presence or Identity	40656259	LG36084-8	Karyotype|Presence or Identity|Urine					
 NOT-MAPPED	tu-fish,tuumori				0															
 MAPPED	tu-kromos				40765098		62357-9	Chromosome analysis overall interpretation Qualitative	LOINC	FALSE	Chromosome analysis overall interpretation	Impression/interpretation of study								
@@ -27602,7 +27602,7 @@ NOT-MAPPED	u-amyl/try				0
 NOT-MAPPED	u-amylaasi	u/l	u/l		0															
 MAPPED	u-amylp	u/l	u/l		3019396		22749-6	Amylase.pancreatic [Enzymatic activity/volume] in Urine	LOINC	FALSE	Amylase.pancreatic	Catalytic Concentration				U/L	lab2clean	U/L	1	
 MAPPED	u-amylp				3019396		22749-6	Amylase.pancreatic [Enzymatic activity/volume] in Urine	LOINC	FALSE	Amylase.pancreatic	Catalytic Concentration				U/L	lab2clean			
-ERROR:PropertyUnitMismatch	u-annat	u/field	u/field		40761542		58441-7	Other elements in Urine sediment	LOINC	TRUE	Other elements	-					panel			WrongProperty: has_property '-' and UNIT 'u/field' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
+MAPPED	u-annat	u/field		MEASUREMENT_UNIT 'u/field' does not fit other elements of the urine sediment (a finding; no count concept in the target); 10% of the records carry 0; same test as u-annat[]; no unit, no conversion	40761542		58441-7	Other elements in Urine sediment	LOINC	TRUE	Other elements	-					panel			
 MAPPED	u-annat				40761542		58441-7	Other elements in Urine sediment	LOINC	TRUE	Other elements	-					panel			
 NOT-MAPPED	u-anseriini				0															
 NOT-MAPPED	u-argininosukkinaatti				0															
@@ -28626,7 +28626,7 @@ MAPPED	u-muulier	e6/l	e6/l		21491346		78741-6	Pathologic casts [#/volume] in Uri
 MAPPED	u-muulier				21491346		78741-6	Pathologic casts [#/volume] in Urine by Automated count	LOINC	FALSE	Pathologic casts	Number Concentration				10*6/L	lab2clean			
 NOT-MAPPED	u-muut	u/field	u/field		0															
 NOT-MAPPED	u-muut				0															
-ERROR:PropertyUnitMismatch	u-muuta	u/field	u/field		40761543		58442-5	Other elements [Identifier] in Urine sediment by Light microscopy	LOINC	FALSE	Other elements	Presence or Identity								WrongProperty: has_property 'Presence or Identity' and UNIT 'u/field' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 40761543 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'u/field' cannot be converted
+MAPPED	u-muuta	u/field		MEASUREMENT_UNIT 'u/field' does not fit other elements of the urine sediment (a finding; no count concept in the target); 10% of the records carry 0; same test as u-muuta[]; no unit, no conversion	40761543		58442-5	Other elements [Identifier] in Urine sediment by Light microscopy	LOINC	FALSE	Other elements	Presence or Identity								
 MAPPED	u-muuta				40761543		58442-5	Other elements [Identifier] in Urine sediment by Light microscopy	LOINC	FALSE	Other elements	Presence or Identity								
 NOT-MAPPED	u-muuta1				0															
 NOT-MAPPED	u-muuta2				0															
@@ -29959,7 +29959,7 @@ NOT-MAPPED	vesirokkovirus,nukleiinihappo(kval)				0
 MAPPED	vesirokkovirus,nukleiinihappo(kval),likvori				21493354		82188-4	Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection	LOINC	FALSE	Varicella zoster virus DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	vesirokkovirus,vasta-aineet				0															
 NOT-MAPPED	vesirokkovurus,nukleiinihappo,kval.				0															
-ERROR:PropertyUnitMismatch	vi	form	form		3002619		6463-4	Bacteria identified in Specimen by Culture	LOINC	FALSE	Bacteria	Presence or Identity								WrongProperty: has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: concept_id 3002619 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'form' cannot be converted
+MAPPED	vi	form		MEASUREMENT_UNIT 'form' is a report, not a unit; no unit, no conversion	3002619		6463-4	Bacteria identified in Specimen by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 MAPPED	vi				3002619		6463-4	Bacteria identified in Specimen by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
 NOT-MAPPED	vibrio(lajitparahaemolyticus,vulnificus,cholerae),nho,ulosteesta				0															
 MAPPED	vibriocholeraenukleiinihappo(kval)				40764132		61371-1	Vibrio cholerae DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Vibrio cholerae DNA	Presence or Threshold					isQualitative			
