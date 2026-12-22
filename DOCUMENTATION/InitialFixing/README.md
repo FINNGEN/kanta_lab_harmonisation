@@ -140,3 +140,297 @@ changed only by a person, by hand): `aika/ed.virt[h]`, `fish-dg[]`, `neuvola1[]`
 - To review: `b-pvk[]` (1,119,310 records) is back on 3002385 Erythrocyte [DistWidth] in Red Blood Cells (first
   iteration, high). That high confidence came from copying the concept of `b-pvk[%]`, the behaviour `44c1926` fixed;
   the second iteration had the CBC panel.
+
+## Status after the stability errors
+
+`mapping_status` of the evaluated table after resolving the stability errors (`72cade0`):
+
+| mapping_status | n pairs | % pairs | n records | % records |
+|---|---:|---:|---:|---:|
+| MAPPED | 11,890 | 41.3% | 273,233,734 | 97.3% |
+| NOT-MAPPED | 16,052 | 55.8% | 1,621,995 | 0.6% |
+| ERROR:MissingConversion | 50 | 0.2% | 193,948 | 0.1% |
+| ERROR:PropertyUnitMismatch | 328 | 1.1% | 2,982,623 | 1.1% |
+| ERROR:SharedProperty | 40 | 0.1% | 163,606 | 0.1% |
+| ERROR:SpecimenMismatch | 177 | 0.6% | 813,380 | 0.3% |
+| IGNORE | 238 | 0.8% | 1,950,345 | 0.7% |
+| **Total** | 28,775 | 100.0% | 280,959,631 | 100.0% |
+
+# Manual mapping differences
+
+Before the batch agent mapping, `mapping.tsv` was made by hand: it is the one in the `master` branch (7,760 pairs,
+607 of them with `concept_id` `0`, 241 `IGNORE`). The current mapping (`72cade0`) is compared to it by joining the two
+`mapping.tsv` on `TEST_NAME[UNIT]`, for the 28,775 pairs of the current evaluated table. The kind of difference is
+the first rule that applies, in the order of the table, with the same comparison of the two concepts in
+`targetTable.tsv` as for the stability errors. "Same LOINC group" comes before the other X→Y rules: the two concepts
+share a `group_concept_id`, so the harmonised values may not change.
+
+| Kind group | Kind of difference | Pairs | % pairs | Records | % records | Current batch confidence (high / medium / low) | Largest |
+|---|---|---:|---:|---:|---:|---|---|
+| IGNORE | by hand (still `IGNORE`) | 238 | 0.83% | 1,950,345 | 0.69% | 40 / 103 / 15 | `ekg-12[]`, `ekg-atk[]`, `ottotapa[]` |
+| Same | same concept | 4,591 | 15.95% | 230,757,043 | 82.13% | 2,371 / 649 / 37 | `b-hb[g/l]`, `e-mch[pg]`, `e-mcv[fl]` |
+| Same | both not mapped | 106 | 0.37% | 4,261 | 0.00% | 0 / 0 / 1 | `s-enaab[ratio]`, `b-diffi[%]`, `sy-diffi[%]` |
+| Not in the hand mapping | mapped now | 6,456 | 22.44% | 7,638,842 | 2.72% | 2,752 / 2,897 / 807 | `b-perusverenkuva+trombosyytit[]`, `u-ctgcnho[]`, `b-perusverenkuva[]` |
+| Not in the hand mapping | not mapped now | 15,937 | 55.38% | 1,530,169 | 0.54% | 3 / 21 / 9 | `b-bio-0[]`, `b-perusverenkuva,trombosyytitjaneutrofiilit[]`, `otettujenpurkkien/putkienlkm[u]` |
+| 0→X | mapped now, not by hand | 156 | 0.54% | 831,365 | 0.30% | 108 / 40 / 8 | `pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava[ml/min/173m2]`, `glomerulussuodosnopeus,estimoitu,ckd-epi-kaava[ml/min/173m2]`, `pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus)[ml/min/173m2]` |
+| X→0 | mapped by hand, not now | 9 | 0.03% | 87,565 | 0.03% | 2 / 6 / 1 | `ts-padcolo[]`, `s-myosab[]`, `-borrnho[]` |
+| X→Y | same LOINC group | 347 | 1.21% | 12,773,107 | 4.55% | 183 / 111 / 5 | `pt-gfre[ml/min/173m2]`, `b-neut[e9/l]`, `u-nitr-o[]` |
+| X→Y | analyte to panel | 42 | 0.15% | 342,442 | 0.12% | 12 / 26 / 4 | `pt-ekg,12kytkentäälevossa[]`, `u-huum-o[]`, `b-pvk+tmd[]` |
+| X→Y | panel to analyte | 16 | 0.06% | 1,760,067 | 0.63% | 4 / 10 / 2 | `b-pvk[]`, `b-xkoe[]`, `s-hivagab[]` |
+| X→Y | panel to another panel | 24 | 0.08% | 2,798,427 | 1.00% | 6 / 14 / 4 | `u-solut[]`, `b-tvk[]`, `b-pvk+tkd[]` |
+| X→Y | different analyte (`has_component`) | 426 | 1.48% | 7,113,862 | 2.53% | 207 / 155 / 26 | `b-erybla[e9/l]`, `b-erblast[e9/l]`, `u-leuk-o[]` |
+| X→Y | different specimen (`has_system`) | 164 | 0.57% | 4,684,148 | 1.67% | 89 / 44 / 7 | `p-tt-inr[inr]`, `p-inr[inr]`, `-cv19nho[]` |
+| X→Y | different property (`has_property`) | 120 | 0.42% | 5,024,953 | 1.79% | 60 / 38 / 22 | `b-hba1c[mmol/mol]`, `u-baktvi[]`, `ab-hbo2[%]` |
+| X→Y | different method (`has_method`) | 142 | 0.49% | 3,654,667 | 1.30% | 99 / 25 / 3 | `b-la[mm/h]`, `l-neut(a)[%]`, `l-lymf(a)[%]` |
+| X→Y | other (same axes) | 1 | 0.00% | 8,368 | 0.00% | 0 / 1 / 0 | `p-trombot[]` |
+| **Total** | | **28,775** | **100.00%** | **280,959,631** | **100.00%** | | |
+
+- % pairs and % records are of the whole evaluated table.
+- Current batch confidence is the `confidence` of the current `mapping.tsv`; a pair with none got its concept, or
+  its `0`, before the batch.
+- The 238 `IGNORE` pairs are the same in both mappings. 147 of them had `concept_id` `0` by hand and have a concept
+  now; the flag keeps them out either way.
+- The X→Y rows, the pairs both mappings map to a different concept, are 1,282 pairs and 38,160,041 records (13.58%);
+  935 pairs and 25,386,934 records (9.04%) without the same LOINC group. The same LOINC group pairs would otherwise be
+  165 specimen, 177 method and 5 time aspect changes.
+- 1,408 pairs of the hand mapping are not in the current evaluated table (their `TEST_NAME[UNIT]` is not in the
+  data, or `unitFix.tsv` gives it another unit), so they are not compared.
+
+The largest pairs of each X→Y kind (the ones in the Largest column), with the concept of the hand mapping
+(`master`) and of the current batch mapping:
+
+| Kind of difference | Pair | Records | Manual mapping | Batch mapping |
+|---|---|---:|---|---|
+| same LOINC group | `pt-gfre[ml/min/173m2]` | 2,844,821 | 40764999 Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | 40771922 Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M |
+| same LOINC group | `b-neut[e9/l]` | 2,638,717 | 3013650 Neutrophils [#/volume] in Blood by Automated count | 3017732 Neutrophils [#/volume] in Blood |
+| same LOINC group | `u-nitr-o[]` | 711,532 | 3021601 Nitrite [Presence] in Urine by Test strip | 3042812 Nitrite [Presence] in Urine |
+| analyte to panel | `pt-ekg,12kytkentäälevossa[]` | 91,606 | 3013512 EKG study | 3044889 12 lead EKG panel |
+| analyte to panel | `u-huum-o[]` | 38,099 | 3011288 Drugs identified in Urine by Screen method Nominal | 42870589 Drugs of abuse panel - Urine by Screen method |
+| analyte to panel | `b-pvk+tmd[]` | 32,630 | 3007461 Platelets [#/volume] in Blood | 40760140 CBC W Auto Differential panel - Blood |
+| panel to analyte | `b-pvk[]` | 1,119,310 | 40761511 CBC panel - Blood by Automated count | 3002385 Erythrocyte [DistWidth] in Red Blood Cells |
+| panel to analyte | `b-xkoe[]` | 379,116 | 3044640 Blood type and Crossmatch panel - Blood | 3004592 Major crossmatch [Interpretation] |
+| panel to analyte | `s-hivagab[]` | 225,882 | 46235355 HIV 1 and 2 tests - Meaningful Use set | 1091714 HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma |
+| panel to another panel | `u-solut[]` | 603,516 | 3029287 Urinalysis microscopic panel [#/volume] - Urine by Automated count | 3022113 Urinalysis microscopic panel - Urine sediment |
+| panel to another panel | `b-tvk[]` | 495,921 | 40760892 CBC W Ordered Manual Differential panel - Blood | 42870592 CBC W Differential panel, method unspecified - Blood |
+| panel to another panel | `b-pvk+tkd[]` | 348,491 | 40758558 Short blood count panel - Blood | 40760140 CBC W Auto Differential panel - Blood |
+| different analyte (`has_component`) | `b-erybla[e9/l]` | 1,256,425 | 3021589 Normoblasts [#/volume] in Blood | 3001490 Nucleated erythrocytes [#/volume] in Blood |
+| different analyte (`has_component`) | `b-erblast[e9/l]` | 677,775 | 3021589 Normoblasts [#/volume] in Blood | 3001490 Nucleated erythrocytes [#/volume] in Blood |
+| different analyte (`has_component`) | `u-leuk-o[]` | 627,136 | 40763086 Leukocyte esterase [Presence] in Urine by Automated test strip | 3045414 Leukocytes [Presence] in Urine |
+| different specimen (`has_system`) | `p-tt-inr[inr]` | 1,436,496 | 3032080 INR in Blood by Coagulation assay | 3022217 INR in Platelet poor plasma by Coagulation assay |
+| different specimen (`has_system`) | `p-inr[inr]` | 1,170,946 | 3032080 INR in Blood by Coagulation assay | 3022217 INR in Platelet poor plasma by Coagulation assay |
+| different specimen (`has_system`) | `-cv19nho[]` | 900,997 | 706163 SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | 706170 SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
+| different property (`has_property`) | `b-hba1c[mmol/mol]` | 2,160,569 | 3004410 Hemoglobin A1c/Hemoglobin.total in Blood | 40762352 Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| different property (`has_property`) | `u-baktvi[]` | 1,406,212 | 3031040 Bacteria [#/volume] in Urine by Automated count | 3026008 Bacteria identified in Urine by Culture |
+| different property (`has_property`) | `ab-hbo2[%]` | 323,634 | 3014007 Fractional oxyhemoglobin in Arterial blood | 42869594 Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood |
+| different method (`has_method`) | `b-la[mm/h]` | 1,479,880 | 3013707 Erythrocyte sedimentation rate [Velocity] in Red Blood Cells by Westergren method | 3015183 Erythrocyte sedimentation rate [Velocity] in Red Blood Cells |
+| different method (`has_method`) | `l-neut(a)[%]` | 681,298 | 3018010 Neutrophils/Leukocytes in Blood | 3008342 Neutrophils/Leukocytes in Blood by Automated count |
+| different method (`has_method`) | `l-lymf(a)[%]` | 681,212 | 3002030 Lymphocytes/Leukocytes in Blood | 3037511 Lymphocytes/Leukocytes in Blood by Automated count |
+| other (same axes) | `p-trombot[]` | 8,368 | 4195642 Thrombophilia screening test | 4106876 Coagulation panel for thrombosis |
+
+`mapping_status` of the pairs now:
+
+| Kind group | Kind of difference | MAPPED | NOT-MAPPED | ERROR | IGNORE |
+|---|---|---:|---:|---:|---:|
+| IGNORE | by hand | 0 | 0 | 0 | 238 |
+| Same | same concept | 4,516 | 0 | 75 | 0 |
+| Same | both not mapped | 0 | 106 | 0 | 0 |
+| Not in the hand mapping | mapped now | 6,106 | 0 | 350 | 0 |
+| Not in the hand mapping | not mapped now | 0 | 15,937 | 0 | 0 |
+| 0→X | mapped now, not by hand | 92 | 0 | 64 | 0 |
+| X→0 | mapped by hand, not now | 0 | 9 | 0 | 0 |
+| X→Y | same LOINC group | 329 | 0 | 18 | 0 |
+| X→Y | analyte to panel | 42 | 0 | 0 | 0 |
+| X→Y | panel to analyte | 14 | 0 | 2 | 0 |
+| X→Y | panel to another panel | 24 | 0 | 0 | 0 |
+| X→Y | different analyte | 393 | 0 | 33 | 0 |
+| X→Y | different specimen | 147 | 0 | 17 | 0 |
+| X→Y | different property | 89 | 0 | 31 | 0 |
+| X→Y | different method | 137 | 0 | 5 | 0 |
+| X→Y | other | 1 | 0 | 0 | 0 |
+| **Total** | | **11,890** | **16,052** | **595** | **238** |
+
+## Reviewing the differences
+
+The X→Y pairs are reviewed by hand, largest first, on a web page that shows for each pair the hand concept
+(`master`) and the batch concept, how they differ (the LOINC axes, manual → batch), the status of each option
+(`mapping_status / harmonisation_values_status`: the manual one from the evaluated table of `master`, the batch one
+from the current one), links to the pair in both dashboards, and a first guess. The reviewer picks one option per
+pair. The first round is the top 100 pairs by records.
+
+![Manual vs Batch Picks review page](manualVsBatchPicks.png)
+
+Some doubts come back for many pairs, so they are decided once for every pair they apply to:
+
+### HbA1c in mmol/mol: manual (`aa46947`)
+
+The batch mapping gave the IFCC results (mmol/mol) 40762352 Hemoglobin A1c/Hemoglobin.total in Blood by IFCC
+protocol (Substance Fraction). In `targetTable.tsv` that concept has no LOINC group and its harmonised unit is `%`,
+so its mmol/mol pairs were in `ERROR:PropertyUnitMismatch`. The hand mapping gave them 3004410 Hemoglobin
+A1c/Hemoglobin.total in Blood (Mass fraction, `%`), with the conversion of `unitHarmonisation.tsv`
+`3004410 mmol/mol -> % (X+23.50)/10.93`. That is the NGSP master equation, NGSP % = 0.09148 × IFCC + 2.152
+([ngsp.org](https://ngsp.org/ifccngsp.asp)): 53 mmol/mol gives 7.0 %.
+
+- Decided: all HbA1c on 3004410, so the IFCC and the NGSP results are in one LOINC group (1621295), in %.
+- Applied: the 59 rows of `mapping.tsv` on 40762352 now map to 3004410 (the batch columns are unchanged); logged in
+  `TestCodeUnitChanges.tsv` with the source "Manual mapping differences".
+- Result: 37 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (2,340,896 records) and 20 `MAPPED` pairs change concept
+  (168,776 records). `b-hba1c[mmol/mol]` (deciles 5.17-7.64 %) AGREE with `b-ghb-a1c[%]` (5.2-8.1 %).
+- Left: `b-hba1c[mmol]`, `oma-hba1c[mmol]`, `b-hba1c[mmol/ml]` and `b-hba1c[mmol/l]` (2,224 records) stay in
+  `ERROR:PropertyUnitMismatch`: their unit is written wrongly in the source.
+
+### By test strip or not, by automated count or not: batch
+
+On one side the method is a test strip (`Test strip`, `Test strip automated`) or an automated count (`Automated
+count`, `Automated`), on the other there is none. For example `u-gluk-o[]` Glucose [Presence] in Urine by Test strip
+(manual) or Glucose [Presence] in Urine (batch), and `l-neut(a)[%]` Neutrophils/Leukocytes in Blood (manual) or ...
+by Automated count (batch). The other axes may differ too, as they often come with the method: `u-leuk-o[]`
+Leukocyte esterase [Presence] in Urine by Automated test strip (manual) or Leukocytes [Presence] in Urine (batch),
+`u-solut[]` Urinalysis microscopic panel [#/volume] - Urine by Automated count (manual) or Urinalysis microscopic
+panel - Urine sediment (batch).
+
+- Decided: keep the batch concept. The batch mapping writes a method only when the test name states it (e.g. `(a)`,
+  automated), and the method does not change the value.
+- Applies to 145 pairs (10,873,539 records): 55 test strip (5,466,510 records) and 90 automated count (5,407,029
+  records), 18 of them differing in another axis too; 26 in the top 100. Nothing changes in `mapping.tsv`.
+- Not included: a panel that changes for another panel or for an analyte, where the question is which panel, not
+  the method (e.g. `b-pvk[]` CBC panel - Blood by Automated count or RDW, `b-pvk+ne[]` Short blood count panel or CBC
+  panel by Automated count); they stay in the review.
+
+### One option in `ERROR:SpecimenMismatch`: the one with no error (`b2a88b4`)
+
+When one of the two concepts is in `ERROR:SpecimenMismatch` (its specimen does not fit the prefix of the
+`TEST_NAME`, `specimenSystems.tsv`), the pair takes the other one; when both are in error, the batch one. The status
+of the manual option is the one in the evaluated table of `master`, of the batch option the current one.
+
+- Hand concept, the batch one in `SpecimenMismatch` and the hand one `MAPPED`: 17 pairs. E.g. `ap-na`, `vp-na`,
+  `cp-na`, `ap-cl` -> Sodium / Chloride in Serum or Plasma (the batch had arterial, venous or capillary blood);
+  `ap-gluk` -> Glucose in Serum or Plasma; `cp-crp-lb` -> CRP in Serum or Plasma; `b-xkoe[]` (379,116 records) ->
+  Blood type and Crossmatch panel - Blood (the batch had Major crossmatch [Interpretation], Serum or Plasma);
+  `b-sop.koe[]` -> Erythrocyte agglutination [Presence] in Blood; `b-sikiörh[]` -> RHD gene allele in Blood or
+  Tissue; `b-kllfish[]` -> Chromosome 12 trisomy and 13q14 deletion. `ap-gluk[]` follows `ap-gluk[mmol/l]` (one
+  concept per `TEST_NAME`). `li-igg-ind[]` keeps the batch concept: the hand one put it in `SharedProperty` with
+  its siblings.
+  Result: 17 pairs `ERROR:SpecimenMismatch` -> `MAPPED` (453,005 records), no other pair changes; logged in
+  `TestCodeUnitChanges.tsv` with the source "Manual mapping differences".
+- Batch concept, nothing changes in `mapping.tsv`: 139 pairs where the hand concept is in `SpecimenMismatch` and the
+  batch one `MAPPED` (3,535,911 records; e.g. `p-tt-inr[inr]`, `p-inr[inr]` INR in Platelet poor plasma rather than
+  Blood, `b-k[mmol/l]`, `b-na[mmol/l]` in Blood rather than Serum or Plasma); 12 where the batch one is in another
+  error (12,125 records); 9 where both are in `SpecimenMismatch` (73,742 records, e.g. `ap-laktaat[mmol/l]`).
+
+### Ionized calcium adjusted to pH 7.4 or not: manual (`d74442b`)
+
+The hand mapping gave `s-ca-ion`, `p-ca-ion` and `p-ca-ion.` 3016431 Calcium.ionized adjusted to pH 7.4 in Serum or
+Plasma; the batch mapping 3021347 Calcium.ionized in Serum or Plasma, as the name does not say "7.4". The Finnish
+catalogues name the two values differently:
+
+| Lab | Measured at the sample's pH | Adjusted to pH 7.4 |
+|---|---|---|
+| HUS (9010 S-Ca-Ion) | `S-Ca-IonA` | `S-Ca-Ion` |
+| NordLab (2019 S-Ca-Ion) | `S-Ca-Ion` | `S-Ca-I7.4` |
+
+HUS: "Tutkimuksesta vastataan ... sekä näytteen alkuperäisessä pH:ssa (S -Ca-IonA, aktuaalinen mitattu pitoisuus)
+että laskennallisesti pH 7,40 tasoon normalisoituna (S -Ca-Ion)", with the reference ranges in mmol/l/pH7.4.
+Each lab reports its two values together, so the size of the companion code tells which naming dominates:
+`s-ca-iona` (HUS style, 416,822 records) against `s-ca-i7.4` (NordLab style, 48,174): about 90 % of
+`s-ca-ion[mmol/l]` (548,003 records) follows HUS, the value adjusted to pH 7.4.
+
+- Decided: `Ca-Ion` is the value adjusted to pH 7.4; `Ca-IonA` stays the measured one (3021347), and `Ca-I7.4` the
+  adjusted one.
+- Applied: `s-ca-ion`, `p-ca-ion`, `p-ca-ion.` (`[mmol/l]` and no unit) -> 3016431, and
+  `cb-kalsium,ionisoitunut` (`[mmol/l]` and no unit) -> 3039602 Calcium.ionized adjusted to pH 7.4 in Capillary
+  blood; logged in `TestCodeUnitChanges.tsv` with the source "Manual mapping differences".
+- Result: 8 pairs change concept (1,280,737 records), all stay `MAPPED` and AGREE where compared; side effect:
+  `ab-kalsium,ionisoitunut,eitilattava[mmol/l]` AGREE -> WARNING.
+- Known limit: the NordLab-style `s-ca-ion` records (about 10 %) are measured values labelled as adjusted; with no
+  lab in the data they cannot be told apart.
+
+### Cholesterol ratios, mass or molar: Mass Ratio (`020e472`)
+
+The batch mapping gave the total/HDL ratios (`kol/hdlsuh`, `kolesteroli/hdl-suhde`, `kol/hdl`, `s-kol/hdl`,
+`kol.kvot`, ...) 3016087 Cholesterol.total/Cholesterol in HDL [Molar ratio], and two HDL/total ratios 42868674
+Cholesterol in HDL/Cholesterol.total [Molar ratio]; the hand mapping used the Mass Ratio concepts (for `kol/hdlsuh`
+3002109, though, which is LDL/HDL, the wrong analyte). Both parts of the ratio are cholesterol, so the molar mass
+cancels and the mass and the molar ratio are the same number (deciles 2.3-5.3 for total/HDL, 0.20-0.47 for
+HDL/total). The molar concepts have no usable harmonised unit in `targetTable.tsv` (3016087 none, so
+`ERROR:MissingConversion`); the Mass Ratio ones have `1`, with the conversions of the property.
+
+- Decided: every cholesterol ratio on its Mass Ratio concept, as in the hand mapping: total/HDL 3011163, HDL/total
+  3023884 (the concept of `hdl/kol[%]`, already there), LDL/HDL 3002109 (no pair now).
+- Applied: 15 rows 3016087 -> 3011163 and 2 rows 42868674 -> 3023884 (`hdl-kol/kol-suhde[ratio]`,
+  `kol-hdl/kol[mmol/l]`); logged in `TestCodeUnitChanges.tsv` with the source "Manual mapping differences".
+- Result: 17 pairs change concept (130,433 records); 5 `ERROR:MissingConversion` -> `MAPPED` (120,280 records:
+  `kol/hdlsuh[]`, `kolesteroli/hdl-suhde[]`, `kol/hdl-su[]`, `kol/hdl[]`, `kolesterolinjahdl-kolest.suhde[]`).
+- Left: `kol-hdl/kol[mmol/l]` (129 records) stays in `ERROR:PropertyUnitMismatch`: its values are a ratio but its
+  unit is written mmol/l.
+
+### Oxyhemoglobin in %: manual (`f89baa8`)
+
+The batch mapping gave `ab-hbo2[%]` (323,634 records) 42869594 Oxyhemoglobin/Hemoglobin.total [Pure mass fraction]
+in Arterial blood, the decimal form (Decimal mass fraction, 0-1); the hand mapping 3014007 Fractional oxyhemoglobin
+in Arterial blood (Mass fraction, %). The values are percent (deciles 90.7-98, reference range [94,98]), and the
+decimal concepts have no harmonised unit, so the pairs were in `ERROR:PropertyUnitMismatch`. The same happened to
+`ab-o2hb[%]`, `cb-o2hb[%]` and `vb-o2hb[%]`.
+
+- Decided: oxyhemoglobin in % on the Fractional oxyhemoglobin concept of its specimen (LOINC group 40653482, with
+  `vb-hbo2[%]`). Oxygen saturation (`ab-hbo2sat`, `ab-o2sat` on 3016502) stays a separate group: the fractional
+  oxyhemoglobin counts the total Hb, carboxy- and methemoglobin included, and reads lower (median 95.5 against
+  97.2-97.7).
+- Applied: `ab-hbo2` (`[%]` and no unit) and `ab-o2hb[%]` -> 3014007, `cb-o2hb[%]` -> 3022806 (Capillary blood),
+  `vb-o2hb[%]` -> 3019230 (Venous blood); logged in `TestCodeUnitChanges.tsv` with the source "Manual mapping
+  differences".
+- Result: 4 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (335,215 records); WARNING for `ab-hbo2[%]`,
+  `cb-o2hb[%]` and `vb-hbo2[%]`, as the group pools arterial, capillary and venous values (medians about 95 against
+  70 %).
+
+### The other pairs of the top 100: picked one by one (`3ef4328`)
+
+The 49 pairs no rule decided were picked on the review page:
+
+- Manual, 5 pairs (and their sibling units on the same batch concept), 7 pairs changed (1,342,982 records), all stay
+  `MAPPED`; logged in `TestCodeUnitChanges.tsv` with the source "Manual mapping differences":
+  - `b-pvk[]` (1,119,310 records) -> 40761511 CBC panel - Blood by Automated count; the batch had RDW, copied from
+    `b-pvk[%]`, which keeps RDW (its values are a percent);
+  - `u-solu.[]` -> 40761535 Cells panel - Urine sediment;
+  - `f-hhb-o` (`[]`, `[estimate]`) -> 3016251 Hemoglobin.gastrointestinal [Presence] in Stool;
+  - `u-bupre-o` (`[]`, `[estimate]`) -> 1001926 Buprenorphine [Presence] in Urine by Screen method;
+  - `ts-pad-4[]` -> 40768804 Tissue Pathology biopsy report.
+- Batch, 42 pairs: nothing changes in `mapping.tsv`.
+- Open, 2 pairs: `pt-glomerulussuodosnopeus,estimoitu[ml/min/173m2]` and `glomerulussuodosnopeus,estimo[ml/min/173m2]`
+  were left on manual (eGFR by CKD-EPI) while `pt-gfre[ml/min/173m2]` and
+  `glomerulussuodosnopeus,estimoitu[ml/min/173m2]` were picked batch (eGFR, no formula). Both concepts are in the same
+  LOINC group, so the harmonised values are the same either way; to be made consistent.
+
+## The rest of the differences: rules (`05bd082`)
+
+The lessons of the top 100: when both options work the batch concept is usually right (42 of the 49 pairs picked one
+by one); the hand concept wins when the batch one cannot be harmonised (no LOINC group or harmonised unit, a property
+that does not fit the unit); a lab convention not in the name needs Finnish evidence; the sibling units of a
+`TEST_NAME` change together, but not a sibling whose unit makes it a different measure (`b-pvk[%]`); and a decision is
+made per pair of concepts, not per code.
+
+They are applied to the pairs below the top 100 that still disagree and no earlier rule covered (1,014 pairs,
+3,541,488 records), by the first rule that applies:
+
+| Rule | Batch: pairs (records) | Manual: pairs (records) |
+|---|---:|---:|
+| Precedent: the same (hand concept, batch concept) was decided in the top 100 | 113 (505,888) | 8 (81,689) |
+| Error: one option in ERROR, the other `MAPPED`, take the `MAPPED` one | 93 (242,732) | 19 applied of 30 |
+| Same LOINC group, both `MAPPED`: batch | 140 (418,408) | – |
+| Open: both `MAPPED` with a different concept, or both in ERROR | 630 (2,202,229) + 11 not applied | |
+
+- Manual by precedent: `ts-pad-tk`, `ts-pad-y`, `ts-pad-5tu`, `ts-pad-ev` -> Tissue Pathology biopsy report; `u-partik`,
+  `u-solutla`, `u-solu` -> Cells panel - Urine sediment; `ap-natrium` -> Sodium in Serum or Plasma.
+- Manual by the error rule: `cd4/cd8`, `nu-alb`, `nu-alb-mi`, `p-hcvnh`, `s-hcvnh`, `p-tnl`, `u-tubulep`, `s-afos-is`,
+  `p-aptt.`, `ap-kalium`, `s-tsh-abr` (TSH receptor Ab, the batch had TSH), `s-kopept`, `cb-tt-inr`, `cb-inr-hoi`,
+  `pf-ld`, `ab-o2-sis`, `cb-o2-sis`, `zb-o2-vol`.
+- Not applied, left open: the error rule would pick a wrong analyte where the batch concept is right and only lacks a
+  conversion or a unit rule: `s-igf1sds[nmol/l]` (SDS is a Z-score), `kreatiniini[mmol/l]` (the hand concept is
+  Creatine), `pt-krea-cl` (creatinine clearance; hand: eGFR), `-nt[mm]` and `-niskaturvotus[mm]` (nuchal
+  translucency; hand: nuchal fold thickness), `b-temp[°c]` (blood or body temperature), `li-igg-ind[]` (decided
+  earlier). Tried and kept batch: `du-prot` (its 24 h units are mass per time, the hand concept is mass) and
+  `s-hepyabg` (stays in `SharedProperty` either way).
+- Applied: 44 rows of 26 `TEST_NAME`s (the picks and their sibling units on the same batch concept); logged in
+  `TestCodeUnitChanges.tsv` with the source "Manual mapping differences".
+- Result: 25 pairs ERROR -> `MAPPED` (44,296 records: 10 `MissingConversion`, 5 `PropertyUnitMismatch`, 10
+  `SharedProperty`), 20 `MAPPED` pairs change concept; `cb-o2-sis[ml/l]` and `ab-o2-sis[ml/l]` stay in
+  `ERROR:PropertyUnitMismatch`; no pair gets worse.
