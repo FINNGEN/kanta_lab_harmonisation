@@ -3105,8 +3105,8 @@ NOT-MAPPED	avocado	u/ml	u/ml		0
 NOT-MAPPED	b-12srrna				0															
 NOT-MAPPED	b-1555-d				0															
 NOT-MAPPED	b-360ne-d				0															
-NOT-MAPPED	b-6-me-mp	pmol/02ml	pmol/02ml		0															
-NOT-MAPPED	b-6-me-mp	umol/l	umol/l		0															
+MAPPED	b-6-me-mp	pmol/02ml	pmol/02ml		3029161		32654-6	6-Methylmercaptopurine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Methylmercaptopurine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)	pmol	1	
+MAPPED	b-6-me-mp	umol/l	umol/l		44812021		909901000000100	Red blood cell 6-methylmercaptopurine measurement	SNOMED	FALSE	Substance					umol/L	SNOMED concept with no unit; red blood cell 6-methylmercaptopurine is reported in umol/L, like 6-TGN (37172964)	umol/L	1	
 MAPPED	b-6-me-mp				3029161		32654-6	6-Methylmercaptopurine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Methylmercaptopurine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)			
 MAPPED	b-6-metyyli-merkaptopuriini	pmol/02ml	pmol/02ml		3029161		32654-6	6-Methylmercaptopurine [Entitic substance] in Red Blood Cells	LOINC	FALSE	6-Methylmercaptopurine	Entitic substance				pmol	not in lab2clean; Entitic substance per 8x10^8 red blood cells, harmonised to pmol like the other Entitic substance concepts (the entity is in the concept)	pmol	1	
 NOT-MAPPED	b-6-metyyli-merkaptopuriini				0															
@@ -4388,9 +4388,9 @@ MAPPED	b-kreatiniini,pikatesti,veri	umol/l	umol/l		40762887		59826-8	Creatinine 
 MAPPED	b-kromhem				40765089		62348-8	Chromosome analysis panel - Blood by G-banded	LOINC	FALSE	Chromosome analysis panel	-								
 MAPPED	b-kromi	ug/l	ug/l		3025577		5619-2	Chromium [Mass/volume] in Blood	LOINC	FALSE	Chromium	Mass Concentration	40652816	LG23134-6	Chromium|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	b-kromi				0															
-NOT-MAPPED	b-kromijakoboltti				0															
+UNDECIDED	b-kromijakoboltti				0	Blood chromium and cobalt panel order, no value, test_outcome N[14]; the same order as b-crco[] (UNDECIDED); its components are reported as b-cr[ug/l] (3025577) and b-co[ug/l] (3026470). The target has no Chromium and cobalt panel in Blood: options: 36032319 Chromium and cobalt panel - Synovial fluid: against, wrong system; 3018148 Heavy metals panel - Blood: against, another content; add a Blood Cr+Co panel to the target; or Suggest IGNORE (Bundled test package) as the components are mapped on their own rows														
 NOT-MAPPED	b-kromijakobolttikokoverestä				0															
-NOT-MAPPED	b-kromikobolttititaani				0															
+UNDECIDED	b-kromikobolttititaani				0	Blood chromium, cobalt and titanium panel order (hip implant metal monitoring), no value, test_outcome N[89]; its components are reported as b-cr[ug/l] (3025577), b-co[ug/l] (3026470) and b-ti[ug/l] (40762814). The target has no Cr+Co+Ti panel in Blood: options: 3018148 Heavy metals panel - Blood: against, a heavy metals panel is another content (lead, mercury, arsenic) and titanium is not a heavy metal; 36032319 Chromium and cobalt panel - Synovial fluid: against, wrong system; or Suggest IGNORE (Bundled test package) as the components are mapped on their own rows; b-crco[] is UNDECIDED with these options														
 NOT-MAPPED	b-kromos	form	form		0															
 MAPPED	b-kromos				40765089		62348-8	Chromosome analysis panel - Blood by G-banded	LOINC	FALSE	Chromosome analysis panel	-								
 NOT-MAPPED	b-kromosomitutkimus				0															
@@ -16126,7 +16126,7 @@ MAPPED	p-probnpvt	ng/l	ng/l		1469712		106735-4	Natriuretic peptide.B prohormone 
 MAPPED	p-probnpvt				1469712		106735-4	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean			
 MAPPED	p-progly	mmol/l	mmol/l		3002869		22668-8	Propylene glycol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Propylene glycol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	p-progly				3002869		22668-8	Propylene glycol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Propylene glycol	Substance Concentration				mmol/L	lab2clean			
-NOT-MAPPED	p-proh				0															
+MAPPED	p-proh				4004384		121392006	n-Propanol measurement	SNOMED	FALSE	Propan-1-ol; Propanol									
 MAPPED	p-prokalsitoniini	ng/ml	ng/ml		3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	p-prokalsitoniini	ug/l	ug/l		3046279		33959-8	Procalcitonin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Procalcitonin	Mass Concentration	40653599	LG15749-1	Procalcitonin|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 NOT-MAPPED	p-prokalsitoniini				0															
@@ -23418,7 +23418,7 @@ MAPPED	s-normetanefriini	nmol/l	nmol/l		3026179		25489-6	Normetanephrine [Moles/
 MAPPED	s-nortrip	nmol/l	nmol/l		3026926		14856-9	Nortriptyline [Moles/volume] in Serum or Plasma	LOINC	FALSE	Nortriptyline	Substance Concentration				umol/L	lab2clean	umol/L	0.001	
 MAPPED	s-nortrip				3026926		14856-9	Nortriptyline [Moles/volume] in Serum or Plasma	LOINC	FALSE	Nortriptyline	Substance Concentration				umol/L	lab2clean			
 NOT-MAPPED	s-noveriv				0															
-NOT-MAPPED	s-nproh				0															
+MAPPED	s-nproh				4004384		121392006	n-Propanol measurement	SNOMED	FALSE	Propan-1-ol; Propanol									
 MAPPED	s-nse	ug/l	ug/l		3028531		15060-7	Enolase.neuron specific [Mass/volume] in Serum or Plasma	LOINC	FALSE	Enolase.neuron specific	Mass Concentration	40652953	LG3260-9	Enolase.neuron specific|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	s-nse				3028531		15060-7	Enolase.neuron specific [Mass/volume] in Serum or Plasma	LOINC	FALSE	Enolase.neuron specific	Mass Concentration	40652953	LG3260-9	Enolase.neuron specific|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	s-nse(pä)	ug/l	ug/l		0															
@@ -25566,8 +25566,8 @@ MAPPED	s-zn	umol/l	umol/l		3020717		14955-9	Zinc [Moles/volume] in Serum or Plas
 MAPPED	s-zn				3020717		14955-9	Zinc [Moles/volume] in Serum or Plasma	LOINC	FALSE	Zinc	Substance Concentration	40653934	LG3012-4	Zinc|Substance Concentration|Moment in time|Blood, Serum or Plasma	umol/L	lab2clean			
 NOT-MAPPED	s-znt8ab				0															
 NOT-MAPPED	s-zoonvab				0															
-NOT-MAPPED	s-zuklop	nmol/l	nmol/l		0															
-NOT-MAPPED	s-zuklop				0															
+MAPPED	s-zuklop	nmol/l	nmol/l		40758658		55529-2	Clopenthixol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Clopenthixol	Substance Concentration				nmol/L	lab2clean	nmol/L	1	
+MAPPED	s-zuklop				40758658		55529-2	Clopenthixol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Clopenthixol	Substance Concentration				nmol/L	lab2clean			
 NOT-MAPPED	s-äggvita				0															
 NOT-MAPPED	s-äit-seu,s-hbsag-gr				0															
 NOT-MAPPED	s-äit-seu,s-hivab-gr				0															
@@ -28911,8 +28911,8 @@ MAPPED	u-protkre	mg/mmol	mg/mmol		3045462		34366-5	Protein/Creatinine [Ratio] in
 NOT-MAPPED	u-protks	g/l	g/l		0															
 NOT-MAPPED	u-protpik				0															
 MAPPED	u-punasolutstix				3045424		33051-4	Erythrocytes [Presence] in Urine	LOINC	FALSE	Erythrocytes	Presence or Threshold	40656108	LG36247-1	Erythrocytes|Presence or Threshold|Urine		isQualitative			
-NOT-MAPPED	u-pyr	ug/l	ug/l		0															
-NOT-MAPPED	u-pyr				0															
+UNDECIDED	u-pyr	ug/l	ug/l		0	Unit row of u-pyr (urine 1-hydroxypyrene, U -Pyrenoli (1)), no value published; the target has no 1-hydroxypyrene concept; options: add a 1-Hydroxypyrene [Mass/volume] in Urine concept to the target; u-pyr[] is UNDECIDED with this reason														
+UNDECIDED	u-pyr				0	Urine 1-hydroxypyrene (U -Pyrenoli (1), the PAH exposure biomarker of occupational biomonitoring), no value published, BELOW 61 and N[18]; the target has no 1-hydroxypyrene concept (Hecate finds only MeSH entries, no standard LOINC or SNOMED measurement in the target); options: add a 1-Hydroxypyrene in Urine concept (e.g. per creatinine) to the target; no other analyte fits														
 MAPPED	u-rakkoai	h	h		4088671		251411003	Time since previous micturition	SNOMED	FALSE						h	SNOMED concept with no unit; time since previous micturition is reported in h	h	1	
 MAPPED	u-raskaus				3018954		2106-3	Choriogonadotropin [Presence] in Urine	LOINC	FALSE	Choriogonadotropin	Presence or Threshold	40656018;1177412;40652813	LG35129-2;LG50141-7;LG6578-1	Choriogonadotropin|Presence or Threshold|Urine;Pregnancy test;Choriogonadotropin|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative			
 NOT-MAPPED	u-raskauskoe				0															
