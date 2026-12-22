@@ -9424,7 +9424,8 @@ NOT-MAPPED	fs-tp-8				0
 MAPPED	fs-transf	%	%		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	1	
 MAPPED	fs-transf	g/l	g/l		3004789		3034-6	Transferrin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin	Mass Concentration	1990650	LG51311-5	Transferrin|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
 MAPPED	fs-transf				3004789		3034-6	Transferrin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin	Mass Concentration	1990650	LG51311-5	Transferrin|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean			
-MAPPED	fs-transferiininrautakyllästeisyys				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
+MAPPED	fs-transferiininrautakyllästeisyys	ratio	ratio		3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	100	
+MAPPED	fs-transferiininrautakyllästeisyys		ratio	No unit given; transferrin saturation deciles 0.08-0.40 and reference range 0.15-0.45 are a fraction, as fs-trfesat[osuus->ratio] (0.09-0.42)	3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean	%	100	
 MAPPED	fs-transferiininrautakyllästeisyys,osatutk.				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
 MAPPED	fs-transferiininrautakyllästeisyys,paastotilassa				3000185		2502-3	Iron saturation [Mass Fraction] in Serum or Plasma	LOINC	FALSE	Iron saturation	Mass fraction				%	lab2clean			
 MAPPED	fs-transferriini	g/l	g/l		3004789		3034-6	Transferrin [Mass/volume] in Serum or Plasma	LOINC	FALSE	Transferrin	Mass Concentration	1990650	LG51311-5	Transferrin|Mass Concentration|Moment in time|Blood, Serum or Plasma	mg/L	lab2clean	mg/L	1000	
