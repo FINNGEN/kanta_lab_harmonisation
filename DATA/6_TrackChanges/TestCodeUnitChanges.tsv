@@ -48,26 +48,51 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -tschnho		44e4186	Map NOT-MAPPED by records	Short code of -trichophytonschoenleinii/quinckeanumnho (Kanta also has -tschnho(-trichophytonschoenleinii/quinckeanumnho)); mapped to T. schoenleinii DNA	medium	1
 -zoonnho		b53329e	Map NOT-MAPPED by records	Zoonosis virus nucleic acid order (HUS 20857), the agent named on the request (avian influenza, MERS); no single concept fits	high	1
 10900		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
+11615		1f23bcf	Fix errors one by one	Local numeric code with ciclosporin trough values (61-248 ug/l), next to the tacrolimus code 11616; KS 0.2 AGREE with the ciclosporin Group; mapped to cycloSPORINE in Blood	medium	1
+11615	ug/l	1f23bcf	Fix errors one by one	Local numeric code with ciclosporin trough values (61-248 ug/l), next to the tacrolimus code 11616; KS 0.2 AGREE with the ciclosporin Group; mapped to cycloSPORINE in Blood	medium	1
 11616		85e88f1	Map NOT-MAPPED by records	Row of local code 11616 with no value (results below detection limit); follows 11616[ug/l] to Tacrolimus in Blood	high	2
 11616	ug/l	772b156	Map NOT-MAPPED by records	Local numeric code with tacrolimus trough values (ug/l, median 8.0, KS AGREE); neighbour 11615 has ciclosporin values; mapped to Tacrolimus in Blood	medium	1
+11659		1f23bcf	Fix errors one by one	Local numeric code with ug/l values 0.1-9.43 and 89% abnormal flags; the analyte cannot be identified, left undecided	high	1
+11659	ug/l	1f23bcf	Fix errors one by one	Local numeric code with ug/l values 0.1-9.43 and 89% abnormal flags; the analyte cannot be identified, left undecided	high	1
+11663		1f23bcf	Fix errors one by one	Local numeric code with methotrexate washout values (0.05-1.54 umol/l, half abnormal) and many BELOW results, as s-mtx; mapped to Methotrexate in Serum or Plasma	medium	1
+11663	umol/l	1f23bcf	Fix errors one by one	Local numeric code with methotrexate washout values (0.05-1.54 umol/l, half abnormal) and many BELOW results, as s-mtx; mapped to Methotrexate in Serum or Plasma	medium	1
 11664		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
+12510		1f23bcf	Fix errors one by one	Values like 11663 (methotrexate) but no BELOW results; a second local code for the same drug is not confirmed, left undecided with methotrexate as the option	medium	1
+12510	umol/l	1f23bcf	Fix errors one by one	Values like 11663 (methotrexate) but no BELOW results; a second local code for the same drug is not confirmed, left undecided with methotrexate as the option	medium	1
+13982		1f23bcf	Fix errors one by one	Series of local codes with low ug/l values that fit troponin or PSA alike; nothing in Kanta separates the options, left undecided	high	1
+13982	ug/l	1f23bcf	Fix errors one by one	Series of local codes with low ug/l values that fit troponin or PSA alike; nothing in Kanta separates the options, left undecided	high	1
+13983		1f23bcf	Fix errors one by one	Series of local codes with low ug/l values that fit troponin or PSA alike; nothing in Kanta separates the options, left undecided	high	1
+13983	ug/l	1f23bcf	Fix errors one by one	Series of local codes with low ug/l values that fit troponin or PSA alike; nothing in Kanta separates the options, left undecided	high	1
+13984		1f23bcf	Fix errors one by one	Series of local codes with low ug/l values that fit troponin or PSA alike; nothing in Kanta separates the options, left undecided	high	1
+13984	ug/l	1f23bcf	Fix errors one by one	Series of local codes with low ug/l values that fit troponin or PSA alike; nothing in Kanta separates the options, left undecided	high	1
+14355	g/l	1f23bcf	Fix errors one by one	Next code of the serum electrophoresis panel after M-protein bands 2 (14353) and 3 (14354), all-zero values like them; mapped to Protein.monoclonal band 4	medium	1
 21318		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21550		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
+21585		1f23bcf	Fix errors one by one	Local numeric code with ug/l values 0.09-10.4 (31% abnormal) that do not identify the analyte (PSA is only an option); left undecided	high	1
+21585	ug/l	1f23bcf	Fix errors one by one	Local numeric code with ug/l values 0.09-10.4 (31% abnormal) that do not identify the analyte (PSA is only an option); left undecided	high	1
 21586		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
 21595		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21610		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21622		85e88f1	Map NOT-MAPPED by records	Row of local code 21622 with no value (results below detection limit); follows 21622[ug/l] to Tacrolimus in Blood	high	2
 21622	ug/l	772b156	Map NOT-MAPPED by records	Local numeric code with tacrolimus trough values (ug/l, median 8.1, about 20 results per patient, KS AGREE with b-tacro); mapped to Tacrolimus in Blood	medium	1
+21623	ug/l	1f23bcf	Fix errors one by one	Next to the tacrolimus code 21622 but only 43 subjects, so no deciles to check which drug; left undecided	high	1
 21773		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
+21792		1f23bcf	Fix errors one by one	Amounts of 98-3100 mg with no time base (89% abnormal); urine protein or albumin per 24 h is not confirmed, left undecided	high	1
+21792	mg	1f23bcf	Fix errors one by one	Amounts of 98-3100 mg with no time base (89% abnormal); urine protein or albumin per 24 h is not confirmed, left undecided	high	1
 21795		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
 21808		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21905		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 21909		c957a7b	Fix errors one by one	Local numeric code not in the national code list; only POS/NEG or abnormal flags, no unit or values, so the analyte cannot be identified	high	1
 22059		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 22083		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
+22108	s	1f23bcf	Fix errors one by one	Local numeric code with times of 31-57 s; aPTT or thrombin time cannot be told apart, left undecided	high	1
 30431		c957a7b	Fix errors one by one	Local numeric code not in the national code list; only POS/NEG or abnormal flags, no unit or values, so the analyte cannot be identified	high	1
 3990ts-fnab		564daf9	Map NOT-MAPPED by records	3990 Ts-FNAB Ohutneulabiopsiatutkimus (national pathology list) with its number; mapped as ts-fnab[]	high	1
 4034ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti with its number; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
+5386		1f23bcf	Fix errors one by one	Base excess of the local blood gas panels (values -7 to +7 mmol/l like 5382, negatives without unit as in other BE codes); mapped to Base excess in Blood by calculation	high	1
+5386	mmol/l	1f23bcf	Fix errors one by one	Base excess of the local blood gas panels (values -7 to +7 mmol/l like 5382, negatives without unit as in other BE codes); mapped to Base excess in Blood by calculation	high	1
+5400		1f23bcf	Fix errors one by one	Base excess of the local blood gas panels (values -7 to +7 mmol/l like 5382, negatives without unit as in other BE codes); mapped to Base excess in Blood by calculation	high	1
+5400	mmol/l	1f23bcf	Fix errors one by one	Base excess of the local blood gas panels (values -7 to +7 mmol/l like 5382, negatives without unit as in other BE codes); mapped to Base excess in Blood by calculation	high	1
 54070		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
 60mgluk	mmol/l	befb314				
 8119		c957a7b	Fix errors one by one	Local numeric code not in the national code list; no unit, value or flag in Kanta, so the analyte cannot be identified	high	1
