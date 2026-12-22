@@ -1,6 +1,8 @@
 TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correction_reason_confidence	number_of_iterations
+ab-erytrosyytit,tilavuusosuus	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 ab-hbo2		f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-hbo2	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+ab-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 ab-kalsium,ionisoitunut,eitilattava	mmol/l	d74442b				
 ab-lämpö	°c	d7f6895				
 ab-lämpöti	°c	d7f6895				
@@ -9,10 +11,12 @@ ab-o2-sis		05bd082	Manual mapping differences	The batch concept 3017569 Oxygen c
 ab-o2-sis	%	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2-sis	ml/l	05bd082	Manual mapping differences	The batch concept 3017569 Oxygen content in Arterial blood was in ERROR; took the hand mapping's 40762365 Oxygen content in Arterial blood by calculation, which has no error	medium	1
 ab-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+ab-ph	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 ab-t	°c	d7f6895				
 ab-temp		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ab-temp	°c	d7f6895				
 ab-vktemp		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+afer-hkr	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 ap-cl		b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-cl	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk		b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
@@ -48,6 +52,7 @@ b-enterobacterales		d7f6895	Batch error fixing	The prefix covers the has_system 
 b-enterobactercloacaecomplex		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-enterococcusfaecalis		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-enterococcusfaecium		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+b-erytrosyytit(tilavuusosuus)	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 b-fidd-p	mg/l	d7f6895,a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-fidd-pika	mg/l	d7f6895,a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-ghb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -85,6 +90,7 @@ b-hemoglobiini-a1c,vieritesti	mmol/mol	aa46947	Manual mapping differences	HbA1c 
 b-heparab		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-hepartp		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-hepartp	u/ml	d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-hkr	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 b-imp,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-jcv-ab		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-jcvab		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -163,6 +169,7 @@ bm-fuus-mr		a288265	Batch error fixing	The prefix covers the has_system of the c
 bm-molbiot		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myd88-d		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myelmut		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-inr-hoi		05bd082	Manual mapping differences	The batch concept 3051593 INR in Capillary blood by Coagulation assay was in ERROR; took the hand mapping's 3032080 INR in Blood by Coagulation assay, which has no error	medium	1
@@ -204,6 +211,7 @@ cp-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3038702 Sodium
 cp-ph		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 e-allover		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+e-mcv	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 f-hhb-o		3ef4328	Manual mapping differences	Faecal haemoglobin, qualitative: Hemoglobin.gastrointestinal [Presence] in Stool, as in the hand mapping (the name states neither lower GI nor immunoassay)	medium	1
 f-hhb-o	estimate	3ef4328	Manual mapping differences	Faecal haemoglobin, qualitative: Hemoglobin.gastrointestinal [Presence] in Stool, as in the hand mapping (the name states neither lower GI nor immunoassay)	medium	1
 fs-kol/hdl/mbo		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -212,6 +220,7 @@ fs-kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Chole
 ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghbpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+glukoosinpikamittaus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 hba1c-pika		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hba1c-vieri	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hba1cpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
@@ -243,34 +252,57 @@ li-igg-ind		a288265	Batch error fixing	The prefix covers the has_system of the c
 li-igg-ind	index	a288265				
 li-igg-ind	osuus	a288265				
 li-igg-ind	ratio	a288265				
+li-igg/alb	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 li-iglck-i		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-unäkö-s		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ly-cd4/cd8		05bd082				
 ly-t-cd4/8	ratio	05bd082				
+mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 nu-alb		05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
 nu-alb	ug/min	05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
 nu-alb-mi		05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
 nu-alb-mi	ug/min	05bd082	Manual mapping differences	The batch concept 3050449 Albumin [Mass/time] in Urine collected for unspecified duration was in ERROR; took the hand mapping's 3049506 Microalbumin [Mass/time] in Urine collected for unspecified duration, which has no error	medium	1
+oma-ca++(kalsiumioni)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+oma-chco3-(karbonaatti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+oma-chgb(hemoglobiini)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to g/l, checked against the deciles	high	1
+oma-cl-(kloridi)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 oma-ghb-a1	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 oma-ghb-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 oma-ghba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+oma-glu(glukoosi)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 oma-hba1c	mmol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 oma-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+oma-hct(hematokriitti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to %, checked against the deciles	high	1
+oma-k+(kalium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+oma-kreaepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to umol/l, checked against the deciles	high	1
+oma-lac(laktaatti)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+oma-na+(natrium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+oma-pco2(hiilidioksidiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
+oma-phepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+oma-po2(happiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
+p-apcres.	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 p-aptt.		05bd082	Manual mapping differences	The batch concept 3013466 aPTT in Blood by Coagulation assay was in ERROR; took the hand mapping's 3018677 aPTT in Platelet poor plasma by Coagulation assay, which has no error	medium	1
 p-aptt.	s	05bd082				
+p-c-reaktiivinenproteiini,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
 p-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion.		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-ca-ion.	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 p-crp-v		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 p-crp-v	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
+p-gluk-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
+p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+p-inr-hy,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-inrviitasaari	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
+p-k-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
 p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on a capillary blood glucometer concept; remapped to Glucose in Serum or Plasma, as cp- codes	high	1
+p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
 p-tnl	ng/l	05bd082	Manual mapping differences	The batch concept 36306105 Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method was in ERROR; took the hand mapping's 3021337 Troponin I.cardiac [Mass/volume] in Serum or Plasma, which has no error	medium	1
 p-tnl	ug/l	05bd082				
+p-tromboplastiiniaika,inr-tulos	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-tromboplastiiniaika,nycotest,pt,inr-tuloste	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-ttinrspr	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 pf-komplementtic3		a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
@@ -279,6 +311,12 @@ pf-ld		05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehy
 pf-ld	u/l	05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid was in ERROR; took the hand mapping's 40763082 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction, which has no error	medium	1
 pika-ghb-a,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 pika-ghb-a1c,pika-hba1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+plasmanph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+pt-fibrosis-4indeksi	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-gfreepi	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 s-afos-is	u/l	05bd082	Manual mapping differences	The batch concept 3028089 Alkaline phosphatase isoenzyme [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3021952 Alkaline phosphatase isoenzymes [Enzymatic activity/volume] in Serum or Plasma by Heat stability, which has no error	medium	1
 s-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 s-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
@@ -286,6 +324,7 @@ s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; 
 s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
+s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 s-kol/hdl		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kol/kol-hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kolesteroli/hdl-kolesterolisuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -295,12 +334,17 @@ s-lamotrig	umol/l	a288265	Batch error fixing	Lamotrigine mapped to Triglyceride 
 s-leuxcdc		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-niskaturvotus,2.-sikiö		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-ntmom	mom	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+s-seeruminhappamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-tsh-abr		05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tsh-abr	iu/ml	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tsh-abr	mu/l	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tshrab	iu/l	05bd082				
 s-tshrab	u/l	05bd082				
+seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 ts-pad-4		3ef4328	Manual mapping differences	Histopathology of tissue: the LOINC Tissue Pathology biopsy report, as in the hand mapping, rather than a non-LOINC procedure concept	medium	1
 ts-pad-5tu		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
 ts-pad-ev		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
@@ -309,15 +353,24 @@ ts-pad-y		05bd082	Manual mapping differences	Same concepts as a pair decided man
 u-bakteerintunnistusjaherkkyys		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-bupre-o		3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
 u-bupre-o	estimate	3ef4328	Manual mapping differences	Buprenorphine screening in urine (-o): Buprenorphine [Presence] in Urine by Screen method, as in the hand mapping	medium	1
+u-eryt	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to u/field, checked against the deciles	high	1
+u-eryt	u/field	cd53f13				
+u-happamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+u-happamuusaste(kval)	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 u-ottotap		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-partik		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
+u-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 u-resist.		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+u-sakka,eryt	u/field	cd53f13				
 u-solu		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
 u-solu.		3ef4328	Manual mapping differences	Urine sediment cells: Cells panel - Urine sediment, as in the hand mapping	medium	1
 u-solutla		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
+u-suhteellinentiheys	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+u-suhti	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 u-tubulep		05bd082	Manual mapping differences	The batch concept 3015023 Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tubulep	u/field	05bd082	Manual mapping differences	The batch concept 1091888 Epithelial cells.renal [#/area] in Urine sediment was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tutk/ottotapa		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+vb-happamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 vb-hbo2	%	f89baa8				
 vb-he-tase,p-k	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 vb-he-tase,p-na	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -325,6 +378,7 @@ vb-he-tase,vb-beecf	mmol/l	a288265	Batch error fixing	The prefix covers the has_
 vb-he-tase-pika,p-k	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 vb-he-tase-pika,p-na	mmol/l	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
+virtsanliuskakoe(labmuu),osavastausu-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-cl	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-hco3st		d7f6895				
