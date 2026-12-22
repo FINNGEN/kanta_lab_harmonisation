@@ -4940,25 +4940,25 @@ NOT-MAPPED	b-perusverenkuva(leuk,eryt,hb,trom,indeksit)				0
 MAPPED	b-perusverenkuva+trombosyytit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-perusverenkuva,leuk.erittelylaskentakoneella				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
 NOT-MAPPED	b-perusverenkuva,leukos.erittelylaskenta				0															
-NOT-MAPPED	b-perusverenkuva,leukos.kon.eritt.,tromb.jaretik.				0															
-NOT-MAPPED	b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos.				0															
+MAPPED	b-perusverenkuva,leukos.kon.eritt.,tromb.jaretik.				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
+MAPPED	b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos.				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
 MAPPED	b-perusverenkuva,leukosyyttienerittelylaskenta,koneellinen				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
 NOT-MAPPED	b-perusverenkuva,leukosyyttienerittelylaskentakoneella,solujakauma,trombosyytit-pa				0															
 MAPPED	b-perusverenkuva,minidiff,vieritutkimus				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
 NOT-MAPPED	b-perusverenkuva,minidiffi,trombosyytit				0															
 MAPPED	b-perusverenkuva,paikallisanalytiikka				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	b-perusverenkuva,paketti(erytrosyytit,hb,hematokriitti,mcv,mch,mchc,leukosyytit)				0															
-NOT-MAPPED	b-perusverenkuva,tromb+neutr				0															
+MAPPED	b-perusverenkuva,tromb+neutr				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	b-perusverenkuva,trombos.,neutrof.jaretik.				0															
 MAPPED	b-perusverenkuva,trombosyytit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	b-perusverenkuva,trombosyytit,neutrofiilitjaeosinofiilit				0															
 NOT-MAPPED	b-perusverenkuva,trombosyytit,neutrofiilitjaretikulosyytit				0															
-NOT-MAPPED	b-perusverenkuva,trombosyytitjaeosinofiilit				0															
+MAPPED	b-perusverenkuva,trombosyytitjaeosinofiilit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-perusverenkuva,trombosyytitjakonediffi				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
-NOT-MAPPED	b-perusverenkuva,trombosyytitjaneutrofiilit				0															
-NOT-MAPPED	b-perusverenkuva,trombosyytitjaneutrofiilit,pvk+neut				0															
-NOT-MAPPED	b-perusverenkuva,trombosyytitjaretikulosyytit				0															
-NOT-MAPPED	b-perusverenkuvajaneutrofiilit,paikallisanalytiikka				0															
+MAPPED	b-perusverenkuva,trombosyytitjaneutrofiilit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
+MAPPED	b-perusverenkuva,trombosyytitjaneutrofiilit,pvk+neut				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
+MAPPED	b-perusverenkuva,trombosyytitjaretikulosyytit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
+MAPPED	b-perusverenkuvajaneutrofiilit,paikallisanalytiikka				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	b-perusverenkuvajatrombosyytit	form	form		0															
 MAPPED	b-perusverenkuvajatrombosyytit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	b-perusverenkuvajatrombosyytit(kela65)				0															
@@ -5065,7 +5065,7 @@ MAPPED	b-pvk(pi)				40761511		58410-2	CBC panel - Blood by Automated count	LOINC
 MAPPED	b-pvk+eo				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+kd				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
 MAPPED	b-pvk+ne				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
-NOT-MAPPED	b-pvk+ner				0															
+MAPPED	b-pvk+ner				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+neut				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
 MAPPED	b-pvk+t	%	%		3002385		30385-9	Erythrocyte [DistWidth] in Red Blood Cells	LOINC	FALSE	Observation	DistWidth				%	lab2clean	%	1	
 MAPPED	b-pvk+t	%g	%g		3035933		30395-8	Granulocytes/Leukocytes in Blood	LOINC	FALSE	Granulocytes/leukocytes	Number Fraction				%	lab2clean	%	1	SharedProperty: a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3002030 (Lymphocytes/Leukocytes in Blood) | 3019069 (Monocytes/Leukocytes in Blood) | 3035933 (Granulocytes/Leukocytes in Blood)
@@ -5084,7 +5084,7 @@ MAPPED	b-pvk+t+e				42870592		69742-5	CBC W Differential panel, method unspecifi
 NOT-MAPPED	b-pvk+t+k				0															
 MAPPED	b-pvk+t+n				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+t+ne				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
-NOT-MAPPED	b-pvk+t+r				0															
+MAPPED	b-pvk+t+r				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+t,leuk				3010813		26464-8	Leukocytes [#/volume] in Blood	LOINC	FALSE	Leukocytes	Number Concentration	40654026	LG32857-1	Leukocytes|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
 MAPPED	b-pvk+t,osatutkimus				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+t,osatutkimus2474				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
@@ -5146,7 +5146,7 @@ MAPPED	b-pvk-päi				40761511		58410-2	CBC panel - Blood by Automated count	LOIN
 MAPPED	b-pvk-t				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk-tkd				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
 MAPPED	b-pvkt				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
-NOT-MAPPED	b-pvkt+re				0															
+MAPPED	b-pvkt+re				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	b-pvkt+tkd				0															
 MAPPED	b-pvkt-vt				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvktkdr				40758558		55429-5	Short blood count panel - Blood	LOINC	TRUE	Short blood count panel	-					panel			
@@ -5178,7 +5178,7 @@ NOT-MAPPED	b-retikulosyytit				0
 NOT-MAPPED	b-retikulosyytit(osatutk)	e9/l	e9/l		0															
 NOT-MAPPED	b-retikulosyytit,indeksi	osuus	osuus		0															
 NOT-MAPPED	b-retikulosyytit,indeksi				0															
-NOT-MAPPED	b-retikulosyytit,perusverenkuvajatrombosyytit				0															
+MAPPED	b-retikulosyytit,perusverenkuvajatrombosyytit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-retikulosyytit,tuotantoindeksi	osuus	osuus		3000012		31111-8	Reticulocyte production index	LOINC	FALSE	Reticulocytes/Erythrocytes^^hematocrit adjusted	Number Fraction				%	lab2clean	%	1	
 MAPPED	b-retikulosyytit,tuotantoindeksi				3000012		31111-8	Reticulocyte production index	LOINC	FALSE	Reticulocytes/Erythrocytes^^hematocrit adjusted	Number Fraction				%	lab2clean			
 MAPPED	b-retikulosyyttientuotantoindeksi	osuus	osuus		3000012		31111-8	Reticulocyte production index	LOINC	FALSE	Reticulocytes/Erythrocytes^^hematocrit adjusted	Number Fraction				%	lab2clean	%	1	
@@ -5481,7 +5481,7 @@ NOT-MAPPED	b-tvk	g/l	g/l		0
 NOT-MAPPED	b-tvk	paketti	paketti		0															
 NOT-MAPPED	b-tvk	pg	pg		0															
 MAPPED	b-tvk				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
-NOT-MAPPED	b-tvk+r				0															
+MAPPED	b-tvk+r				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
 NOT-MAPPED	b-tvt-d				0															
 MAPPED	b-täydellinenverenkuva				42870592		69742-5	CBC W Differential panel, method unspecified - Blood	LOINC	TRUE	CBC W Differential panel, method unspecified	-					panel			
 NOT-MAPPED	b-täydellinenverenkuva(hb,mcv/hkr,erytrosyytit,leukosyytit,trombosyytit,leukosyyttieneritte	form	form		0															
@@ -16989,7 +16989,7 @@ NOT-MAPPED	perusverenkuva+trombosyy				0
 MAPPED	perusverenkuva+trombosyytit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	perusverenkuva,leukosyyttienerittelylaskenta,koneellinen,verestä				0															
 NOT-MAPPED	perusverenkuva,minidiff				0															
-NOT-MAPPED	perusverenkuva,trombosyytitjaneutrofiilit,verestä				0															
+MAPPED	perusverenkuva,trombosyytitjaneutrofiilit,verestä				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 NOT-MAPPED	perusverenkuvajaminidiffi				0															
 MAPPED	perusverenkuvajatrombosyytit				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	perusverenkuvajatrombosyytit(2474b-pvk)				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
