@@ -2711,8 +2711,8 @@ NOT-MAPPED	alkalinenfosfataasi,suolistoperäinenisoentsyymi	%	%		0
 NOT-MAPPED	alkalinenfosfataasi,suolistoperäinenisoentsyymi				0															
 NOT-MAPPED	alkiot,säilytys1vuosi				0															
 NOT-MAPPED	alkiot,säilytys2vuotta				0															
-NOT-MAPPED	alkoholimaksasairausriski				0															
-NOT-MAPPED	alkoholimaksasairausriski,vertailu				0															
+UNDECIDED	alkoholimaksasairausriski				0	Alcoholic liver disease disease risk of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks, reported as a risk group with no value in Kanta (only N/A flags); the target has no alcoholic liver disease risk concept (only NAFLD/NASH and steatosis concepts); options: such a concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
+UNDECIDED	alkoholimaksasairausriski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the alkoholimaksasairausriski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 NOT-MAPPED	alkoholinkäytöntutkimuspaketti				0															
 NOT-MAPPED	alkoholit,seerumista				0															
 NOT-MAPPED	alkometritutkimus				0															
@@ -11240,15 +11240,15 @@ NOT-MAPPED	keskisoluhemoglobiinikonsentraatio	g/l	g/l		0
 NOT-MAPPED	ket				0															
 NOT-MAPPED	ketoaineetpikatesti				0															
 MAPPED	ketoaineetvirtsasta				3028893		33903-6	Ketones [Presence] in Urine	LOINC	FALSE	Ketones	Presence or Threshold	40656264;40653222	LG35342-1;LG8878-3	Ketones|Presence or Threshold|Urine;Ketones|Presence or Threshold|Moment in time|Any Urine specimen		isQualitative			
-NOT-MAPPED	keuhkoahtaumatautiriski(tupakoivilla)				0															
-NOT-MAPPED	keuhkoahtaumatautiriski(tupakoivilla),vertailu				0															
+UNDECIDED	keuhkoahtaumatautiriski(tupakoivilla)				0	COPD (in smokers) disease risk of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks, reported as a risk group with no value in Kanta (only N/A flags); the target has no COPD risk concept; options: a COPD risk concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
+UNDECIDED	keuhkoahtaumatautiriski(tupakoivilla),vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the keuhkoahtaumatautiriski(tupakoivilla) of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 NOT-MAPPED	keuhkokudoksenhr-tietokonetomografiatutkimus				0															
 NOT-MAPPED	keuhkonhistologinentutkimus,laajaleikkauspreparaatti				0															
 NOT-MAPPED	keuhkonkudosnäytteenottotietokonetomografiaohjauksessa				0															
 NOT-MAPPED	keuhkonäytteenhistologinentutkimus,laajaleikkauspreparaatti				0															
 NOT-MAPPED	keuhkopussinpunktiouä-ohjauksessa				0															
-NOT-MAPPED	keuhkosyöpäriski(tupakoivilla)				0															
-NOT-MAPPED	keuhkosyöpäriski(tupakoivilla),vertailu				0															
+UNDECIDED	keuhkosyöpäriski(tupakoivilla)				0	Lung cancer (in smokers) disease risk of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks, reported as a risk group with no value in Kanta (only N/A flags); the target has only named calculators (44808352 QCancer lung cancer risk, 37155033 PLCOm2012), not this model; options: one of those if a broad lung cancer risk is accepted, or Suggest IGNORE (Calculated risk index, not measured)														
+UNDECIDED	keuhkosyöpäriski(tupakoivilla),vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the keuhkosyöpäriski(tupakoivilla) of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 NOT-MAPPED	ki-munuaisenhistologinentutkimus				0															
 MAPPED	ki-pad				40768446		65757-7	Kidney Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 NOT-MAPPED	ki-pad-em				0															
@@ -11651,8 +11651,8 @@ NOT-MAPPED	kromosomitutkimus,hematologinen,verestä				0
 NOT-MAPPED	kromosomitutkimus,veri				0															
 NOT-MAPPED	kroon.inf.				0															
 NOT-MAPPED	kroonineninfektio/y				0															
-NOT-MAPPED	krooninenmunuaistenvajaatoimintariski				0															
-NOT-MAPPED	krooninenmunuaistenvajaatoimintariski,vertailu				0															
+UNDECIDED	krooninenmunuaistenvajaatoimintariski				0	Chronic kidney disease disease risk of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks, reported as a risk group with no value in Kanta (only N/A flags); the target has only named calculators (44808357 QKidney) and panels, not this model; options: a CKD risk concept if one enters the target, or Suggest IGNORE (Calculated risk index, not measured)														
+UNDECIDED	krooninenmunuaistenvajaatoimintariski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the krooninenmunuaistenvajaatoimintariski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 NOT-MAPPED	kroonisenmyeloisenleukemiankvantitatiivinenjäännöstautianalyysiverestä				0															
 NOT-MAPPED	kryog-0				0															
 NOT-MAPPED	kryoglobuliini(kval),seerumista				0															
@@ -13357,7 +13357,7 @@ MAPPED	meta	%	%		3002179		28541-1	Metamyelocytes/Leukocytes in Blood	LOINC	FALSE
 NOT-MAPPED	meta				0															
 NOT-MAPPED	metabolia				0															
 MAPPED	metaboliapaketti				3661627		866146005	Serum metabolic panel	SNOMED	FALSE	Substance									
-NOT-MAPPED	metabolinenikä				0															
+UNDECIDED	metabolinenikä				0	Suggest IGNORE (Calculated risk index, not measured): metabolic age (years, deciles 35-69) of the Nightingale blood-test risk report of Terveystalo health checks, the age a person would have judged only by the disease risks; a calculated index, and the target has no metabolic or biological age concept														
 NOT-MAPPED	metabolinenoireyhtymä-laboratoriotutkimukset				0															
 NOT-MAPPED	metabolinentutkimuspaketti				0															
 NOT-MAPPED	metad				0															
@@ -19028,7 +19028,7 @@ NOT-MAPPED	raskauttasuunnittelevantutkimuspaketti				0
 NOT-MAPPED	raskkesto				0															
 MAPPED	rasvahappoprofiili	paketti		MEASUREMENT_UNIT 'paketti' marks a panel order (values are order flags), not a unit; the panel has no unit, no conversion, same concept as rasvahappoprofiili[]	3045669		43674-1	Fatty acid comprehensive (C8-C26) panel - Serum or Plasma	LOINC	TRUE	Fatty acid comprehensive (C8-C26) panel	-					panel			
 MAPPED	rasvahappoprofiili				3045669		43674-1	Fatty acid comprehensive (C8-C26) panel - Serum or Plasma	LOINC	TRUE	Fatty acid comprehensive (C8-C26) panel	-					panel			
-NOT-MAPPED	rasvamaksatautiriski,vertailu				0															
+UNDECIDED	rasvamaksatautiriski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the rasvamaksatautiriski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 MAPPED	rasvapaketti(6027fp-lipidit)				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 MAPPED	rasvapaketti(fp-lipidit)				1761868		100898-6	Lipid panel - Serum or Plasma	LOINC	TRUE	Lipid panel	-					panel			
 NOT-MAPPED	rasvapaketti(lipidit)	paketti	paketti		0															
@@ -26373,10 +26373,10 @@ MAPPED	sy-yksit				3012215		26497-8	Mononuclear cells/Leukocytes in Synovial flu
 NOT-MAPPED	sydämenkattavauä				0															
 MAPPED	sydämenuä				40762372		59281-6	US Heart Transthoracic	LOINC	FALSE	Multisection transthoracic	Finding								
 MAPPED	sydän-javerisuonitaudit-tutkimuspaketti				3965527		101642-7	Cardiovascular risk panel - Serum or Plasma	LOINC	TRUE	Cardiovascular risk panel	-					panel			
-NOT-MAPPED	sydän-javerisuonitautiriski				0															
-NOT-MAPPED	sydän-javerisuonitautiriski,vertailu				0															
-NOT-MAPPED	sydäninfarktiriski				0															
-NOT-MAPPED	sydäninfarktiriski,vertailu				0															
+MAPPED	sydän-javerisuonitautiriski				1988260		99055-6	Cardiovascular disease 10Y risk [Likelihood]	LOINC	FALSE	Cardiovascular disease 10Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %			
+UNDECIDED	sydän-javerisuonitautiriski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the sydän-javerisuonitautiriski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
+UNDECIDED	sydäninfarktiriski				0	Myocardial infarction disease risk of the Nightingale blood-test lifestyle disease risk report of Terveystalo health checks, reported as a risk group with no value in Kanta (only N/A flags); the target has no myocardial infarction risk concept; options: 4201940 Coronary heart disease risk (SNOMED, broader than infarction), 1988260 Cardiovascular disease 10Y risk [Likelihood] (broader, already taken by sydän-javerisuonitautiriski[]), or Suggest IGNORE (Calculated risk index, not measured)														
+UNDECIDED	sydäninfarktiriski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the sydäninfarktiriski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 NOT-MAPPED	sydäntautiriski				0															
 IGNORE	synnytystenmäärä,p				4264419	Patient characteristic/vital sign	364325004	Parity	SNOMED	FALSE										
 NOT-MAPPED	syntest				0															
@@ -27426,8 +27426,8 @@ MAPPED	tyroksiini,vapaaseerumista	pmol/l	pmol/l		3008486		14920-3	Thyroxine (T4)
 NOT-MAPPED	tyrophag.p	u/ml	u/ml		0															
 NOT-MAPPED	tyrophag.p				0															
 NOT-MAPPED	tyrosiini	umol/l	umol/l		0															
-NOT-MAPPED	tyypin2diabetesriski				0															
-NOT-MAPPED	tyypin2diabetesriski,vertailu				0															
+MAPPED	tyypin2diabetesriski				36031264		95546-8	Diabetes 8Y risk [Likelihood] Calculation	LOINC	FALSE	Diabetes 8Y risk	Likelihood				%	lab2clean gives no unit; a risk [Likelihood] is reported in %			
+UNDECIDED	tyypin2diabetesriski,vertailu				0	Suggest IGNORE (Calculated risk index, not measured): comparison (vertailu) of the tyypin2diabetesriski of the Nightingale blood-test risk report of Terveystalo health checks with people of the same age and sex; a relative risk group with no value in Kanta (only N/A flags), and no LOINC concept for a peer-relative risk														
 MAPPED	tyyppi16hpv				40764133		61372-9	Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 16 DNA	Presence or Threshold					isQualitative			
 MAPPED	tyyppi18hpv				40764134		61373-7	Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Human papilloma virus 18 DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	työelämänhuumenäytteenotto,valvonnalinen				0															
