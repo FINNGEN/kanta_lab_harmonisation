@@ -532,6 +532,7 @@ eikosapentaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fract
 eikoseenihappo	%	1d464e1	Map NOT-MAPPED by records	Eicosenoic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 eitullut		007eddf	Map NOT-MAPPED by records	Sample or request did not arrive (ei tullut), a status entry; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
 enrirsvnho		b53329e	Map NOT-MAPPED by records	Rhino-entero-RS-virus RNA panel (8849); the target has no 3-virus panel	high	1
+eosinofiil.		b2596c3	Fix errors one by one	No unit given and mapped to Blood; deciles 0-3 (median 0) are body fluid eosinophils as pf-eos[%] and li-eos[%], not blood (median 2); unit fixed to % and remapped to Body fluid	medium	1
 eosinofiilit,absoluuttiset/tvk	%	983e1e9	Fix errors one by one	Absolute eosinophils with unit % and suppressed deciles (9 records); count or fraction cannot be told	high	1
 erytrosyytit		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 erytrosyytit	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
@@ -700,9 +701,11 @@ metabolinenikä		bcf6a10	Map NOT-MAPPED by records	Metabolic age (years) calcula
 microsporumspp.,nho		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
 microsporumspp.,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
 mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+mononukleaariset		b2596c3	Fix errors one by one	No unit given; deciles 9-97 are the mononuclear percent of a body fluid differential (complement of neutrofiilit[] 2-90); unit fixed to %, concept kept	high	1
 myeliiniinassosioituvaglykoproteiini,vasta-aineet	e6/l	81146ba	Fix errors one by one	'e6/l' is not the unit; deciles 0-6 are those of the same test with no unit (range [,10]); unit fixed to no unit like that pair	medium	1
 myosiittitutkimus,vasta-aineet		8361b9e	Map NOT-MAPPED by records	Myositis antibody panel order with no values, as s-myosab; the target has no myositis Ab panel	high	1
 myristiinihappo	%	1d464e1	Map NOT-MAPPED by records	Myristic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
+neutrofiilit		b2596c3	Fix errors one by one	No unit; deciles 2-90 are a body fluid differential, not blood, but a unit fix to % would merge it into neutrofiilit[%] (Blood); needs the no-unit rows told apart upstream	high	1
 nielunag(strepa+adeno)		e0c7dec	Map NOT-MAPPED by records	Combined throat Strep A + adenovirus antigen test; no combined concept in the target; left UNDECIDED with the two single-antigen options	medium	1
 no-ex		e97fdba				
 no-ex	ppb	e97fdba	Fix errors one by one	FeNO had no target unit (not in lab2clean); target unit set to [ppb] (UCUM), the unit FeNO is reported in	high	1
