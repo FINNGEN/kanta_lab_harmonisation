@@ -1156,3 +1156,22 @@ was found for the unit; the decision rests on the repo data.
 Result: 7 pairs MAPPED (2,330 records), none UNDECIDED or still in ERROR; values not compared (fewer than 1000 values).
 `ERROR:PropertyUnitMismatch` -7. The other units of these tests (`b-tioguaniini[umol/l]`, `fs-bkarot[nmol/l]`,
 `6-metyylimerkaptopuriini[pmol/02ml]`, ...) stay NOT-MAPPED.
+
+## fractions-scores-misc (`8455fb3`)
+
+Pairs: `eikosapentaeenihappo[%]`, `dokosaheksaeenihappo[%]`, `arakidonihappo[%]`,
+`s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih[%]`, `transferiininrautakyllästeisyys,seerumista,paastotilassa[osuus]`,
+`s-sydäntautiriski[%]`, `s-tyypin2diabetesriski[%]`, `diabetes[form]`, `-gluk-tir[%]`, `-gluk-tbr[%]`,
+`s-leuabpr[form]`, `s-crp-o[form]`, `b-la[form]` (all `ERROR:PropertyUnitMismatch`).
+
+The concepts of the fatty acids and of the CGM time below range were right: only the property rules % -> % x1 were
+missing (Substance Fraction, Time Fraction). The risk concepts 1988260 and 36031264 (Likelihood) and the SNOMED time in
+range 37174353 get the target `%` and the rules Likelihood / Time ratio % -> % x1 (no LOINC time-in-range concept is in
+the target; 36031264, 8Y, is the only diabetes Likelihood concept). `diabetes[form]` (points 3-17) is the Finnish
+FINDRISC questionnaire (0-26), the batch alternative: remapped from 36659912 to 1617190 Total risk score FINDRISC, `form`
+fixed to `ratio` and target `1`. The `form` and `osuus` units are fixed as their siblings: `b-la` -> `mm/h`, `s-crp-o` ->
+`mg/l`, `s-leuabpr` (no values) -> empty, transferrin saturation `osuus` -> `ratio` (x100 to %), as `fs-trfesat`. No
+Finnish source opened confirmed the risk tests; the decision rests on the repo data.
+
+Result: 13 pairs MAPPED (3,396 records), none UNDECIDED or still in ERROR; values not compared (fewer than 1000 values).
+`ERROR` 22 -> 9. `36659912` still holds `s-tyypin2diabetesriskinpisteytys[]` (60-93, another scale) and `-t2drc[]`.
