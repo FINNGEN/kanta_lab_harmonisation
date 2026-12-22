@@ -1209,3 +1209,22 @@ mapped to 44816559 with a concept rule 44816559 `umol/l` -> `ug/L` 703*X+0 (the 
 screen bundles `tth-screenpethnextgen[]` and `tth-screenlaajapethnextgen[]` stay NOT-MAPPED.
 
 Result: 28 pairs MAPPED (38,712 records), none UNDECIDED. NOT-MAPPED 16,049 -> 16,021.
+
+## cbc-panel-orders (`8a9105a`)
+
+Pairs: 14 blood count panel orders with no unit and no values: CBC + platelets + neutrophils
+(`b-perusverenkuva,trombosyytitjaneutrofiilit` and its `,pvk+neut`, `verestä`, `tromb+neutr`,
+`perusverenkuvajaneutrofiilit,paikallisanalytiikka` spellings), CBC + eosinophils
+(`b-perusverenkuva,trombosyytitjaeosinofiilit`), CBC + reticulocytes (`b-pvkt+re`, `b-pvk+t+r`, `b-pvk+ner`,
+`b-retikulosyytit,perusverenkuvajatrombosyytit`, `b-perusverenkuva,trombosyytitjaretikulosyytit`), CBC + automated
+differential + reticulocytes (`b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos.`, `...,tromb.jaretik.`) and
+`b-tvk+r`.
+
+The batch left them at 0 because the target has no CBC + neutrophils, eosinophils or reticulocytes panel. As for
+`b-pvk+ne[]` (`d30854f`, ISLAB: a blood count, not a differential), each order is mapped to the blood count panel it
+contains and the extra analytes come as their own rows: 11 to 40761511 CBC panel, the two automated differential orders
+to 40760140 CBC W Auto Differential panel, `b-tvk+r` to 42870592 CBC W Differential panel as `b-tvk`. No side effects.
+Left as they are: `b-pvk+neut[]` and `b-pvk+t+e[]` on 42870592 and `b-pvktkdr[]` on the Short blood count panel, unlike
+their siblings.
+
+Result: 14 pairs MAPPED (62,060 records), none UNDECIDED. NOT-MAPPED 16,021 -> 16,007.
