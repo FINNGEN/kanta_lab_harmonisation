@@ -3556,7 +3556,7 @@ UNDECIDED	b-edta-näy				0	Suggest IGNORE (Sample collection/processing code): E
 NOT-MAPPED	b-edta-put				0															
 NOT-MAPPED	b-edta10				0															
 UNDECIDED	b-edta10ml				0	Suggest IGNORE (Sample collection/processing code): 10 ml EDTA blood sample tube, not a lab result; siblings b-edtanäy, b-edta-näy, b-edta, p-edta; no value, test_outcome N only; näyte[] and näytteenotto[] are IGNORE with this reason														
-NOT-MAPPED	b-edta2				0															
+UNDECIDED	b-edta2				0	Suggest IGNORE (Sample collection/processing code): second EDTA blood tube (b-edta2, with p-edta2 and s-extra2 on the same 473 subjects), not a lab result; no value; as b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-edta20				0															
 UNDECIDED	b-edta20ml				0	Suggest IGNORE (Sample collection/processing code): 20 ml EDTA blood tube, not a lab result; no value; as b-edta10ml[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	b-edta20mu				0															
@@ -5495,7 +5495,7 @@ MAPPED	b-vakuly				40763527		60473-6	Lymphocytes.vacuolated [Presence] in Blood 
 MAPPED	b-vana/b-geeni				40765022		62261-3	Vancomycin resistance vanA + vanB genes [Presence] by Molecular method	LOINC	FALSE	Bacterial vancomycin resistance vanA + vanB genes	Presence or Threshold					isQualitative			
 NOT-MAPPED	b-vannho				0															
 NOT-MAPPED	b-vara				0															
-NOT-MAPPED	b-varaspr				0															
+UNDECIDED	b-varaspr				0	Suggest IGNORE (Sample collection/processing code): spare blood tube (vara, varanäyte), spr read as the Blood Service, not a lab result; no value; as li-vara[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE). Decoding of spr not confirmed														
 NOT-MAPPED	b-varasto				0															
 MAPPED	b-varfa-d				40757581		54450-2	CYP2C9 and VKORC1 panel - Blood or Tissue by Molecular genetics method	LOINC	TRUE	CYP2C9 and VKORC1 panel	-					panel			
 NOT-MAPPED	b-varfad				0															
@@ -7655,7 +7655,7 @@ NOT-MAPPED	edta-näyia				0
 NOT-MAPPED	edta-plasma1x6ml,kudosluovutus				0															
 NOT-MAPPED	edta-putkidnasäilytys,direvaprojekti				0															
 NOT-MAPPED	edta-vara				0															
-NOT-MAPPED	edta-veril				0															
+UNDECIDED	edta-veril				0	Suggest IGNORE (Sample collection/processing code): EDTA blood (veri) sample tube, not a lab result; no value, test_outcome N only; as b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	eegamb3				0															
 NOT-MAPPED	eekoonterveystarkastuspaketti				0															
 NOT-MAPPED	eflonho				0															
@@ -7672,7 +7672,7 @@ NOT-MAPPED	eikoseenihappo	%	%		0
 NOT-MAPPED	eikäytössä	mg/l	mg/l		0															
 NOT-MAPPED	eikäytössä	ug/l	ug/l		0															
 NOT-MAPPED	eikäytössä				0															
-NOT-MAPPED	eitullut				0															
+UNDECIDED	eitullut				0	Suggest IGNORE (Non-test metadata/admin field): sample or request did not arrive (ei tullut), a status entry, not a lab result; no value, test_outcome N only; as lisävast[] (IGNORE)														
 NOT-MAPPED	eivoitu				0															
 MAPPED	ej-ab				3046519		45149-2	Ej Ab [Presence] in Serum	LOINC	FALSE	Ej Ab	Presence or Threshold	40652944	LG18029-5	Ej Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	ej-ab,vasta-aine				3046519		45149-2	Ej Ab [Presence] in Serum	LOINC	FALSE	Ej Ab	Presence or Threshold	40652944	LG18029-5	Ej Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
@@ -8337,7 +8337,7 @@ NOT-MAPPED	f-plesvi				0
 MAPPED	f-porf				40759632		56512-7	Porphyrins [Mass/mass] in Stool	LOINC	FALSE	Porphyrins	Mass Content				/10*6	lab2clean			
 NOT-MAPPED	f-pporf	nmol/g	nmol/g		0															
 NOT-MAPPED	f-proj				0															
-NOT-MAPPED	f-projekti				0															
+UNDECIDED	f-projekti				0	Suggest IGNORE (Non-test metadata/admin field): research project (projekti) sample code, names no analyte, not a lab result; no value, test_outcome N only; as lisävast[] (IGNORE). Option: Sample collection/processing code														
 NOT-MAPPED	f-rot/ade				0															
 NOT-MAPPED	f-rota-ag				0															
 MAPPED	f-rotaag				3008284		17547-1	Rotavirus Ag [Presence] in Stool	LOINC	FALSE	Rotavirus Ag	Presence or Threshold					isQualitative			
@@ -11260,7 +11260,7 @@ IGNORE	kiirelisä				0	Non-test metadata/admin field
 NOT-MAPPED	kiirepyynt				0															
 NOT-MAPPED	kiiretbvr				0															
 NOT-MAPPED	kiiretutkimus				0															
-NOT-MAPPED	kiirgenlab				0															
+UNDECIDED	kiirgenlab				0	Suggest IGNORE (Non-test metadata/admin field): urgent (kiireellinen) handling in the genetics laboratory (gen lab), an urgency modifier, not a lab result; no value; as kiire[] and pt-kiire[] (IGNORE). Decoding of gen not confirmed														
 NOT-MAPPED	kiivi	u/ml	u/ml		0															
 NOT-MAPPED	kiivi				0															
 NOT-MAPPED	kiivi(f84),ige-vasta-aineet				0															
@@ -12356,7 +12356,7 @@ NOT-MAPPED	li-beeta-amyloidi42proteiini				0
 MAPPED	li-beeta-amyloidi42proteiini,likvor	ng/l	ng/l		3042810		33203-1	Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Amyloid beta 42 peptide	Mass Concentration				ng/L	lab2clean	ng/L	1	
 MAPPED	li-beeta-amyloidi42proteiini,likvor				3042810		33203-1	Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Amyloid beta 42 peptide	Mass Concentration				ng/L	lab2clean			
 NOT-MAPPED	li-bil				0															
-NOT-MAPPED	li-bio				0															
+UNDECIDED	li-bio				0	Suggest IGNORE (Sample collection/processing code): biobank (bio, biopankki) CSF sample, not a lab result; series b-bio-0, b-bio, s-bio, u-bio; no value, test_outcome N only; biopankkinäyte,veri,helsinginbiobankki[] is IGNORE with this reason														
 NOT-MAPPED	li-biop				0															
 MAPPED	li-bkvnh				3032995		49344-5	BK virus DNA [#/volume] (viral load) in Cerebral spinal fluid by NAA with probe detection	LOINC	FALSE	BK virus DNA	Number Concentration				10*3/L	lab2clean			
 MAPPED	li-blastit				3025698		26447-3	Blasts/Leukocytes in Cerebral spinal fluid	LOINC	FALSE	Blasts/leukocytes	Number Fraction				%	lab2clean			
@@ -12789,7 +12789,7 @@ MAPPED	li-streptococcuspneumoniaenukl.haponos.				21493353		82187-6	Streptococcu
 NOT-MAPPED	li-streptococcuspyogenes(a),nukleiinihappo(kval),likvori				0															
 MAPPED	li-syto				3031354		42209-7	Microscopic observation [Identifier] in Cerebral spinal fluid by Cyto stain	LOINC	FALSE	Observation	Presence or Identity								
 NOT-MAPPED	li-säilyt				0															
-NOT-MAPPED	li-talt.kn				0															
+UNDECIDED	li-talt.kn				0	Suggest IGNORE (Sample collection/processing code): CSF sample saved for later (talteen), as s-talt.kn[] and p-talt.kn[] (UNDECIDED, Suggest IGNORE); no value														
 NOT-MAPPED	li-talt.kt				0															
 NOT-MAPPED	li-talteen				0															
 MAPPED	li-tau	ng/l	ng/l		3000242		30160-6	Tau protein [Mass/volume] in Cerebral spinal fluid	LOINC	FALSE	Tau protein	Mass Concentration	3967179	LG51449-3	Tau protein|Mass Concentration|Moment in time|Cerebral spinal fluid	ng/L	lab2clean	ng/L	1	
@@ -14107,8 +14107,8 @@ NOT-MAPPED	norovirusgii,osatutkimus				0
 IGNORE	notto				0	Sample collection/processing code														
 NOT-MAPPED	notto,muu				0															
 IGNORE	notto,neuv				0	Sample collection/processing code														
-NOT-MAPPED	notto,tyks				0															
-NOT-MAPPED	notto/eris				0															
+UNDECIDED	notto,tyks				0	Suggest IGNORE (Sample collection/processing code): sampling (näytteenotto) at TYKS, not a lab result; no value; as notto,neuv[] and näytteenotto(nordlab)[] (IGNORE)														
+UNDECIDED	notto/eris				0	Suggest IGNORE (Sample collection/processing code): sampling (näytteenotto) separately or in isolation (erikseen / eristys), not a lab result; no value, test_outcome N only; as notto[] and näytt.otto[] (IGNORE)														
 IGNORE	nottocovid				0	Sample collection/processing code														
 NOT-MAPPED	nottopiiri				0															
 IGNORE	nottopkl				0	Sample collection/processing code														
@@ -14207,7 +14207,7 @@ IGNORE	näyt.otto				0	Sample collection/processing code
 NOT-MAPPED	näyt/huume				0															
 IGNORE	näyte				0	Sample collection/processing code														
 NOT-MAPPED	näyteenlaatu,lipehemoikte,advia				0															
-NOT-MAPPED	näytekulje				0															
+UNDECIDED	näytekulje				0	Suggest IGNORE (Sample collection/processing code): sample transport (näytekuljetus), not a lab result; no value, test_outcome N only; as näyt.käsit[] and pt-näysaap[] (IGNORE)														
 NOT-MAPPED	näytepapa				0															
 NOT-MAPPED	näytkäs				0															
 NOT-MAPPED	näytkäshe				0															
@@ -14222,7 +14222,7 @@ UNDECIDED	näytteenottoislab				0	Suggest IGNORE (Sample collection/processing c
 NOT-MAPPED	näytteenottojakäsittel				0															
 NOT-MAPPED	näytteenottomaksu				0															
 NOT-MAPPED	näytteenottomaksus.				0															
-NOT-MAPPED	näytteenottomaksuvalinnanvapauskokeilu65v.				0															
+UNDECIDED	näytteenottomaksuvalinnanvapauskokeilu65v.				0	Suggest IGNORE (Sample collection/processing code): sampling fee (näytteenottomaksu) of the freedom of choice pilot for people aged 65+, a billing code, not a lab result; no value; as pt-näytteenottomaksu(oletus)[] (IGNORE)														
 NOT-MAPPED	näytteenottopalkkio				0															
 NOT-MAPPED	näytteenottosydänsairaala				0															
 NOT-MAPPED	näyty/a				0															
@@ -14931,7 +14931,7 @@ MAPPED	p-ebvnh	iu/ml	iu/ml		3043849		43730-1	Epstein Barr virus DNA [Units/volum
 MAPPED	p-ebvnh	u/ml	u/ml		3043849		43730-1	Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Epstein Barr virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	1	
 MAPPED	p-ebvnh				3043849		43730-1	Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection	LOINC	FALSE	Epstein Barr virus DNA	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	p-edta				0															
-NOT-MAPPED	p-edta2				0															
+UNDECIDED	p-edta2				0	Suggest IGNORE (Sample collection/processing code): second EDTA plasma tube (p-edta2, with b-edta2 and s-extra2 on the same 473 subjects), not a lab result; no value; as b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	p-edtapak				0	Suggest IGNORE (Sample collection/processing code): frozen EDTA plasma sample (EDTA-pakaste), not a lab result; no value, test_outcome N only; as s-pakkas[] and b-edta[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 MAPPED	p-efa				3042943		43676-6	Fatty acid essential (C12-C22) panel - Serum or Plasma	LOINC	TRUE	Fatty acid essential (C12-C22) panel	-					panel			
 NOT-MAPPED	p-egfr-d	form	form		0															
@@ -16010,7 +16010,7 @@ NOT-MAPPED	p-pakk-e				0
 NOT-MAPPED	p-pakk-h				0															
 NOT-MAPPED	p-pakk-si				0															
 NOT-MAPPED	p-parathormoninkaltainenpeptidi				0															
-NOT-MAPPED	p-pbmcbio				0															
+UNDECIDED	p-pbmcbio				0	Suggest IGNORE (Sample collection/processing code): biobank (bio) plasma and peripheral blood mononuclear cell (PBMC) sample, not a lab result; no value, test_outcome N only; as b-bio[] and p-hbcfdn[] (UNDECIDED, Suggest IGNORE) and biopankkinäyte,veri,helsinginbiobankki[] (IGNORE)														
 MAPPED	p-pbnp-hy	ng/l	ng/l		3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
 MAPPED	p-pbnp-hy				3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean			
 MAPPED	p-pbnp-lb	ng/l	ng/l		3029187		33762-6	Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma	LOINC	FALSE	Natriuretic peptide.B prohormone N-Terminal	Mass Concentration	40653381	LG13322-9	Natriuretic peptide.B prohormone N-Terminal|Mass Concentration|Moment in time|Blood, Serum or Plasma	ng/L	lab2clean	ng/L	1	
@@ -17406,7 +17406,7 @@ NOT-MAPPED	pneumoniamultiplexnho				0
 NOT-MAPPED	pneumoniapaneeli,nukleiinihappo				0															
 MAPPED	pocabrc				36031861		95941-1	Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel	-					panel			
 IGNORE	poikkeavalämpötila	°c	°c		3020891	Patient characteristic/vital sign	8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean	°c	1	
-NOT-MAPPED	polikliininennäytteenotto				0															
+UNDECIDED	polikliininennäytteenotto				0	Suggest IGNORE (Sample collection/processing code): outpatient clinic sampling (polikliininen näytteenotto), not a lab result; no value; as nottopkl[] and näytteenotto[] (IGNORE)														
 MAPPED	poliklinikkatroponiinit				3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	polymorfologisetleukosyytit	%	%		0															
 NOT-MAPPED	polymorfologisetleukosyytit				0															
@@ -17574,7 +17574,7 @@ NOT-MAPPED	protrombiinigeeni,dna-tutkimus,verestä				0
 NOT-MAPPED	protrombiinigeeni,dna-tutkimus,veri				0															
 NOT-MAPPED	protrombiinigeeni,dna-tutkimuseikäytössäkäyt10151				0															
 NOT-MAPPED	provtagn				0															
-NOT-MAPPED	provtagnin				0															
+UNDECIDED	provtagnin				0	Suggest IGNORE (Sample collection/processing code): Swedish provtagning (sampling), truncated, not a lab result; no value, test_outcome N only; as näytteenotto[] and näytt.otto[] (IGNORE)														
 NOT-MAPPED	prp-näyte				0															
 MAPPED	ps-adenag				3035162		35705-3	Adenovirus Ag [Presence] in Nasopharynx	LOINC	FALSE	Adenovirus Ag	Presence or Threshold					isQualitative			
 MAPPED	ps-bakteeri,viljely				3012475		626-2	Bacteria identified in Throat by Culture	LOINC	FALSE	Bacteria	Presence or Identity								
@@ -18455,7 +18455,7 @@ MAPPED	pt-naistp				4075941		225062001	Well women screening	SNOMED	FALSE
 NOT-MAPPED	pt-navigoitumagneettistimulaatioaivokuorenpuhealueidenmäärittämiseksi				0															
 NOT-MAPPED	pt-neliraajapainemittausaortankoarktaatiossa				0															
 IGNORE	pt-neni				0	Procedure concept, not a measurement														
-NOT-MAPPED	pt-nenänielunäytteenotto				0															
+UNDECIDED	pt-nenänielunäytteenotto				0	Suggest IGNORE (Sample collection/processing code): nasopharyngeal sampling (nenänielunäytteenotto), not a lab result; no value; as nottocovid[] and näytteenotto[] (IGNORE)														
 NOT-MAPPED	pt-neunäyt				0															
 NOT-MAPPED	pt-nfs				0															
 NOT-MAPPED	pt-nhaku				0															
@@ -18473,7 +18473,7 @@ NOT-MAPPED	pt-notsd2				0
 MAPPED	pt-notto				4034850		15220000	Laboratory test	SNOMED	FALSE										
 NOT-MAPPED	pt-notto-h				0															
 MAPPED	pt-notto1				4034850		15220000	Laboratory test	SNOMED	FALSE										
-NOT-MAPPED	pt-notto2				0															
+UNDECIDED	pt-notto2				0	Suggest IGNORE (Sample collection/processing code): patient sampling (näytteenotto) 2, not a lab result; no value; as pt-notto3[] and pt-notto4[] (IGNORE)														
 IGNORE	pt-notto3				0	Sample collection/processing code														
 IGNORE	pt-notto4				0	Sample collection/processing code														
 NOT-MAPPED	pt-nottomu				0															
@@ -21015,7 +21015,7 @@ MAPPED	s-evircf	titre	titre		3021070		26022-4	Enterovirus Ab [Titer] in Serum by
 MAPPED	s-evircf				3021070		26022-4	Enterovirus Ab [Titer] in Serum by Complement fixation	LOINC	FALSE	Enterovirus Ab	Titer				1	lab2clean			
 NOT-MAPPED	s-evirnho				0															
 UNDECIDED	s-extra				0	Suggest IGNORE (Sample collection/processing code): extra serum tube (s-extra, s-extra2), not a lab result; no value; as näyte[] (IGNORE)														
-NOT-MAPPED	s-extra2				0															
+UNDECIDED	s-extra2				0	Suggest IGNORE (Sample collection/processing code): second extra serum tube (s-extra2, with b-edta2 and p-edta2 on the same 473 subjects), not a lab result; no value; as s-extra[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-fabal				0															
 NOT-MAPPED	s-fakb	g/l	g/l		0															
 UNDECIDED	s-fascab	od	od		3018803	Raw ELISA optical density (od, deciles mostly 0) on 3018803 Fasciola sp Ab [Units/volume]; an absorbance is not an arbitrary concentration and no rule converts it. Options: relabel od -> 10*3.[arb'U]/L x1 (not a calibrated unit); a Fasciola Ab [Presence] (numeric values lost); or Suggest IGNORE (in-house absorbance readout)	5163-1	Fasciola sp Ab [Units/volume] in Serum	LOINC	FALSE	Fasciola sp Ab	Arbitrary Concentration				10*3.[arb'U]/L	lab2clean			
@@ -22606,7 +22606,7 @@ MAPPED	s-kryopre				21491868		78989-1	Cryoglobulin [Mass/volume] in Serum	LOINC	
 NOT-MAPPED	s-ku,vasta-aineet(kval)				0															
 MAPPED	s-ku72/86				3022761		18484-6	Ku Ab [Presence] in Serum	LOINC	FALSE	Ku Ab	Presence or Threshold	40653226	LG6118-6	Ku Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	s-kuab-o				3022761		18484-6	Ku Ab [Presence] in Serum	LOINC	FALSE	Ku Ab	Presence or Threshold	40653226	LG6118-6	Ku Ab|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
-NOT-MAPPED	s-kubico				0															
+UNDECIDED	s-kubico				0	Not identified: s-kubico (serum + 'kubico') names no analyte in Finnish lab nomenclature; no value, no test_outcome, no LongName (571 records on 495 subjects), batch group 115 is unrelated (chloride, INR, indices); no Finnish source found. Options: map to a serum test once a lab decodes it (a daptomycin (Cubicin) level has no concept in the target); Suggest IGNORE (Sample collection/processing code) if it is a tube code														
 UNDECIDED	s-kudos,vasta-aineet				0	Tissue autoantibody screen order (S -Kudosvasta-aineet: rodent tissue IIF for AMA, SMA, parietal cell, LKM), no result of its own (no values, few N/NEG flags); the target has no tissue Ab screen panel. Options: none in the target; 36659620 Liver diseases autoimmune Ab panel covers only part of the screen														
 NOT-MAPPED	s-kudos,vasta-aineet,klooni				0															
 UNDECIDED	s-kudosab				0	Tissue autoantibody screen order (S -Kudosvasta-aineet: rodent tissue IIF for AMA, SMA, parietal cell, LKM), no result of its own (no values, few N/NEG flags); the target has no tissue Ab screen panel. Options: none in the target; 36659620 Liver diseases autoimmune Ab panel covers only part of the screen														
@@ -23489,7 +23489,7 @@ NOT-MAPPED	s-pajue				0
 NOT-MAPPED	s-pajuspe	u/ml	u/ml		0															
 UNDECIDED	s-pakast5				0	Suggest IGNORE (Sample collection/processing code): frozen serum aliquot (pakaste = frozen sample, as s-pakaste[]), not a lab result; no value; as s-talt.kn[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-pakast7				0															
-NOT-MAPPED	s-pakaste				0															
+UNDECIDED	s-pakaste				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakaste), not a lab result; no value, test_outcome N only; as s-pakkas[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-pakgas				0															
 UNDECIDED	s-pakkas				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n/v/e, s-pakaste), not a lab result; no value; as s-talt.kn[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-pakkas2				0															
@@ -23499,7 +23499,7 @@ NOT-MAPPED	s-pakkasi				0
 UNDECIDED	s-pakkask				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n/v/e), not a lab result; no value; as s-talt.kn[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	s-pakkasl				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n/v/e), not a lab result; no value; as s-talt.kn[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 UNDECIDED	s-pakkasn				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n), not a lab result; no value, no test_outcome; as s-pakkas[] and s-pakkask[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
-NOT-MAPPED	s-pakkasv				0															
+UNDECIDED	s-pakkasv				0	Suggest IGNORE (Sample collection/processing code): frozen serum sample (pakkas = freezer, series s-pakkas/k/l/n/v/e), not a lab result; no value; as s-pakkas[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-papaije	u/ml	u/ml		0															
 MAPPED	s-papmom,korjattumom	mom	mom		46235831		76348-2	Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma	LOINC	FALSE	Pregnancy associated plasma protein A^^adjusted	Multiple of the median				1	lab2clean	1	1	
 MAPPED	s-papp-a	mu/l	mu/l		3021584		32046-5	Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma	LOINC	FALSE	Pregnancy associated plasma protein A	Arbitrary Concentration				10*3.[iU]/L	lab2clean	10*3.[iU]/L	0.000001	
@@ -25278,7 +25278,7 @@ MAPPED	s-vapaanjakokonais-psa:nsuhde				3001784		12841-3	Prostate Specific Ag Fr
 NOT-MAPPED	s-vapaantestosteroninindeksi	pmol/l	pmol/l		0															
 NOT-MAPPED	s-vapaidenkappa-jalambdakevytketjujenmääritys				0															
 NOT-MAPPED	s-vapaidenkappa-jalambdakevytketjumääritys				0															
-NOT-MAPPED	s-vara				0															
+UNDECIDED	s-vara				0	Suggest IGNORE (Sample collection/processing code): spare serum tube (vara, varanäyte) kept for later extra requests, not a lab result; no value; as li-vara[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	s-vara-pl				0															
 NOT-MAPPED	s-varah				0															
 NOT-MAPPED	s-varanäyte				0															
@@ -28692,7 +28692,7 @@ MAPPED	u-nitrstix				3021601		5802-4	Nitrite [Presence] in Urine by Test strip	L
 MAPPED	u-nitur				3042812		32710-6	Nitrite [Presence] in Urine	LOINC	FALSE	Nitrite	Presence or Threshold	40656325	LG35986-5	Nitrite|Presence or Threshold|Urine		isQualitative			
 MAPPED	u-niturstix				3021601		5802-4	Nitrite [Presence] in Urine by Test strip	LOINC	FALSE	Nitrite	Presence or Threshold	40656325	LG35986-5	Nitrite|Presence or Threshold|Urine		isQualitative			
 NOT-MAPPED	u-normetl	umol/l	umol/l		0															
-NOT-MAPPED	u-näytk10				0															
+UNDECIDED	u-näytk10				0	Suggest IGNORE (Sample collection/processing code): urine sample container or tube (näyte + k, 10), not a lab result; no value, test_outcome N only; as näyte[] (IGNORE). Decoding of k10 not confirmed														
 NOT-MAPPED	u-näytkäs				0															
 MAPPED	u-odling				3026008		630-4	Bacteria identified in Urine by Culture	LOINC	FALSE	Bacteria	Presence or Identity	40655959;1094407	LG34664-9;LG51652-2	Bacteria|Presence or Identity|Urine;Bacteria|Presence or Identity|Any Genital specimen					
 NOT-MAPPED	u-oksal	umol/l	umol/l		0															
@@ -29499,7 +29499,7 @@ MAPPED	valkuaisaineetvirtsasta				3037185		2887-8	Protein [Presence] in Urine	LO
 NOT-MAPPED	valtimotauti/aikuistyypindiabetes,alkupaketti				0															
 IGNORE	valv.notto				0	Sample collection/processing code														
 NOT-MAPPED	valvottunäytteenotto				0															
-NOT-MAPPED	valvottuvirtsanäytteenotto				0															
+UNDECIDED	valvottuvirtsanäytteenotto				0	Suggest IGNORE (Sample collection/processing code): supervised urine sampling (valvottu virtsanäytteenotto, for drug testing), not a lab result; no value; as valv.notto[] (IGNORE) and u-valvott[] (UNDECIDED, Suggest IGNORE)														
 NOT-MAPPED	van				0															
 NOT-MAPPED	vana/b-geeni,nukleiinihaponosoitusosatutk.				0															
 NOT-MAPPED	vankomysiiniresistenttienterokokki(vre),jatkoviljely				0															
@@ -29514,7 +29514,7 @@ NOT-MAPPED	varainr				0
 NOT-MAPPED	varanäyte1,aivoselkäydinnesteestä				0															
 NOT-MAPPED	varanäyte2,aivoselkäydinnesteestä				0															
 NOT-MAPPED	varanäytepyyntö,likvori				0															
-NOT-MAPPED	varanäytepyyntö,seerumi				0															
+UNDECIDED	varanäytepyyntö,seerumi				0	Suggest IGNORE (Sample collection/processing code): request for a spare serum sample (varanäyte), not a lab result; no value; as li-vara[] (UNDECIDED, Suggest IGNORE) and näyte[] (IGNORE)														
 NOT-MAPPED	varaputki				0															
 NOT-MAPPED	varaputki,likvor,varalle				0															
 NOT-MAPPED	varaputki,seerumi				0															
@@ -29906,7 +29906,7 @@ MAPPED	verikaasut,metaboliititym.,kapillaariveri				3022313		24337-8	Gas panel -
 NOT-MAPPED	verikaasut,metaboliititym.,laskimoveri				0															
 NOT-MAPPED	verimaligniteetinimmunofenotyypitys,verestä				0															
 NOT-MAPPED	verimaligniteetinimmunofenotyyppinenjäännöstautianal.,luuytimestä				0															
-NOT-MAPPED	verinäyte				0															
+UNDECIDED	verinäyte				0	Suggest IGNORE (Sample collection/processing code): generic blood sample (verinäyte), names no analyte, not a lab result; no value, no test_outcome; as näyte[] (IGNORE)														
 NOT-MAPPED	verinäytteenotto				0															
 MAPPED	veriryh+va				3044649		34532-2	Blood type and Indirect antibody screen panel - Blood	LOINC	TRUE	Blood type and Indirect antibody screen panel	-					panel			
 NOT-MAPPED	veriryhmä+veriryhmäkortt				0															
