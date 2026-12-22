@@ -538,12 +538,18 @@ The groups of errors, roughly from the easiest to fix:
 3. [x] **SpecimenMismatch, blood code on a serum or plasma concept.** Codes starting `b-` are mapped to Serum or Plasma
    or Serum (48 pairs, 112k), e.g. `b-cardiac,ckmb`. The concepts are probably right and the prefix is loose, but this
    also needs a decision (done: per group, see [Fixes](#fixes)).
-4. [ ] **PropertyUnitMismatch, rules missing from `unitHarmonisation.tsv`:**
+4. [~] **PropertyUnitMismatch, rules missing from `unitHarmonisation.tsv`:**
    - Properties that have no unit, given as `1`, `osuus`, `form` or `index`: specific gravity, relative time, pH,
      number fraction.
    - Kit arbitrary units: `eiu`, `ru/ml`.
 
    About 60 pairs could be fixed with a handful of rules.
+
+   Done for the units given as no unit, per test in `unitFix.tsv` (see [Fixes](#fixes)); open: the kit arbitrary
+   units (`eiu`, `ru/ml`, `responseequivalent/ml`, `mpl`, `gpl`, `bu/ml`: 31 pairs, 35,774 records); moved: index or
+   ratio results on a Units/volume concept (`index`, `od`, `s/co`, `auc`, `pru`, `au`: about 20 pairs, a concept or
+   UNDECIDED), the reticulocyte production index (an index, not a fraction), and the pairs with no target unit
+   (item 6).
 5. [ ] **PropertyUnitMismatch, an amount given for a rate.** `mg` and `mmol` on 24 h urine concepts (13 pairs, about
    20k). Each one needs a choice between a "per collection" concept and a conversion.
 6. [ ] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
@@ -676,3 +682,38 @@ warning and resets `ignore` to FALSE. Adding `Isolate or Specimen` to `b` change
 every `b-` warning, so the 38 rows accepted in `0228ce2` went back to `ERROR:SpecimenMismatch`; they were set to
 `TRUE` again, the finding being the same. After a change to `specimenSystems.tsv`, check that the accepted warnings of
 that prefix are still accepted.
+
+### Units given as no unit: per test in `unitFix.tsv` (`cd53f13`)
+
+`1` and `form` mean "no unit given", and `osuus`, `l/l`, `ml/min` have no rule for the property of the concept. Fixed per
+test in `unitFix.tsv`, the convention of the table (`u-ph[form]` -> `ph`, `p-tt-inr[form]` -> `inr`, `osuus` ->
+`ratio`), instead of property rules for `1` or `form` in `unitHarmonisation.tsv`: a property rule applies to every
+concept of the property, where `1` can be ambiguous (haematocrit 0.4 or 40) or a missing unit of any size
+(Substance Concentration in mmol/l or nmol/l). Each new `UNIT` was checked against the deciles of the code, and the
+existing rules convert it (`ratio` -> % x 100, `inr` -> 1, `ph` -> [pH]).
+
+| Property | MEASUREMENT_UNIT | UNIT | Pairs | Example (deciles) |
+|---|---|---|---:|---|
+| Specific gravity | `1` | `ratio` | 2 | `u-suhteellinentiheys` 1.01-1.02 |
+| Relative time (INR) | `1`, `form` | `inr` | 4 | `p-tromboplastiiniaika,inr-tulos` 1.8-3.4 |
+| Log molar concentration (pH) | `1`, `form` | `ph` | 10 | `vb-happamuusaste` 7.31-7.43, `u-ph` 5-7 |
+| Volume Rate/Area (eGFR) | `form`, `ml/min`, `1` | `ml/min/173m2` | 4 | `pt-gfreepi` 34-93 |
+| Volume Fraction (haematocrit) | `osuus`, `l/l`, `1` | `ratio`; `%` for `oma-hct(hematokriitti)epoc` (33-49) | 7 | `b-hkr` 0.36-0.44 |
+| Mass Ratio | `1`, `osuus` | `ratio` | 2 | kappa/lambda 0.23-9, `li-igg/alb` 0.09-0.2 |
+| Time Ratio | `form` | `ratio` | 1 | `p-apcres.` 2.5-3.2 |
+| Number Areic | `form` | `u/field` | 1 | `u-eryt` 0-5 |
+| Score | `1` | `ratio` | 1 | `pt-fibrosis-4indeksi` 0.65-2.5 |
+| Mass fraction | `form` | `%` | 1 | `p-psa-suh` 10-35 |
+| Number Fraction | `osuus` | `ratio` | 3 | `sy-mononuk` 0.06-0.9 |
+| Substance, Mass Concentration, Partial pressure | `1` | `mmol/l`, `umol/l`, `mg/l`, `g/l`, `kpa` | 16 | `p-k-vt` 3.4-4.5, epoc point-of-care panel |
+
+- `unitFix.tsv`: 52 rows; `unitHarmonisation.tsv`: `Score | ratio -> 1` and `Time Ratio | ratio -> 1`.
+- `mapping.tsv`: the row of each pair moved to its new `UNIT` (33); 19 rows removed where a row of the new `UNIT`
+  with the same concept already existed (step 4 does not allow a `TEST_NAME[MEASUREMENT_UNIT]` of `unitFix.tsv` in
+  `mapping.tsv`).
+- Left out: the reticulocyte production index in `osuus` (0.4-2.4 is an index, not a fraction).
+- The commit message counts pH as 12 and haematocrit as 8 pairs; they are 10 and 7 (52 in all).
+
+Result: 52 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (108,036 records): 17 with values that AGREE, 4 not
+compared, 31 with no value; `u-eryt[u/field]` and `u-sakka,eryt[u/field]`, already `MAPPED`, go to AGREE; no pair
+gets worse.
