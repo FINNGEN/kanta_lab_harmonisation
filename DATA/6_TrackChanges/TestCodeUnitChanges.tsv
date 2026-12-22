@@ -171,6 +171,14 @@ b-non-invasiivinenprenataalitutkimus,seulonta		d7f6895	Batch error fixing	The pr
 b-nrbc	/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT '/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 b-oxa-48,karbapenemaasigeeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-pbnp-pt	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or Plasma concept; remapped to the blood concept of the same LOINC group	high	1
+b-perusverenkuva,leukos.kon.eritt.,tromb.jaretik.		8a9105a	Map NOT-MAPPED by records	Blood count + automated differential + reticulocytes order; mapped to the CBC W Auto Differential panel as the other koneellinen erittelylaskenta orders	medium	1
+b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos.		8a9105a	Map NOT-MAPPED by records	Blood count + automated differential + reticulocytes order; mapped to the CBC W Auto Differential panel as the other koneellinen erittelylaskenta orders	medium	1
+b-perusverenkuva,tromb+neutr		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
+b-perusverenkuva,trombosyytitjaeosinofiilit		8a9105a	Map NOT-MAPPED by records	Blood count + eosinophils order; no CBC plus eosinophils panel, mapped to the CBC panel as b-pvk+eo[]	medium	1
+b-perusverenkuva,trombosyytitjaneutrofiilit		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
+b-perusverenkuva,trombosyytitjaneutrofiilit,pvk+neut		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
+b-perusverenkuva,trombosyytitjaretikulosyytit		8a9105a	Map NOT-MAPPED by records	Blood count + reticulocytes order; no CBC plus reticulocytes panel in the target, mapped to the CBC panel (reticulocytes come as their own rows)	medium	1
+b-perusverenkuvajaneutrofiilit,paikallisanalytiikka		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
 b-peth	umol/l	0a2b9ae				
 b-peth,fosfatidyylietanoli		0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth[], no unit so no values harmonised	high	1
 b-peth,fosfatidyylietanoli	umol/l	0a2b9ae	Map NOT-MAPPED by records	Batch left PEth unmapped (umol/l, no Moles/volume concept); mapped to 44816559 as b-peth, umol/l converted to ug/L by x703 (PEth 16:0/18:1 molar mass)	high	1
@@ -182,13 +190,17 @@ b-pvk	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart
 b-pvk	e9/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 b-pvk	paketti	d53ec3c	Fix errors one by one	'paketti' marks a CBC panel order, not a unit; unit fixed to empty so the pair joins b-pvk[] on the CBC panel	high	1
 b-pvk+ne		d30854f	Errors from stability check	The second batch run left this blood count + neutrophils order unmapped because no LOINC panel matches it exactly; mapped to the CBC panel, as b-pvk+t[] is	medium	1
+b-pvk+ner		8a9105a	Map NOT-MAPPED by records	Blood count + reticulocytes order; no CBC plus reticulocytes panel in the target, mapped to the CBC panel (reticulocytes come as their own rows)	medium	1
 b-pvk+t	%g	d53ec3c	Fix errors one by one	'%g' is the granulocyte percentage of the blood count; no rule existed, added %g -> % x1 for the granulocyte concept only	high	1
 b-pvk+t	%l	d53ec3c	Fix errors one by one	'%l' is the lymphocyte percentage of the blood count; no rule existed, added %l -> % x1 for the lymphocyte concept only	high	1
 b-pvk+t	%m	d53ec3c	Fix errors one by one	'%m' is the monocyte percentage of the blood count; no rule existed, added %m -> % x1 for the monocyte concept only	high	1
 b-pvk+t	form	d53ec3c	Fix errors one by one	'form' with 0/1 values marks a CBC panel order, not a unit; unit fixed to empty so the pair joins b-pvk+t[] on the CBC panel	high	1
 b-pvk+t	paketti	d53ec3c	Fix errors one by one	'paketti' marks a CBC panel order, not a unit; unit fixed to empty so the pair joins b-pvk+t[] on the CBC panel	high	1
+b-pvk+t+r		8a9105a	Map NOT-MAPPED by records	Blood count + reticulocytes order; no CBC plus reticulocytes panel in the target, mapped to the CBC panel (reticulocytes come as their own rows)	medium	1
 b-pvk+tmd	%	983e1e9	Fix errors one by one	CBC + differential panel code with unit % and suppressed deciles: the component cannot be known	high	1
+b-pvkt+re		8a9105a	Map NOT-MAPPED by records	Blood count + reticulocytes order; no CBC plus reticulocytes panel in the target, mapped to the CBC panel (reticulocytes come as their own rows)	medium	1
 b-retik	%	983e1e9	Fix errors one by one	Unit % but reference range 30-108 (e9/l scale) and suppressed deciles; unit fix to e9/l or Reticulocytes/Erythrocytes %	high	1
+b-retikulosyytit,perusverenkuvajatrombosyytit		8a9105a	Map NOT-MAPPED by records	Blood count + reticulocytes order; no CBC plus reticulocytes panel in the target, mapped to the CBC panel (reticulocytes come as their own rows)	medium	1
 b-retikulosyytit,tuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-1.8 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 b-retikulosyyttientuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-2.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 b-retlnd	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.5-1.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
@@ -216,6 +228,7 @@ b-trom	%	983e1e9	Fix errors one by one	Unit % does not fit a platelet count and 
 b-tromabo		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-trveadp	pru	d18d8a1	Fix errors one by one	VerifyNow PRU (deciles 20-216) is another instrument and scale than the Multiplate U of 3042234, and the target has no VerifyNow concept; a person must choose	medium	1
 b-trveasa	au	d18d8a1,81146ba	Fix errors one by one	VerifyNow ARU (deciles 374-567) is another instrument and scale than the Multiplate U of 3039998, and the target has no VerifyNow concept; a person must choose	medium	1
+b-tvk+r		8a9105a	Map NOT-MAPPED by records	Full blood count (tvk) + reticulocytes order; mapped to the CBC W Differential panel as b-tvk[]	medium	1
 b-vana/b-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-vasseu2		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-verab-o		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
@@ -509,6 +522,7 @@ paino		e97fdba
 paino	kg	e97fdba				
 painom	kg	e97fdba	Fix errors one by one	The body weight concepts had no target unit (not in lab2clean); target unit set to kg with a Mass kg -> kg rule	high	1
 painonmitt	kg	e97fdba				
+perusverenkuva,trombosyytitjaneutrofiilit,verestä		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
 pf-komplementtic3		a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
 pf-komplementtic3	g/l	a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
 pf-ld		05bd082	Manual mapping differences	The batch concept 3015054 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid was in ERROR; took the hand mapping's 40763082 Lactate dehydrogenase [Enzymatic activity/volume] in Pleural fluid by Lactate to pyruvate reaction, which has no error	medium	1
