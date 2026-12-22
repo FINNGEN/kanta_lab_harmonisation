@@ -1593,8 +1593,8 @@ NOT-MAPPED	11606				0
 NOT-MAPPED	11607				0															
 NOT-MAPPED	11609				0															
 NOT-MAPPED	11611				0															
-NOT-MAPPED	11615	ug/l	ug/l		0															
-NOT-MAPPED	11615				0															
+MAPPED	11615	ug/l	ug/l		3010375		3520-4	cycloSPORINE [Mass/volume] in Blood	LOINC	FALSE	cycloSPORINE	Mass Concentration	40652891	LG3077-7	Cyclosporine|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
+MAPPED	11615				3010375		3520-4	cycloSPORINE [Mass/volume] in Blood	LOINC	FALSE	cycloSPORINE	Mass Concentration	40652891	LG3077-7	Cyclosporine|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 MAPPED	11616	ug/l	ug/l		3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	11616				3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	11618				0															
@@ -1604,10 +1604,10 @@ NOT-MAPPED	11624				0
 NOT-MAPPED	11630	u/ml	u/ml		0															
 NOT-MAPPED	11649	u/ml	u/ml		0															
 NOT-MAPPED	11650	u/ml	u/ml		0															
-NOT-MAPPED	11659	ug/l	ug/l		0															
-NOT-MAPPED	11659				0															
-NOT-MAPPED	11663	umol/l	umol/l		0															
-NOT-MAPPED	11663				0															
+UNDECIDED	11659	ug/l	ug/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in ug/l (deciles 0.1-9.43, median 0.55; 254 subjects) with 89% abnormal flags, next to the drug codes 11615 (ciclosporin) and 11616 (tacrolimus). Options: a drug level (e.g. digoxin) or a marker monitored after treatment (e.g. 3036535 Thyroglobulin); the values fit none clearly. Map it once the sending lab's local code list names it														
+UNDECIDED	11659				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; only BELOW results (58), no value; it follows 11659[ug/l], left undecided (values 0.1-9.43 ug/l with 89% abnormal flags that do not identify the analyte)														
+MAPPED	11663	umol/l	umol/l		3017115		14836-1	Methotrexate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Methotrexate	Substance Concentration				umol/L	lab2clean	umol/L	1	
+MAPPED	11663				3017115		14836-1	Methotrexate [Moles/volume] in Serum or Plasma	LOINC	FALSE	Methotrexate	Substance Concentration				umol/L	lab2clean			
 UNDECIDED	11664				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it, so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
 NOT-MAPPED	11671				0															
 NOT-MAPPED	11672				0															
@@ -1663,8 +1663,8 @@ MAPPED	120mp-glu				3016701		14759-5	Glucose [Moles/volume] in Serum or Plasma -
 MAPPED	120mp-gluk	mmol/l	mmol/l		3016701		14759-5	Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose	LOINC	FALSE	Glucose^2H post dose glucose	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	120mp-gluk				3016701		14759-5	Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose	LOINC	FALSE	Glucose^2H post dose glucose	Substance Concentration				mmol/L	lab2clean			
 NOT-MAPPED	12195	nmol/l	nmol/l		0															
-NOT-MAPPED	12510	umol/l	umol/l		0															
-NOT-MAPPED	12510				0															
+UNDECIDED	12510	umol/l	umol/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in umol/l (deciles 0.05-1.4, median 0.29; 48% abnormal flags) like 11663[umol/l] (mapped to methotrexate), but without the BELOW results that mark 11663 as a drug monitored to below the limit. Option: 3017115 Methotrexate [Moles/volume] in Serum or Plasma, once the sending lab's local code list confirms it														
+UNDECIDED	12510				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 12510[umol/l], left undecided (values 0.05-1.4 umol/l; option 3017115 Methotrexate)														
 NOT-MAPPED	12890	index	index		0															
 NOT-MAPPED	12890				0															
 NOT-MAPPED	13157				0															
@@ -1686,12 +1686,12 @@ NOT-MAPPED	13193				0
 NOT-MAPPED	13195				0															
 NOT-MAPPED	13231				0															
 NOT-MAPPED	13906				0															
-NOT-MAPPED	13982	ug/l	ug/l		0															
-NOT-MAPPED	13982				0															
-NOT-MAPPED	13983	ug/l	ug/l		0															
-NOT-MAPPED	13983				0															
-NOT-MAPPED	13984	ug/l	ug/l		0															
-NOT-MAPPED	13984				0															
+UNDECIDED	13982	ug/l	ug/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in ug/l (deciles 0.007-0.092, median 0.018; about 3 results per subject) in the series 13982-13984 that shares about 300 subjects. Options: 3019800 Troponin T.cardiac in Serum or Plasma (high-sensitivity TnT in ug/l) or 3013603 Prostate specific Ag (ultrasensitive PSA follow-up); nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13982				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 13982[ug/l], left undecided (values 0.007-0.092 ug/l; options 3019800 Troponin T.cardiac or 3013603 Prostate specific Ag)														
+UNDECIDED	13983	ug/l	ug/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in ug/l (deciles 0.014-0.749, median 0.124) in the series 13982-13984 that shares about 300 subjects, with BELOW-only results on 13983[]. Options: 3005013 Prostate Specific Ag Free, 3021337 Troponin I.cardiac or another ug/l marker; nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13983				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; only BELOW results (238), no value; it follows 13983[ug/l], left undecided (values 0.014-0.749 ug/l that do not identify the analyte)														
+UNDECIDED	13984	ug/l	ug/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in ug/l (deciles 0.018-8.98, median 0.85) in the series 13982-13984 that shares about 300 subjects, with BELOW results on 13984[]. Options: 3013603 Prostate specific Ag in Serum or Plasma or 3019800 Troponin T.cardiac; nothing in Kanta separates them. Map it once the sending lab's local code list names it														
+UNDECIDED	13984				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; mostly BELOW results (240 of 260), no value; it follows 13984[ug/l], left undecided (values 0.018-8.98 ug/l that do not identify the analyte)														
 NOT-MAPPED	14021				0															
 NOT-MAPPED	14023				0															
 NOT-MAPPED	14025	mg/l	mg/l		0															
@@ -1757,7 +1757,7 @@ MAPPED	14352	g/l	g/l		3046299		33358-3	Protein.monoclonal [Mass/volume] in Serum
 NOT-MAPPED	14352				0															
 MAPPED	14353	g/l	g/l		3035797		35559-4	Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Protein.monoclonal band 2	Mass Concentration	1990640	LG51333-9	Protein.monoclonal band 2|Mass Concentration|Moment in time|Blood, Serum or Plasma	g/L	lab2clean	g/L	1	
 MAPPED	14354	g/l	g/l		3029338		50796-2	Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Protein.monoclonal band 3	Mass Concentration				g/L	lab2clean	g/L	1	
-NOT-MAPPED	14355	g/l	g/l		0															
+MAPPED	14355	g/l	g/l		3029379		50797-0	Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis	LOINC	FALSE	Protein.monoclonal band 4	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	14356	mg	mg		0															
 NOT-MAPPED	14356				0															
 NOT-MAPPED	14376				0															
@@ -1820,8 +1820,8 @@ NOT-MAPPED	21563	%	%		0
 NOT-MAPPED	21576				0															
 NOT-MAPPED	21577				0															
 NOT-MAPPED	21583				0															
-NOT-MAPPED	21585	ug/l	ug/l		0															
-NOT-MAPPED	21585				0															
+UNDECIDED	21585	ug/l	ug/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; values in ug/l (deciles 0.09-10.4, median 1.4; 276 subjects; 31% abnormal flags) do not identify the analyte. Options: 3013603 Prostate specific Ag in Serum or Plasma (fits ug/l and the share above 4 ug/l, but no sex or name confirms it) or another ug/l tumour marker or drug. Map it once the sending lab's local code list names it														
+UNDECIDED	21585				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit or value on this row; it follows 21585[ug/l], left undecided (values 0.09-10.4 ug/l that do not identify the analyte; option 3013603 Prostate specific Ag)														
 UNDECIDED	21586				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it (21550: only 72 NEG), so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
 NOT-MAPPED	21593				0															
 NOT-MAPPED	21594				0															
@@ -1830,7 +1830,7 @@ NOT-MAPPED	21599				0
 UNDECIDED	21610				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it, so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
 MAPPED	21622	ug/l	ug/l		3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	1	
 MAPPED	21622				3026250		11253-2	Tacrolimus [Mass/volume] in Blood	LOINC	FALSE	Tacrolimus	Mass Concentration	40653800	LG1025-8	Tacrolimus|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
-NOT-MAPPED	21623	ug/l	ug/l		0															
+UNDECIDED	21623	ug/l	ug/l		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; 378 results in ug/l from 43 subjects, too few subjects for deciles, so the values cannot be checked; next to the tacrolimus code 21622. Options: 3026250 Tacrolimus in Blood, 3010375 cycloSPORINE, 3021374 Sirolimus or 3030703 Everolimus in Blood. Map it once its values or the sending lab's local code list name it														
 NOT-MAPPED	21623				0															
 NOT-MAPPED	21624	ug/l	ug/l		0															
 NOT-MAPPED	21624				0															
@@ -1863,8 +1863,8 @@ NOT-MAPPED	21783				0
 NOT-MAPPED	21785				0															
 NOT-MAPPED	21786				0															
 NOT-MAPPED	21787				0															
-NOT-MAPPED	21792	mg	mg		0															
-NOT-MAPPED	21792				0															
+UNDECIDED	21792	mg	mg		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; an amount in mg with no time base (deciles 98-3100, median 317; 89% abnormal flags). Options: 3020876 Protein [Mass/time] in 24 hour Urine or 3027035 Albumin [Mass/time] in 24 hour Urine, both needing a unit fix mg -> mg/24h that the data do not confirm. Map it once the sending lab's local code list names it														
+UNDECIDED	21792				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; no unit, value or flag on this row; it follows 21792[mg], left undecided (amounts 98-3100 mg; options 3020876 Protein or 3027035 Albumin in 24 hour Urine)														
 NOT-MAPPED	21794				0															
 UNDECIDED	21795				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it (21550: only 72 NEG), so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
 NOT-MAPPED	21799				0															
@@ -1922,7 +1922,7 @@ NOT-MAPPED	22100				0
 NOT-MAPPED	22101	umol/l	umol/l		0															
 NOT-MAPPED	22102	nmol/l	nmol/l		0															
 NOT-MAPPED	22102				0															
-NOT-MAPPED	22108	s	s		0															
+UNDECIDED	22108	s	s		0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; a time in seconds (deciles 31-57, median 37; about one result per subject in 646 subjects), no flags or reference range. Options: 3018677 aPTT in Platelet poor plasma by Coagulation assay (median above the usual Finnish APTT range) or 3036489 Thrombin time (values too long for it); nothing confirms either. Map it once the sending lab's local code list names it														
 NOT-MAPPED	22108				0															
 NOT-MAPPED	22681				0															
 NOT-MAPPED	2270				0															
@@ -2019,16 +2019,16 @@ MAPPED	5384	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALS
 NOT-MAPPED	5384				0															
 MAPPED	5385	mmol/l	mmol/l		3006576		1959-6	Bicarbonate [Moles/volume] in Blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	5385				0															
-NOT-MAPPED	5386	mmol/l	mmol/l		0															
-NOT-MAPPED	5386				0															
+MAPPED	5386	mmol/l	mmol/l		3012501		11555-0	Base excess in Blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
+MAPPED	5386				3012501		11555-0	Base excess in Blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 MAPPED	5387	°c	°c		3020891		8310-5	Body temperature	LOINC	FALSE	Body temperature	Temperature	40654162	LG33052-8	Body temperature|Temperature|Moment in time|Without specimen	°c	Body temperature not in lab2clean	°c	1	
 NOT-MAPPED	5387				0															
 MAPPED	5388	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	5388				0															
 MAPPED	5389	mmol/l	mmol/l		3006576		1959-6	Bicarbonate [Moles/volume] in Blood	LOINC	FALSE	Bicarbonate	Substance Concentration	40652704	LG2807-8	Bicarbonate|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	5389				0															
-NOT-MAPPED	5400	mmol/l	mmol/l		0															
-NOT-MAPPED	5400				0															
+MAPPED	5400	mmol/l	mmol/l		3012501		11555-0	Base excess in Blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
+MAPPED	5400				3012501		11555-0	Base excess in Blood by calculation	LOINC	FALSE	Base excess	Substance Concentration				mmol/L	lab2clean			
 MAPPED	5401	g/l	g/l		3000963		718-7	Hemoglobin [Mass/volume] in Blood	LOINC	FALSE	Hemoglobin	Mass Concentration				g/L	lab2clean	g/L	1	
 NOT-MAPPED	5401				0															
 UNDECIDED	54070				0	Local numeric code not in the national lab code list (Kuntaliitto, active codes 1001-7933) and the batch saw no name; Kanta has no unit, value or abnormal flag for it, so the analyte cannot be identified. Option: map it once the sending lab's local code list names it														
