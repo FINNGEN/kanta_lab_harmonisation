@@ -962,3 +962,19 @@ conversion leaves a third of the records 10x too low, so it is left `UNDECIDED` 
 Result: 3 case pairs MAPPED (8,495 records; `happisisältö,laskimoveri[%]` AGREE), 1 UNDECIDED (`vb-o2-sis[ml/l]`,
 15,632 records), none still in ERROR; the two empty-unit rows stay MAPPED on the new concept.
 `ERROR:PropertyUnitMismatch` -4.
+
+## Ethanol in promille (`2435887`)
+
+Pairs: `p-etoh[promille]`, `s-etoh[promille]`, `p-etanoli[promille]`, `p-etoh[promillea]` (all
+`ERROR:PropertyUnitMismatch`, on 3012920 Ethanol [Mass/volume] in Serum or Plasma, target `mg/L`).
+
+No Finnish source was found on how Finnish labs derive the promille, so the decision rests on the repo data: the
+promille values have the scale of plasma g/L (`p-etanoli[promille]` D5 2.3, against 2.31 for `s-etoh[g/l]` and
+2.40 g/L for `p-etoh[mmol/l]` x0.04607), not of a whole-blood estimate (about 15% lower). A rule on concept 3012920
+only, `promille` -> `mg/L` x1000, keeps the concept (the Blood "estimated from serum or plasma" concept 44816751 was
+not taken); `promillea` is promille in the Finnish partitive, fixed in `unitFix.tsv` for `p-etoh`, its mapping row
+removed. Confidence medium for the rule.
+
+Result: 4 pairs MAPPED (6,678 records), none UNDECIDED or still in ERROR; values not compared (no other pair of
+Group 40652963 with enough values). `ERROR:PropertyUnitMismatch` -4. The other promille pairs
+(`etanoli,plasma[promille]`, `b-etoh[promille]`, `p-etanoli[promillea]`, ...) stay NOT-MAPPED.
