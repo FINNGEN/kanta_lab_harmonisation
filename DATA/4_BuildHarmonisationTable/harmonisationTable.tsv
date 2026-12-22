@@ -9254,7 +9254,7 @@ MAPPED	fs-kol-hdl				3023602		14646-4	Cholesterol in HDL [Moles/volume] in Serum
 MAPPED	fs-kol-ldl	mmol/l	mmol/l		3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	fs-kol-ldl				3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	fs-kol/hdl				0															
-MAPPED	fs-kol/hdl/mbo				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
+MAPPED	fs-kol/hdl/mbo				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
 NOT-MAPPED	fs-kol/kol-hdl-suhde				0															
 MAPPED	fs-kolesteroli	mmol/l	mmol/l		3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	fs-kolesteroli				3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean			
@@ -9272,10 +9272,10 @@ NOT-MAPPED	fs-kolesteroli,lowdensitylipoproteiinit,65+	mmol/l	mmol/l		0
 NOT-MAPPED	fs-kolesteroli,lowdensitylipoproteiinit,suoramääritys	mmol/l	mmol/l		0															
 NOT-MAPPED	fs-kolesteroli,lowdensitylipoproteiinit,suoramääritys				0															
 NOT-MAPPED	fs-kolesteroli,lowdensitylipoproteiinitkela65	mmol/l	mmol/l		0															
-MAPPED	fs-kolesteroli/hdl-kolesteroli-suhde				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
+MAPPED	fs-kolesteroli/hdl-kolesteroli-suhde				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
 NOT-MAPPED	fs-kolesteroli/hdl-kolesteroli-suhdeosatutkimus				0															
 NOT-MAPPED	fs-kolesterolikela65	mmol/l	mmol/l		0															
-MAPPED	fs-kolesterolinjahdl-kolesterolinsuhde				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
+MAPPED	fs-kolesterolinjahdl-kolesterolinsuhde				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
 MAPPED	fs-kolestroli,highdensitylipoproteiini	mmol/l	mmol/l		3023602		14646-4	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in HDL	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	fs-kolestroli,highdensitylipoproteiini				3023602		14646-4	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in HDL	Substance Concentration				mmol/L	lab2clean			
 MAPPED	fs-kolestroli,lowdensitylipoproteiini	mmol/l	mmol/l		3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -9963,7 +9963,7 @@ MAPPED	hcvab-o/lä				3017143		16128-1	Hepatitis C virus Ab [Presence] in Serum	
 NOT-MAPPED	hcvab/lä				0															
 NOT-MAPPED	hcvabct				0															
 NOT-MAPPED	hcvnho				0															
-MAPPED	hdl-kol/kol-suhde	ratio	ratio		42868674		70200-1	Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.in HDL/Cholesterol.total	Substance Ratio				/10*3	lab2clean	/10*3	1000	
+MAPPED	hdl-kol/kol-suhde	ratio	ratio		3023884		2095-8	Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.in HDL/Cholesterol.total	Mass Ratio				1	lab2clean	1	1	
 MAPPED	hdl-kolesteroli	mmol/l	mmol/l		3023602		14646-4	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in HDL	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	hdl-kolesteroli				0															
 MAPPED	hdl/kol	%	%		3023884		2095-8	Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.in HDL/Cholesterol.total	Mass Ratio				1	lab2clean	1	0.01	
@@ -11369,14 +11369,14 @@ NOT-MAPPED	kokonaiskolesterolinjahdl-kolesterolinerotus				0
 NOT-MAPPED	kokonaiskolsterolinjahdl-kolesterolinerotus(eip)				0															
 NOT-MAPPED	kokonaisprolaktiini	mu/l	mu/l		0															
 NOT-MAPPED	kol-hdl-suhde				0															
-ERROR:PropertyUnitMismatch	kol-hdl/kol	mmol/l	mmol/l		42868674		70200-1	Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.in HDL/Cholesterol.total	Substance Ratio				/10*3	lab2clean			WrongProperty: has_property 'Substance Ratio' and UNIT 'mmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the target unit '/10*3' for has_property 'Substance Ratio' or concept_id 42868674
-MAPPED	kol.kvot				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
-ERROR:MissingConversion	kol/hdl	ratio	ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	kol/hdl		ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	kol/hdl-su	ratio	ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	kol/hdl-su		ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	kol/hdlsuh	ratio	ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	kol/hdlsuh		ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
+ERROR:PropertyUnitMismatch	kol-hdl/kol	mmol/l	mmol/l		3023884		2095-8	Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.in HDL/Cholesterol.total	Mass Ratio				1	lab2clean			WrongProperty: has_property 'Mass Ratio' and UNIT 'mmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit | MissingConversion: no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the target unit '1' for has_property 'Mass Ratio' or concept_id 3023884
+MAPPED	kol.kvot				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
+MAPPED	kol/hdl	ratio	ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kol/hdl		ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kol/hdl-su	ratio	ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kol/hdl-su		ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kol/hdlsuh	ratio	ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kol/hdlsuh		ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
 NOT-MAPPED	kol/hdlsuho1				0															
 NOT-MAPPED	kol/kol-hdl-suhde				0															
 NOT-MAPPED	kolesteroi,lowdensitylipoproteiinit,plasmasta				0															
@@ -11419,20 +11419,20 @@ MAPPED	kolesteroli,plasmasta,paastotilassa(fp-kol)				3019900		14647-2	Cholester
 MAPPED	kolesteroli-ldl	mmol/l	mmol/l		3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	kolesteroli-ldl				3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
 NOT-MAPPED	kolesteroli.itse	mmol/l	mmol/l		0															
-MAPPED	kolesteroli/hdl-kolesteroli-suhde				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
-ERROR:MissingConversion	kolesteroli/hdl-suhde	ratio	ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	kolesteroli/hdl-suhde		ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-MAPPED	kolesteroli/hdl-suhdevv65				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
+MAPPED	kolesteroli/hdl-kolesteroli-suhde				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
+MAPPED	kolesteroli/hdl-suhde	ratio	ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kolesteroli/hdl-suhde		ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kolesteroli/hdl-suhdevv65				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
 MAPPED	kolesteroli/lipidit	mmol/l	mmol/l		3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	kolesteroli/lipidit				3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean			
 NOT-MAPPED	kolesteroli/lipidit(4515fp-kol/lipidit),osatutkimus	mmol/l	mmol/l		0															
 MAPPED	kolesteroli/lipidit,osatutkimus(4515fp-kol/lipidit)	mmol/l	mmol/l		3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	kolesteroli/lipiditosatutkimus	mmol/l	mmol/l		3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 NOT-MAPPED	kolesteroli/s-lipa	mmol/l	mmol/l		0															
-ERROR:MissingConversion	kolesterolinjahdl-kolest.suhde	ratio	ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
-ERROR:MissingConversion	kolesterolinjahdl-kolest.suhde		ratio		3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								MissingConversion: concept_id 3016087 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT 'ratio' cannot be converted
+MAPPED	kolesterolinjahdl-kolest.suhde	ratio	ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
+MAPPED	kolesterolinjahdl-kolest.suhde		ratio		3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean	1	1	
 NOT-MAPPED	kolesterolinjahdl-kolesterolinsuhde	%	%		0															
-MAPPED	kolesterolinjahdl-kolesterolinsuhde				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
+MAPPED	kolesterolinjahdl-kolesterolinsuhde				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
 MAPPED	kolesteroliplasmasta	mmol/l	mmol/l		3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	kolesteroliplasmasta				3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean			
 MAPPED	kolestrolivldl	mmol/l	mmol/l		3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
@@ -22433,8 +22433,8 @@ MAPPED	s-kol-hdlosatutk.	mmol/l	mmol/l		3023602		14646-4	Cholesterol in HDL [Mol
 MAPPED	s-kol-hdlosatutk.				3023602		14646-4	Cholesterol in HDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in HDL	Substance Concentration				mmol/L	lab2clean			
 MAPPED	s-kol-ldl	mmol/l	mmol/l		3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean	mmol/L	1	
 MAPPED	s-kol-ldl				3001308		22748-8	Cholesterol in LDL [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol in LDL	Substance Concentration	40652806	LG7921-2	Cholesterol.in LDL|Substance Concentration|Moment in time|Blood, Serum or Plasma	mmol/L	lab2clean			
-MAPPED	s-kol/hdl				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
-MAPPED	s-kol/kol-hdl-suhde				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
+MAPPED	s-kol/hdl				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
+MAPPED	s-kol/kol-hdl-suhde				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
 NOT-MAPPED	s-kolaige	u/ml	u/ml		0															
 MAPPED	s-kolaige				3009795		7244-7	Cola IgE Ab [Units/volume] in Serum	LOINC	FALSE	Cola IgE	Arbitrary Concentration				10*3.[iU]/L	lab2clean			
 NOT-MAPPED	s-kolaigg				0															
@@ -22460,7 +22460,7 @@ NOT-MAPPED	s-kolesteroli,osatutkimushighdensitylipoproteiinit				0
 NOT-MAPPED	s-kolesteroli,triglyseridit	mmol/l	mmol/l		0															
 NOT-MAPPED	s-kolesteroli/hdl-kolesteroli-suhde				0															
 NOT-MAPPED	s-kolesteroli/hdl-kolesteroli-suhdeosatutkimus				0															
-MAPPED	s-kolesteroli/hdl-kolesterolisuhde				3016087		32309-7	Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Substance Ratio								
+MAPPED	s-kolesteroli/hdl-kolesterolisuhde				3011163		9830-1	Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma	LOINC	FALSE	Cholesterol.total/Cholesterol.in HDL	Mass Ratio				1	lab2clean			
 NOT-MAPPED	s-kolesterolinjahdl-kolesterolinsuhde				0															
 MAPPED	s-kolesteroliosatutkimus	mmol/l	mmol/l		3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean	mmol/L	1	
 MAPPED	s-kolesteroliosatutkimus				3019900		14647-2	Cholesterol [Moles/volume] in Serum or Plasma	LOINC	FALSE	Cholesterol	Substance Concentration				mmol/L	lab2clean			
