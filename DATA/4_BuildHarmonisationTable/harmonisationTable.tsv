@@ -14416,8 +14416,8 @@ NOT-MAPPED	oma-tni				0
 IGNORE	oma-tnt				3019800	Patient home/self-test	6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	oma-trop-2	ng/l	ng/l		0															
 IGNORE	oma-trop-2				0	Patient home/self-test														
-NOT-MAPPED	oma-tropon				0															
-NOT-MAPPED	oma-troponiini				0															
+UNDECIDED	oma-tropon				0	Suggest IGNORE (Patient home/self-test): oma- troponin code with no unit and no value (BELOW 122 of 131), like oma-trop-2[], oma-tnt[] and oma-p-tnt[] (IGNORE with this reason); if it is kept as a POC result: 1469858 Troponin T.cardiac by Rapid immunoassay (Finnish POC troponin is TnT, cobas h 232 reports <40 ng/l)														
+UNDECIDED	oma-troponiini				0	Suggest IGNORE (Patient home/self-test): oma- troponin code with no unit and no value (BELOW 183 of 213, values hidden), like oma-trop-2[], oma-tnt[] and oma-p-tnt[] (IGNORE with this reason); if it is kept as a POC result: 1469858 Troponin T.cardiac by Rapid immunoassay (Finnish POC troponin is TnT, cobas h 232 reports <40 ng/l)														
 NOT-MAPPED	oma-u-ctnh				0															
 NOT-MAPPED	oma-u-gcnh				0															
 NOT-MAPPED	oma-u-hcg-				0															
@@ -26895,11 +26895,11 @@ MAPPED	trombosyytit/pvk	e9/l	e9/l		3007461		26515-7	Platelets [#/volume] in Bloo
 MAPPED	trombosyytit/pvk				3007461		26515-7	Platelets [#/volume] in Blood	LOINC	FALSE	Platelets	Number Concentration	40654106	LG32892-8	Platelets|Number Concentration (count/vol)|Moment in time|Blood	10*9/L	lab2clean			
 NOT-MAPPED	trop-t	ng/l	ng/l		0															
 MAPPED	trop-t				3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
-NOT-MAPPED	tropo				0															
+MAPPED	tropo				3052931		48426-1	Troponin T.cardiac [Presence] in Blood	LOINC	FALSE	Troponin T.cardiac	Presence or Threshold	40653875	LG13250-2	Troponin T.cardiac|Presence or Threshold|Moment in time|Blood, Serum or Plasma		isQualitative			
 MAPPED	troponiini	ng/l	ng/l		3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
 MAPPED	troponiini				3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
-NOT-MAPPED	troponiini,pikatesti,veri	ng/l	ng/l		0															
-NOT-MAPPED	troponiini,pikatesti,veri				0															
+MAPPED	troponiini,pikatesti,veri	ng/l	ng/l		3048529		48425-3	Troponin T.cardiac [Mass/volume] in Blood	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
+MAPPED	troponiini,pikatesti,veri				3048529		48425-3	Troponin T.cardiac [Mass/volume] in Blood	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	troponiini-t(labmuu)				0															
 NOT-MAPPED	troponiini-t-pit.hoitoyksikkötekeevieritestilaitteella	ng/l	ng/l		0															
 MAPPED	troponiini-t-pit.hoitoyksikkötekeevieritestilaitteella				1469858		106734-7	Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
@@ -26907,7 +26907,7 @@ NOT-MAPPED	troponiinii	ng/l	ng/l		0
 NOT-MAPPED	troponiinii				0															
 MAPPED	troponiinii,plasmasta	ng/l	ng/l		36306105		89579-7	Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	Troponin I.cardiac	Mass Concentration				ng/L	lab2clean	ng/L	1	
 MAPPED	troponiinii,plasmasta				36306105		89579-7	Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method	LOINC	FALSE	Troponin I.cardiac	Mass Concentration				ng/L	lab2clean			
-NOT-MAPPED	troponiinimääritys,tk:ntekemä				0															
+MAPPED	troponiinimääritys,tk:ntekemä				1469858		106734-7	Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
 NOT-MAPPED	troponiinipikatesti				0															
 MAPPED	troponiinit	ng/l	ng/l		3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean	ug/L	0.001	
 MAPPED	troponiinit				3019800		6598-7	Troponin T.cardiac [Mass/volume] in Serum or Plasma	LOINC	FALSE	Troponin T.cardiac	Mass Concentration	40653874	LG19584-8	Troponin T.cardiac|Mass Concentration|Moment in time|Blood, Serum or Plasma	ug/L	lab2clean			
