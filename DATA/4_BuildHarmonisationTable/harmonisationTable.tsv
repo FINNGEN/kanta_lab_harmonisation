@@ -585,7 +585,7 @@ MAPPED	-inaagvt				3028459		5862-8	Influenza virus A Ag [Presence] in Specimen b
 MAPPED	-inabcv19				36661376		95422-2	Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel	-					panel			
 MAPPED	-inabnho				40765199		62462-7	Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A+B RNA	Presence or Threshold					isQualitative			
 MAPPED	-inabnhoho				1617384		97733-0	Influenza virus types A and B and subtypes RNA panel - Specimen by NAA with probe detection	LOINC	TRUE	Influenza virus types A and B and subtypes RNA panel	-					panel			
-NOT-MAPPED	-inabrsnho				0															
+MAPPED	-inabrsnho				36203320		85476-0	Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and Respiratory syncytial virus RNA panel	-					panel			
 MAPPED	-inabrsv				36203320		85476-0	Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and Respiratory syncytial virus RNA panel	-					panel			
 MAPPED	-inanho				3044938		34487-9	Influenza virus A RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A RNA	Presence or Threshold					isQualitative			
 MAPPED	-inanhoho				3044938		34487-9	Influenza virus A RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A RNA	Presence or Threshold					isQualitative			
@@ -628,7 +628,7 @@ NOT-MAPPED	-influenssaa,b,rsvjacovid-19nukleiinihappo(kval),osatutk.				0
 NOT-MAPPED	-influenssaa,bjacovid-19-koronavirustauti,nukleiini				0															
 NOT-MAPPED	-influenssaa,bjacovid-19-koronavirustauti,nukleiinihaponosoitus				0															
 NOT-MAPPED	-influenssaa,bjars-virus,nukleiinihappo				0															
-NOT-MAPPED	-influenssaa,bjarsv-virus,nukleiinihappo				0															
+MAPPED	-influenssaa,bjarsv-virus,nukleiinihappo				36203320		85476-0	Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection	LOINC	TRUE	Influenza virus A and B and Respiratory syncytial virus RNA panel	-					panel			
 MAPPED	-influenssaa-rna-osoitus				3044938		34487-9	Influenza virus A RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A RNA	Presence or Threshold					isQualitative			
 MAPPED	-influenssaa-virus(a/h-2009),variantti,nho(kval)				40758594		55465-9	Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A H1 2009 pandemic RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-influenssaa-virus(a/h-2009),variantti,nho(kval),vieritutkimus				0															
@@ -665,7 +665,7 @@ NOT-MAPPED	-influenssabvirus,antigeeni,vieritutkimus				0
 MAPPED	-influenssabvirus,nukleiinihappo(kval)				3038288		40982-1	Influenza virus B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus B RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-influenssabvirus,nukleiinihappo(kval),vieritutkimus				0															
 NOT-MAPPED	-influenssabvirusantigeeni,vieritutkimus				0															
-NOT-MAPPED	-influenssavirus,nukleiinihaponosoitus				0															
+MAPPED	-influenssavirus,nukleiinihaponosoitus				40765199		62462-7	Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A+B RNA	Presence or Threshold					isQualitative			
 MAPPED	-influenssavirus,nukleiinihaponosoitus.				40765199		62462-7	Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A+B RNA	Presence or Threshold					isQualitative			
 MAPPED	-influenssavirusb,nukleiinihaponositus(kval)				3038288		40982-1	Influenza virus B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus B RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-infnho.				0															
@@ -895,8 +895,8 @@ MAPPED	-microsporumaudouinii,nukleiinihappo				3965193		101773-0	Microsporum aud
 MAPPED	-microsporumaudouiniinho				3965193		101773-0	Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Microsporum audouinii DNA	Presence or Threshold					isQualitative			
 MAPPED	-microsporumcanis				3964758		101772-2	Microsporum canis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Microsporum canis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-microsporumcanis,nukleiinihappo(kval)				0															
-NOT-MAPPED	-microsporumcanis/ferrugineum,nukleiinihappo				0															
-NOT-MAPPED	-microsporumcanis/ferrugineumnho				0															
+MAPPED	-microsporumcanis/ferrugineum,nukleiinihappo				3964758		101772-2	Microsporum canis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Microsporum canis DNA	Presence or Threshold					isQualitative			
+MAPPED	-microsporumcanis/ferrugineumnho				3964758		101772-2	Microsporum canis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Microsporum canis DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-mikerik	form	form		0															
 NOT-MAPPED	-mikerik				0															
 NOT-MAPPED	-mikrobi-x,vasta-aineet				0															
@@ -1210,7 +1210,7 @@ NOT-MAPPED	-respiratorisetvirukset,nukleiinihappo				0
 NOT-MAPPED	-respiratorisetvirukset,nukleiinihappo(kval)				0															
 NOT-MAPPED	-respiratorisetvirukset,nukleiinihappo-os				0															
 MAPPED	-respiratorisetviruksetjabakteerit,nukleiinihappo				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
-NOT-MAPPED	-respiratoristenbakteeriennukleiinihaponosoitus				0															
+MAPPED	-respiratoristenbakteeriennukleiinihaponosoitus				1176256		90439-1	Atypical pneumonia pathogens panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Atypical pneumonia pathogens panel	-					panel			
 MAPPED	-respiratoristenmikrobientutkimus				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
 NOT-MAPPED	-respiratoristenvirustennukleiinihaponosoitus				0															
 NOT-MAPPED	-respiratorysyncytial-virus,nukl.happo				0															
@@ -1420,7 +1420,7 @@ NOT-MAPPED	-trichonho				0
 MAPPED	-trichophytonbenhamiae,nukleiinihappo				3965812		101765-6	Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton benhamiae (yellow) DNA	Presence or Threshold					isQualitative			
 MAPPED	-trichophytonbenhamiaenho				3965812		101765-6	Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton benhamiae (yellow) DNA	Presence or Threshold					isQualitative			
 MAPPED	-trichophytoninterdigitale,nukleiinihappo				3964938		101756-5	Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton interdigitale DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-trichophytoninterdigitale/mentagrophytesnho				0															
+MAPPED	-trichophytoninterdigitale/mentagrophytesnho				3965321		101757-3	Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton mentagrophytes DNA	Presence or Threshold					isQualitative			
 MAPPED	-trichophytoninterdigitalenho				3964938		101756-5	Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton interdigitale DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-trichophytonmentagrophytes,nukleiinihappo				0															
 NOT-MAPPED	-trichophytonmentagrophytescomplex,nukleiinihappo(kval)				0															
@@ -1429,8 +1429,8 @@ MAPPED	-trichophytonrubrum				3965727		101769-8	Trichophyton rubrum DNA [Presenc
 MAPPED	-trichophytonrubrum,nukleiinihappo				3965727		101769-8	Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton rubrum DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-trichophytonrubrum,nukleiinihappo(kval)				0															
 MAPPED	-trichophytonrubrumnho				3965727		101769-8	Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton rubrum DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-trichophytonschoenleinii/quinckeanum,nukleiinihappo				0															
-NOT-MAPPED	-trichophytonschoenleinii/quinckeanumnho				0															
+MAPPED	-trichophytonschoenleinii/quinckeanum,nukleiinihappo				3964624		101759-9	Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton schoenleinii DNA	Presence or Threshold					isQualitative			
+MAPPED	-trichophytonschoenleinii/quinckeanumnho				3964624		101759-9	Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton schoenleinii DNA	Presence or Threshold					isQualitative			
 MAPPED	-trichophytontonsurans,nukleiinihappo				3965648		101754-0	Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton tonsurans DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-trichophytontonsurans,nukleiinihappo(kval)				0															
 MAPPED	-trichophytontonsuransnho				3965648		101754-0	Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton tonsurans DNA	Presence or Threshold					isQualitative			
@@ -1451,7 +1451,7 @@ MAPPED	-trrunho				3965727		101769-8	Trichophyton rubrum DNA [Presence] in Speci
 MAPPED	-trubnho				3965727		101769-8	Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton rubrum DNA	Presence or Threshold					isQualitative			
 MAPPED	-trvaag				3025892		31978-0	Trichomonas vaginalis Ag [Presence] in Genital specimen	LOINC	FALSE	Trichomonas vaginalis Ag	Presence or Threshold					isQualitative			
 MAPPED	-trvanho				42868427		69937-1	Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichomonas vaginalis DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	-tschnho				0															
+MAPPED	-tschnho				3964624		101759-9	Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton schoenleinii DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	-tschnho(-trichophytonschoenleinii/quinckeanumnho)				0															
 NOT-MAPPED	-tsh:nmäärityksenhäiriötekijöidentoteaminenlaimennuskokeella				0															
 MAPPED	-ttonnho				3965648		101754-0	Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton tonsurans DNA	Presence or Threshold					isQualitative			
@@ -6930,7 +6930,7 @@ NOT-MAPPED	cv-kromosomitutkimus,istukka				0
 NOT-MAPPED	cv-mcc-d				0															
 NOT-MAPPED	cv-mksyn				0															
 NOT-MAPPED	cv-trinho	form	form		0															
-NOT-MAPPED	cv-trinho				0															
+MAPPED	cv-trinho				40760148		57029-1	Fetal chromosome 13+18+21+X+Y aneuploidy in Tissue by Molecular genetics method Nominal	LOINC	FALSE	Fetal chromosome 13+18+21+X+Y aneuploidy	Finding								
 NOT-MAPPED	cv-vi				0															
 NOT-MAPPED	cv19abl				0															
 MAPPED	cv19ag				36032419		96119-3	SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay	LOINC	FALSE	SARS-CoV-2 (COVID-19) Ag	Presence or Threshold					isQualitative			
@@ -10884,7 +10884,7 @@ MAPPED	influenssabvirus,nukeliinihappo(kval)				3038288		40982-1	Influenza virus
 MAPPED	influenssabvirus,nukleiinih				3038288		40982-1	Influenza virus B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus B RNA	Presence or Threshold					isQualitative			
 MAPPED	influenssabvirus,nukleiinihappo				3038288		40982-1	Influenza virus B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus B RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	influenssajarsv,nukleiinihappo-osoitusnenänielusta,päivystyksenä				0															
-NOT-MAPPED	influenssavirus,nukleiinihaponosoitus				0															
+MAPPED	influenssavirus,nukleiinihaponosoitus				40765199		62462-7	Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A+B RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	influenssavirusa,va:tcf/virus,laaj				0															
 MAPPED	influenzaavirus,nukleiinihappoosoitus				3044938		34487-9	Influenza virus A RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus A RNA	Presence or Threshold					isQualitative			
 MAPPED	influenzabvirus,nukleiinihappoosoitus				3038288		40982-1	Influenza virus B RNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Influenza virus B RNA	Presence or Threshold					isQualitative			
@@ -13344,7 +13344,7 @@ NOT-MAPPED	meh.myrkky				0
 NOT-MAPPED	mehiläisenmyrkky(i1),ige-vasta-aineet				0															
 NOT-MAPPED	meningiitti,enkefaliitti,viruksetjabakteerit,nho,likvorista				0															
 NOT-MAPPED	menopausep				0															
-NOT-MAPPED	mentagrophytescomplex,nukleiinihappo(kval)				0															
+MAPPED	mentagrophytescomplex,nukleiinihappo(kval)				3965321		101757-3	Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton mentagrophytes DNA	Presence or Threshold					isQualitative			
 MAPPED	mers-cov				706164		94501-4	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection	LOINC	FALSE	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA	Presence or Threshold					isQualitative			
 MAPPED	mers-koronavirus,nukleiinihaponosoitus(pcr)				706164		94501-4	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection	LOINC	FALSE	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	mers-koronavirus,nukleiinihappo(kval)				0															
@@ -13443,8 +13443,8 @@ NOT-MAPPED	microsporumcanis/ferrugineum,nukleiinihappo(kval),osatutk.6371				0
 NOT-MAPPED	microsporumcanis/ferrugineumnho				0															
 NOT-MAPPED	microsporumcanis/microsporumferrugineum,nukleiinihappo				0															
 MAPPED	microsporumspp.				37171787		42381000237104	Microsporum species culture qualitative result	SNOMED	FALSE	Microsporum	Presence								
-NOT-MAPPED	microsporumspp.,nho				0															
-NOT-MAPPED	microsporumspp.,nukleiinihappo(kval)				0															
+UNDECIDED	microsporumspp.,nho				0	Microsporum genus nucleic acid (one target of a dermatophyte PCR panel with trichophytonmentagrophytescomplex, trichophytonrubrumcomplex, trichophytontonsurans; no values). Options: no Microsporum sp DNA concept in the target; 3965975 Dermatophytes DNA [Presence] is broader (a Trichophyton finding is negative here); 3964758 M. canis, 3965193 M. audouinii, 3965981 M. ferrugineum DNA each cover one species														
+UNDECIDED	microsporumspp.,nukleiinihappo(kval)				0	Microsporum genus nucleic acid (one target of a dermatophyte PCR panel with trichophytonmentagrophytescomplex, trichophytonrubrumcomplex, trichophytontonsurans; no values). Options: no Microsporum sp DNA concept in the target; 3965975 Dermatophytes DNA [Presence] is broader (a Trichophyton finding is negative here); 3964758 M. canis, 3965193 M. audouinii, 3965981 M. ferrugineum DNA each cover one species														
 MAPPED	middleeastrespiratorysyndro				706164		94501-4	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection	LOINC	FALSE	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	middleeastrespiratorysyndromecoronavirus				0															
 MAPPED	middleeastrespiratorysyndromecoronavirus(mers-cov				706164		94501-4	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection	LOINC	FALSE	Middle East respiratory syndrome coronavirus (MERS-CoV) RNA	Presence or Threshold					isQualitative			
@@ -14125,7 +14125,7 @@ MAPPED	np-respiag				36304167		88137-5	Respiratory pathogens panel - Nasopharynx
 NOT-MAPPED	np-resplaa				0															
 MAPPED	np-resplaajasiscv19ag				36304167		88137-5	Respiratory pathogens panel - Nasopharynx by Immunofluorescence	LOINC	TRUE	Respiratory pathogens panel	-					panel			
 NOT-MAPPED	np-respper				0															
-NOT-MAPPED	np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)				0															
+UNDECIDED	np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)				0	Rhinovirus, enterovirus and RSV RNA panel (the long name of EnRiRSVNhO 8849, Np-Rino-entero-RS-virus, nukleiinihapon osoitus (kval); no values), as enrirsvnho[]. Options: none in the target for the 3-virus panel; 3040684 Rhinovirus+Enterovirus RNA [Presence] in Specimen covers 2 of 3 viruses; 3044254 RSV RNA [Presence] covers 1														
 NOT-MAPPED	nras/braf				0															
 MAPPED	ns-eos				3032183		50340-9	Eosinophils [Presence] in Nose by Hansel stain	LOINC	FALSE	Eosinophils	Presence or Threshold					isQualitative			
 NOT-MAPPED	ns-eosinofiilit				0															
@@ -17438,8 +17438,8 @@ IGNORE	potilasmittaringlukoosi,sensori				1091284	Patient characteristic/vital s
 NOT-MAPPED	potpit				0															
 MAPPED	povnh				1176173		90440-9	BK virus + JC virus DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	BK virus + JC virus DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	povnho				0															
-NOT-MAPPED	pp-bakteeri,nukleiinihappo(kvant),ientasku				0															
-NOT-MAPPED	pp-baktnh				0															
+UNDECIDED	pp-bakteeri,nukleiinihappo(kvant),ientasku				0	Periodontal pocket (ientasku) bacteria nucleic acid, quantitative periodontal pathogen PCR (A/N flags, no values). Options: no periodontal pathogen panel or Bacteria DNA in periodontal pocket concept in the target; 1092116 Bacteria DNA [Presence] in Specimen (as -baktnho[]) loses the panel and the quantity; 1091056 A. actinomycetemcomitans DNA covers one species														
+UNDECIDED	pp-baktnh				0	Periodontal pocket (ientasku) bacteria nucleic acid, quantitative periodontal pathogen PCR (A/N flags, no values). Options: no periodontal pathogen panel or Bacteria DNA in periodontal pocket concept in the target; 1092116 Bacteria DNA [Presence] in Specimen (as -baktnho[]) loses the panel and the quantity; 1091056 A. actinomycetemcomitans DNA covers one species														
 NOT-MAPPED	pperusverenkuvajatrombosyytit				0															
 NOT-MAPPED	pr-ekg,pitäaikaisrekisteröinti(24h),kytkentä,analysointi,lausunto				0															
 NOT-MAPPED	pr-sper-2				0															
@@ -19060,7 +19060,7 @@ MAPPED	reniini,konsentraatio	mu/l	mu/l		3011985		30895-7	Renin [Units/volume] in
 MAPPED	reniini,konsentraatio				3011985		30895-7	Renin [Units/volume] in Plasma	LOINC	FALSE	Renin	Arbitrary Concentration				10*-3.[iU]/L	lab2clean			
 MAPPED	reniini,konsentraatio,plasmasta	mu/l	mu/l		3011985		30895-7	Renin [Units/volume] in Plasma	LOINC	FALSE	Renin	Arbitrary Concentration				10*-3.[iU]/L	lab2clean	10*-3.[iU]/L	1	
 MAPPED	reniini,konsentraatio,plasmasta				3011985		30895-7	Renin [Units/volume] in Plasma	LOINC	FALSE	Renin	Arbitrary Concentration				10*-3.[iU]/L	lab2clean			
-NOT-MAPPED	resbaktnho				0															
+MAPPED	resbaktnho				1176256		90439-1	Atypical pneumonia pathogens panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Atypical pneumonia pathogens panel	-					panel			
 NOT-MAPPED	resgns-seulonta				0															
 NOT-MAPPED	resgns-vi				0															
 MAPPED	resgnsvi				21491103		78702-8	Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture	LOINC	FALSE	Multiple drug resistant gram negative organism	Presence or Identity								
@@ -19073,8 +19073,8 @@ NOT-MAPPED	respcvag				0
 NOT-MAPPED	respinf				0															
 NOT-MAPPED	respirat.virukset,suppeaag-paneeli,maripoc				0															
 MAPPED	respiratorisetbakteerit,nukl				1092116		105626-6	Bacteria DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Bacteria DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	respiratorisetbakteerit,nukleiinihaponosoitus(pcr)				0															
-NOT-MAPPED	respiratorisetbakteerit,nukleiinihappo(kval)				0															
+MAPPED	respiratorisetbakteerit,nukleiinihaponosoitus(pcr)				1176256		90439-1	Atypical pneumonia pathogens panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Atypical pneumonia pathogens panel	-					panel			
+MAPPED	respiratorisetbakteerit,nukleiinihappo(kval)				1176256		90439-1	Atypical pneumonia pathogens panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Atypical pneumonia pathogens panel	-					panel			
 MAPPED	respiratorisetmikrobit,nukle				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
 MAPPED	respiratorisetmikrobit,nukleiinihaponosoittaminen(kval)				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
 MAPPED	respiratorisetmikrobit,nukleiinihappo(kval)				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
@@ -19085,7 +19085,7 @@ NOT-MAPPED	respiratorisetvirukset,nukleiinihaponosoitus(pcr)				0
 MAPPED	respiratorisetvirukset,nukleiinihappo(kval)				706162		94499-1	Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection	LOINC	TRUE	Respiratory viral pathogens DNA and RNA panel	-					panel			
 MAPPED	respiratorisetviruksetjabakteerit,nukleiinihaponosoitus				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
 NOT-MAPPED	respiratorisetvirustennukleiinihaponosoitus				0															
-NOT-MAPPED	respiratoristenbakteereidennukleiinihaponosoitus				0															
+MAPPED	respiratoristenbakteereidennukleiinihaponosoitus				1176256		90439-1	Atypical pneumonia pathogens panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Atypical pneumonia pathogens panel	-					panel			
 NOT-MAPPED	respiratoristenmikrobiennukleiinihappo(kval),vieritutkimus				0															
 MAPPED	respiratoristenmikrobientutkimus				37021212		92143-7	Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection	LOINC	TRUE	Respiratory pathogens DNA and RNA panel	-					panel			
 MAPPED	respiratoristenvirustenantigeeni				40757376		54245-6	Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence	LOINC	FALSE	Respiratory virus Ag	Presence or Identity								
@@ -26746,7 +26746,7 @@ NOT-MAPPED	trichophytonmentagrophytes				0
 NOT-MAPPED	trichophytonmentagrophytes,nukleiinihappo				0															
 NOT-MAPPED	trichophytonmentagrophytes,nukleiinihappo(kval),osatutk.6371				0															
 MAPPED	trichophytonmentagrophytescomplex				3965321		101757-3	Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton mentagrophytes DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	trichophytonmentagrophytescomplex,nho				0															
+MAPPED	trichophytonmentagrophytescomplex,nho				3965321		101757-3	Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton mentagrophytes DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	trichophytonmentagrophytesnho				0															
 NOT-MAPPED	trichophytonrubrum				0															
 NOT-MAPPED	trichophytonrubrum,nukleiinihappo				0															
@@ -26754,14 +26754,14 @@ MAPPED	trichophytonrubrum,nukleiinihappo(kval)				3965727		101769-8	Trichophyton
 NOT-MAPPED	trichophytonrubrum,nukleiinihappo(kval),osatutk.6371				0															
 NOT-MAPPED	trichophytonrubrum/soudanense,nukleiinihappo(kval)				0															
 MAPPED	trichophytonrubrumcomplex				3965727		101769-8	Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton rubrum DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	trichophytonrubrumcomplex,nho				0															
+MAPPED	trichophytonrubrumcomplex,nho				3965727		101769-8	Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton rubrum DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	trichophytonrubrumnho				0															
 NOT-MAPPED	trichophytonschoenleinii/quinckeanum,nukleiinihaponosoitus				0															
 NOT-MAPPED	trichophytonschoenleinii/quinckeanum,nukleiinihappo(kval)				0															
 NOT-MAPPED	trichophytonspp.,nukleiinihappo(kval)				0															
 NOT-MAPPED	trichophytontonsuran,nukleiinihappo(kval)				0															
 MAPPED	trichophytontonsurans				3965648		101754-0	Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton tonsurans DNA	Presence or Threshold					isQualitative			
-NOT-MAPPED	trichophytontonsurans,nho				0															
+MAPPED	trichophytontonsurans,nho				3965648		101754-0	Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection	LOINC	FALSE	Trichophyton tonsurans DNA	Presence or Threshold					isQualitative			
 NOT-MAPPED	trichophytontonsurans,nukleiinihappo				0															
 NOT-MAPPED	trichophytontonsurans,nukleiinihappo(kval),osatutk.6371				0															
 NOT-MAPPED	trichophytontonsuransnho				0															

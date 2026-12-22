@@ -9645,7 +9645,7 @@ fp-gluk,t		3018251			7	high	Fasting glucose bcs prefix fp- (fasting) and gluk ; 
 s-turskae	u/ml	3000876			148	high	Codfish IgE Ab bcs LongName S -Turska (f3), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and ref [,0.35] ; in Serum bcs s- prefix	
 adennho		3041623			162	high	Adenovirus DNA bcs TEST_NAME 'adennho' and analyte_meaning 'Adenovirus' ; [Presence] bcs 'o', analyte_meaning '(kval)', and NEG 98% ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'	
 ngspanel		3049172			112	low	Sequence variation panel bcs ngs (next-generation sequencing) and panel in ngspanel with value_missing_p 100 ; Blood or Tissue bcs no specimen stated in ngspanel ; by Molecular genetics method bcs ngs is a molecular sequencing method	3049122 Sequencing methodology panel - Blood or Tissue by Molecular genetics method: Could reflect sequencing methodology metadata rather than sequence variation results; doubt: Specific target genes, clinical indication, and specimen are unstated in ngspanel
-resbaktnho		0			66		Code resbaktnho is a respiratory bacterial pathogens DNA panel, and the candidate list contains only viral or combined DNA and RNA respiratory panels with no bacterial-only panel.	
+resbaktnho		1176256			66		Code resbaktnho is a respiratory bacterial pathogens DNA panel, and the candidate list contains only viral or combined DNA and RNA respiratory panels with no bacterial-only panel.	
 u-laajahuume-jalääkeainetutkimus,semikvantitatiivinen		3040711			219	medium	Drugs identified bcs laajahuume-jalääkeainetutkimus ; in Urine bcs u- prefix ; no Screen or Confirmatory method stated and no semiquantitative candidate exists	42870589 Drugs of abuse panel - Urine by Screen method: Panel concept for urine drugs of abuse, though TEST_NAME includes medications and does not state Screen method; doubt: Candidates lack a semiquantitative drug and medication panel in Urine
 -influenssaa-virus,nukleiinihappo(kval)		3044938			165	high	Influenza virus A RNA bcs influenssaa-virus,nukleiinihappo ; [Presence] bcs (kval) and POS 8%, NEG 87% ; in Specimen bcs leading - (unspecified specimen) ; by NAA with probe detection bcs nukleiinihappo	
 ts-colonoskopianäytteidenhistologinentutkimus		0			271	medium	Histopathological diagnosis bcs histologinentutkimus in TEST_NAME ; no bracketed property ; in Colon Endoscopy bcs colonoskopianäytteiden in TEST_NAME ; chosen despite in_target FALSE because no in_target colon pathology concept exists in candidates	40768804 Tissue Pathology biopsy report: Tissue Pathology biopsy report is in_target TRUE and matches the ts- Tissue prefix if an in-target concept is required.
@@ -9818,7 +9818,7 @@ chlamydiatrachomatisjaneisseriagonorrhoeae,nho,limakalvoilta		40766734			171	med
 mononukleaarisetsolut,nivelneste	%	3012215			208	high	Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes (%) bcs UNIT % and deciles [6..89] ; in Synovial fluid bcs nivelneste ; no method stated in code	
 neutrofiilit+eosinofiilit,nivelneste	%	3006571			263	high	Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs UNIT %, values 10-94 and ref range [0,25] ; in Synovial fluid bcs ,nivelneste ; no method stated in code	
 ps-mrsavi		46235760			167	high	Methicillin resistant Staphylococcus aureus bcs mrsavi and analyte_meaning (metisilliiniresistenssi) ; [Presence] bcs qualitative culture with no numeric values ; in Pharynx bcs ps- prefix and prefix_meaning (Pharyngeal secretion) ; by Organism specific culture bcs vi and viljely in analyte_meaning	
--microsporumcanis/ferrugineumnho		0			180		Code tests for both Microsporum canis and Microsporum ferrugineum DNA simultaneously (nho); candidate list only offers single-species concepts (3964758 and 3965981) or the broader Dermatophytes DNA (3965975), with no combined M. canis+M. ferrugineum DNA concept.	
+-microsporumcanis/ferrugineumnho		3964758			180		Code tests for both Microsporum canis and Microsporum ferrugineum DNA simultaneously (nho); candidate list only offers single-species concepts (3964758 and 3965981) or the broader Dermatophytes DNA (3965975), with no combined M. canis+M. ferrugineum DNA concept.	
 pt-keli-xl		36660697			10	low	Celiac disease serology panel bcs keli-xl indicates an extended celiac panel ; - Serum bcs celiac panels are serum serology packages though pt- prefix is Patient	4310351 Celiac disease screen: SNOMED Celiac disease screen matches pt- (Patient) without assuming Serum; 36660558 Celiac disease IgA and HLA typing and serology panel - Blood or Tissue: If the XL celiac panel includes HLA typing alongside serology
 s-hhv6ab		3031472			146	high	Herpes virus 6 IgG and IgM panel bcs LongName 'S -Human herpes -virus 6, vasta-aineet' and 'hhv6ab' with 100% missing values alongside s-hhv6abg/s-hhv6abm ; in Serum bcs prefix 's-'	
 f-bakteeripatogeenit,nukleiinihaponosoitus(pcr)		37019628			175	medium	Gastrointestinal bacterial pathogens panel bcs bakteeripatogeenit (plural bacterial pathogens) in fecal code f- ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihaponosoitus(pcr) indicates NAA PCR, probe detection assumed	1091245 Enteric bacteria panel - Stool by NAA with probe detection: Enteric bacteria panel - Stool by NAA with probe detection is an equivalent panel concept.; doubt: pos_neg_p NEG 91% indicates laboratories sometimes report a summary negative string under this panel code.
@@ -10132,7 +10132,7 @@ reumafaktori,seerumista,paastotilassa␤		3021614			198	high	same concept as reu
 s-gliadie	u/ml	36031415			119	high	Gliadin IgE Ab bcs TEST_NAME -gliadie ; [Units/volume] bcs UNIT u/ml and values 0-0.26 matching kU/L ImmunoCAP IgE ; in Serum bcs prefix s-	
 yersiniabakteerinho		3050126			240	medium	Yersinia sp DNA bcs yersiniabakteerinho and nh ; [Identifier] bcs closest genus-level Yersinia DNA candidate though suffix o and pos_neg_p NEG 98% indicate [Presence] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh	1091300 Yersinia enterocolitica DNA [Presence] in Specimen by NAA with probe detection: Has [Presence] property matching -nho and NEG 98%, though restricts the organism to Yersinia enterocolitica rather than Yersinia sp.
 pt-konsul		0			36		not a laboratory test; pt-konsul is a clinical consultation code (konsultaatio)	
-respiratorisetbakteerit,nukleiinihaponosoitus(pcr)		0			173		No candidate represents a general respiratory bacterial pathogens DNA panel (respiratorisetbakteerit,nukleiinihaponosoitus(pcr)); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens	
+respiratorisetbakteerit,nukleiinihaponosoitus(pcr)		1176256			173		No candidate represents a general respiratory bacterial pathogens DNA panel (respiratorisetbakteerit,nukleiinihaponosoitus(pcr)); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens	
 salmonellaakteerinho		3032674			240	high	Salmonella sp DNA bcs salmonellaakteerinho (typo for salmonellabakteerinho) and nh ; [Presence] bcs suffix o and pos_neg_p NEG 97% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh	
 trichophytontonsurans		3965648			177	low	Trichophyton tonsurans DNA bcs trichophytontonsurans (DNA component unstated in code, only NAA candidate available) ; [Presence] bcs N[501] and value_missing_p 100 ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs no method-free candidate in list	doubt: TEST_NAME does not state nucleic acid, NAA method, or qualitative scale (could be fungal culture), no method-free LOINC candidate in list
 e-coomb-o	estimate	3029581			196	medium	Direct antiglobulin test bcs coomb and LongName Coombs, suora ; unspecified reagent bcs LongName mono- tai polyspesifinen antiseerumi ; [Presence] bcs -O suffix, LongName (kval), UNIT estimate and 100% missing numeric values ; on Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte	doubt: UNIT is estimate with no pos_neg_p data in this 3% unit_share slice, though the code and LongName indicate a qualitative direct antiglobulin test
@@ -10396,11 +10396,11 @@ laktaatti,koneveri	mmol/l	3047181			211	high	Lactate bcs 'laktaatti' ; [Moles/vo
 natrium,koneveri	mmol/l	3000285			211	high	Sodium bcs 'natrium' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'koneveri' (analyzer whole blood)	
 -candidaparapsilosisnho		3965992			60	medium	Candida parapsilosis DNA bcs candidaparapsilosisnho (nho = nucleic acid detection) ; [Presence] bcs nho and value_missing_p 100 ; in Specimen bcs no specimen prefix before leading hyphen ; by NAA with probe detection bcs nho indicates NAA though probe vs non-probe is unstated	doubt: Probe vs non-probe NAA detection method is not specified in -candidaparapsilosisnho.
 -cv19ag1		723477			239	medium	SARS-CoV-2 (COVID-19) Ag bcs TEST_NAME -cv19ag1 and LongName Flowflex SARS-CoV-2 Antigen rapid test ; [Presence] bcs pos_neg_p POS 1%, NEG 99% ; in Respiratory system specimen bcs no specific respiratory sub-site is stated in TEST_NAME or LongName ; by Rapid immunoassay bcs LongName states rapid test	36033641 SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay: Flowflex SARS-CoV-2 Antigen rapid test uses nasal/upper respiratory specimens, though the row text does not state Upper respiratory.
--trichophytoninterdigitale/mentagrophytesnho		0			177		TEST_NAME tests for two species simultaneously (trichophytoninterdigitale/mentagrophytesnho); candidate list only contains single-species NAA concepts (3964938, 3965321), an overly broad Dermatophytes concept (3965975), and a wrong SNOMED pair (37206834)	
+-trichophytoninterdigitale/mentagrophytesnho		3965321			177		TEST_NAME tests for two species simultaneously (trichophytoninterdigitale/mentagrophytesnho); candidate list only contains single-species NAA concepts (3964938, 3965321), an overly broad Dermatophytes concept (3965975), and a wrong SNOMED pair (37206834)	
 glukoosi,koneveri	mmol/l	3020491			211	high	Glucose bcs 'glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'koneveri' (analyzer whole blood)	
 s-ige2pöl	u/ml	3021147			95	medium	House dust IgE Ab bcs ige and pol (poly = house dust) in s-ige2pöl ; [Units/volume] bcs UNIT u/ml and value_deciles [0.01..10] ; in Serum bcs s- prefix	3002670 Multiple inhalant allergen IgE Ab [Units/volume] in Serum: 2pöl likely denotes a multi-allergen house dust mix (e.g. hx2)
 s-sikiönkehityshäiriäidenseulonta,ensimmäinen		3050129			221	medium	First trimester maternal screen panel bcs sikiönkehityshäiriäidenseulonta,ensimmäinen (ensimmäinen = 1st trimester) ; in Serum or Plasma bcs s- prefix	
--trichophytonschoenleinii/quinckeanumnho		0			177		TEST_NAME tests for two species simultaneously (trichophytonschoenleinii/quinckeanumnho); candidate list only contains single-species NAA concepts (3964624, 3966334) and an overly broad Dermatophytes concept (3965975)	
+-trichophytonschoenleinii/quinckeanumnho		3964624			177		TEST_NAME tests for two species simultaneously (trichophytonschoenleinii/quinckeanumnho); candidate list only contains single-species NAA concepts (3964624, 3966334) and an overly broad Dermatophytes concept (3965975)	
 5389	mmol/l	3006576			4	low	Bicarbonate bcs deciles [17.9..27] co-occurring with hemoglobin 5401 ; [Moles/volume] bcs UNIT is mmol/l ; in Blood bcs numeric code 5389 does not specify arterial, venous, or capillary specimen	3015235 Bicarbonate [Moles/volume] in Capillary blood: Numeric code 5389 may specifically represent capillary blood bicarbonate; 3008152 Bicarbonate [Moles/volume] in Arterial blood: Numeric code 5389 may specifically represent arterial blood bicarbonate; 3027273 Bicarbonate [Moles/volume] in Venous blood: Numeric code 5389 may specifically represent venous blood bicarbonate
 5401	g/l	3000963			4	low	Hemoglobin bcs deciles [104..159] co-occurring with bicarbonate 5389 ; [Mass/volume] bcs UNIT is g/l ; in Blood bcs numeric code 5401 does not specify arterial, venous, or capillary specimen	3006184 Hemoglobin [Mass/volume] in Capillary blood: Numeric code 5401 may specifically represent capillary blood hemoglobin; 3002173 Hemoglobin [Mass/volume] in Arterial blood: Numeric code 5401 may specifically represent arterial blood hemoglobin; 3004119 Hemoglobin [Mass/volume] in Venous blood: Numeric code 5401 may specifically represent venous blood hemoglobin
 ab-happiosapaine	kpa	3027801			252	high	Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values [6.5..18.1], ref [10,13] ; in Arterial blood bcs prefix ab-	
@@ -10476,7 +10476,7 @@ pt-luuntiheysmittaus,2kohdetta,ilmanlausuntoa		42529473			219	medium	Bone densit
 s-gangabm		3035680			148	high	Ganglioside GM1 IgM Ab bcs LongName S -Gangliosidi(Gm1), IgM-vasta-aineet ; [Units/volume] bcs BELOW 71% ; in Serum bcs s- prefix	
 p-c-reaktiivinenproteiini(kval)	mg/l	3020460			185	high	C reactive protein bcs c-reaktiivinenproteiini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 6-100 override (kval) ; in Serum or Plasma bcs p- prefix (Plasma)	
 u-omactgc		42868635			19	medium	Chlamydia trachomatis and Neisseria gonorrhoeae panel bcs ctgc in u-omactgc (no DNA panel - Urine candidate available) ; in Urine bcs prefix u- ; by NAA with probe detection bcs standard Ct/Gc NAT testing	3045281 Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection: Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection if reported as a single combined result rather than a panel
-pp-baktnh		0			159		No quantitative Bacteria DNA in Periodontal pocket concept in candidate list (only quantitative 16S rRNA in XXX.body fluid or XXX.tissue, and qualitative single-species periodontal bacteria in Specimen).	
+pp-baktnh		0	UNDECIDED	Periodontal pocket (ientasku) bacteria nucleic acid, quantitative periodontal pathogen PCR (A/N flags, no values). Options: no periodontal pathogen panel or Bacteria DNA in periodontal pocket concept in the target; 1092116 Bacteria DNA [Presence] in Specimen (as -baktnho[]) loses the panel and the quantity; 1091056 A. actinomycetemcomitans DNA covers one species	159		No quantitative Bacteria DNA in Periodontal pocket concept in candidate list (only quantitative 16S rRNA in XXX.body fluid or XXX.tissue, and qualitative single-species periodontal bacteria in Specimen).	
 pt-näesiv		0			58		code is too truncated to identify: pt- indicates Patient, but näesiv cannot be identified and no candidate matches	
 vb-het-oks		3024928			109	low	Oxygen saturation bcs oks (oximetry/oxygen saturation) in vb-het-oks ; in Venous blood bcs vb- prefix	46235392 Hemoglobin [Mass/volume] in Venous blood by Oximetry: if vb-het-oks measures hemoglobin by oximetry in venous blood; 42869600 Oxygen saturation [Pure mass fraction] in Venous blood: explicit Pure mass fraction (%) version of Oxygen saturation in Venous blood
 farmakogeneettinenpaneeli,dna-tutkimusverestä		3039049			277	medium	Pharmacogenetic DNA analysis panel bcs TEST_NAME states farmakogeneettinenpaneeli,dna-tutkimusverestä ; verestä states Blood while concept does not specify specimen	21493179 Pharmacogenomics result panel: Pharmacogenomics result panel is an alternative panel concept, though 3039049 explicitly names DNA analysis.
@@ -10715,7 +10715,7 @@ s-ebvabmo		3008105			29	high	Epstein Barr virus capsid IgM Ab bcs ebvabm in s-eb
 s-keli-t		36660697			10	low	Celiac disease serology panel bcs keli-t indicates a celiac panel ; - Serum bcs s- prefix	3034859 Tissue transglutaminase Ab panel - Serum: Tissue transglutaminase Ab panel - Serum if -t specifically denotes transglutaminase
 sikiönkehityshäiriöidenseuranta,1.trimesteri,hormonit		3050129			221	medium	First trimester maternal screen panel bcs sikiönkehityshäiriöidenseuranta,1.trimesteri,hormonit (seuranta variant for seulonta) ; in Serum or Plasma bcs hormonit in 1st trimester fetal screen is measured in maternal serum (no explicit specimen prefix)	
 tilavuus,vuorokausivirtsa	ml	3012565			227	high	Volume bcs 'tilavuus' and UNIT 'ml' (values 900-3217) ; of 24 hour Urine bcs 'vuorokausivirtsa'	
--inabrsnho		0			66	medium	Influenza virus A and B and Respiratory syncytial virus RNA panel bcs inabrsnho combines Influenza A/B and RSV ; - Specimen bcs leading - states no specimen (selected over Upper respiratory despite in_target=FALSE because no in_target Specimen concept exists) ; by NAA with probe detection bcs nho suffix indicates qualitative nucleic acid amplification	36203320 Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection: Same panel in Upper respiratory specimen, which is in_target=TRUE and has 13,580 records, if the unspecified specimen can be assumed upper respiratory.
+-inabrsnho		36203320			66	medium	Influenza virus A and B and Respiratory syncytial virus RNA panel bcs inabrsnho combines Influenza A/B and RSV ; - Specimen bcs leading - states no specimen (selected over Upper respiratory despite in_target=FALSE because no in_target Specimen concept exists) ; by NAA with probe detection bcs nho suffix indicates qualitative nucleic acid amplification	36203320 Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection: Same panel in Upper respiratory specimen, which is in_target=TRUE and has 13,580 records, if the unspecified specimen can be assumed upper respiratory.
 bm-mrd-all		1633488			27	low	Minimal residual disease bcs mrd in bm-mrd-all ; no LOINC candidate covers pan-ALL (both B-ALL and T-ALL) in Bone marrow without restricting to B-ALL and Flow cytometry	3965853 B-Cell lymphoblastic leukemia monitoring minimal residual disease detection in Blood or Marrow by Flow cytometry (FC): in_target=TRUE LOINC option if bm-mrd-all specifically monitors B-ALL by Flow cytometry; 649098 B-ALL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative: in_target=FALSE Bone marrow B-ALL flow cytometry MRD option; 645216 T-ALL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative: in_target=FALSE Bone marrow T-ALL flow cytometry MRD option
 fs-non-hdl-kolesteroli	mmol/l	42868678			206	high	Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l and deciles 2.3-4.9 ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting non-HDL candidate in list	
 s-osacdt		3025059			19	high	same concept as s-osacdt[mg/l], the TEST_NAME with a unit	
@@ -11774,7 +11774,7 @@ thc		3028064			84	medium	Tetrahydrocannabinol bcs thc in TEST_NAME ; [Presence] 
 b-aptem		3039594			71	medium	Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel bcs aptem and value_missing_p 100 ; Blood bcs prefix b-	
 cand.nativ		3047178			60	medium	Yeast bcs cand.nativ (direct microscopy for yeast/candida, no Candida microscopy candidate exists) ; [Presence] bcs pos_neg_p POS 9% NEG 86% ; in Specimen bcs no specimen stated in code ; by Wet preparation bcs nativ (unstained native wet mount)	doubt: The local name specifies Candida (cand.nativ), whereas wet-mount microscopy identifies Yeast generically and no Candida Light microscopy concept is in the candidate list.
 clue-celle		3014792			22	medium	Clue cells bcs clue-celle in TEST_NAME ; [Presence] bcs pos_neg_p POS 13%, NEG 85% ; in Vaginal fluid bcs clue cells are examined in vaginal fluid despite no prefix ; by Wet preparation bcs no method-free in-Vaginal-fluid candidate in list and wet prep is standard	3047152 Clue cells [Presence] in Specimen by Wet preparation: Uses unspecified Specimen instead of Vaginal fluid, matching the lack of specimen prefix in clue-celle.
-cv-trinho		0			159		Search returned no Chorionic villus sample molecular genetics trisomy/aneuploidy concept (only Amniotic fluid 40760156, Tissue 40760148, Blood 40760149, and Chromosome 21 FISH 42527802 are in candidates).	
+cv-trinho		40760148			159		Search returned no Chorionic villus sample molecular genetics trisomy/aneuploidy concept (only Amniotic fluid 40760156, Tissue 40760148, Blood 40760149, and Chromosome 21 FISH 42527802 are in candidates).	
 erisopimus		0			131		Not a laboratory test: 'erisopimus' in Finnish means 'special agreement/contract', an administrative or billing code with no numeric values or units.	
 leuc		3045414			12	low	Leukocytes bcs 'leuc' ; [Presence] bcs value_missing_p 100 and pos_neg_p 'NEG 3%' ; in Urine bcs no specimen stated in code, inferred from qualitative non-numeric leukocyte dipstick pattern	doubt: No specimen prefix is stated in 'leuc', so Urine is inferred rather than explicit
 natrium,verikaasuosatutk.	mmol/l	3000285			276	high	Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and deciles 134-143 ; in Blood bcs verikaasu (blood gas, without specifying arterial/venous/capillary)	
@@ -12342,7 +12342,7 @@ b-lymfosyytit,b-cd19-solut	e6/l	3010503			269	high	CD19 cells bcs b-cd19-solut i
 hoicrp	mg/l	1091617			30	medium	C reactive protein bcs crp in hoicrp ; [Mass/volume] bcs UNIT mg/l and value_deciles [7..84] ; in Serum, Plasma or Blood bcs no specimen stated in hoicrp (hoi- nursing test) ; no method stated	3020460 C reactive protein [Mass/volume] in Serum or Plasma: Serum or Plasma has 19.6M records, though hoicrp is likely whole/capillary blood.; 3051387 C reactive protein [Mass/volume] in Capillary blood: In Capillary blood if hoicrp is a capillary finger-prick POC test.
 infliksimabi	mg/l	3042299			38	medium	inFLIXimab bcs infliksimabi in TEST_NAME ; [Mass/volume] bcs UNIT is mg/l and values are 3.12-17.3 ; in Serum or Plasma bcs no specimen stated in the code, inferred from TDM practice	doubt: No specimen prefix in infliksimabi, Serum or Plasma is inferred from therapeutic drug monitoring.
 kiteet(kval)nivelneste		3050238			187	high	Crystals bcs kiteet ; [Presence] bcs (kval), value_missing_p 100 and NEG 16% ; in Synovial fluid bcs nivelneste ; by Light microscopy bcs no methodless LOINC candidate exists for synovial crystals presence	
-respiratorisetbakteerit,nukleiinihappo(kval)		0			173		No candidate represents a general respiratory bacterial pathogens DNA panel (respiratorisetbakteerit,nukleiinihappo(kval)); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens	
+respiratorisetbakteerit,nukleiinihappo(kval)		1176256			173		No candidate represents a general respiratory bacterial pathogens DNA panel (respiratorisetbakteerit,nukleiinihappo(kval)); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens	
 s-hcg-tot		3046071			195	high	same concept as s-hcg-tot[u/l], the TEST_NAME with a unit	3018171 Choriogonadotropin [Units/volume] in Serum or Plasma: Plain Choriogonadotropin [Units/volume] in Serum or Plasma is an alternative if total hCG is not separated, and UNIT is missing.
 s-piiinp		42869547			224	high	same concept as s-piiinp[ug/l], the TEST_NAME with a unit	
 solut,pleuraneste	e6/l	3041079			208	medium	Nucleated cells bcs solut in body fluid ; [#/volume] bcs UNIT e6/l and deciles [162..4080] ; in Pleural fluid bcs pleuraneste ; by Automated count bcs higher record_count among Nucleated cells candidates (method unstated in code)	40761998 Nucleated cells [#/volume] in Pleural fluid by Manual count: Nucleated cells [#/volume] in Pleural fluid by Manual count is equally possible since method is unstated in code; 3023199 Leukocytes [#/volume] in Pleural fluid: Leukocytes [#/volume] in Pleural fluid has no method qualifier if only leukocytes were counted
@@ -12486,7 +12486,7 @@ as-l/liusk	%	3008838			101	high	Granulocytes/Leukocytes bcs l/liusk (polymorphon
 as-l/yksit	%	3022764			101	high	Mononuclear cells/Leukocytes bcs l/yksit (yksitumaiset = mononuclear fraction of leukocytes) ; [%] bcs UNIT % and deciles 14-96 ; in Peritoneal fluid bcs prefix as- (ascitic fluid) ; no method stated in code	
 emäsylimäärä,koneveri	mmol/l	3012501			123	high	Base excess bcs emäsylimäärä in TEST_NAME ; in Blood bcs koneveri in TEST_NAME indicates whole blood on analyzer without arterial/venous/capillary specification ; by calculation bcs UNIT mmol/l matches	
 fs-angiotensiini-1-konvertaasi	u/l	3034780			120	high	Angiotensin converting enzyme bcs angiotensiini-1-konvertaasi in fs-angiotensiini-1-konvertaasi ; [Enzymatic activity/volume] bcs UNIT u/l and reference_ranges [9,65] ; in Serum or Plasma bcs prefix fs- (Fasting serum), no --fasting candidate available	
-np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)		0			164		No candidate covers the specific panel of Rhinovirus+Enterovirus and Respiratory syncytial virus RNA in Nasopharynx (np-rino-entero-rs-virus); Rhinovirus+Enterovirus alone (36304423) drops RSV and 21491816 is a broad DNA and RNA pathogens panel	
+np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)		0	UNDECIDED	Rhinovirus, enterovirus and RSV RNA panel (the long name of EnRiRSVNhO 8849, Np-Rino-entero-RS-virus, nukleiinihapon osoitus (kval); no values), as enrirsvnho[]. Options: none in the target for the 3-virus panel; 3040684 Rhinovirus+Enterovirus RNA [Presence] in Specimen covers 2 of 3 viruses; 3044254 RSV RNA [Presence] covers 1	164		No candidate covers the specific panel of Rhinovirus+Enterovirus and Respiratory syncytial virus RNA in Nasopharynx (np-rino-entero-rs-virus); Rhinovirus+Enterovirus alone (36304423) drops RSV and 21491816 is a broad DNA and RNA pathogens panel	
 ts-yksinkertainenhistologinentutkimus		40768804			271	medium	Pathology biopsy report bcs yksinkertainenhistologinentutkimus (simple histological examination) ; no bracketed property ; in Tissue bcs ts- prefix (Tissue)	3039150 Biopsy [Interpretation] in Specimen Narrative: Biopsy [Interpretation] in Specimen Narrative is an alternative general biopsy concept.; 4098214 Histopathology test: SNOMED Histopathology test is an alternative without assuming biopsy specifically.
 u-cr	umol/l	3035256			117	high	Chromium bcs TEST_NAME u-cr and LongName U -Kromi ; [Moles/volume] bcs UNIT umol/l and deciles 0.01-0.1 and reference_ranges AM[0,0.01] ; in Urine bcs u- prefix	
 -infl.a		37020635			97	low	Influenza virus A RNA bcs infl.a in -infl.a (RNA assumed by highest record_count 10.7M as PCR is standard; code does not state RNA vs Ag) ; [Presence] bcs POS 20% and NEG 80% ; in Respiratory system specimen bcs leading dash states no specimen ; by NAA with probe detection bcs not stated in code (highest record_count)	3002523 Influenza virus A Ag [Presence] in Specimen: If -infl.a is an antigen test rather than RNA PCR, and keeps Specimen unspecified; 1092044 Influenza virus A RNA [Presence] in Specimen: RNA [Presence] in Specimen without adding Respiratory system specimen or NAA method, though record_count=0
@@ -13020,7 +13020,7 @@ u-tutkimus1,seulonta,osavastausblo		1092452			222	medium	Blood bcs osavastausblo
 u-tutkimus1,seulonta,osavastausleu		1091414			222	medium	Leukocyte esterase bcs osavastausleu in TEST_NAME ; [Presence] bcs pos_neg_p POS 39%, NEG 27% ; in Urine bcs u- prefix ; no method bcs code does not state test strip	3000348 Leukocyte esterase [Presence] in Urine by Test strip: Urine screening leukocyte tests are typically done by test strip, and 3000348 has 121M records vs 0 for 1091414
 u-tutkimus1,seulonta,osavastausnit		3042812			222	medium	Nitrite bcs osavastausnit in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 19%, NEG 38% ; in Urine bcs u- prefix ; no method bcs code does not state test strip	3021601 Nitrite [Presence] in Urine by Test strip: Urine screening nitrite tests are typically done by test strip even when omitted from the code name
 u-tutkimus1,seulonta,osavastauspro		3037185			222	medium	Protein bcs osavastauspro in TEST_NAME ; [Presence] bcs value_missing_p 80.21 and pos_neg_p POS 24%, NEG 32% ; in Urine bcs u- prefix ; no method bcs code does not state test strip	3014051 Protein [Presence] in Urine by Test strip: Urine screening protein tests are typically done by test strip even when omitted from the code name
--influenssaa,bjarsv-virus,nukleiinihappo		0			165	medium	Influenza virus A and B and Respiratory syncytial virus RNA panel bcs influenssaa,bjarsv-virus,nukleiinihappo ; in Specimen bcs leading - (unspecified specimen) and choosing out-of-target concept over Upper respiratory specimen (36203320) which narrows the unstated specimen ; by NAA with probe detection bcs nukleiinihappo	36203320 Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection: In-target equivalent, but adds Upper respiratory specimen which is not stated by the leading - in the code.
+-influenssaa,bjarsv-virus,nukleiinihappo		36203320			165	medium	Influenza virus A and B and Respiratory syncytial virus RNA panel bcs influenssaa,bjarsv-virus,nukleiinihappo ; in Specimen bcs leading - (unspecified specimen) and choosing out-of-target concept over Upper respiratory specimen (36203320) which narrows the unstated specimen ; by NAA with probe detection bcs nukleiinihappo	36203320 Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection: In-target equivalent, but adds Upper respiratory specimen which is not stated by the leading - in the code.
 afer-cd34	e6/kg	46236971			78	high	CD34 dose in hematopoietic progenitor cell transfusion bcs afer-cd34 measures CD34+ stem cells in apheresis product ; [#/mass] per recipient body mass bcs UNIT e6/kg and values 1.71-10.96 match target_unit 10*6/kg	
 b-hnpcy-d		46235504			278	high	MSH2+MLH1+MSH6 limited to known familial mutations bcs LongName 'MLH1-, MSH2- tai MSH6-geenin yksittäisen mutaation DNA-tutkimus' ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'	
 b-lmark		3966204			122	medium	Leukemia and lymphoma immunophenotyping bcs b-lmark and analyte_meaning Immunofenotyypitys, veritauti ; in Specimen Document bcs generic specimen concept when Blood-specific concept is absent ; by Flow cytometry (FC) bcs standard method for immunophenotyping though not explicit in b-lmark	doubt: TEST_NAME specifies Blood (b-) and does not explicitly state FC in the string.
@@ -14144,7 +14144,7 @@ l-erblast		3034708			114	high	same concept as l-erblast[u/100leuk], the TEST_NAM
 leukosyytit,erittelylaskentamanuaalisesti		37174417			264	medium	Differential count of white blood cells bcs TEST_NAME 'leukosyytit,erittelylaskenta' with no unit or values ; by manual method bcs 'manuaalisesti' ; no specimen stated in the code matching this specimen-free SNOMED concept	42870588 Differential panel, method unspecified - Blood: LOINC Blood differential panel (method unspecified) if Blood is the intended specimen and LOINC is preferred despite missing manual method
 pt-glomerulussuodosnopeus,estimoituckd-epikaava		40764999			199	medium	Glomerular filtration rate bcs pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] and /1.73 sq M bcs ABOVE 80% quantitative censoring and Finnish CKD-EPI eGFR convention ; in Serum, Plasma or Blood bcs prefix pt- ; by Creatinine-based formula (CKD-EPI) bcs ckd-epikaava in TEST_NAME	doubt: No UNIT or numeric deciles in extract, quantity inferred from name and ABOVE 80%
 pt-kelilaa		36660697			10	low	Celiac disease serology panel bcs kelilaa indicates an extended celiac panel (laaja) ; - Serum bcs celiac panels are serum serology packages though pt- prefix is Patient	4310351 Celiac disease screen: SNOMED Celiac disease screen avoids assuming Serum when prefix is pt-; 36660558 Celiac disease IgA and HLA typing and serology panel - Blood or Tissue: If the extended celiac panel includes HLA typing alongside serology
-respiratoristenbakteereidennukleiinihaponosoitus		0			173		No candidate represents a general respiratory bacterial pathogens DNA panel (respiratoristenbakteereidennukleiinihaponosoitus); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens	
+respiratoristenbakteereidennukleiinihaponosoitus		1176256			173		No candidate represents a general respiratory bacterial pathogens DNA panel (respiratoristenbakteereidennukleiinihaponosoitus); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens	
 s-golimumabi	mg/l	36304617			38	medium	Golimumab bcs golimumabi in TEST_NAME ; [Mass/volume] bcs UNIT is mg/l and values are 0.4-4.9 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs no methodless LOINC candidate exists	doubt: Immunoassay method is not explicitly stated in s-golimumabi.
 tthnaisentutkimuspaketti		4101715			218	low	General health panel bcs tthnaisentutkimuspaketti occupational health women's screening bundle ; exact sex-specific analytes not stated in code	doubt: Local sex-specific occupational health checkup bundle with unspecified analytes and no exact sex-specific panel in candidates.
 u-ds5		40768439			130	high	Drugs of abuse 5 panel bcs ds5 (drug screen 5) ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen)	3021257 Drugs of abuse 5 panel - Urine: Methodless 5-panel variant with higher record count
@@ -14253,7 +14253,7 @@ u-veri-0		1092452			76	medium	Blood bcs veri ; [Presence] bcs -0 (for -O qualita
 -epidermophytonfloccosum,nukleiinihappo		3965492			177	high	Epidermophyton floccosum DNA bcs epidermophytonfloccosum and nukleiinihappo ; [Presence] bcs pos_neg_p NEG 100% and N[21] with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo	
 -mar-iga		1091215			53	medium	Spermatozoa IgA Ab bcs -mar-iga (Mixed Antiglobulin Reaction for IgA) ; ratio (%) bcs MAR test is reported as % bound spermatozoa and pos_neg_p shows BELOW 9% ; in Semen bcs MAR antisperm antibody test is performed on semen (no specimen prefix in code)	3043733 Spermatozoa IgA Ab [Presence] in Semen: Unit is missing and value_missing_p is 100, so if reported qualitatively as presence/absence rather than a % threshold, [Presence] in Semen would fit.
 -microsporumaudouinii,nukleiinihappo		3965193			180	high	Microsporum audouinii DNA bcs microsporumaudouinii,nukleiinihappo ; [Presence] bcs NEG 100% and N[21] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo states NAA	
--microsporumcanis/ferrugineum,nukleiinihappo		0			180		Code tests for both Microsporum canis and Microsporum ferrugineum DNA simultaneously; candidate list only offers single-species concepts (3964758 and 3965981) or the broader Dermatophytes DNA (3965975), with no combined M. canis+M. ferrugineum DNA concept.	
+-microsporumcanis/ferrugineum,nukleiinihappo		3964758			180		Code tests for both Microsporum canis and Microsporum ferrugineum DNA simultaneously; candidate list only offers single-species concepts (3964758 and 3965981) or the broader Dermatophytes DNA (3965975), with no combined M. canis+M. ferrugineum DNA concept.	
 -trichophytonbenhamiae,nukleiinihappo		3965812			177	medium	Trichophyton benhamiae (yellow) DNA bcs trichophytonbenhamiae and nukleiinihappo with yellow clade as default European strain ; [Presence] bcs pos_neg_p NEG 100% and N[21] ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo	3966285 Trichophyton benhamiae (Afr.) DNA [Presence] in Specimen by NAA with probe detection: TEST_NAME does not specify (yellow) vs (Afr.) clade of Trichophyton benhamiae
 -trichophytoninterdigitale,nukleiinihappo		3964938			177	medium	Trichophyton interdigitale DNA bcs trichophytoninterdigitale and nukleiinihappo ; [Presence] bcs N[21] and value_missing_p 100 (no kval/o suffix or pos_neg_p) ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo	
 -trichophytontonsurans,nukleiinihappo		3965648			177	high	Trichophyton tonsurans DNA bcs trichophytontonsurans and nukleiinihappo ; [Presence] bcs pos_neg_p NEG 100% and N[21] ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo	
@@ -15145,7 +15145,7 @@ happamuusaste,seerumi		0
 kreatiini,hoitoyksikönvieritesti,veri		0						
 leukosyytit,erittelylaskenta,pleuranesteestä		0						
 m-komponentti-1,seerumista		0						
-microsporumspp.,nho		0						
+microsporumspp.,nho		0	UNDECIDED	Microsporum genus nucleic acid (one target of a dermatophyte PCR panel with trichophytonmentagrophytescomplex, trichophytonrubrumcomplex, trichophytontonsurans; no values). Options: no Microsporum sp DNA concept in the target; 3965975 Dermatophytes DNA [Presence] is broader (a Trichophyton finding is negative here); 3964758 M. canis, 3965193 M. audouinii, 3965981 M. ferrugineum DNA each cover one species				
 neutrofiilit+eosinofiilit,askitesneste	%	0						
 p-epstein-barrvirus,nukleiinihappo,kvantitatii		0						
 p-jgluk	mmol/l	0						
@@ -15162,9 +15162,9 @@ s-rhevb3e	u/ml	0
 s-risperidoninja9-hydroksirisperidoninsumma		0						
 spr,näytteenlausuntovastaus		0						
 testosteroni,vapaalaskettu(s-testovl)		0						
-trichophytonmentagrophytescomplex,nho		0						
-trichophytonrubrumcomplex,nho		0						
-trichophytontonsurans,nho		0						
+trichophytonmentagrophytescomplex,nho		3965321						
+trichophytonrubrumcomplex,nho		3965727						
+trichophytontonsurans,nho		3965648						
 u-hcg	iu/l	0						
 ureaplasmaparvum,nukleiinihappo(kval)		0						
 verenvalkosolujenerittelylaskenta		0						
@@ -15290,7 +15290,7 @@ u-cot	ug/l	0
 u-kemsbil		0						
 verialtistus,tutkimuksetverenlähteestä		0						
 -baktlm		0						
--influenssavirus,nukleiinihaponosoitus		0						
+-influenssavirus,nukleiinihaponosoitus		40765199						
 -parenho		0						
 -toimitusmaksudiagnostisillelainapyynnöille		0						
 9944ts-ngssca1		0						
@@ -16172,7 +16172,7 @@ li-sameuss		0
 li-väri-o		0						
 li-väri-s		0						
 ly-tbspppd	sp/e6lym	0						
-mentagrophytescomplex,nukleiinihappo(kval)		0						
+mentagrophytescomplex,nukleiinihappo(kval)		3965321						
 mononukleaarisetsolut,askitesneste		0						
 normetanefriini	nmol/l	0						
 p-gluk120		0						
@@ -16222,7 +16222,7 @@ hydroksi-indolyyliasetaatti(5-)	nmol/l	0
 kssoluvi		0						
 ly-cd4-8-		0						
 ly-tbspota	sp/e6lym	0						
-microsporumspp.,nukleiinihappo(kval)		0						
+microsporumspp.,nukleiinihappo(kval)		0	UNDECIDED	Microsporum genus nucleic acid (one target of a dermatophyte PCR panel with trichophytonmentagrophytescomplex, trichophytonrubrumcomplex, trichophytontonsurans; no values). Options: no Microsporum sp DNA concept in the target; 3965975 Dermatophytes DNA [Presence] is broader (a Trichophyton finding is negative here); 3964758 M. canis, 3965193 M. audouinii, 3965981 M. ferrugineum DNA each cover one species				
 nannizziagypseum,nukleiinihappo(kval)		0						
 p-antifaktorix-ak.(frag.hepar.estovaikut)		0						
 p-glukoosipotilaanomallamittarilla	mmol/l	0						
@@ -17541,7 +17541,7 @@ nu-7c-porf	nmol/l	0
 p-lupusantigoakulantti(trombot-paketti)		0						
 padpak1		0						
 patol.lisälausunto		0						
-pp-bakteeri,nukleiinihappo(kvant),ientasku		0						
+pp-bakteeri,nukleiinihappo(kvant),ientasku		0	UNDECIDED	Periodontal pocket (ientasku) bacteria nucleic acid, quantitative periodontal pathogen PCR (A/N flags, no values). Options: no periodontal pathogen panel or Bacteria DNA in periodontal pocket concept in the target; 1092116 Bacteria DNA [Presence] in Specimen (as -baktnho[]) loses the panel and the quantity; 1091056 A. actinomycetemcomitans DNA covers one species				
 pt-kons-2		0						
 ribonukleoproteiini,nukleaarinen,vasta-aineet,seerumista	u/ml	0						
 s-aldolaasi	u/l	0						
@@ -17752,7 +17752,7 @@ ylipainonlaajaseuranta		0
 -rbaknho		0						
 -respiratorisetvirukset,nukleiinihappo		0						
 -scopulasiopsisbrevicaulis,nukleiinihappo		0						
--trichophytonschoenleinii/quinckeanum,nukleiinihappo		0						
+-trichophytonschoenleinii/quinckeanum,nukleiinihappo		3964624						
 10101ts-ngscomp		0						
 14638	nmol/l	0						
 ab-hetasel		0						
@@ -19325,7 +19325,7 @@ immunoglobuliinim	g/l	0
 influenssaarna-osoitus(h1n1)		0						
 influenssaavirus,antigeeni,vieritutkimus		0						
 influenssabvirus,antigeeni,vieritutkimus		0						
-influenssavirus,nukleiinihaponosoitus		0						
+influenssavirus,nukleiinihaponosoitus		40765199						
 itsetehtäväp-crp+hb		0						
 kalium,vieritesti		0						
 kokoeksomi(wes),vanhemmannäytesikiönprenataalitutkimustavarten		0						
@@ -19548,7 +19548,7 @@ veriryhmäkortti		0
 -desialotransferriini	mg/l	0						
 -korni63		0						
 -mycoplasmapneumoniaenukleiinihaponos.		0						
--respiratoristenbakteeriennukleiinihaponosoitus		0						
+-respiratoristenbakteeriennukleiinihaponosoitus		1176256						
 -rsvadenag		0						
 21686		0						
 ab-heelmet		0						
@@ -21497,7 +21497,7 @@ välimuotoisetepiteelit,virtsansolujenerittelylaskenta		0
 -pandnho		0						
 -sbrenho		0						
 -troptqpik		0						
--tschnho		0						
+-tschnho		3964624						
 1.savuk		0						
 10115ts-oncotype		0						
 11609		0						
