@@ -409,6 +409,7 @@ ghb-a1c(vo.hoitaja)		aa46947	Manual mapping differences	HbA1c reported as IFCC (
 ghb-a1c(vo.hoitaja)	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 ghbpika	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 glukoosinpikamittaus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+gt-cdt-ind		93cd6d8	Map NOT-MAPPED by records	Combined GGT-CDT index (deciles 2.7-5.3, ref <3.5/<4); no GGT-CDT index concept in the target	high	1
 happi		0755520				
 happi	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to %	high	1
 happi	l	e97fdba	Fix errors one by one	A flow rate cannot be in l: deciles 1-6 are oxygen flow in l/min; unit fixed to l/min and target unit set to L/min	high	1
@@ -434,6 +435,7 @@ hoighb-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol)
 hoihba1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoitajienhemoglobiini-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoitajienhemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
 kardiolipiini,iggvasta-aineet,plasma	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 kardiolipiini,igmvasta-aineet,plasma	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 keuhkoahtaumatautiriski(tupakoivilla)		bcf6a10	Map NOT-MAPPED by records	COPD risk group (smokers) of the blood-test risk report; the target has no COPD risk concept; left undecided, Suggest IGNORE as an option	high	1
@@ -504,6 +506,7 @@ oma-na+(natrium)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no 
 oma-pco2(hiilidioksidiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
 oma-phepoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 oma-po2(happiosapaine)epoc	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to kpa, checked against the deciles	high	1
+otettujenpurkkien/putkienlkm	u	93cd6d8	Map NOT-MAPPED by records	Number of tubes/containers taken, not a lab result; the unitless row is IGNORE (Sample collection/processing code); Suggest IGNORE	high	1
 p-apcres.	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 p-aptt.		05bd082	Manual mapping differences	The batch concept 3013466 aPTT in Blood by Coagulation assay was in ERROR; took the hand mapping's 3018677 aPTT in Platelet poor plasma by Coagulation assay, which has no error	medium	1
 p-aptt.	s	05bd082				
@@ -519,6 +522,7 @@ p-ebvnh	gekv/ml	3006e50	Batch error fixing	Unit gekv/ml had no rule for Number C
 p-etanoli	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match plasma g/L)	medium	1
 p-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match plasma g/L of p-etoh[mmol/l])	medium	1
 p-etoh	promillea	2435887	Fix errors one by one	promillea is promille in the Finnish partitive; unitFix to promille, mapped through the p-etoh[promille] row with the new x1000 rule	high	1
+p-fs-mix		93cd6d8	Map NOT-MAPPED by records	Factor-sensitive aPTT 1:1 mix of the LA panel (p-fs on aPTT.lupus insensitive, p-fsl-mix on the LA mix); mapped to the factor-sensitive aPTT 1:1 PNP concept	medium	1
 p-fviiikr	%	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to %	high	1
 p-gluk	mmol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
 p-gluk-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
@@ -539,6 +543,8 @@ p-kopept	pmol/l	6c08596	Fix errors one by one	The SNOMED copeptin concept had no
 p-krea	umol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol' is not the unit of the values; unitFix to umol/l, checked against the deciles	high	1
 p-la2		0755520				
 p-la2	s	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to s	high	1
+p-la2-mix		93cd6d8	Map NOT-MAPPED by records	dRVVT confirm 1:1 mix in seconds; the target has no dRVVT excess phospholipid with 1:1 PNP concept	high	1
+p-lam/m		93cd6d8	Map NOT-MAPPED by records	Lupus anticoagulant mixing ratio (deciles 1.02-1.28); the target has no LA mix ratio concept	medium	1
 p-luakptt		0755520				
 p-luakptt	ratio	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1 and rule Relative time ratio to 1	medium	1
 p-luakrvv		0755520	Batch error fixing	Non-LOINC concept; remapped to 3033295 with target 1, like p-luakrvv[ratio]	medium	1
@@ -718,6 +724,7 @@ sydäninfarktiriski		bcf6a10	Map NOT-MAPPED by records	Myocardial infarction ris
 sydäninfarktiriski,vertailu		bcf6a10	Map NOT-MAPPED by records	Risk compared with people of the same age and sex; a relative risk group with no value and no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix errors one by one	osuus is a fraction (deciles 0.09-0.43); unit fixed to ratio as fs-trfesat[osuus->ratio], converted x100 to %	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
+troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
 ts-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 ts-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 ts-pad-4		3ef4328	Manual mapping differences	Histopathology of tissue: the LOINC Tissue Pathology biopsy report, as in the hand mapping, rather than a non-LOINC procedure concept	medium	1
@@ -790,6 +797,7 @@ virtsanliuskakoe(labmuu),osavastausu-leuk-o	1	47c88f3	Fix errors one by one	'1' 
 virtsanliuskakoe(labmuu),osavastausu-nitr-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 virtsanliuskakoe(labmuu),osavastausu-prot-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
+virtsansolujenhl7-siirtoon	e6/l	93cd6d8	Map NOT-MAPPED by records	Name does not say which urine cell is counted; values resemble epithelial cells (3000850, tested AGREE) but the analyte needs a Finnish lab to confirm	medium	1
 vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-cl	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-hco3st		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
