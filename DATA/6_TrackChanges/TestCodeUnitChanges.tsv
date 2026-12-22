@@ -333,6 +333,7 @@ bio-nla-p		8d96b3e	Map NOT-MAPPED by records	Biobank plasma sample of the bio-nl
 bio-nla-s		8d96b3e	Map NOT-MAPPED by records	Biobank serum sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bioneuvola		8d96b3e	Map NOT-MAPPED by records	Biobank sample taken at a maternity clinic, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 biopdna		8d96b3e	Map NOT-MAPPED by records	Biobank DNA sample, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
+bl-bal		968d3a2	Map NOT-MAPPED by records	Hospital-specific BAL group order of varying content; options are 3044045 as bl-bal-1[] or Suggest IGNORE (Bundled test package)	medium	1
 bm-blapcr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-fuus-mr		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
@@ -661,6 +662,7 @@ pt-biomam		1a35f53	Map NOT-MAPPED by records	Patient biobank sampling code (biom
 pt-bmi	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
 pt-eeg-3		2881467	Map NOT-MAPPED by records	Very demanding EEG recording, a neurophysiology procedure, not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-enmg-2[]	high	1
 pt-eeg-tav		2881467	Map NOT-MAPPED by records	Awake EEG recording, a neurophysiology procedure, not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-enmg-2[]	high	1
+pt-eeg-ud2		968d3a2	Map NOT-MAPPED by records	Demanding sleep-deprivation EEG (KNF 6276), a neurophysiology procedure; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-eeg-tav[]	high	1
 pt-erist		1a35f53	Map NOT-MAPPED by records	Patient isolation status, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	high	1
 pt-fdg-pet		2881467	Map NOT-MAPPED by records	18F-FDG PET imaging, not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet[]	high	1
 pt-fibrosis-4indeksi	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
@@ -673,15 +675,20 @@ pt-krea-cl		81a409f	Batch error fixing	Clearance with no duration in the name; r
 pt-krea-cl	ml/s/173	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
 pt-krea-cl	ml/s/173m2	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
 pt-lisäla2		1a35f53	Map NOT-MAPPED by records	Additional statement 2, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as pt-lisälau[]	high	1
+pt-luustog		968d3a2	Map NOT-MAPPED by records	Nuclear medicine bone scintigraphy, imaging not a lab result; Suggest IGNORE (Diagnostic procedure, not lab test) as pt-psmapet[]	high	1
 pt-miesl		1a35f53	Map NOT-MAPPED by records	Code not identified (no LongName, unit or value, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
 pt-nottopä		1a35f53	Map NOT-MAPPED by records	On-call sampling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as nottopkl[]	high	1
 pt-näytteensaapuminenjakäsittely		1a35f53	Map NOT-MAPPED by records	Sample arrival and handling, not a lab result; Suggest IGNORE (Sample collection/processing code)	high	1
+pt-obd-his		968d3a2	Map NOT-MAPPED by records	Histology of a clinical autopsy, not a lab result; Suggest IGNORE (Procedure concept, not a measurement) as pt-obd-1[]	high	1
 pt-paino		e97fdba				
 pt-paino	kg	e97fdba	Fix errors one by one	The body weight concepts had no target unit (not in lab2clean); target unit set to kg with a Mass kg -> kg rule	high	1
 pt-pituus	cm	e97fdba	Fix errors one by one	Body height had no target unit (not in lab2clean); target unit set to cm with a Length cm -> cm rule	high	1
+pt-pol-eil		968d3a2	Map NOT-MAPPED by records	Code not identified (not in the national KNF list); options are Polysomnography panel as pt-pol[] or Suggest IGNORE as pt-pol-as[]	medium	1
 pt-pulssi	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
 pt-syke	times/min	e97fdba	Fix errors one by one	Heart rate had no target unit (not in lab2clean); target unit set to /min with a Number Rate times/min -> /min rule	high	1
+pt-syn		968d3a2	Map NOT-MAPPED by records	Code not identified (no LongName, value or Finnish source); no concept can be chosen	medium	1
 pt-utp-1		141db0b	Map NOT-MAPPED by records	First of the pt-utp-1/2/3 series (same N/A/AA flags, no value); mapped to the polysomnography panel of pt-utp-2[] and pt-utp-3[]	low	2
+pt-uvb		968d3a2	Map NOT-MAPPED by records	UVB phototherapy, a treatment (about 19 sessions per subject); Suggest IGNORE (Procedure concept, not a measurement)	high	1
 pt-v		1a35f53	Map NOT-MAPPED by records	Code not identified (pt- prefix and a single letter, no value, no Finnish source); a person must identify it	high	1
 pt-vainaja		8d96b3e	Map NOT-MAPPED by records	Deceased patient (vainaja) handling code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
 pt-vartig		8d96b3e	Map NOT-MAPPED by records	Code not identified (no LongName, unit, value or flag, no Finnish source); a person must identify it before mapping or IGNORE	medium	1
@@ -884,6 +891,7 @@ tif1y,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-TIF1-gamma of the myosi
 transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	8455fb3	Fix errors one by one	osuus is a fraction (deciles 0.09-0.43); unit fixed to ratio as fs-trfesat[osuus->ratio], converted x100 to %	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
+ts-colseul		968d3a2	Map NOT-MAPPED by records	Histology of colonoscopy samples of colorectal cancer screening (6606 Ts-ColSeul); no colon pathology report in the target, so mapped to Tissue Pathology biopsy report as ts-padcolo[]	medium	1
 ts-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
 ts-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 ts-pad-4		3ef4328	Manual mapping differences	Histopathology of tissue: the LOINC Tissue Pathology biopsy report, as in the hand mapping, rather than a non-LOINC procedure concept	medium	1
