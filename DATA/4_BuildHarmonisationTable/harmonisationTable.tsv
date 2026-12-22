@@ -5054,7 +5054,7 @@ MAPPED	b-pvk	g/l	g/l		3003338		28540-3	MCHC [Entitic Mass/volume] in Red Blood C
 ERROR:PropertyUnitMismatch	b-pvk	paketti	paketti		40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			WrongProperty: has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit
 MAPPED	b-pvk	pg	pg		3035941		28539-5	MCH [Entitic mass]	LOINC	FALSE	Hemoglobin	Entitic mass				pg	lab2clean	pg	1	
 NOT-MAPPED	b-pvk	ph	ph		0															
-MAPPED	b-pvk				3002385		30385-9	Erythrocyte [DistWidth] in Red Blood Cells	LOINC	FALSE	Observation	DistWidth				%	lab2clean			
+MAPPED	b-pvk				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk(pi)				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+eo				40761511		58410-2	CBC panel - Blood by Automated count	LOINC	TRUE	CBC panel	-					panel			
 MAPPED	b-pvk+kd				40760140		57021-8	CBC W Auto Differential panel - Blood	LOINC	TRUE	CBC W Auto Differential panel	-					panel			
@@ -8256,9 +8256,9 @@ ERROR:MissingConversion	f-hhb	ug/g	ug/g		3024966		27396-1	Hemoglobin.gastrointes
 MAPPED	f-hhb				3024966		27396-1	Hemoglobin.gastrointestinal [Mass/mass] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Mass Content				/10*9	lab2clean			
 MAPPED	f-hhb-1				40761014		57905-2	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --1st specimen	LOINC	FALSE	Hemoglobin.gastrointestinal.lower^1st specimen	Presence or Threshold					isQualitative			
 MAPPED	f-hhb-2				40759611		56490-6	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --2nd specimen	LOINC	FALSE	Hemoglobin.gastrointestinal.lower^2nd specimen	Presence or Threshold					isQualitative			
-MAPPED	f-hhb-o	estimate	estimate		3012471		29771-3	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay	LOINC	FALSE	Hemoglobin.gastrointestinal.lower	Presence or Threshold					isQualitative		1	
+MAPPED	f-hhb-o	estimate	estimate		3016251		2335-8	Hemoglobin.gastrointestinal [Presence] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Presence or Threshold	40653103	LG7849-5	Hemoglobin.gastrointestinal|Presence or Threshold|Moment in time|Stool		isQualitative		1	
 NOT-MAPPED	f-hhb-o	form	form		0															
-MAPPED	f-hhb-o				3012471		29771-3	Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay	LOINC	FALSE	Hemoglobin.gastrointestinal.lower	Presence or Threshold					isQualitative			
+MAPPED	f-hhb-o				3016251		2335-8	Hemoglobin.gastrointestinal [Presence] in Stool	LOINC	FALSE	Hemoglobin.gastrointestinal	Presence or Threshold	40653103	LG7849-5	Hemoglobin.gastrointestinal|Presence or Threshold|Moment in time|Stool		isQualitative			
 NOT-MAPPED	f-hhb-o1				0															
 NOT-MAPPED	f-hhb-o2				0															
 NOT-MAPPED	f-hhb-o3				0															
@@ -27094,7 +27094,7 @@ MAPPED	ts-pad-2tu				4098214		252416005	Histopathology test	SNOMED	FALSE
 MAPPED	ts-pad-3				4098214		252416005	Histopathology test	SNOMED	FALSE										
 MAPPED	ts-pad-3co				4098214		252416005	Histopathology test	SNOMED	FALSE										
 IGNORE	ts-pad-3tu				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
-MAPPED	ts-pad-4				4098214		252416005	Histopathology test	SNOMED	FALSE										
+MAPPED	ts-pad-4				40768804		66121-5	Tissue Pathology biopsy report	LOINC	FALSE	Pathology biopsy report	Finding								
 IGNORE	ts-pad-4tu				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 IGNORE	ts-pad-5				4098214	Histology/pathology procedure	252416005	Histopathology test	SNOMED	FALSE										
 MAPPED	ts-pad-5tu				4098214		252416005	Histopathology test	SNOMED	FALSE										
@@ -27713,8 +27713,8 @@ MAPPED	u-bup				3007463		3414-0	Buprenorphine [Presence] in Urine	LOINC	FALSE	Bu
 NOT-MAPPED	u-bup-hy				0															
 NOT-MAPPED	u-bupr-o				0															
 MAPPED	u-bupre-0				3007463		3414-0	Buprenorphine [Presence] in Urine	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative			
-MAPPED	u-bupre-o	estimate	estimate		3007463		3414-0	Buprenorphine [Presence] in Urine	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative		1	
-MAPPED	u-bupre-o				3007463		3414-0	Buprenorphine [Presence] in Urine	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative			
+MAPPED	u-bupre-o	estimate	estimate		1001926		93494-3	Buprenorphine [Presence] in Urine by Screen method	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative		1	
+MAPPED	u-bupre-o				1001926		93494-3	Buprenorphine [Presence] in Urine by Screen method	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative			
 MAPPED	u-buprect				3014603		16208-1	Buprenorphine [Presence] in Urine by Confirmatory method	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative			
 MAPPED	u-buprenorfiini(kval)				3007463		3414-0	Buprenorphine [Presence] in Urine	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative			
 MAPPED	u-buprenorfiini(kval),virtsasta				3007463		3414-0	Buprenorphine [Presence] in Urine	LOINC	FALSE	Buprenorphine	Presence or Threshold					isQualitative			
@@ -28918,7 +28918,7 @@ NOT-MAPPED	u-siitt.	e6/ml	e6/ml		0
 MAPPED	u-sokeristix				3009261		25428-4	Glucose [Presence] in Urine by Test strip	LOINC	FALSE	Glucose	Presence or Threshold	40656147	LG35248-0	Glucose|Presence or Threshold|Urine		isQualitative			
 MAPPED	u-solu				3022113		24365-9	Urinalysis microscopic panel - Urine sediment	LOINC	TRUE	Urinalysis microscopic panel	-					panel			
 MAPPED	u-solu,osatutkimus				40761539		58438-3	Cells [Type] in Urine sediment by Light microscopy	LOINC	FALSE	Cells	Type								
-MAPPED	u-solu.				3022113		24365-9	Urinalysis microscopic panel - Urine sediment	LOINC	TRUE	Urinalysis microscopic panel	-					panel			
+MAPPED	u-solu.				40761535		58434-2	Cells panel - Urine sediment	LOINC	TRUE	Cells panel	-					panel			
 MAPPED	u-solut	e6/l	e6/l		3029287		50554-5	Urinalysis microscopic panel [#/volume] - Urine by Automated count	LOINC	TRUE	Urinalysis microscopic panel	Number Concentration					panel			
 NOT-MAPPED	u-solut	u/field	u/field		0															
 MAPPED	u-solut				3022113		24365-9	Urinalysis microscopic panel - Urine sediment	LOINC	TRUE	Urinalysis microscopic panel	-					panel			
