@@ -32,6 +32,7 @@ ap-cl		b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Mo
 ap-cl	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3031248 Chloride [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3014576 Chloride [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk		b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
 ap-gluk	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3044242 Glucose [Moles/volume] in Arterial blood was in ERROR:SpecimenMismatch; took the hand mapping's 3013826 Glucose [Moles/volume] in Serum or Plasma, which has no error	medium	1
+ap-hco3st	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 ap-k		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 ap-k	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 ap-kalium		05bd082	Manual mapping differences	The batch concept 3043409 Potassium [Moles/volume] in Arterial blood was in ERROR; took the hand mapping's 3023103 Potassium [Moles/volume] in Serum or Plasma, which has no error	medium	1
@@ -47,7 +48,8 @@ ap-nak		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-b
 ap-natrium		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 3019550 Sodium [Moles/volume] in Serum or Plasma (hand mapping) rather than 3043706 Sodium [Moles/volume] in Arterial blood	medium	1
 ap-natrium	mmol/l	05bd082				
 ap-ph		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
-ap-shco3		d7f6895				
+ap-shco3		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
+ap-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 as-ld	u/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to U/L	high	1
 askivuosia		0755520	Batch error fixing	Unmapped row replaced by the row of askivuosia[u/24h] moved to no unit (concept 4151768)	medium	1
 askivuosia	u/24h	0755520	Batch error fixing	Pack-years count, the unit is meaningless; unitFix u/24h to no unit	medium	1
@@ -141,6 +143,8 @@ b-probnpo	ng/l	d7f6895,0228ce2	Batch error fixing	Blood prefix (b) on a Serum or
 b-proteussp.		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-punasoluvasta-aineidentunnistus(neuvola)		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-pvk		3ef4328	Manual mapping differences	B-PVK is a blood count order: CBC panel, as in the hand mapping; the batch concept RDW came from copying the concept of b-pvk[%]	medium	1
+b-pvk	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+b-pvk	e9/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 b-pvk+ne		d30854f	Errors from stability check	The second batch run left this blood count + neutrophils order unmapped because no LOINC panel matches it exactly; mapped to the CBC panel, as b-pvk+t[] is	medium	1
 b-ristaus		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-serratiamarcescens		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -230,6 +234,8 @@ cp-gluk-po	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole
 cp-glukoosi,ihopistosn,vieritestihoitoyksikössä	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-glukpaa	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-glukpot		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-hco3st		81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
+cp-hco3st	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 cp-inr-hy		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-inr-vt		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-k		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
@@ -237,6 +243,8 @@ cp-k	mmol/l	1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood
 cp-na		b2a88b4	Manual mapping differences	The batch concept 3038702 Sodium [Moles/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 cp-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3038702 Sodium [Moles/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 cp-ph		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cp-shco3		81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
+cp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cu-alb		0755520				
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
@@ -269,6 +277,9 @@ e-mch	fl	3006e50	Batch error fixing	MEASUREMENT_UNIT 'fl' is not the unit of the
 e-mch	g/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'g/l' is not the unit of the values; unitFix to pg, checked against the deciles	high	1
 e-mcv	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 e-mcv	pg	3006e50	Batch error fixing	MEASUREMENT_UNIT 'pg' is not the unit of the values; unitFix to fl, checked against the deciles	high	1
+erytrosyytit		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+erytrosyytit	e12/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+erytrosyytit	e6/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 f-hemoglobiini,ihmisen(kvan)		0755520				
 f-hemoglobiini,ihmisen(kvant)		0755520				
 f-hemoglobiini,uloste(kvant)		0755520				
@@ -318,6 +329,9 @@ kolesteroli/hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL 
 kolesteroli/hdl-suhdevv65		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolesterolinjahdl-kolest.suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
+kreatiniini		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+kreatiniini	mmol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
+kreatiniini	umol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 l-erblast	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100le	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100le' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
 l-erytroblastit	u/100leuk	3006e50	Batch error fixing	MEASUREMENT_UNIT 'u/100leuk' unitFixed to u/100l; Unit u/100l had no rule for Ratio; rule added (u/100l = %)	high	1
@@ -376,6 +390,7 @@ p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis 
 p-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-inr	ng	3006e50	Batch error fixing	MEASUREMENT_UNIT 'ng' is not the unit of the values; unitFix to inr, checked against the deciles	high	1
+p-inr(pikamittari)		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3042605 (INR in Platelet poor plasma or blood)	high	1
 p-inr-hy,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-inrviitasaari	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-k	mmol/mol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol/mol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
@@ -410,6 +425,9 @@ pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no 
 pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfreepi	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+pt-krea-cl		81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
+pt-krea-cl	ml/s/173	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
+pt-krea-cl	ml/s/173m2	81a409f	Batch error fixing	Clearance with no duration in the name; remapped to unspecified duration (3035532)	medium	1
 rakkoaika		0755520				
 rakkoaika	h	0755520				
 retikulosyytit(lask.)	e9/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 10*9/L	high	1
@@ -433,7 +451,10 @@ s-chpnaba	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[
 s-chpnabg	bu/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-chpnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-cic	ugeq/ml	3006e50	Batch error fixing	Unit ugeq/ml had no rule for Mass Concentration; rule added (ugeq/ml = mg/L)	high	1
-s-cmvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-cmvabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
+s-cmvabg	au/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
+s-cmvabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
+s-cmvabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
 s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
@@ -442,7 +463,10 @@ s-cv19sab	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible 
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
-s-hepyabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-hepyabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
+s-hepyabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
+s-hepyabg	index	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
+s-hepyabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
 s-hhv6abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsv1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -513,6 +537,8 @@ u-happamuusaste(kval)	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gi
 u-hyalier	u/field	0755520	Batch error fixing	No rule to /[LPF]; added rule Number Areic (per area) u/field to /[LPF]	high	1
 u-i/u-kreaosatutkimus	ug/g	3006e50	Batch error fixing	Unit ug/g had no rule for Mass Ratio; rule added (ug/g = /10*6)	high	1
 u-intp	nmol/mmol	3006e50	Batch error fixing	Unit nmol/mmol had no rule for Substance Ratio; rule added (nmol/mmol = /10*6)	high	1
+u-kemseul,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
+u-kemseul,u-ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
 u-osmoest	e6/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'e6/l' is not the unit of the values; unitFix to mosm/kgh2o, checked against the deciles	high	1
 u-ottotap		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 u-partik		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40761535 Cells panel - Urine sediment (hand mapping) rather than 3022113 Urinalysis microscopic panel - Urine sediment	medium	1
@@ -527,6 +553,7 @@ u-suhteellinentiheys	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no 
 u-suhti	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 u-tubulep		05bd082	Manual mapping differences	The batch concept 3015023 Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
 u-tubulep	u/field	05bd082	Manual mapping differences	The batch concept 1091888 Epithelial cells.renal [#/area] in Urine sediment was in ERROR; took the hand mapping's 3043138 Epithelial cells.renal [#/area] in Urine by Computer assisted method, which has no error	medium	1
+u-tutk-1,ph		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3022621 (pH of Urine by Test strip)	high	1
 u-tutk/ottotapa		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 ulosteenhemoglobiini		0755520				
 ulosteenveri(kvant)		0755520				
@@ -541,7 +568,8 @@ vb-o2hb	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fracti
 virtsanliuskakoe(labmuu),osavastausu-ph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 vp-cl		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-cl	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
-vp-hco3st		d7f6895				
+vp-hco3st		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
+vp-hco3st	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 vp-k		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-k	mmol/l	d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 vp-laktaat		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
@@ -549,7 +577,8 @@ vp-laktaat	mmol/l	d7f6895	Batch error fixing	The prefix covers the has_system of
 vp-na		b2a88b4	Manual mapping differences	The batch concept 3041473 Sodium [Moles/volume] in Venous blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 vp-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3041473 Sodium [Moles/volume] in Venous blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 vp-ph		d7f6895,1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
-vp-shco3		d7f6895				
+vp-shco3		d7f6895,81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
+vp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 zb-o2-vol		05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
 zb-o2-vol	vol%	05bd082	Manual mapping differences	The batch concept 1617445 Oxygen content in Central venous blood was in ERROR; took the hand mapping's 40767502 Oxygen content in Mixed venous blood by calculation, which has no error	medium	1
