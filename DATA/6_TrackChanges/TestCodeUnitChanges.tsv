@@ -424,6 +424,7 @@ botnia		24e2f6a	Map NOT-MAPPED by records	Unidentified code (N flags only, no un
 c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
 c-reaktiivinenproteiini,tk:ntekemä		7c46ac8	Fix errors one by one	No unit given; deciles 1.8-92 are mg/l as crp,tk[->mg/l] (2-73) and c-reaktiivinenproteiini[mg/l]; unit fixed to mg/l, concept kept	high	1
 c-solubl		24e2f6a	Map NOT-MAPPED by records	Cytology cell block (solublokki), a pathology procedure with no value or flag	medium	1
+cb-bepika		50134d4	Fix errors one by one	No unit given; point-of-care capillary base excess, integer deciles -4..12 with reference range [-2.5,2.5] are mmol/L; unit fixed to mmol/l, concept kept, now agrees with cb-be	high	2
 cb-hba1cnla		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-hba1cnla	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 cb-het+nak		fe497c5	Map NOT-MAPPED by records	Urgent capillary gas with Na and K; mapped to the capillary gas panel like cb-heta+el[] (no capillary gas+electrolytes panel used)	medium	1
@@ -533,6 +534,7 @@ eikosadieenihappo	%	1d464e1	Map NOT-MAPPED by records	Eicosadienoic acid % of to
 eikosapentaeenihappo	%	8455fb3	Fix errors one by one	No rule for Substance Fraction in %; added the property rule % -> % x1 (141 of its concepts have target %)	high	1
 eikoseenihappo	%	1d464e1	Map NOT-MAPPED by records	Eicosenoic acid % of total fatty acids; the target has only a Moles/volume concept, no fraction concept	high	2
 eitullut		007eddf	Map NOT-MAPPED by records	Sample or request did not arrive (ei tullut), a status entry; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
+emäsylimäärä,laskimoveri		50134d4	Fix errors one by one	Only the negative results came without unit (deciles -8..-0.4, the [mmol/l] pair holds 0.5..6.9); unit fixed to mmol/l and the KS warning of the negative-only half accepted	high	2
 enrirsvnho		b53329e	Map NOT-MAPPED by records	Rhino-entero-RS-virus RNA panel (8849); the target has no 3-virus panel	high	1
 eosinofiil.		b2596c3	Fix errors one by one	No unit given and mapped to Blood; deciles 0-3 (median 0) are body fluid eosinophils as pf-eos[%] and li-eos[%], not blood (median 2); unit fixed to % and remapped to Body fluid	medium	1
 eosinofiilit,absoluuttiset/tvk	%	983e1e9	Fix errors one by one	Absolute eosinophils with unit % and suppressed deciles (9 records); count or fraction cannot be told	high	1
