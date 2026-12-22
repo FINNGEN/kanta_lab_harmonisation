@@ -54,7 +54,9 @@ table.summary tr.total td { font-weight: 600; border-top: 2px solid var(--line);
 .ks.none { background: var(--none-bg); color: var(--muted); }
 .notes .gid { display: block; }
 .notes .more { display: block; margin-top: 2px; padding: 1px 5px; border-radius: 4px; background: var(--none-bg); color: var(--muted); font-size: 10px; white-space: nowrap; cursor: help; }
-#tip table.notes { max-width: 460px; }
+#tip table.notes { max-width: 460px; border-collapse: collapse; }
+#tip table.notes td { padding: 5px 8px; border: 1px solid var(--line); }
+#tip table.notes td:first-child { background: var(--col-grey); }
 #tip .warnings { max-width: 460px; white-space: normal; }
 #tip .warnings p { margin: 0 0 8px; }
 #tip .warnings p:last-child { margin-bottom: 0; }
@@ -88,6 +90,7 @@ table.data td.msg { color: var(--muted); }
 table.data .sub { color: var(--muted); }
 .bar { display: flex; width: 100%; height: 9px; border-radius: 2px; overflow: hidden; background: var(--bar-na); margin-top: 3px; cursor: default; }
 .bar span { display: block; height: 100%; }
+#tip.pinned { pointer-events: auto; }
 #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 6px 8px; font-size: 12px; }
 #tip[hidden] { display: none; }
 #tip table { border-collapse: collapse; }
@@ -453,19 +456,28 @@ table.data .sub { color: var(--muted); }
       return '<div class="warnings">' + warningList(D[key][i]).map(function (w) { return "<p>" + esc(w) + "</p>"; }).join("") + "</div>";
     }
     if (col.type === "notes") {
-      var section = function (title, text) {
-        return '<tr><td>' + title + '</td><td>' + esc(text || "") + "</td></tr>";
+      var section = function (title, text, html) {
+        return '<tr><td>' + title + '</td><td>' + (html ? text : esc(text || "")) + "</td></tr>";
       };
-      var conf = function (c) { return c ? " (" + esc(c) + ")" : ""; };
+      // the confidence and the context of the correction, each on its own line below the title
+      var conf = function (c) { return c ? "<br>" + esc(c) : ""; };
       var corrected = D.corr_reason[i] == null ? "" : D.corr_reason[i] +
         (D.corr_iter[i] == null ? "" : " [" + D.corr_iter[i] + (Number(D.corr_iter[i]) === 1 ? " iteration]" : " iterations]"));
       // the changelog: the commits (or #<issue>:<commit>) that changed the pair, oldest first
-      var log = D.changes[i] == null ? "" : String(D.changes[i]).split(",").map(function (e) { return e.trim(); }).join(", ");
+      // each one links to GitHub (CFG.githubUrl): <commit> to the commit, #<issue>:<commit> to the issue and the commit
+      var link = function (path, text) {
+        return '<a href="' + esc(CFG.githubUrl + "/" + path) + '" target="_blank" rel="noopener">' + esc(text) + "</a>";
+      };
+      var log = D.changes[i] == null ? "" : String(D.changes[i]).split(",").map(function (e) {
+        var m = e.trim().match(/^#(\d+):(\w+)$/);
+        if (m) return link("issues/" + m[1], "#" + m[1]) + ":" + link("commit/" + m[2], m[2]);
+        return /^\w+$/.test(e.trim()) ? link("commit/" + e.trim(), e.trim()) : esc(e.trim());
+      }).join(", ");
       return '<table class="notes"><tbody>' +
-        section("Initial reason" + conf(D.map_batch_conf[i]) + ":", D.map_reason[i]) +
+        section("Initial reason:" + conf(D.map_batch_conf[i]), D.map_reason[i]) +
         section("Alternative mapping:", D.map_alt[i]) +
-        section("Corrected mapping: " + esc(D.corr_source[i] || "") + conf(D.corr_conf[i]), corrected) +
-        section("Changelog:", log) + "</tbody></table>";
+        section("Corrected mapping:" + conf(D.corr_conf[i]) + conf(D.corr_source[i]), corrected) +
+        section("Changelog:", log, true) + "</tbody></table>";
     }
     if (col.type === "counts") {
       var cs = countShares(D[key][i], i);
@@ -497,15 +509,34 @@ table.data .sub { color: var(--muted); }
     tip.style.top = Math.max(4, y) + "px";
   }
   var gridBody = document.querySelector("#grid tbody");
+  // a click on a hover box pins the hover where it is, so its links (the changelog) can be clicked;
+  // a click anywhere else unpins and hides it
+  var pinned = false;
   gridBody.addEventListener("mouseover", function (e) {
+    if (pinned) return;
     var el = e.target.closest ? e.target.closest("[data-tip]") : null;
     if (!el) { tip.hidden = true; return; }
     tip.innerHTML = tipHtml(el.dataset.tip, parseInt(el.dataset.i, 10));
     tip.hidden = false;
     moveTip(e);
   });
-  gridBody.addEventListener("mousemove", function (e) { if (!tip.hidden) moveTip(e); });
-  gridBody.addEventListener("mouseleave", function () { tip.hidden = true; });
+  gridBody.addEventListener("mousemove", function (e) { if (!tip.hidden && !pinned) moveTip(e); });
+  gridBody.addEventListener("mouseleave", function () { if (!pinned) tip.hidden = true; });
+  document.addEventListener("click", function (e) {
+    if (tip.contains(e.target)) return;
+    var el = e.target.closest ? e.target.closest("#grid tbody [data-tip]") : null;
+    if (el && !pinned) {
+      tip.innerHTML = tipHtml(el.dataset.tip, parseInt(el.dataset.i, 10));
+      tip.hidden = false;
+      moveTip(e);
+      pinned = true;
+      tip.classList.add("pinned");
+      return;
+    }
+    pinned = false;
+    tip.classList.remove("pinned");
+    tip.hidden = true;
+  });
 
   function render() {
     var size = parseInt(document.getElementById("pagesize").value, 10);
