@@ -1469,3 +1469,29 @@ effects.
 
 Result: 1 pair MAPPED (1,635 records), 7 UNDECIDED (7,165 records; 4 of them Suggest IGNORE, 3,987 records). NOT-MAPPED
 15,783 -> 15,775.
+
+## microbiology-nat-2 (`44e4186`)
+
+Pairs: `resbaktnho`, `respiratorisetbakteerit,nukleiinihaponosoitus(pcr)`, `respiratorisetbakteerit,nukleiinihappo(kval)`,
+`respiratoristenbakteereidennukleiinihaponosoitus`, `-respiratoristenbakteeriennukleiinihaponosoitus`, `-inabrsnho`,
+`-influenssaa,bjarsv-virus,nukleiinihappo`, `-influenssavirus,nukleiinihaponosoitus`, `influenssavirus,nukleiinihaponosoitus`,
+`np-rino-entero-rs-virus,nukleiinihaponosoitus(kval)`, `-microsporumcanis/ferrugineumnho`,
+`-microsporumcanis/ferrugineum,nukleiinihappo`, `-trichophytoninterdigitale/mentagrophytesnho`,
+`-trichophytonschoenleinii/quinckeanumnho`, `-trichophytonschoenleinii/quinckeanum,nukleiinihappo`, `-tschnho`,
+`microsporumspp.,nho`, `microsporumspp.,nukleiinihappo(kval)`, `trichophytonmentagrophytescomplex,nho`,
+`mentagrophytescomplex,nukleiinihappo(kval)`, `trichophytonrubrumcomplex,nho`, `trichophytontonsurans,nho`, `pp-baktnh`,
+`pp-bakteeri,nukleiinihappo(kvant),ientasku`, `cv-trinho`, all `[]`.
+
+None has values. The respiratory bacteria nucleic acid panels follow `-rbaktnho[]` to 1176256 Atypical pneumonia pathogens
+panel (medium); the influenza A, B and RSV tests go to the in-target panel 36203320 of `-inabrsv[]` (the batch had chosen an
+out-of-target concept; high), and the influenza tests with no subtype to 40765199 as `-influenssavirus,nukleiinihaponosoitus.[]`.
+The dermatophyte complex targets take the concepts of their siblings (high); the two-species targets take one species
+concept, as there is no combined concept: canis/ferrugineum 3964758 M. canis (as `-mcannho[]`), interdigitale/mentagrophytes
+3965321 T. mentagrophytes (as `trichophytonmentagrophytescomplex[]`; Käypä hoito counts the two as one finding), and
+schoenleinii/quinckeanum 3964624 T. schoenleinii (medium). `cv-trinho` goes to 40760148 Fetal chromosome 13+18+21+X+Y
+aneuploidy in Tissue, as `ts-trinho[]` (medium). Left UNDECIDED: the long name of EnRiRSVNhO (as `enrirsvnho[]`, no 3-virus
+panel), the Microsporum spp. targets (no genus DNA concept) and the periodontal pocket bacteria PCR (no periodontal panel).
+None is Suggest IGNORE. Reported: `respiratorisetbakteerit,nukl[]` stays on 1092116 Bacteria DNA, and `microsporumspp.[]` is
+on a culture concept though it is likely a PCR target. No side effects.
+
+Result: 20 pairs MAPPED (5,074 records), 5 UNDECIDED (936 records; none Suggest IGNORE). NOT-MAPPED 15,775 -> 15,750.
