@@ -1632,3 +1632,23 @@ source found for `het-oks`; the decision rests on the repo data. No side effects
 gas components, `vb-gluk-vt[]`, the umbilical standard bicarbonates, `troponiini,pikatesti,veri[]`, `b-nakkrea[]`.
 
 Result: 29 pairs MAPPED (2,274 records), 0 UNDECIDED. NOT-MAPPED 15,614 -> 15,585.
+
+## samples-admin-4 (`007eddf`)
+
+Pairs: `s-kubico` (the largest non-numeric NOT-MAPPED pair, 571 records), `verinäyte`, `provtagnin`, `b-edta2`, `p-edta2`,
+`s-extra2`, `s-vara`, `p-pbmcbio`, `f-projekti`, `notto/eris`, `polikliininennäytteenotto`, `notto,tyks`, `li-talt.kn`,
+`näytekulje`, `pt-nenänielunäytteenotto`, `u-näytk10`, `s-pakkasv`, `näytteenottomaksuvalinnanvapauskokeilu65v.`,
+`valvottuvirtsanäytteenotto`, `varanäytepyyntö,seerumi`, `s-pakaste`, `pt-notto2`, `edta-veril`, `b-varaspr`, `li-bio`,
+`eitullut`, `kiirgenlab`, all `[]`.
+
+None has a unit or a value, only N flags or none. The generic, EDTA, extra, spare, frozen, saved and biobank samples
+(`p-pbmcbio` as a biobank plasma + PBMC sample), the sampling, transport and sampling fee codes are left UNDECIDED with
+"Suggest IGNORE (Sample collection/processing code)" (23), as `näyte[]`, `näytteenotto[]`, `notto[]`, `valv.notto[]`,
+`pt-näytteenottomaksu(oletus)[]` (IGNORE) and `b-edta[]`, `s-extra[]`, `li-vara[]`, `s-pakkas[]`, `s-talt.kn[]`, `b-bio[]`;
+the project, did-not-arrive and urgent genetics lab codes `f-projekti`, `eitullut`, `kiirgenlab` with "Non-test
+metadata/admin field" (3), as `lisävast[]`, `kiire[]`. Medium decodings: `p-pbmcbio`, `f-projekti`, `u-näytk10`,
+`b-varaspr`, `kiirgenlab`. `s-kubico` (495 subjects) could not be identified (no Finnish source found; a daptomycin
+(Cubicin) level has no concept in the target) and is left UNDECIDED. No side effects.
+
+Result: 0 pairs MAPPED, 27 UNDECIDED (11,136 records; 26 of them Suggest IGNORE, 10,565 records). NOT-MAPPED
+15,585 -> 15,558.
