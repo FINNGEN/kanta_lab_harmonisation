@@ -36,6 +36,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -microsporumcanis/ferrugineumnho		44e4186	Map NOT-MAPPED by records	One PCR target for M. canis/ferrugineum; no combined concept; mapped to M. canis DNA as -mcannho[] and microsporumcanis,nukleiinihappo(kval)[]	medium	1
 -mikerik		ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
 -mikerik	form	ed1b0fb	Fix errors one by one	Catch-all order line or free-text field naming no analyte; left undecided with Suggest IGNORE (Non-test metadata/admin field) as muut[]	medium	1
+-mirc		99cc6fd	Fix errors one by one	Unidentified code -mirc, one record per subject and no value, unit or flags; left UNDECIDED	high	1
 -myhecp		e0c7dec	Map NOT-MAPPED by records	Code not identified (no prefix, LongName, unit or values; no Finnish source found); left UNDECIDED	medium	1
 -niskaturvotus		0755520				
 -niskaturvotus	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
@@ -44,6 +45,10 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 -nt	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 -nxp2		8361b9e	Map NOT-MAPPED by records	Anti-NXP2 of the myositis panel; the only NXP2 concept (648947) is not in the target, so it cannot be mapped yet	high	1
 -pakfin1		1a69947	Map NOT-MAPPED by records	Package-like order code (with -pakfinag3, paketinosa) not identified; no value or flag	medium	1
+-pakfinag1		99cc6fd	Fix errors one by one	One of the numbered series -pakfinag1-4 with no value, unit or flags, possibly a package; content unknown, left UNDECIDED	high	1
+-pakfinag2		99cc6fd	Fix errors one by one	One of the numbered series -pakfinag1-4 with no value, unit or flags, possibly a package; content unknown, left UNDECIDED	high	1
+-pakfinag3		99cc6fd	Fix errors one by one	One of the numbered series -pakfinag1-4 with no value, unit or flags, possibly a package; content unknown, left UNDECIDED	high	1
+-pakfinag4		99cc6fd	Fix errors one by one	One of the numbered series -pakfinag1-4 with no value, unit or flags, possibly a package; content unknown, left UNDECIDED	high	1
 -papilloomavirus(hpv),suurenriskin,dna-osoitus		1e21d96	Map NOT-MAPPED by records	High-risk HPV DNA detection (POS 689, NEG 1006); mapped to the high-risk HPV types DNA Presence in Specimen	medium	1
 -papilloomavirus,muukorkeanriskintyyppi		e0c7dec	Map NOT-MAPPED by records	Other high-risk HPV types (non-16/18) result of the HPV genotyping panel, same records as its type 16/18 rows; mapped to HPV 31+33+...+68 DNA as muuhpvtyyppikuin16/18[]	high	1
 -papilloomavirus,muusuurenriskintyyppi,nuklei		ed604e5	Fix errors one by one	Other high-risk HPV types channel (n 259, like -papilloomavirus,tyyppi16/18,nukleiinihappo(kval)); mapped as -papilloomavirus,muukorkeanriskintyyppi[]	high	1
@@ -445,6 +450,7 @@ b-mcr-1-geeni		d7f6895,a288265	Batch error fixing	The prefix covers the has_syst
 b-meca/c-geeni		e0c7dec	Map NOT-MAPPED by records	mecA/mecC gene of the positive blood culture PCR panel (same records as b-staphylococcusepidermidis); mapped to Methicillin resistance mecA+mecC genes in Isolate or Specimen	medium	1
 b-mito		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-mito.		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-mkvan		99cc6fd	Fix errors one by one	Unidentified blood code b-mkvan with only N flags and no value, so not a drug level; left UNDECIDED	high	1
 b-mon,tmd	e3/ul	3006e50	Batch error fixing	Unit e3/ul had no rule for Number Concentration; rule added (e3/ul = 10*9/L)	high	1
 b-morfo	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
 b-mpadp	u	d18d8a1	Fix errors one by one	Multiplate ADP in U on the right concept, but no rule from u; concept rule u -> 10*3.[arb'U]/L x1, as b-multiplateadp[] already MAPPED there (deciles 16-74)	high	1
@@ -504,6 +510,7 @@ b-retikulosyytit,tuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had
 b-retikulosyyttientuotantoindeksi	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.4-2.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 b-retlnd	osuus	90fe5bd	Fix errors one by one	'osuus' had no rule for Number Fraction; deciles 0.5-1.4 are the index on the % scale, as b-retind[osuus->%]; concept rule osuus -> % x1 (not x100)	high	1
 b-ristaus		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+b-rna.kt		99cc6fd	Fix errors one by one	Blood RNA code with undecoded suffix .kt and no value, possibly a sample or extraction step; left UNDECIDED	medium	1
 b-serratiamarcescens		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-sikiönrhd-veriryhmäsuojaustavarten		d7f6895	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 b-sikiörh		b2a88b4	Manual mapping differences	The batch concept 46236730 Fetal RhD antigen in Plasma cell-free DNA by MS.MALDI-TOF was in ERROR:SpecimenMismatch; took the hand mapping's 3034603 RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal, which has no error	medium	1
@@ -569,6 +576,7 @@ b-xkoe	form	b2a88b4	Manual mapping differences	The batch concept 3004592 Major c
 b-xkoespr		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-xkoever		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 b-xveri		d7f6895,0228ce2,a288265	Batch error fixing	Blood prefix (b) names the EDTA blood tube; the test is on serum or plasma and LOINC has no blood concept; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+bi-inflamm		99cc6fd	Fix errors one by one	Unidentified code bi-inflamm (bi- is not a national prefix) with only N flags and no value; left UNDECIDED	high	1
 bio-nla-b		8d96b3e	Map NOT-MAPPED by records	Biobank blood sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bio-nla-p		8d96b3e	Map NOT-MAPPED by records	Biobank plasma sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 bio-nla-s		8d96b3e	Map NOT-MAPPED by records	Biobank serum sample of the bio-nla-b/p/s series, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
@@ -656,6 +664,7 @@ cp-ph		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood conc
 cp-shco3		81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 cp-shco3	mmol/l	81a409f	Batch error fixing	Plasma prefix; no-unit row remapped to standard bicarbonate in Plasma, as the mmol/l row	high	1
 cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+cpd		99cc6fd	Fix errors one by one	Unidentified 3-letter code cpd (same counts as mes) with no value, unit or flags; left UNDECIDED	high	1
 crp-vieri		7c46ac8	Fix errors one by one	No unit given; POC CRP deciles 6-103 and range 0-10 are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
 cu-alb		0755520				
 cu-alb	ug/min	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mg/(24.h)	high	1
@@ -839,6 +848,10 @@ humanpapillomavirusgenotyyppimuupatogeeninenhpv		ed604e5	Fix errors one by one	S
 huumn.otto		1a35f53	Map NOT-MAPPED by records	Drug screen sampling code, not a result; Suggest IGNORE (Sample collection/processing code) as näytt.otto[]	high	1
 iga/prealb		93cd6d8	Map NOT-MAPPED by records	IgA/Prealbumin ratio (deciles 5-39, ref <50); no such ratio concept in the target	high	1
 ikär.paketti(lipa,s-gt,s-alat,fs-gluk,pvk)		0fe57f9	Fix errors one by one	Named check-up package order with no value and no matching panel in the target; left undecided, Suggest IGNORE (Bundled test package)	high	1
+immi		99cc6fd	Fix errors one by one	Immunohistochemistry tier I order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
+immii		99cc6fd	Fix errors one by one	Immunohistochemistry tier II order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
+immiii		99cc6fd	Fix errors one by one	Immunohistochemistry tier III order (immi/immii/immiii), a pathology procedure with no value; left UNDECIDED suggesting IGNORE	medium	1
+immuno		99cc6fd	Fix errors one by one	Ambiguous code immuno (immunohistochemistry, immunophenotyping or immunoassay) with no value, unit or flags; left UNDECIDED	high	1
 influenssaajab,cv19jarsvantigeeni(kval)		e0c7dec	Map NOT-MAPPED by records	Influenza A/B, SARS-CoV-2 and RSV antigen test; no 4-virus Ag panel in the target; left UNDECIDED (option 36033643 omits RSV)	medium	1
 influenssavirus,nukleiinihaponosoitus		44e4186	Map NOT-MAPPED by records	Influenza virus nucleic acid with no subtype; mapped as -influenssavirus,nukleiinihaponosoitus.[]	medium	1
 infrsvnho		b53329e	Map NOT-MAPPED by records	Influenza A/B and RSV RNA panel; the Specimen panel is not in the target, mapped to the in-target panel of -infrsv[], -inabrsv[] and np-pinfrsv[]	high	1
@@ -927,6 +940,8 @@ mbopak-7		141db0b	Map NOT-MAPPED by records	Metabolic syndrome package of 7 test
 mbopak-9		0fe57f9	Fix errors one by one	Metabolic syndrome test package with no stated content and no value, as mbopak-7 and fs-mbopak9; left undecided, Suggest IGNORE (Bundled test package)	high	1
 mda5,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-MDA5 order of the myositis panel; mapped to the concept of mda5[], -mda5[] and s-mda5-o[]	high	1
 mentagrophytescomplex,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	T. mentagrophytes complex PCR; mapped as trichophytonmentagrophytescomplex[]	high	1
+mes		99cc6fd	Fix errors one by one	Unidentified 3-letter code mes (same counts as cpd) with no value, unit or flags; left UNDECIDED	high	1
+met		99cc6fd	Fix errors one by one	Unidentified 3-letter code met with no prefix, value, unit or flags; left UNDECIDED	high	1
 metabolinenikä		bcf6a10	Map NOT-MAPPED by records	Metabolic age (years) calculated from the disease risks; not a lab measurement, no concept; left undecided, Suggest IGNORE (Calculated risk index, not measured)	high	1
 microsporumspp.,nho		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
 microsporumspp.,nukleiinihappo(kval)		44e4186	Map NOT-MAPPED by records	Microsporum genus PCR target; the target has no Microsporum sp DNA concept, only species concepts or Dermatophytes DNA	medium	1
@@ -950,6 +965,7 @@ neuvolanäytteenotto		1b9718f	Fix errors one by one	No-value sample/storage/hand
 nielunag(strepa+adeno)		e0c7dec	Map NOT-MAPPED by records	Combined throat Strep A + adenovirus antigen test; no combined concept in the target; left UNDECIDED with the two single-antigen options	medium	1
 no-ex		e97fdba				
 no-ex	ppb	e97fdba	Fix errors one by one	FeNO had no target unit (not in lab2clean); target unit set to [ppb] (UCUM), the unit FeNO is reported in	high	1
+no/an		99cc6fd	Fix errors one by one	Unidentified code no/an with no value, unit or flags; left UNDECIDED	high	1
 non-hdl(paasto)		6819edd	Fix errors one by one	No unit given; non-HDL cholesterol deciles 2.1-4.8 are mmol/l as non-hdl[->mmol/l]; unit fixed to mmol/l, now AGREE (KS 0.3)	high	1
 non-hdlvv65		6819edd	Fix errors one by one	No unit given; non-HDL cholesterol deciles 2.1-4.5 are mmol/l as non-hdl[->mmol/l]; unit fixed to mmol/l so the values are harmonised	high	1
 nor90		8637630	Fix errors one by one	NOR-90 is the human upstream binding factor (hUBF) antigen of the systemic sclerosis line blot; mapped to the hUBF Ab Presence by Line blot concept, like its panel siblings th/to, rp11, rp155, pdgfr	high	1
@@ -1032,6 +1048,8 @@ p-hbcfdna		1b9718f	Fix errors one by one	No-value sample/storage/handling code, 
 p-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)		e0c7dec	Map NOT-MAPPED by records	Combined HCV IgG Ab and quantitative HCV RNA order; no panel with both in the target; left UNDECIDED	high	1
+p-hok		99cc6fd	Fix errors one by one	Unidentified local code (P + hok) with only N flags and no value, unit or name; the analyte cannot be identified, left UNDECIDED	high	1
+p-hok2		99cc6fd	Fix errors one by one	Second variant of the unidentified code p-hok, only N flags and no value; left UNDECIDED with p-hok	high	1
 p-ig		1e21d96	Map NOT-MAPPED by records	Immunoglobulins (IgA, IgG, IgM) panel order in plasma; mapped to the Immunoglobulin panel	medium	1
 p-iga+g+m		e0c7dec	Map NOT-MAPPED by records	IgA, IgG and IgM order, no value; mapped to Immunoglobulin panel [Mass/volume] - Serum as p-ig[]	medium	1
 p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to inr, checked against the deciles	high	1
@@ -1306,6 +1324,7 @@ s-infbabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[
 s-infektioseulonta,raskaudenaikainen		6a4662f	Map NOT-MAPPED by records	Pregnancy infection screen order (HBsAg, HIV, syphilis), no value; mapped to the Routine prenatal assessment panel as s-äitseul and s-äitiysneuvoloideninfektioseulontapaketti	medium	1
 s-kardabg	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-kardabm	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-kb-lop		99cc6fd	Fix errors one by one	Unidentified serum code s-kb-lop with no value, unit or flags; left UNDECIDED	high	1
 s-kemkäs		5a66ade	Map NOT-MAPPED by records	Serum sample handling code, not a lab result; Suggest IGNORE (Sample collection/processing code) as s-prkäsit[]	medium	1
 s-kertatyydyttymättömienrasvahappojensuhdekoko	%	1d464e1	Map NOT-MAPPED by records	Serum monounsaturated fatty acids % of total; the target has only a Moles/volume concept, no fraction concept	high	2
 s-kid10		e0c7dec	Map NOT-MAPPED by records	Likely a kidney tissue autoantibody screen like s-liv2x10, not decoded, and no kidney or tissue Ab screen concept in the target; left UNDECIDED	medium	1
@@ -1467,6 +1486,7 @@ sk-padnerv		564daf9	Map NOT-MAPPED by records	6413 Sk-PADnerv Sk-Ihohermotutkimu
 sms-1mak		1a35f53	Map NOT-MAPPED by records	Likely an SMS message fee, not confirmed; no value; a person must confirm before IGNORE	low	1
 snabb-crp		7c46ac8	Fix errors one by one	No unit given; rapid CRP deciles 3.7-84 and range 0-8 are mg/l as crp-pika[mg/l]; unit fixed to mg/l, concept kept	high	1
 sp-pesu		1a35f53	Map NOT-MAPPED by records	Sperm washing, a sample preparation, not a result; Suggest IGNORE (Sample collection/processing code)	high	1
+sp-suld		99cc6fd	Fix errors one by one	Unidentified semen code sp-suld (possibly thawing, like sp-pesud washing) with only N flags; left UNDECIDED	medium	1
 sprkiirlis		1a35f53	Map NOT-MAPPED by records	Urgency surcharge of the Blood Service, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as kiirelisä[]	high	1
 stearidonihappo		1d464e1	Map NOT-MAPPED by records	Unitless row of stearidonihappo[%] (N flags, no values); the target has no stearidonate concept	high	2
 stearidonihappo	%	1d464e1	Map NOT-MAPPED by records	Stearidonic acid % of total fatty acids; the target has no stearidonate concept at all	high	2
@@ -1632,6 +1652,8 @@ veriryhmävasta-aineet,tunnistus,lisänäyte		8739e0d	Map NOT-MAPPED by records	
 veritapaturmatutk,kohde		ed1b0fb	Fix errors one by one	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value and no such panel in the target; left undecided with Suggest IGNORE (Bundled test package) as s-verikoh[]	high	1
 veritartunnankohde		ed1b0fb	Fix errors one by one	Blood exposure panel of the exposed person (HIV/HBV/HCV), no value and no such panel in the target; left undecided with Suggest IGNORE (Bundled test package) as s-verikoh[]	high	1
 vi	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+virtaus		99cc6fd	Fix errors one by one	virtaus (flow) has no specimen, value or unit, likely uroflowmetry or spirometry rather than a lab test; left UNDECIDED	medium	1
+virtaus	l	99cc6fd	Fix errors one by one	Same flow code as virtaus[] with 7 values in l; likely not a lab test; left UNDECIDED with virtaus[]	medium	1
 virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-gluk-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
 virtsanliuskakoe(labmuu),osavastausu-keto-o	1	47c88f3	Fix errors one by one	'1' is not a unit of Presence or Threshold; the ordinal strip result is a Presence estimate; unit fixed to estimate, concept kept	high	1
