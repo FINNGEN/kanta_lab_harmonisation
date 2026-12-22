@@ -442,6 +442,7 @@ s-afos-is	u/l	05bd082	Manual mapping differences	The batch concept 3028089 Alkal
 s-aripi		0755520				
 s-aripi	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
 s-aripipr	nmol/l	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to nmol/L	high	1
+s-bopeabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-borrabg	au/ml	48bd32d				
 s-borrabg	responseequivalent/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-borrabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
@@ -455,11 +456,13 @@ s-cer2/3	umol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol/l' is not the 
 s-chpnaba	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-chpnabg	bu/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-chpnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-chpnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-cic	ugeq/ml	3006e50	Batch error fixing	Unit ugeq/ml had no rule for Mass Concentration; rule added (ugeq/ml = mg/L)	high	1
 s-cmvabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvabg	au/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
 s-cmvabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3010130 (Cytomegalovirus IgG Ab, no method)	high	1
+s-cmvavi	index	4cde30d	Fix errors one by one	Avidity index given as a fraction (deciles 0.07-0.73) had no rule to the target %; added Ratio index -> % x100	medium	1
 s-covid-19-koronavirustauti,piikkiproteiinivasta-aineet	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
 s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
@@ -467,14 +470,17 @@ s-cv19sab		0755520
 s-cv19sab	au/ml	0755520	Batch error fixing	AU/ml is a kit unit, not convertible to IU; harmonisedUnitOverwrite to 10*3.[arb'U]/L (user decision)	medium	1
 s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-etoh	promille	2435887	Fix errors one by one	No rule from promille to mg/L; added promille -> mg/L x1000 for the plasma ethanol concept (values match s-etoh[g/l])	medium	1
+s-fascab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
+s-filaab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hepyabg		81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
 s-hepyabg	eiu	48bd32d,81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
-s-hepyabg	index	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
+s-hepyabg	index	81a409f,4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-hepyabg	u/ml	81a409f	Batch error fixing	One concept per TEST_NAME: method only when the code states it; other units remapped to 3004806 (Helicobacter pylori IgG Ab, no method)	high	1
 s-hhv6abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsv1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-hsv1abg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-igf1sds	nmol/l	3006e50	Batch error fixing	MEASUREMENT_UNIT 'nmol/l' is not the unit of the values; unitFix to ratio, checked against the deciles	high	1
@@ -494,13 +500,18 @@ s-leveti	umol/l	0755520	Batch error fixing	Target mol/L had no rule; harmonisedU
 s-mycoplasmapneumoniae,iggvasta-aineet	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-mypnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-mypnabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-mypnabm	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
+s-mypnabm	s/co	4cde30d	Fix errors one by one	Signal-to-cutoff result on a [Units/volume] concept; no index concept in the target; relabel, [Presence] or a new concept is for a person to choose	high	1
 s-niskaturvotus,2.-sikiö		a288265,0755520	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-nt	mm	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to mm	high	1
 s-ntmom	mom	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+s-parvabg	index	4cde30d	Fix errors one by one	Index unit with deciles 10-43 against a reference range [0,0.9]: the unit itself is in doubt; rule index -> 1, Fix unit or [Presence] for a person to choose	high	1
 s-pin1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-rsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-rsvcf		0755520				
 s-rsvcf	titre	0755520	Batch error fixing	Concept had no target unit; harmonisedUnitOverwrite to 1	high	1
+s-schiaab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
+s-schimab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-seeruminhappamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 s-stpn10a	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
 s-stpn11a	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
@@ -510,8 +521,11 @@ s-stpn2	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass C
 s-stpn20a	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
 s-stpn33f	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
 s-stpn8	ug/mlgmc	3006e50	Batch error fixing	Unit ug/mlgmc had no rule for Mass Concentration; rule added (ug/mlgmc = mg/L)	high	1
+s-stroab	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-tbeabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-tocaab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
+s-trspab.	od	4cde30d	Fix errors one by one	Raw ELISA optical density (mostly 0) is not an arbitrary concentration; relabel to arb'U/L, a [Presence] concept or Suggest IGNORE is for a person to choose	high	1
 s-tsh-abr		05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tsh-abr	iu/ml	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tsh-abr	mu/l	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
@@ -520,6 +534,7 @@ s-tshrab	u/l	05bd082
 s-vlseabg	au/ml	48bd32d				
 s-vlseabm	au/ml	48bd32d				
 s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-vzvabg	index	4cde30d	Fix errors one by one	Index result (cutoff ratio, not U/mL) on a [Units/volume] concept; no single-specimen index concept in the target; relabel to arb'U/L, a [Presence] concept or a new concept is for a person to choose	high	1
 s-vzvabg	iu/l	48bd32d				
 s-vzvabg	miu/ml	48bd32d				
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
