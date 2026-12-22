@@ -1265,3 +1265,23 @@ no result at all are left UNDECIDED: the analyte cannot be identified. No side e
 
 Result: 2 pairs MAPPED (19,447 records), 22 UNDECIDED (49,693 records). NOT-MAPPED 15,991 -> 15,967. Still NOT-MAPPED
 and next to the tacrolimus codes: `21622[]`, `11616[]` (BELOW only), `11615[ug/l]`, `21623[ug/l]`, `21624[ug/l]`.
+
+## lab-tests-with-values (`93cd6d8`)
+
+Pairs: `gt-cdt-ind[]`, `troponiini[ng/l]`, `iga/prealb[]`, `p-fs-mix[]`, `p-la2-mix[]`, `p-lam/m[]`,
+`virtsansolujenhl7-siirtoon[e6/l]`, `otettujenpurkkien/putkienlkm[u]`.
+
+`troponiini[ng/l]` names no troponin, but its reference range 0-15 ng/l and deciles 7-46 match the troponin T siblings
+(`p-tnt[ng/l]`, `troponiinit[ng/l]`), not troponin I (ref <45): mapped to 3019800 Troponin T.cardiac (medium, KS AGREE).
+`p-fs-mix[]` is the factor-sensitive aPTT 1:1 mix of the lupus anticoagulant panel whose other tests are mapped
+(`p-fs`, `p-fsl-mix`, `p-la1-mix`): mapped to 1175700 aPTT.factor sensitive with 1:1 Pooled Normal Plasma (medium). The
+target has no concept for the GGT-CDT index (`gt-cdt-ind`), the IgA/prealbumin ratio, the dRVVT confirm 1:1 mix
+(`p-la2-mix`) or the LA mix ratio (`p-lam/m`): left UNDECIDED. `virtsansolujenhl7-siirtoon[e6/l]` does not say which
+urine cell it counts; its values agree with epithelial cells (3000850, KS AGREE in the alternative scenario), but it is
+left UNDECIDED with that option. `otettujenpurkkien/putkienlkm[u]` (number of tubes taken) is left UNDECIDED with
+"Suggest IGNORE (Sample collection/processing code)", the reason of its unitless row. No side effects. Found on the
+way: `s-gt-cdt[]` is mapped to 3003031 (CDT disialo %) but its values are the GGT-CDT index; `troponiini[]` is still
+NOT-MAPPED.
+
+Result: 2 pairs MAPPED (4,838 records), 6 UNDECIDED (54,533 records; 1 of them Suggest IGNORE). NOT-MAPPED
+15,967 -> 15,959.
