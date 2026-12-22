@@ -3540,7 +3540,7 @@ p-nak		3045783			58	high	Sodium and Potassium panel bcs nak in p-nak and 100% mi
 p-tromboplastiiniaika,inr	inr	3022217						
 tromboplastiiniaika,inr-tulostus,laaduntarkkailu	inr	0			191		laaduntarkkailu in TEST_NAME indicates quality control (Control specimen), and no INR in Control specimen concept is present in the candidate list	
 p-ttinrspr	inr	3022217						
-p-inr(pikamittari)	inr	3042605						
+p-inr(pikamittari)	inr	3022217						
 p-tt-inrq	inr	3032080						
 s-alb	mg/g	3013247						
 p-pc-ag	%	3002022						
@@ -5614,7 +5614,7 @@ p-immunoglobuliinia(pi)		3007164
 p-immunoglobuliinig(pi)		3005719						
 p-immunoglobuliinim(pi)		3028026						
 p-inr		3022217			115	high	same concept as p-inr[inr], the TEST_NAME with a unit	
-p-inr(pikamittari)		3042605			123	medium	INR bcs inr in TEST_NAME and deciles [1.7..3.3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs pikamittari and only coagulation assay INR concepts exist	3042605 INR in Platelet poor plasma or blood by Coagulation assay: pikamittari POC INR meters often measure whole blood while reporting under a p- code, so Platelet poor plasma or blood could fit; 3051593 INR in Capillary blood by Coagulation assay: pikamittari POC INR meters physically use capillary whole blood
+p-inr(pikamittari)		3022217			123	medium	INR bcs inr in TEST_NAME and deciles [1.7..3.3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs pikamittari and only coagulation assay INR concepts exist	3042605 INR in Platelet poor plasma or blood by Coagulation assay: pikamittari POC INR meters often measure whole blood while reporting under a p- code, so Platelet poor plasma or blood could fit; 3051593 INR in Capillary blood by Coagulation assay: pikamittari POC INR meters physically use capillary whole blood
 p-inr-pik		3022217			96	high	INR bcs 'inr' in TEST_NAME and value_deciles [1.9..3.3] ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR method in LOINC	
 p-inr-pika		3022217						
 p-inr-poc		3022217			96	medium	INR bcs 'inr' in TEST_NAME ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR method in LOINC	3032080 INR in Blood by Coagulation assay: POC devices often measure whole blood despite the 'p-' plasma prefix; 3051593 INR in Capillary blood by Coagulation assay: POC devices often measure capillary blood despite the 'p-' plasma prefix
