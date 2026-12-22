@@ -545,13 +545,14 @@ The groups of errors, roughly from the easiest to fix:
 
    About 60 pairs could be fixed with a handful of rules.
 
-   Done for the units given as no unit, per test in `unitFix.tsv` (see [Fixes](#fixes)); open: the kit arbitrary
-   units (`eiu`, `ru/ml`, `responseequivalent/ml`, `mpl`, `gpl`, `bu/ml`: 31 pairs, 35,774 records); moved: index or
+   Done for the units given as no unit, per test in `unitFix.tsv`, and for the kit arbitrary units (`eiu`, `ru/ml`,
+   `responseequivalent/ml`, `mpl`, `gpl`, `bu/ml`: 31 pairs, 35,774 records), relabelled to `10*3.[arb'U]/L` (see
+   [Fixes](#fixes)); moved: index or
    ratio results on a Units/volume concept (`index`, `od`, `s/co`, `auc`, `pru`, `au`: about 20 pairs, a concept or
    UNDECIDED), the reticulocyte production index (an index, not a fraction), and the pairs with no target unit
    (item 6).
-5. [ ] **PropertyUnitMismatch, an amount given for a rate.** `mg` and `mmol` on 24 h urine concepts (13 pairs, about
-   20k). Each one needs a choice between a "per collection" concept and a conversion.
+5. [x] **PropertyUnitMismatch, an amount given for a rate.** `mg` and `mmol` on 24 h urine concepts (13 pairs, about
+   20k). Each one needs a choice between a "per collection" concept and a conversion (done, see [Fixes](#fixes)).
 6. [ ] **MissingConversion.** Most of these concepts have no target unit, so each needs a row in
    `harmonisedUnitOverwrite.tsv`.
 7. [ ] **SharedProperty.** 17 `TEST_NAME`s to decide one at a time, including the standard bicarbonate group.
@@ -717,3 +718,38 @@ existing rules convert it (`ratio` -> % x 100, `inr` -> 1, `ph` -> [pH]).
 Result: 52 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (108,036 records): 17 with values that AGREE, 4 not
 compared, 31 with no value; `u-eryt[u/field]` and `u-sakka,eryt[u/field]`, already `MAPPED`, go to AGREE; no pair
 gets worse.
+
+### Kit arbitrary units and amounts given for a 24 h rate (`48bd32d`)
+
+**Kit arbitrary units.** `eiu`, `ru/ml`, `responseequivalent/ml`, `mpl`, `gpl` and `bu/ml` on Arbitrary Concentration
+concepts are units of one kit per volume, like the `u/ml`, `au/ml` and `eliau/ml` already relabelled to
+`10*3.[arb'U]/L` (x1). The same rules are added for them. Only the unit is relabelled: values of different kits are
+not comparable, so value warnings are expected and are left for review. Four concepts had the target unit `1` from
+lab2clean (Units/volume with no volume, as for the EBV and Borrelia concepts already overwritten), and get
+`10*3.[arb'U]/L` in `harmonisedUnitOverwrite.tsv`.
+
+**An amount for a 24 h rate.** `mg`, `g`, `mmol`, `umol` and `nmol` on 24 h urine concepts (Mass Rate, Substance Rate)
+are the amount of the 24 h collection. Fixed per test in `unitFix.tsv` to `<unit>/24h`, like `du-na[mmol]` ->
+`mmol/24h`; the deciles of each code are per-24 h ranges and agree with the `<unit>/24h` pairs of the same code.
+
+| Group | Table | Change |
+|---|---|---|
+| Kit arbitrary units | `unitHarmonisation.tsv` | Arbitrary Concentration: `bu/ml`, `eiu`, `gpl`, `mpl`, `responseequivalent/ml`, `ru/ml` -> `10*3.[arb'U]/L` x1 (6 rows) |
+| Kit arbitrary units | `harmonisedUnitOverwrite.tsv` | adenovirus, influenza B, parainfluenza 1 and RSV IgG Ab [Units/volume] -> `10*3.[arb'U]/L` (4 rows) |
+| 24 h amount | `unitFix.tsv` | 19 rows: `mg`, `g` for `du-prot`, `du-proteiini`, `du-iglck`, `du-iglcl` (e.g. `du-prot` 99-4350 mg/24h); `mmol` for `du-cl`, `du-k`, `du-kalsium`, `du-krea`, `du-mg`, `du-sitraat`, `du-uraat`, `du-urea` (e.g. `du-k` 39-133); `umol` for `du-5hiaa`, `du-metnef`, `du-normet`; `nmol` for `du-aldos` (10.3-75) |
+| 24 h amount | `unitHarmonisation.tsv` | Mass Rate: `g/24h` -> `mg/(24.h)` x1000 (for `du-iglcl[g]`) |
+| 24 h amount | `mapping.tsv` | the row of 5 pairs moved to the new `UNIT`; 14 rows removed where a row of the new `UNIT` with the same concept existed |
+
+- Left out: `du-pi[mmol]` (629 records): `mapping.tsv` already has `du-pi[mmol/24h]` with another concept (3032333,
+  Phosphate [Mass or Moles] in 24 hour Urine) than `du-pi[mmol]` (3010600, [Moles/time]); one of the two needs a
+  decision.
+- `s-cmvabg[eiu]` and `s-hepyabg[eiu]` (1,881 records) go to `ERROR:SharedProperty`, the conflict their `TEST_NAME`
+  already had (item 7).
+
+Result: 48 pairs `ERROR:PropertyUnitMismatch` -> `MAPPED` (56,898 records). Kit arbitrary units: 29 of 31 pairs
+(33,893 records), 21 with no value, 4 not compared, 2 AGREE, 1 WARNING (`s-borrabm[responseequivalent/ml]`, range
+test) and 1 DISAGREE (`s-vzvabg[eiu]`, KS test). 24 h amount: 19 pairs (23,005 records), 14 with no value, 4 not
+compared, 1 AGREE. Pairs already `MAPPED` and now compared with the new ones: `du-prot[g]`, `du-prot.[mg]`,
+`s-borrabg[au/ml]`, `s-borrabm[au/ml]` and `s-vlseabm[au/ml]` go to AGREE; `s-vlseabg[au/ml]` goes to WARNING and
+`s-vzvabg[miu/ml]`, `s-vzvabg[iu/l]` go to DISAGREE (KS test; kits in IU and in EIU are not comparable). No `ignore`
+flag set. `ERROR:PropertyUnitMismatch` 230 -> 180, `ERROR:SharedProperty` 30 -> 32.
