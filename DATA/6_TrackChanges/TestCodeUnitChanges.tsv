@@ -793,6 +793,7 @@ p-k-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; u
 p-kalium	mmol/mol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'mmol/mol' is not the unit of the values; unitFix to mmol/l, checked against the deciles	high	1
 p-kardabg	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 p-kardabm	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+p-kolesteroli,highdensitylipoproteiinit,osa		93aa70e	Fix errors one by one	No unit given; HDL cholesterol deciles 1.02-2.09 are mmol/l as p-kolesteroli,highdensitylipoproteiinit[mmol/l]; unit fixed to mmol/l, now AGREE (KS 0.1)	high	1
 p-kopept		6c08596				
 p-kopept	pmol/l	6c08596	Fix errors one by one	The SNOMED copeptin concept had no target unit; it gets pmol/L with a pmol/l x1 rule (deciles 2-33, range 0.8-28.2)	high	1
 p-krea	umol	3006e50	Batch error fixing	MEASUREMENT_UNIT 'umol' is not the unit of the values; unitFix to umol/l, checked against the deciles	high	1
