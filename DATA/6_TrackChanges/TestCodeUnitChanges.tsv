@@ -49,6 +49,8 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 21773		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
 21795		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
 22083		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; no unit, value or flag in Kanta, so the analyte cannot be identified; left undecided	high	1
+3990ts-fnab		564daf9	Map NOT-MAPPED by records	3990 Ts-FNAB Ohutneulabiopsiatutkimus (national pathology list) with its number; mapped as ts-fnab[]	high	1
+4034ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti with its number; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
 8633		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8634		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8635		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
@@ -66,6 +68,7 @@ TEST_NAME	MEASUREMENT_UNIT	changes	correction_source	correction_reason	correctio
 8824		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8826		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
 8836		772b156	Map NOT-MAPPED by records	Local numeric code not in the national lab code list; only POS/NEG flags of a qualitative panel series whose analytes cannot be identified; left undecided	high	1
+9944ts-ngssca1		564daf9	Map NOT-MAPPED by records	9944 Ts-NGSsCa1 with its number, NGS panel of somatic DNA mutations in tissue; mapped as ts-ngssca1[]	high	1
 ab-erytrosyytit,tilavuusosuus	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 ab-hbo2		f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
 ab-hbo2	%	f89baa8	Manual mapping differences	Oxyhemoglobin reported in %: Fractional oxyhemoglobin (Mass fraction, %) of its specimen, as in the hand mapping; the batch concept was the decimal form (0-1) with no harmonised unit	high	1
@@ -351,6 +354,7 @@ bm-mggfe	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no 
 bm-molbiot		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myd88-d		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 bm-myelmut		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
+bm-vgh-ml		564daf9	Map NOT-MAPPED by records	Bone marrow twin of ts-vgh-ml, code not identified; no concept can be chosen	medium	1
 bmind	kg/m2	e97fdba	Fix errors one by one	BMI had no target unit (not in lab2clean); target unit set to kg/m2 with a Ratio kg/m2 -> kg/m2 rule	high	1
 botnia		24e2f6a	Map NOT-MAPPED by records	Unidentified code (N flags only, no unit or value); no Finnish lab test of this name found	high	1
 c-reaktiivinenproteiini	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mg/l, checked against the deciles	high	1
@@ -532,6 +536,8 @@ kolesteroli/hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL 
 kolesteroli/hdl-suhdevv65		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolesterolinjahdl-kolest.suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
+kolonoskopianäyte,suolistosyöpäseulonta		564daf9	Map NOT-MAPPED by records	Name of Ts-ColSeul, histology of colorectal cancer screening colonoscopy samples; mapped as ts-colseul[] (no colon pathology report in the target)	medium	1
+kolonoskopianäytteenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
 kreatiniini		81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	mmol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
 kreatiniini	umol/l	81a409f	Batch error fixing	Generic name for two specimens told apart by the unit; SharedProperty warning accepted (ignore = TRUE)	medium	1
@@ -559,6 +565,8 @@ li-unäkö-s		a288265	Batch error fixing	The prefix covers the has_system of the
 li-vara		1e21d96	Map NOT-MAPPED by records	Spare CSF tube (Li-Vara, national code 15001), not a result; Suggest IGNORE (Sample collection/processing code)	high	1
 li-värisup		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 lisäpyyntö		8d96b3e	Map NOT-MAPPED by records	Additional request ordering flag, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as lisävast[]	high	1
+lisävastaus,patologia		564daf9	Map NOT-MAPPED by records	Pathology addendum report; mapped as patologianlisävastaus[]	medium	1
+lisävastaus2,patologia		564daf9	Map NOT-MAPPED by records	Second pathology addendum report; mapped as patologianlisävastaus[]	medium	1
 ly-cd4/cd8		05bd082				
 ly-t-cd4/8	ratio	05bd082				
 ly-tbspota	spot/e6lymfos	983e1e9	Fix errors one by one	T-SPOT.TB spot count reported with the unit spot/e6lymfos; rule Number (count) spot/e6lymfos -> 1 x1	medium	1
@@ -663,6 +671,7 @@ paino		e97fdba
 paino	kg	e97fdba				
 painom	kg	e97fdba	Fix errors one by one	The body weight concepts had no target unit (not in lab2clean); target unit set to kg with a Mass kg -> kg rule	high	1
 painonmitt	kg	e97fdba				
+patologianlisävastaus1		564daf9	Map NOT-MAPPED by records	First pathology addendum report; mapped as patologianlisävastaus[]	medium	1
 perusverenkuva,trombosyytitjaneutrofiilit,verestä		8a9105a	Map NOT-MAPPED by records	Blood count + neutrophils order; no LOINC panel for CBC plus neutrophils, mapped to the CBC panel as b-pvk+ne[] (d30854f)	medium	1
 pf-komplementtic3		a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
 pf-komplementtic3	g/l	a288265	Batch error fixing	Pleural fluid code on a Serum or Plasma concept; remapped to Complement C3 in Pleural fluid	high	1
@@ -897,6 +906,7 @@ sae1,vasta-aine		8361b9e	Map NOT-MAPPED by records	Anti-SAE1 of the myositis lin
 saline		24e2f6a	Map NOT-MAPPED by records	Saline negative control reading (all values 0), not a patient result	medium	1
 satks,haj		b53329e	Map NOT-MAPPED by records	Local code that cannot be identified (no LongName, unit, values or flags)	high	1
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
+sk-padnerv		564daf9	Map NOT-MAPPED by records	6413 Sk-PADnerv Sk-Ihohermotutkimus, skin biopsy nerve study; mapped to Skin Pathology biopsy report as sk-padihot[]	medium	1
 sms-1mak		1a35f53	Map NOT-MAPPED by records	Likely an SMS message fee, not confirmed; no value; a person must confirm before IGNORE	low	1
 sp-pesu		1a35f53	Map NOT-MAPPED by records	Sperm washing, a sample preparation, not a result; Suggest IGNORE (Sample collection/processing code)	high	1
 sprkiirlis		1a35f53	Map NOT-MAPPED by records	Urgency surcharge of the Blood Service, not a lab result; Suggest IGNORE (Non-test metadata/admin field) as kiirelisä[]	high	1
@@ -916,9 +926,18 @@ trichophytonrubrumcomplex,nho		44e4186	Map NOT-MAPPED by records	T. rubrum compl
 trichophytontonsurans,nho		44e4186	Map NOT-MAPPED by records	T. tonsurans PCR; mapped as trichophytontonsurans[] and -trichophytontonsuransnho[]	high	1
 tromboplastiiniaika,inr-tulostus	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 troponiini	ng/l	93cd6d8	Map NOT-MAPPED by records	Unspecified troponin; ref 0-15 ng/l and deciles 7-46 match the TnT siblings (p-tnt[ng/l], troponiinit[ng/l]), not TnI (ref <45); mapped to Troponin T	medium	1
+ts-abortti		564daf9	Map NOT-MAPPED by records	4034 Ts-Abortti, autopsy-like dissection of an abortion specimen; options are a tissue pathology concept (as ts-pad-3[]) or IGNORE as the autopsy codes	medium	1
+ts-colonoskopianäytteidenhistologinentutkimus		564daf9	Map NOT-MAPPED by records	Free-text spelling of ts-kolonoskopianäytteidenhistologinentutkimus[], which is IGNORE; Suggest IGNORE (Histology/pathology procedure)	high	1
 ts-colseul		968d3a2	Map NOT-MAPPED by records	Histology of colonoscopy samples of colorectal cancer screening (6606 Ts-ColSeul); no colon pathology report in the target, so mapped to Tissue Pathology biopsy report as ts-padcolo[]	medium	1
 ts-dnamut	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+ts-egfrish		564daf9	Map NOT-MAPPED by records	EGFR amplification by ISH in tissue; no EGFR amplification concept in the target, options 3049539 (as ts-pad-ish[]) or 3009224 EGFR mutations	medium	1
+ts-fnab-p		564daf9	Map NOT-MAPPED by records	Variant of the fine needle aspiration cytology code Ts-FNAB; mapped as ts-fnab[]	medium	1
 ts-hemafc	form	66c8627	Fix errors one by one	'form' is not a unit: the result is a report or finding with no value; unit removed so the pair joins the [] row of the same test on the same concept	high	1
+ts-kolonoskopianäyte,suolisto-syöpäseulonta		564daf9	Map NOT-MAPPED by records	Name of Ts-ColSeul, histology of colorectal cancer screening colonoscopy samples; mapped as ts-colseul[] (no colon pathology report in the target)	medium	1
+ts-kolonoskopianäyte,suolistosyöpäseulonta		564daf9	Map NOT-MAPPED by records	Name of Ts-ColSeul, histology of colorectal cancer screening colonoscopy samples; mapped as ts-colseul[] (no colon pathology report in the target)	medium	1
+ts-ngssca1		564daf9	Map NOT-MAPPED by records	9944 Ts-NGSsCa1, NGS panel of somatic DNA mutations in tissue; mapped as the somatic tumour NGS panels	high	1
+ts-ngsshs1		564daf9	Map NOT-MAPPED by records	Tissue NGS gene panel (Ts-NGS family, exact panel not found); mapped to the generic sequence variation panel as ts-ngssca1[]	medium	1
+ts-näytker		564daf9	Map NOT-MAPPED by records	Tissue sample collection/handling order, not a lab result; Suggest IGNORE (Sample collection/processing code)	medium	1
 ts-pad-4		3ef4328	Manual mapping differences	Histopathology of tissue: the LOINC Tissue Pathology biopsy report, as in the hand mapping, rather than a non-LOINC procedure concept	medium	1
 ts-pad-5tu		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
 ts-pad-ev		05bd082	Manual mapping differences	Same concepts as a pair decided manual in the top 100 review: 40768804 Tissue Pathology biopsy report (hand mapping) rather than 4098214 Histopathology test	medium	1
@@ -927,7 +946,11 @@ ts-pad-y		05bd082	Manual mapping differences	Same concepts as a pair decided man
 ts-padcolo		2881467	Map NOT-MAPPED by records	Histology of colonoscopy samples; the target has no colon pathology report, so mapped to Tissue Pathology biopsy report as ts-pad[] and kolonoskopiakoepalat[]	medium	1
 ts-padendo	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
 ts-padkolp	form	66c8627	Fix errors one by one	The [] row of the same pathology report is IGNORE (Histology/pathology procedure), set by a person; left UNDECIDED, Suggest IGNORE for a person to set it	high	1
+ts-patlask		564daf9	Map NOT-MAPPED by records	Pathology billing code, not a lab result; Suggest IGNORE (Non-test metadata/admin field)	medium	1
+ts-rintasyövänennustekijätutkimus		564daf9	Map NOT-MAPPED by records	Breast cancer prognostic factor study (ER, PR, HER2, Ki-67); no marker panel in the target, options 40768793 Breast Pathology biopsy report or 4035726 Immunohistochemistry	medium	1
+ts-rintasyövänennustetekijätutkimus		564daf9	Map NOT-MAPPED by records	Spelling of the breast cancer prognostic factor study; options 40768793 Breast Pathology biopsy report or 4035726 Immunohistochemistry	medium	1
 ts-tupa15	form	0755520	Batch error fixing	Report, not a unit; unitFix form to no unit	medium	1
+ts-vgh-ml		564daf9	Map NOT-MAPPED by records	Code not identified (no LongName, value or Finnish source); no concept can be chosen	medium	1
 tth-pakettia		141db0b	Map NOT-MAPPED by records	Occupational health test package A of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 tth-scrcdt		141db0b	Map NOT-MAPPED by records	Occupational health screening order (+CDT) of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
 tth-screennextgen		141db0b	Map NOT-MAPPED by records	Occupational health screening order of unstated content, no value; Suggest IGNORE (Bundled test package) as tark1/tark2	medium	2
