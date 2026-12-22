@@ -210,6 +210,27 @@ cp-na		b2a88b4	Manual mapping differences	The batch concept 3038702 Sodium [Mole
 cp-na	mmol/l	b2a88b4	Manual mapping differences	The batch concept 3038702 Sodium [Moles/volume] in Capillary blood was in ERROR:SpecimenMismatch; took the hand mapping's 3019550 Sodium [Moles/volume] in Serum or Plasma, which has no error	medium	1
 cp-ph		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
 cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		1aff49f	Batch error fixing	Plasma prefix (cp/ap/vp) on a whole-blood concept; remapped to the Serum or Plasma concept, as the prefix and its siblings	high	1
+du-5hiaa	umol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to umol/24h	high	1
+du-aldos	nmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to nmol/24h	high	1
+du-cl	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+du-iglck	g	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to g/24h	high	1
+du-iglck	mg	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mg/24h	high	1
+du-iglcl	g	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to g/24h	high	1
+du-iglcl	mg	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mg/24h	high	1
+du-k	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+du-kalsium	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+du-krea	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+du-metnef	umol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to umol/24h	high	1
+du-mg	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+du-normet	umol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to umol/24h	high	1
+du-prot	g	48bd32d				
+du-prot	mg	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mg/24h	high	1
+du-prot.	mg	48bd32d				
+du-proteiini	g	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to g/24h	high	1
+du-proteiini	mg	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mg/24h	high	1
+du-sitraat	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+du-uraat	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
+du-urea	mmol	48bd32d	Batch error fixing	amount of a 24 h collection, unitFix to mmol/24h	high	1
 e-allover		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 e-mcv	l/l	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'l/l' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 f-hhb-o		3ef4328	Manual mapping differences	Faecal haemoglobin, qualitative: Hemoglobin.gastrointestinal [Presence] in Stool, as in the hand mapping (the name states neither lower GI nor immunoassay)	medium	1
@@ -238,6 +259,8 @@ hoighb-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol)
 hoihba1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoitajienhemoglobiini-a1c		aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
 hoitajienhemoglobiini-a1c	mmol/mol	aa46947	Manual mapping differences	HbA1c reported as IFCC (mmol/mol): mapped to 3004410 HbA1c/Hb.total in Blood, converted to % with the NGSP master equation (X+23.50)/10.93, as in the hand mapping, so all HbA1c is in one LOINC group	high	1
+kardiolipiini,iggvasta-aineet,plasma	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+kardiolipiini,igmvasta-aineet,plasma	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 kol-hdl/kol	mmol/l	020e472	Manual mapping differences	Cholesterol HDL/total ratio: Mass Ratio concept 3023884, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kol.kvot		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kol/hdl		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -248,6 +271,7 @@ kolesteroli/hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL 
 kolesteroli/hdl-suhdevv65		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolesterolinjahdl-kolest.suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 kolesterolinjahdl-kolesterolinsuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
+li-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 li-igg-ind		a288265	Batch error fixing	The prefix covers the has_system of the concept but specimenSystems.tsv lacked it; added the system	high	1
 li-igg-ind	index	a288265				
 li-igg-ind	osuus	a288265				
@@ -298,6 +322,8 @@ p-inr	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable un
 p-inr-hy,hoitoyksikkö	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to inr, checked against the deciles	high	1
 p-inrviitasaari	inr	a288265	Batch error fixing	Plasma prefix on INR in Blood; remapped to INR in Platelet poor plasma, as cp-inr	high	1
 p-k-vt	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to mmol/l, checked against the deciles	high	1
+p-kardabg	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+p-kardabm	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 p-omagluk,,potilasmittaringlukoosi		a288265	Batch error fixing	Plasma prefix on a capillary blood glucometer concept; remapped to Glucose in Serum or Plasma, as cp- codes	high	1
 p-psa-suh	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to %, checked against the deciles	high	1
 p-tnl	ng/l	05bd082	Manual mapping differences	The batch concept 36306105 Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method was in ERROR; took the hand mapping's 3021337 Troponin I.cardiac [Mass/volume] in Serum or Plasma, which has no error	medium	1
@@ -317,14 +343,35 @@ pt-gfr-arv	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no 
 pt-gfre	form	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'form' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-gfreepi	ml/min	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'ml/min' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
 pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ml/min/173m2, checked against the deciles	high	1
+s-adenabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-afos-is	u/l	05bd082	Manual mapping differences	The batch concept 3028089 Alkaline phosphatase isoenzyme [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3021952 Alkaline phosphatase isoenzymes [Enzymatic activity/volume] in Serum or Plasma by Heat stability, which has no error	medium	1
+s-borrabg	au/ml	48bd32d				
+s-borrabg	responseequivalent/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-borrabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-borrabm	au/ml	48bd32d				
+s-borrabm	responseequivalent/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-borrabm	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-ca-ion		d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
 s-ca-ion	mmol/l	d74442b	Manual mapping differences	Ca-Ion is reported adjusted to pH 7.4 (HUS: S-Ca-Ion normalised to pH 7.40, S-Ca-IonA the measured value); mapped to Calcium.ionized adjusted to pH 7.4, as in the hand mapping	high	1
+s-chpnaba	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-chpnabg	bu/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-chpnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-cmvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-crpsens		a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
 s-crpsens	mg/l	a288265	Batch error fixing	Plasma or serum CRP mapped to Body fluid; remapped to CRP in Serum or Plasma	high	1
+s-ebvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-hcvnh		05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
 s-hcvnh	iu/ml	05bd082	Manual mapping differences	The batch concept 3018447 Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection was in ERROR; took the hand mapping's 3029536 Hepatitis C virus RNA [Units/volume] (viral load) in Specimen by NAA with probe detection, which has no error	medium	1
+s-hepyabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-hhv6abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-hsv1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-hsv2abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-hsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
+s-infaabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-infbabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-kardabg	gpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-kardabm	mpl	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-kol/hdl		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kol/kol-hdl-suhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
 s-kolesteroli/hdl-kolesterolisuhde		020e472	Manual mapping differences	Cholesterol total/HDL ratio: Mass Ratio concept 3011163, as in the hand mapping; the same number as the molar ratio (cholesterol on both sides), and the molar concept had no harmonised unit	high	1
@@ -332,15 +379,26 @@ s-kopept		05bd082	Manual mapping differences	The batch concept 37155455 Copeptin
 s-kopept	pmol/l	05bd082	Manual mapping differences	The batch concept 37155455 Copeptin molar concentration in serum was in ERROR; took the hand mapping's 21491866 Provasopressin.C-terminal [Moles/volume] in Serum or Plasma by Immunoassay, which has no error	medium	1
 s-lamotrig	umol/l	a288265	Batch error fixing	Lamotrigine mapped to Triglyceride in Peritoneal fluid; remapped to lamoTRIgine in Serum or Plasma, as its sibling s-lamotri	high	1
 s-leuxcdc		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+s-mycoplasmapneumoniae,iggvasta-aineet	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-mypnabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-mypnabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-niskaturvotus,2.-sikiö		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
 s-ntmom	mom	a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+s-pin1abg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-rsvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-seeruminhappamuusaste	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 s-sänka		a288265	Batch error fixing	Concept right; LOINC has no concept of the specimen of the prefix; SpecimenMismatch warning accepted (ignore = TRUE)	medium	1
+s-tbeabg	ru/ml	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
 s-tsh-abr		05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tsh-abr	iu/ml	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tsh-abr	mu/l	05bd082	Manual mapping differences	The batch concept 3009201 Thyrotropin [Units/volume] in Serum or Plasma was in ERROR; took the hand mapping's 3017044 Thyrotropin receptor Ab [Units/volume] in Serum, which has no error	medium	1
 s-tshrab	iu/l	05bd082				
 s-tshrab	u/l	05bd082				
+s-vlseabg	au/ml	48bd32d				
+s-vlseabm	au/ml	48bd32d				
+s-vzvabg	eiu	48bd32d	Batch error fixing	kit arbitrary unit relabelled to 10*3.[arb'U]/L; values of different kits not comparable	medium	1
+s-vzvabg	iu/l	48bd32d				
+s-vzvabg	miu/ml	48bd32d				
 seeruminph	1	cd53f13	Batch error fixing	MEASUREMENT_UNIT '1' gives no usable unit; unitFix to ph, checked against the deciles	high	1
 sy-mononuk	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
 sy-polymor	osuus	cd53f13	Batch error fixing	MEASUREMENT_UNIT 'osuus' gives no usable unit; unitFix to ratio, checked against the deciles	high	1
